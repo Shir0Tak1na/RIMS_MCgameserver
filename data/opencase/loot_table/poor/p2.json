@@ -1,0 +1,289 @@
+{
+    "type": "minecraft:chest",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:wooden_sword",
+                    "weight": 198,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:sword"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:wooden_sword",
+                    "weight": 162,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:sword"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:sword"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:stone_spear",
+                    "weight": 33,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:melee_spear"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:stone_spear",
+                    "weight": 27,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:melee_spear"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:melee_spear"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:stone_sword",
+                    "weight": 66,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:sword"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:stone_sword",
+                    "weight": 54,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:sword"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:sword"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:group",
+                    "weight": 264,
+                    "children": [
+                        {
+                            "type": "minecraft:item",
+                            "name": "minecraft:bow",
+                            "modifier": [
+                                {
+                                    "type": "minecraft:enchant_randomly",
+                                    "only_compatible": true,
+                                    "options": "#rims:bow"
+                                },
+                                {
+                                    "type": "minecraft:set_damage",
+                                    "damage": {
+                                        "type": "minecraft:uniform",
+                                        "min": 0.05,
+                                        "max": 0.95
+                                    }
+                                },
+                                {
+                                    "type": "minecraft:set_enchantments",
+                                    "add": true,
+                                    "enchantments": {
+                                        "minecraft:mending": 1
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "type": "minecraft:item",
+                            "name": "minecraft:arrow",
+                            "modifier": {
+                                "type": "minecraft:set_count",
+                                "count": {
+                                    "type": "minecraft:uniform",
+                                    "min": 8,
+                                    "max": 16
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:group",
+                    "weight": 216,
+                    "children": [
+                        {
+                            "type": "minecraft:item",
+                            "name": "minecraft:bow",
+                            "modifier": [
+                                {
+                                    "type": "minecraft:enchant_randomly",
+                                    "only_compatible": true,
+                                    "options": "#rims:bow"
+                                },
+                                {
+                                    "type": "minecraft:enchant_randomly",
+                                    "only_compatible": true,
+                                    "options": "#rims:bow"
+                                },
+                                {
+                                    "type": "minecraft:set_damage",
+                                    "damage": {
+                                        "type": "minecraft:uniform",
+                                        "min": 0.05,
+                                        "max": 0.95
+                                    }
+                                },
+                                {
+                                    "type": "minecraft:set_enchantments",
+                                    "add": true,
+                                    "enchantments": {
+                                        "minecraft:mending": 1
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "type": "minecraft:item",
+                            "name": "minecraft:arrow",
+                            "modifier": {
+                                "type": "minecraft:set_count",
+                                "count": {
+                                    "type": "minecraft:uniform",
+                                    "min": 8,
+                                    "max": 16
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:empty",
+                    "weight": 837
+                },
+                {
+                    "type": "minecraft:loot_table",
+                    "value": "rims:item/firework_crossbow",
+                    "weight": 120
+                }
+            ]
+        }
+    ]
+}

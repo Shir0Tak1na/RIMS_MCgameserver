@@ -1,0 +1,34 @@
+worldborder set 10000000
+scoreboard players set #border_on rims_game 0
+scoreboard players set #glow_on rims_game 0
+worldborder center 0 0 
+# 不再删除 objective：只清数值，避免下次阶段函数 unknown objective
+scoreboard players reset * safe_zone
+scoreboard players set #hud_src rims_game 0
+bossbar set phase_bar0 visible false
+bossbar set phase_bar1 visible false
+bossbar set phase_bar2 visible false
+bossbar set phase_bar3 visible false
+bossbar set phase_bar4 visible false
+bossbar set phase_barpre visible false
+bossbar set phase_bare visible false
+bossbar remove phase_barpre
+bossbar remove phase_bar0
+bossbar remove phase_bar1
+bossbar remove phase_bar2
+bossbar remove phase_bar3
+bossbar remove phase_bar4
+bossbar remove phase_bare
+# 清掉所有还在排队的计时链，避免重置后残留的 schedule 继续跑
+schedule clear zonez:zphasepre
+schedule clear zonez:zphase0
+schedule clear zonez:zphase1
+schedule clear zonez:zphase2
+schedule clear zonez:zphase3
+schedule clear zonez:zphase4
+schedule clear zonez:zphaseend
+schedule clear zonez:zphasefinal
+schedule clear zonez:zdeathmatch_wait
+schedule clear zonez:zdeathmatch_shrink
+kill @e[type=armor_stand,tag=zonez_centre,limit=100,sort=nearest]
+bossbar remove phase_barwait

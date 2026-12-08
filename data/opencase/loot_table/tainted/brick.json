@@ -1,0 +1,58 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:brick",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 1,
+                                "max": 6
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "异色砖 | Tainted Brick",
+                                    "color": "#d98b6b",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "每携带 1 个，护甲减伤 +1%（最多计入 40 个）。",
+                                        "color": "#d98b6b",
+                                        "italic": false,
+                                        "bold": false
+                                    },
+                                    {
+                                        "text": "Each carried item grants +1% damage reduction",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "(up to 40 items count toward the bonus).",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_tint": "brick"
+                                },
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

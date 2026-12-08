@@ -1,0 +1,11 @@
+# 阶段 3 缩圈：时长读 cfg_s3，并同步缓冲条
+scoreboard players operation #t rims_cfg = cfg_s3 rims_cfg
+scoreboard players operation #t rims_cfg *= #20 rims_cfg
+scoreboard players operation phase0_time safe_zone = #t rims_cfg
+execute store result bossbar phase_bar0 max run scoreboard players get #t rims_cfg
+scoreboard players operation #shrink_red safe_zone = #t rims_cfg
+scoreboard players operation #shrink_red safe_zone /= #two safe_zone
+scoreboard players operation #shrink_red safe_zone /= #two safe_zone
+data modify storage zonez:shrink d set value 39
+execute store result storage zonez:shrink t int 1 run scoreboard players get #t rims_cfg
+function zonez:shrink with storage zonez:shrink

@@ -1,0 +1,1 @@
+$tellraw @a [{"text":"[误伤] ","color":"red","bold":true},{"selector":"@s","color":"#ff8080"},{"text":" \u88AB\u81EA\u5DF1\u7684 ","color":"gray"},{"text":"$(cause)","color":"yellow"},{"text":" \u9001\u8D70\u4E86","color":"gray"}]

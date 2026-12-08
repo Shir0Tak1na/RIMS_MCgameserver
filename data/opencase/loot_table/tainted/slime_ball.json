@@ -1,0 +1,58 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:slime_ball",
+                    "weight": 2,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 1,
+                                "max": 6
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "异色黏液球 | Tainted Slime Ball",
+                                    "color": "#8fdb6a",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "每携带 1 个，摔落伤害 −2.67%（最多计入 30 个）。",
+                                        "color": "#8fdb6a",
+                                        "italic": false,
+                                        "bold": false
+                                    },
+                                    {
+                                        "text": "Each carried item grants −2.67% fall damage",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    },
+                                    {
+                                        "text": "(up to 30 items count toward the bonus).",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_tint": "slime_ball"
+                                },
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

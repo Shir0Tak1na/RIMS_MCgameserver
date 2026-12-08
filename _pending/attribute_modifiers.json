@@ -1,0 +1,191 @@
+[
+    {
+        "item": "minecraft:diamond_sword",
+        "attribute_modifiers": {
+            "modifiers": [
+                {
+                    "type": "minecraft:attack_speed",
+                    "id": "rims:blink_speed",
+                    "amount": 10,
+                    "operation": "add_multiplied_total",
+                    "slot": "mainhand"
+                },
+                {
+                    "type": "minecraft:attack_damage",
+                    "id": "rims:blink_damage",
+                    "amount": -3,
+                    "operation": "add_value",
+                    "slot": "mainhand"
+                }
+            ]
+        }
+    },
+    {
+        "item": "minecraft:iron_sword",
+        "attribute_modifiers": {
+            "modifiers": [
+                {
+                    "type": "minecraft:entity_interaction_range",
+                    "id": "rims:reach_range",
+                    "amount": 4,
+                    "operation": "add_value",
+                    "slot": "mainhand"
+                },
+                {
+                    "type": "minecraft:attack_speed",
+                    "id": "rims:reach_slow",
+                    "amount": -0.2,
+                    "operation": "add_multiplied_total",
+                    "slot": "mainhand"
+                }
+            ]
+        }
+    },
+    {
+        "item": "minecraft:golden_boots",
+        "attribute_modifiers": {
+            "modifiers": [
+                {
+                    "type": "minecraft:safe_fall_distance",
+                    "id": "rims:bounce_fall",
+                    "amount": 100,
+                    "operation": "add_value",
+                    "slot": "feet"
+                },
+                {
+                    "type": "minecraft:jump_strength",
+                    "id": "rims:bounce_jump",
+                    "amount": 1.5,
+                    "operation": "add_multiplied_total",
+                    "slot": "feet"
+                },
+                {
+                    "type": "minecraft:movement_speed",
+                    "id": "rims:bounce_speed",
+                    "amount": 0.12,
+                    "operation": "add_multiplied_total",
+                    "slot": "feet"
+                }
+            ]
+        }
+    },
+    {
+        "item": "minecraft:netherite_chestplate",
+        "attribute_modifiers": {
+            "modifiers": [
+                {
+                    "type": "minecraft:knockback_resistance",
+                    "id": "rims:knockback_resistance_chest",
+                    "amount": 0.6,
+                    "operation": "add_value",
+                    "slot": "chest"
+                },
+                {
+                    "type": "minecraft:armor_toughness",
+                    "id": "rims:armor_toughness_chest",
+                    "amount": 4,
+                    "operation": "add_value",
+                    "slot": "chest"
+                }
+            ]
+        }
+    },
+    {
+        "item": "minecraft:iron_chestplate",
+        "attribute_modifiers": {
+            "modifiers": [
+                {
+                    "type": "minecraft:armor",
+                    "id": "rims:armor_chest",
+                    "amount": 12,
+                    "operation": "add_value",
+                    "slot": "chest"
+                },
+                {
+                    "type": "minecraft:armor_toughness",
+                    "id": "rims:armor_toughness_chest",
+                    "amount": 8,
+                    "operation": "add_value",
+                    "slot": "chest"
+                },
+                {
+                    "type": "minecraft:knockback_resistance",
+                    "id": "rims:knockback_resistance_chest",
+                    "amount": 1,
+                    "operation": "add_value",
+                    "slot": "chest"
+                }
+            ]
+        }
+    },
+    {
+        "item": "minecraft:leather_chestplate",
+        "attribute_modifiers": {
+            "modifiers": [
+                {
+                    "type": "minecraft:scale",
+                    "id": "rims:scale_chest",
+                    "amount": 0.4,
+                    "operation": "add_value",
+                    "slot": "chest"
+                },
+                {
+                    "type": "minecraft:max_health",
+                    "id": "rims:max_health_chest",
+                    "amount": 10,
+                    "operation": "add_value",
+                    "slot": "chest"
+                },
+                {
+                    "type": "minecraft:attack_knockback",
+                    "id": "rims:attack_knockback_chest",
+                    "amount": 0.5,
+                    "operation": "add_value",
+                    "slot": "chest"
+                }
+            ]
+        }
+    },
+    {
+        "item": "minecraft:chainmail_boots",
+        "attribute_modifiers": {
+            "modifiers": [
+                {
+                    "type": "minecraft:step_height",
+                    "id": "rims:step_height_feet",
+                    "amount": 1.5,
+                    "operation": "add_value",
+                    "slot": "feet"
+                },
+                {
+                    "type": "minecraft:movement_speed",
+                    "id": "rims:movement_speed_feet",
+                    "amount": 0.2,
+                    "operation": "add_multiplied_total",
+                    "slot": "feet"
+                }
+            ]
+        }
+    },
+    {
+        "item": "minecraft:iron_helmet",
+        "attribute_modifiers": {
+            "modifiers": [
+                {
+                    "type": "minecraft:oxygen_bonus",
+                    "id": "rims:oxygen_bonus_head",
+                    "amount": 200,
+                    "operation": "add_value",
+                    "slot": "head"
+                },
+                {
+                    "type": "minecraft:water_movement_efficiency",
+                    "id": "rims:water_movement_efficiency_head",
+                    "amount": 0.5,
+                    "operation": "add_value",
+                    "slot": "head"
+                }
+            ]
+        }
+    }
+]

@@ -1,0 +1,56 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:sand",
+                    "modifier": {
+                        "type": "minecraft:set_components",
+                        "components": {
+                            "minecraft:item_name": {
+                                "text": "无限沙土 | Eversand",
+                                "bold": true,
+                                "italic": false,
+                                "color": "#e8d9a0"
+                            },
+                            "minecraft:lore": [
+                                {
+                                    "text": "沙丘取之不尽。",
+                                    "bold": false,
+                                    "italic": false,
+                                    "color": "#e8d9a0"
+                                },
+                                {
+                                    "text": "Dunes without end.",
+                                    "bold": true,
+                                    "italic": false,
+                                    "color": "#e8d9a0"
+                                },
+                                {
+                                    "text": "放置后不会被消耗。",
+                                    "bold": false,
+                                    "italic": false,
+                                    "color": "#e8d9a0"
+                                },
+                                {
+                                    "text": "Not consumed when placed.",
+                                    "bold": true,
+                                    "italic": false,
+                                    "color": "#e8d9a0"
+                                }
+                            ],
+                            "minecraft:custom_data": {
+                                "rims_infinite": "block",
+                                "rims_code": 5
+                            },
+                            "minecraft:enchantment_glint_override": true
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

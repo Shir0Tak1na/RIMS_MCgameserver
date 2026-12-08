@@ -1,0 +1,58 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:book",
+                    "weight": 2,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 1,
+                                "max": 6
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "异色书 | Tainted Book",
+                                    "color": "#d4af37",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
+                                        "color": "#d4af37",
+                                        "italic": false,
+                                        "bold": false
+                                    },
+                                    {
+                                        "text": "Each carried item grants +2.67% block and entity interaction range",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    },
+                                    {
+                                        "text": "(up to 30 items count toward the bonus).",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_tint": "book"
+                                },
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

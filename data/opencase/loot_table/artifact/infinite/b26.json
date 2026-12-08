@@ -1,0 +1,56 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:white_concrete_powder",
+                    "modifier": {
+                        "type": "minecraft:set_components",
+                        "components": {
+                            "minecraft:item_name": {
+                                "text": "无限混凝土粉末 | Everpowder",
+                                "bold": true,
+                                "italic": false,
+                                "color": "#e8e8e8"
+                            },
+                            "minecraft:lore": [
+                                {
+                                    "text": "白色粉末，随心浇筑。",
+                                    "bold": false,
+                                    "italic": false,
+                                    "color": "#e8e8e8"
+                                },
+                                {
+                                    "text": "White powder, endless pouring.",
+                                    "bold": true,
+                                    "italic": false,
+                                    "color": "#e8e8e8"
+                                },
+                                {
+                                    "text": "放置后不会被消耗。",
+                                    "bold": false,
+                                    "italic": false,
+                                    "color": "#e8e8e8"
+                                },
+                                {
+                                    "text": "Not consumed when placed.",
+                                    "bold": true,
+                                    "italic": false,
+                                    "color": "#e8e8e8"
+                                }
+                            ],
+                            "minecraft:custom_data": {
+                                "rims_infinite": "block",
+                                "rims_code": 26
+                            },
+                            "minecraft:enchantment_glint_override": true
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,56 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:enchanting_table",
+                    "modifier": {
+                        "type": "minecraft:set_components",
+                        "components": {
+                            "minecraft:item_name": {
+                                "text": "无限附魔台 | Everenchant",
+                                "bold": true,
+                                "italic": false,
+                                "color": "#6a4a8a"
+                            },
+                            "minecraft:lore": [
+                                {
+                                    "text": "附魔之书永不枯竭。",
+                                    "bold": false,
+                                    "italic": false,
+                                    "color": "#6a4a8a"
+                                },
+                                {
+                                    "text": "The table of enchantment, forever.",
+                                    "bold": true,
+                                    "italic": false,
+                                    "color": "#6a4a8a"
+                                },
+                                {
+                                    "text": "放置后不会被消耗。",
+                                    "bold": false,
+                                    "italic": false,
+                                    "color": "#6a4a8a"
+                                },
+                                {
+                                    "text": "Not consumed when placed.",
+                                    "bold": true,
+                                    "italic": false,
+                                    "color": "#6a4a8a"
+                                }
+                            ],
+                            "minecraft:custom_data": {
+                                "rims_infinite": "block",
+                                "rims_code": 12
+                            },
+                            "minecraft:enchantment_glint_override": true
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

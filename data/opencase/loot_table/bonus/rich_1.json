@@ -1,0 +1,1642 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 3,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_sword",
+                    "weight": 136,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:sword"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_sword",
+                    "weight": 102,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:sword"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:sword"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_sword",
+                    "weight": 68,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:sword"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:sword"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:sword"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_sword",
+                    "weight": 34,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:sword"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:sword"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:sword"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:sword"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_pickaxe",
+                    "weight": 60,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:pickaxe"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_pickaxe",
+                    "weight": 45,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:pickaxe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:pickaxe"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_pickaxe",
+                    "weight": 30,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:pickaxe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:pickaxe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:pickaxe"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_pickaxe",
+                    "weight": 15,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:pickaxe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:pickaxe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:pickaxe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:pickaxe"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_shovel",
+                    "weight": 60,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:shovel"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_shovel",
+                    "weight": 45,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:shovel"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:shovel"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_shovel",
+                    "weight": 30,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:shovel"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:shovel"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:shovel"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_shovel",
+                    "weight": 15,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:shovel"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:shovel"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:shovel"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:shovel"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_hoe",
+                    "weight": 32,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:hoe"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_hoe",
+                    "weight": 24,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:hoe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:hoe"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_hoe",
+                    "weight": 16,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:hoe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:hoe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:hoe"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_hoe",
+                    "weight": 8,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:hoe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:hoe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:hoe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:hoe"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_pickaxe",
+                    "weight": 64,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:pickaxe"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_pickaxe",
+                    "weight": 48,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:pickaxe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:pickaxe"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_pickaxe",
+                    "weight": 32,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:pickaxe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:pickaxe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:pickaxe"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_pickaxe",
+                    "weight": 16,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:pickaxe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:pickaxe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:pickaxe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:pickaxe"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:shield",
+                    "weight": 20,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:shield"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:shield",
+                    "weight": 15,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:shield"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:shield"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:shield",
+                    "weight": 10,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:shield"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:shield"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:shield"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:shield",
+                    "weight": 5,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:shield"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:shield"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:shield"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:shield"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_spear",
+                    "weight": 12,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:melee_spear"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_spear",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:melee_spear"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:melee_spear"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_spear",
+                    "weight": 6,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:melee_spear"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:melee_spear"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:melee_spear"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_spear",
+                    "weight": 3,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:melee_spear"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:melee_spear"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:melee_spear"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:melee_spear"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_axe",
+                    "weight": 20,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:axe"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_axe",
+                    "weight": 15,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:axe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:axe"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_axe",
+                    "weight": 10,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:axe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:axe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:axe"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_axe",
+                    "weight": 5,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:axe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:axe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:axe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:axe"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_sword",
+                    "weight": 28,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:sword"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_sword",
+                    "weight": 21,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:sword"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:sword"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_sword",
+                    "weight": 14,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:sword"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:sword"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:sword"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_sword",
+                    "weight": 7,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:sword"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:sword"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:sword"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:sword"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_shovel",
+                    "weight": 60,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:shovel"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_shovel",
+                    "weight": 45,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:shovel"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:shovel"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_shovel",
+                    "weight": 30,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:shovel"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:shovel"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:shovel"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_shovel",
+                    "weight": 15,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:shovel"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:shovel"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:shovel"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:shovel"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_hoe",
+                    "weight": 32,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:hoe"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_hoe",
+                    "weight": 24,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:hoe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:hoe"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_hoe",
+                    "weight": 16,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:hoe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:hoe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:hoe"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_hoe",
+                    "weight": 8,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:hoe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:hoe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:hoe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:hoe"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_helmet",
+                    "weight": 88,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_helmet",
+                    "weight": 66,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_helmet",
+                    "weight": 44,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_helmet",
+                    "weight": 22,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_chestplate",
+                    "weight": 88,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_chestplate",
+                    "weight": 66,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_chestplate",
+                    "weight": 44,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_chestplate",
+                    "weight": 22,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_leggings",
+                    "weight": 88,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_leggings",
+                    "weight": 66,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_leggings",
+                    "weight": 44,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_leggings",
+                    "weight": 22,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_boots",
+                    "weight": 100,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_boots",
+                    "weight": 75,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_boots",
+                    "weight": 50,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_boots",
+                    "weight": 25,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_helmet",
+                    "weight": 64,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_helmet",
+                    "weight": 48,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_helmet",
+                    "weight": 32,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_helmet",
+                    "weight": 16,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_chestplate",
+                    "weight": 60,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_chestplate",
+                    "weight": 45,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_chestplate",
+                    "weight": 30,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_chestplate",
+                    "weight": 15,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_leggings",
+                    "weight": 72,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_leggings",
+                    "weight": 54,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_leggings",
+                    "weight": 36,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_leggings",
+                    "weight": 18,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_boots",
+                    "weight": 80,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_boots",
+                    "weight": 60,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_boots",
+                    "weight": 40,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_boots",
+                    "weight": 20,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:empty",
+                    "weight": 748
+                },
+                {
+                    "type": "minecraft:group",
+                    "weight": 164,
+                    "children": [
+                        {
+                            "type": "minecraft:item",
+                            "name": "minecraft:bow",
+                            "modifier": [
+                                {
+                                    "type": "minecraft:enchant_randomly",
+                                    "only_compatible": true,
+                                    "options": "#rims:bow"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "minecraft:item",
+                            "name": "minecraft:arrow",
+                            "modifier": {
+                                "type": "minecraft:set_count",
+                                "count": {
+                                    "type": "minecraft:uniform",
+                                    "min": 8,
+                                    "max": 16
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:group",
+                    "weight": 123,
+                    "children": [
+                        {
+                            "type": "minecraft:item",
+                            "name": "minecraft:bow",
+                            "modifier": [
+                                {
+                                    "type": "minecraft:enchant_randomly",
+                                    "only_compatible": true,
+                                    "options": "#rims:bow"
+                                },
+                                {
+                                    "type": "minecraft:enchant_randomly",
+                                    "only_compatible": true,
+                                    "options": "#rims:bow"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "minecraft:item",
+                            "name": "minecraft:arrow",
+                            "modifier": {
+                                "type": "minecraft:set_count",
+                                "count": {
+                                    "type": "minecraft:uniform",
+                                    "min": 8,
+                                    "max": 16
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:group",
+                    "weight": 82,
+                    "children": [
+                        {
+                            "type": "minecraft:item",
+                            "name": "minecraft:bow",
+                            "modifier": [
+                                {
+                                    "type": "minecraft:enchant_randomly",
+                                    "only_compatible": true,
+                                    "options": "#rims:bow"
+                                },
+                                {
+                                    "type": "minecraft:enchant_randomly",
+                                    "only_compatible": true,
+                                    "options": "#rims:bow"
+                                },
+                                {
+                                    "type": "minecraft:enchant_randomly",
+                                    "only_compatible": true,
+                                    "options": "#rims:bow"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "minecraft:item",
+                            "name": "minecraft:arrow",
+                            "modifier": {
+                                "type": "minecraft:set_count",
+                                "count": {
+                                    "type": "minecraft:uniform",
+                                    "min": 8,
+                                    "max": 16
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:group",
+                    "weight": 41,
+                    "children": [
+                        {
+                            "type": "minecraft:item",
+                            "name": "minecraft:bow",
+                            "modifier": [
+                                {
+                                    "type": "minecraft:enchant_randomly",
+                                    "only_compatible": true,
+                                    "options": "#rims:bow"
+                                },
+                                {
+                                    "type": "minecraft:enchant_randomly",
+                                    "only_compatible": true,
+                                    "options": "#rims:bow"
+                                },
+                                {
+                                    "type": "minecraft:enchant_randomly",
+                                    "only_compatible": true,
+                                    "options": "#rims:bow"
+                                },
+                                {
+                                    "type": "minecraft:enchant_randomly",
+                                    "only_compatible": true,
+                                    "options": "#rims:bow"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "minecraft:item",
+                            "name": "minecraft:arrow",
+                            "modifier": {
+                                "type": "minecraft:set_count",
+                                "count": {
+                                    "type": "minecraft:uniform",
+                                    "min": 8,
+                                    "max": 16
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

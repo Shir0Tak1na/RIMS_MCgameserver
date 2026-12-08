@@ -1,0 +1,57 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:ladder",
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "无限梯子 | Everladder",
+                                    "bold": true,
+                                    "italic": false,
+                                    "color": "#c98b4b"
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "梯级延伸，永无尽头。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#c98b4b"
+                                    },
+                                    {
+                                        "text": "Steps without end.",
+                                        "bold": true,
+                                        "italic": false,
+                                        "color": "#c98b4b"
+                                    },
+                                    {
+                                        "text": "放置后不会被消耗。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#c98b4b"
+                                    },
+                                    {
+                                        "text": "Not consumed when placed.",
+                                        "bold": true,
+                                        "italic": false,
+                                        "color": "#c98b4b"
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_infinite": "ladder"
+                                },
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

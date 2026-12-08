@@ -1,0 +1,10 @@
+{
+    "criteria": {
+        "x": {
+            "trigger": "minecraft:entity_hurt_player"
+        }
+    },
+    "rewards": {
+        "function": "rims:killfeed/hurt"
+    }
+}

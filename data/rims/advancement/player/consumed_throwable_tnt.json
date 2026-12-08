@@ -1,0 +1,19 @@
+{
+    "criteria": {
+        "consumed_item": {
+            "trigger": "minecraft:consume_item",
+            "conditions": {
+                "item": {
+                    "predicates": {
+                        "minecraft:custom_data": {
+                            "consume_trigger_throwable_tnt": true
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "rims:item/throwable_tnt/player/trigger/consumed"
+    }
+}

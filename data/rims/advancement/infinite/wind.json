@@ -1,0 +1,20 @@
+{
+    "criteria": {
+        "use": {
+            "trigger": "minecraft:consume_item",
+            "conditions": {
+                "item": {
+                    "items": "minecraft:stick",
+                    "predicates": {
+                        "minecraft:custom_data": {
+                            "rims_infinite": "wind"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "rims:infinite/wind_use"
+    }
+}

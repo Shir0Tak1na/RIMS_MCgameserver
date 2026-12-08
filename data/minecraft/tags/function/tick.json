@@ -1,0 +1,11 @@
+{
+    "values": [
+        "rims:tick",
+        "zonez:tick",
+        "rims:drop/tick",
+        "rims:death_tick",
+        "rims:game/flow",
+        "rims:hud/tick",
+        "rims:item/paving_egg/tick"
+    ]
+}

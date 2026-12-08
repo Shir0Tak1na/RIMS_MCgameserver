@@ -1,0 +1,83 @@
+{
+    "type": "minecraft:command",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:crossbow",
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "custom_data": {
+                                    "custom_item": true,
+                                    "id": "rims:repeater_crossbow",
+                                    "fresh": 1
+                                },
+                                "minecraft:charged_projectiles": [
+                                    {
+                                        "id": "minecraft:arrow",
+                                        "count": 1
+                                    }
+                                ],
+                                "use_cooldown": {
+                                    "seconds": 0.2,
+                                    "cooldown_group": "rims:repeater_crossbow"
+                                },
+                                "enchantment_glint_override": true,
+                                "minecraft:item_name": {
+                                    "text": "诸葛连弩 | Repeater Crossbow",
+                                    "color": "#9fd8ff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "连弩齐发，弦声不绝。",
+                                        "color": "#9fd8ff",
+                                        "italic": false,
+                                        "bold": false
+                                    },
+                                    {
+                                        "text": "A torrent of bolts, the string never resting.",
+                                        "color": "#9fd8ff",
+                                        "italic": false,
+                                        "bold": false
+                                    },
+                                    {
+                                        "text": "弹匣 32 发，射速极快。",
+                                        "color": "#23a84d",
+                                        "italic": false,
+                                        "bold": false
+                                    },
+                                    {
+                                        "text": "32-round magazine, exceptionally fast fire.",
+                                        "color": "#23a84d",
+                                        "italic": false,
+                                        "bold": false
+                                    },
+                                    {
+                                        "text": "打空后无法再射击。",
+                                        "color": "#ebe111",
+                                        "italic": false,
+                                        "bold": false
+                                    },
+                                    {
+                                        "text": "Cannot fire once the magazine is empty.",
+                                        "color": "#ebe111",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:enchantments": {
+                                    "minecraft:unbreaking": 1
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

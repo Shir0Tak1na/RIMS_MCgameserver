@@ -1,0 +1,32 @@
+{
+    "criteria": {
+        "place": {
+            "trigger": "minecraft:placed_block",
+            "conditions": {
+                "location": {
+                    "type": "minecraft:all_of",
+                    "terms": [
+                        {
+                            "type": "minecraft:match_block",
+                            "blocks": "minecraft:ladder"
+                        },
+                        {
+                            "type": "minecraft:match_tool",
+                            "predicate": {
+                                "items": "minecraft:ladder",
+                                "predicates": {
+                                    "minecraft:custom_data": {
+                                        "rims_infinite": "ladder"
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "rims:infinite/ladder"
+    }
+}

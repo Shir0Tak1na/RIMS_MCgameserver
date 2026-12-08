@@ -1,0 +1,1 @@
+$title @s actionbar {"text":"","extra":[{"text":"受到 ","color":"gray"},{"text":"$(dmgw).$(dmgf)","color":"yellow"},{"text":" 点 ","color":"gray"},{"text":"$(cause)","color":"red"},{"text":" 伤害","color":"gray"}]}

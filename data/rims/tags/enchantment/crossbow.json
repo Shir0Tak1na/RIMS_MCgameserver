@@ -1,0 +1,9 @@
+{
+    "replace": false,
+    "values": [
+        "minecraft:quick_charge",
+        "minecraft:multishot",
+        "minecraft:piercing",
+        "minecraft:unbreaking"
+    ]
+}

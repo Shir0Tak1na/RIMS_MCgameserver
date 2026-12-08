@@ -1,0 +1,27 @@
+{
+    "type": "minecraft:set_components",
+    "components": {
+        "minecraft:charged_projectiles": [
+            {
+                "id": "minecraft:firework_rocket",
+                "count": 1,
+                "components": {
+                    "minecraft:fireworks": {
+                        "explosions": [
+                            {
+                                "shape": "large_ball",
+                                "colors": [
+                                    15790320,
+                                    16776960
+                                ],
+                                "has_trail": true,
+                                "has_twinkle": true
+                            }
+                        ],
+                        "flight_duration": 1
+                    }
+                }
+            }
+        ]
+    }
+}

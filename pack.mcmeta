@@ -1,0 +1,13 @@
+{
+  "pack": {
+    "description": [
+      {
+        "text": "域栊™(R.I.M.S.)集成处理程式.复合数据包组",
+        "color": "#6efff5"
+      }
+    ],
+    "pack_format": 121,
+    "min_format": 120,
+    "max_format": 121
+  }
+}

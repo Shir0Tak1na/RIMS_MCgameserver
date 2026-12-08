@@ -1,0 +1,90 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:loot_table",
+                    "value": "opencase:bonus/medium_0",
+                    "weight": 7
+                },
+                {
+                    "type": "minecraft:loot_table",
+                    "value": "opencase:bonus/medium_1",
+                    "weight": 7
+                },
+                {
+                    "type": "minecraft:loot_table",
+                    "value": "opencase:bonus/medium_2",
+                    "weight": 7
+                },
+                {
+                    "type": "minecraft:loot_table",
+                    "value": "opencase:bonus/medium_3",
+                    "weight": 7
+                },
+                {
+                    "type": "minecraft:loot_table",
+                    "value": "opencase:bonus/medium_4",
+                    "weight": 7
+                },
+                {
+                    "type": "minecraft:loot_table",
+                    "value": "opencase:bonus/medium_5",
+                    "weight": 7
+                },
+                {
+                    "type": "minecraft:loot_table",
+                    "value": "opencase:bonus/medium_6",
+                    "weight": 7
+                },
+                {
+                    "type": "minecraft:loot_table",
+                    "value": "opencase:bonus/medium_7",
+                    "weight": 7
+                },
+                {
+                    "type": "minecraft:loot_table",
+                    "value": "opencase:bonus/rich_0",
+                    "weight": 3
+                },
+                {
+                    "type": "minecraft:loot_table",
+                    "value": "opencase:bonus/rich_1",
+                    "weight": 3
+                },
+                {
+                    "type": "minecraft:loot_table",
+                    "value": "opencase:bonus/rich_2",
+                    "weight": 3
+                },
+                {
+                    "type": "minecraft:loot_table",
+                    "value": "opencase:bonus/rich_3",
+                    "weight": 3
+                },
+                {
+                    "type": "minecraft:loot_table",
+                    "value": "opencase:bonus/rich_4",
+                    "weight": 3
+                },
+                {
+                    "type": "minecraft:loot_table",
+                    "value": "opencase:bonus/rich_5",
+                    "weight": 3
+                },
+                {
+                    "type": "minecraft:loot_table",
+                    "value": "opencase:bonus/rich_6",
+                    "weight": 3
+                },
+                {
+                    "type": "minecraft:loot_table",
+                    "value": "opencase:bonus/rich_7",
+                    "weight": 3
+                }
+            ]
+        }
+    ]
+}

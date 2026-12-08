@@ -1,0 +1,57 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:powder_snow_bucket",
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "无限细雪桶 | Eversnow",
+                                    "bold": true,
+                                    "italic": false,
+                                    "color": "#eaf6ff"
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "雪落无声，永不消融。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#eaf6ff"
+                                    },
+                                    {
+                                        "text": "Snow that stays soft, forever.",
+                                        "bold": true,
+                                        "italic": false,
+                                        "color": "#eaf6ff"
+                                    },
+                                    {
+                                        "text": "放置后不会被消耗。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#eaf6ff"
+                                    },
+                                    {
+                                        "text": "Not consumed when placed.",
+                                        "bold": true,
+                                        "italic": false,
+                                        "color": "#eaf6ff"
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_infinite": "snow"
+                                },
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

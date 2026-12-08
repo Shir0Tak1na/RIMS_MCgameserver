@@ -1,0 +1,10 @@
+{
+    "replace": false,
+    "values": [
+        "minecraft:loyalty",
+        "minecraft:riptide",
+        "minecraft:channeling",
+        "minecraft:impaling",
+        "minecraft:unbreaking"
+    ]
+}

@@ -1,0 +1,72 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_pickaxe",
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "撬棍 | Crowbar",
+                                    "color": "#e0c85a",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "破拆违章建筑。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ebdb94"
+                                    },
+                                    {
+                                        "text": "For demolishing unauthorized structures.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ebdb94"
+                                    },
+                                    {
+                                        "text": "可以瞬间破坏方块。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Can break blocks instantly.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "作为武器时效果有限。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ebe111"
+                                    },
+                                    {
+                                        "text": "Limited effectiveness as a weapon.",
+                                        "bold": false,
+                                        "italic": true,
+                                        "color": "#ebe111"
+                                    }
+                                ],
+                                "minecraft:unbreakable": {}
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:efficiency": 10
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

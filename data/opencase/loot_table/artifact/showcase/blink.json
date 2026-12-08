@@ -1,0 +1,74 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_sword",
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "《一瞬》 | Blink",
+                                    "color": "#ffe14d",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "你无法在我的时间里移动。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ffec8b"
+                                    },
+                                    {
+                                        "text": "You cannot move inside my time.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ffec8b"
+                                    },
+                                    {
+                                        "text": "单次攻击伤害较低。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ebe111"
+                                    },
+                                    {
+                                        "text": "Low damage per hit.",
+                                        "bold": false,
+                                        "italic": true,
+                                        "color": "#ebe111"
+                                    }
+                                ],
+                                "minecraft:unbreakable": {}
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_attributes",
+                            "modifiers": [
+                                {
+                                    "attribute": "minecraft:attack_speed",
+                                    "id": "blink_speed",
+                                    "amount": 10,
+                                    "operation": "add_multiplied_total",
+                                    "slot": "mainhand"
+                                },
+                                {
+                                    "attribute": "minecraft:attack_damage",
+                                    "id": "blink_damage",
+                                    "amount": -3,
+                                    "operation": "add_value",
+                                    "slot": "mainhand"
+                                }
+                            ],
+                            "replace": false
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

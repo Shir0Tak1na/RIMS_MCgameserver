@@ -1,0 +1,56 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:oak_stairs",
+                    "modifier": {
+                        "type": "minecraft:set_components",
+                        "components": {
+                            "minecraft:item_name": {
+                                "text": "无限木楼梯 | Everstairs",
+                                "bold": true,
+                                "italic": false,
+                                "color": "#c08a4a"
+                            },
+                            "minecraft:lore": [
+                                {
+                                    "text": "一步一步，没有尽头。",
+                                    "bold": false,
+                                    "italic": false,
+                                    "color": "#c08a4a"
+                                },
+                                {
+                                    "text": "Step by step, forever.",
+                                    "bold": true,
+                                    "italic": false,
+                                    "color": "#c08a4a"
+                                },
+                                {
+                                    "text": "放置后不会被消耗。",
+                                    "bold": false,
+                                    "italic": false,
+                                    "color": "#c08a4a"
+                                },
+                                {
+                                    "text": "Not consumed when placed.",
+                                    "bold": true,
+                                    "italic": false,
+                                    "color": "#c08a4a"
+                                }
+                            ],
+                            "minecraft:custom_data": {
+                                "rims_infinite": "block",
+                                "rims_code": 14
+                            },
+                            "minecraft:enchantment_glint_override": true
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,43 @@
+# 开局前的大厅等待：玩家在跑酷塔上，地图在后台构建
+# 60 秒倒计时（可在 /function rims:cfg 里改）结束后入场；地图没建完就继续等
+function rims:game/stop
+function rims:lobby/tp
+# 进大厅就先清空背包与状态：避免上一局的装备/药水带进等待区
+clear @a
+clear @a minecraft:elytra
+execute as @a run data modify entity @s EnderItems set value []
+effect clear @a
+gamemode adventure @a
+# 重置击杀信息状态
+scoreboard players reset @a kf_dmg
+scoreboard players reset @a kf_attacker
+scoreboard players reset @a kf_last
+scoreboard players reset @a kf_cause
+scoreboard players reset @a kf_hp
+tag @a remove kf_hurt
+setworldspawn -361 92 -307
+scoreboard players set state rims_game 1
+scoreboard players set #map_ready rims_game 0
+scoreboard players set #wait_extra rims_game 0
+function rims:mapgen/all
+scoreboard players set state rims_game 2
+
+# 常量 20 兜底：万一 cfg/init 没跑到，也不会把秒当 tick 用
+execute unless score #20 rims_cfg matches 20.. run scoreboard players set #20 rims_cfg 20
+# 秒 → tick，配置缺失时按 60 秒
+execute if score cfg_lobby rims_cfg matches 1.. run scoreboard players operation lobby_time rims_game = cfg_lobby rims_cfg
+execute unless score cfg_lobby rims_cfg matches 1.. run scoreboard players set lobby_time rims_game 60
+scoreboard players operation lobby_time rims_game *= #20 rims_cfg
+
+bossbar add phase_barwait {"text":"- Lobby -","color":"green","bold":true}
+bossbar set phase_barwait style progress
+bossbar set phase_barwait color green
+bossbar set phase_barwait name {"text":"- Lobby -","color":"green","bold":true}
+execute store result bossbar phase_barwait max run scoreboard players get lobby_time rims_game
+execute store result bossbar phase_barwait value run scoreboard players get lobby_time rims_game
+bossbar set phase_barwait players @a
+bossbar set phase_barwait visible true
+
+tellraw @a {"text":"[Game] 大厅等待开始，倒计时结束后入场。","color":"aqua"}
+tellraw @a {"text":"[dbg] lobby 已启动，倒计时开始","color":"dark_gray"}
+schedule function rims:game/lobby_tick 1t

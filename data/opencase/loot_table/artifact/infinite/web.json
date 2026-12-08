@@ -1,0 +1,57 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:cobweb",
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "无限蜘蛛网 | Everweb",
+                                    "bold": true,
+                                    "italic": false,
+                                    "color": "#d9d9d9"
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "蛛丝绵延，永无止境。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#d9d9d9"
+                                    },
+                                    {
+                                        "text": "A web that never ends.",
+                                        "bold": true,
+                                        "italic": false,
+                                        "color": "#d9d9d9"
+                                    },
+                                    {
+                                        "text": "放置后不会被消耗。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#d9d9d9"
+                                    },
+                                    {
+                                        "text": "Not consumed when placed.",
+                                        "bold": true,
+                                        "italic": false,
+                                        "color": "#d9d9d9"
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_infinite": "web"
+                                },
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

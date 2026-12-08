@@ -1,0 +1,135 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:group",
+                    "children": [
+                        {
+                            "type": "minecraft:item",
+                            "name": "minecraft:bow",
+                            "modifier": [
+                                {
+                                    "type": "minecraft:set_components",
+                                    "components": {
+                                        "minecraft:item_name": {
+                                            "text": "SSG 8000",
+                                            "bold": true,
+                                            "color": "#9fd8ff",
+                                            "italic": false
+                                        },
+                                        "minecraft:lore": [
+                                            {
+                                                "text": "高机动狙击用具.",
+                                                "bold": true,
+                                                "italic": false,
+                                                "color": "#c1e6ff"
+                                            },
+                                            {
+                                                "text": "High-mobility sniper tool.",
+                                                "bold": false,
+                                                "italic": false,
+                                                "color": "#c1e6ff"
+                                            },
+                                            {
+                                                "text": "移动过程中仍可射击。",
+                                                "bold": true,
+                                                "italic": false,
+                                                "color": "#23a84d"
+                                            },
+                                            {
+                                                "text": "Can fire while moving.",
+                                                "bold": false,
+                                                "italic": false,
+                                                "color": "#23a84d"
+                                            },
+                                            {
+                                                "text": "需要通用弹药。",
+                                                "bold": true,
+                                                "italic": false,
+                                                "color": "#ebe111"
+                                            },
+                                            {
+                                                "text": "Requires generic ammunition.",
+                                                "bold": false,
+                                                "italic": true,
+                                                "color": "#ebe111"
+                                            }
+                                        ],
+                                        "repair_cost": 99999,
+                                        "minecraft:max_damage": 15,
+                                        "minecraft:weapon": {
+                                            "disable_blocking_for_seconds": 0
+                                        },
+                                        "minecraft:unbreakable": {},
+                                        "use_effects": {
+                                            "can_sprint": true,
+                                            "speed_multiplier": 1
+                                        },
+                                        "minecraft:consumable": {
+                                            "animation": "spyglass"
+                                        }
+                                    }
+                                },
+                                {
+                                    "type": "set_attributes",
+                                    "modifiers": [
+                                        {
+                                            "attribute": "minecraft:movement_speed",
+                                            "id": "ssg8000_movement",
+                                            "amount": 0.8,
+                                            "operation": "add_multiplied_total",
+                                            "slot": "mainhand"
+                                        },
+                                        {
+                                            "attribute": "minecraft:air_drag_modifier",
+                                            "id": "ssg8000_air_drug_reduce",
+                                            "amount": -0.95,
+                                            "operation": "add_value",
+                                            "slot": "mainhand"
+                                        },
+                                        {
+                                            "attribute": "minecraft:jump_strength",
+                                            "id": "ssg8000_jump_boost",
+                                            "amount": 0.8,
+                                            "operation": "add_value",
+                                            "slot": "mainhand"
+                                        },
+                                        {
+                                            "attribute": "minecraft:gravity",
+                                            "id": "ssg8000_lose_gravity",
+                                            "amount": -0.05,
+                                            "operation": "add_value",
+                                            "slot": "mainhand"
+                                        }
+                                    ],
+                                    "replace": false
+                                },
+                                {
+                                    "type": "set_enchantments",
+                                    "enchantments": {
+                                        "minecraft:punch": 3
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "type": "minecraft:item",
+                            "name": "minecraft:arrow",
+                            "modifier": {
+                                "type": "minecraft:set_count",
+                                "count": {
+                                    "type": "minecraft:uniform",
+                                    "min": 8,
+                                    "max": 16
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

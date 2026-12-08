@@ -1,0 +1,56 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:crafting_table",
+                    "modifier": {
+                        "type": "minecraft:set_components",
+                        "components": {
+                            "minecraft:item_name": {
+                                "text": "无限工作台 | Evercrafting",
+                                "bold": true,
+                                "italic": false,
+                                "color": "#a0703c"
+                            },
+                            "minecraft:lore": [
+                                {
+                                    "text": "就地开工。",
+                                    "bold": false,
+                                    "italic": false,
+                                    "color": "#a0703c"
+                                },
+                                {
+                                    "text": "Build anywhere.",
+                                    "bold": true,
+                                    "italic": false,
+                                    "color": "#a0703c"
+                                },
+                                {
+                                    "text": "放置后不会被消耗。",
+                                    "bold": false,
+                                    "italic": false,
+                                    "color": "#a0703c"
+                                },
+                                {
+                                    "text": "Not consumed when placed.",
+                                    "bold": true,
+                                    "italic": false,
+                                    "color": "#a0703c"
+                                }
+                            ],
+                            "minecraft:custom_data": {
+                                "rims_infinite": "block",
+                                "rims_code": 9
+                            },
+                            "minecraft:enchantment_glint_override": true
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

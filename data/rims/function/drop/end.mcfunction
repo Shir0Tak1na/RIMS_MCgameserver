@@ -1,0 +1,13 @@
+execute unless score drop_active rims_drop matches 1 run return 0
+# 把空投期间掉在地上的鞘翅收掉，避免落地后捡回去
+kill @e[type=item,nbt={Item:{id:"minecraft:elytra"}},x=-239,y=60,z=-239,dx=240,dy=260,dz=240]
+# 全员落地、或等了 3 分钟还没落地：开始第一阶段。
+# 注意这里不强行收鞘翅——还在空中的人继续滑翔，落地时 rims:drop/tick 会照常调用 land。
+scoreboard players set drop_active rims_drop 0
+scoreboard players set state rims_game 4
+tellraw @a {"text":"[Drop] 空投阶段结束，准备阶段开始。","color":"green","bold":true}
+# 还在空中的人：空投阶段的饱和到此结束
+effect clear @a[gamemode=!spectator] minecraft:saturation
+schedule function zonez:zphasepre 1t
+# 全员落地：熄灭物资箱发光（发光只服务于跳伞阶段）
+function opencase:loot/glow_end

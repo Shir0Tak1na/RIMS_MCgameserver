@@ -1,0 +1,12 @@
+# 用法： /function rims:diag
+execute store result score #bw rims_game run worldborder get
+scoreboard players set #markers rims_game 0
+execute as @e[type=armor_stand,tag=zonez_centre] run scoreboard players add #markers rims_game 1
+
+tellraw @s {"text":"──── R.I.M.S. 状态 ────","color":"#95ffe9","bold":true}
+tellraw @s {"text":"世界边界直径：","color":"gray","extra":[{"score":{"name":"#bw","objective":"rims_game"}},{"text":"   圈心标记：","color":"gray"},{"score":{"name":"#markers","objective":"rims_game"}}]}
+tellraw @s {"text":"状态机：","color":"gray","extra":[{"score":{"name":"state","objective":"rims_game"}},{"text":"（0空闲 1清场 2建图 3空投 4对局 5终局 6结算 7死斗）"}]}
+tellraw @s {"text":"存活人数：","color":"gray","extra":[{"score":{"name":"alive","objective":"rims_game"}}]}
+execute if score phasepre_time safe_zone matches -9999.. run tellraw @s {"text":"第0阶段剩余：","color":"gray","extra":[{"score":{"name":"phasepre_time","objective":"safe_zone"}}]}
+tellraw @s {"text":"地图就绪标记：","color":"gray","extra":[{"score":{"name":"#map_ready","objective":"rims_game"}},{"text":"   开场等待剩余：","color":"gray"},{"score":{"name":"lobby_time","objective":"rims_game"}},{"text":"   额外等待：","color":"gray"},{"score":{"name":"#wait_extra","objective":"rims_game"}}]}
+tellraw @s {"text":"建图进度：已清空 ","color":"gray","extra":[{"score":{"name":"mg_c","objective":"mapgen"}},{"text":" / 225 根区块柱   已放 ","color":"gray"},{"score":{"name":"mg_i","objective":"mapgen"}},{"text":" / 25"}]}

@@ -1,0 +1,43 @@
+# 每 tick 的对局看门狗：状态一变就把计时清零，卡死时只提醒不强制
+execute unless score state rims_game = last rims_game run scoreboard players set timer rims_game 0
+scoreboard players operation last rims_game = state rims_game
+scoreboard players add timer rims_game 1
+
+# 卡住提醒：只在越过阈值的那一 tick 播一次，不刷屏
+execute if score timer rims_game matches 200 if score state rims_game matches 1 run tellraw @a {"text":"[Game] 清场超过 10 秒：用 /function rims:game/status 看状态","color":"red"}
+execute if score timer rims_game matches 1800 if score state rims_game matches 2 run tellraw @a {"text":"[Game] 建图超过 90 秒，可能卡住","color":"red"}
+execute if score timer rims_game matches 4800 if score state rims_game matches 3 run tellraw @a {"text":"[Game] 空投超过 4 分钟，3 分钟兜底可能失效","color":"red"}
+execute if score timer rims_game matches 12000 if score state rims_game matches 4 run tellraw @a {"text":"[Game] 对局超过 10 分钟，schedule 链可能丢了","color":"red"}
+
+# ===== 开场保险 =====
+# 状态 2（建图中）且地图已就绪：不管大厅倒计时那条链有没有断，直接入场
+execute if score state rims_game matches 2 if score #map_ready rims_game matches 1 if score lobby_time rims_game matches ..0 run function rims:game/lobby_go
+
+# ===== 空投保险 =====
+# 状态 3（该空投了）但 drop_active 还是 0：说明 launch 没被排上，5 秒后重排一次
+execute if score state rims_game matches 3 if score drop_active rims_drop matches 0 if score timer rims_game matches 100 run function rims:drop/start
+execute if score state rims_game matches 3 if score drop_active rims_drop matches 0 if score timer rims_game matches 100 run tellraw @a {"text":"[Game] 空投未触发，已重新排程。","color":"yellow"}
+
+# ===== 存活 / 胜负 =====
+# 重生点跟着玩家走：doImmediateRespawn 开启后死亡瞬间原地复活，再由 eliminate 切成旁观
+execute if score state rims_game matches 3..7 as @a[tag=alive] at @s run spawnpoint @s ~ ~ ~
+
+# 锭刀：按背包里对应锭的数量维护攻击力加成（0.5/个）
+execute as @a run function rims:ingot_sword/tick
+
+# 异色材料：按背包里的数量维护属性加成
+execute as @a run function rims:tint/tick
+
+# 无限桶：用掉后由 advancement 记录类型，rims:infinite/tick 把空桶换回
+execute as @a run function rims:infinite/tick
+
+# 被淘汰的人复活后可能不是旁观（重生会读实体上的 gamemode），这里每 tick 兜一次
+execute if score state rims_game matches 1..7 as @a[tag=eliminated,gamemode=!spectator] run gamemode spectator @s
+execute if score state rims_game matches 3..5 run function rims:game/check
+execute if score state rims_game matches 7 run function rims:game/check
+# 大厅/建图阶段统一冒险模式，防止破坏地图；跳伞起飞时由 rims:drop/launch 切回生存
+execute if score state rims_game matches 1..2 as @a[gamemode=!spectator,gamemode=!adventure] run gamemode adventure @s
+# 烟花弩只允许装填烟花：装了别的投射物就卸下并返还
+execute as @a run function rims:item/firework_crossbow/validate
+# 击杀信息：血量/伤害追踪
+execute as @a run function rims:killfeed/tick

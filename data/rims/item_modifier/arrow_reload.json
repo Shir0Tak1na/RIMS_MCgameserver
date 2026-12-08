@@ -1,0 +1,11 @@
+{
+    "type": "minecraft:set_components",
+    "components": {
+        "minecraft:charged_projectiles": [
+            {
+                "id": "minecraft:arrow",
+                "count": 1
+            }
+        ]
+    }
+}

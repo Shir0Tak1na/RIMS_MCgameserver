@@ -1,0 +1,22 @@
+{
+    "criteria": {
+        "x": {
+            "trigger": "minecraft:entity_hurt_player",
+            "conditions": {
+                "damage": {
+                    "type": {
+                        "tags": [
+                            {
+                                "id": "#rims:out_of_world",
+                                "expected": true
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "rims:killfeed/dmg_out_of_world"
+    }
+}

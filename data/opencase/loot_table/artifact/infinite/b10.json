@@ -1,0 +1,56 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:anvil",
+                    "modifier": {
+                        "type": "minecraft:set_components",
+                        "components": {
+                            "minecraft:item_name": {
+                                "text": "无限铁砧 | Everanvil",
+                                "bold": true,
+                                "italic": false,
+                                "color": "#6a6a6a"
+                            },
+                            "minecraft:lore": [
+                                {
+                                    "text": "敲不完的铁砧。",
+                                    "bold": false,
+                                    "italic": false,
+                                    "color": "#6a6a6a"
+                                },
+                                {
+                                    "text": "An anvil without end.",
+                                    "bold": true,
+                                    "italic": false,
+                                    "color": "#6a6a6a"
+                                },
+                                {
+                                    "text": "放置后不会被消耗。",
+                                    "bold": false,
+                                    "italic": false,
+                                    "color": "#6a6a6a"
+                                },
+                                {
+                                    "text": "Not consumed when placed.",
+                                    "bold": true,
+                                    "italic": false,
+                                    "color": "#6a6a6a"
+                                }
+                            ],
+                            "minecraft:custom_data": {
+                                "rims_infinite": "block",
+                                "rims_code": 10
+                            },
+                            "minecraft:enchantment_glint_override": true
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

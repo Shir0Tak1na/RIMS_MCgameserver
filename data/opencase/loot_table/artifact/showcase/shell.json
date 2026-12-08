@@ -1,0 +1,72 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:shield",
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "龟壳 | Shell",
+                                    "color": "#37d0c6",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "我只是想要与世无争。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#7de0da"
+                                    },
+                                    {
+                                        "text": "I only want to be left alone.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#7de0da"
+                                    },
+                                    {
+                                        "text": "永不磨损。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Never wears out.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "举盾格挡期间无法攻击。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ebe111"
+                                    },
+                                    {
+                                        "text": "Cannot attack while blocking with the shield.",
+                                        "bold": false,
+                                        "italic": true,
+                                        "color": "#ebe111"
+                                    }
+                                ],
+                                "minecraft:unbreakable": {}
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:unbreaking": 3
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

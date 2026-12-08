@@ -1,0 +1,1018 @@
+{
+    "type": "minecraft:chest",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:feather",
+                    "weight": 200,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 2,
+                            "max": 8
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:flint",
+                    "weight": 160,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 2,
+                            "max": 6
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:string",
+                    "weight": 200,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 2,
+                            "max": 8
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:leather",
+                    "weight": 120,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 2,
+                            "max": 6
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:stick",
+                    "weight": 200,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 4,
+                            "max": 12
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:coal",
+                    "weight": 120,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 2,
+                            "max": 8
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:charcoal",
+                    "weight": 80,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 2,
+                            "max": 8
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:paper",
+                    "weight": 120,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 2,
+                            "max": 8
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:clay_ball",
+                    "weight": 80,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 2,
+                            "max": 8
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:brick",
+                    "weight": 60,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 2,
+                            "max": 6
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:redstone",
+                    "weight": 60,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 2,
+                            "max": 8
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:gunpowder",
+                    "weight": 60,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 2,
+                            "max": 6
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:book",
+                    "weight": 20,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 1,
+                            "max": 3
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:quartz",
+                    "weight": 40,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 1,
+                            "max": 4
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:amethyst_shard",
+                    "weight": 20,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 1,
+                            "max": 3
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:slime_ball",
+                    "weight": 40,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 1,
+                            "max": 4
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:empty",
+                    "weight": 546
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:book",
+                    "weight": 20,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 1,
+                                "max": 3
+                            }
+                        },
+                        {
+                            "type": "minecraft:enchant_with_levels",
+                            "levels": 30
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:feather",
+                    "weight": 5,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 1,
+                                "max": 6
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "异色羽毛 | Tainted Feather",
+                                    "color": "#9ad9ff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "每携带 1 个，移动速度 +2.7%（最多计入 29 个）。",
+                                        "color": "#9ad9ff",
+                                        "italic": false,
+                                        "bold": false
+                                    },
+                                    {
+                                        "text": "Each carried item grants +2.7% movement speed",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "(up to 29 items count toward the bonus).",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_tint": "feather"
+                                },
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:flint",
+                    "weight": 3,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 1,
+                                "max": 6
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "异色燧石 | Tainted Flint",
+                                    "color": "#e0e0e0",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "每携带 1 个，近战伤害 +2.7%（最多计入 29 个）。",
+                                        "color": "#e0e0e0",
+                                        "italic": false,
+                                        "bold": false
+                                    },
+                                    {
+                                        "text": "Each carried item grants +2.7% melee damage",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "(up to 29 items count toward the bonus).",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_tint": "flint"
+                                },
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:string",
+                    "weight": 5,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 1,
+                                "max": 6
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "异色线 | Tainted String",
+                                    "color": "#e6e6e6",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "每携带 1 个，击退抗性 +2%（最多计入 30 个）。",
+                                        "color": "#e6e6e6",
+                                        "italic": false,
+                                        "bold": false
+                                    },
+                                    {
+                                        "text": "Each carried item grants +2% knockback resistance",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    },
+                                    {
+                                        "text": "(up to 30 items count toward the bonus).",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_tint": "string"
+                                },
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:leather",
+                    "weight": 3,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 1,
+                                "max": 6
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "异色皮革 | Tainted Leather",
+                                    "color": "#c98b4b",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "每携带 1 个，生命上限 +2.75%（最多计入 29 个）。",
+                                        "color": "#c98b4b",
+                                        "italic": false,
+                                        "bold": false
+                                    },
+                                    {
+                                        "text": "Each carried item grants +2.75% max health",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    },
+                                    {
+                                        "text": "(up to 29 items count toward the bonus).",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_tint": "leather"
+                                },
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:stick",
+                    "weight": 5,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 1,
+                                "max": 6
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "异色木棍 | Tainted Stick",
+                                    "color": "#ffa94d",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "每携带 1 个，攻击击退 +1.33%（最多计入 30 个）。",
+                                        "color": "#ffa94d",
+                                        "italic": false,
+                                        "bold": false
+                                    },
+                                    {
+                                        "text": "Each carried item grants +1.33% attack knockback",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "(up to 30 items count toward the bonus).",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_tint": "stick"
+                                },
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:coal",
+                    "weight": 2,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 1,
+                                "max": 6
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "异色煤 | Tainted Coal",
+                                    "color": "#4f4f4f",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "每携带 1 个，挖掘速度 +1.33%（最多计入 30 个）。",
+                                        "color": "#9a9a9a",
+                                        "italic": false,
+                                        "bold": false
+                                    },
+                                    {
+                                        "text": "Each carried item grants +1.33% block break speed",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    },
+                                    {
+                                        "text": "(up to 30 items count toward the bonus).",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_tint": "coal"
+                                },
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:charcoal",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 1,
+                                "max": 6
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "异色木炭 | Tainted Charcoal",
+                                    "color": "#7a6a55",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "每携带 1 个，挖掘速度 +1.33%（最多计入 30 个）。",
+                                        "color": "#b09a80",
+                                        "italic": false,
+                                        "bold": false
+                                    },
+                                    {
+                                        "text": "Each carried item grants +1.33% block break speed",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    },
+                                    {
+                                        "text": "(up to 30 items count toward the bonus).",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_tint": "charcoal"
+                                },
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:paper",
+                    "weight": 2,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 1,
+                                "max": 6
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "异色纸 | Tainted Paper",
+                                    "color": "#ff7b7b",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "每携带 1 个，着火时间 −2.67%（最多计入 30 个）。",
+                                        "color": "#ff7b7b",
+                                        "italic": false,
+                                        "bold": false
+                                    },
+                                    {
+                                        "text": "Each carried item grants −2.67% burning time",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "(up to 30 items count toward the bonus).",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_tint": "paper"
+                                },
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:clay_ball",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 1,
+                                "max": 6
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "异色黏土球 | Tainted Clay Ball",
+                                    "color": "#a9c4d9",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "每携带 1 个，水中移动效率 +3.33%（最多计入 30 个）。",
+                                        "color": "#a9c4d9",
+                                        "italic": false,
+                                        "bold": false
+                                    },
+                                    {
+                                        "text": "Each carried item grants +3.33% water movement efficiency",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    },
+                                    {
+                                        "text": "(up to 30 items count toward the bonus).",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_tint": "clay_ball"
+                                },
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:brick",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 1,
+                                "max": 6
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "异色砖 | Tainted Brick",
+                                    "color": "#d98b6b",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "每携带 1 个，护甲减伤 +1%（最多计入 40 个）。",
+                                        "color": "#d98b6b",
+                                        "italic": false,
+                                        "bold": false
+                                    },
+                                    {
+                                        "text": "Each carried item grants +1% damage reduction",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "(up to 40 items count toward the bonus).",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_tint": "brick"
+                                },
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:redstone",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 1,
+                                "max": 6
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "异色红石 | Tainted Redstone",
+                                    "color": "#ff5c5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "每携带 1 个，攻击速度 +2.67%（最多计入 30 个）。",
+                                        "color": "#ff5c5c",
+                                        "italic": false,
+                                        "bold": false
+                                    },
+                                    {
+                                        "text": "Each carried item grants +2.67% attack speed",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    },
+                                    {
+                                        "text": "(up to 30 items count toward the bonus).",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_tint": "redstone"
+                                },
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:gunpowder",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 1,
+                                "max": 6
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "异色火药 | Tainted Gunpowder",
+                                    "color": "#b48cff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                                        "color": "#b48cff",
+                                        "italic": false,
+                                        "bold": false
+                                    },
+                                    {
+                                        "text": "Each carried item grants +2.66% explosion knockback resistance",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "(up to 30 items count toward the bonus).",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_tint": "gunpowder"
+                                },
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:book",
+                    "weight": 2,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 1,
+                                "max": 6
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "异色书 | Tainted Book",
+                                    "color": "#d4af37",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
+                                        "color": "#d4af37",
+                                        "italic": false,
+                                        "bold": false
+                                    },
+                                    {
+                                        "text": "Each carried item grants +2.67% block and entity interaction range",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    },
+                                    {
+                                        "text": "(up to 30 items count toward the bonus).",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_tint": "book"
+                                },
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:quartz",
+                    "weight": 2,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 1,
+                                "max": 6
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "异色石英 | Tainted Quartz",
+                                    "color": "#f0e6d2",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "每携带 1 个，盔甲韧性 +1%（最多计入 30 个）。",
+                                        "color": "#f0e6d2",
+                                        "italic": false,
+                                        "bold": false
+                                    },
+                                    {
+                                        "text": "Each carried item grants +1% armor toughness",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    },
+                                    {
+                                        "text": "(up to 30 items count toward the bonus).",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_tint": "quartz"
+                                },
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:amethyst_shard",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 1,
+                                "max": 6
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "异色紫水晶 | Tainted Amethyst",
+                                    "color": "#b07cff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "每携带 1 个，伤害吸收 +1.33%（最多计入 30 个）。",
+                                        "color": "#b07cff",
+                                        "italic": false,
+                                        "bold": false
+                                    },
+                                    {
+                                        "text": "Each carried item grants +1.33% max absorption",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    },
+                                    {
+                                        "text": "(up to 30 items count toward the bonus).",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_tint": "amethyst_shard"
+                                },
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:slime_ball",
+                    "weight": 2,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 1,
+                                "max": 6
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "异色黏液球 | Tainted Slime Ball",
+                                    "color": "#8fdb6a",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "每携带 1 个，摔落伤害 −2.67%（最多计入 30 个）。",
+                                        "color": "#8fdb6a",
+                                        "italic": false,
+                                        "bold": false
+                                    },
+                                    {
+                                        "text": "Each carried item grants −2.67% fall damage",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    },
+                                    {
+                                        "text": "(up to 30 items count toward the bonus).",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_tint": "slime_ball"
+                                },
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:empty",
+                    "weight": 703
+                }
+            ]
+        }
+    ]
+}

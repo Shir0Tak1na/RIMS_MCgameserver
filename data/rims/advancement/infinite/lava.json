@@ -1,0 +1,23 @@
+{
+    "criteria": {
+        "use": {
+            "trigger": "minecraft:placed_block",
+            "conditions": {
+                "location": {
+                    "type": "minecraft:match_tool",
+                    "predicate": {
+                        "items": "minecraft:lava_bucket",
+                        "predicates": {
+                            "minecraft:custom_data": {
+                                "rims_infinite": "lava"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "rims:infinite/lava"
+    }
+}

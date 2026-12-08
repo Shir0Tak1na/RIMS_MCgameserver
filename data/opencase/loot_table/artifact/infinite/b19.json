@@ -1,0 +1,56 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:cobblestone_wall",
+                    "modifier": {
+                        "type": "minecraft:set_components",
+                        "components": {
+                            "minecraft:item_name": {
+                                "text": "无限石栅栏 | Everwall",
+                                "bold": true,
+                                "italic": false,
+                                "color": "#9a9a9a"
+                            },
+                            "minecraft:lore": [
+                                {
+                                    "text": "石墙不倒。",
+                                    "bold": false,
+                                    "italic": false,
+                                    "color": "#9a9a9a"
+                                },
+                                {
+                                    "text": "A wall that stands forever.",
+                                    "bold": true,
+                                    "italic": false,
+                                    "color": "#9a9a9a"
+                                },
+                                {
+                                    "text": "放置后不会被消耗。",
+                                    "bold": false,
+                                    "italic": false,
+                                    "color": "#9a9a9a"
+                                },
+                                {
+                                    "text": "Not consumed when placed.",
+                                    "bold": true,
+                                    "italic": false,
+                                    "color": "#9a9a9a"
+                                }
+                            ],
+                            "minecraft:custom_data": {
+                                "rims_infinite": "block",
+                                "rims_code": 19
+                            },
+                            "minecraft:enchantment_glint_override": true
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

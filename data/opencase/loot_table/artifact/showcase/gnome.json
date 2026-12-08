@@ -1,0 +1,105 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:leather_boots",
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "侏儒 | Gnome",
+                                    "bold": true,
+                                    "color": "#7fc45a",
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "小有小的好。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#acd994"
+                                    },
+                                    {
+                                        "text": "There are perks to being small.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#acd994"
+                                    },
+                                    {
+                                        "text": "体型 −0.35，更难被击中。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Scale −0.35; harder to hit.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "刀也变短，够不着人。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ebe111"
+                                    },
+                                    {
+                                        "text": "Reduced reach; keep your distance.",
+                                        "bold": false,
+                                        "italic": true,
+                                        "color": "#ebe111"
+                                    },
+                                    {
+                                        "text": "给我电死他！",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#acd994"
+                                    },
+                                    {
+                                        "text": "Give him a shock!",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#acd994"
+                                    }
+                                ],
+                                "minecraft:unbreakable": {}
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_attributes",
+                            "replace": false,
+                            "modifiers": [
+                                {
+                                    "attribute": "minecraft:scale",
+                                    "id": "gnome_scale",
+                                    "amount": -0.35,
+                                    "operation": "add_value",
+                                    "slot": "feet"
+                                },
+                                {
+                                    "attribute": "minecraft:movement_speed",
+                                    "id": "gnome_speed",
+                                    "amount": 0.15,
+                                    "operation": "add_multiplied_total",
+                                    "slot": "feet"
+                                },
+                                {
+                                    "attribute": "minecraft:safe_fall_distance",
+                                    "id": "gnome_fall",
+                                    "amount": 10,
+                                    "operation": "add_value",
+                                    "slot": "feet"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

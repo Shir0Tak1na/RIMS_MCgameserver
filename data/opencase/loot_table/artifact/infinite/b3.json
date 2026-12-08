@@ -1,0 +1,56 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:glass",
+                    "modifier": {
+                        "type": "minecraft:set_components",
+                        "components": {
+                            "minecraft:item_name": {
+                                "text": "无限玻璃 | Everglass",
+                                "bold": true,
+                                "italic": false,
+                                "color": "#cfefff"
+                            },
+                            "minecraft:lore": [
+                                {
+                                    "text": "透明的墙，不会碎。",
+                                    "bold": false,
+                                    "italic": false,
+                                    "color": "#cfefff"
+                                },
+                                {
+                                    "text": "A wall of glass that never breaks.",
+                                    "bold": true,
+                                    "italic": false,
+                                    "color": "#cfefff"
+                                },
+                                {
+                                    "text": "放置后不会被消耗。",
+                                    "bold": false,
+                                    "italic": false,
+                                    "color": "#cfefff"
+                                },
+                                {
+                                    "text": "Not consumed when placed.",
+                                    "bold": true,
+                                    "italic": false,
+                                    "color": "#cfefff"
+                                }
+                            ],
+                            "minecraft:custom_data": {
+                                "rims_infinite": "block",
+                                "rims_code": 3
+                            },
+                            "minecraft:enchantment_glint_override": true
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

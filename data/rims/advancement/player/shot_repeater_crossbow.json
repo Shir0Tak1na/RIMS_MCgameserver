@@ -1,0 +1,19 @@
+{
+    "criteria": {
+        "shot": {
+            "trigger": "minecraft:shot_crossbow",
+            "conditions": {
+                "item": {
+                    "predicates": {
+                        "minecraft:custom_data": {
+                            "id": "rims:repeater_crossbow"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "rims:item/repeater_crossbow/player/trigger/shot"
+    }
+}

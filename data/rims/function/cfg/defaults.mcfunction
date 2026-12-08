@@ -1,0 +1,33 @@
+# 恢复默认
+scoreboard players set cfg_lobby rims_cfg 60
+scoreboard players set cfg_prep rims_cfg 60
+scoreboard players set cfg_p1 rims_cfg 120
+scoreboard players set cfg_p2 rims_cfg 90
+scoreboard players set cfg_p3 rims_cfg 60
+scoreboard players set cfg_p4 rims_cfg 30
+scoreboard players set cfg_s0 rims_cfg 45
+scoreboard players set cfg_s1 rims_cfg 45
+scoreboard players set cfg_s2 rims_cfg 45
+scoreboard players set cfg_s3 rims_cfg 60
+scoreboard players set cfg_s4 rims_cfg 60
+scoreboard players set cfg_loot rims_cfg 100
+scoreboard players set cfg_tier1 rims_cfg 60
+scoreboard players set cfg_tier2 rims_cfg 90
+scoreboard players set cfg_drop rims_cfg 1
+scoreboard players set cfg_roof rims_cfg 50
+scoreboard players set cfg_roof_d rims_cfg 12
+scoreboard players set cfg_air_r rims_cfg 70
+scoreboard players set cfg_a1on rims_cfg 1
+scoreboard players set cfg_a1p rims_cfg 67
+scoreboard players set cfg_a2on rims_cfg 1
+scoreboard players set cfg_a2p rims_cfg 67
+scoreboard players set cfg_a3on rims_cfg 1
+scoreboard players set cfg_a3p rims_cfg 67
+scoreboard players set cfg_a4on rims_cfg 1
+scoreboard players set cfg_a4p rims_cfg 67
+scoreboard players set cfg_bd1 rims_cfg 25
+scoreboard players set cfg_bd2 rims_cfg 50
+scoreboard players set cfg_bd3 rims_cfg 75
+scoreboard players set cfg_bd4 rims_cfg 100
+scoreboard players set cfg_bd5 rims_cfg 200
+function rims:cfg/menu

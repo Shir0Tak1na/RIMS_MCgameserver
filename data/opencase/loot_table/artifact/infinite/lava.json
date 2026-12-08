@@ -1,0 +1,57 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:lava_bucket",
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "无限熔岩桶 | Everlava",
+                                    "bold": true,
+                                    "italic": false,
+                                    "color": "#ff7a1a"
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "熔流不竭，倾之不尽。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ff7a1a"
+                                    },
+                                    {
+                                        "text": "An endless flow of lava.",
+                                        "bold": true,
+                                        "italic": false,
+                                        "color": "#ff7a1a"
+                                    },
+                                    {
+                                        "text": "放置后不会被消耗。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ff7a1a"
+                                    },
+                                    {
+                                        "text": "Not consumed when placed.",
+                                        "bold": true,
+                                        "italic": false,
+                                        "color": "#ff7a1a"
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_infinite": "lava"
+                                },
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

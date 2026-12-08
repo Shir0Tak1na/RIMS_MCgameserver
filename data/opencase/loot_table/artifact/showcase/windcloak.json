@@ -1,0 +1,55 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:elytra",
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "风之斗篷 | Windcloak",
+                                    "color": "#eaf6ff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "我向往自由。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#f1f9ff"
+                                    },
+                                    {
+                                        "text": "I long for freedom.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#f1f9ff"
+                                    },
+                                    {
+                                        "text": "可以在空中滑翔。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Allows you to glide through the air.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    }
+                                ],
+                                "minecraft:damage": 380,
+                                "minecraft:unbreakable": {}
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

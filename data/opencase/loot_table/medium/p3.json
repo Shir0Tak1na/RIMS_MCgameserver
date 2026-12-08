@@ -1,0 +1,1262 @@
+{
+    "type": "minecraft:chest",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:shield",
+                    "weight": 65,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:shield"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:shield",
+                    "weight": 50,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:shield"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:shield"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:shield",
+                    "weight": 35,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:shield"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:shield"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:shield"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:leather_helmet",
+                    "weight": 130,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:leather_helmet",
+                    "weight": 100,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:leather_helmet",
+                    "weight": 70,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:leather_chestplate",
+                    "weight": 130,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:leather_chestplate",
+                    "weight": 100,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:leather_chestplate",
+                    "weight": 70,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:leather_leggings",
+                    "weight": 130,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:leather_leggings",
+                    "weight": 100,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:leather_leggings",
+                    "weight": 70,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:leather_boots",
+                    "weight": 195,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:leather_boots",
+                    "weight": 150,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:leather_boots",
+                    "weight": 105,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:copper_helmet",
+                    "weight": 130,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:copper_helmet",
+                    "weight": 100,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:copper_helmet",
+                    "weight": 70,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:copper_chestplate",
+                    "weight": 117,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:copper_chestplate",
+                    "weight": 90,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:copper_chestplate",
+                    "weight": 63,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:copper_leggings",
+                    "weight": 130,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:copper_leggings",
+                    "weight": 100,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:copper_leggings",
+                    "weight": 70,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:copper_boots",
+                    "weight": 130,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:copper_boots",
+                    "weight": 100,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:copper_boots",
+                    "weight": 70,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_helmet",
+                    "weight": 260,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_helmet",
+                    "weight": 200,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_helmet",
+                    "weight": 140,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:helmet"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_chestplate",
+                    "weight": 234,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_chestplate",
+                    "weight": 180,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_chestplate",
+                    "weight": 126,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_leggings",
+                    "weight": 260,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_leggings",
+                    "weight": 200,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_leggings",
+                    "weight": 140,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:armor"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_boots",
+                    "weight": 260,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_boots",
+                    "weight": 200,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_boots",
+                    "weight": 140,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:boots"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:empty",
+                    "weight": 1148
+                }
+            ]
+        }
+    ]
+}

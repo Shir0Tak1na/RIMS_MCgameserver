@@ -1,0 +1,1 @@
+$worldborder damage amount $(v)

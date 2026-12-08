@@ -1,0 +1,56 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:torch",
+                    "modifier": {
+                        "type": "minecraft:set_components",
+                        "components": {
+                            "minecraft:item_name": {
+                                "text": "无限火把 | Evertorch",
+                                "bold": true,
+                                "italic": false,
+                                "color": "#ffd24a"
+                            },
+                            "minecraft:lore": [
+                                {
+                                    "text": "黑暗永远会被点亮。",
+                                    "bold": false,
+                                    "italic": false,
+                                    "color": "#ffd24a"
+                                },
+                                {
+                                    "text": "Darkness shall always yield.",
+                                    "bold": true,
+                                    "italic": false,
+                                    "color": "#ffd24a"
+                                },
+                                {
+                                    "text": "放置后不会被消耗。",
+                                    "bold": false,
+                                    "italic": false,
+                                    "color": "#ffd24a"
+                                },
+                                {
+                                    "text": "Not consumed when placed.",
+                                    "bold": true,
+                                    "italic": false,
+                                    "color": "#ffd24a"
+                                }
+                            ],
+                            "minecraft:custom_data": {
+                                "rims_infinite": "block",
+                                "rims_code": 8
+                            },
+                            "minecraft:enchantment_glint_override": true
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

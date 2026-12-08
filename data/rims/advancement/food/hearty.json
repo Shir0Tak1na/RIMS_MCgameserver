@@ -1,0 +1,19 @@
+{
+    "criteria": {
+        "eat": {
+            "trigger": "minecraft:consume_item",
+            "conditions": {
+                "item": {
+                    "predicates": {
+                        "minecraft:custom_data": {
+                            "rims_food": "hearty"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "rims:food/hearty"
+    }
+}

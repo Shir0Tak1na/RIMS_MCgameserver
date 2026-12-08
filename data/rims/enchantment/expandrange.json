@@ -1,0 +1,27 @@
+{
+    "description": {"translate": "enchantment.rims.expandrange","fallback": "Expand Range"},
+    "anvil_cost": 80,
+    "max_level": 10,
+    "weight":  1,
+    "min_cost": {"base": 30,"per_level_above_first": 5},
+    "max_cost": {"base": 50,"per_level_above_first": 10},
+    "slots": ["mainhand"],
+    "supported_items": ["minecraft:wooden_sword","minecraft:stone_sword","minecraft:iron_sword","minecraft:golden_sword","minecraft:diamond_sword","minecraft:netherite_sword","minecraft:wooden_axe","minecraft:stone_axe","minecraft:iron_axe","minecraft:golden_axe","minecraft:diamond_axe","minecraft:netherite_axe"],
+    "primary_items": [],
+    "exclusive_set": ["rims:reachfar"],
+    "effects": {
+        "attributes":[
+            {
+                "amount":{
+                    "type": "linear",
+                    "base": 1,
+                    "per_level_above_first":1
+                },
+                "attribute": "minecraft:entity_interaction_range",
+                "id": "expandrange",
+                "operation": "add_value"
+            }
+        ] 
+        
+    }
+}

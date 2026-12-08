@@ -1,0 +1,9 @@
+{
+    "comparator_output": 12,
+    "description": {"text": "AIZO,King GU","color": "red"},
+    "length_in_seconds": 215,
+    "sound_event": {
+        "sound_id": "extrarims:aizo",
+        "range": 16
+    }
+}

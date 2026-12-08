@@ -1,0 +1,11 @@
+{
+    "replace": false,
+    "values": [
+        "minecraft:lava_bucket",
+        "minecraft:water_bucket",
+        "minecraft:powder_snow_bucket",
+        "minecraft:cobweb",
+        "minecraft:ladder",
+        "minecraft:yellow_shulker_box"
+    ]
+}

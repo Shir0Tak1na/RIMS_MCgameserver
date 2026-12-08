@@ -1,0 +1,12 @@
+{
+    "replace": false,
+    "values": [
+        "minecraft:protection",
+        "minecraft:fire_protection",
+        "minecraft:blast_protection",
+        "minecraft:projectile_protection",
+        "minecraft:unbreaking",
+        "minecraft:respiration",
+        "minecraft:aqua_affinity"
+    ]
+}

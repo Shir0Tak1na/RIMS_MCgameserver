@@ -1,0 +1,1949 @@
+{
+    "type": "minecraft:chest",
+    "pools": [
+        {
+            "rolls": 3,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:cooked_beef",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "迅食·熟牛肉 | Quick Cooked Beef",
+                                    "color": "#ffd166",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用所需时间大幅缩短。",
+                                        "color": "#ffd166",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Eating time is greatly reduced.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "fast"
+                                },
+                                "minecraft:consumable": {
+                                    "consume_seconds": 0.4,
+                                    "animation": "eat",
+                                    "has_consume_particles": false,
+                                    "sound": "minecraft:entity.generic.eat"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:cooked_beef",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "丰食·熟牛肉 | Hearty Cooked Beef",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用后额外恢复饥饿值与饱和度。",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Restores additional hunger and saturation.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "hearty"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:cooked_beef",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "奇食·熟牛肉 | Odd Cooked Beef",
+                                    "color": "#b48cff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用后随机获得一种状态效果。",
+                                        "color": "#b48cff",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Grants a random status effect.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "mystic"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:cooked_mutton",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "迅食·熟羊肉 | Quick Cooked Mutton",
+                                    "color": "#ffd166",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用所需时间大幅缩短。",
+                                        "color": "#ffd166",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Eating time is greatly reduced.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "fast"
+                                },
+                                "minecraft:consumable": {
+                                    "consume_seconds": 0.4,
+                                    "animation": "eat",
+                                    "has_consume_particles": false,
+                                    "sound": "minecraft:entity.generic.eat"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:cooked_mutton",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "丰食·熟羊肉 | Hearty Cooked Mutton",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用后额外恢复饥饿值与饱和度。",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Restores additional hunger and saturation.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "hearty"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:cooked_mutton",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "奇食·熟羊肉 | Odd Cooked Mutton",
+                                    "color": "#b48cff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用后随机获得一种状态效果。",
+                                        "color": "#b48cff",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Grants a random status effect.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "mystic"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:cooked_salmon",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "迅食·熟鲑鱼 | Quick Cooked Salmon",
+                                    "color": "#ffd166",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用所需时间大幅缩短。",
+                                        "color": "#ffd166",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Eating time is greatly reduced.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "fast"
+                                },
+                                "minecraft:consumable": {
+                                    "consume_seconds": 0.4,
+                                    "animation": "eat",
+                                    "has_consume_particles": false,
+                                    "sound": "minecraft:entity.generic.eat"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:cooked_salmon",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "丰食·熟鲑鱼 | Hearty Cooked Salmon",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用后额外恢复饥饿值与饱和度。",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Restores additional hunger and saturation.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "hearty"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:cooked_salmon",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "奇食·熟鲑鱼 | Odd Cooked Salmon",
+                                    "color": "#b48cff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用后随机获得一种状态效果。",
+                                        "color": "#b48cff",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Grants a random status effect.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "mystic"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:rabbit_stew",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "迅食·兔肉煲 | Quick Rabbit Stew",
+                                    "color": "#ffd166",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用所需时间大幅缩短。",
+                                        "color": "#ffd166",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Eating time is greatly reduced.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "fast"
+                                },
+                                "minecraft:consumable": {
+                                    "consume_seconds": 0.4,
+                                    "animation": "eat",
+                                    "has_consume_particles": false,
+                                    "sound": "minecraft:entity.generic.eat"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:rabbit_stew",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "丰食·兔肉煲 | Hearty Rabbit Stew",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用后额外恢复饥饿值与饱和度。",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Restores additional hunger and saturation.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "hearty"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:rabbit_stew",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "奇食·兔肉煲 | Odd Rabbit Stew",
+                                    "color": "#b48cff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用后随机获得一种状态效果。",
+                                        "color": "#b48cff",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Grants a random status effect.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "mystic"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:golden_apple",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "迅食·金苹果 | Quick Golden Apple",
+                                    "color": "#ffd166",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用所需时间大幅缩短。",
+                                        "color": "#ffd166",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Eating time is greatly reduced.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "fast"
+                                },
+                                "minecraft:consumable": {
+                                    "consume_seconds": 0.4,
+                                    "animation": "eat",
+                                    "has_consume_particles": false,
+                                    "sound": "minecraft:entity.generic.eat"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:golden_apple",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "丰食·金苹果 | Hearty Golden Apple",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用后额外恢复饥饿值与饱和度。",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Restores additional hunger and saturation.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "hearty"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:golden_apple",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "奇食·金苹果 | Odd Golden Apple",
+                                    "color": "#b48cff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用后随机获得一种状态效果。",
+                                        "color": "#b48cff",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Grants a random status effect.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "mystic"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:cooked_chicken",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "迅食·熟鸡肉 | Quick Cooked Chicken",
+                                    "color": "#ffd166",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用所需时间大幅缩短。",
+                                        "color": "#ffd166",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Eating time is greatly reduced.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "fast"
+                                },
+                                "minecraft:consumable": {
+                                    "consume_seconds": 0.4,
+                                    "animation": "eat",
+                                    "has_consume_particles": false,
+                                    "sound": "minecraft:entity.generic.eat"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:cooked_chicken",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "丰食·熟鸡肉 | Hearty Cooked Chicken",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用后额外恢复饥饿值与饱和度。",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Restores additional hunger and saturation.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "hearty"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:cooked_chicken",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "奇食·熟鸡肉 | Odd Cooked Chicken",
+                                    "color": "#b48cff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用后随机获得一种状态效果。",
+                                        "color": "#b48cff",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Grants a random status effect.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "mystic"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:golden_carrot",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "迅食·金胡萝卜 | Quick Golden Carrot",
+                                    "color": "#ffd166",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用所需时间大幅缩短。",
+                                        "color": "#ffd166",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Eating time is greatly reduced.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "fast"
+                                },
+                                "minecraft:consumable": {
+                                    "consume_seconds": 0.4,
+                                    "animation": "eat",
+                                    "has_consume_particles": false,
+                                    "sound": "minecraft:entity.generic.eat"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:golden_carrot",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "丰食·金胡萝卜 | Hearty Golden Carrot",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用后额外恢复饥饿值与饱和度。",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Restores additional hunger and saturation.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "hearty"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:golden_carrot",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "奇食·金胡萝卜 | Odd Golden Carrot",
+                                    "color": "#b48cff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用后随机获得一种状态效果。",
+                                        "color": "#b48cff",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Grants a random status effect.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "mystic"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:pumpkin_pie",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "迅食·南瓜派 | Quick Pumpkin Pie",
+                                    "color": "#ffd166",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用所需时间大幅缩短。",
+                                        "color": "#ffd166",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Eating time is greatly reduced.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "fast"
+                                },
+                                "minecraft:consumable": {
+                                    "consume_seconds": 0.4,
+                                    "animation": "eat",
+                                    "has_consume_particles": false,
+                                    "sound": "minecraft:entity.generic.eat"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:pumpkin_pie",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "丰食·南瓜派 | Hearty Pumpkin Pie",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用后额外恢复饥饿值与饱和度。",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Restores additional hunger and saturation.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "hearty"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:pumpkin_pie",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "奇食·南瓜派 | Odd Pumpkin Pie",
+                                    "color": "#b48cff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用后随机获得一种状态效果。",
+                                        "color": "#b48cff",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Grants a random status effect.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "mystic"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:chorus_fruit",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "迅食·紫颂果 | Quick Chorus Fruit",
+                                    "color": "#ffd166",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用所需时间大幅缩短。",
+                                        "color": "#ffd166",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Eating time is greatly reduced.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "fast"
+                                },
+                                "minecraft:consumable": {
+                                    "consume_seconds": 0.4,
+                                    "animation": "eat",
+                                    "has_consume_particles": false,
+                                    "sound": "minecraft:entity.generic.eat"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:chorus_fruit",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "丰食·紫颂果 | Hearty Chorus Fruit",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用后额外恢复饥饿值与饱和度。",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Restores additional hunger and saturation.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "hearty"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:chorus_fruit",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "奇食·紫颂果 | Odd Chorus Fruit",
+                                    "color": "#b48cff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用后随机获得一种状态效果。",
+                                        "color": "#b48cff",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Grants a random status effect.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "mystic"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:cooked_cod",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "迅食·熟鳕鱼 | Quick Cooked Cod",
+                                    "color": "#ffd166",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用所需时间大幅缩短。",
+                                        "color": "#ffd166",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Eating time is greatly reduced.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "fast"
+                                },
+                                "minecraft:consumable": {
+                                    "consume_seconds": 0.4,
+                                    "animation": "eat",
+                                    "has_consume_particles": false,
+                                    "sound": "minecraft:entity.generic.eat"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:cooked_cod",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "丰食·熟鳕鱼 | Hearty Cooked Cod",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用后额外恢复饥饿值与饱和度。",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Restores additional hunger and saturation.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "hearty"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:cooked_cod",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "奇食·熟鳕鱼 | Odd Cooked Cod",
+                                    "color": "#b48cff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用后随机获得一种状态效果。",
+                                        "color": "#b48cff",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Grants a random status effect.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "mystic"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:apple",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "迅食·苹果 | Quick Apple",
+                                    "color": "#ffd166",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用所需时间大幅缩短。",
+                                        "color": "#ffd166",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Eating time is greatly reduced.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "fast"
+                                },
+                                "minecraft:consumable": {
+                                    "consume_seconds": 0.4,
+                                    "animation": "eat",
+                                    "has_consume_particles": false,
+                                    "sound": "minecraft:entity.generic.eat"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:apple",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "丰食·苹果 | Hearty Apple",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用后额外恢复饥饿值与饱和度。",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Restores additional hunger and saturation.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "hearty"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:apple",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "奇食·苹果 | Odd Apple",
+                                    "color": "#b48cff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用后随机获得一种状态效果。",
+                                        "color": "#b48cff",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Grants a random status effect.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "mystic"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:beetroot_soup",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "迅食·甜菜汤 | Quick Beetroot Soup",
+                                    "color": "#ffd166",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用所需时间大幅缩短。",
+                                        "color": "#ffd166",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Eating time is greatly reduced.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "fast"
+                                },
+                                "minecraft:consumable": {
+                                    "consume_seconds": 0.4,
+                                    "animation": "eat",
+                                    "has_consume_particles": false,
+                                    "sound": "minecraft:entity.generic.eat"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:beetroot_soup",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "丰食·甜菜汤 | Hearty Beetroot Soup",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用后额外恢复饥饿值与饱和度。",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Restores additional hunger and saturation.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "hearty"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:beetroot_soup",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "奇食·甜菜汤 | Odd Beetroot Soup",
+                                    "color": "#b48cff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用后随机获得一种状态效果。",
+                                        "color": "#b48cff",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Grants a random status effect.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "mystic"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:suspicious_stew",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "迅食·迷之炖菜 | Quick Suspicious Stew",
+                                    "color": "#ffd166",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用所需时间大幅缩短。",
+                                        "color": "#ffd166",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Eating time is greatly reduced.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "fast"
+                                },
+                                "minecraft:consumable": {
+                                    "consume_seconds": 0.4,
+                                    "animation": "eat",
+                                    "has_consume_particles": false,
+                                    "sound": "minecraft:entity.generic.eat"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:suspicious_stew",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "丰食·迷之炖菜 | Hearty Suspicious Stew",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用后额外恢复饥饿值与饱和度。",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Restores additional hunger and saturation.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "hearty"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:suspicious_stew",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "奇食·迷之炖菜 | Odd Suspicious Stew",
+                                    "color": "#b48cff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用后随机获得一种状态效果。",
+                                        "color": "#b48cff",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Grants a random status effect.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "mystic"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:honey_bottle",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "迅食·蜂蜜瓶 | Quick Honey Bottle",
+                                    "color": "#ffd166",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用所需时间大幅缩短。",
+                                        "color": "#ffd166",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Eating time is greatly reduced.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "fast"
+                                },
+                                "minecraft:consumable": {
+                                    "consume_seconds": 0.4,
+                                    "animation": "eat",
+                                    "has_consume_particles": false,
+                                    "sound": "minecraft:entity.generic.eat"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:honey_bottle",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "丰食·蜂蜜瓶 | Hearty Honey Bottle",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用后额外恢复饥饿值与饱和度。",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Restores additional hunger and saturation.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "hearty"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:honey_bottle",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "奇食·蜂蜜瓶 | Odd Honey Bottle",
+                                    "color": "#b48cff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用后随机获得一种状态效果。",
+                                        "color": "#b48cff",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Grants a random status effect.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "mystic"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:mushroom_stew",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "迅食·蘑菇煲 | Quick Mushroom Stew",
+                                    "color": "#ffd166",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用所需时间大幅缩短。",
+                                        "color": "#ffd166",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Eating time is greatly reduced.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "fast"
+                                },
+                                "minecraft:consumable": {
+                                    "consume_seconds": 0.4,
+                                    "animation": "eat",
+                                    "has_consume_particles": false,
+                                    "sound": "minecraft:entity.generic.eat"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:mushroom_stew",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "丰食·蘑菇煲 | Hearty Mushroom Stew",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用后额外恢复饥饿值与饱和度。",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Restores additional hunger and saturation.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "hearty"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:mushroom_stew",
+                    "weight": 9,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 2,
+                                "max": 4
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "奇食·蘑菇煲 | Odd Mushroom Stew",
+                                    "color": "#b48cff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "食用后随机获得一种状态效果。",
+                                        "color": "#b48cff",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Grants a random status effect.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_food": "mystic"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:empty",
+                    "weight": 7695
+                }
+            ]
+        }
+    ]
+}

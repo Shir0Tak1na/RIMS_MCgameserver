@@ -1,0 +1,22 @@
+{
+    "criteria": {
+        "x": {
+            "trigger": "minecraft:entity_hurt_player",
+            "conditions": {
+                "damage": {
+                    "type": {
+                        "tags": [
+                            {
+                                "id": "#rims:lightning_bolt",
+                                "expected": true
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "rims:killfeed/dmg_lightning_bolt"
+    }
+}

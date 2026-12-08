@@ -1,0 +1,62 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:stick",
+                    "modifier": {
+                        "type": "minecraft:set_components",
+                        "components": {
+                            "minecraft:item_model": "minecraft:oak_boat",
+                            "minecraft:item_name": {
+                                "text": "无限船 | Everboat",
+                                "bold": true,
+                                "italic": false,
+                                "color": "#c08a4a"
+                            },
+                            "minecraft:lore": [
+                                {
+                                    "text": "随叫随到的船。",
+                                    "bold": false,
+                                    "italic": false,
+                                    "color": "#c08a4a"
+                                },
+                                {
+                                    "text": "A boat always at hand.",
+                                    "bold": true,
+                                    "italic": false,
+                                    "color": "#c08a4a"
+                                },
+                                {
+                                    "text": "使用后不会被消耗。",
+                                    "bold": false,
+                                    "italic": false,
+                                    "color": "#c08a4a"
+                                },
+                                {
+                                    "text": "Not consumed when used.",
+                                    "bold": true,
+                                    "italic": false,
+                                    "color": "#c08a4a"
+                                }
+                            ],
+                            "minecraft:custom_data": {
+                                "rims_infinite": "boat"
+                            },
+                            "minecraft:consumable": {
+                                "consume_seconds": 0.05,
+                                "animation": "none",
+                                "has_consume_particles": false,
+                                "sound": "minecraft:entity.boat.paddle_land"
+                            },
+                            "minecraft:enchantment_glint_override": true
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,1758 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:netherite_boots",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "Protector",
+                                    "bold": true,
+                                    "color": "#44ff9f",
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#44ff9f",
+                                        "text": "周全防护。"
+                                    },
+                                    {
+                                        "bold": true,
+                                        "italic": false,
+                                        "color": "#44ff9f",
+                                        "text": "Get Well-Protected."
+                                    }
+                                ],
+                                "minecraft:unbreakable": {},
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        },
+                        {
+                            "type": "set_attributes",
+                            "modifiers": [
+                                {
+                                    "attribute": "minecraft:max_health",
+                                    "id": "protector_max_health",
+                                    "amount": 8,
+                                    "operation": "add_value",
+                                    "slot": "feet"
+                                },
+                                {
+                                    "attribute": "minecraft:armor",
+                                    "id": "protector_max_armor",
+                                    "amount": 2,
+                                    "operation": "add_value",
+                                    "slot": "feet"
+                                },
+                                {
+                                    "attribute": "minecraft:armor_toughness",
+                                    "id": "protector_max_armor_toughness",
+                                    "amount": 1,
+                                    "operation": "add_value",
+                                    "slot": "feet"
+                                },
+                                {
+                                    "attribute": "minecraft:water_movement_efficiency",
+                                    "id": "protector_max_water_moving",
+                                    "amount": 1,
+                                    "operation": "add_value",
+                                    "slot": "feet"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "set_enchantments",
+                            "enchantments": {
+                                "minecraft:fire_protection": 5,
+                                "minecraft:mending": 10,
+                                "minecraft:unbreaking": 10,
+                                "minecraft:feather_falling": 10,
+                                "minecraft:protection": 4,
+                                "minecraft:projectile_protection": 4,
+                                "minecraft:blast_protection": 4,
+                                "minecraft:soul_speed": 2
+                            }
+                        },
+                        {
+                            "type": "toggle_tooltips",
+                            "toggles": {
+                                "enchantments": false
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:golden_axe",
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "只用一下 | Kill At Once",
+                                    "bold": true,
+                                    "color": "#ff0000",
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "这一击，贯穿星辰。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ff5959"
+                                    },
+                                    {
+                                        "text": "One strike, through the stars.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ff5959"
+                                    },
+                                    {
+                                        "text": "只能在主手使用。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ebe111"
+                                    },
+                                    {
+                                        "text": "Main hand only.",
+                                        "bold": false,
+                                        "italic": true,
+                                        "color": "#ebe111"
+                                    },
+                                    {
+                                        "text": "只能使用一次。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ebe111"
+                                    },
+                                    {
+                                        "text": "One use only.",
+                                        "bold": false,
+                                        "italic": true,
+                                        "color": "#ebe111"
+                                    }
+                                ],
+                                "repair_cost": 99999,
+                                "minecraft:tool": {
+                                    "damage_per_block": 0,
+                                    "rules": [],
+                                    "can_destroy_blocks_in_creative": false
+                                },
+                                "minecraft:max_damage": 1,
+                                "minecraft:weapon": {
+                                    "disable_blocking_for_seconds": 10
+                                },
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        },
+                        {
+                            "type": "set_attributes",
+                            "modifiers": [
+                                {
+                                    "attribute": "minecraft:attack_damage",
+                                    "id": "kill_at_once",
+                                    "amount": 114514,
+                                    "operation": "add_multiplied_total",
+                                    "slot": "mainhand"
+                                },
+                                {
+                                    "attribute": "minecraft:movement_speed",
+                                    "id": "kill_at_once_fast",
+                                    "amount": 0.1,
+                                    "operation": "add_multiplied_base",
+                                    "slot": "mainhand"
+                                }
+                            ],
+                            "replace": false
+                        },
+                        {
+                            "type": "set_enchantments",
+                            "enchantments": {
+                                "minecraft:sharpness": 1
+                            }
+                        }
+                    ],
+                    "weight": 1
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:golden_axe",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "只用一吓 | K1ll At Once",
+                                    "bold": true,
+                                    "color": "#ff2e6a",
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "分不清?",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ff779e"
+                                    },
+                                    {
+                                        "text": "Can you tell?",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ff779e"
+                                    },
+                                    {
+                                        "text": "只能在主手使用？",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ebe111"
+                                    },
+                                    {
+                                        "text": "Main hand only?",
+                                        "bold": false,
+                                        "italic": true,
+                                        "color": "#ebe111"
+                                    },
+                                    {
+                                        "text": "只能使用一次？",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ebe111"
+                                    },
+                                    {
+                                        "text": "One use only?",
+                                        "bold": false,
+                                        "italic": true,
+                                        "color": "#ebe111"
+                                    }
+                                ],
+                                "repair_cost": 99999,
+                                "minecraft:tool": {
+                                    "damage_per_block": 0,
+                                    "rules": [],
+                                    "can_destroy_blocks_in_creative": false
+                                },
+                                "minecraft:max_damage": 1,
+                                "minecraft:weapon": {
+                                    "disable_blocking_for_seconds": 0
+                                },
+                                "minecraft:unbreakable": {},
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        },
+                        {
+                            "type": "set_attributes",
+                            "modifiers": [
+                                {
+                                    "attribute": "minecraft:attack_damage",
+                                    "id": "fake_kill_at_once",
+                                    "amount": -1,
+                                    "operation": "add_multiplied_total",
+                                    "slot": "mainhand"
+                                },
+                                {
+                                    "attribute": "minecraft:movement_speed",
+                                    "id": "fake_kill_at_once_fast",
+                                    "amount": 0.1,
+                                    "operation": "add_multiplied_base",
+                                    "slot": "mainhand"
+                                }
+                            ],
+                            "replace": false
+                        },
+                        {
+                            "type": "set_enchantments",
+                            "enchantments": {
+                                "minecraft:unbreaking": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:group",
+                    "weight": 1,
+                    "children": [
+                        {
+                            "type": "minecraft:item",
+                            "name": "minecraft:bow",
+                            "modifier": [
+                                {
+                                    "type": "minecraft:set_components",
+                                    "components": {
+                                        "minecraft:item_name": {
+                                            "text": "SSG 8000",
+                                            "bold": true,
+                                            "color": "#9fd8ff",
+                                            "italic": false
+                                        },
+                                        "minecraft:lore": [
+                                            {
+                                                "text": "高机动狙击用具.",
+                                                "bold": true,
+                                                "italic": false,
+                                                "color": "#c1e6ff"
+                                            },
+                                            {
+                                                "text": "High-mobility sniper tool.",
+                                                "bold": false,
+                                                "italic": false,
+                                                "color": "#c1e6ff"
+                                            },
+                                            {
+                                                "text": "移动过程中仍可射击。",
+                                                "bold": true,
+                                                "italic": false,
+                                                "color": "#23a84d"
+                                            },
+                                            {
+                                                "text": "Can fire while moving.",
+                                                "bold": false,
+                                                "italic": false,
+                                                "color": "#23a84d"
+                                            },
+                                            {
+                                                "text": "需要通用弹药。",
+                                                "bold": true,
+                                                "italic": false,
+                                                "color": "#ebe111"
+                                            },
+                                            {
+                                                "text": "Requires generic ammunition.",
+                                                "bold": false,
+                                                "italic": true,
+                                                "color": "#ebe111"
+                                            }
+                                        ],
+                                        "repair_cost": 99999,
+                                        "minecraft:max_damage": 15,
+                                        "minecraft:weapon": {
+                                            "disable_blocking_for_seconds": 0
+                                        },
+                                        "minecraft:unbreakable": {},
+                                        "use_effects": {
+                                            "can_sprint": true,
+                                            "speed_multiplier": 1
+                                        },
+                                        "minecraft:consumable": {
+                                            "animation": "spyglass"
+                                        },
+                                        "minecraft:enchantment_glint_override": true
+                                    }
+                                },
+                                {
+                                    "type": "set_attributes",
+                                    "modifiers": [
+                                        {
+                                            "attribute": "minecraft:movement_speed",
+                                            "id": "ssg8000_movement",
+                                            "amount": 0.8,
+                                            "operation": "add_multiplied_total",
+                                            "slot": "mainhand"
+                                        },
+                                        {
+                                            "attribute": "minecraft:air_drag_modifier",
+                                            "id": "ssg8000_air_drug_reduce",
+                                            "amount": -0.95,
+                                            "operation": "add_value",
+                                            "slot": "mainhand"
+                                        },
+                                        {
+                                            "attribute": "minecraft:jump_strength",
+                                            "id": "ssg8000_jump_boost",
+                                            "amount": 0.1,
+                                            "operation": "add_value",
+                                            "slot": "mainhand"
+                                        },
+                                        {
+                                            "attribute": "minecraft:gravity",
+                                            "id": "ssg8000_lose_gravity",
+                                            "amount": -0.05,
+                                            "operation": "add_value",
+                                            "slot": "mainhand"
+                                        }
+                                    ],
+                                    "replace": false
+                                },
+                                {
+                                    "type": "set_enchantments",
+                                    "enchantments": {
+                                        "minecraft:punch": 3
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "type": "minecraft:item",
+                            "name": "minecraft:arrow",
+                            "modifier": [
+                                {
+                                    "type": "minecraft:set_count",
+                                    "count": {
+                                        "type": "minecraft:uniform",
+                                        "min": 8,
+                                        "max": 16
+                                    }
+                                },
+                                {
+                                    "type": "minecraft:set_components",
+                                    "components": {
+                                        "minecraft:enchantment_glint_override": true
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:blaze_rod",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "回见！ | Got to Go",
+                                    "bold": true,
+                                    "color": "#ff9a3c",
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "热情欢送某人离开。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ffbd80"
+                                    },
+                                    {
+                                        "text": "A warm send-off for unwelcome guests.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ffbd80"
+                                    },
+                                    {
+                                        "text": "阻止他人靠近。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Keep them away.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "距离产生美。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ffbd80"
+                                    },
+                                    {
+                                        "text": "Distance makes the heart grow fonder.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ffbd80"
+                                    },
+                                    {
+                                        "text": "物品本身不会造成伤害。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ebe111"
+                                    },
+                                    {
+                                        "text": "The item itself deals no damage.",
+                                        "bold": false,
+                                        "italic": true,
+                                        "color": "#ebe111"
+                                    }
+                                ],
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        },
+                        {
+                            "type": "set_enchantments",
+                            "enchantments": {
+                                "minecraft:knockback": 10,
+                                "minecraft:fire_aspect": 2
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:totem_of_undying",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "时不我待 | Not Today",
+                                    "color": "#7fae5a",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "它替你死过一次。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "It has died in your place once.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "一次性物品；放在物品栏的任意位置均可生效。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ebe111"
+                                    },
+                                    {
+                                        "text": "Single use. Works from any inventory slot.",
+                                        "bold": false,
+                                        "italic": true,
+                                        "color": "#ebe111"
+                                    }
+                                ],
+                                "minecraft:item_model": "minecraft:dead_bush",
+                                "minecraft:custom_data": {
+                                    "rims_not_today": true
+                                },
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:shield",
+                    "weight": 2,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "龟壳 | Shell",
+                                    "color": "#37d0c6",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "我只是想要与世无争。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#7de0da"
+                                    },
+                                    {
+                                        "text": "I only want to be left alone.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#7de0da"
+                                    },
+                                    {
+                                        "text": "永不磨损。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Never wears out.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "举盾格挡期间无法攻击。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ebe111"
+                                    },
+                                    {
+                                        "text": "Cannot attack while blocking with the shield.",
+                                        "bold": false,
+                                        "italic": true,
+                                        "color": "#ebe111"
+                                    }
+                                ],
+                                "minecraft:unbreakable": {},
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:unbreaking": 3
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:mace",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "《天降正义》 | Skyfall",
+                                    "color": "#ffd23f",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "你有没有听说过一种从天而降的...",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ffe282"
+                                    },
+                                    {
+                                        "text": "Ever heard of a strike from the heavens...?",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ffe282"
+                                    },
+                                    {
+                                        "text": "从高处落下发动砸击；落差越大，伤害越高。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Smash damage increases with fall distance.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "命中时会击飞周围的目标。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    }
+                                ],
+                                "minecraft:enchantment_glint_override": true,
+                                "minecraft:unbreakable": {}
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:density": 5,
+                                "minecraft:wind_burst": 2,
+                                "minecraft:unbreaking": 3
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_attributes",
+                            "replace": false,
+                            "modifiers": [
+                                {
+                                    "attribute": "minecraft:jump_strength",
+                                    "id": "skyfall_jump",
+                                    "amount": 1.5,
+                                    "operation": "add_value",
+                                    "slot": "mainhand"
+                                },
+                                {
+                                    "attribute": "minecraft:movement_speed",
+                                    "id": "skyfall_speed",
+                                    "amount": 0.1,
+                                    "operation": "add_multiplied_total",
+                                    "slot": "mainhand"
+                                },
+                                {
+                                    "attribute": "minecraft:safe_fall_distance",
+                                    "id": "skyfall_fall",
+                                    "amount": 100,
+                                    "operation": "add_value",
+                                    "slot": "mainhand"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:trident",
+                    "weight": 2,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "穿心 | Piercer",
+                                    "color": "#8f6bff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "蓄力，然后贯穿目标。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Charge up, then pierce the target.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    }
+                                ],
+                                "minecraft:enchantment_glint_override": true,
+                                "minecraft:unbreakable": {}
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:loyalty": 3,
+                                "minecraft:impaling": 5,
+                                "minecraft:unbreaking": 3,
+                                "minecraft:channeling": 1
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_attributes",
+                            "modifiers": [
+                                {
+                                    "attribute": "minecraft:attack_damage",
+                                    "id": "piercer_damage",
+                                    "amount": 3,
+                                    "operation": "add_value",
+                                    "slot": "mainhand"
+                                }
+                            ],
+                            "replace": false
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_sword",
+                    "weight": 2,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "《一瞬》 | Blink",
+                                    "color": "#ffe14d",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "你无法在我的时间里移动。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ffec8b"
+                                    },
+                                    {
+                                        "text": "You cannot move inside my time.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ffec8b"
+                                    },
+                                    {
+                                        "text": "单次攻击伤害较低。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ebe111"
+                                    },
+                                    {
+                                        "text": "Low damage per hit.",
+                                        "bold": false,
+                                        "italic": true,
+                                        "color": "#ebe111"
+                                    }
+                                ],
+                                "minecraft:enchantment_glint_override": true,
+                                "minecraft:unbreakable": {}
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_attributes",
+                            "modifiers": [
+                                {
+                                    "attribute": "minecraft:attack_speed",
+                                    "id": "blink_speed",
+                                    "amount": 10,
+                                    "operation": "add_multiplied_total",
+                                    "slot": "mainhand"
+                                },
+                                {
+                                    "attribute": "minecraft:attack_damage",
+                                    "id": "blink_damage",
+                                    "amount": -3,
+                                    "operation": "add_value",
+                                    "slot": "mainhand"
+                                }
+                            ],
+                            "replace": false
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_sword",
+                    "weight": 2,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "触及 | Reach",
+                                    "color": "#c8d2dc",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "单方面制裁。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#dbe2e8"
+                                    },
+                                    {
+                                        "text": "A one-sided sanction.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#dbe2e8"
+                                    },
+                                    {
+                                        "text": "攻击距离 +2.5 格。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Attack range +2.5 blocks.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "攻速下降。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ebe111"
+                                    },
+                                    {
+                                        "text": "Reduced attack speed.",
+                                        "bold": false,
+                                        "italic": true,
+                                        "color": "#ebe111"
+                                    }
+                                ],
+                                "minecraft:enchantment_glint_override": true,
+                                "minecraft:unbreakable": {}
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_attributes",
+                            "modifiers": [
+                                {
+                                    "attribute": "minecraft:entity_interaction_range",
+                                    "id": "reach_range",
+                                    "amount": 4,
+                                    "operation": "add_value",
+                                    "slot": "mainhand"
+                                },
+                                {
+                                    "attribute": "minecraft:attack_speed",
+                                    "id": "reach_slow",
+                                    "amount": -0.2,
+                                    "operation": "add_multiplied_total",
+                                    "slot": "mainhand"
+                                }
+                            ],
+                            "replace": false
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:elytra",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "风之斗篷 | Windcloak",
+                                    "color": "#eaf6ff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "我向往自由。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#f1f9ff"
+                                    },
+                                    {
+                                        "text": "I long for freedom.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#f1f9ff"
+                                    },
+                                    {
+                                        "text": "可以在空中滑翔。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Allows you to glide through the air.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    }
+                                ],
+                                "minecraft:damage": 420,
+                                "minecraft:enchantment_glint_override": true,
+                                "minecraft:unbreakable": {}
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:golden_boots",
+                    "weight": 2,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "弹簧靴 | Bounce",
+                                    "color": "#8eff6b",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "我是不是在哪里见过？",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#b6ff9f"
+                                    },
+                                    {
+                                        "text": "Haven’t we met somewhere?",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#b6ff9f"
+                                    },
+                                    {
+                                        "text": "安全坠落距离 +100 格。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Safe fall distance increased by 100 blocks.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "跳跃能力与移动速度提升。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Increased jump strength and movement speed.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    }
+                                ],
+                                "minecraft:enchantment_glint_override": true,
+                                "minecraft:unbreakable": {}
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_attributes",
+                            "modifiers": [
+                                {
+                                    "attribute": "minecraft:safe_fall_distance",
+                                    "id": "bounce_fall",
+                                    "amount": 100,
+                                    "operation": "add_value",
+                                    "slot": "feet"
+                                },
+                                {
+                                    "attribute": "minecraft:jump_strength",
+                                    "id": "bounce_jump",
+                                    "amount": 1.5,
+                                    "operation": "add_multiplied_total",
+                                    "slot": "feet"
+                                },
+                                {
+                                    "attribute": "minecraft:movement_speed",
+                                    "id": "bounce_speed",
+                                    "amount": 0.12,
+                                    "operation": "add_multiplied_total",
+                                    "slot": "feet"
+                                }
+                            ],
+                            "replace": false
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:leather_chestplate",
+                    "weight": 2,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "防弹衣 | Kevlar",
+                                    "color": "#8fa8b8",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "它其实不防弹，只防被推。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#b6c6d1"
+                                    },
+                                    {
+                                        "text": "It does not stop bullets; it stops the shove.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#b6c6d1"
+                                    },
+                                    {
+                                        "text": "大幅提高击退抗性。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Greatly increased knockback resistance.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "护甲值仅相当于皮革装备。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ebe111"
+                                    },
+                                    {
+                                        "text": "Armor value is comparable to leather armor.",
+                                        "bold": false,
+                                        "italic": true,
+                                        "color": "#ebe111"
+                                    }
+                                ],
+                                "minecraft:enchantment_glint_override": true,
+                                "minecraft:unbreakable": {}
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_attributes",
+                            "modifiers": [
+                                {
+                                    "attribute": "minecraft:knockback_resistance",
+                                    "id": "kevlar_kb",
+                                    "amount": 0.5,
+                                    "operation": "add_value",
+                                    "slot": "chest"
+                                }
+                            ],
+                            "replace": false
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:projectile_protection": 10,
+                                "minecraft:unbreaking": 3
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_chestplate",
+                    "weight": 2,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "荆棘之心 | Thorns",
+                                    "color": "#d24a5a",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "碰我的人都会后悔。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#e28994"
+                                    },
+                                    {
+                                        "text": "Anyone who touches me will regret it.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#e28994"
+                                    },
+                                    {
+                                        "text": "近战攻击者会被反伤。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Melee attackers take damage back.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    }
+                                ],
+                                "minecraft:enchantment_glint_override": true,
+                                "minecraft:unbreakable": {}
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:thorns": 10
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_chestplate",
+                    "weight": 2,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "铁壁 | Bulwark",
+                                    "color": "#9aa7bd",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "风雨不动安如山。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#bdc6d4"
+                                    },
+                                    {
+                                        "text": "Unshaken by storm and rain.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#bdc6d4"
+                                    },
+                                    {
+                                        "text": "完全免疫击退。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Immune to knockback.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "不提供摔落或爆炸防护。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ebe111"
+                                    },
+                                    {
+                                        "text": "Provides no protection against falls or explosions.",
+                                        "bold": false,
+                                        "italic": true,
+                                        "color": "#ebe111"
+                                    }
+                                ],
+                                "minecraft:enchantment_glint_override": true,
+                                "minecraft:unbreakable": {}
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_attributes",
+                            "modifiers": [
+                                {
+                                    "attribute": "minecraft:armor",
+                                    "id": "bulwark_armor",
+                                    "amount": 6,
+                                    "operation": "add_value",
+                                    "slot": "chest"
+                                },
+                                {
+                                    "attribute": "minecraft:armor_toughness",
+                                    "id": "bulwark_tough",
+                                    "amount": 3,
+                                    "operation": "add_value",
+                                    "slot": "chest"
+                                },
+                                {
+                                    "attribute": "minecraft:knockback_resistance",
+                                    "id": "bulwark_kb",
+                                    "amount": 0.3,
+                                    "operation": "add_value",
+                                    "slot": "chest"
+                                }
+                            ],
+                            "replace": false
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:leather_chestplate",
+                    "weight": 2,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "巨人 | Titan",
+                                    "color": "#c0895a",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "那一天，人们回想起了被XX支配的恐惧。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#d6b294"
+                                    },
+                                    {
+                                        "text": "That day, they remembered the fear of being ruled by XX.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#d6b294"
+                                    },
+                                    {
+                                        "text": "体型 +0.4，攻击距离更远。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Scale +0.4; increased reach.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "生命 +10。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Max health +10.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "体型增大，也更容易受到攻击。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ebe111"
+                                    },
+                                    {
+                                        "text": "Larger size, easier to hit.",
+                                        "bold": false,
+                                        "italic": true,
+                                        "color": "#ebe111"
+                                    }
+                                ],
+                                "minecraft:enchantment_glint_override": true,
+                                "minecraft:unbreakable": {}
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_attributes",
+                            "modifiers": [
+                                {
+                                    "attribute": "minecraft:scale",
+                                    "id": "titan_scale",
+                                    "amount": 0.4,
+                                    "operation": "add_value",
+                                    "slot": "chest"
+                                },
+                                {
+                                    "attribute": "minecraft:max_health",
+                                    "id": "titan_hp",
+                                    "amount": 10,
+                                    "operation": "add_value",
+                                    "slot": "chest"
+                                },
+                                {
+                                    "attribute": "minecraft:attack_knockback",
+                                    "id": "titan_kb",
+                                    "amount": 0.5,
+                                    "operation": "add_value",
+                                    "slot": "chest"
+                                }
+                            ],
+                            "replace": false
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:chainmail_boots",
+                    "weight": 2,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "影步 | Shadowstep",
+                                    "color": "#a08cff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "如影随形。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#c1b4ff"
+                                    },
+                                    {
+                                        "text": "Ever at your heels, like a shadow.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#c1b4ff"
+                                    },
+                                    {
+                                        "text": "无需跳跃即可跨上一格高的台阶。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Step up one full block without jumping.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "移动速度 ×1.2。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Movement speed +20%.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    }
+                                ],
+                                "minecraft:enchantment_glint_override": true,
+                                "minecraft:unbreakable": {}
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_attributes",
+                            "modifiers": [
+                                {
+                                    "attribute": "minecraft:step_height",
+                                    "id": "shadow_step",
+                                    "amount": 1.5,
+                                    "operation": "add_value",
+                                    "slot": "feet"
+                                },
+                                {
+                                    "attribute": "minecraft:movement_speed",
+                                    "id": "shadow_speed",
+                                    "amount": 0.2,
+                                    "operation": "add_multiplied_total",
+                                    "slot": "feet"
+                                }
+                            ],
+                            "replace": false
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_pickaxe",
+                    "weight": 2,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "撬棍 | Crowbar",
+                                    "color": "#e0c85a",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "破拆违章建筑。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ebdb94"
+                                    },
+                                    {
+                                        "text": "For demolishing unauthorized structures.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ebdb94"
+                                    },
+                                    {
+                                        "text": "可以快速挖掘各类方块。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Breaks all blocks quickly.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "不提供额外近战伤害。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ebe111"
+                                    },
+                                    {
+                                        "text": "Provides no bonus melee damage.",
+                                        "bold": false,
+                                        "italic": true,
+                                        "color": "#ebe111"
+                                    }
+                                ],
+                                "minecraft:unbreakable": {},
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:efficiency": 5
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_attributes",
+                            "modifiers": [
+                                {
+                                    "attribute": "minecraft:block_break_speed",
+                                    "id": "rims:crowbar_break_speed",
+                                    "amount": 10,
+                                    "operation": "add_multiplied_base",
+                                    "slot": "mainhand",
+                                    "replace": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_helmet",
+                    "weight": 2,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "夜枭 | Owl",
+                                    "color": "#6f8cff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "天上天下，唯我独尊。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#a1b4ff"
+                                    },
+                                    {
+                                        "text": "Above heaven and below, I alone am honored.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#a1b4ff"
+                                    },
+                                    {
+                                        "text": "水下呼吸时间大幅延长。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Greatly extends underwater breathing time.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "在水中移动速度更快。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Move faster while in water.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "在陆地上几乎不提供额外效果。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ebe111"
+                                    },
+                                    {
+                                        "text": "Provides little benefit on land.",
+                                        "bold": false,
+                                        "italic": true,
+                                        "color": "#ebe111"
+                                    }
+                                ],
+                                "minecraft:enchantment_glint_override": true,
+                                "minecraft:unbreakable": {}
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_attributes",
+                            "modifiers": [
+                                {
+                                    "attribute": "minecraft:oxygen_bonus",
+                                    "id": "owl_oxygen",
+                                    "amount": 200,
+                                    "operation": "add_value",
+                                    "slot": "head"
+                                },
+                                {
+                                    "attribute": "minecraft:water_movement_efficiency",
+                                    "id": "owl_water",
+                                    "amount": 0.5,
+                                    "operation": "add_value",
+                                    "slot": "head"
+                                }
+                            ],
+                            "replace": false
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:respiration": 3,
+                                "minecraft:aqua_affinity": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_boots",
+                    "weight": 2,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "水上漂 | Waterstrider",
+                                    "color": "#4fc3f7",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "在液体表面行动更加自如。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Move freely across liquid surfaces.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "脚下的水面会结冰。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Freezes the water beneath your feet.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "在陆地上不提供额外效果。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ebe111"
+                                    },
+                                    {
+                                        "text": "Provides no additional effect on land.",
+                                        "bold": false,
+                                        "italic": true,
+                                        "color": "#ebe111"
+                                    }
+                                ],
+                                "minecraft:enchantment_glint_override": true,
+                                "minecraft:unbreakable": {}
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:depth_strider": 3,
+                                "minecraft:frost_walker": 2,
+                                "minecraft:feather_falling": 4
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:leather_boots",
+                    "weight": 2,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "侏儒 | Gnome",
+                                    "bold": true,
+                                    "color": "#7fc45a",
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "小有小的好。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#acd994"
+                                    },
+                                    {
+                                        "text": "There are perks to being small.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#acd994"
+                                    },
+                                    {
+                                        "text": "体型 −0.25，更难被击中。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Scale −0.35; harder to hit.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "攻击距离缩短。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ebe111"
+                                    },
+                                    {
+                                        "text": "Reduced reach; keep your distance.",
+                                        "bold": false,
+                                        "italic": true,
+                                        "color": "#ebe111"
+                                    },
+                                    {
+                                        "text": "给我电死他！",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#acd994"
+                                    },
+                                    {
+                                        "text": "Give him a shock!",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#acd994"
+                                    }
+                                ],
+                                "minecraft:enchantment_glint_override": true,
+                                "minecraft:unbreakable": {}
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_attributes",
+                            "replace": false,
+                            "modifiers": [
+                                {
+                                    "attribute": "minecraft:scale",
+                                    "id": "gnome_scale",
+                                    "amount": -0.25,
+                                    "operation": "add_value",
+                                    "slot": "feet"
+                                },
+                                {
+                                    "attribute": "minecraft:movement_speed",
+                                    "id": "gnome_speed",
+                                    "amount": 0.05,
+                                    "operation": "add_multiplied_total",
+                                    "slot": "feet"
+                                },
+                                {
+                                    "attribute": "minecraft:safe_fall_distance",
+                                    "id": "gnome_fall",
+                                    "amount": 10,
+                                    "operation": "add_value",
+                                    "slot": "feet"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:loot_table",
+                    "value": "opencase:artifact/c4",
+                    "weight": 1
+                }
+            ]
+        }
+    ]
+}

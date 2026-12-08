@@ -1,0 +1,58 @@
+{
+    "description": {"translate": "enchantment.rims.exporrows","fallback":"Explosive Arrows"},
+    "anvil_cost": 20,
+    "max_cost": {"base": 40,"per_level_above_first": 8},
+    "min_cost": {"base": 50,"per_level_above_first": 12},
+    "max_level": 5,
+    "slots": ["mainhand"],
+    "weight": 1,
+    "supported_items": ["bow","crossbow"],
+    "primary_items": [],
+    "exclusive_set": ["flame","infinity"],
+    "effects": {
+        "hit_block": [
+            {
+                "effect": {
+                    "type": "minecraft:explode",
+                    "radius":{"type": "minecraft:linear","base": 5.0,"per_level_above_first": 1.0},
+                    "sound": "entity.generic.explode",
+                    "damage_type": "minecraft:player_explosion",
+                    "block_interaction": "trigger",
+                    "large_particle": {
+                        "type": "minecraft:explosion"
+                    },
+                    "small_particle": {
+                        "type": "minecraft:explosion_emitter"
+                    },
+                    "attribute_to_user": true,
+                    "knockback_multiplier": {"type": "minecraft:linear","base": 4.0,"per_level_above_first": 1.5},
+                    "offset": [0.0,0.5,0.0],
+                    "immune_blocks": ["minecraft:bedrock","minecraft:barrier","minecraft:end_portal_frame","minecraft:end_portal","minecraft:dirt","minecraft:stone","minecraft:andesite","minecraft:diorite","minecraft:granite","minecraft:grass_block","minecraft:mycelium","minecraft:snow_block","minecraft:snow","minecraft:ice","minecraft:packed_ice","minecraft:frosted_ice","minecraft:blue_ice","minecraft:command_block","minecraft:repeating_command_block","minecraft:chain_command_block","minecraft:structure_block","minecraft:jigsaw","minecraft:barrier","minecraft:deepslate"]
+                }
+            }
+        ],
+        "post_attack": [
+            {
+                "enchanted": "attacker",
+                "affected": "victim",
+                "effect": {
+                    "type": "minecraft:explode",
+                    "radius": {"type": "minecraft:linear","base": 1.0,"per_level_above_first": 1.0},
+                    "sound": "entity.generic.explode",
+                    "damage_type": "minecraft:player_explosion",
+                    "block_interaction": "mob",
+                    "large_particle": {
+                        "type": "minecraft:explosion"
+                    },
+                    "small_particle": {
+                        "type": "minecraft:explosion_emitter"
+                    },
+                    "attribute_to_user": false,
+                    "knockback_multiplier": {"type": "minecraft:linear","base": 4.0,"per_level_above_first": 1.0},
+                    "offset": [0.0,0.5,0.0]
+
+                }
+            }
+        ]
+    }
+}

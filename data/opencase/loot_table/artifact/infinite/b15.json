@@ -1,0 +1,56 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:cobblestone_stairs",
+                    "modifier": {
+                        "type": "minecraft:set_components",
+                        "components": {
+                            "minecraft:item_name": {
+                                "text": "无限石楼梯 | Evercobble Stairs",
+                                "bold": true,
+                                "italic": false,
+                                "color": "#9a9a9a"
+                            },
+                            "minecraft:lore": [
+                                {
+                                    "text": "石阶通天。",
+                                    "bold": false,
+                                    "italic": false,
+                                    "color": "#9a9a9a"
+                                },
+                                {
+                                    "text": "Stone stairs to the sky.",
+                                    "bold": true,
+                                    "italic": false,
+                                    "color": "#9a9a9a"
+                                },
+                                {
+                                    "text": "放置后不会被消耗。",
+                                    "bold": false,
+                                    "italic": false,
+                                    "color": "#9a9a9a"
+                                },
+                                {
+                                    "text": "Not consumed when placed.",
+                                    "bold": true,
+                                    "italic": false,
+                                    "color": "#9a9a9a"
+                                }
+                            ],
+                            "minecraft:custom_data": {
+                                "rims_infinite": "block",
+                                "rims_code": 15
+                            },
+                            "minecraft:enchantment_glint_override": true
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

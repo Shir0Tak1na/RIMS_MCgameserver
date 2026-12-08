@@ -1,0 +1,54 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:yellow_shulker_box",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "阿拉丁神灯",
+                                    "color": "#ffd700",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "放置在地面上即可开启，并转化为你所缺少的物品。",
+                                        "color": "#ffd700",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Place it on the ground to open; it becomes something you lack.",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:container_loot": {
+                                    "loot_table": "opencase:artifact/lamp"
+                                },
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:loot_table",
+                    "value": "opencase:artifact/ingot_sword",
+                    "weight": 1
+                },
+                {
+                    "type": "minecraft:loot_table",
+                    "value": "opencase:artifact/infinite",
+                    "weight": 1
+                }
+            ]
+        }
+    ]
+}

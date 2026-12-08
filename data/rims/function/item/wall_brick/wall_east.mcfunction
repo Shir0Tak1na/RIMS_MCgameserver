@@ -1,0 +1,21 @@
+# 筑墙砖：东（+X）方向 5 宽 × 4 高，逐格放置并跳过 bedrock
+execute at @s align xyz unless block ~2 ~-1 ~-2 minecraft:bedrock run setblock ~2 ~-1 ~-2 minecraft:end_stone
+execute at @s align xyz unless block ~2 ~-1 ~-1 minecraft:bedrock run setblock ~2 ~-1 ~-1 minecraft:end_stone
+execute at @s align xyz unless block ~2 ~-1 ~ minecraft:bedrock run setblock ~2 ~-1 ~ minecraft:end_stone
+execute at @s align xyz unless block ~2 ~-1 ~1 minecraft:bedrock run setblock ~2 ~-1 ~1 minecraft:end_stone
+execute at @s align xyz unless block ~2 ~-1 ~2 minecraft:bedrock run setblock ~2 ~-1 ~2 minecraft:end_stone
+execute at @s align xyz unless block ~2 ~ ~-2 minecraft:bedrock run setblock ~2 ~ ~-2 minecraft:end_stone
+execute at @s align xyz unless block ~2 ~ ~-1 minecraft:bedrock run setblock ~2 ~ ~-1 minecraft:end_stone
+execute at @s align xyz unless block ~2 ~ ~ minecraft:bedrock run setblock ~2 ~ ~ minecraft:end_stone
+execute at @s align xyz unless block ~2 ~ ~1 minecraft:bedrock run setblock ~2 ~ ~1 minecraft:end_stone
+execute at @s align xyz unless block ~2 ~ ~2 minecraft:bedrock run setblock ~2 ~ ~2 minecraft:end_stone
+execute at @s align xyz unless block ~2 ~1 ~-2 minecraft:bedrock run setblock ~2 ~1 ~-2 minecraft:end_stone
+execute at @s align xyz unless block ~2 ~1 ~-1 minecraft:bedrock run setblock ~2 ~1 ~-1 minecraft:end_stone
+execute at @s align xyz unless block ~2 ~1 ~ minecraft:bedrock run setblock ~2 ~1 ~ minecraft:end_stone
+execute at @s align xyz unless block ~2 ~1 ~1 minecraft:bedrock run setblock ~2 ~1 ~1 minecraft:end_stone
+execute at @s align xyz unless block ~2 ~1 ~2 minecraft:bedrock run setblock ~2 ~1 ~2 minecraft:end_stone
+execute at @s align xyz unless block ~2 ~2 ~-2 minecraft:bedrock run setblock ~2 ~2 ~-2 minecraft:end_stone
+execute at @s align xyz unless block ~2 ~2 ~-1 minecraft:bedrock run setblock ~2 ~2 ~-1 minecraft:end_stone
+execute at @s align xyz unless block ~2 ~2 ~ minecraft:bedrock run setblock ~2 ~2 ~ minecraft:end_stone
+execute at @s align xyz unless block ~2 ~2 ~1 minecraft:bedrock run setblock ~2 ~2 ~1 minecraft:end_stone
+execute at @s align xyz unless block ~2 ~2 ~2 minecraft:bedrock run setblock ~2 ~2 ~2 minecraft:end_stone

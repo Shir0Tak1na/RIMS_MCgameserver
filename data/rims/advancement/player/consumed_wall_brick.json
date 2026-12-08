@@ -1,0 +1,19 @@
+{
+    "criteria": {
+        "consumed_item": {
+            "trigger": "minecraft:consume_item",
+            "conditions": {
+                "item": {
+                    "predicates": {
+                        "minecraft:custom_data": {
+                            "consume_trigger_wall_brick": true
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "rims:item/wall_brick/player/trigger/consumed"
+    }
+}

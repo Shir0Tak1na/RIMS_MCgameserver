@@ -1,0 +1,730 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效 | Blend ×1",
+                                    "color": "#b48cff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Speed",
+                                        "color": "#b48cff",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Speed",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:speed",
+                                            "duration": 400,
+                                            "amplifier": 0
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效 | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Speed",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Speed",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:speed",
+                                            "duration": 400,
+                                            "amplifier": 0
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效 | Blend ×1",
+                                    "color": "#b48cff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Strength",
+                                        "color": "#b48cff",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Strength",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:strength",
+                                            "duration": 400,
+                                            "amplifier": 0
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效 | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Strength",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Strength",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:strength",
+                                            "duration": 400,
+                                            "amplifier": 0
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效 | Blend ×1",
+                                    "color": "#b48cff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Resistance",
+                                        "color": "#b48cff",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Resistance",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:resistance",
+                                            "duration": 400,
+                                            "amplifier": 0
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效 | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Resistance",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Resistance",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:resistance",
+                                            "duration": 400,
+                                            "amplifier": 0
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效 | Blend ×1",
+                                    "color": "#b48cff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Regeneration",
+                                        "color": "#b48cff",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Regeneration",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:regeneration",
+                                            "duration": 400,
+                                            "amplifier": 0
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效 | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Regeneration",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Regeneration",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:regeneration",
+                                            "duration": 400,
+                                            "amplifier": 0
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效 | Blend ×1",
+                                    "color": "#b48cff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Fire Resistance",
+                                        "color": "#b48cff",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Fire Resistance",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:fire_resistance",
+                                            "duration": 400,
+                                            "amplifier": 0
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效 | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Fire Resistance",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Fire Resistance",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:fire_resistance",
+                                            "duration": 400,
+                                            "amplifier": 0
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效 | Blend ×1",
+                                    "color": "#b48cff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Absorption",
+                                        "color": "#b48cff",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Absorption",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:absorption",
+                                            "duration": 400,
+                                            "amplifier": 0
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效 | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Absorption",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Absorption",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:absorption",
+                                            "duration": 400,
+                                            "amplifier": 0
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效 | Blend ×1",
+                                    "color": "#b48cff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Jump Boost",
+                                        "color": "#b48cff",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Jump Boost",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:jump_boost",
+                                            "duration": 400,
+                                            "amplifier": 0
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效 | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Jump Boost",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Jump Boost",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:jump_boost",
+                                            "duration": 400,
+                                            "amplifier": 0
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效 | Blend ×1",
+                                    "color": "#b48cff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Night Vision",
+                                        "color": "#b48cff",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Night Vision",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:night_vision",
+                                            "duration": 400,
+                                            "amplifier": 0
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效 | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Night Vision",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Night Vision",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:night_vision",
+                                            "duration": 400,
+                                            "amplifier": 0
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

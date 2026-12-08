@@ -1,0 +1,19 @@
+{
+    "criteria": {
+        "consumed_item": {
+            "trigger": "minecraft:consume_item",
+            "conditions": {
+                "item": {
+                    "predicates": {
+                        "minecraft:custom_data": {
+                            "consume_trigger_fire_charge": true
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "rims:player/consumed_item"
+    }
+}

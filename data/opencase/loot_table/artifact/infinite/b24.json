@@ -1,0 +1,56 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:magma_block",
+                    "modifier": {
+                        "type": "minecraft:set_components",
+                        "components": {
+                            "minecraft:item_name": {
+                                "text": "无限岩浆块 | Evermagma",
+                                "bold": true,
+                                "italic": false,
+                                "color": "#ff8a1a"
+                            },
+                            "minecraft:lore": [
+                                {
+                                    "text": "永远滚烫。",
+                                    "bold": false,
+                                    "italic": false,
+                                    "color": "#ff8a1a"
+                                },
+                                {
+                                    "text": "Forever molten.",
+                                    "bold": true,
+                                    "italic": false,
+                                    "color": "#ff8a1a"
+                                },
+                                {
+                                    "text": "放置后不会被消耗。",
+                                    "bold": false,
+                                    "italic": false,
+                                    "color": "#ff8a1a"
+                                },
+                                {
+                                    "text": "Not consumed when placed.",
+                                    "bold": true,
+                                    "italic": false,
+                                    "color": "#ff8a1a"
+                                }
+                            ],
+                            "minecraft:custom_data": {
+                                "rims_infinite": "block",
+                                "rims_code": 24
+                            },
+                            "minecraft:enchantment_glint_override": true
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

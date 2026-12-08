@@ -1,0 +1,302 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:wooden_sword",
+                    "weight": 4,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "铜锭刀 | Copperedge",
+                                    "bold": true,
+                                    "italic": false,
+                                    "color": "#c77d4a"
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "零钱磨成刃。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#c77d4a"
+                                    },
+                                    {
+                                        "text": "Spare change, sharpened.",
+                                        "bold": true,
+                                        "italic": false,
+                                        "color": "#c77d4a"
+                                    },
+                                    {
+                                        "text": "每携带 1 个铜锭，攻击伤害 +0.1；最终攻击力上限为 20。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#c77d4a"
+                                    },
+                                    {
+                                        "text": "Each copper ingot carried grants +0.1 attack damage;",
+                                        "bold": true,
+                                        "italic": false,
+                                        "color": "#c77d4a"
+                                    },
+                                    {
+                                        "text": "final attack damage is capped at 20.",
+                                        "bold": true,
+                                        "italic": false,
+                                        "color": "#c77d4a"
+                                    },
+                                    {
+                                        "text": "无法破坏。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#c77d4a"
+                                    },
+                                    {
+                                        "text": "Unbreakable.",
+                                        "bold": true,
+                                        "italic": false,
+                                        "color": "#c77d4a"
+                                    }
+                                ],
+                                "minecraft:unbreakable": {},
+                                "minecraft:custom_data": {
+                                    "rims_ingot_sword": "copper"
+                                },
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:unbreaking": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:wooden_sword",
+                    "weight": 3,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "铁锭刀 | Ironedge",
+                                    "bold": true,
+                                    "italic": false,
+                                    "color": "#d8d8d8"
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "带得越多，砍得越狠。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#d8d8d8"
+                                    },
+                                    {
+                                        "text": "The more you carry, the harder it hits.",
+                                        "bold": true,
+                                        "italic": false,
+                                        "color": "#d8d8d8"
+                                    },
+                                    {
+                                        "text": "每携带 1 个铁锭，攻击伤害 +0.2；最终攻击力上限为 20。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#d8d8d8"
+                                    },
+                                    {
+                                        "text": "Each iron ingot carried grants +0.2 attack damage;",
+                                        "bold": true,
+                                        "italic": false,
+                                        "color": "#d8d8d8"
+                                    },
+                                    {
+                                        "text": "final attack damage is capped at 20.",
+                                        "bold": true,
+                                        "italic": false,
+                                        "color": "#d8d8d8"
+                                    },
+                                    {
+                                        "text": "无法破坏。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#d8d8d8"
+                                    },
+                                    {
+                                        "text": "Unbreakable.",
+                                        "bold": true,
+                                        "italic": false,
+                                        "color": "#d8d8d8"
+                                    }
+                                ],
+                                "minecraft:unbreakable": {},
+                                "minecraft:custom_data": {
+                                    "rims_ingot_sword": "iron"
+                                },
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:unbreaking": 2
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:wooden_sword",
+                    "weight": 2,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "金锭刀 | Goldedge",
+                                    "bold": true,
+                                    "italic": false,
+                                    "color": "#ffd700"
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "财富就是力量。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ffd700"
+                                    },
+                                    {
+                                        "text": "Wealth is power.",
+                                        "bold": true,
+                                        "italic": false,
+                                        "color": "#ffd700"
+                                    },
+                                    {
+                                        "text": "每携带 1 个金锭，攻击伤害 +0.3；最终攻击力上限为 20。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ffd700"
+                                    },
+                                    {
+                                        "text": "Each gold ingot carried grants +0.3 attack damage;",
+                                        "bold": true,
+                                        "italic": false,
+                                        "color": "#ffd700"
+                                    },
+                                    {
+                                        "text": "final attack damage is capped at 20.",
+                                        "bold": true,
+                                        "italic": false,
+                                        "color": "#ffd700"
+                                    },
+                                    {
+                                        "text": "无法破坏。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ffd700"
+                                    },
+                                    {
+                                        "text": "Unbreakable.",
+                                        "bold": true,
+                                        "italic": false,
+                                        "color": "#ffd700"
+                                    }
+                                ],
+                                "minecraft:unbreakable": {},
+                                "minecraft:custom_data": {
+                                    "rims_ingot_sword": "gold"
+                                },
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:unbreaking": 3
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:wooden_sword",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "钻石锭刀 | Diamondedge",
+                                    "bold": true,
+                                    "italic": false,
+                                    "color": "#4aedd9"
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "越富有，越锋利。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#4aedd9"
+                                    },
+                                    {
+                                        "text": "The richer you are, the keener it gets.",
+                                        "bold": true,
+                                        "italic": false,
+                                        "color": "#4aedd9"
+                                    },
+                                    {
+                                        "text": "每携带 1 个钻石，攻击伤害 +0.4；最终攻击力上限为 20。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#4aedd9"
+                                    },
+                                    {
+                                        "text": "Each diamond carried grants +0.4 attack damage;",
+                                        "bold": true,
+                                        "italic": false,
+                                        "color": "#4aedd9"
+                                    },
+                                    {
+                                        "text": "final attack damage is capped at 20.",
+                                        "bold": true,
+                                        "italic": false,
+                                        "color": "#4aedd9"
+                                    },
+                                    {
+                                        "text": "无法破坏。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#4aedd9"
+                                    },
+                                    {
+                                        "text": "Unbreakable.",
+                                        "bold": true,
+                                        "italic": false,
+                                        "color": "#4aedd9"
+                                    }
+                                ],
+                                "minecraft:unbreakable": {},
+                                "minecraft:custom_data": {
+                                    "rims_ingot_sword": "diamond"
+                                },
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:unbreaking": 4
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

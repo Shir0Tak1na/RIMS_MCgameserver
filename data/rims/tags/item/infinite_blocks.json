@@ -1,0 +1,31 @@
+{
+    "values": [
+        "minecraft:cobblestone",
+        "minecraft:oak_planks",
+        "minecraft:glass",
+        "minecraft:dirt",
+        "minecraft:sand",
+        "minecraft:oak_log",
+        "minecraft:white_wool",
+        "minecraft:torch",
+        "minecraft:crafting_table",
+        "minecraft:anvil",
+        "minecraft:end_stone",
+        "minecraft:enchanting_table",
+        "minecraft:crying_obsidian",
+        "minecraft:oak_stairs",
+        "minecraft:cobblestone_stairs",
+        "minecraft:oak_slab",
+        "minecraft:cobblestone_slab",
+        "minecraft:oak_fence",
+        "minecraft:cobblestone_wall",
+        "minecraft:oak_door",
+        "minecraft:oak_trapdoor",
+        "minecraft:redstone_block",
+        "minecraft:soul_sand",
+        "minecraft:magma_block",
+        "minecraft:gravel",
+        "minecraft:white_concrete_powder",
+        "minecraft:tnt"
+    ]
+}

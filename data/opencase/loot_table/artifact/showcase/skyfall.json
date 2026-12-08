@@ -1,0 +1,113 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:mace",
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "《天降正义》 | Skyfall",
+                                    "color": "#ffd23f",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "你有没有听说过一种从天而降的...",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ffe282"
+                                    },
+                                    {
+                                        "text": "Ever heard of a strike from the heavens...?",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ffe282"
+                                    },
+                                    {
+                                        "text": "从高处落下发动砸击；落差越大，伤害越高。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Smash damage increases with fall distance.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "命中时会击飞周围的目标。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Sends nearby enemies flying.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "必须先爬到高处。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ebe111"
+                                    },
+                                    {
+                                        "text": "You must climb up first.",
+                                        "bold": false,
+                                        "italic": true,
+                                        "color": "#ebe111"
+                                    }
+                                ],
+                                "minecraft:unbreakable": {}
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:density": 5,
+                                "minecraft:wind_burst": 2,
+                                "minecraft:unbreaking": 3
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_attributes",
+                            "replace": false,
+                            "modifiers": [
+                                {
+                                    "attribute": "minecraft:jump_strength",
+                                    "id": "skyfall_jump",
+                                    "amount": 1.5,
+                                    "operation": "add_value",
+                                    "slot": "mainhand"
+                                },
+                                {
+                                    "attribute": "minecraft:movement_speed",
+                                    "id": "skyfall_speed",
+                                    "amount": 0.1,
+                                    "operation": "add_multiplied_total",
+                                    "slot": "mainhand"
+                                },
+                                {
+                                    "attribute": "minecraft:safe_fall_distance",
+                                    "id": "skyfall_fall",
+                                    "amount": 100,
+                                    "operation": "add_value",
+                                    "slot": "mainhand"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

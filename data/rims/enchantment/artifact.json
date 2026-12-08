@@ -1,0 +1,24 @@
+{
+    "anvil_cost": 0,
+    "description": {
+        "text": "神器 | Artifact",
+        "color": "#ffd700",
+        "bold": true,
+        "italic": false
+    },
+    "effects": {},
+    "max_cost": {
+        "base": 0,
+        "per_level_above_first": 0
+    },
+    "max_level": 1,
+    "min_cost": {
+        "base": 0,
+        "per_level_above_first": 0
+    },
+    "slots": [
+        "any"
+    ],
+    "supported_items": "#rims:artifacts",
+    "weight": 1
+}

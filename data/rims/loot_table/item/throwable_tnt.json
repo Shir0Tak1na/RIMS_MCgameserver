@@ -1,0 +1,59 @@
+{
+    "type": "minecraft:command",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:tnt_minecart",
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "custom_data": {
+                                    "custom_item": true,
+                                    "consume_trigger_throwable_tnt": true,
+                                    "id": "rims:throwable_tnt"
+                                },
+                                "consumable": {
+                                    "animation": "none",
+                                    "consume_seconds": 0.05,
+                                    "has_consume_particles": false,
+                                    "sound": "minecraft:entity.tnt.primed"
+                                },
+                                "use_cooldown": {
+                                    "seconds": 0.8,
+                                    "cooldown_group": "rims:throwable_tnt"
+                                },
+                                "enchantment_glint_override": true,
+                                "minecraft:item_name": {
+                                    "text": "可投掷 TNT | Throwable TNT",
+                                    "color": "#ff5a3c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "使用：沿视线扔出一枚点燃的 TNT，引信约 2 秒。",
+                                        "color": "#ff5a3c",
+                                        "italic": false,
+                                        "bold": false
+                                    },
+                                    {
+                                        "text": "Use: hurl a lit TNT along your line of sight, about a 2 second fuse.",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:enchantments": {
+                                    "minecraft:unbreaking": 1
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

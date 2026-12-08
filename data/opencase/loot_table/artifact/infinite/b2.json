@@ -1,0 +1,56 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:oak_planks",
+                    "modifier": {
+                        "type": "minecraft:set_components",
+                        "components": {
+                            "minecraft:item_name": {
+                                "text": "无限橡木木板 | Everplanks",
+                                "bold": true,
+                                "italic": false,
+                                "color": "#c08a4a"
+                            },
+                            "minecraft:lore": [
+                                {
+                                    "text": "木板堆成山。",
+                                    "bold": false,
+                                    "italic": false,
+                                    "color": "#c08a4a"
+                                },
+                                {
+                                    "text": "Planks as far as the eye can see.",
+                                    "bold": true,
+                                    "italic": false,
+                                    "color": "#c08a4a"
+                                },
+                                {
+                                    "text": "放置后不会被消耗。",
+                                    "bold": false,
+                                    "italic": false,
+                                    "color": "#c08a4a"
+                                },
+                                {
+                                    "text": "Not consumed when placed.",
+                                    "bold": true,
+                                    "italic": false,
+                                    "color": "#c08a4a"
+                                }
+                            ],
+                            "minecraft:custom_data": {
+                                "rims_infinite": "block",
+                                "rims_code": 2
+                            },
+                            "minecraft:enchantment_glint_override": true
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}
