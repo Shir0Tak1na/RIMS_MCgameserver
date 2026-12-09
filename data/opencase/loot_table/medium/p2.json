@@ -294,7 +294,7 @@
                 },
                 {
                     "type": "minecraft:group",
-                    "weight": 416,
+                    "weight": 582,
                     "children": [
                         {
                             "type": "minecraft:item",
@@ -338,7 +338,7 @@
                 },
                 {
                     "type": "minecraft:group",
-                    "weight": 320,
+                    "weight": 448,
                     "children": [
                         {
                             "type": "minecraft:item",
@@ -387,7 +387,7 @@
                 },
                 {
                     "type": "minecraft:group",
-                    "weight": 224,
+                    "weight": 314,
                     "children": [
                         {
                             "type": "minecraft:item",
@@ -446,7 +446,7 @@
                 {
                     "type": "minecraft:loot_table",
                     "value": "rims:item/firework_crossbow",
-                    "weight": 240
+                    "weight": 120
                 }
             ]
         }
