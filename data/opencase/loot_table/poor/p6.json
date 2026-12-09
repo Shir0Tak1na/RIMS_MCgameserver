@@ -562,6 +562,9 @@
                                     "animation": "eat",
                                     "has_consume_particles": false,
                                     "sound": "minecraft:entity.generic.eat"
+                                },
+                                "minecraft:enchantments": {
+                                    "minecraft:fire_aspect": 1
                                 }
                             }
                         }
@@ -603,6 +606,9 @@
                                 ],
                                 "minecraft:custom_data": {
                                     "rims_food": "hearty"
+                                },
+                                "minecraft:enchantments": {
+                                    "minecraft:fire_aspect": 1
                                 }
                             }
                         }
@@ -644,6 +650,9 @@
                                 ],
                                 "minecraft:custom_data": {
                                     "rims_food": "mystic"
+                                },
+                                "minecraft:enchantments": {
+                                    "minecraft:fire_aspect": 1
                                 }
                             }
                         }
