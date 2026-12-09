@@ -1,5 +1,8 @@
-# 主手：以物品 mag 为准补膛；mag 为 0 时才真正装填（消耗 1 支箭）
+# 主手续装：mag≥1 只补膛不扣箭；mag=0 走 load（扣 1 支箭）
+function rims:item/repeater_crossbow/get_slot
+function rims:item/repeater_crossbow/pull with storage rims:rep
 scoreboard players set #mag rims_ammo 0
-execute if data entity @s SelectedItem.components."minecraft:custom_data".mag store result score #mag rims_ammo run data get entity @s SelectedItem.components."minecraft:custom_data".mag
-execute if score #mag rims_ammo matches 1.. run data modify entity @s SelectedItem.components."minecraft:charged_projectiles" set value [{id:"minecraft:arrow",count:1}]
+execute if data storage rims:rep item.components."minecraft:custom_data".mag store result score #mag rims_ammo run data get storage rims:rep item.components."minecraft:custom_data".mag
+execute if score #mag rims_ammo matches 1.. run data modify storage rims:rep item.components."minecraft:charged_projectiles" set value [{id:"minecraft:arrow",count:1}]
+execute if score #mag rims_ammo matches 1.. run function rims:item/repeater_crossbow/push with storage rims:rep
 execute if score #mag rims_ammo matches ..0 run function rims:item/repeater_crossbow/load_main
