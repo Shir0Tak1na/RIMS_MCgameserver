@@ -14,7 +14,7 @@
                                 "custom_data": {
                                     "custom_item": true,
                                     "id": "rims:repeater_crossbow",
-                                    "fresh": 1
+                                    "mag": 0
                                 },
                                 "use_cooldown": {
                                     "seconds": 0.2,
