@@ -84,6 +84,9 @@
                                     "text": "DriedKelp",
                                     "bold": true,
                                     "italic": false
+                                },
+                                "minecraft:enchantments": {
+                                    "minecraft:fire_aspect": 1
                                 }
                             }
                         }
