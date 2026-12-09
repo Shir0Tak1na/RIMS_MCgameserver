@@ -55,7 +55,23 @@
                                         "color": "#ebe111"
                                     }
                                 ],
-                                "minecraft:unbreakable": {}
+                                "minecraft:unbreakable": {},
+                                "minecraft:attribute_modifiers": [
+                                    {
+                                        "id": "shell_knockback",
+                                        "type": "minecraft:knockback_resistance",
+                                        "slot": "hand",
+                                        "operation": "add_value",
+                                        "amount": 3
+                                    },
+                                    {
+                                        "id": "shell_explosion_knockback",
+                                        "type": "minecraft:explosion_knockback_resistance",
+                                        "slot": "hand",
+                                        "operation": "add_value",
+                                        "amount": 3
+                                    }
+                                ]
                             }
                         },
                         {

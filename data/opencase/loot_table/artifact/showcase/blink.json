@@ -59,7 +59,7 @@
                                 {
                                     "attribute": "minecraft:attack_damage",
                                     "id": "blink_damage",
-                                    "amount": -3,
+                                    "amount": -1,
                                     "operation": "add_value",
                                     "slot": "mainhand"
                                 }

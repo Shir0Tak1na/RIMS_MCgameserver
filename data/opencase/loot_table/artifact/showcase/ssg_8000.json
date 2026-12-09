@@ -93,7 +93,7 @@
                                         {
                                             "attribute": "minecraft:jump_strength",
                                             "id": "ssg8000_jump_boost",
-                                            "amount": 0.8,
+                                            "amount": 0.4,
                                             "operation": "add_value",
                                             "slot": "mainhand"
                                         },

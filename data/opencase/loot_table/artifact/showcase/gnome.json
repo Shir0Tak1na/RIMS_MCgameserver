@@ -77,7 +77,7 @@
                                 {
                                     "attribute": "minecraft:scale",
                                     "id": "gnome_scale",
-                                    "amount": -0.35,
+                                    "amount": -0.25,
                                     "operation": "add_value",
                                     "slot": "feet"
                                 },
