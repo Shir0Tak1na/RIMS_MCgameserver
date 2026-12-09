@@ -46,7 +46,8 @@
                                 "rims_infinite": "block",
                                 "rims_code": 7
                             },
-                            "minecraft:enchantment_glint_override": true
+                            "minecraft:enchantment_glint_override": true,
+                            "minecraft:max_stack_size": 1
                         }
                     }
                 }
