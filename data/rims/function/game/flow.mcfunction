@@ -24,7 +24,6 @@ execute if score state rims_game matches 3..7 as @a[tag=alive] at @s run spawnpo
 
 # 锭刀：按背包里对应锭的数量维护攻击力加成（0.5/个）
 execute as @a run function rims:ingot_sword/tick
-execute as @a run function rims:artifact/crowbar/tick
 
 # 异色材料：按背包里的数量维护属性加成
 execute as @a run function rims:tint/tick

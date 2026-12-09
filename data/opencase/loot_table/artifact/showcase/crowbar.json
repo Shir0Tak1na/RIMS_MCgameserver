@@ -56,9 +56,18 @@
                                     }
                                 ],
                                 "minecraft:unbreakable": {},
-                                "minecraft:custom_data": {
-                                    "rims_artifact": "crowbar"
-                                }
+                                "minecraft:attribute_modifiers": [
+                                    {
+                                        "id": "rims:crowbar_efficiency",
+                                        "type": "minecraft:mining_efficiency",
+                                        "slot": "mainhand",
+                                        "operation": "add_value",
+                                        "amount": 9,
+                                        "display": {
+                                            "type": "default"
+                                        }
+                                    }
+                                ]
                             }
                         },
                         {
