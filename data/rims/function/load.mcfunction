@@ -67,3 +67,6 @@ scoreboard objectives add kf_recent_k dummy "KF Recent"
 data modify storage rims:kf cause set value "未知"
 scoreboard objectives add inf_snow dummy "Inf Snow"
 scoreboard objectives add inf_code dummy "Inf Block Code"
+scoreboard objectives add rims_px dummy
+scoreboard objectives add rims_py dummy
+scoreboard objectives add rims_pz dummy

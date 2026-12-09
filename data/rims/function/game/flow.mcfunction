@@ -41,3 +41,7 @@ execute if score state rims_game matches 1..2 as @a[gamemode=!spectator,gamemode
 execute as @a run function rims:item/firework_crossbow/validate
 # 击杀信息：血量/伤害追踪
 execute as @a run function rims:killfeed/tick
+# 记录存活玩家上一 tick 的坐标：尸体箱用它定位死亡点（doImmediateRespawn 会立刻把玩家送回重生点）
+execute as @a[tag=alive] store result score @s rims_px run data get entity @s Pos[0]
+execute as @a[tag=alive] store result score @s rims_py run data get entity @s Pos[1]
+execute as @a[tag=alive] store result score @s rims_pz run data get entity @s Pos[2]
