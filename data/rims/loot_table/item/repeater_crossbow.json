@@ -16,12 +16,6 @@
                                     "id": "rims:repeater_crossbow",
                                     "fresh": 1
                                 },
-                                "minecraft:charged_projectiles": [
-                                    {
-                                        "id": "minecraft:arrow",
-                                        "count": 1
-                                    }
-                                ],
                                 "use_cooldown": {
                                     "seconds": 0.2,
                                     "cooldown_group": "rims:repeater_crossbow"

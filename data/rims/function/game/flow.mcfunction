@@ -45,3 +45,6 @@ execute as @a run function rims:killfeed/tick
 execute as @a[tag=alive] store result score @s rims_px run data get entity @s Pos[0]
 execute as @a[tag=alive] store result score @s rims_py run data get entity @s Pos[1]
 execute as @a[tag=alive] store result score @s rims_pz run data get entity @s Pos[2]
+# 诸葛连弩：空弩在手且背包有箭时自动装填（每次装填消耗 1 支箭）
+execute as @a if items entity @s weapon.mainhand minecraft:crossbow[minecraft:custom_data~{id:"rims:repeater_crossbow",fresh:1}] run function rims:item/repeater_crossbow/load_main
+execute as @a if items entity @s weapon.offhand minecraft:crossbow[minecraft:custom_data~{id:"rims:repeater_crossbow",fresh:1}] run function rims:item/repeater_crossbow/load_off
