@@ -1,0 +1,65 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:recovery_compass",
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:custom_data": {
+                                    "rims_tracker": true
+                                },
+                                "item_model": "minecraft:compass",
+                                "consumable": {
+                                    "consume_seconds": 0.05,
+                                    "animation": "none",
+                                    "has_consume_particles": false,
+                                    "sound": "minecraft:item.spyglass.use"
+                                },
+                                "use_cooldown": {
+                                    "seconds": 3.0,
+                                    "cooldown_group": "rims:tracking_pointer"
+                                },
+                                "minecraft:item_name": {
+                                    "text": "追踪指针 | Tracking Pointer",
+                                    "color": "#6fe7ff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "右键使用：锁定距离最近的玩家，冷却 3 秒，不消耗。",
+                                        "color": "#6fe7ff",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Right-click: lock onto the nearest player. 3s cooldown, not consumed.",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "冷却期间无法再次使用。",
+                                        "color": "#6fe7ff",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Spins randomly when not in a player's inventory.",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:enchantment_glint_override": true,
+                                "minecraft:max_stack_size": 1
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

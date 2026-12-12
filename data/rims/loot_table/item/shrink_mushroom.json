@@ -1,0 +1,45 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:red_mushroom",
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:custom_data": {
+                                    "rims_mushroom": "shrink"
+                                },
+                                "minecraft:item_name": {
+                                    "text": "缩小菇 | Shrinking Mushroom",
+                                    "color": "#ff6b6b",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "右键：对自己使用，缩小 50%（30 秒）\n左键攻击玩家：对目标使用",
+                                        "color": "#ff6b6b",
+                                        "italic": false
+                                    }
+                                ],
+                                "consumable": {
+                                    "consume_seconds": 0.05,
+                                    "animation": "none",
+                                    "has_consume_particles": false,
+                                    "sound": "minecraft:entity.generic.eat"
+                                },
+                                "minecraft:max_stack_size": 1,
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

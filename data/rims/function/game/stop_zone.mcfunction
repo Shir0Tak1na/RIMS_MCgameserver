@@ -10,8 +10,18 @@ schedule clear zonez:zphaseend
 schedule clear zonez:zphasefinal
 schedule clear zonez:zdeathmatch_wait
 schedule clear zonez:zdeathmatch_shrink
+# 比赛结束：停掉终局空投链与轰炸状态
+schedule clear rims:final_drop
+schedule clear rims:final_tick
+schedule clear rims:final_lava_step
+kill @e[type=minecraft:text_display,tag=rims_dmg]
+kill @e[type=minecraft:wither_skull,tag=rims_final_skull]
+kill @e[type=minecraft:wither_skull,tag=rims_final_black_skull]
+scoreboard players set #bomb_state safe_zone 0
 # 比赛已经结束，先关掉边界伤害，避免结算画面里还一直掉血
 worldborder damage amount 0
+execute as @a run attribute @s minecraft:scale modifier remove rims:mushroom_scale
+scoreboard players set @a mushroom_expire 0
 bossbar set phase_barpre visible false
 bossbar set phase_bar0 visible false
 bossbar set phase_bar1 visible false

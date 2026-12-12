@@ -17,5 +17,6 @@ scoreboard players reset * drop_info
 scoreboard players set #objdrop drop_info 1
 # 互斥标记归零：下一次空投可以正常发起（必须在 reset * 之后，否则会被一起清掉）
 scoreboard players set cp_busy drop_info 0
+scoreboard players set cp_placed drop_info 0
 # 侧边栏被 drop_info 顶掉过就还回 R.I.M.S. 面板
 scoreboard objectives setdisplay sidebar rims_hud

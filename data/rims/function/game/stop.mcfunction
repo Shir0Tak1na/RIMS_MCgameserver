@@ -1,4 +1,8 @@
 # 中止对局：停掉所有异步链 → 清场 → 把人送回准备区
+execute if score state br_state matches 1.. run tellraw @a {"text":"[RIMS] 小游戏进行中，先结束小游戏。","color":"red"}
+execute if score state br_state matches 1.. run return 0
+execute if score state cp_state matches 1.. run tellraw @a {"text":"[RIMS] 小游戏进行中，先结束小游戏。","color":"red"}
+execute if score state cp_state matches 1.. run return 0
 execute if score state rims_game matches 1..7 run scoreboard players set was_running rims_game 1
 
 # 1) 停掉所有可能还在排队的异步链（建图后半段、物资、空投、计时）
@@ -34,6 +38,11 @@ schedule clear zonez:zphaseend
 schedule clear zonez:zphasefinal
 schedule clear zonez:zdeathmatch_wait
 schedule clear zonez:zdeathmatch_shrink
+schedule clear rims:final_drop
+schedule clear rims:final_tick
+schedule clear rims:final_lava_step
+kill @e[type=minecraft:text_display,tag=rims_dmg]
+scoreboard players set #bomb_state safe_zone 0
 scoreboard players set mg_autostart mapgen 0
 scoreboard players set drop_wait rims_drop -1
 bossbar set phase_barwait visible false
@@ -48,6 +57,8 @@ scoreboard players add mg_gen mapgen 1
 
 # 2.5) 恢复生命上限与被淘汰玩家的状态
 execute as @a run attribute @s minecraft:max_health base set 20
+execute as @a run attribute @s minecraft:scale modifier remove rims:mushroom_scale
+scoreboard players set @a mushroom_expire 0
 effect give @a minecraft:instant_health 1 9 true
 gamemode survival @a[tag=eliminated]
 spawnpoint @a -361 92 -307

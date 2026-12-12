@@ -1,1 +1,10 @@
-$tellraw @a [{"text":"[击杀] ","color":"gold","bold":true},{"selector":"@a[tag=kf_killer,limit=1]","color":"#7fd4ff"},{"text":" \u2694 ","color":"gray"},{"selector":"@s","color":"#ff8080"},{"text":" \uFF5C \u6B66\u5668\uFF1A","color":"gray"},{"text":"$(weapon)","color":"aqua"},{"text":" \uFF5C \u4F24\u5BB3\uFF1A","color":"gray"},{"text":"$(dmgw).$(dmgf)","color":"yellow"},{"text":" \uFF5C \u672C\u5C40\u603B\u4F24\u5BB3\uFF1A","color":"gray"},{"text":"$(totw).$(totf)","color":"yellow"}]
+scoreboard players operation #remain rims_kf = alive rims_game
+scoreboard players remove #remain rims_kf 1
+execute if score #remain rims_kf matches ..-1 run scoreboard players set #remain rims_kf 0
+tellraw @a [{"text":"┌──── 淘汰信息 ────","color":"gold","bold":true}]
+tellraw @a [{"text":"│ ","color":"gray"},{"selector":"@s","color":"#ff8080"},{"text":" 被 ","color":"gray"},{"selector":"@a[tag=kf_killer,limit=1]","color":"#7fd4ff"},{"text":" 淘汰","color":"gray"}]
+$tellraw @a [{"text":"│ 武器：","color":"gray"},{"text":"$(weapon)","color":"aqua"}]
+$tellraw @a [{"text":"│ 本次伤害：","color":"gray"},{"text":"$(dmgw).$(dmgf)","color":"yellow"}]
+$tellraw @a [{"text":"│ 本局总伤害：","color":"gray"},{"text":"$(totw).$(totf)","color":"yellow"}]
+tellraw @a [{"text":"│ 剩余：","color":"gray"},{"score":{"name":"#remain","objective":"rims_kf"}},{"text":" 人","color":"gray"}]
+tellraw @a [{"text":"└────────────────","color":"gold","bold":true}]

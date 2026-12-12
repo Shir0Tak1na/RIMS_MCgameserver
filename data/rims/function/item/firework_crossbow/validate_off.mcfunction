@@ -1,0 +1,2 @@
+# 副手烟花弩只允许装填烟花火箭：装了非烟花投射物就卸下并返还一支箭
+execute if items entity @s weapon.offhand minecraft:crossbow[minecraft:custom_data~{id:"rims:firework_crossbow"}] if data entity @s Inventory[{Slot:-106b}].components."minecraft:charged_projectiles"[0] unless data entity @s Inventory[{Slot:-106b}].components."minecraft:charged_projectiles"[{id:"minecraft:firework_rocket"}] run function rims:item/firework_crossbow/unload_off

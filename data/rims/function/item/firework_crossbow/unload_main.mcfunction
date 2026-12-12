@@ -1,2 +1,2 @@
-loot replace entity @s weapon.mainhand loot rims:item/firework_crossbow/empty
-give @s minecraft:arrow 1
+# 兼容旧引用：等同于 unload（主手）
+function rims:item/firework_crossbow/unload

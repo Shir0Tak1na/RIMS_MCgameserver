@@ -1,0 +1,45 @@
+scoreboard players set #debug cp_tmp 1
+function colorparty:arena/build
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_batch
+function colorparty:arena/gen_done
+scoreboard players set #debug cp_tmp 0
+tellraw @s {"text":"[色盲派对] 地板已生成并快照。","color":"green"}

@@ -26,10 +26,11 @@ data modify storage rims:mapgen modules append value {id:"volcano", tpl:"minecra
 data modify storage rims:mapgen modules append value {id:"iceground", tpl:"minecraft:iceground", y:83, w:50, indoor:"rims:mapgen/indoor/iceground"}
 data modify storage rims:mapgen modules append value {id:"pond", tpl:"minecraft:pond", y:102, w:125, indoor:"rims:mapgen/indoor/pond"}
 data modify storage rims:mapgen modules append value {id:"mountain", tpl:"minecraft:mountain", y:101, w:125, indoor:"rims:mapgen/indoor/mountain"}
-data modify storage rims:mapgen modules append value {id:"jungle", tpl:"minecraft:jungle", y:98, w:125, indoor:"rims:mapgen/indoor/jungle"}
+data modify storage rims:mapgen modules append value {id:"jungle", tpl:"minecraft:jungle", y:100, w:125, indoor:"rims:mapgen/indoor/jungle"}
 data modify storage rims:mapgen modules append value {id:"snowdin", tpl:"minecraft:snowdin", y:102, w:125, indoor:"rims:mapgen/indoor/snowdin"}
 data modify storage rims:mapgen modules append value {id:"kindom", tpl:"minecraft:kindom", y:103, w:175, indoor:"rims:mapgen/indoor/kindom"}
 data modify storage rims:mapgen modules append value {id:"sand", tpl:"minecraft:sand", y:101, w:175, indoor:"rims:mapgen/indoor/sand"}
+data modify storage rims:mapgen modules append value {id:"dragon", tpl:"minecraft:dragon", y:102, w:50}
 # 汇总总权重
 scoreboard players set #mg_total mapgen 0
 data modify storage rims:mapgen sumq set from storage rims:mapgen modules

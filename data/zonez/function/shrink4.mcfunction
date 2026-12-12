@@ -6,6 +6,6 @@ execute store result bossbar phase_bar0 max run scoreboard players get #t rims_c
 scoreboard players operation #shrink_red safe_zone = #t rims_cfg
 scoreboard players operation #shrink_red safe_zone /= #two safe_zone
 scoreboard players operation #shrink_red safe_zone /= #two safe_zone
-data modify storage zonez:shrink d set value 5
+data modify storage zonez:shrink d set value 7
 execute store result storage zonez:shrink t int 1 run scoreboard players get #t rims_cfg
 function zonez:shrink with storage zonez:shrink

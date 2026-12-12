@@ -42,14 +42,16 @@ execute if score state rims_game matches 3..5 run function rims:game/check
 execute if score state rims_game matches 7 run function rims:game/check
 # 大厅/建图阶段统一冒险模式，防止破坏地图；跳伞起飞时由 rims:drop/launch 切回生存
 execute if score state rims_game matches 1..2 as @a[gamemode=!spectator,gamemode=!adventure] run gamemode adventure @s
-# 烟花弩只允许装填烟花：装了别的投射物就卸下并返还
-execute as @a run function rims:item/firework_crossbow/validate
+# 一次性 RPG：打空后发射火球并消耗本体（同时兜底 shot 成就未触发）
+execute as @a if items entity @s weapon.mainhand minecraft:crossbow[minecraft:custom_data~{id:"rims:firework_crossbow",state:1}] unless data entity @s SelectedItem.components."minecraft:charged_projectiles"[0] run function rims:item/firework_crossbow/rpg_fire_main
+execute as @a if items entity @s weapon.offhand minecraft:crossbow[minecraft:custom_data~{id:"rims:firework_crossbow",state:1}] unless items entity @s weapon.mainhand minecraft:crossbow[minecraft:custom_data~{id:"rims:firework_crossbow"}] unless data entity @s Inventory[{Slot:-106b}].components."minecraft:charged_projectiles"[0] run function rims:item/firework_crossbow/rpg_fire_off
 # 击杀信息：血量/伤害追踪
 execute as @a run function rims:killfeed/tick
 # 记录存活玩家上一 tick 的坐标：尸体箱用它定位死亡点（doImmediateRespawn 会立刻把玩家送回重生点）
 execute as @a[tag=alive] store result score @s rims_px run data get entity @s Pos[0]
 execute as @a[tag=alive] store result score @s rims_py run data get entity @s Pos[1]
 execute as @a[tag=alive] store result score @s rims_pz run data get entity @s Pos[2]
-# 诸葛连弩：空弩在手且背包有箭时自动装填（每次装填消耗 1 支箭）
+# 诸葛连弩：不自动上膛。弹匣打空后由玩家自己按住右键上膛（原版动作，消耗 1 支箭），
+# 打出手拉上膛那一发时才按背包箭矢补满弹匣；下面两个挂点目前是空实现，留着方便以后调整
 execute as @a if items entity @s weapon.mainhand minecraft:crossbow[minecraft:custom_data~{id:"rims:repeater_crossbow"}] run function rims:item/repeater_crossbow/charge_main
 execute as @a if items entity @s weapon.offhand minecraft:crossbow[minecraft:custom_data~{id:"rims:repeater_crossbow"}] run function rims:item/repeater_crossbow/charge_off

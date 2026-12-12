@@ -5,6 +5,14 @@ bossbar set phase_bar3 players @a
 
 # 阶段开场提示（每阶段只播一次）
 execute unless score #ann3 rims_game matches 1 run tellraw @a {"text":"阶段3 开始：","color":"aqua","extra":[{"score":{"name":"#p3_sec","objective":"safe_zone"}},{"text":" 秒后开始缩圈"}]}
+execute unless score #ann3 rims_game matches 1 run scoreboard players set #bomb_fb safe_zone 1800
+execute unless score #ann3 rims_game matches 1 run scoreboard players set #bomb_done safe_zone 0
+# 本阶段随机时间触发一次轰炸：窗口 = 等待 + 缩圈（不避开缩圈）
+execute unless score #ann3 rims_game matches 1 run scoreboard players operation #bomb_win safe_zone = phase3_time safe_zone
+execute unless score #ann3 rims_game matches 1 run scoreboard players operation #bomb_shrink safe_zone = cfg_s3 rims_cfg
+execute unless score #ann3 rims_game matches 1 run scoreboard players operation #bomb_shrink safe_zone *= #20 rims_cfg
+execute unless score #ann3 rims_game matches 1 run scoreboard players operation #bomb_win safe_zone += #bomb_shrink safe_zone
+execute unless score #ann3 rims_game matches 1 run function rims:bomb_plan
 execute unless score #ann3 rims_game matches 1 run scoreboard players set #ann3 rims_game 1
 
 scoreboard players remove phase3_time safe_zone 1

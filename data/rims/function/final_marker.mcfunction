@@ -1,0 +1,2 @@
+# 宏：终局空投标记烟花（从最高建筑高度+1 的圈心上升，避免卡进墙体；飞行时间 2；大型球状 + 爆裂；拖尾 + 闪烁）
+$summon minecraft:firework_rocket $(x) 320 $(z) {Life:0,LifeTime:20,ShotAtAngle:0b,Motion:[0.0,1.0,0.0],FireworksItem:{id:"minecraft:firework_rocket",count:1,components:{"minecraft:fireworks":{flight_duration:2,explosions:[{shape:"large_ball",colors:[16746496,16776960],fade_colors:[16711680],has_trail:true,has_twinkle:true},{shape:"burst",colors:[16746496],has_trail:false,has_twinkle:true}]}}}}

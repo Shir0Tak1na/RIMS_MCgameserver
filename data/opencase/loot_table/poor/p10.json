@@ -11,7 +11,7 @@
                 },
                 {
                     "type": "minecraft:loot_table",
-                    "value": "opencase:artifact",
+                    "value": "opencase:artifact_reduced",
                     "weight": 2
                 },
                 {

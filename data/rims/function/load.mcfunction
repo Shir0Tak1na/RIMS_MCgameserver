@@ -2,6 +2,9 @@
 # 默认 32768 会让整条命令静默失败，所以开局先把上限抬上去。
 # 26.3 起这条规则改名了：旧 id commandModificationBlockLimit 已经不认，写了会让整个 load 函数解析失败
 gamerule max_block_modifications 20000000
+# 轰炸 TNT 的橙色发光队伍（team color 里没有纯橙，gold 最接近，粒子再补橙色）
+team add bomb_glow
+team modify bomb_glow color gold
 # keep_inventory 按对局状态在下面设置
 tellraw @a {"text": "using /function rims:en_intro or rims:jp_intro to read different languages.","color": "#f1ff52"}
 
@@ -72,3 +75,20 @@ scoreboard objectives add inf_code dummy "Inf Block Code"
 scoreboard objectives add rims_px dummy
 scoreboard objectives add rims_py dummy
 scoreboard objectives add rims_pz dummy
+# 伤害数字 / 属性面板
+scoreboard objectives add rims_dmg dummy "RIMS Damage"
+scoreboard objectives add rims_hp_last dummy "RIMS HP Last"
+scoreboard objectives add rims_stats_vals dummy "RIMS Stats"
+scoreboard objectives add rims_stats trigger "RIMS Stats Panel"
+scoreboard objectives add rims_buff dummy "RIMS Buff"
+scoreboard objectives add mushroom_expire dummy "RIMS Mushroom"
+scoreboard players set #100 rims_dmg 100
+scoreboard players set #10 rims_dmg 10
+scoreboard players set #100 rims_stats_vals 100
+scoreboard players set #10 rims_stats_vals 10
+advancement revoke @a only rims:player/use_tracker
+advancement revoke @a only rims:player/use_wanted
+advancement revoke @a only rims:player/use_grow_mushroom
+advancement revoke @a only rims:player/use_shrink_mushroom
+advancement revoke @a only rims:player/mushroom_hurt_player
+advancement revoke @a only rims:player/mushroom_attack

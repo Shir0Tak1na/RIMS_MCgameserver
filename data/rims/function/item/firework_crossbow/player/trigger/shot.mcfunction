@@ -1,5 +1,4 @@
 advancement revoke @s only rims:player/shot_firework_crossbow
-# 用 clear 0 计数：背包里有没有烟花火箭（不消耗）
-execute store result score #fw rims_ammo run clear @s minecraft:firework_rocket 0
-execute if score #fw rims_ammo matches 1.. run function rims:item/firework_crossbow/reload
-execute if score #fw rims_ammo matches 0 run function rims:item/firework_crossbow/empty
+# 一次性 RPG：开火即发射火球并消耗本体
+execute if items entity @s weapon.mainhand minecraft:crossbow[minecraft:custom_data~{id:"rims:firework_crossbow"}] run function rims:item/firework_crossbow/rpg_fire_main
+execute if items entity @s weapon.offhand minecraft:crossbow[minecraft:custom_data~{id:"rims:firework_crossbow"}] unless items entity @s weapon.mainhand minecraft:crossbow[minecraft:custom_data~{id:"rims:firework_crossbow"}] run function rims:item/firework_crossbow/rpg_fire_off

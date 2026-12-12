@@ -1,0 +1,9 @@
+# 准备：先 forceload，等 1 tick 让区块真正加载，再建场（RIMS mapgen 同样做法）
+schedule clear bridge:debug/build_now
+scoreboard players set state br_state 1
+scoreboard players set #build_wait br_tmp 1
+worldborder center 0 0
+worldborder set 10000000
+function bridge:arena/forceload_on
+title @a subtitle {"text":"正在加载战场…","color":"gray"}
+title @a title {"text":"LOADING","color":"gold","bold":true}

@@ -1,0 +1,19 @@
+{
+    "criteria": {
+        "used": {
+            "trigger": "minecraft:consume_item",
+            "conditions": {
+                "item": {
+                    "predicates": {
+                        "minecraft:custom_data": {
+                            "rims_mushroom": "shrink"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "rims:mushroom/use_shrink"
+    }
+}

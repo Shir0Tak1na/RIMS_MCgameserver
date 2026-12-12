@@ -254,7 +254,7 @@
             "entries": [
                 {
                     "type": "minecraft:item",
-                    "name": "minecraft:potion",
+                    "name": "minecraft:splash_potion",
                     "weight": 1,
                     "modifier": {
                         "type": "minecraft:set_components",
@@ -267,7 +267,20 @@
                 },
                 {
                     "type": "minecraft:item",
-                    "name": "minecraft:potion",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": {
+                        "type": "minecraft:set_components",
+                        "components": {
+                            "minecraft:potion_contents": {
+                                "potion": "minecraft:strong_healing"
+                            }
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
                     "weight": 1,
                     "modifier": {
                         "type": "minecraft:set_components",
@@ -280,7 +293,33 @@
                 },
                 {
                     "type": "minecraft:item",
-                    "name": "minecraft:potion",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": {
+                        "type": "minecraft:set_components",
+                        "components": {
+                            "minecraft:potion_contents": {
+                                "potion": "minecraft:long_regeneration"
+                            }
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": {
+                        "type": "minecraft:set_components",
+                        "components": {
+                            "minecraft:potion_contents": {
+                                "potion": "minecraft:strong_regeneration"
+                            }
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
                     "weight": 1,
                     "modifier": {
                         "type": "minecraft:set_components",
@@ -293,13 +332,39 @@
                 },
                 {
                     "type": "minecraft:item",
-                    "name": "minecraft:potion",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": {
+                        "type": "minecraft:set_components",
+                        "components": {
+                            "minecraft:potion_contents": {
+                                "potion": "minecraft:strong_swiftness"
+                            }
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
                     "weight": 1,
                     "modifier": {
                         "type": "minecraft:set_components",
                         "components": {
                             "minecraft:potion_contents": {
                                 "potion": "minecraft:fire_resistance"
+                            }
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": {
+                        "type": "minecraft:set_components",
+                        "components": {
+                            "minecraft:potion_contents": {
+                                "potion": "minecraft:long_fire_resistance"
                             }
                         }
                     }

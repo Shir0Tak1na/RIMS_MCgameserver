@@ -7,6 +7,8 @@
         "minecraft:projectile_protection",
         "minecraft:unbreaking",
         "minecraft:respiration",
-        "minecraft:aqua_affinity"
+        "minecraft:aqua_affinity",
+        "minecraft:binding_curse",
+        "minecraft:vanishing_curse"
     ]
 }

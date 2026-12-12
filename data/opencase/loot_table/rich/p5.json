@@ -215,6 +215,16 @@
                             "max": 2
                         }
                     }
+                },
+                {
+                    "type": "minecraft:loot_table",
+                    "value": "rims:item/grow_mushroom",
+                    "weight": 60
+                },
+                {
+                    "type": "minecraft:loot_table",
+                    "value": "rims:item/shrink_mushroom",
+                    "weight": 60
                 }
             ]
         }

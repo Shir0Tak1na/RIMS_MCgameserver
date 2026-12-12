@@ -1,5 +1,7 @@
 {
     "values": [
+        "bridge:load",
+        "colorparty:load",
         "rims:load"
     ]
 }

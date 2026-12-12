@@ -1,0 +1,22 @@
+schedule clear colorparty:debug/build_now
+execute if score #ready cp_tmp matches 1 run function colorparty:arena/restore
+function colorparty:arena/forceload_off
+
+execute as @a[tag=cp_joined] run function colorparty:player/to_lobby
+
+tag @a remove cp_joined
+tag @a remove cp_alive
+tag @a remove cp_eliminated
+
+gamerule pvp true
+scoreboard players set state cp_state 0
+scoreboard players set round cp_round 0
+scoreboard players set timer cp_time 0
+scoreboard players set #alive cp_tmp 0
+scoreboard players set #target cp_tmp 0
+scoreboard players set #fall cp_tmp 0
+scoreboard players set #gap cp_tmp 0
+scoreboard players set #over cp_tmp 0
+scoreboard players set #ti cp_tmp 0
+function colorparty:ui/cleanup
+tellraw @a {"text":"[色盲派对] 已停止并返回准备区。","color":"yellow"}

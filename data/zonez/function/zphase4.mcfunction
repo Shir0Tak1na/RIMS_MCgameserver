@@ -5,6 +5,14 @@ bossbar set phase_bar4 players @a
 
 # 阶段开场提示（每阶段只播一次）
 execute unless score #ann4 rims_game matches 1 run tellraw @a {"text":"阶段4 开始：","color":"aqua","extra":[{"score":{"name":"#p4_sec","objective":"safe_zone"}},{"text":" 秒后开始缩圈"}]}
+execute unless score #ann4 rims_game matches 1 run scoreboard players set #bomb_fb safe_zone 1800
+execute unless score #ann4 rims_game matches 1 run scoreboard players set #bomb_done safe_zone 0
+# 本阶段随机时间触发一次轰炸：窗口 = 等待 + 缩圈（不避开缩圈）
+execute unless score #ann4 rims_game matches 1 run scoreboard players operation #bomb_win safe_zone = phase4_time safe_zone
+execute unless score #ann4 rims_game matches 1 run scoreboard players operation #bomb_shrink safe_zone = cfg_s4 rims_cfg
+execute unless score #ann4 rims_game matches 1 run scoreboard players operation #bomb_shrink safe_zone *= #20 rims_cfg
+execute unless score #ann4 rims_game matches 1 run scoreboard players operation #bomb_win safe_zone += #bomb_shrink safe_zone
+execute unless score #ann4 rims_game matches 1 run function rims:bomb_plan
 execute unless score #ann4 rims_game matches 1 run scoreboard players set #ann4 rims_game 1
 
 scoreboard players remove phase4_time safe_zone 1
@@ -24,6 +32,6 @@ execute unless score cfg_a4on rims_cfg matches 0 if score phase4_time safe_zone 
 execute if score phase4_time safe_zone matches 0 run tellraw @a {"text":"Restricting Game Area...","color":"gold","italic":true}
 execute if score phase4_time safe_zone matches 0 run function zonez:zrestrict
 execute if score phase4_time safe_zone matches 0 run schedule function zonez:zphaseend 1t
-# 终局面板的 phase_bare 就是最后这次缩圈（→5x5）的进度条，不再走 phase_bar0
+# 终局面板的 phase_bare 就是最后这次缩圈（→7x7）的进度条，不再走 phase_bar0
 
 execute if score phase4_time safe_zone matches 1.. run schedule function zonez:zphase4 1t

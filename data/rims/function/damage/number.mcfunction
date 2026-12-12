@@ -1,0 +1,1 @@
+$summon minecraft:text_display ~ ~1.8 ~ {Tags:["rims_dmg"],billboard:"center",see_through:1b,background:0,text:{text:"$(i).$(t)",color:"#ff5555",bold:true},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.45f,0.45f,0.45f]}}

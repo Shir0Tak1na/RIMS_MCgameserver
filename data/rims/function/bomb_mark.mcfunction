@@ -1,0 +1,32 @@
+# 安全区小于 25x25 时不再标记/触发
+execute store result score #bomb_wd safe_zone run worldborder get
+execute if score #bomb_wd safe_zone matches ..24 run function rims:bomb_cancel
+execute if score #bomb_wd safe_zone matches ..24 run return 0
+
+# 在圈内随机选点：半径取实时边界直径的一半再乘 70%（内接正方形，保证一定在圈内）
+scoreboard players set #two safe_zone 2
+scoreboard players set #700 safe_zone 700
+scoreboard players set #1000 safe_zone 1000
+execute store result score #bomb_d safe_zone run worldborder get
+scoreboard players operation #bomb_r safe_zone = #bomb_d safe_zone
+scoreboard players operation #bomb_r safe_zone /= #two safe_zone
+scoreboard players operation #bomb_r safe_zone *= #700 safe_zone
+scoreboard players operation #bomb_r safe_zone /= #1000 safe_zone
+execute store result score #bdx safe_zone run random value -1000..1000
+scoreboard players operation #bdx safe_zone *= #bomb_r safe_zone
+scoreboard players operation #bdx safe_zone /= #1000 safe_zone
+execute store result score #bdz safe_zone run random value -1000..1000
+scoreboard players operation #bdz safe_zone *= #bomb_r safe_zone
+scoreboard players operation #bdz safe_zone /= #1000 safe_zone
+scoreboard players operation #bomb_x safe_zone = size_x safe_zone
+scoreboard players operation #bomb_x safe_zone += #bdx safe_zone
+scoreboard players operation #bomb_z safe_zone = size_z safe_zone
+scoreboard players operation #bomb_z safe_zone += #bdz safe_zone
+scoreboard players set #bomb_done safe_zone 1
+scoreboard players set #bomb_state safe_zone 2
+scoreboard players set #bomb_cd safe_zone 400
+scoreboard players set #beam_cd safe_zone 0
+execute store result storage rims:bomb x int 1 run scoreboard players get #bomb_x safe_zone
+execute store result storage rims:bomb z int 1 run scoreboard players get #bomb_z safe_zone
+function rims:bomb_announce with storage rims:bomb
+execute as @a at @s run playsound minecraft:entity.ghast.warn master @s ~ ~ ~ 1 0.6

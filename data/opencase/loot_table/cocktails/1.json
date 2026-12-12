@@ -6,26 +6,26 @@
             "entries": [
                 {
                     "type": "minecraft:item",
-                    "name": "minecraft:potion",
+                    "name": "minecraft:splash_potion",
                     "weight": 1,
                     "modifier": [
                         {
                             "type": "minecraft:set_components",
                             "components": {
                                 "minecraft:item_name": {
-                                    "text": "混合药水·1效 | Blend ×1",
-                                    "color": "#b48cff",
+                                    "text": "混合药水·1效·等级 I | Splash Blend ×1",
+                                    "color": "#ff8a5c",
                                     "bold": true,
                                     "italic": false
                                 },
                                 "minecraft:lore": [
                                     {
-                                        "text": "效果：Speed",
-                                        "color": "#b48cff",
+                                        "text": "效果：Speed（I 级）",
+                                        "color": "#ff8a5c",
                                         "italic": false
                                     },
                                     {
-                                        "text": "Effects: Speed",
+                                        "text": "Effects: Speed (Level I)",
                                         "color": "dark_gray",
                                         "italic": false
                                     }
@@ -34,10 +34,16 @@
                                     "custom_effects": [
                                         {
                                             "id": "minecraft:speed",
-                                            "duration": 400,
+                                            "duration": 1000,
                                             "amplifier": 0
                                         }
                                     ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·等级 I | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
                                 }
                             }
                         },
@@ -58,64 +64,19 @@
                             "type": "minecraft:set_components",
                             "components": {
                                 "minecraft:item_name": {
-                                    "text": "混合药水·1效 | Splash Blend ×1",
+                                    "text": "混合药水·1效·等级 I | Splash Blend ×1",
                                     "color": "#ff8a5c",
                                     "bold": true,
                                     "italic": false
                                 },
                                 "minecraft:lore": [
                                     {
-                                        "text": "效果：Speed",
+                                        "text": "效果：Strength（I 级）",
                                         "color": "#ff8a5c",
                                         "italic": false
                                     },
                                     {
-                                        "text": "Effects: Speed",
-                                        "color": "dark_gray",
-                                        "italic": false
-                                    }
-                                ],
-                                "minecraft:potion_contents": {
-                                    "custom_effects": [
-                                        {
-                                            "id": "minecraft:speed",
-                                            "duration": 400,
-                                            "amplifier": 0
-                                        }
-                                    ]
-                                }
-                            }
-                        },
-                        {
-                            "type": "minecraft:set_enchantments",
-                            "enchantments": {
-                                "minecraft:looting": 1
-                            }
-                        }
-                    ]
-                },
-                {
-                    "type": "minecraft:item",
-                    "name": "minecraft:potion",
-                    "weight": 1,
-                    "modifier": [
-                        {
-                            "type": "minecraft:set_components",
-                            "components": {
-                                "minecraft:item_name": {
-                                    "text": "混合药水·1效 | Blend ×1",
-                                    "color": "#b48cff",
-                                    "bold": true,
-                                    "italic": false
-                                },
-                                "minecraft:lore": [
-                                    {
-                                        "text": "效果：Strength",
-                                        "color": "#b48cff",
-                                        "italic": false
-                                    },
-                                    {
-                                        "text": "Effects: Strength",
+                                        "text": "Effects: Strength (Level I)",
                                         "color": "dark_gray",
                                         "italic": false
                                     }
@@ -124,10 +85,16 @@
                                     "custom_effects": [
                                         {
                                             "id": "minecraft:strength",
-                                            "duration": 400,
+                                            "duration": 1000,
                                             "amplifier": 0
                                         }
                                     ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·等级 I | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
                                 }
                             }
                         },
@@ -148,64 +115,19 @@
                             "type": "minecraft:set_components",
                             "components": {
                                 "minecraft:item_name": {
-                                    "text": "混合药水·1效 | Splash Blend ×1",
+                                    "text": "混合药水·1效·等级 I | Splash Blend ×1",
                                     "color": "#ff8a5c",
                                     "bold": true,
                                     "italic": false
                                 },
                                 "minecraft:lore": [
                                     {
-                                        "text": "效果：Strength",
+                                        "text": "效果：Resistance（I 级）",
                                         "color": "#ff8a5c",
                                         "italic": false
                                     },
                                     {
-                                        "text": "Effects: Strength",
-                                        "color": "dark_gray",
-                                        "italic": false
-                                    }
-                                ],
-                                "minecraft:potion_contents": {
-                                    "custom_effects": [
-                                        {
-                                            "id": "minecraft:strength",
-                                            "duration": 400,
-                                            "amplifier": 0
-                                        }
-                                    ]
-                                }
-                            }
-                        },
-                        {
-                            "type": "minecraft:set_enchantments",
-                            "enchantments": {
-                                "minecraft:looting": 1
-                            }
-                        }
-                    ]
-                },
-                {
-                    "type": "minecraft:item",
-                    "name": "minecraft:potion",
-                    "weight": 1,
-                    "modifier": [
-                        {
-                            "type": "minecraft:set_components",
-                            "components": {
-                                "minecraft:item_name": {
-                                    "text": "混合药水·1效 | Blend ×1",
-                                    "color": "#b48cff",
-                                    "bold": true,
-                                    "italic": false
-                                },
-                                "minecraft:lore": [
-                                    {
-                                        "text": "效果：Resistance",
-                                        "color": "#b48cff",
-                                        "italic": false
-                                    },
-                                    {
-                                        "text": "Effects: Resistance",
+                                        "text": "Effects: Resistance (Level I)",
                                         "color": "dark_gray",
                                         "italic": false
                                     }
@@ -214,10 +136,16 @@
                                     "custom_effects": [
                                         {
                                             "id": "minecraft:resistance",
-                                            "duration": 400,
+                                            "duration": 1000,
                                             "amplifier": 0
                                         }
                                     ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·等级 I | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
                                 }
                             }
                         },
@@ -238,64 +166,19 @@
                             "type": "minecraft:set_components",
                             "components": {
                                 "minecraft:item_name": {
-                                    "text": "混合药水·1效 | Splash Blend ×1",
+                                    "text": "混合药水·1效·等级 I | Splash Blend ×1",
                                     "color": "#ff8a5c",
                                     "bold": true,
                                     "italic": false
                                 },
                                 "minecraft:lore": [
                                     {
-                                        "text": "效果：Resistance",
+                                        "text": "效果：Regeneration（I 级）",
                                         "color": "#ff8a5c",
                                         "italic": false
                                     },
                                     {
-                                        "text": "Effects: Resistance",
-                                        "color": "dark_gray",
-                                        "italic": false
-                                    }
-                                ],
-                                "minecraft:potion_contents": {
-                                    "custom_effects": [
-                                        {
-                                            "id": "minecraft:resistance",
-                                            "duration": 400,
-                                            "amplifier": 0
-                                        }
-                                    ]
-                                }
-                            }
-                        },
-                        {
-                            "type": "minecraft:set_enchantments",
-                            "enchantments": {
-                                "minecraft:looting": 1
-                            }
-                        }
-                    ]
-                },
-                {
-                    "type": "minecraft:item",
-                    "name": "minecraft:potion",
-                    "weight": 1,
-                    "modifier": [
-                        {
-                            "type": "minecraft:set_components",
-                            "components": {
-                                "minecraft:item_name": {
-                                    "text": "混合药水·1效 | Blend ×1",
-                                    "color": "#b48cff",
-                                    "bold": true,
-                                    "italic": false
-                                },
-                                "minecraft:lore": [
-                                    {
-                                        "text": "效果：Regeneration",
-                                        "color": "#b48cff",
-                                        "italic": false
-                                    },
-                                    {
-                                        "text": "Effects: Regeneration",
+                                        "text": "Effects: Regeneration (Level I)",
                                         "color": "dark_gray",
                                         "italic": false
                                     }
@@ -304,100 +187,16 @@
                                     "custom_effects": [
                                         {
                                             "id": "minecraft:regeneration",
-                                            "duration": 400,
+                                            "duration": 1000,
                                             "amplifier": 0
                                         }
                                     ]
-                                }
-                            }
-                        },
-                        {
-                            "type": "minecraft:set_enchantments",
-                            "enchantments": {
-                                "minecraft:looting": 1
-                            }
-                        }
-                    ]
-                },
-                {
-                    "type": "minecraft:item",
-                    "name": "minecraft:splash_potion",
-                    "weight": 1,
-                    "modifier": [
-                        {
-                            "type": "minecraft:set_components",
-                            "components": {
-                                "minecraft:item_name": {
-                                    "text": "混合药水·1效 | Splash Blend ×1",
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·等级 I | Splash Blend ×1",
                                     "color": "#ff8a5c",
                                     "bold": true,
                                     "italic": false
-                                },
-                                "minecraft:lore": [
-                                    {
-                                        "text": "效果：Regeneration",
-                                        "color": "#ff8a5c",
-                                        "italic": false
-                                    },
-                                    {
-                                        "text": "Effects: Regeneration",
-                                        "color": "dark_gray",
-                                        "italic": false
-                                    }
-                                ],
-                                "minecraft:potion_contents": {
-                                    "custom_effects": [
-                                        {
-                                            "id": "minecraft:regeneration",
-                                            "duration": 400,
-                                            "amplifier": 0
-                                        }
-                                    ]
-                                }
-                            }
-                        },
-                        {
-                            "type": "minecraft:set_enchantments",
-                            "enchantments": {
-                                "minecraft:looting": 1
-                            }
-                        }
-                    ]
-                },
-                {
-                    "type": "minecraft:item",
-                    "name": "minecraft:potion",
-                    "weight": 1,
-                    "modifier": [
-                        {
-                            "type": "minecraft:set_components",
-                            "components": {
-                                "minecraft:item_name": {
-                                    "text": "混合药水·1效 | Blend ×1",
-                                    "color": "#b48cff",
-                                    "bold": true,
-                                    "italic": false
-                                },
-                                "minecraft:lore": [
-                                    {
-                                        "text": "效果：Fire Resistance",
-                                        "color": "#b48cff",
-                                        "italic": false
-                                    },
-                                    {
-                                        "text": "Effects: Fire Resistance",
-                                        "color": "dark_gray",
-                                        "italic": false
-                                    }
-                                ],
-                                "minecraft:potion_contents": {
-                                    "custom_effects": [
-                                        {
-                                            "id": "minecraft:fire_resistance",
-                                            "duration": 400,
-                                            "amplifier": 0
-                                        }
-                                    ]
                                 }
                             }
                         },
@@ -439,55 +238,16 @@
                                     "custom_effects": [
                                         {
                                             "id": "minecraft:fire_resistance",
-                                            "duration": 400,
+                                            "duration": 1000,
                                             "amplifier": 0
                                         }
                                     ]
-                                }
-                            }
-                        },
-                        {
-                            "type": "minecraft:set_enchantments",
-                            "enchantments": {
-                                "minecraft:looting": 1
-                            }
-                        }
-                    ]
-                },
-                {
-                    "type": "minecraft:item",
-                    "name": "minecraft:potion",
-                    "weight": 1,
-                    "modifier": [
-                        {
-                            "type": "minecraft:set_components",
-                            "components": {
-                                "minecraft:item_name": {
-                                    "text": "混合药水·1效 | Blend ×1",
-                                    "color": "#b48cff",
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效 | Splash Blend ×1",
+                                    "color": "#ff8a5c",
                                     "bold": true,
                                     "italic": false
-                                },
-                                "minecraft:lore": [
-                                    {
-                                        "text": "效果：Absorption",
-                                        "color": "#b48cff",
-                                        "italic": false
-                                    },
-                                    {
-                                        "text": "Effects: Absorption",
-                                        "color": "dark_gray",
-                                        "italic": false
-                                    }
-                                ],
-                                "minecraft:potion_contents": {
-                                    "custom_effects": [
-                                        {
-                                            "id": "minecraft:absorption",
-                                            "duration": 400,
-                                            "amplifier": 0
-                                        }
-                                    ]
                                 }
                             }
                         },
@@ -508,19 +268,19 @@
                             "type": "minecraft:set_components",
                             "components": {
                                 "minecraft:item_name": {
-                                    "text": "混合药水·1效 | Splash Blend ×1",
+                                    "text": "混合药水·1效·等级 I | Splash Blend ×1",
                                     "color": "#ff8a5c",
                                     "bold": true,
                                     "italic": false
                                 },
                                 "minecraft:lore": [
                                     {
-                                        "text": "效果：Absorption",
+                                        "text": "效果：Absorption（I 级）",
                                         "color": "#ff8a5c",
                                         "italic": false
                                     },
                                     {
-                                        "text": "Effects: Absorption",
+                                        "text": "Effects: Absorption (Level I)",
                                         "color": "dark_gray",
                                         "italic": false
                                     }
@@ -529,55 +289,16 @@
                                     "custom_effects": [
                                         {
                                             "id": "minecraft:absorption",
-                                            "duration": 400,
+                                            "duration": 1000,
                                             "amplifier": 0
                                         }
                                     ]
-                                }
-                            }
-                        },
-                        {
-                            "type": "minecraft:set_enchantments",
-                            "enchantments": {
-                                "minecraft:looting": 1
-                            }
-                        }
-                    ]
-                },
-                {
-                    "type": "minecraft:item",
-                    "name": "minecraft:potion",
-                    "weight": 1,
-                    "modifier": [
-                        {
-                            "type": "minecraft:set_components",
-                            "components": {
-                                "minecraft:item_name": {
-                                    "text": "混合药水·1效 | Blend ×1",
-                                    "color": "#b48cff",
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·等级 I | Splash Blend ×1",
+                                    "color": "#ff8a5c",
                                     "bold": true,
                                     "italic": false
-                                },
-                                "minecraft:lore": [
-                                    {
-                                        "text": "效果：Jump Boost",
-                                        "color": "#b48cff",
-                                        "italic": false
-                                    },
-                                    {
-                                        "text": "Effects: Jump Boost",
-                                        "color": "dark_gray",
-                                        "italic": false
-                                    }
-                                ],
-                                "minecraft:potion_contents": {
-                                    "custom_effects": [
-                                        {
-                                            "id": "minecraft:jump_boost",
-                                            "duration": 400,
-                                            "amplifier": 0
-                                        }
-                                    ]
                                 }
                             }
                         },
@@ -598,19 +319,19 @@
                             "type": "minecraft:set_components",
                             "components": {
                                 "minecraft:item_name": {
-                                    "text": "混合药水·1效 | Splash Blend ×1",
+                                    "text": "混合药水·1效·等级 I | Splash Blend ×1",
                                     "color": "#ff8a5c",
                                     "bold": true,
                                     "italic": false
                                 },
                                 "minecraft:lore": [
                                     {
-                                        "text": "效果：Jump Boost",
+                                        "text": "效果：Jump Boost（I 级）",
                                         "color": "#ff8a5c",
                                         "italic": false
                                     },
                                     {
-                                        "text": "Effects: Jump Boost",
+                                        "text": "Effects: Jump Boost (Level I)",
                                         "color": "dark_gray",
                                         "italic": false
                                     }
@@ -619,55 +340,16 @@
                                     "custom_effects": [
                                         {
                                             "id": "minecraft:jump_boost",
-                                            "duration": 400,
+                                            "duration": 1000,
                                             "amplifier": 0
                                         }
                                     ]
-                                }
-                            }
-                        },
-                        {
-                            "type": "minecraft:set_enchantments",
-                            "enchantments": {
-                                "minecraft:looting": 1
-                            }
-                        }
-                    ]
-                },
-                {
-                    "type": "minecraft:item",
-                    "name": "minecraft:potion",
-                    "weight": 1,
-                    "modifier": [
-                        {
-                            "type": "minecraft:set_components",
-                            "components": {
-                                "minecraft:item_name": {
-                                    "text": "混合药水·1效 | Blend ×1",
-                                    "color": "#b48cff",
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·等级 I | Splash Blend ×1",
+                                    "color": "#ff8a5c",
                                     "bold": true,
                                     "italic": false
-                                },
-                                "minecraft:lore": [
-                                    {
-                                        "text": "效果：Night Vision",
-                                        "color": "#b48cff",
-                                        "italic": false
-                                    },
-                                    {
-                                        "text": "Effects: Night Vision",
-                                        "color": "dark_gray",
-                                        "italic": false
-                                    }
-                                ],
-                                "minecraft:potion_contents": {
-                                    "custom_effects": [
-                                        {
-                                            "id": "minecraft:night_vision",
-                                            "duration": 400,
-                                            "amplifier": 0
-                                        }
-                                    ]
                                 }
                             }
                         },
@@ -709,10 +391,1801 @@
                                     "custom_effects": [
                                         {
                                             "id": "minecraft:night_vision",
-                                            "duration": 400,
+                                            "duration": 1000,
                                             "amplifier": 0
                                         }
                                     ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效 | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效 | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Levitation",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Levitation",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:levitation",
+                                            "duration": 500,
+                                            "amplifier": 0
+                                        }
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效 | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效·延长 | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Speed（延长）",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Speed (Extended)",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:speed",
+                                            "duration": 2000,
+                                            "amplifier": 0
+                                        }
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·延长 | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效·强化 | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Speed（强化）",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Speed (Strong)",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:speed",
+                                            "duration": 500,
+                                            "amplifier": 1
+                                        }
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·强化 | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效·延长 | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Strength（延长）",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Strength (Extended)",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:strength",
+                                            "duration": 2000,
+                                            "amplifier": 0
+                                        }
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·延长 | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效·强化 | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Strength（强化）",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Strength (Strong)",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:strength",
+                                            "duration": 500,
+                                            "amplifier": 1
+                                        }
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·强化 | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效·延长 | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Regeneration（延长）",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Regeneration (Extended)",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:regeneration",
+                                            "duration": 2000,
+                                            "amplifier": 0
+                                        }
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·延长 | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效·强化 | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Regeneration（强化）",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Regeneration (Strong)",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:regeneration",
+                                            "duration": 500,
+                                            "amplifier": 1
+                                        }
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·强化 | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效·延长 | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Jump Boost（延长）",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Jump Boost (Extended)",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:jump_boost",
+                                            "duration": 2000,
+                                            "amplifier": 0
+                                        }
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·延长 | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效·强化 | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Jump Boost（强化）",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Jump Boost (Strong)",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:jump_boost",
+                                            "duration": 500,
+                                            "amplifier": 1
+                                        }
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·强化 | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效·延长 | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Fire Resistance（延长）",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Fire Resistance (Extended)",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:fire_resistance",
+                                            "duration": 2000,
+                                            "amplifier": 0
+                                        }
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·延长 | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效·延长 | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Night Vision（延长）",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Night Vision (Extended)",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:night_vision",
+                                            "duration": 2000,
+                                            "amplifier": 0
+                                        }
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·延长 | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效·等级 II | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Speed（II 级）",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Speed (Level II)",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:speed",
+                                            "duration": 1000,
+                                            "amplifier": 1
+                                        }
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·等级 II | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效·等级 III | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Speed（III 级）",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Speed (Level III)",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:speed",
+                                            "duration": 1000,
+                                            "amplifier": 2
+                                        }
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·等级 III | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效·等级 IV | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Speed（IV 级）",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Speed (Level IV)",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:speed",
+                                            "duration": 1000,
+                                            "amplifier": 3
+                                        }
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·等级 IV | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效·等级 V | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Speed（V 级）",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Speed (Level V)",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:speed",
+                                            "duration": 1000,
+                                            "amplifier": 4
+                                        }
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·等级 V | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效·等级 II | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Strength（II 级）",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Strength (Level II)",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:strength",
+                                            "duration": 1000,
+                                            "amplifier": 1
+                                        }
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·等级 II | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效·等级 III | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Strength（III 级）",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Strength (Level III)",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:strength",
+                                            "duration": 1000,
+                                            "amplifier": 2
+                                        }
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·等级 III | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效·等级 IV | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Strength（IV 级）",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Strength (Level IV)",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:strength",
+                                            "duration": 1000,
+                                            "amplifier": 3
+                                        }
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·等级 IV | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效·等级 V | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Strength（V 级）",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Strength (Level V)",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:strength",
+                                            "duration": 1000,
+                                            "amplifier": 4
+                                        }
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·等级 V | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效·等级 II | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Resistance（II 级）",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Resistance (Level II)",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:resistance",
+                                            "duration": 1000,
+                                            "amplifier": 1
+                                        }
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·等级 II | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效·等级 III | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Resistance（III 级）",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Resistance (Level III)",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:resistance",
+                                            "duration": 1000,
+                                            "amplifier": 2
+                                        }
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·等级 III | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效·等级 IV | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Resistance（IV 级）",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Resistance (Level IV)",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:resistance",
+                                            "duration": 1000,
+                                            "amplifier": 3
+                                        }
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·等级 IV | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效·等级 V | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Resistance（V 级）",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Resistance (Level V)",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:resistance",
+                                            "duration": 1000,
+                                            "amplifier": 4
+                                        }
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·等级 V | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效·等级 II | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Regeneration（II 级）",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Regeneration (Level II)",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:regeneration",
+                                            "duration": 1000,
+                                            "amplifier": 1
+                                        }
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·等级 II | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效·等级 III | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Regeneration（III 级）",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Regeneration (Level III)",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:regeneration",
+                                            "duration": 1000,
+                                            "amplifier": 2
+                                        }
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·等级 III | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效·等级 IV | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Regeneration（IV 级）",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Regeneration (Level IV)",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:regeneration",
+                                            "duration": 1000,
+                                            "amplifier": 3
+                                        }
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·等级 IV | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效·等级 V | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Regeneration（V 级）",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Regeneration (Level V)",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:regeneration",
+                                            "duration": 1000,
+                                            "amplifier": 4
+                                        }
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·等级 V | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效·等级 II | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Absorption（II 级）",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Absorption (Level II)",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:absorption",
+                                            "duration": 1000,
+                                            "amplifier": 1
+                                        }
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·等级 II | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效·等级 III | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Absorption（III 级）",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Absorption (Level III)",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:absorption",
+                                            "duration": 1000,
+                                            "amplifier": 2
+                                        }
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·等级 III | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效·等级 IV | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Absorption（IV 级）",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Absorption (Level IV)",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:absorption",
+                                            "duration": 1000,
+                                            "amplifier": 3
+                                        }
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·等级 IV | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效·等级 V | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Absorption（V 级）",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Absorption (Level V)",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:absorption",
+                                            "duration": 1000,
+                                            "amplifier": 4
+                                        }
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·等级 V | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效·等级 II | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Jump Boost（II 级）",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Jump Boost (Level II)",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:jump_boost",
+                                            "duration": 1000,
+                                            "amplifier": 1
+                                        }
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·等级 II | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效·等级 III | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Jump Boost（III 级）",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Jump Boost (Level III)",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:jump_boost",
+                                            "duration": 1000,
+                                            "amplifier": 2
+                                        }
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·等级 III | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效·等级 IV | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Jump Boost（IV 级）",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Jump Boost (Level IV)",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:jump_boost",
+                                            "duration": 1000,
+                                            "amplifier": 3
+                                        }
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·等级 IV | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:looting": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:splash_potion",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "混合药水·1效·等级 V | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "效果：Jump Boost（V 级）",
+                                        "color": "#ff8a5c",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "Effects: Jump Boost (Level V)",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:potion_contents": {
+                                    "custom_effects": [
+                                        {
+                                            "id": "minecraft:jump_boost",
+                                            "duration": 1000,
+                                            "amplifier": 4
+                                        }
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "text": "混合药水·1效·等级 V | Splash Blend ×1",
+                                    "color": "#ff8a5c",
+                                    "bold": true,
+                                    "italic": false
                                 }
                             }
                         },

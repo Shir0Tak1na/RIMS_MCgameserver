@@ -479,7 +479,7 @@
                 {
                     "type": "minecraft:loot_table",
                     "value": "opencase:artifact/infinite/blocks",
-                    "weight": 15
+                    "weight": 8
                 }
             ]
         }

@@ -28,6 +28,11 @@
                     "type": "minecraft:loot_table",
                     "value": "rims:item/throwable_fire_charge",
                     "weight": 8
+                },
+                {
+                    "type": "minecraft:loot_table",
+                    "value": "rims:item/tracking_pointer",
+                    "weight": 6
                 }
             ]
         }

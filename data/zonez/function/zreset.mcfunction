@@ -30,5 +30,7 @@ schedule clear zonez:zphaseend
 schedule clear zonez:zphasefinal
 schedule clear zonez:zdeathmatch_wait
 schedule clear zonez:zdeathmatch_shrink
+schedule clear rims:bomb_drop
+schedule clear rims:final_drop
 kill @e[type=armor_stand,tag=zonez_centre,limit=100,sort=nearest]
 bossbar remove phase_barwait

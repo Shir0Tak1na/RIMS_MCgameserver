@@ -1,0 +1,2 @@
+# 主手每 tick：空弩态且玩家已手动装填了烟花 → 换成「双星烟花（伤害 +2）」的成品装填，不再额外扣火箭
+execute if items entity @s weapon.mainhand minecraft:crossbow[minecraft:custom_data~{id:"rims:firework_crossbow",state:0}] if data entity @s SelectedItem.components."minecraft:charged_projectiles"[0] if data entity @s SelectedItem.components."minecraft:charged_projectiles"[{id:"minecraft:firework_rocket"}] run function rims:item/firework_crossbow/reload

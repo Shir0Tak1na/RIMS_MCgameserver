@@ -1,0 +1,10 @@
+function colorparty:arena/gen_one
+function colorparty:arena/gen_one
+function colorparty:arena/gen_one
+function colorparty:arena/gen_one
+function colorparty:arena/gen_one
+function colorparty:arena/gen_one
+function colorparty:arena/gen_one
+function colorparty:arena/gen_one
+function colorparty:arena/gen_one
+function colorparty:arena/gen_one

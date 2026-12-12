@@ -10,7 +10,7 @@ bossbar set phase_bar0 players @a
 scoreboard players remove phase0_time safe_zone 1
 execute if score phase0_time safe_zone > #shrink_red safe_zone run bossbar set phase_bar0 color blue
 execute if score phase0_time safe_zone <= #shrink_red safe_zone run bossbar set phase_bar0 color red
-title @a actionbar {"text":"Restricting Game Area..","color":"gold","italic":true}
+# 缩圈进度由 phase_bar0 bossbar 显示，不再占用 actionbar 提示位
 # 缩圈跑完才接力下一阶段：保证「阶段等待 = 圈不动」的语义
 # 用「后面哪一段的等待计时还没开始」判断刚跑完的是哪一段缩圈
 # 第 0 段（479→239）也走这里：缩圈跑完才进阶段1，保证「阶段等待 = 圈不动」的语义

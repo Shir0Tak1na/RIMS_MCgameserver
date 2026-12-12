@@ -182,106 +182,40 @@
                     ]
                 },
                 {
-                    "type": "minecraft:group",
-                    "weight": 370,
-                    "children": [
-                        {
-                            "type": "minecraft:item",
-                            "name": "minecraft:bow",
-                            "modifier": [
-                                {
-                                    "type": "minecraft:enchant_randomly",
-                                    "only_compatible": true,
-                                    "options": "#rims:bow"
-                                },
-                                {
-                                    "type": "minecraft:set_damage",
-                                    "damage": {
-                                        "type": "minecraft:uniform",
-                                        "min": 0.05,
-                                        "max": 0.95
-                                    }
-                                },
-                                {
-                                    "type": "minecraft:set_enchantments",
-                                    "add": true,
-                                    "enchantments": {
-                                        "minecraft:mending": 1
-                                    }
-                                }
-                            ]
-                        },
-                        {
-                            "type": "minecraft:item",
-                            "name": "minecraft:arrow",
-                            "modifier": {
-                                "type": "minecraft:set_count",
-                                "count": {
-                                    "type": "minecraft:uniform",
-                                    "min": 8,
-                                    "max": 16
-                                }
-                            }
-                        }
-                    ]
-                },
-                {
-                    "type": "minecraft:group",
-                    "weight": 302,
-                    "children": [
-                        {
-                            "type": "minecraft:item",
-                            "name": "minecraft:bow",
-                            "modifier": [
-                                {
-                                    "type": "minecraft:enchant_randomly",
-                                    "only_compatible": true,
-                                    "options": "#rims:bow"
-                                },
-                                {
-                                    "type": "minecraft:enchant_randomly",
-                                    "only_compatible": true,
-                                    "options": "#rims:bow"
-                                },
-                                {
-                                    "type": "minecraft:set_damage",
-                                    "damage": {
-                                        "type": "minecraft:uniform",
-                                        "min": 0.05,
-                                        "max": 0.95
-                                    }
-                                },
-                                {
-                                    "type": "minecraft:set_enchantments",
-                                    "add": true,
-                                    "enchantments": {
-                                        "minecraft:mending": 1
-                                    }
-                                }
-                            ]
-                        },
-                        {
-                            "type": "minecraft:item",
-                            "name": "minecraft:arrow",
-                            "modifier": {
-                                "type": "minecraft:set_count",
-                                "count": {
-                                    "type": "minecraft:uniform",
-                                    "min": 8,
-                                    "max": 16
-                                }
-                            }
-                        }
-                    ]
-                },
-                {
                     "type": "minecraft:empty",
                     "weight": 837
                 },
                 {
                     "type": "minecraft:loot_table",
                     "value": "rims:item/firework_crossbow",
-                    "weight": 60
+                    "weight": 38
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:bow",
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:bow"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ],
+                    "weight": 90
                 }
             ]
         }

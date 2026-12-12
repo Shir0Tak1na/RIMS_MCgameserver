@@ -13,7 +13,8 @@
                             "components": {
                                 "custom_data": {
                                     "custom_item": true,
-                                    "id": "rims:repeater_crossbow"
+                                    "id": "rims:repeater_crossbow",
+                                    "mag_state": 1
                                 },
                                 "minecraft:charged_projectiles": [
                                     {
@@ -69,6 +70,7 @@
                                         "italic": true
                                     }
                                 ],
+                                "minecraft:unbreakable": {},
                                 "minecraft:enchantments": {
                                     "minecraft:unbreaking": 1
                                 }

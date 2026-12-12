@@ -54,7 +54,7 @@
                             },
                             "minecraft:enchantment_glint_override": true,
                             "minecraft:use_cooldown": {
-                                "seconds": 0.75,
+                                "seconds": 0.35,
                                 "cooldown_group": "rims:wind_charge"
                             },
                             "minecraft:max_stack_size": 1

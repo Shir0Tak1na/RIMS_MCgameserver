@@ -3,6 +3,8 @@
 scoreboard players set @s rims_death 0
 scoreboard players set @s rims_death_last 0
 tag @s remove alive
+attribute @s minecraft:scale modifier remove rims:mushroom_scale
+scoreboard players set @s mushroom_expire 0
 tag @s add eliminated
 tag @s remove skydiving
 # 观战优化：doImmediateRespawn 让死亡后原地复活，这里立刻切成旁观，并把重生点钉在死亡处

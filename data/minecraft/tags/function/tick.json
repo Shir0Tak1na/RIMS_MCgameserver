@@ -6,6 +6,9 @@
         "rims:death_tick",
         "rims:game/flow",
         "rims:hud/tick",
-        "rims:item/paving_egg/tick"
+        "rims:item/paving_egg/tick",
+        "rims:bomb_tick",
+        "bridge:tick",
+        "colorparty:tick"
     ]
 }

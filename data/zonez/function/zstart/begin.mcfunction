@@ -3,20 +3,37 @@
 # 开局所有人一律回到生存：包括上次中止时可能残留的旁观者
 gamemode survival @a
 gamerule keep_inventory true
+# 开局再次兜底：清掉地图区域内残留的掉落物/船/矿车/生物等
+function rims:reset/entities
 tellraw @a {"text":"[dbg] begin 开始","color":"dark_gray"}
 # 开局清空背包（主背包 + 装备 + 副手）；末影箱和鞘翅也单独清，避免夹带
 clear @a
 clear @a minecraft:elytra
 execute as @a run data modify entity @s EnderItems set value []
+# 跨局隔离：重置诸葛连弩弹匣，并确保两个弩的 shot 成就可以再次触发
+advancement revoke @a only rims:player/shot_firework_crossbow
+advancement revoke @a only rims:player/shot_repeater_crossbow
+advancement revoke @a only rims:player/use_tracker
+scoreboard players set @a rims_ammo 32
 effect clear @a
 xp set @a 0 levels
 # 不空投时在这里发基础补给；空投模式会在起飞前最后一次清空后由 drop/launch 发
 execute unless score cfg_drop rims_cfg matches 1 run function rims:game/kit
 # 附魔要等级：给 30 级初始经验，配合青金石和 32 书架当场改装备
 xp add @a 30 levels
-# 本局最大生命 40（20 颗心），并回满
-execute as @a run attribute @s minecraft:max_health base set 40
+# 本局最大生命 50（25 颗心），并回满
+execute as @a run attribute @s minecraft:max_health base set 50
 effect give @a minecraft:instant_health 1 20 true
+scoreboard players reset @a rims_hp_last
+scoreboard players set @a rims_stats 0
+execute as @a run attribute @s minecraft:scale modifier remove rims:mushroom_scale
+scoreboard players set @a mushroom_expire 0
+scoreboard players set #time rims_buff 0
+advancement revoke @a only rims:player/use_wanted
+advancement revoke @a only rims:player/use_grow_mushroom
+advancement revoke @a only rims:player/use_shrink_mushroom
+advancement revoke @a only rims:player/mushroom_hurt_player
+advancement revoke @a only rims:player/mushroom_attack
 # 把世界出生点挪到地图中心上空（原版出生点 240,64,432 在场地外，死了原地复活会掉到图外）
 setworldspawn -120 150 -120
 # 不再在开局统一重设全员重生点：重生走世界出生点 / 上一局结算时已复位过的个人重生点

@@ -1,0 +1,45 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:brown_mushroom",
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:custom_data": {
+                                    "rims_mushroom": "grow"
+                                },
+                                "minecraft:item_name": {
+                                    "text": "膨大菇 | Growth Mushroom",
+                                    "color": "#d8a35a",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "右键：对自己使用，放大 50%（30 秒）\n左键攻击玩家：对目标使用",
+                                        "color": "#d8a35a",
+                                        "italic": false
+                                    }
+                                ],
+                                "consumable": {
+                                    "consume_seconds": 0.05,
+                                    "animation": "none",
+                                    "has_consume_particles": false,
+                                    "sound": "minecraft:entity.generic.eat"
+                                },
+                                "minecraft:max_stack_size": 1,
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

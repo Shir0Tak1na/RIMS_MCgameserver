@@ -7,6 +7,7 @@ schedule clear opencase:carepackagedrop
 schedule clear opencase:carepackage_ensure
 schedule clear opencase:carepackage_glow
 schedule clear opencase:carepackage_glow_end
+schedule clear opencase:glow_firework_repeat
 # 清掉上一箱留下的标记/发光（否则每次空投都会多一个 care_package_marker，sort=nearest 可能定位到旧点）
 kill @e[type=armor_stand,tag=care_package_marker]
 kill @e[tag=cp_glow]
@@ -26,6 +27,8 @@ scoreboard players set #70 drop_info 70
 scoreboard players set warn_time drop_info 600
 # cp_busy：本次空投进行中（由 carepackagedrop 置 1，reset 置 0）
 scoreboard players set cp_busy drop_info 1
+# cp_placed：本次空投是否已经成功放下箱子（放置成功置 1，兜底只认这个标记，防止被挖后补出第二个箱子）
+scoreboard players set cp_placed drop_info 0
 # 落点方块坐标：positionselected 会在吸附地表后写入真实值，箱子/光柱/烟花都以它为准
 scoreboard players set drop_y drop_info 100
 scoreboard players set bx drop_info 9999

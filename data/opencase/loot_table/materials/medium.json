@@ -219,7 +219,7 @@
                 {
                     "type": "minecraft:item",
                     "name": "minecraft:book",
-                    "weight": 20,
+                    "weight": 40,
                     "modifier": [
                         {
                             "type": "minecraft:set_count",

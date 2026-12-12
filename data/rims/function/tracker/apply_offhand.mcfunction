@@ -1,0 +1,1 @@
+$execute if items entity @s weapon.offhand minecraft:recovery_compass[minecraft:custom_data~{rims_tracker:true}] run data modify entity @s Inventory[{Slot:-106b}].components."minecraft:lodestone_tracker" set value {target:{dimension:"minecraft:overworld",pos:[I;$(x),$(y),$(z)]},tracked:true}

@@ -1,0 +1,19 @@
+{
+    "criteria": {
+        "used": {
+            "trigger": "minecraft:consume_item",
+            "conditions": {
+                "item": {
+                    "predicates": {
+                        "minecraft:custom_data": {
+                            "rims_tracker": true
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "rims:tracker/use"
+    }
+}

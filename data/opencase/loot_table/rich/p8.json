@@ -31,64 +31,47 @@
                     }
                 },
                 {
-                    "type": "minecraft:group",
-                    "weight": 6,
-                    "children": [
+                    "type": "minecraft:item",
+                    "name": "minecraft:crossbow",
+                    "modifier": [
                         {
-                            "type": "minecraft:item",
-                            "name": "minecraft:crossbow",
-                            "modifier": [
-                                {
-                                    "type": "minecraft:set_count",
-                                    "count": {
-                                        "type": "minecraft:uniform",
-                                        "min": 1,
-                                        "max": 1
-                                    }
-                                },
-                                {
-                                    "type": "minecraft:set_enchantments",
-                                    "enchantments": {
-                                        "minecraft:multishot": 1,
-                                        "minecraft:piercing": 4,
-                                        "minecraft:quick_charge": 3
-                                    }
-                                },
-                                {
-                                    "type": "minecraft:enchant_randomly",
-                                    "options": "#rims:crossbow",
-                                    "only_compatible": true
-                                },
-                                {
-                                    "type": "minecraft:set_damage",
-                                    "damage": {
-                                        "type": "minecraft:uniform",
-                                        "min": 0.05,
-                                        "max": 0.95
-                                    }
-                                },
-                                {
-                                    "type": "minecraft:set_enchantments",
-                                    "add": true,
-                                    "enchantments": {
-                                        "minecraft:mending": 1
-                                    }
-                                }
-                            ]
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 1,
+                                "max": 1
+                            }
                         },
                         {
-                            "type": "minecraft:item",
-                            "name": "minecraft:arrow",
-                            "modifier": {
-                                "type": "minecraft:set_count",
-                                "count": {
-                                    "type": "minecraft:uniform",
-                                    "min": 8,
-                                    "max": 16
-                                }
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:multishot": 1,
+                                "minecraft:piercing": 4,
+                                "minecraft:quick_charge": 3
+                            }
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "options": "#rims:crossbow",
+                            "only_compatible": true
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
                             }
                         }
-                    ]
+                    ],
+                    "weight": 6
                 },
                 {
                     "type": "minecraft:item",
@@ -767,16 +750,21 @@
                 {
                     "type": "minecraft:loot_table",
                     "value": "opencase:artifact/infinite/milk",
-                    "weight": 4
+                    "weight": 2
                 },
                 {
                     "type": "minecraft:loot_table",
                     "value": "opencase:artifact/infinite/boat",
-                    "weight": 4
+                    "weight": 2
                 },
                 {
                     "type": "minecraft:loot_table",
                     "value": "opencase:artifact/infinite/wind_charge",
+                    "weight": 2
+                },
+                {
+                    "type": "minecraft:loot_table",
+                    "value": "rims:item/wanted_poster",
                     "weight": 4
                 }
             ]

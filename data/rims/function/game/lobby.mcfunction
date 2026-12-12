@@ -1,5 +1,9 @@
 # 开局前的大厅等待：玩家在跑酷塔上，地图在后台构建
 # 60 秒倒计时（可在 /function rims:cfg 里改）结束后入场；地图没建完就继续等
+execute if score state br_state matches 1.. run tellraw @a {"text":"[RIMS] 小游戏进行中，先结束小游戏。","color":"red"}
+execute if score state br_state matches 1.. run return 0
+execute if score state cp_state matches 1.. run tellraw @a {"text":"[RIMS] 小游戏进行中，先结束小游戏。","color":"red"}
+execute if score state cp_state matches 1.. run return 0
 function rims:game/stop
 function rims:lobby/tp
 # 进大厅就先清空背包与状态：避免上一局的装备/药水带进等待区

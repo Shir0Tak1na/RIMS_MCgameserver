@@ -1,9 +1,6 @@
-# 装填（主手）：消耗 1 支箭；弹匣写在物品自身 custom_data.mag
-function rims:item/repeater_crossbow/get_slot
-function rims:item/repeater_crossbow/pull with storage rims:rep
+# 装填（主手）：从背包取最多 32 支箭装进弹匣，1 支箭 = 1 发（创造模式同样要扣箭）
 scoreboard players set #ar rims_ammo 0
-execute store result score #ar rims_ammo run clear @s minecraft:arrow 0
-execute if score #ar rims_ammo matches 1.. run clear @s minecraft:arrow 1
-execute if score #ar rims_ammo matches 1.. run data modify storage rims:rep item.components."minecraft:custom_data".mag set value 32
-execute if score #ar rims_ammo matches 1.. run data modify storage rims:rep item.components."minecraft:charged_projectiles" set value [{id:"minecraft:arrow",count:1}]
-execute if score #ar rims_ammo matches 1.. run function rims:item/repeater_crossbow/push with storage rims:rep
+execute store result score #ar rims_ammo run clear @s minecraft:arrow 32
+execute if score #ar rims_ammo matches 1.. run loot replace entity @s weapon.mainhand loot rims:item/repeater_crossbow/loaded
+execute if score #ar rims_ammo matches 1.. run scoreboard players operation @s rims_ammo = #ar rims_ammo
+execute if score #ar rims_ammo matches 1.. run title @s actionbar {"text":"诸葛连弩：装填 ","color":"#9fd8ff","extra":[{"score":{"name":"@s","objective":"rims_ammo"}},{"text":" / 32（消耗 "},{"score":{"name":"#ar","objective":"rims_ammo"}},{"text":" 支箭）"}]}

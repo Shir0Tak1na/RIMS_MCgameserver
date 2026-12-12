@@ -1,14 +1,11 @@
-# 主手开火：mag-1 写回物品；补膛交给下一 tick 的 charge_main
-function rims:item/repeater_crossbow/get_slot
-function rims:item/repeater_crossbow/pull with storage rims:rep
-scoreboard players set #mag rims_ammo 32
-execute if data storage rims:rep item.components."minecraft:custom_data".mag store result score #mag rims_ammo run data get storage rims:rep item.components."minecraft:custom_data".mag
-execute if score #mag rims_ammo matches ..0 run scoreboard players set #mag rims_ammo 32
-scoreboard players remove #mag rims_ammo 1
-execute if score #mag rims_ammo matches ..0 run scoreboard players set #mag rims_ammo 0
-execute store result storage rims:rep mag int 1 run scoreboard players get #mag rims_ammo
-data modify storage rims:rep item.components."minecraft:custom_data".mag set from storage rims:rep mag
-function rims:item/repeater_crossbow/push with storage rims:rep
-execute if score #mag rims_ammo matches 1.. run scoreboard players operation @s rims_ammo = #mag rims_ammo
-execute if score #mag rims_ammo matches 1.. run title @s actionbar {"text":"诸葛连弩 剩余 ","color":"#9fd8ff","extra":[{"score":{"name":"@s","objective":"rims_ammo"}},{"text":" / 32"}]}
-execute if score #mag rims_ammo matches ..0 run title @s actionbar {"text":"诸葛连弩：弹匣已空。","color":"#ff5a5a"}
+# 主手开火：弹匣 -1。
+# 还有弹 → 立刻装回去；这一发把弹匣打空 → 变空弩，等玩家自己手动上膛；
+# 开火前弹匣就是 0 → 说明这是玩家手拉上膛打出的那一发，按背包箭矢补满弹匣
+execute unless score @s rims_ammo matches -2147483648..2147483647 run scoreboard players set @s rims_ammo 32
+scoreboard players operation #before rims_ammo = @s rims_ammo
+scoreboard players remove @s rims_ammo 1
+execute if score @s rims_ammo matches 1.. run loot replace entity @s weapon.mainhand loot rims:item/repeater_crossbow/loaded
+execute if score @s rims_ammo matches 1.. run title @s actionbar {"text":"诸葛连弩 剩余 ","color":"#9fd8ff","extra":[{"score":{"name":"@s","objective":"rims_ammo"}},{"text":" / 32"}]}
+execute if score #before rims_ammo matches ..0 run function rims:item/repeater_crossbow/cock_refill_main
+execute if score #before rims_ammo matches 1.. if score @s rims_ammo matches ..0 run loot replace entity @s weapon.mainhand loot rims:item/repeater_crossbow/empty
+execute if score #before rims_ammo matches 1.. if score @s rims_ammo matches ..0 run function rims:item/repeater_crossbow/empty

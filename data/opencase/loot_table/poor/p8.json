@@ -375,17 +375,17 @@
                 {
                     "type": "minecraft:loot_table",
                     "value": "opencase:artifact/infinite/milk",
-                    "weight": 2
+                    "weight": 1
                 },
                 {
                     "type": "minecraft:loot_table",
                     "value": "opencase:artifact/infinite/boat",
-                    "weight": 2
+                    "weight": 1
                 },
                 {
                     "type": "minecraft:loot_table",
                     "value": "opencase:artifact/infinite/wind_charge",
-                    "weight": 2
+                    "weight": 1
                 }
             ]
         }

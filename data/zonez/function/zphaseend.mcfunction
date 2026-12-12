@@ -14,6 +14,6 @@ bossbar set phase_bare color red
 bossbar set phase_bare players @a
 scoreboard players operation phasebare_time safe_zone = #ft rims_cfg
 execute store result bossbar phase_bare value run scoreboard players get phasebare_time safe_zone
-# 和 worldborder set 5 1200t 同步的 60 秒倒计时，由 zphasefinal 驱动
+# 和 worldborder set 7 1200t 同步的 60 秒倒计时，由 zphasefinal 驱动
 schedule function zonez:zphasefinal 1t
 scoreboard players set state rims_game 5
