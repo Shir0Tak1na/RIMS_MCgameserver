@@ -7,7 +7,7 @@ title @a title {"text":"蓝队得分！","color":"blue","bold":true}
 execute as @a[tag=br_red] run title @s subtitle {"text":"回防太慢了","color":"gray"}
 execute as @a[tag=br_red] run title @s title {"text":"失守","color":"red","bold":true}
 execute at @a[tag=br_blue] run particle minecraft:firework ~ ~1 ~ 0.4 0.4 0.4 0.15 30
-playsound minecraft:entity.player.levelup master @a 2000 201 0 1 1
+playsound minecraft:entity.player.levelup master @a -852 85 -255 1 1
 tellraw @a {"text":"[战桥] 蓝队得分，当前比分 ","color":"blue","extra":[{"score":{"name":"红队","objective":"br_score"}},{"text":" : ","color":"gray"},{"score":{"name":"蓝队","objective":"br_score"}}]}
 execute if score target_goals br_cfg matches 1.. if score 蓝队 br_score >= target_goals br_cfg run function bridge:game/win_blue
 execute if score target_goals br_cfg matches 1.. if score 蓝队 br_score >= target_goals br_cfg run return 0

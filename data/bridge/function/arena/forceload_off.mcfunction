@@ -1,1 +1,1 @@
-forceload remove 1952 -16 2047 15
+forceload remove -872 -313 -832 -197

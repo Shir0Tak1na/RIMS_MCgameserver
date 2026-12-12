@@ -4,14 +4,14 @@ execute as @a[tag=br_respawning] run function bridge:player/respawn_tick
 
 # 记录 Y，掉出场地直接复活
 execute as @a[tag=br_alive] store result score @s br_y run data get entity @s Pos[1]
-execute as @a[tag=br_alive,scores={br_y=..190}] run function bridge:player/fall_out
+execute as @a[tag=br_alive,scores={br_y=..64}] run function bridge:player/fall_out
 
 # 死亡（PvP / 摔落 / 其它）→ 复活流程
 execute as @a[tag=br_alive,scores={br_death=1..}] run function bridge:player/on_death
 
 # 进球判定：蓝队进红洞，红队进蓝洞
-execute if score #lock br_tmp matches 0 as @a[tag=br_blue,tag=br_alive] at @s if entity @s[x=1963,y=194,z=-1,dx=3,dy=6,dz=3] run function bridge:round/score_blue
-execute if score #lock br_tmp matches 0 as @a[tag=br_red,tag=br_alive] at @s if entity @s[x=2035,y=194,z=-1,dx=3,dy=6,dz=3] run function bridge:round/score_red
+execute if score #lock br_tmp matches 0 as @a[tag=br_blue,tag=br_alive] at @s if entity @s[x=-853,y=83,z=-295,dx=2,dy=0,dz=2] run function bridge:round/score_blue
+execute if score #lock br_tmp matches 0 as @a[tag=br_red,tag=br_alive] at @s if entity @s[x=-853,y=82,z=-217,dx=2,dy=1,dz=2] run function bridge:round/score_red
 
 # 箭矢自动回复：每 70t 最多补到 3 支
 execute as @a[tag=br_alive] run function bridge:kit/arrow_tick
