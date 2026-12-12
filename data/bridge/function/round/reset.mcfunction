@@ -7,6 +7,6 @@ tag @a remove br_scored
 scoreboard players set #lock br_tmp 0
 scoreboard players set #ui br_tmp 0
 scoreboard players set state br_state 3
-title @a subtitle {"text":"比分 ","color":"gray"}
+title @a subtitle {"text":"红 ","color":"red","extra":[{"score":{"name":"红队","objective":"br_score"}},{"text":"  :  ","color":"gray"},{"score":{"name":"蓝队","objective":"br_score"}},{"text":"  蓝","color":"blue"}]}
 title @a title {"text":"READY","color":"green","bold":true}
 function bridge:ui/update

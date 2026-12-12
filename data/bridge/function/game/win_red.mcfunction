@@ -1,7 +1,7 @@
 execute if score state br_state matches 5 run return 0
 scoreboard players set state br_state 5
 scoreboard players set #lock br_tmp 1
-title @a subtitle {"text":"蓝队洞口被攻破","color":"gray"}
+title @a subtitle {"text":"红队率先攻破蓝队洞口","color":"gray"}
 title @a title {"text":"红队胜利","color":"red","bold":true}
 execute as @a[tag=br_red] run title @s subtitle {"text":"你们赢下了这场战桥","color":"yellow"}
 execute as @a[tag=br_red] run title @s title {"text":"VICTORY","color":"gold","bold":true}

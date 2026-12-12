@@ -2,9 +2,9 @@ execute unless score state br_state matches 3 run return 0
 execute unless score #lock br_tmp matches 0 run return 0
 scoreboard players set #lock br_tmp 1
 scoreboard players add 红队 br_score 1
-title @a subtitle {"text":"蓝队基地洞口被攻破","color":"gray"}
-title @a title {"text":"红队得分！","color":"red","bold":true}
-execute as @a[tag=br_blue] run title @s subtitle {"text":"回防太慢了","color":"gray"}
+title @a subtitle {"text":"红队攻破了蓝队的洞口","color":"gray"}
+title @a title {"text":"红队 +1","color":"red","bold":true}
+execute as @a[tag=br_blue] run title @s subtitle {"text":"蓝队洞口失守","color":"gray"}
 execute as @a[tag=br_blue] run title @s title {"text":"失守","color":"red","bold":true}
 execute at @a[tag=br_red] run particle minecraft:firework ~ ~1 ~ 0.4 0.4 0.4 0.15 30
 playsound minecraft:entity.player.levelup master @a -852 85 -255 1 1
