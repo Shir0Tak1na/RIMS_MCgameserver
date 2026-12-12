@@ -1,3 +1,4 @@
+tag @s remove br_spec
 gamemode survival @s
 clear @s
 effect clear @s
