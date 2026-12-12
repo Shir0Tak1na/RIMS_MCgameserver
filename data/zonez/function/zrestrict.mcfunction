@@ -6,7 +6,7 @@
 #第四阶段的区域限制和参数。
 execute if score phase4_time safe_zone matches 0 if score phase3_time safe_zone matches 0 if score phase2_time safe_zone matches 0 if score phase1_time safe_zone matches 0 run function zonez:shrink4
 execute if score phase4_time safe_zone matches 0 if score phase3_time safe_zone matches 0 if score phase2_time safe_zone matches 0 if score phase1_time safe_zone matches 0 run function rims:border/bd4
-execute if score phase4_time safe_zone matches 0 if score phase3_time safe_zone matches 0 if score phase2_time safe_zone matches 0 if score phase1_time safe_zone matches 0 run scoreboard players set size_r safe_zone 2
+execute if score phase4_time safe_zone matches 0 if score phase3_time safe_zone matches 0 if score phase2_time safe_zone matches 0 if score phase1_time safe_zone matches 0 run scoreboard players set size_r safe_zone 3
 #第三阶段的区域限制和参数。
 execute if score phase3_time safe_zone matches 0 if score phase2_time safe_zone matches 0 if score phase1_time safe_zone matches 0 if score phase4_time safe_zone > phase3_time safe_zone run function zonez:shrink3
 execute if score phase3_time safe_zone matches 0 if score phase2_time safe_zone matches 0 if score phase1_time safe_zone matches 0 if score phase4_time safe_zone > phase3_time safe_zone run function rims:border/bd3

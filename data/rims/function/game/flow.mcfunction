@@ -11,16 +11,21 @@ execute if score timer rims_game matches 12000 if score state rims_game matches 
 
 # ===== 开场保险 =====
 # 状态 2（建图中）且地图已就绪：不管大厅倒计时那条链有没有断，直接入场
-execute if score state rims_game matches 2 if score #map_ready rims_game matches 1 if score lobby_time rims_game matches ..0 run function rims:game/lobby_go
+# mg_autostart=1（/game/run 一键开局）时入场由 mapgen/done 负责，这里不抢；=0（大厅开局）时才是兜底
+execute if score state rims_game matches 2 if score mg_autostart mapgen matches 0 if score #map_ready rims_game matches 1 if score lobby_time rims_game matches ..0 run function rims:game/lobby_go
 
 # ===== 空投保险 =====
 # 状态 3（该空投了）但 drop_active 还是 0：说明 launch 没被排上，5 秒后重排一次
-execute if score state rims_game matches 3 if score drop_active rims_drop matches 0 if score timer rims_game matches 100 run function rims:drop/start
-execute if score state rims_game matches 3 if score drop_active rims_drop matches 0 if score timer rims_game matches 100 run tellraw @a {"text":"[Game] 空投未触发，已重新排程。","color":"yellow"}
+execute if score state rims_game matches 3 if score cfg_drop rims_cfg matches 1 if score drop_active rims_drop matches 0 if score timer rims_game matches 100 run function rims:drop/start
+execute if score state rims_game matches 3 if score cfg_drop rims_cfg matches 1 if score drop_active rims_drop matches 0 if score timer rims_game matches 100 run tellraw @a {"text":"[Game] 空投未触发，已重新排程。","color":"yellow"}
 
 # ===== 存活 / 胜负 =====
 # 重生点跟着玩家走：doImmediateRespawn 开启后死亡瞬间原地复活，再由 eliminate 切成旁观
-execute if score state rims_game matches 3..7 as @a[tag=alive] at @s run spawnpoint @s ~ ~ ~
+execute if score state rims_game matches 4..7 as @a[tag=alive] at @s run spawnpoint @s ~ ~ ~
+# 对局中途特别加入的玩家：补登记为参赛者，否则他会「打不死也不计入胜负」
+execute if score state rims_game matches 4..7 as @a[tag=!alive,tag=!eliminated,gamemode=!spectator] run scoreboard players add #match_players rims_game 1
+execute if score state rims_game matches 4..7 as @a[tag=!alive,tag=!eliminated,gamemode=!spectator] run tellraw @s {"text":"[Game] 已把你这局补登记为参赛者。","color":"aqua"}
+execute if score state rims_game matches 4..7 as @a[tag=!alive,tag=!eliminated,gamemode=!spectator] run tag @s add alive
 
 # 锭刀：按背包里对应锭的数量维护攻击力加成（0.5/个）
 execute as @a run function rims:ingot_sword/tick

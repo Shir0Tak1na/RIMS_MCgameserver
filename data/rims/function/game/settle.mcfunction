@@ -1,6 +1,14 @@
 # 结算后归位。只认 state 6，避免中途被新开的 /function rims:game/run 误伤
 execute unless score state rims_game matches 6 run return 0
 function rims:game/stop_zone
+# 结算必须把空投链一起停掉：否则 drop/tick 会在归位后又把 state 改回 4，凭空开出一局
+function rims:drop/stop
+scoreboard players set drop_grace rims_drop 0
+tag @a remove skydiving
+clear @a minecraft:elytra
+clear @a minecraft:firework_rocket
+effect clear @a minecraft:slow_falling
+effect clear @a minecraft:saturation
 # 解除世界边界：否则结算后还站在小圈里的人会被边界一直扣血
 function zonez:zreset
 # 比赛结束了，把旁观者放回生存并清掉标记，否则 flow 会一直把人按回旁观

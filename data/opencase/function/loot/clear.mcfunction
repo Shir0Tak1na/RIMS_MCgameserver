@@ -4,3 +4,10 @@ execute as @e[type=armor_stand,tag=loot_point] at @s if block ~ ~ ~ minecraft:ba
 kill @e[type=armor_stand,tag=loot_point]
 kill @e[tag=lootglow]
 kill @e[tag=cp_glow]
+# 取消还在排队的放点/复核链：否则清场之后它们会继续往场里放箱子，而点位实体已删，下一局再也清不到
+schedule clear opencase:loot/summon_point
+schedule clear opencase:loot/scan_tick
+schedule clear opencase:loot/place_all
+schedule clear opencase:loot/ensure
+schedule clear opencase:loot/settle
+scoreboard players set #glow_on rims_game 0

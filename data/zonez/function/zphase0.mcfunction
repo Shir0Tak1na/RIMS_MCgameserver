@@ -12,9 +12,11 @@ execute if score phase0_time safe_zone > #shrink_red safe_zone run bossbar set p
 execute if score phase0_time safe_zone <= #shrink_red safe_zone run bossbar set phase_bar0 color red
 title @a actionbar {"text":"Restricting Game Area..","color":"gold","italic":true}
 # 缩圈跑完才接力下一阶段：保证「阶段等待 = 圈不动」的语义
-# 用阶段计时器的先后关系判断刚跑完的是哪一段缩圈（未开始的阶段仍是满值）
-execute if score phase0_time safe_zone matches 0 if score phase1_time safe_zone matches 0 if score phase2_time safe_zone > phase1_time safe_zone run schedule function zonez:zphase2 1t
-execute if score phase0_time safe_zone matches 0 if score phase1_time safe_zone matches 0 if score phase2_time safe_zone matches 0 if score phase3_time safe_zone > phase2_time safe_zone run schedule function zonez:zphase3 1t
-execute if score phase0_time safe_zone matches 0 if score phase1_time safe_zone matches 0 if score phase2_time safe_zone matches 0 if score phase3_time safe_zone matches 0 if score phase4_time safe_zone > phase3_time safe_zone run schedule function zonez:zphase4 1t
+# 用「后面哪一段的等待计时还没开始」判断刚跑完的是哪一段缩圈
+# 第 0 段（479→239）也走这里：缩圈跑完才进阶段1，保证「阶段等待 = 圈不动」的语义
+execute if score phase0_time safe_zone matches 0 if score phase1_time safe_zone matches 1.. run schedule function zonez:zphase1 1t
+execute if score phase0_time safe_zone matches 0 if score phase1_time safe_zone matches 0 if score phase2_time safe_zone matches 1.. run schedule function zonez:zphase2 1t
+execute if score phase0_time safe_zone matches 0 if score phase1_time safe_zone matches 0 if score phase2_time safe_zone matches 0 if score phase3_time safe_zone matches 1.. run schedule function zonez:zphase3 1t
+execute if score phase0_time safe_zone matches 0 if score phase1_time safe_zone matches 0 if score phase2_time safe_zone matches 0 if score phase3_time safe_zone matches 0 if score phase4_time safe_zone matches 1.. run schedule function zonez:zphase4 1t
 execute if score phase0_time safe_zone matches 0 run bossbar set phase_bar0 visible false
 execute if score phase0_time safe_zone matches 1.. run schedule function zonez:zphase0 1t

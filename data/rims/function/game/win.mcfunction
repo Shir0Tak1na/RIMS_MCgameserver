@@ -4,6 +4,8 @@
 execute if score state rims_game matches 6 run return 0
 scoreboard players set state rims_game 6
 function rims:game/stop_zone
+# 兜底：确保结算后没有任何空投链残留
+function rims:drop/stop
 execute as @a[tag=alive] run title @s subtitle {"text":"你是最后的幸存者","color":"yellow"}
 execute as @a[tag=alive] run title @s title {"text":"VICTORY","color":"gold","bold":true}
 execute as @a[tag=!alive] run title @s subtitle {"text":"最后一名幸存者诞生","color":"yellow"}

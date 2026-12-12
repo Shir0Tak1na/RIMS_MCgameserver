@@ -3,15 +3,34 @@
 # 用法： /function rims:mapgen/all
 # 会清掉 65 层以上的一切方块，基岩(64)保留
 # 清空按 16x16 区块柱分 225 段（每 tick 1 根，只碰约 4 个区块），约 11 秒，峰值和一次 place template 相当
-# 注意：中途不要重复执行，否则会叠
+# 安全入口：重复执行会先作废上一轮整条链（令牌 + schedule 清理），不会叠图
 # ============================================================
 scoreboard objectives add mapgen dummy "MapGen"
 scoreboard players set mg_autostart mapgen 0
+# 安全入口：开新局前先作废整条 mapgen 链，避免上一轮的 done / carve / 地下填充污染这一轮
+schedule clear rims:mapgen/clear_step
+schedule clear rims:mapgen/step
+schedule clear rims:mapgen/retry
+schedule clear rims:mapgen/carve
+schedule clear rims:mapgen/done
+schedule clear rims:mapgen/fill_under2
+schedule clear rims:mapgen/fill_under3
+schedule clear rims:mapgen/fill_under4
+data remove storage rims:mapgen job
+data modify storage rims:mapgen retry set value []
+data remove storage rims:mapgen failed
+# 本轮建图令牌：done 只接受与它相同的完成回调，见 mapgen/done
+scoreboard players add mg_gen mapgen 1
+scoreboard players set #mg_expect mapgen 25
+scoreboard players set mg_ok mapgen 0
+scoreboard players set mg_retry_ok mapgen 0
+scoreboard players set mg_failed mapgen 0
+scoreboard players set #mg_done mapgen 0
+scoreboard players set #map_failed rims_game 0
 forceload add -239 -239 0 0
 # 清空分段常量：15x15 根 16x16 区块柱
 scoreboard players set #15 mapgen 15
 scoreboard players set #16 mapgen 16
 scoreboard players set #m239 mapgen -239
 scoreboard players set mg_c mapgen 0
-schedule clear rims:mapgen/clear_step
 schedule function rims:mapgen/clear_step 1t

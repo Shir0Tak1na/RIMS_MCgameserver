@@ -1,4 +1,6 @@
 execute unless score drop_active rims_drop matches 1 run return 0
+# 只有「空投阶段」才允许收尾：比赛已结算/中止时，这条链会把 state 强行改回 4，凭空开出一局（幽灵局）
+execute unless score state rims_game matches 3 run return 0
 # 把空投期间掉在地上的鞘翅收掉，避免落地后捡回去
 kill @e[type=item,nbt={Item:{id:"minecraft:elytra"}},x=-239,y=60,z=-239,dx=240,dy=260,dz=240]
 # 全员落地、或等了 3 分钟还没落地：开始第一阶段。

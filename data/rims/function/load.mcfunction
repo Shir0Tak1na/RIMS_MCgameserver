@@ -12,7 +12,7 @@ tellraw @a {"text": "反馈邮箱3090454831@qq.com", "color": "white"}
 tellraw @a {"text": "The R.I.M.S. has loaded.", "color": "#95ffe9","bold":true}
 tellraw @a {"text": "域栊™集成处理程式 已就绪.", "color": "#95ffe9","bold":false}
 tellraw @a {"text": "R.I.M.S. 準備完了.", "color": "#95ffe9", "bold": true}
-tellraw @a {"text": "当前版本Latest,2026/12/06,ver0.6.0","color": "#1fffa5"}
+tellraw @a {"text": "当前版本Latest,2026/12/12,ver0.6.1","color": "#1fffa5"}
 
 # 侧边栏状态面板
 # 侧边栏初始化挪到 objective 创建之后
@@ -27,6 +27,8 @@ execute unless score drop_cfg rims_drop matches 1.. run function rims:drop/confi
 
 # 对局总控：state 0 空闲 / 1 清场 / 2 建图 / 3 空投 / 4 对局 / 5 终局
 scoreboard objectives add rims_game dummy "RIMS Game"
+# mapgen 板在 load 就建好：flow 每 tick 会读 mg_autostart，避免首局建图前读不到目标
+scoreboard objectives add mapgen dummy "MapGen"
 # 诸葛连弩弹匣
 scoreboard objectives add rims_ammo dummy "RIMS Ammo"
 # 尸体桶只在开局后生效：对局中保持背包，非对局正常掉落

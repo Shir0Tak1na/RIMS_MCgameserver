@@ -22,10 +22,10 @@ execute if score phasepre_time safe_zone = #prep_quarter safe_zone run bossbar s
 # 剩 10 秒提示
 execute if score phasepre_time safe_zone matches 200 run title @a actionbar {"text":"10 秒后开始缩圈！","color":"red","bold":true}
 
-# 归零：边界 479 → 239，然后进第一阶段
+# 归零：边界 479 → 239；等这次缩圈真正跑完（由 zphase0 显示进度条并接力）再进第一阶段
 execute if score phasepre_time safe_zone matches 0 run bossbar set phase_barpre visible false
 execute if score phasepre_time safe_zone matches 0 run function zonez:shrink0
 execute if score phasepre_time safe_zone matches 0 run scoreboard players set size_r safe_zone 119
-execute if score phasepre_time safe_zone matches 0 run schedule function zonez:zphase1 1t
+execute if score phasepre_time safe_zone matches 0 run schedule function zonez:zphase0 1t
 
 execute if score phasepre_time safe_zone matches 1.. run schedule function zonez:zphasepre 1t

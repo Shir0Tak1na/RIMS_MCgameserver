@@ -42,6 +42,9 @@ bossbar set phase_barwait visible false
 function rims:reset/area
 # 清场时地图必须还加载着，loot/clear 才能清掉室内点位；清完再卸 forceload
 forceload remove -239 -239 0 0
+# 作废本轮建图的完成令牌：即便有漏网的 mapgen/done 被排上，也不会再宣布地图可用
+scoreboard objectives add mapgen dummy "MapGen"
+scoreboard players add mg_gen mapgen 1
 
 # 2.5) 恢复生命上限与被淘汰玩家的状态
 execute as @a run attribute @s minecraft:max_health base set 20
@@ -53,6 +56,13 @@ tag @a remove eliminated
 # 3) 回准备区
 function rims:lobby/tp
 setworldspawn -361 92 -307
+# 3.5) 落地之后再清空投残留（空中摘鞘翅会摔死人，所以必须放在传送之后）
+tag @a remove skydiving
+clear @a minecraft:elytra
+clear @a minecraft:firework_rocket
+effect clear @a minecraft:slow_falling
+effect clear @a minecraft:saturation
+scoreboard players set drop_grace rims_drop 0
 
 # 4) 状态归零
 execute if score was_running rims_game matches 1 run tellraw @a {"text":"[Game] 对局已中止，已回准备区。","color":"red"}

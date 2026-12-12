@@ -10,6 +10,7 @@ function rims:game/stop
 # 建图期间把人放到准备区，避免被清空/填充波及
 function rims:lobby/tp
 setworldspawn -361 92 -307
+# 一键开局按设计跳过大厅倒计时：入场由 mapgen/done（mg_autostart=1）负责，flow 的兜底被 mg_autostart 挡住
 scoreboard players set state rims_game 1
 scoreboard players set lobby_time rims_game 0
 # 清掉上一局的就绪标记与等待计数：否则「开场保险」会在建图途中的状态 2 提前入场

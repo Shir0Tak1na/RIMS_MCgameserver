@@ -13,6 +13,9 @@ scoreboard players set mg_rot mapgen 0
 scoreboard players set mg_i mapgen 0
 scoreboard players set mg_ok mapgen 0
 scoreboard players set mg_retry_ok mapgen 0
+scoreboard players set mg_failed mapgen 0
+scoreboard players set #mg_expect mapgen 25
+scoreboard players set #map_failed rims_game 0
 data modify storage rims:mapgen retry set value []
 execute if data storage rims:mapgen job run data remove storage rims:mapgen job
 
