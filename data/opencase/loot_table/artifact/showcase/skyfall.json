@@ -67,7 +67,7 @@
                                         "color": "#ebe111"
                                     }
                                 ],
-                                "minecraft:unbreakable": {}
+                                "minecraft:max_damage": 1
                             }
                         },
                         {

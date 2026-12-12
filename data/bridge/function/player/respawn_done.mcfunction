@@ -1,6 +1,6 @@
 gamemode survival @s
-execute if entity @s[tag=br_red] run tp @s -851.5 85 -290.5 0 0
-execute if entity @s[tag=br_blue] run tp @s -851.5 85 -218.5 180 0
+execute if entity @s[tag=br_red] run tp @s -851.5 86 -282.5 0 0
+execute if entity @s[tag=br_blue] run tp @s -851.5 86 -226.5 180 0
 tag @s remove br_respawning
 tag @s add br_alive
 function bridge:kit/give
