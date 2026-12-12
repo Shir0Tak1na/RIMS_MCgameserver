@@ -14,7 +14,7 @@
 - `/function bridge:stop`：中止并回到准备区。
 - `/function bridge:status`、`/function bridge:help`。
 
-默认：先到 5 分；10 分钟上限；平分加时（先得分者胜）；进球后还原场地并补满物品；死亡 3 秒复活 + 3 秒出生保护。
+默认：先到 5 分；10 分钟上限；平分加时（先得分者胜）；进球后还原场地并补满物品；死亡 3 秒复活 + 3 秒出生保护（Resistance II，40% 减伤，期间仍可交战）。
 Kit：64 队伍色羊毛、击退 I 木剑、弓 + 3 箭（每 3.5 秒自动补 1 支，背包最多 3 支）、剪刀、16 雪球、8 金苹果、皮革护甲。
 
 ### 色盲派对
@@ -27,7 +27,7 @@ Kit：64 队伍色羊毛、击退 I 木剑、弓 + 3 箭（每 3.5 秒自动补 
 ## 调试
 
 - `/function bridge:debug/build`：把**当前现场**建立为备份并快照（不再生成方块，会先等 1 tick 加载区块）。改过场地后必须跑一次。
-- `/function bridge:debug/restore`：手动还原场地。
+- `/function bridge:debug/restore`：手动还原场地（会先自动加载战场与备份区区块，1 tick 后执行；对局中拒绝执行）。
 - `/function bridge:debug/target1`：目标分改为 1，快速验证胜负。
 - `/function bridge:debug/score_red` / `score_blue`：模拟进球。
 - `/function bridge:debug/kit`：给自己发 kit。
@@ -46,6 +46,7 @@ Kit：64 队伍色羊毛、击退 I 木剑、弓 + 3 箭（每 3.5 秒自动补 
 - `respawn_delay` 默认 60 tick
 - `restore_goal` 默认 1（1 = 每次进球还原场地）
 - `arrow_regen` 默认 70 tick（每 3.5 秒检查一次补箭）
+- `dc_grace` 默认 200 tick（10 秒断线宽限：一队在线人数归零后先等这么久，期间有人回来就取消判负）
 
 色盲派对 `cp_cfg`：
 - `wait_start` 默认 200 tick
@@ -73,6 +74,13 @@ Kit：64 队伍色羊毛、击退 I 木剑、弓 + 3 箭（每 3.5 秒自动补 
 - `colorparty/player/to_lobby.mcfunction`
 
 坐标 `-361 92 -307`。建好新等待点后改这两个文件里的 `tp` 与 `spawnpoint` 即可。
+
+## gamerule 约定
+
+战桥按「全服小游戏」处理：`keep_inventory` / `pvp` / `immediate_respawn` 不做保存/恢复，
+开始设 `true / true / true`，停止恢复 `false / true / true`。
+如果这台服务器还要跑原版生存，请自行改 `data/bridge/function/game/start_build.mcfunction` 与
+`data/bridge/function/stop_impl.mcfunction` 里的这三条（或改造成进入时保存原值）。
 
 ## 与 RIMS 的互斥
 

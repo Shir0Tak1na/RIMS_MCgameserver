@@ -1,10 +1,14 @@
 # 幂等停止：还原场地、清理状态、送回准备区
 schedule clear bridge:debug/build_now
+schedule clear bridge:game/balance
+schedule clear bridge:debug/restore_now
 execute if score #ready br_tmp matches 1 run function bridge:arena/restore
 function bridge:arena/forceload_off
 
 execute as @a[tag=br_red] run function bridge:player/to_lobby
 execute as @a[tag=br_blue] run function bridge:player/to_lobby
+# 中途加入的观战者也要送回大厅并恢复模式，否则会永久留在旁观
+execute as @a[tag=br_spec] run function bridge:player/to_lobby
 
 team remove bridge_red
 team remove bridge_blue
@@ -13,6 +17,7 @@ tag @a remove br_blue
 tag @a remove br_alive
 tag @a remove br_respawning
 tag @a remove br_scored
+tag @a remove br_spec
 
 gamerule keep_inventory false
 gamerule pvp true
