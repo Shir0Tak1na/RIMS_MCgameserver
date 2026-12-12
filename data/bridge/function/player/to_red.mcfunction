@@ -1,6 +1,8 @@
 gamemode adventure @s
 clear @s
 effect clear @s
+tag @s remove br_blue
+tag @s remove br_spec
 tag @s add br_alive
 tag @s remove br_respawning
 tag @s remove br_scored
