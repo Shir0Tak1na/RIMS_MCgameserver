@@ -1,6 +1,6 @@
 # 战桥 / 色盲派对 使用说明
 
-两个独立命名空间：`bridge:` 与 `colorparty:`。不依赖 `pubb:`，只共用 RIMS 的 load/tick 注册。
+两个独立命名空间：`bridge:` 与 `colorparty:`。不依赖 `pubb:`；各自在 `minecraft:tags/function/{load,tick}.json` 挂自己的 `load` / `tick`，公共环境（如 `max_block_modifications`）由框架层 `rims:load` 负责。
 
 ## 启动
 
@@ -107,9 +107,9 @@ Kit：64 队伍色羊毛、击退 II 木剑、**冲击 I 弓** + 3 箭（补箭�
 ## 与 RIMS 的互斥
 
 - 小游戏启动前检查 `rims_game state` 必须为 0。
-- `rims:game/run`、`rims:game/lobby`、`rims:game/stop` 顶部加了反向守卫：`br_state`/`cp_state` 非 0 时拒绝执行。
+- `pubb:game/run`、`pubb:game/lobby`、`pubb:game/stop` 顶部加了反向守卫：`br_state`/`cp_state` 非 0 时拒绝执行。
 - 小游戏之间也互斥。
-- `/reload` 后，`keep_inventory` 与 bossbar 会在 10 tick 内自愈；侧边栏也不会被顶掉 —— `rims:hud/setup` 顶部有守卫，小游戏进行中不会把 `rims_hud` 切回来。
+- `/reload` 后，`keep_inventory` 与 bossbar 会在 10 tick 内自愈；侧边栏也不会被顶掉 —— `pubb:hud/setup` 顶部有守卫，小游戏进行中不会把 `rims_hud` 切回来。
 
 ## 建议的首次验证
 

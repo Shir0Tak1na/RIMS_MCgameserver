@@ -1,0 +1,22 @@
+{
+    "criteria": {
+        "x": {
+            "trigger": "minecraft:entity_hurt_player",
+            "conditions": {
+                "damage": {
+                    "type": {
+                        "tags": [
+                            {
+                                "id": "#pubb:mob_projectile",
+                                "expected": true
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "pubb:killfeed/dmg_mob_projectile"
+    }
+}

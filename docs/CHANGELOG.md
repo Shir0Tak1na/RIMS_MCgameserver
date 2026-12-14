@@ -1,5 +1,33 @@
 # 变更记录
 
+## 0.7.0 — 2026-12-14 · 名称空间重构（rims 拆成 pubb / bridge / colorparty / rims）
+
+**动机**：`rims:` 里塞了 547 个函数，大逃杀本体、物品系统、地图刷新混在一起；`pubb:` 是个只有 4 个小结构的空壳；`opencase:`（空投箱/物资）、`zonez:`（缩圈）和 `rims:` 互相反调。
+
+**结果**
+
+| 命名空间 | 前 | 后 |
+|---|---|---|
+| `pubb` | 0 函数 / 4 结构 | 640 函数 / 31 结构 / 163 战利品表 / 77 advancement |
+| `rims` | 547 函数 | 8 函数（load、tick、util×4、debug×2）+ 冻结注册表 |
+| `opencase` | 68 函数 / 147 战利品表 | 并入 `pubb:loot/*`、`pubb:loot_table/*` |
+| `zonez` | 31 函数 | 并入 `pubb:zone/*` |
+| `bridge` / `colorparty` | 78 / 54 | 不动 |
+
+**地图刷新**：31 个地形模块从 `data/minecraft/structure/` 迁到 `data/pubb/structure/`，模板 id `minecraft:<name>` → `pubb:<name>`。取存档 `generated/` 的新版（9 个模块数据包里的副本停在 7-23，存档 12-06～12-13 重存过）。旧副本整体移入 `_legacy/minecraft_structure/`。
+
+**函数**：`rims:bomb_*`→`pubb:bomb/*`、`rims:final_*`→`pubb:final/*`、`rims:death_*`→`pubb:death/*`、`zonez:zXxx`→`pubb:zone/xxx`（去 z 前缀）、`opencase:*`→`pubb:loot/*`。`rims:load` 94 行单体初始化拆成 `rims:load`（公共 + 播报 + 分发）与 `pubb:load`（对局初始化）。
+
+**冻结**：附魔（`rims:artifact` 等 4 个）、物品修饰符（2）、唱片（1）与相关标签**故意不改名**——这些 id 存在玩家背包的物品组件里，改了旧物品会静默失效。计分板 objectives（52 个）与物品 `custom_data` 标记同理，全部不动。
+
+**归档**：`_legacy/` 下收 37 个旧结构副本、13 个 rims 结构、2 个孤儿 template_pool、存档里未注册的 `ryuyu.nbt`（等待处备份）。删除空命名空间 `opencase`/`zonez`/`shop`/`teamsystem`。
+
+**验证**：780 个函数 id、165 张战利品表、77 个 advancement、31 个结构的引用闭合检查 0 悬空；全部 json 可解析。详见 [名称空间重构](名称空间重构_2026-12-14.md)。
+
+**破坏性**：`/function rims:game/run` 这类旧写法失效，入口换成 `pubb:`；对照表见 [名称空间结构](名称空间结构.md)。
+
+---
+
 ## 未发布 — 2026-12-13 · 可投掷火焰弹威力 4 → 3，并核对「同款方向问题」
 
 - `item/throwable_fire_charge/player/trigger/consumed`：`ExplosionPower` / `explosion_power` 由 **4 → 3**（原版火焰弹为 1）。
@@ -89,10 +117,10 @@
 | 文件 | 位置 | 旧值 | 新值 |
 |---|---|---|---|
 | `artifact/showcase/bulwark.json` | `bulwark_kb`（`minecraft:knockback_resistance`） | 1 | **100** |
-| `opencase:legacy`（空投 care_package 用）里的同名铁壁 | `bulwark_kb` | 0.3 | **100** |
+| `pubb:legacy`（空投 care_package 用）里的同名铁壁 | `bulwark_kb` | 0.3 | **100** |
 
 - 两条都只改抗击退抗性，护甲/韧性/词条文本未动。
-- `minecraft:knockback_resistance` 原版上限 1.0（=100%），所以 100 在结算时仍夹到满抗性；`rims:stats` 面板用 `attribute … get 100` 读数，会显示 **100**。
+- `minecraft:knockback_resistance` 原版上限 1.0（=100%），所以 100 在结算时仍夹到满抗性；`pubb:stats` 面板用 `attribute … get 100` 读数，会显示 **100**。
 
 ---
 ## 未发布 — 2026-12-13 · Y 微调（volcano +2）
@@ -177,8 +205,8 @@
 | 文件 | 改动 |
 |---|---|
 | `zonez/zstart/begin` | 只把「冒险」转生存（`gamemode survival @a[gamemode=adventure]`），再 `tag @a remove alive` + `tag @a[gamemode=survival] add alive` 定参赛名单；清包 / 末影箱 / 成就 / 弹药 / 效果 / 经验 / 50 血 / 缩放到 `@a[tag=alive]`；地面撒点同；新增观众提示与「一个参赛者都没有」警告 |
-| `rims/game/lobby` | 清包拆成 `rims:game/lobby_clear`，只对生存/冒险调用；`gamemode adventure @a` → `@a[gamemode=survival]` |
-| `rims/game/flow` | 中途加入改为 survival / adventure 两遍筛选 → `rims:game/join_match`；建图期只把生存转冒险 |
+| `rims/game/lobby` | 清包拆成 `pubb:game/lobby_clear`，只对生存/冒险调用；`gamemode adventure @a` → `@a[gamemode=survival]` |
+| `rims/game/flow` | 中途加入改为 survival / adventure 两遍筛选 → `pubb:game/join_match`；建图期只把生存转冒险 |
 | `rims/game/join_match` | **新增**：`#match_players += 1` + 提示 + `tag @s add alive` |
 | `rims/game/lobby_clear` | **新增**：清一名玩家的背包 / 鞘翅 / 末影箱 / 药水 |
 | `rims/game/kit` | 只发给 `@a[tag=alive]` |
@@ -224,8 +252,8 @@
 **改法**（顺手把这套写法彻底换成包里已验证过的原语，不再依赖 heightmap）：
 
 - `loot/summon_point`：圆内判定后，先在圈心 `summon` 一个 `loot_new` 标记（旧写法），再把坐标写进 storage 调宏。
-- `loot/scatter_one`：`$tp @e[type=armor_stand,tag=loot_new,limit=1,sort=nearest] $(x) 320 $(z)`（与 `opencase:snap_to_ground` 同一写法），然后调 `loot/sink`，最后把标记转正成 `loot_point`。
-- 新增 `loot/sink`：从 y=320 往下沉，**脚下不是空气就停** —— 水面、半砖、台阶、栅栏、花草、雪层、藤蔓、睡莲、树叶都算地表；400 层保护（与 `opencase:carepackage/scan` 同一套递归写法）。
+- `loot/scatter_one`：`$tp @e[type=armor_stand,tag=loot_new,limit=1,sort=nearest] $(x) 320 $(z)`（与 `pubb:loot/snap_to_ground` 同一写法），然后调 `loot/sink`，最后把标记转正成 `loot_point`。
+- 新增 `loot/sink`：从 y=320 往下沉，**脚下不是空气就停** —— 水面、半砖、台阶、栅栏、花草、雪层、藤蔓、睡莲、树叶都算地表；400 层保护（与 `pubb:loot/carepackage/scan` 同一套递归写法）。
 - `loot/spread`：新增 `[dbg] 撒点完成：地面点位 N 个` 一行，N=0 就说明链路又断了，下次一眼能看出来。
 - `loot/spawn` / `loot/clear` / `loot/test_zone`：补 `kill @e[type=armor_stand,tag=loot_new]`，清掉残留的待落位标记。
 - `loot/spawn` / `loot/test_zone`：开撒前先 `scoreboard objectives add loot_scan`（`sink` 的深度分要用，`scan_start` 也会补一次）。
@@ -279,7 +307,7 @@
 - `loot/place` / `loot/fallback`：落位前先判 `#minecraft:replaceable`（并排除岩浆），点位那格被别的流程换成实心块就不再硬放，避免把墙/地板挖出一个箱子。
 - `loot/test_zone`：改成自选锚点（脚下，`align xyz` 之后再读 `Pos`，避免负数向零取整偏 1 格），半径 110，30 个点。
 - 删除 `loot/spread_at`（未被引用的 `spreadplayers` 宏，语义已失效）。
-  - `rims:help/opencase` 文案改为「地图中心半径 116 格（水面/半砖/花草上也会刷）」。
+  - `pubb:help/opencase` 文案改为「地图中心半径 116 格（水面/半砖/花草上也会刷）」。
 
 **没动的**：品质权重 6:3:1（`cfg_tier1/2`）、点位总数 `cfg_loot`、下沉比例/深度 `cfg_roof`/`cfg_roof_d`、室内固定点（`loot_indoor`，建图时埋好、不参与撒点）、发光/落地兜底链路、`loot/clear` 的清场口径。
 
@@ -346,7 +374,7 @@
 
 ## 未发布 — 2026-12-13 · 新增地图模块 brich（白桦林）
 
-- `mapgen/modules` 追加 `brich`（模板 `minecraft:brich`，与结构块存名一致）：`y = 75`（常用模块 102 − 27），权重 `94`（一般档 125 × 75%，125 × 0.75 = 93.75 取整）。
+- `mapgen/modules` 追加 `brich`（模板 `pubb:brich`，与结构块存名一致）：`y = 75`（常用模块 102 − 27），权重 `94`（一般档 125 × 75%，125 × 0.75 = 93.75 取整）。
 - 地表在自身 33 层 → 落图 **108**，树冠最高 116；林内小水塘水顶 75 + 27 = 102（低于地表，属封闭水塘，不外溢）。
 - 新增结构 `data/minecraft/structure/brich.nbt`（48 × 48 × 48，DataVersion 5023，白桦原木/树叶、野花、灌木、滴水石与苔石）。
 - 总权重 2383 → **2477**，brich 单格占比约 3.80%。
@@ -358,7 +386,7 @@
 - `desertld` / `desertlu` / `desertrd` / `desertru`（模板 `minecraft:<同名>`）：`y = 67`（常用模块 102 − 35，目前最低的一档），权重各 `88`（一般档 125 × 70%，125 × 0.7 = 87.5 取整）。
 - 地表在自身 37~44 层 → 落图后 104~111（ld 109 / lu 108 / rd 106 / ru 107），与主带 105~108 齐平；无水体。
 - 地基只剩 `y 65~66` 两层（`fill_module` 从 65 填到 `base−1`），再往下就是地图底板，不能再压更低。
-- 新增结构 `data/minecraft/structure/{desertld,desertlu,desertrd,desertru}.nbt`（各 48 × 48 × 48，DataVersion 5023，沙/砂岩/仙人掌/枯灌木/干草；rd 带骨块，ru 带杜鹃与苔藓）。
+- 新增结构 `data/pubb/structure/{desertld,desertlu,desertrd,desertru}.nbt`（各 48 × 48 × 48，DataVersion 5023，沙/砂岩/仙人掌/枯灌木/干草；rd 带骨块，ru 带杜鹃与苔藓）。
 - 总权重 2031 → **2383**，四块合计约 14.77%（每块约 3.69%）。
 
 ## 未发布 — 2026-12-13 · 新增红树林左右两半：mangrovelt / mangrovert
@@ -367,7 +395,7 @@
 
 - `mangrovelt` / `mangrovert`（模板 `minecraft:<同名>`）：`y = 77`（常用模块 102 − 25），权重各 `31`（一般档 125 × 25%，125 × 0.25 = 31.25 取整）。
 - 落图后：lt 地表 101~105、水面顶层水方块 104；rt 地表 105~108、红树冠最高到 124；lt 有地表水与睡莲，rt 的水只在地下 86~87 层的空腔里。
-- 新增结构 `data/minecraft/structure/{mangrovelt,mangrovert}.nbt`（各 48 × 48 × 48，DataVersion 5023，泥/红树根/红树原木与树叶/胎生苗 + 海草、藤蔓、滴水石）。
+- 新增结构 `data/pubb/structure/{mangrovelt,mangrovert}.nbt`（各 48 × 48 × 48，DataVersion 5023，泥/红树根/红树原木与树叶/胎生苗 + 海草、藤蔓、滴水石）。
 - 总权重 1969 → **2031**，两半合计约 3.05%（每块约 1.53%）。
 
 ## 未发布 — 2026-12-13 · 新增冰川四分之一：glacierld / glacierlu / glacierrd / glacierru
@@ -376,7 +404,7 @@
 
 - `glacierld` / `glacierlu` / `glacierrd` / `glacierru`（模板 `minecraft:<同名>`）：`y = 84`（常用模块 102 − 18），权重各 `31`（一般档 125 × 25%，125 × 0.25 = 31.25 取整）。
 - 冰川水面：顶层水方块 84 + 24 = 108、水面 109，比相邻模块地面（105~108）高 0~4 格；冰/雪最高升到 84 + 47 = 131。
-- 新增结构 `data/minecraft/structure/{glacierld,glacierlu,glacierrd,glacierru}.nbt`（各 48 × 48 × 48，DataVersion 5023，冰/浮冰/蓝冰/雪块 + 海水与气泡柱）。
+- 新增结构 `data/pubb/structure/{glacierld,glacierlu,glacierrd,glacierru}.nbt`（各 48 × 48 × 48，DataVersion 5023，冰/浮冰/蓝冰/雪块 + 海水与气泡柱）。
 - 总权重 1845 → **1969**，四块合计约 6.30%（每块约 1.57%）。
 
 ## 未发布 — 2026-12-13 · 新增沼泽四分之一：swampld / swamprd / swamplu / swampru
@@ -386,19 +414,19 @@
 - `swampld` / `swamprd` / `swamplu` / `swampru`（模板 `minecraft:<同名>`）：`y = 72`（常用模块 102 − 30），权重各 `75`（一般档 125 × 60%）。
 - 沼泽水很深：顶层水方块在自身 37 层 → 世界 109、水面 110，比相邻模块地面（105~108）**高 2~5 格**，接边会溢水；
   若要水面与 ocean/stoneshore1 的 106~107 齐平，把 `y` 改成 `69` 即可。
-- 新增结构 `data/minecraft/structure/{swampld,swamprd,swamplu,swampru}.nbt`（各 48 × 48 × 48，DataVersion 5023，含睡莲/海草/甘蔗/藤蔓/萤火虫灌木）。
+- 新增结构 `data/pubb/structure/{swampld,swamprd,swamplu,swampru}.nbt`（各 48 × 48 × 48，DataVersion 5023，含睡莲/海草/甘蔗/藤蔓/萤火虫灌木）。
 - 总权重 1545 → **1845**，四块合计约 16.26%（每块约 4.07%）。
 
 ## 未发布 — 2026-12-13 · 新增地图模块 mushroom
 
-- `mapgen/modules` 追加 `mushroom`（模板 `minecraft:mushroom`）：`y = 71`（常用模块 102 − 31；菌丝地表 71 + 39 = 110，地下水池在 71 + 17 = 88），
+- `mapgen/modules` 追加 `mushroom`（模板 `pubb:mushroom`）：`y = 71`（常用模块 102 − 31；菌丝地表 71 + 39 = 110，地下水池在 71 + 17 = 88），
   权重 `94`（一般档 125 × 75%，125 × 0.75 = 93.75 取整）。
 - 新增结构 `data/minecraft/structure/mushroom.nbt`（48 × 48 × 48，DataVersion 5023，菌丝与巨型蘑菇、洞穴空气、地下水池与一处岩浆）。
 - 总权重 1451 → **1545**，mushroom 单格占比约 6.08%。
 
 ## 未发布 — 2026-12-13 · 新增地图模块 stoneshore1；dragon 权重下调
 
-- `mapgen/modules` 追加 `stoneshore1`（模板 `minecraft:stoneshore1`）：`y = 101`（常用模块 102 − 1；海面顶层水方块 101 + 5 = 106、水面 107，岸石最高 101 + 47 = 148），
+- `mapgen/modules` 追加 `stoneshore1`（模板 `pubb:stoneshore1`）：`y = 101`（常用模块 102 − 1；海面顶层水方块 101 + 5 = 106、水面 107，岸石最高 101 + 47 = 148），
   权重 `38`（一般档 125 × 30%，125 × 0.3 = 37.5 取整）。
 - 新增结构 `data/minecraft/structure/stoneshore1.nbt`（48 × 48 × 48，DataVersion 5023，石岸：石/安山岩/砂砾/黏土/沙 + 海水与气泡柱、橡木与雏菊）。
 - `dragon` 权重 50 → **25**（= `endfield` 的 50%）。
@@ -417,27 +445,27 @@
 
 ## 未发布 — 2026-12-13 · 新增地图模块 white
 
-- `mapgen/modules` 追加 `white`（模板 `minecraft:white`）：`y = 75`（常用模块 102 − 27；地表 75 + 32 = 107、苍白橡树冠最高 75 + 45 = 120），
+- `mapgen/modules` 追加 `white`（模板 `pubb:white`）：`y = 75`（常用模块 102 − 27；地表 75 + 32 = 107、苍白橡树冠最高 75 + 45 = 120），
   权重 `75`（一般档 125 × 60%）。
 - 新增结构 `data/minecraft/structure/white.nbt`（48 × 48 × 48，DataVersion 5023，苍白之园：苍白橡木、苍白苔藓、吱吱之心、眼球花，来自 `saves/Shrimp and Ryu/generated/minecraft/structure/white.nbt`）。
 - 总权重 1363 → 1438，white 单格占比约 5.2%；结构内没有箱柜，不需要 `indoor` 点位。
 
 ## 未发布 — 2026-12-13 · 新增地图模块 spruce
 
-- `mapgen/modules` 追加 `spruce`（模板 `minecraft:spruce`）：`y = 87`（常用模块 102 − 15；地表 87 + 21 = 108），权重 `125`（一般档，无折扣）。
+- `mapgen/modules` 追加 `spruce`（模板 `pubb:spruce`）：`y = 87`（常用模块 102 − 15；地表 87 + 21 = 108），权重 `125`（一般档，无折扣）。
 - 新增结构 `data/minecraft/structure/spruce.nbt`（48 × 48 × 48，DataVersion 5023，来自 `saves/Shrimp and Ryu/generated/minecraft/structure/spruce.nbt`）。
 - 总权重 1238 → 1363，spruce 单格占比约 9.17%；结构内没有箱柜，不需要 `indoor` 点位。
 
 ## 未发布 — 2026-12-13 · 新增地图模块 cherry
 
-- `mapgen/modules` 追加 `cherry`（模板 `minecraft:cherry`）：`y = 72`（常用模块 102 − 30；地表 72 + 35 = 107、树冠最高 72 + 45 = 117），
+- `mapgen/modules` 追加 `cherry`（模板 `pubb:cherry`）：`y = 72`（常用模块 102 − 30；地表 72 + 35 = 107、树冠最高 72 + 45 = 117），
   权重 `125`（一般档，无折扣）。
 - 新增结构 `data/minecraft/structure/cherry.nbt`（48 × 48 × 48，DataVersion 5023，来自 `saves/Shrimp and Ryu/generated/minecraft/structure/cherry.nbt`）。
 - 总权重 1113 → 1238，cherry 单格占比约 10.1%；结构内没有箱柜，不需要 `indoor` 点位。
 
 ## 未发布 — 2026-12-13 · 新增地图模块 Ocean
 
-- `mapgen/modules` 追加 `ocean`（模板 `minecraft:ocean`）：`y = 82`（常用模块 102 − 20；顶层水方块 82 + 23 = 105、水面 106，与相邻模块地面 105~108 齐平），
+- `mapgen/modules` 追加 `ocean`（模板 `pubb:ocean`）：`y = 82`（常用模块 102 − 20；顶层水方块 82 + 23 = 105、水面 106，与相邻模块地面 105~108 齐平），
   权重 `63`（一般档 125 的 50%，125 × 0.5 = 62.5 取整）。
 - 新增结构 `data/minecraft/structure/ocean.nbt`（48 × 48 × 48，来自 `saves/Shrimp and Ryu/generated/minecraft/structure/ocean.nbt`）。
 - 总权重 1050 → 1113，ocean 单格占比约 5.66%；不需要 `indoor` 点位（箱柜已烘进结构本体）。
@@ -473,7 +501,7 @@
 
 ### 严重
 
-- **结算不再让空投复活状态机**：`game/settle`、`win`、`draw` 会先 `rims:drop/stop` 并清掉 `skydiving` / 鞘翅 / 烟花 / 缓降 / 饱和；`drop/end` 增加「只认 state 3」守卫，杜绝结算后 `state = 4` 的幽灵局。
+- **结算不再让空投复活状态机**：`game/settle`、`win`、`draw` 会先 `pubb:drop/stop` 并清掉 `skydiving` / 鞘翅 / 烟花 / 缓降 / 饱和；`drop/end` 增加「只认 state 3」守卫，杜绝结算后 `state = 4` 的幽灵局。
 - **建图必须通过验收才算就绪**：`mapgen/finish` 硬校验「首次成功 + 重试成功 = 25 且失败 = 0」，否则走新增的 `mapgen/fail`：不挖地下、不标 `#map_ready`、不自动开局，并播报失败统计。
 - **建图失败时大厅不再强推入场**：`lobby_launch` 的「超时 20 秒强制入场」在 `#map_failed = 1` 时失效。
 
@@ -486,7 +514,7 @@
 
 - `mapgen/all` 变为安全入口：开新局先清整条 mapgen schedule、清 `job/retry/failed`、重置计数器。
 - 引入建图令牌 `mg_gen` / `mg_gen_pending`：`done` 只接受本轮回调，陈旧回调不再改状态机。
-- `retry_one` 二次失败计数 `mg_failed` 并把失败的 `tpl/x/y/z` 追加到 `storage rims:mapgen failed`。
+- `retry_one` 二次失败计数 `mg_failed` 并把失败的 `tpl/x/y/z` 追加到 `storage pubb:mapgen failed`。
 - `game/stop` 递增 `mg_gen` 作废旧轮次。
 
 ### 其它
@@ -494,7 +522,7 @@
 - `flow`：重生点钉死从 state 3..7 收窄到 4..7（跳伞中摔死不再「空中原地复活→反复摔死」）。
 - `flow`：对局中途加入的玩家自动补 `alive` 与 `#match_players`，不再「打不死也不计入胜负」。
 - `flow`：开场保险按 `mg_autostart` 分流，/run 与 /start 两条入场链不再可能互相抢；空投保险加 `cfg_drop = 1`。
-- `opencase:loot/clear` 取消还在排队的 `summon_point/scan_tick/place_all/ensure/settle`，清场后不会再往场里放箱。
-- `zonez:zrestrict`：最终缩圈后 `size_r` 由 2 修正为 3（7 格边界半径 3.5）。
-- `rims:diag` / `rims:game/status` 增加模块验收数、失败数、失败标记、建图令牌、最近失败模板坐标。
+- `pubb:loot/clear` 取消还在排队的 `summon_point/scan_tick/place_all/ensure/settle`，清场后不会再往场里放箱。
+- `pubb:zone/restrict`：最终缩圈后 `size_r` 由 2 修正为 3（7 格边界半径 3.5）。
+- `pubb:diag` / `pubb:game/status` 增加模块验收数、失败数、失败标记、建图令牌、最近失败模板坐标。
 - `rims:load` 提前创建 `mapgen` 计分板，`flow` 首局不会再读空目标。

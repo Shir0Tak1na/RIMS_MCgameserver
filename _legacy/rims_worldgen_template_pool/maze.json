@@ -1,0 +1,112 @@
+{
+    "name": "rims:maze",
+    "fallback": "empty",
+    "elements": [
+        {
+            "element": {
+                "element_type": "minecraft:single_pool_element",
+                "location": "rims:ered",
+                "processors": [],
+                "projection": "rigid"
+            },
+            "weight": 1
+
+            
+        },
+        {
+            "element": {
+                "element_type": "minecraft:single_pool_element",
+                "location": "rims:eyellow",
+                "processors": [],
+                "projection": "rigid"
+            },
+            "weight": 1
+            
+            
+        },
+        {
+            "element": {
+                "element_type": "minecraft:single_pool_element",
+                "location": "rims:egold",
+                "processors": [],
+                "projection": "rigid"
+            },
+            "weight": 1
+            
+            
+        },
+        {
+            "element": {
+                "element_type": "minecraft:single_pool_element",
+                "location": "rims:egreen",
+                "processors": [],
+                "projection": "rigid"
+            },
+            "weight": 1
+        },
+        {
+            "element": {
+                "element_type": "minecraft:single_pool_element",
+                "location": "rims:ecyan",
+                "processors": [],
+                "projection": "rigid"
+            },
+            "weight": 1
+        },
+        {
+            "element": {
+                "element_type": "minecraft:single_pool_element",
+                "location": "rims:eblue",
+                "processors": [],
+                "projection": "rigid"
+            },
+            "weight": 1
+        },
+        {
+            "element": {
+                "element_type": "minecraft:single_pool_element",
+                "location": "rims:epink",
+                "processors": [],
+                "projection": "rigid"
+            },
+            "weight": 1
+        },
+        {
+            "element": {
+                "element_type": "minecraft:single_pool_element",
+                "location": "rims:nv",
+                "processors": [],
+                "projection": "rigid"
+            },
+            "weight": 1
+        },
+        {
+            "element": {
+                "element_type": "minecraft:single_pool_element",
+                "location": "rims:ev",
+                "processors": [],
+                "projection": "rigid"
+            },
+            "weight": 1
+        },
+        {
+            "element": {
+                "element_type": "minecraft:single_pool_element",
+                "location": "rims:wv",
+                "processors": [],
+                "projection": "rigid"
+            },
+            "weight": 1
+        },
+        {
+            "element": {
+                "element_type": "minecraft:single_pool_element",
+                "location": "rims:sv",
+                "processors": [],
+                "projection": "rigid"
+            },
+            "weight": 1
+        }
+    ]
+   
+}

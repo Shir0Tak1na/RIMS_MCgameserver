@@ -1,13 +1,13 @@
 {
     "values": [
         "rims:tick",
-        "zonez:tick",
-        "rims:drop/tick",
-        "rims:death_tick",
-        "rims:game/flow",
-        "rims:hud/tick",
-        "rims:item/paving_egg/tick",
-        "rims:bomb_tick",
+        "pubb:zone/tick",
+        "pubb:drop/tick",
+        "pubb:death/tick",
+        "pubb:game/flow",
+        "pubb:hud/tick",
+        "pubb:item/paving_egg/tick",
+        "pubb:bomb/tick",
         "bridge:tick",
         "colorparty:tick"
     ]

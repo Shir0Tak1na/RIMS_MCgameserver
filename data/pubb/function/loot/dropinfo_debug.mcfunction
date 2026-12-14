@@ -1,0 +1,2 @@
+#在需要知晓运行情况时可以使用这个简单指令调用计分板显示
+scoreboard objectives setdisplay sidebar drop_info

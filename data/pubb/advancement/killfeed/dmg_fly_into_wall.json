@@ -1,0 +1,22 @@
+{
+    "criteria": {
+        "x": {
+            "trigger": "minecraft:entity_hurt_player",
+            "conditions": {
+                "damage": {
+                    "type": {
+                        "tags": [
+                            {
+                                "id": "#pubb:fly_into_wall",
+                                "expected": true
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "pubb:killfeed/dmg_fly_into_wall"
+    }
+}
