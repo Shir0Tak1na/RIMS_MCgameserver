@@ -8,7 +8,7 @@
 
 | 命名空间 | 前 | 后 |
 |---|---|---|
-| `pubb` | 0 函数 / 4 结构 | 640 函数 / 31 结构 / 163 战利品表 / 77 advancement |
+| `pubb` | 0 函数 / 4 结构 | 638 函数 / 31 结构 / 163 战利品表 / 77 advancement |
 | `rims` | 547 函数 | 8 函数（load、tick、util×4、debug×2）+ 冻结注册表 |
 | `opencase` | 68 函数 / 147 战利品表 | 并入 `pubb:loot/*`、`pubb:loot_table/*` |
 | `zonez` | 31 函数 | 并入 `pubb:zone/*` |
