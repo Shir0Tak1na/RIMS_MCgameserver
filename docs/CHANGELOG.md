@@ -1,5 +1,16 @@
 # 变更记录
 
+## 0.7.11 — 2026-12-15 · 复核 v0.7.10 审计报告：补上中途观战落点，整理文档
+
+外部《RIMS_MCgameserver_v0.7.10_审计报告》的 B-1 / D-1 / D-2 / D-3 逐条核实成立，已修。
+
+- **B-1** `bridge:tick` 的 `late_join=0` 观战路径原来只切旁观、没传送：新增 `bridge:player/to_spec`，切旁观并送到 `bridge:arena` 上空 `(0.5,140,0.5)` 的观战点、设场内重生点；`tick` 改调它（第一次「br_spec 且不是旁观」时触发一次）
+- **D-1** `README_bridge_colorparty.md`：场地坐标改为维度内坐标；删掉 y=300 备份层；`bridge:debug/build` 改为「按 5 段模板重建并快照」，`colorparty:debug/build` 不再说快照；补上 `rims:tick` 分发说明
+- **D-2** `docs/维度设计_2026-12-14.md`：三个维度「时间冻结」→「自然流逝」、`has_fixed_time: false`；战桥备份 z `200..256`→`200..312`；删掉已不存在的派对该备份行
+- **D-3** `colorparty:help` 删掉重复的配置提示（保留带 `clump_start` 的那条）；`debug/build_now` 的完成提示与 `arena/gen_done` 的注释去掉「快照」字样
+
+---
+
 ## 0.7.10 — 2026-12-14 · RIMS 全包审计：补回维度迁移漏掉的旧坐标 / 旧上下文
 
 2026-12-14 全包静态审计（`docs/审计报告_RIMS数据包_2026-12-14.md`），基线 v0.7.9。修的都是 12-14 维度迁移的漏网项。

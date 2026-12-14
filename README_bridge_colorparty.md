@@ -1,6 +1,6 @@
 # 战桥 / 色盲派对 使用说明
 
-两个独立命名空间：`bridge:` 与 `colorparty:`。不依赖 `pubb:`；各自在 `minecraft:tags/function/{load,tick}.json` 挂自己的 `load` / `tick`，公共环境（如 `max_block_modifications`）由框架层 `rims:load` 负责。
+两个独立命名空间：`bridge:` 与 `colorparty:`。不依赖 `pubb:`；初始化由 `minecraft:tags/function/load.json` 里的 `bridge:load` / `colorparty:load` 完成，每 tick 由 `rims:tick` 分发到各自维度（`execute in bridge:arena run function bridge:tick`，色盲派对同理），公共环境（如 `max_block_modifications`）由框架层 `rims:load` 负责。
 
 ## 启动
 
@@ -18,7 +18,7 @@
   4. 结果与实体遍历顺序无关：先把所有人已有的队标数完，再用 `sort=random` 随机挑人分配（旧版边数边分 + 固定顺序，会变成「第一个进服的人永远红队」）；
   5. 创造模式 / 旁观算观众：清掉陈旧队标、不计人数、不自动分队，也不会被拉进赛场。
 - 人数门槛 `min_players`（默认 2）：调成 `1` 就能单人直接 `bridge:start` 开局。
-- 中途加入：默认进观战、下一局参赛；`late_join 1` 时改为**自动补进人少的那队**（对局中会立刻送到己方出生点并发 kit）。
+- 中途加入：默认进观战（切旁观并送到 `bridge:arena` 中央上空 `0.5 140 0.5` 的观战点）、下一局参赛；`late_join 1` 时改为**自动补进人少的那队**（对局中会立刻送到己方出生点并发 kit）。
 - 裁决用的两个旗子（`#test` / `#n`）在 `/reload` 与 `bridge:stop` 时都会压回初值 —— 旧版 `#test` 一旦卡在 1，「至少 2 人」守卫、分队拉平、判负三件事会一起静默失效（两人开局全进同一队也不判负）。
 - `/function bridge:stop`：中止并回到准备区。
 - `/function bridge:status`、`/function bridge:help`。
@@ -36,13 +36,13 @@ Kit：64 队伍色羊毛、击退 II 木剑、**冲击 I 弓** + 3 箭（补箭�
 
 ## 调试
 
-- `/function bridge:debug/build`：把**当前现场**建立为备份并快照（不再生成方块，会先等 1 tick 加载区块）。改过场地后必须跑一次。
+- `/function bridge:debug/build`：按 5 段模板重建 `bridge:arena` 战场并建立备份快照（会先等 1 tick 加载区块）。改过结构模板或落点后跑一次。
 - `/function bridge:debug/restore`：手动还原场地（会先自动加载战场与备份区区块，1 tick 后执行；对局中拒绝执行）。
 - `/function bridge:debug/target1`：目标分改为 1，快速验证胜负。
 - `/function bridge:debug/score_red` / `score_blue`：模拟进球。
 - `/function bridge:debug/kit`：给自己发 kit。
 - `/function bridge:debug/where`：站在洞口里执行，自检队伍标签与「这个盒子会给哪一队加分」。
-- `/function colorparty:debug/build`：立即生成一次地板并快照（会先等 1 tick）。
+- `/function colorparty:debug/build`：立即重铺一次棋盘（会先等 1 tick；不再拍快照，每回合本来就会重铺）。
 - `/function colorparty:debug/skip`：跳过当前回合等待。
 - `/function colorparty:debug/collapse`：强制塌陷。
 - `/function colorparty:debug/next`：跳过回合间隔。
@@ -80,14 +80,15 @@ Kit：64 队伍色羊毛、击退 II 木剑、**冲击 I 弓** + 3 箭（补箭�
 
 ## 场地坐标
 
-- 战桥：`x -870..-834`，`z -311..-199`，`y 64..98`（水面 64，最高方块 98）；备份在独立区域 `x -617..-581`，`z -262..-150`，`y 64..98`（与战场同尺寸，需常驻 forceload）。
+两个玩法各自在独立维度里（`bridge:arena` / `colorparty:arena`），与主世界等待区（`-361 92 -307`）分开；下面是维度内坐标。
+
+- 战桥：`x -18..18`，`z -56..56`，`y 64..111`；备份区 `x -18..18`，`y 64..98`，`z 200..312`（与战场同尺寸，由 `arena/forceload_on` 加载）。
   - **还原范围**：备份只盖 `y 64..98`，所以 `arena/restore` 在 `clone` 之后还会把 `y 99..119` 用 `fill … air` 清空（3 条，每条 7 层；`fill` 单条上限 32768 格，每层 37×113 = 4181 格）——玩家在顶上堆的方块不会留到下一回合。想清更高就照注释每 7 层加一条。
   - 清理盒（`kill @e[type=!player]`）同步覆盖 `y 63..119`，站在塔顶的人、射上去的箭和掉落物都被一起清掉。
-  - 红队出生 `-852 86 -283`（朝 +z，yaw 0），蓝队出生 `-852 86 -227`（朝 -z，yaw 180）
-  - 蓝队进攻目标（红方洞）`-853 81 -295 ~ -851 84 -293`；红队进攻目标（蓝方洞）`-853 81 -217 ~ -851 84 -215`（判定盒统一 4 格高：`y81..84`）
+  - 红队出生 `0.5 86 -27.5`（朝 +z，yaw 0），蓝队出生 `0.5 86 28.5`（朝 -z，yaw 180）
+  - 蓝队进攻目标（红方洞）`x -1..1 / y 81..84 / z -40..-38`；红队进攻目标（蓝方洞）`x -1..1 / y 81..84 / z 38..40`（判定盒统一 4 格高：`y81..84`）
 - 掉出判定：`Pos[1] <= 63`（水面占 y=64 这一层，脚部计分到 63 即判落水出局）
-- 色盲派对：x 2309..2370，y=200，z -31..30；备份在正上方 y=300。
-- 战桥已搬到主地图西南侧，与 RIMS 主地图（x -239..0，z -239..0）不重叠；色盲派对仍在高空。
+- 色盲派对：`colorparty:arena`，`x -30..29`，`z -30..29`（60×60），地板 `y=200`，站立层 `y=201`；每回合重铺。v0.7.9 起不再有 y=300 的备份/快照层。
 
 ## 退出点
 

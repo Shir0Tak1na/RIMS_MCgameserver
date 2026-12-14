@@ -10,7 +10,7 @@ execute unless score late_join br_cfg matches 1 as @a[gamemode=adventure,tag=!br
 execute if score late_join br_cfg matches 1 unless score state br_state matches 1..3 as @a[gamemode=survival,tag=!br_red,tag=!br_blue] run tag @s add br_spec
 execute if score late_join br_cfg matches 1 unless score state br_state matches 1..3 as @a[gamemode=adventure,tag=!br_red,tag=!br_blue] run tag @s add br_spec
 execute as @a[tag=br_spec,gamemode=!spectator] run tellraw @s {"text":"[战桥] 本局已开始，你现在是观战；下一局可以参赛。","color":"gray"}
-execute as @a[tag=br_spec,gamemode=!spectator] run gamemode spectator @s
+execute as @a[tag=br_spec,gamemode=!spectator] run function bridge:player/to_spec
 execute if score state br_state matches 1 run function bridge:game/build_tick
 execute if score state br_state matches 2 run function bridge:game/countdown_tick
 execute if score state br_state matches 3 run function bridge:game/play_tick

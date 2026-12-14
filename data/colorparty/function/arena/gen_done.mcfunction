@@ -1,4 +1,4 @@
-# 生成完成：统计最常见颜色、拍快照，然后按模式进下一阶段
+# 生成完成：统计最常见颜色，然后按模式进下一阶段
 execute if score #ready cp_tmp matches 1 run return 0
 scoreboard players set #best cp_tmp 1
 scoreboard players operation #max cp_tmp = #c1 cp_count

@@ -42,4 +42,4 @@ function colorparty:arena/gen_batch
 function colorparty:arena/gen_batch
 function colorparty:arena/gen_done
 scoreboard players set #debug cp_tmp 0
-tellraw @s {"text":"[色盲派对] 地板已生成并快照。","color":"green"}
+tellraw @s {"text":"[色盲派对] 棋盘已生成。","color":"green"}
