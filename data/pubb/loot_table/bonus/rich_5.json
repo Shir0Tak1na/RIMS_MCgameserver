@@ -97,7 +97,7 @@
                         },
                         {
                             "type": "minecraft:enchant_randomly",
-                            "options": "#pubb:trident",
+                            "options": "#rims:trident",
                             "only_compatible": true
                         }
                     ]
