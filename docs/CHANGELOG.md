@@ -1,5 +1,30 @@
 # 变更记录
 
+## 0.7.6 — 2026-12-14 · PUBB：修复撤离失效、观战坠落、无限系列给不出方块
+
+### 结束后回城失效（根因：`if dimension` 判的是命令来源的维度）
+
+`rims:dim/evacuate` 原来写的是 `execute as @a if dimension pubb:arena run ...`。
+但 `settle` 是 `schedule` 调起来的，**命令来源在主世界**，`if dimension` 判的正是来源维度，于是条件恒假、一个人都撤不回来。
+日志里 22:25:59「已归位」之后 22:26:02 / 22:26:07 仍在「掉出了这个世界」就是证据。
+
+修法：`execute as @a at @s if dimension ...`——先用 `at @s` 把来源挪到玩家本体，再判维度。
+`rims:dim/where` 一并加上 `at @s`。
+
+### 观战把人钉在死亡处
+
+`game/eliminate` 原来把重生点钉在死亡坐标，死于虚空时会在虚空里反复复活再坠落。
+现在切成旁观后统一送到地图上空看台 `(-0.5, 170, -0.5)`（俯角 45°），重生点也设在那里。
+
+### 无限系列给不出方块
+
+`infinite/block_loot_give`、`block_loot_main`、`block_loot_off` 里的战利品表 id 多写了一层前缀：
+`pubb:loot_table/artifact/infinite/b$(code)` → 实际文件在 `data/pubb/loot_table/artifact/infinite/b1.json`，
+正确的 id 是 `pubb:artifact/infinite/b$(code)`。三个文件已改，36 张表（b1..b36）都在。
+
+---
+
+
 ## 0.7.5 — 2026-12-14 · 色盲派对：32 类方块、每回合重铺、色块逐回合变小
 
 ### 棋盘：16 色 × 混凝土 / 陶瓦 = 32 类，互不混淆

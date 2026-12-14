@@ -1,1 +1,1 @@
-$loot give @s loot pubb:loot_table/artifact/infinite/b$(code)
+$loot give @s loot pubb:artifact/infinite/b$(code)

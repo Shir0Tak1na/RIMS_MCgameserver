@@ -7,11 +7,10 @@ attribute @s minecraft:scale modifier remove rims:mushroom_scale
 scoreboard players set @s mushroom_expire 0
 tag @s add eliminated
 tag @s remove skydiving
-# 观战优化：doImmediateRespawn 让死亡后原地复活，这里立刻切成旁观，并把重生点钉在死亡处
-execute store result storage pubb:respawn x double 1 run data get entity @s Pos[0]
-execute store result storage pubb:respawn y double 1 run data get entity @s Pos[1]
-execute store result storage pubb:respawn z double 1 run data get entity @s Pos[2]
-function pubb:game/spawnpoint_here with storage pubb:respawn
+# 观战：切成旁观后统一送到地图上空看台。
+# 旧写法把重生点钉在死亡处，若死于虚空就会在虚空里反复复活/坠落（日志里一串「掉出了这个世界」）。
+execute in pubb:arena run tp @s -0.5 170 -0.5 0 45
+execute in pubb:arena run spawnpoint @s 0 170 0
 gamemode spectator @s
 scoreboard players set alive rims_game 0
 execute in pubb:arena run execute as @a[tag=alive] run scoreboard players add alive rims_game 1
