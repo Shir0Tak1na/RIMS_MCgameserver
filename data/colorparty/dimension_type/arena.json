@@ -17,7 +17,7 @@
   "default_clock": "colorparty:arena",
   "has_ceiling": false,
   "has_ender_dragon_fight": false,
-  "has_fixed_time": true,
+  "has_fixed_time": false,
   "has_skylight": true,
   "height": 384,
   "infiniburn": "#minecraft:infiniburn_overworld",

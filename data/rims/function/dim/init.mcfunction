@@ -10,7 +10,4 @@ execute in bridge:arena run worldborder set 100000
 execute in colorparty:arena run worldborder center 0 0
 execute in colorparty:arena run worldborder set 100000
 
-# 时间与天气：三个维度固定正午、不下雨
-function rims:dim/clock_set
-function rims:dim/clock_pause
-function rims:dim/weather
+# 时间与天气：保持自然——各维度有自己的时钟，昼夜自己走；天气用全服共享的那一份随机
