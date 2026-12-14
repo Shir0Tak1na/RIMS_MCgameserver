@@ -9,5 +9,5 @@ execute in colorparty:arena run execute if score state cp_state matches 3 if sco
 execute in colorparty:arena run execute if score state cp_state matches 3 if score #sec cp_time matches 1 run playsound minecraft:block.note_block.hat master @a 0 201 0 1 1.4
 
 execute if score state cp_state matches 3 as @a[tag=cp_alive] store result score @s cp_y run data get entity @s Pos[1]
-execute if score state cp_state matches 3 as @a[tag=cp_alive,scores={cp_y=..200}] run function colorparty:player/eliminate
+execute if score state cp_state matches 3 as @a[tag=cp_alive] run execute if score @s cp_y <= #fall_min cp_tmp run function colorparty:player/eliminate
 execute if score state cp_state matches 3 run function colorparty:round/count_alive

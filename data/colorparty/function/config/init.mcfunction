@@ -3,6 +3,8 @@ execute unless score wait_step cp_cfg matches 0.. run scoreboard players set wai
 execute unless score wait_min cp_cfg matches 1.. run scoreboard players set wait_min cp_cfg 60
 execute unless score min_tiles cp_cfg matches 1.. run scoreboard players set min_tiles cp_cfg 8
 execute unless score fall_delay cp_cfg matches 1.. run scoreboard players set fall_delay cp_cfg 40
+# 掉落缓冲：塌下去之后要再掉这么多格才判淘汰（0 会让「地板一消失就出局」，看不到下落过程）
+execute unless score fall_buffer cp_cfg matches 0.. run scoreboard players set fall_buffer cp_cfg 3
 execute unless score round_gap cp_cfg matches 0.. run scoreboard players set round_gap cp_cfg 20
 execute unless score pvp cp_cfg matches 0.. run scoreboard players set pvp cp_cfg 0
 execute unless score regen_floor cp_cfg matches 0.. run scoreboard players set regen_floor cp_cfg 1
@@ -11,3 +13,6 @@ scoreboard players set #3 cp_tmp 3
 scoreboard players set #base_x cp_tmp -30
 scoreboard players set #base_z cp_tmp -30
 scoreboard players set #floor_y cp_tmp 200
+# 淘汰线 = 地板 y - 掉落缓冲；站在地板上时脚在 floor_y+1，所以线一定在地板之下
+scoreboard players operation #fall_min cp_tmp = #floor_y cp_tmp
+scoreboard players operation #fall_min cp_tmp -= fall_buffer cp_cfg

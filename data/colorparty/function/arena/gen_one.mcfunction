@@ -17,40 +17,26 @@ scoreboard players add #x2 cp_tmp 2
 scoreboard players operation #z2 cp_tmp = #z cp_tmp
 scoreboard players add #z2 cp_tmp 2
 
+# 一块地砖 = 16 色里的一个，只用混凝土：陶瓦的同名颜色观感差太多（浅灰陶瓦偏米色、白陶瓦偏粉），
+# 混进去会让玩家「看着是橙色、实际算白」，规则就不可信了。
+# 要换成陶瓦版整套，改这里 + tags/block/*.json 一起换，别混用。
 execute store result score #c cp_tmp run random value 1..16
-execute store result score #m cp_tmp run random value 1..2
-execute if score #c cp_tmp matches 1 if score #m cp_tmp matches 1 run data modify storage colorparty:tmp block set value "minecraft:white_concrete"
-execute if score #c cp_tmp matches 1 if score #m cp_tmp matches 2 run data modify storage colorparty:tmp block set value "minecraft:white_terracotta"
-execute if score #c cp_tmp matches 2 if score #m cp_tmp matches 1 run data modify storage colorparty:tmp block set value "minecraft:light_gray_concrete"
-execute if score #c cp_tmp matches 2 if score #m cp_tmp matches 2 run data modify storage colorparty:tmp block set value "minecraft:light_gray_terracotta"
-execute if score #c cp_tmp matches 3 if score #m cp_tmp matches 1 run data modify storage colorparty:tmp block set value "minecraft:gray_concrete"
-execute if score #c cp_tmp matches 3 if score #m cp_tmp matches 2 run data modify storage colorparty:tmp block set value "minecraft:gray_terracotta"
-execute if score #c cp_tmp matches 4 if score #m cp_tmp matches 1 run data modify storage colorparty:tmp block set value "minecraft:black_concrete"
-execute if score #c cp_tmp matches 4 if score #m cp_tmp matches 2 run data modify storage colorparty:tmp block set value "minecraft:black_terracotta"
-execute if score #c cp_tmp matches 5 if score #m cp_tmp matches 1 run data modify storage colorparty:tmp block set value "minecraft:brown_concrete"
-execute if score #c cp_tmp matches 5 if score #m cp_tmp matches 2 run data modify storage colorparty:tmp block set value "minecraft:brown_terracotta"
-execute if score #c cp_tmp matches 6 if score #m cp_tmp matches 1 run data modify storage colorparty:tmp block set value "minecraft:red_concrete"
-execute if score #c cp_tmp matches 6 if score #m cp_tmp matches 2 run data modify storage colorparty:tmp block set value "minecraft:red_terracotta"
-execute if score #c cp_tmp matches 7 if score #m cp_tmp matches 1 run data modify storage colorparty:tmp block set value "minecraft:orange_concrete"
-execute if score #c cp_tmp matches 7 if score #m cp_tmp matches 2 run data modify storage colorparty:tmp block set value "minecraft:orange_terracotta"
-execute if score #c cp_tmp matches 8 if score #m cp_tmp matches 1 run data modify storage colorparty:tmp block set value "minecraft:yellow_concrete"
-execute if score #c cp_tmp matches 8 if score #m cp_tmp matches 2 run data modify storage colorparty:tmp block set value "minecraft:yellow_terracotta"
-execute if score #c cp_tmp matches 9 if score #m cp_tmp matches 1 run data modify storage colorparty:tmp block set value "minecraft:lime_concrete"
-execute if score #c cp_tmp matches 9 if score #m cp_tmp matches 2 run data modify storage colorparty:tmp block set value "minecraft:lime_terracotta"
-execute if score #c cp_tmp matches 10 if score #m cp_tmp matches 1 run data modify storage colorparty:tmp block set value "minecraft:green_concrete"
-execute if score #c cp_tmp matches 10 if score #m cp_tmp matches 2 run data modify storage colorparty:tmp block set value "minecraft:green_terracotta"
-execute if score #c cp_tmp matches 11 if score #m cp_tmp matches 1 run data modify storage colorparty:tmp block set value "minecraft:cyan_concrete"
-execute if score #c cp_tmp matches 11 if score #m cp_tmp matches 2 run data modify storage colorparty:tmp block set value "minecraft:cyan_terracotta"
-execute if score #c cp_tmp matches 12 if score #m cp_tmp matches 1 run data modify storage colorparty:tmp block set value "minecraft:light_blue_concrete"
-execute if score #c cp_tmp matches 12 if score #m cp_tmp matches 2 run data modify storage colorparty:tmp block set value "minecraft:light_blue_terracotta"
-execute if score #c cp_tmp matches 13 if score #m cp_tmp matches 1 run data modify storage colorparty:tmp block set value "minecraft:blue_concrete"
-execute if score #c cp_tmp matches 13 if score #m cp_tmp matches 2 run data modify storage colorparty:tmp block set value "minecraft:blue_terracotta"
-execute if score #c cp_tmp matches 14 if score #m cp_tmp matches 1 run data modify storage colorparty:tmp block set value "minecraft:purple_concrete"
-execute if score #c cp_tmp matches 14 if score #m cp_tmp matches 2 run data modify storage colorparty:tmp block set value "minecraft:purple_terracotta"
-execute if score #c cp_tmp matches 15 if score #m cp_tmp matches 1 run data modify storage colorparty:tmp block set value "minecraft:magenta_concrete"
-execute if score #c cp_tmp matches 15 if score #m cp_tmp matches 2 run data modify storage colorparty:tmp block set value "minecraft:magenta_terracotta"
-execute if score #c cp_tmp matches 16 if score #m cp_tmp matches 1 run data modify storage colorparty:tmp block set value "minecraft:pink_concrete"
-execute if score #c cp_tmp matches 16 if score #m cp_tmp matches 2 run data modify storage colorparty:tmp block set value "minecraft:pink_terracotta"
+execute if score #c cp_tmp matches 1 run data modify storage colorparty:tmp block set value "minecraft:white_concrete"
+execute if score #c cp_tmp matches 2 run data modify storage colorparty:tmp block set value "minecraft:light_gray_concrete"
+execute if score #c cp_tmp matches 3 run data modify storage colorparty:tmp block set value "minecraft:gray_concrete"
+execute if score #c cp_tmp matches 4 run data modify storage colorparty:tmp block set value "minecraft:black_concrete"
+execute if score #c cp_tmp matches 5 run data modify storage colorparty:tmp block set value "minecraft:brown_concrete"
+execute if score #c cp_tmp matches 6 run data modify storage colorparty:tmp block set value "minecraft:red_concrete"
+execute if score #c cp_tmp matches 7 run data modify storage colorparty:tmp block set value "minecraft:orange_concrete"
+execute if score #c cp_tmp matches 8 run data modify storage colorparty:tmp block set value "minecraft:yellow_concrete"
+execute if score #c cp_tmp matches 9 run data modify storage colorparty:tmp block set value "minecraft:lime_concrete"
+execute if score #c cp_tmp matches 10 run data modify storage colorparty:tmp block set value "minecraft:green_concrete"
+execute if score #c cp_tmp matches 11 run data modify storage colorparty:tmp block set value "minecraft:cyan_concrete"
+execute if score #c cp_tmp matches 12 run data modify storage colorparty:tmp block set value "minecraft:light_blue_concrete"
+execute if score #c cp_tmp matches 13 run data modify storage colorparty:tmp block set value "minecraft:blue_concrete"
+execute if score #c cp_tmp matches 14 run data modify storage colorparty:tmp block set value "minecraft:purple_concrete"
+execute if score #c cp_tmp matches 15 run data modify storage colorparty:tmp block set value "minecraft:magenta_concrete"
+execute if score #c cp_tmp matches 16 run data modify storage colorparty:tmp block set value "minecraft:pink_concrete"
 
 execute store result storage colorparty:tmp x int 1 run scoreboard players get #x cp_tmp
 execute store result storage colorparty:tmp y int 1 run scoreboard players get #floor_y cp_tmp
