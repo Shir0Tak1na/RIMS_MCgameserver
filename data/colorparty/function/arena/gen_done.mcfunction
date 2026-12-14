@@ -64,7 +64,6 @@ execute if score #c31 cp_count > #max cp_tmp run scoreboard players set #best cp
 execute if score #c31 cp_count > #max cp_tmp run scoreboard players operation #max cp_tmp = #c31 cp_count
 execute if score #c32 cp_count > #max cp_tmp run scoreboard players set #best cp_tmp 32
 execute if score #c32 cp_count > #max cp_tmp run scoreboard players operation #max cp_tmp = #c32 cp_count
-function colorparty:arena/snapshot
 scoreboard players set #ready cp_tmp 1
 execute if score #debug cp_tmp matches 1 run scoreboard players set state cp_state 0
 execute if score #debug cp_tmp matches 1 run function colorparty:ui/cleanup

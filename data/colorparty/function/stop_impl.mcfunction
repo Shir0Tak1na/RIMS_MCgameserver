@@ -1,5 +1,5 @@
 schedule clear colorparty:debug/build_now
-execute if score #ready cp_tmp matches 1 run function colorparty:arena/restore
+execute if score #ready cp_tmp matches 1 run execute in colorparty:arena run fill -30 200 -30 29 200 29 minecraft:air
 function colorparty:arena/forceload_off
 
 execute as @a[tag=cp_joined] run function colorparty:player/to_lobby

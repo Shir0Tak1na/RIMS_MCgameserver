@@ -1,5 +1,17 @@
 # 变更记录
 
+## 0.7.9 — 2026-12-14 · 色盲派对取消头顶的备份层
+
+棋盘上方 100 格（y300）原来挂着一层 60×60 的 `clone` 快照，用来「回合结束后还原地板」。
+从 0.7.5 起每回合都重新生成棋盘，快照已经没用了；而它是一整块悬在场地正上方的背板，**挡天光、拖光影性能**。
+
+- 删除 `colorparty:arena/snapshot` 与 `colorparty:arena/restore` 两个函数
+- `arena/gen_done` 不再拍快照；`stop_impl` 改为直接清空地板层
+- `arena/build` 不再生成 y299–301 的 barrier 壳；清空范围仍到 y301，所以**老存档里残留的旧背板会在下次建场时被扫掉**
+
+---
+
+
 ## 0.7.8 — 2026-12-14 · 保留一份 `opencase:` 战利品表，适配旧地图结构
 
 PUBB 的地图结构是从主世界整块搬来的，里面的箱子写的是旧命名空间 id（`opencase:rich/p8` 这一类）。
@@ -680,13 +692,3 @@ scoreboard players operation #c1 cp_count += #area
 - 因此每局总时长增加 `cfg_s0`（默认 45 秒）；想保持原节奏请把 `cfg_s0` 调小（见 `docs/游戏流程与状态机.md`）。
 
 ### 建图健壮性
-
-- `mapgen/all` 变为安全入口：开新局先清整条 mapgen schedule、清 `job/retry/failed`、重置计数器。
-- 引入建图令牌 `mg_gen` / `mg_gen_pending`：`done` 只接受本轮回调，陈旧回调不再改状态机。
-- `retry_one` 二次失败计数 `mg_failed` 并把失败的 `tpl/x/y/z` 追加到 `storage pubb:mapgen failed`。
-- `game/stop` 递增 `mg_gen` 作废旧轮次。
-
-### 其它
-
-- `flow`：重生点钉死从 state 3..7 收窄到 4..7（跳伞中摔死不再「空中原地复活→反复摔死」）。
-- `flow`：对局中途加入的玩家自动补 `alive` 与 `#match_players`，不再「打不死也不计入胜负」。
