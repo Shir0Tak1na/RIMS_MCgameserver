@@ -9,3 +9,8 @@ execute in bridge:arena run worldborder center 0 0
 execute in bridge:arena run worldborder set 100000
 execute in colorparty:arena run worldborder center 0 0
 execute in colorparty:arena run worldborder set 100000
+
+# 时间与天气：三个维度固定正午、不下雨
+function rims:dim/clock_set
+function rims:dim/clock_pause
+function rims:dim/weather

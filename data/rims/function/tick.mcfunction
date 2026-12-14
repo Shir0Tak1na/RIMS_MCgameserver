@@ -12,6 +12,11 @@ execute in pubb:arena run function pubb:game/flow
 execute in pubb:arena run function pubb:hud/tick
 execute in pubb:arena run function pubb:item/paving_egg/tick
 execute in pubb:arena run function pubb:bomb/tick
+# 场地时钟兜底（每 100 tick 一次）
+scoreboard players add #dim_t rims_game 1
+execute if score #dim_t rims_game matches 100.. run function rims:dim/tick
+execute if score #dim_t rims_game matches 100.. run scoreboard players set #dim_t rims_game 0
+
 # 战桥 / 色盲派对
 execute in bridge:arena run function bridge:tick
 execute in colorparty:arena run function colorparty:tick
