@@ -103,8 +103,7 @@ pack.mcmeta       数据包元信息
 
 ## 作者
 
-- 策划与建造：**凌泷泷**
-- 技术实现：**凌泷泷 和 dsh**
+**白崎凌泷 | Shir0Tak1na** 和 **DeepSeek Harness**
 
 ## 许可
 
