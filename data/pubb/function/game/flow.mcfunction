@@ -22,10 +22,12 @@ execute if score state rims_game matches 3 if score cfg_drop rims_cfg matches 1 
 # ===== 存活 / 胜负 =====
 # 重生点跟着玩家走：doImmediateRespawn 开启后死亡瞬间原地复活，再由 eliminate 切成旁观
 execute if score state rims_game matches 4..7 as @a[tag=alive] at @s run spawnpoint @s ~ ~ ~
-# 对局中途特别加入的玩家：补登记为参赛者，否则他会「打不死也不计入胜负」
+# 对局中途在 pubb:arena 里补登记的参赛者（如观众切回生存）：补登记为参赛者，否则他会「打不死也不计入胜负」
 # 只认生存 / 冒险（两条筛选，避免同一选择器里写两遍 gamemode=）；创造 / 旁观是观众，不登记
-execute in pubb:arena run execute if score state rims_game matches 4..7 as @a[tag=!alive,tag=!eliminated,gamemode=survival] run function pubb:game/join_match
-execute in pubb:arena run execute if score state rims_game matches 4..7 as @a[tag=!alive,tag=!eliminated,gamemode=adventure] run function pubb:game/join_match
+# 必须 at @s if dimension pubb:arena：@a 无空间参数是全服选择器，不加维度条件会把主世界新加入的生存玩家
+#   也登记成 alive（人在场外、计数在场上，直接破坏存活 / 胜负 / DRAW 判定）
+execute in pubb:arena run execute if score state rims_game matches 4..7 as @a[tag=!alive,tag=!eliminated,gamemode=survival] at @s if dimension pubb:arena run function pubb:game/join_match
+execute in pubb:arena run execute if score state rims_game matches 4..7 as @a[tag=!alive,tag=!eliminated,gamemode=adventure] at @s if dimension pubb:arena run function pubb:game/join_match
 
 # 锭刀：按背包里对应锭的数量维护攻击力加成（0.5/个）
 execute as @a run function pubb:ingot_sword/tick

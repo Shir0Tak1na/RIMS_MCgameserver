@@ -1,5 +1,14 @@
 # 变更记录
 
+## 0.7.12 — 2026-12-15 · GPT 复核：PUBB 中途登记限维度；pack 格式 121.0；调试建场释放 forceload
+
+- **PUBB 中途加入**：`game/flow` 的补登记用了无空间参数的 `@a`，主世界的新生存玩家也会被登记 `alive`（人在场外、计数在场上）。两条补登记现在都加 `at @s if dimension pubb:arena`：只登记 `pubb:arena` 内的生存/冒险玩家；观众在场地内切回生存仍照旧自动参赛。`join_match` 注释同步
+- **pack.mcmeta**：按 26.3 的 `version.json`（data_major 121 / data_minor 0）改为 `min_format: [121, 0]` / `max_format: [121, 0]`，删掉旧的 `pack_format: 129` / `min_format: 107` / `max_format: 129`；README 兼容性说明同步
+- **调试建场 forceload**：`bridge:debug/build_now`、`colorparty:debug/build_now` 结束时补 `forceload_off`（正常开局仍保留场地 forceload）
+- **文档**：`docs/维度设计_2026-12-14.md` 的「第一阶段 / 第二阶段剩余 / 2D 部分完成」旧进度改为已收口，删掉过期等待区描述与 `ver0.7.2`；`docs/游戏流程与状态机.md` 中途加入写明「限 `pubb:arena`」并修正物资撒点中心；回归测试 #10 改为两个分支；bridge 函数计数 79→80
+
+---
+
 ## 0.7.11 — 2026-12-15 · 复核 v0.7.10 审计报告：补上中途观战落点，整理文档
 
 外部《RIMS_MCgameserver_v0.7.10_审计报告》的 B-1 / D-1 / D-2 / D-3 逐条核实成立，已修。

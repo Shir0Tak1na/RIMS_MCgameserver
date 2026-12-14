@@ -2,7 +2,7 @@
 
 > Minecraft **26.3** 的小游戏服务端数据包组。三个小游戏各占一个**自定义维度**，互不干扰，也不再动主世界。
 
-![version](https://img.shields.io/badge/version-0.7.11-6efff5) ![mc](https://img.shields.io/badge/Minecraft-26.3-95ffe9)
+![version](https://img.shields.io/badge/version-0.7.12-6efff5) ![mc](https://img.shields.io/badge/Minecraft-26.3-95ffe9)
 
 ## 三个玩法
 
@@ -30,7 +30,7 @@ rims:dim/evacuate 送回主世界（位置 + 个人重生点一起复位）
 
 1. 把仓库内容放进 `world/datapacks/<任意名字>/`；
 2. `/reload`；
-3. 聊天栏出现 `ver0.7.11` 即加载成功。
+3. 聊天栏出现 `ver0.7.12` 即加载成功。
 
 首次进入会创建三个维度（`pubb:arena` / `bridge:arena` / `colorparty:arena`），地形统一为「基岩 −64 + 128 层水 = 水面 y64」。
 
@@ -70,7 +70,7 @@ data/
                  hud reset cfg help player dim
     structure/   31 个 48×48 地形模块（pubb:<name>）
     loot_table/  163 张 · advancement/ 77 个 · tags/
-  bridge/        战桥（79 个函数 + 5 段结构模板）
+  bridge/        战桥（80 个函数 + 5 段结构模板）
   colorparty/    色盲派对（54 个函数 + 16 个方块标签）
   rims/          框架层：load / tick 分发、util 工具、被存档引用的冻结 id
   probe/         只读探针：排障用，不出货、不改状态（8 个函数）
@@ -89,7 +89,7 @@ pack.mcmeta       数据包元信息
 | 26.0 ~ 26.2 | ⚠ 未验证 | `dimension_type` 的 `attributes` / `default_clock` / `timelines` 与 `world_clock` 注册表是 26.3 的写法，旧版本不认这些字段会导致整包加载失败 |
 | 26.4 | ⚠ 未验证 | 字段若被重命名同样会失败；命令层（`place template`、`execute if dimension`、`function ... with storage`）本身是 1.20+ 的通用写法 |
 
-`pack.mcmeta` 声明 `pack_format 129` / `min_format 107` / `max_format 129`。
+`pack.mcmeta` 按 26.3 的 data format 121.0 声明：`min_format: [121, 0]` / `max_format: [121, 0]`（不再保留旧版 `pack_format` 兼容字段）。
 
 ## 文档
 

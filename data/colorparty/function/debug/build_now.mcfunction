@@ -43,3 +43,4 @@ function colorparty:arena/gen_batch
 function colorparty:arena/gen_done
 scoreboard players set #debug cp_tmp 0
 tellraw @s {"text":"[色盲派对] 棋盘已生成。","color":"green"}
+function colorparty:arena/forceload_off
