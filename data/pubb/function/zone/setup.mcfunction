@@ -138,8 +138,16 @@ execute store result score size_x safe_zone run random value -60..60
 execute store result score size_z safe_zone run random value -60..60
 # 先把上一局残留的圈心全部清掉：否则会有多个同名标记，
 # sort=nearest 只会挪动其中一个，物资撒点(spreadplayers)就会以旧标记为中心
+# 圈心标记必须在场地内、且落在会被 forceload 的区块里：
+# 旧写法 summon ... ~ ~ ~ 用的是调用者位置，而开局阶段调用者还站在主世界大厅，
+# 结果标记被扔进 pubb:arena 的 (-361,92,-307)——场地外、平时不加载，
+# 于是 zone/tick 的「标记在不在」判断恒假（进度条不动）、loot/summon_point 也召唤不出物资点。
+# 顺手清掉那一格遗留的孤儿标记（先 forceload 才看得见）。
+execute in pubb:arena run forceload add -368 -320 -352 -296
 execute in pubb:arena run kill @e[type=armor_stand,tag=zonez_centre]
-execute in pubb:arena run summon armor_stand ~ ~ ~ {Tags:["zonez_centre"],Invisible:true,NoGravity:true,Marker:true,Invulnerable:true,CustomName:{"text":"zonez_centre"}}
+execute in pubb:arena run kill @e[type=armor_stand,tag=care_package_marker]
+execute in pubb:arena run forceload remove -368 -320 -352 -296
+execute in pubb:arena run summon armor_stand -1 150 -1 {Tags:["zonez_centre"],Invisible:true,NoGravity:true,Marker:true,Invulnerable:true,CustomName:{"text":"zonez_centre"}}
 # 圈心坐标交给 zselectcentre 处理（那里会真的 tp 标记 + 设定边界中心）
 function pubb:zone/select_centre
 tellraw @a {"text":"[dbg] zsetup 执行完毕","color":"dark_gray"}

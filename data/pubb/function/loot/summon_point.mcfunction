@@ -24,7 +24,8 @@ scoreboard players remove loot_n safe_zone 1
 scoreboard players operation #lx rims_game = #lr rims_game
 scoreboard players operation #lx rims_game += #ax rims_game
 scoreboard players operation #lz rims_game += #az rims_game
-execute at @e[type=armor_stand,tag=zonez_centre,limit=1] run summon armor_stand ~ ~ ~ {Tags:["loot_new"],Invisible:true,NoGravity:true,Marker:true,Invulnerable:true}
+# 直接在地图中心上空召唤（scatter_one 下一步就会把它 tp 到随机列），不依赖圈心标记的存在与位置
+execute in pubb:arena run summon armor_stand -1 320 -1 {Tags:["loot_new"],Invisible:true,NoGravity:true,Marker:true,Invulnerable:true}
 execute store result storage pubb:loot_loot args.x int 1 run scoreboard players get #lx rims_game
 execute store result storage pubb:loot_loot args.z int 1 run scoreboard players get #lz rims_game
 function pubb:loot/scatter_one with storage pubb:loot_loot args
