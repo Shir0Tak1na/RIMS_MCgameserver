@@ -1,6 +1,4 @@
-# 一次建场：清空整列 → 备份壳 → 清空地板 → 重置生成计数
-# 2026-12-14：不再生成等待台（y216）与观战台（y220）——入场直接落到棋盘，
-# 等待区由使用者在维度内自行搭建。
+# 一次建场：清空整列 → 备份壳 → 交给 regen 算色块并铺第一张棋盘
 scoreboard players set #ready cp_tmp 0
 execute in colorparty:arena run fill -32 198 -32 31 301 31 minecraft:air
 
@@ -11,29 +9,6 @@ execute in colorparty:arena run fill 31 300 -32 31 300 31 minecraft:barrier
 execute in colorparty:arena run fill -32 300 -32 31 300 -32 minecraft:barrier
 execute in colorparty:arena run fill -32 300 31 31 300 31 minecraft:barrier
 
-execute in colorparty:arena run fill -30 200 -30 29 200 29 minecraft:air
-scoreboard players set #ti cp_tmp 0
-scoreboard players set #best cp_tmp 1
-scoreboard players set #max cp_tmp 0
-scoreboard players set #20 cp_tmp 20
-scoreboard players set #3 cp_tmp 3
-scoreboard players set #base_x cp_tmp -30
-scoreboard players set #base_z cp_tmp -30
-scoreboard players set #floor_y cp_tmp 200
-scoreboard players set #c1 cp_count 0
-scoreboard players set #c2 cp_count 0
-scoreboard players set #c3 cp_count 0
-scoreboard players set #c4 cp_count 0
-scoreboard players set #c5 cp_count 0
-scoreboard players set #c6 cp_count 0
-scoreboard players set #c7 cp_count 0
-scoreboard players set #c8 cp_count 0
-scoreboard players set #c9 cp_count 0
-scoreboard players set #c10 cp_count 0
-scoreboard players set #c11 cp_count 0
-scoreboard players set #c12 cp_count 0
-scoreboard players set #c13 cp_count 0
-scoreboard players set #c14 cp_count 0
-scoreboard players set #c15 cp_count 0
-scoreboard players set #c16 cp_count 0
+scoreboard players set #gen_mode cp_tmp 1
+function colorparty:arena/regen
 function colorparty:ui/setup

@@ -1,3 +1,4 @@
+# 生成完成：统计最常见颜色、拍快照，然后按模式进下一阶段
 execute if score #ready cp_tmp matches 1 run return 0
 scoreboard players set #best cp_tmp 1
 scoreboard players operation #max cp_tmp = #c1 cp_count
@@ -31,9 +32,42 @@ execute if score #c15 cp_count > #max cp_tmp run scoreboard players set #best cp
 execute if score #c15 cp_count > #max cp_tmp run scoreboard players operation #max cp_tmp = #c15 cp_count
 execute if score #c16 cp_count > #max cp_tmp run scoreboard players set #best cp_tmp 16
 execute if score #c16 cp_count > #max cp_tmp run scoreboard players operation #max cp_tmp = #c16 cp_count
+execute if score #c17 cp_count > #max cp_tmp run scoreboard players set #best cp_tmp 17
+execute if score #c17 cp_count > #max cp_tmp run scoreboard players operation #max cp_tmp = #c17 cp_count
+execute if score #c18 cp_count > #max cp_tmp run scoreboard players set #best cp_tmp 18
+execute if score #c18 cp_count > #max cp_tmp run scoreboard players operation #max cp_tmp = #c18 cp_count
+execute if score #c19 cp_count > #max cp_tmp run scoreboard players set #best cp_tmp 19
+execute if score #c19 cp_count > #max cp_tmp run scoreboard players operation #max cp_tmp = #c19 cp_count
+execute if score #c20 cp_count > #max cp_tmp run scoreboard players set #best cp_tmp 20
+execute if score #c20 cp_count > #max cp_tmp run scoreboard players operation #max cp_tmp = #c20 cp_count
+execute if score #c21 cp_count > #max cp_tmp run scoreboard players set #best cp_tmp 21
+execute if score #c21 cp_count > #max cp_tmp run scoreboard players operation #max cp_tmp = #c21 cp_count
+execute if score #c22 cp_count > #max cp_tmp run scoreboard players set #best cp_tmp 22
+execute if score #c22 cp_count > #max cp_tmp run scoreboard players operation #max cp_tmp = #c22 cp_count
+execute if score #c23 cp_count > #max cp_tmp run scoreboard players set #best cp_tmp 23
+execute if score #c23 cp_count > #max cp_tmp run scoreboard players operation #max cp_tmp = #c23 cp_count
+execute if score #c24 cp_count > #max cp_tmp run scoreboard players set #best cp_tmp 24
+execute if score #c24 cp_count > #max cp_tmp run scoreboard players operation #max cp_tmp = #c24 cp_count
+execute if score #c25 cp_count > #max cp_tmp run scoreboard players set #best cp_tmp 25
+execute if score #c25 cp_count > #max cp_tmp run scoreboard players operation #max cp_tmp = #c25 cp_count
+execute if score #c26 cp_count > #max cp_tmp run scoreboard players set #best cp_tmp 26
+execute if score #c26 cp_count > #max cp_tmp run scoreboard players operation #max cp_tmp = #c26 cp_count
+execute if score #c27 cp_count > #max cp_tmp run scoreboard players set #best cp_tmp 27
+execute if score #c27 cp_count > #max cp_tmp run scoreboard players operation #max cp_tmp = #c27 cp_count
+execute if score #c28 cp_count > #max cp_tmp run scoreboard players set #best cp_tmp 28
+execute if score #c28 cp_count > #max cp_tmp run scoreboard players operation #max cp_tmp = #c28 cp_count
+execute if score #c29 cp_count > #max cp_tmp run scoreboard players set #best cp_tmp 29
+execute if score #c29 cp_count > #max cp_tmp run scoreboard players operation #max cp_tmp = #c29 cp_count
+execute if score #c30 cp_count > #max cp_tmp run scoreboard players set #best cp_tmp 30
+execute if score #c30 cp_count > #max cp_tmp run scoreboard players operation #max cp_tmp = #c30 cp_count
+execute if score #c31 cp_count > #max cp_tmp run scoreboard players set #best cp_tmp 31
+execute if score #c31 cp_count > #max cp_tmp run scoreboard players operation #max cp_tmp = #c31 cp_count
+execute if score #c32 cp_count > #max cp_tmp run scoreboard players set #best cp_tmp 32
+execute if score #c32 cp_count > #max cp_tmp run scoreboard players operation #max cp_tmp = #c32 cp_count
 function colorparty:arena/snapshot
 scoreboard players set #ready cp_tmp 1
 execute if score #debug cp_tmp matches 1 run scoreboard players set state cp_state 0
 execute if score #debug cp_tmp matches 1 run function colorparty:ui/cleanup
 execute if score #debug cp_tmp matches 1 run return 0
-function colorparty:game/to_countdown
+execute if score #gen_mode cp_tmp matches 1 run function colorparty:game/to_countdown
+execute if score #gen_mode cp_tmp matches 2 run function colorparty:round/start

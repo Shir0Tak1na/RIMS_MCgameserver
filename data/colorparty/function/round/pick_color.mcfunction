@@ -1,5 +1,5 @@
-# 随机目标色；如果该颜色格子太少，改用数量最多的颜色
-execute store result score #target cp_tmp run random value 1..16
+# 随机目标（1..16 混凝土 / 17..32 陶瓦）；该色块太少就退回数量最多的颜色
+execute store result score #target cp_tmp run random value 1..32
 execute if score #target cp_tmp matches 1 if score #c1 cp_count < min_tiles cp_cfg run scoreboard players operation #target cp_tmp = #best cp_tmp
 execute if score #target cp_tmp matches 2 if score #c2 cp_count < min_tiles cp_cfg run scoreboard players operation #target cp_tmp = #best cp_tmp
 execute if score #target cp_tmp matches 3 if score #c3 cp_count < min_tiles cp_cfg run scoreboard players operation #target cp_tmp = #best cp_tmp
@@ -16,3 +16,19 @@ execute if score #target cp_tmp matches 13 if score #c13 cp_count < min_tiles cp
 execute if score #target cp_tmp matches 14 if score #c14 cp_count < min_tiles cp_cfg run scoreboard players operation #target cp_tmp = #best cp_tmp
 execute if score #target cp_tmp matches 15 if score #c15 cp_count < min_tiles cp_cfg run scoreboard players operation #target cp_tmp = #best cp_tmp
 execute if score #target cp_tmp matches 16 if score #c16 cp_count < min_tiles cp_cfg run scoreboard players operation #target cp_tmp = #best cp_tmp
+execute if score #target cp_tmp matches 17 if score #c17 cp_count < min_tiles cp_cfg run scoreboard players operation #target cp_tmp = #best cp_tmp
+execute if score #target cp_tmp matches 18 if score #c18 cp_count < min_tiles cp_cfg run scoreboard players operation #target cp_tmp = #best cp_tmp
+execute if score #target cp_tmp matches 19 if score #c19 cp_count < min_tiles cp_cfg run scoreboard players operation #target cp_tmp = #best cp_tmp
+execute if score #target cp_tmp matches 20 if score #c20 cp_count < min_tiles cp_cfg run scoreboard players operation #target cp_tmp = #best cp_tmp
+execute if score #target cp_tmp matches 21 if score #c21 cp_count < min_tiles cp_cfg run scoreboard players operation #target cp_tmp = #best cp_tmp
+execute if score #target cp_tmp matches 22 if score #c22 cp_count < min_tiles cp_cfg run scoreboard players operation #target cp_tmp = #best cp_tmp
+execute if score #target cp_tmp matches 23 if score #c23 cp_count < min_tiles cp_cfg run scoreboard players operation #target cp_tmp = #best cp_tmp
+execute if score #target cp_tmp matches 24 if score #c24 cp_count < min_tiles cp_cfg run scoreboard players operation #target cp_tmp = #best cp_tmp
+execute if score #target cp_tmp matches 25 if score #c25 cp_count < min_tiles cp_cfg run scoreboard players operation #target cp_tmp = #best cp_tmp
+execute if score #target cp_tmp matches 26 if score #c26 cp_count < min_tiles cp_cfg run scoreboard players operation #target cp_tmp = #best cp_tmp
+execute if score #target cp_tmp matches 27 if score #c27 cp_count < min_tiles cp_cfg run scoreboard players operation #target cp_tmp = #best cp_tmp
+execute if score #target cp_tmp matches 28 if score #c28 cp_count < min_tiles cp_cfg run scoreboard players operation #target cp_tmp = #best cp_tmp
+execute if score #target cp_tmp matches 29 if score #c29 cp_count < min_tiles cp_cfg run scoreboard players operation #target cp_tmp = #best cp_tmp
+execute if score #target cp_tmp matches 30 if score #c30 cp_count < min_tiles cp_cfg run scoreboard players operation #target cp_tmp = #best cp_tmp
+execute if score #target cp_tmp matches 31 if score #c31 cp_count < min_tiles cp_cfg run scoreboard players operation #target cp_tmp = #best cp_tmp
+execute if score #target cp_tmp matches 32 if score #c32 cp_count < min_tiles cp_cfg run scoreboard players operation #target cp_tmp = #best cp_tmp

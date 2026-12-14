@@ -1,7 +1,7 @@
 scoreboard players operation #sec cp_time = timer cp_time
 scoreboard players operation #sec cp_time /= #20 cp_tmp
 
-execute if score state cp_state matches 1 run bossbar set colorparty:round max 400
+execute if score state cp_state matches 1 run execute store result bossbar colorparty:round max run scoreboard players get #n_chunks cp_tmp
 execute if score state cp_state matches 1 run execute store result bossbar colorparty:round value run scoreboard players get #ti cp_tmp
 execute if score state cp_state matches 1 run bossbar set colorparty:round name {"text":"生成场地  ","color":"aqua","extra":[{"score":{"name":"#ti","objective":"cp_tmp"}},{"text":" / 400"}]}
 

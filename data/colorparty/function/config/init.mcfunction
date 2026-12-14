@@ -16,3 +16,14 @@ scoreboard players set #floor_y cp_tmp 200
 # 淘汰线 = 地板 y - 掉落缓冲；站在地板上时脚在 floor_y+1，所以线一定在地板之下
 scoreboard players operation #fall_min cp_tmp = #floor_y cp_tmp
 scoreboard players operation #fall_min cp_tmp -= fall_buffer cp_cfg
+
+scoreboard players set #one cp_tmp 1
+scoreboard players set #neg1 cp_tmp -1
+
+# 首回合的色块边长（格数）：4 → 每块 4×4 格；越小越碎，之后每回合 -1，最小 1
+execute unless score clump_start cp_cfg matches 1.. run scoreboard players set clump_start cp_cfg 4
+
+# 生成状态兜底（regen 会重算，这里给默认值，避免首 tick 读到 0）
+scoreboard players set #gen_mode cp_tmp 0
+scoreboard players set #n_chunks cp_tmp 1
+scoreboard players set #area cp_tmp 1
