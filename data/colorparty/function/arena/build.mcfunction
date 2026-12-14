@@ -1,14 +1,8 @@
-# 一次建场：清空整列 → 等待平台/观战平台 → 备份壳 → 清空地板 → 重置生成计数
+# 一次建场：清空整列 → 备份壳 → 清空地板 → 重置生成计数
+# 2026-12-14：不再生成等待台（y216）与观战台（y220）——入场直接落到棋盘，
+# 等待区由使用者在维度内自行搭建。
 scoreboard players set #ready cp_tmp 0
 execute in colorparty:arena run fill -32 198 -32 31 301 31 minecraft:air
-
-execute in colorparty:arena run fill -20 216 -8 19 216 7 minecraft:smooth_quartz
-execute in colorparty:arena run fill -20 217 -8 19 218 -8 minecraft:barrier
-execute in colorparty:arena run fill -20 217 7 19 218 7 minecraft:barrier
-execute in colorparty:arena run fill -20 217 -8 -20 218 7 minecraft:barrier
-execute in colorparty:arena run fill 19 217 -8 19 218 7 minecraft:barrier
-
-execute in colorparty:arena run fill -20 220 12 19 220 21 minecraft:smooth_quartz
 
 execute in colorparty:arena run fill -32 299 -32 31 299 31 minecraft:barrier
 execute in colorparty:arena run fill -32 301 -32 31 301 31 minecraft:barrier
