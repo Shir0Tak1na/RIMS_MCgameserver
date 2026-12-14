@@ -1,5 +1,5 @@
 # 用法： /function pubb:diag
-execute store result score #bw rims_game run worldborder get
+execute in pubb:arena run execute store result score #bw rims_game run worldborder get
 scoreboard players set #markers rims_game 0
 execute as @e[type=armor_stand,tag=zonez_centre] run scoreboard players add #markers rims_game 1
 

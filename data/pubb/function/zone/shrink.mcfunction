@@ -1,2 +1,2 @@
 # 宏：按当前阶段配置执行缩圈
-$worldborder set $(d) $(t)t
+$execute in pubb:arena run worldborder set $(d) $(t)t

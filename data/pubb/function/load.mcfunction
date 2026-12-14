@@ -27,8 +27,8 @@ execute unless score state rims_game matches 3..7 run gamerule keep_inventory fa
 # 生命值归零后不弹死亡界面：立刻原地复活，再由 eliminate 切成旁观
 gamerule immediate_respawn true
 # 清掉上一次 reload/中止时残留的发光标记
-kill @e[tag=lootglow]
-kill @e[tag=cp_glow]
+execute in pubb:arena run kill @e[tag=lootglow]
+execute in pubb:arena run kill @e[tag=cp_glow]
 # safe_zone 统一在 load 创建；pubb:zone/reset 只清分不删目标，避免阶段函数 unknown objective
 scoreboard objectives add safe_zone dummy "Safe Zone"
 # 异色皮革 / 无限方块 / 无限桶用的辅助计分板

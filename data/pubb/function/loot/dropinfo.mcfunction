@@ -9,9 +9,9 @@ schedule clear pubb:loot/carepackage/glow
 schedule clear pubb:loot/carepackage/glow_end
 schedule clear pubb:loot/glow_firework_repeat
 # 清掉上一箱留下的标记/发光（否则每次空投都会多一个 care_package_marker，sort=nearest 可能定位到旧点）
-kill @e[type=armor_stand,tag=care_package_marker]
-kill @e[tag=cp_glow]
-kill @e[type=falling_block,tag=carepackage]
+execute in pubb:arena run kill @e[type=armor_stand,tag=care_package_marker]
+execute in pubb:arena run kill @e[tag=cp_glow]
+execute in pubb:arena run kill @e[type=falling_block,tag=carepackage]
 
 # 总数据储存计分板由 rims:load 统一创建（这里不再 add/remove，避免侧边栏被顶掉或检查本身失败）
 # 不要用 `scoreboard players reset *`：它会把 #objdrop 标记一起清掉，

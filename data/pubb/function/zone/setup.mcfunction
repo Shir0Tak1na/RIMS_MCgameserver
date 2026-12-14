@@ -131,15 +131,15 @@ scoreboard players display name phase0_time safe_zone {"text":"Phase0 Time","col
 # 世界边界不在这里设：建图和准备区都在边界外，提前设会让那些区块被暂停刷新
 # 真正的边界由 pubb:zone/border_start 在入场（准备阶段开始）时启用
 
-# 准备期边界 479（半径 239.5），圈心在地图中心 -120 ± 60 之间随机。
-# 479 的半宽 239.5 ≥ 120 + 60，所以任何取值都完整覆盖 -240..0 的地图。
+# 准备期边界 479（半径 239.5），圈心在地图中心 -1 ± 60 之间随机。
+# 479 的半宽 239.5 ≥ 120 + 60，所以任何取值都完整覆盖 -120..119 的地图。
 # 之后各阶段只缩直径、不挪圈心：479 → 239 → 149 → 99 → 39 → 5（全为奇数）
-execute store result score size_x safe_zone run random value -180..-60
-execute store result score size_z safe_zone run random value -180..-60
+execute store result score size_x safe_zone run random value -60..60
+execute store result score size_z safe_zone run random value -60..60
 # 先把上一局残留的圈心全部清掉：否则会有多个同名标记，
 # sort=nearest 只会挪动其中一个，物资撒点(spreadplayers)就会以旧标记为中心
-kill @e[type=armor_stand,tag=zonez_centre]
-summon armor_stand ~ ~ ~ {Tags:["zonez_centre"],Invisible:true,NoGravity:true,Marker:true,Invulnerable:true,CustomName:{"text":"zonez_centre"}}
+execute in pubb:arena run kill @e[type=armor_stand,tag=zonez_centre]
+execute in pubb:arena run summon armor_stand ~ ~ ~ {Tags:["zonez_centre"],Invisible:true,NoGravity:true,Marker:true,Invulnerable:true,CustomName:{"text":"zonez_centre"}}
 # 圈心坐标交给 zselectcentre 处理（那里会真的 tp 标记 + 设定边界中心）
 function pubb:zone/select_centre
 tellraw @a {"text":"[dbg] zsetup 执行完毕","color":"dark_gray"}

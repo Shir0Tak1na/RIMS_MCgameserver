@@ -1,5 +1,5 @@
 # 安全区小于 25x25 时不再标记/触发
-execute store result score #bomb_wd safe_zone run worldborder get
+execute in pubb:arena run execute store result score #bomb_wd safe_zone run worldborder get
 execute if score #bomb_wd safe_zone matches ..24 run function pubb:bomb/cancel
 execute if score #bomb_wd safe_zone matches ..24 run return 0
 
@@ -7,7 +7,7 @@ execute if score #bomb_wd safe_zone matches ..24 run return 0
 scoreboard players set #two safe_zone 2
 scoreboard players set #700 safe_zone 700
 scoreboard players set #1000 safe_zone 1000
-execute store result score #bomb_d safe_zone run worldborder get
+execute in pubb:arena run execute store result score #bomb_d safe_zone run worldborder get
 scoreboard players operation #bomb_r safe_zone = #bomb_d safe_zone
 scoreboard players operation #bomb_r safe_zone /= #two safe_zone
 scoreboard players operation #bomb_r safe_zone *= #700 safe_zone

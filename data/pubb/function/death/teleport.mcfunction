@@ -1,1 +1,1 @@
-$tp @s $(x) $(y) $(z)
+$execute in pubb:arena run tp @s $(x) $(y) $(z)

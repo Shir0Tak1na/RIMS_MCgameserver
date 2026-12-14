@@ -1,9 +1,9 @@
-# 单个挖洞标记：坐标钳制到场地 -239..0，Y 固定 65..97（基岩 63/64 不动）
+# 单个挖洞标记：坐标钳制到场地 -120..119，Y 固定 65..97（基岩 63/64 不动）
 execute store result score #px mapgen run data get entity @s Pos[0]
 execute store result score #pz mapgen run data get entity @s Pos[2]
 # 标记整个落在场地外就不挖
-execute unless score #px mapgen matches -239..0 run return 0
-execute unless score #pz mapgen matches -239..0 run return 0
+execute unless score #px mapgen matches -120..119 run return 0
+execute unless score #pz mapgen matches -120..119 run return 0
 
 scoreboard players operation #x2 mapgen = #px mapgen
 scoreboard players operation #z2 mapgen = #pz mapgen

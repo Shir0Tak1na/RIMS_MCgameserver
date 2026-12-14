@@ -8,6 +8,6 @@ execute unless score pvp cp_cfg matches 0.. run scoreboard players set pvp cp_cf
 execute unless score regen_floor cp_cfg matches 0.. run scoreboard players set regen_floor cp_cfg 1
 scoreboard players set #20 cp_tmp 20
 scoreboard players set #3 cp_tmp 3
-scoreboard players set #base_x cp_tmp 2310
+scoreboard players set #base_x cp_tmp -30
 scoreboard players set #base_z cp_tmp -30
 scoreboard players set #floor_y cp_tmp 200

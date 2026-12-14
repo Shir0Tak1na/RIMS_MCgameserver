@@ -22,4 +22,4 @@ scoreboard players set #v_alive rims_game 0
 execute if score alive rims_game matches 0.. run scoreboard players operation #v_alive rims_game = alive rims_game
 scoreboard players operation 存活 rims_hud = #v_alive rims_game
 
-execute store result score 边界 rims_hud run worldborder get
+execute in pubb:arena run execute store result score 边界 rims_hud run worldborder get

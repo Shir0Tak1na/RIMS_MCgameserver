@@ -1,5 +1,5 @@
 # 空投标记烟花：每 6 秒补一发，直到标记被收掉（30 秒标记期）
-execute unless entity @e[type=armor_stand,tag=cp_glow,limit=1] run return 0
+execute in pubb:arena run execute unless entity @e[type=armor_stand,tag=cp_glow,limit=1] run return 0
 execute store result storage pubb:loot_glow x int 1 run scoreboard players get bx drop_info
 execute store result storage pubb:loot_glow z int 1 run scoreboard players get bz drop_info
 # 起始高度抬高 2 格，避免烟花卡在地里

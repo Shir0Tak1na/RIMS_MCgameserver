@@ -1,7 +1,7 @@
-worldborder set 10000000
+execute in pubb:arena run worldborder set 10000000
 scoreboard players set #border_on rims_game 0
 scoreboard players set #glow_on rims_game 0
-worldborder center 0 0 
+execute in pubb:arena run worldborder center 0 0 
 # 不再删除 objective：只清数值，避免下次阶段函数 unknown objective
 scoreboard players reset * safe_zone
 scoreboard players set #hud_src rims_game 0
@@ -32,5 +32,5 @@ schedule clear pubb:zone/deathmatch/wait
 schedule clear pubb:zone/deathmatch/shrink
 schedule clear pubb:bomb/drop
 schedule clear pubb:final/drop
-kill @e[type=armor_stand,tag=zonez_centre,limit=100,sort=nearest]
+execute in pubb:arena run kill @e[type=armor_stand,tag=zonez_centre,limit=100,sort=nearest]
 bossbar remove phase_barwait

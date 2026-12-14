@@ -1,6 +1,6 @@
 # 单点一次下沉：先把标记挪到下一格，再在新位置判断是不是「有顶空腔」
 # 注意：函数里 tp 之后 `~` 仍指函数入口的位置，所以每条方块检查都必须 execute at @s 重新取位
-tp @s ~ ~-1 ~
+execute in pubb:arena run tp @s ~ ~-1 ~
 scoreboard players add @s loot_scan 1
 # 本格必须能放箱子：空气 / 能被箱子盖掉的花草都要；水、岩浆不行（箱子不埋水里）
 execute at @s unless block ~ ~ ~ #minecraft:replaceable run return 0

@@ -4,7 +4,7 @@ execute store result storage pubb:loot_glow x int 1 run scoreboard players get b
 execute store result storage pubb:loot_glow y int 1 run scoreboard players get by drop_info
 execute store result storage pubb:loot_glow z int 1 run scoreboard players get bz drop_info
 function pubb:loot/glow_summon with storage pubb:loot_glow
-team join cp_red @e[type=armor_stand,tag=cp_glow]
+execute in pubb:arena run team join cp_red @e[type=armor_stand,tag=cp_glow]
 # 标记烟花（飞行时间 2；大型球状 + 爆裂；拖尾 + 闪烁），每 6 秒补一发
 # 起始高度抬高 2 格，避免烟花卡在地里
 scoreboard players operation #gy drop_info = by drop_info

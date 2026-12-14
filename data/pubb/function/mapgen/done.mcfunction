@@ -3,7 +3,7 @@
 execute unless score mg_gen_pending mapgen = mg_gen mapgen run return 0
 # 建图没通过验收时绝不宣布就绪，也不自动开局
 execute if score #map_failed rims_game matches 1 run return 0
-kill @e[type=minecraft:item,x=-239,y=-64,z=-239,dx=240,dy=385,dz=240]
+execute in pubb:arena run kill @e[type=minecraft:item,x=-120,y=-64,z=-120,dx=240,dy=385,dz=240]
 scoreboard players set #map_ready rims_game 1
 execute if score mg_autostart mapgen matches 1 run scoreboard players set state rims_game 3
 execute if score mg_autostart mapgen matches 1 run function pubb:zone/start

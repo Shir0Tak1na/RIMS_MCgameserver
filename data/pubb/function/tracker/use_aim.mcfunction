@@ -2,9 +2,9 @@ scoreboard players set #tracker_found rims_game 1
 execute store result score #sx rims_game run data get entity @s Pos[0]
 execute store result score #sy rims_game run data get entity @s Pos[1]
 execute store result score #sz rims_game run data get entity @s Pos[2]
-execute store result score #tx rims_game run data get entity @a[limit=1,sort=nearest,distance=0.1..,tag=!eliminated,gamemode=!spectator] Pos[0]
-execute store result score #ty rims_game run data get entity @a[limit=1,sort=nearest,distance=0.1..,tag=!eliminated,gamemode=!spectator] Pos[1]
-execute store result score #tz rims_game run data get entity @a[limit=1,sort=nearest,distance=0.1..,tag=!eliminated,gamemode=!spectator] Pos[2]
+execute in pubb:arena run execute store result score #tx rims_game run data get entity @a[limit=1,sort=nearest,distance=0.1..,tag=!eliminated,gamemode=!spectator] Pos[0]
+execute in pubb:arena run execute store result score #ty rims_game run data get entity @a[limit=1,sort=nearest,distance=0.1..,tag=!eliminated,gamemode=!spectator] Pos[1]
+execute in pubb:arena run execute store result score #tz rims_game run data get entity @a[limit=1,sort=nearest,distance=0.1..,tag=!eliminated,gamemode=!spectator] Pos[2]
 execute store result storage pubb:tracker x int 1 run scoreboard players get #tx rims_game
 execute store result storage pubb:tracker y int 1 run scoreboard players get #ty rims_game
 execute store result storage pubb:tracker z int 1 run scoreboard players get #tz rims_game

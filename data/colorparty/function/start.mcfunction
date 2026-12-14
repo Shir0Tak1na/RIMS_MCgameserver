@@ -1,1 +1,1 @@
-execute in minecraft:overworld run function colorparty:start_impl
+execute in colorparty:arena run function colorparty:start_impl

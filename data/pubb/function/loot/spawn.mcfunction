@@ -19,20 +19,20 @@ scoreboard objectives add loot_scan dummy "Loot Scan"
 # 只清「地面随机点」：室内固定点（loot_indoor）是建图时埋好的，必须留着
 execute as @e[type=armor_stand,tag=loot_point,tag=!loot_indoor] at @s if block ~ ~ ~ #minecraft:shulker_boxes run setblock ~ ~ ~ air
 execute as @e[type=armor_stand,tag=loot_point,tag=!loot_indoor] at @s if block ~ ~ ~ minecraft:barrel run setblock ~ ~ ~ air
-kill @e[type=armor_stand,tag=loot_point,tag=!loot_indoor]
-kill @e[type=armor_stand,tag=loot_new]
-kill @e[tag=lootglow]
-forceload add -239 -239 0 0
+execute in pubb:arena run kill @e[type=armor_stand,tag=loot_point,tag=!loot_indoor]
+execute in pubb:arena run kill @e[type=armor_stand,tag=loot_new]
+execute in pubb:arena run kill @e[tag=lootglow]
+execute in pubb:arena run forceload add -120 -120 119 119
 
 # 统一光色：不再按品质分色，避免跳伞时一眼看出哪个是 rich
 team add loot_all
 team modify loot_all color white
 
 scoreboard players set #glow_on rims_game 0
-# 撒点锚点 = 地图中心 (-120,-120)，半径 116 → 落点 x/z ∈ -236..-4，正好铺满 -239..0 的地图。
+# 撒点锚点 = 地图中心 (-1,-1)，半径 116 → 落点 x/z ∈ -117..115，正好铺满 -120..119 的地图。
 # 不能拿 zsetup 的圈心当锚点：它是 -180..-60 随机的，半径 116 会撒到图外的野地上。
-scoreboard players set #ax rims_game -120
-scoreboard players set #az rims_game -120
+scoreboard players set #ax rims_game -1
+scoreboard players set #az rims_game -1
 scoreboard players set #r2 rims_game 13456
 # 地面随机点数量 = cfg_loot（室内固定物资点单独计算，不占用这个总数）
 scoreboard players operation loot_n safe_zone = cfg_loot rims_cfg

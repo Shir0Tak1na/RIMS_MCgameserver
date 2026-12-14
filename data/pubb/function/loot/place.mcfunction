@@ -13,9 +13,9 @@ execute if score loot_r safe_zone > cfg_tier1 rims_cfg if score loot_r safe_zone
 execute if score loot_r safe_zone > cfg_tier2 rims_cfg run tag @s add lt_rich
 
 # 1) 真容器
-execute if score loot_r safe_zone <= cfg_tier1 rims_cfg run setblock ~ ~ ~ minecraft:light_blue_shulker_box
-execute if score loot_r safe_zone > cfg_tier1 rims_cfg if score loot_r safe_zone <= cfg_tier2 rims_cfg run setblock ~ ~ ~ minecraft:purple_shulker_box
-execute if score loot_r safe_zone > cfg_tier2 rims_cfg run setblock ~ ~ ~ minecraft:orange_shulker_box
+execute in pubb:arena run execute if score loot_r safe_zone <= cfg_tier1 rims_cfg run setblock ~ ~ ~ minecraft:light_blue_shulker_box
+execute in pubb:arena run execute if score loot_r safe_zone > cfg_tier1 rims_cfg if score loot_r safe_zone <= cfg_tier2 rims_cfg run setblock ~ ~ ~ minecraft:purple_shulker_box
+execute in pubb:arena run execute if score loot_r safe_zone > cfg_tier2 rims_cfg run setblock ~ ~ ~ minecraft:orange_shulker_box
 execute if score loot_r safe_zone <= cfg_tier1 rims_cfg run data merge block ~ ~ ~ {CustomName:{text:"Rare",color:"aqua",bold:true},LootTable:"pubb:poor"}
 execute if score loot_r safe_zone > cfg_tier1 rims_cfg if score loot_r safe_zone <= cfg_tier2 rims_cfg run data merge block ~ ~ ~ {CustomName:{text:"Epic",color:"light_purple",bold:true},LootTable:"pubb:medium"}
 execute if score loot_r safe_zone > cfg_tier2 rims_cfg run data merge block ~ ~ ~ {CustomName:{text:"Legendary",color:"gold",bold:true},LootTable:"pubb:rich"}

@@ -1,5 +1,5 @@
-execute as @a[tag=kf_killer] run function pubb:killfeed/weapon
-execute as @a[tag=kf_killer] run scoreboard players operation #tot rims_kf = @s kf_dmg
+execute in pubb:arena run execute as @a[tag=kf_killer] run function pubb:killfeed/weapon
+execute in pubb:arena run execute as @a[tag=kf_killer] run scoreboard players operation #tot rims_kf = @s kf_dmg
 scoreboard players operation #dmg rims_kf = @s kf_last
 scoreboard players set #ten rims_kf 10
 scoreboard players operation #w rims_kf = #dmg rims_kf

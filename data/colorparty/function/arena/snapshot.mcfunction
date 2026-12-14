@@ -1,1 +1,1 @@
-clone 2309 200 -31 2370 200 30 2309 300 -31 replace
+execute in colorparty:arena run clone -31 200 -31 30 200 30 -31 300 -31 replace

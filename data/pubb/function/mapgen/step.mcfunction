@@ -1,4 +1,4 @@
-# 放置第 mg_i 格（0..24）：格心 = -239 + (i % 5) * 48，-239 + (i / 5) * 48
+# 放置第 mg_i 格（0..24）：格心 = -120 + (i % 5) * 48，-120 + (i / 5) * 48
 # 模块的 tpl / y / 室内 / pit 全部来自 pubb:mapgen/modules，本函数不含任何模块硬编码
 scoreboard players operation mg_x mapgen = mg_i mapgen
 scoreboard players operation mg_x mapgen %= #5 mapgen

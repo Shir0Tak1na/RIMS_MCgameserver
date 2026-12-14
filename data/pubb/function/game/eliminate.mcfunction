@@ -14,7 +14,7 @@ execute store result storage pubb:respawn z double 1 run data get entity @s Pos[
 function pubb:game/spawnpoint_here with storage pubb:respawn
 gamemode spectator @s
 scoreboard players set alive rims_game 0
-execute as @a[tag=alive] run scoreboard players add alive rims_game 1
+execute in pubb:arena run execute as @a[tag=alive] run scoreboard players add alive rims_game 1
 title @s subtitle {"text":"你被淘汰了，已切换到旁观视角","color":"gray"}
 title @s title {"text":"ELIMINATED","color":"red","bold":true}
 # 只剩最后一人时给全场一个提示

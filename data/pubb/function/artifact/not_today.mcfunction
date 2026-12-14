@@ -11,6 +11,6 @@ data modify entity @s Health set value 1.0f
 effect give @s minecraft:regeneration 45 1 true
 effect give @s minecraft:absorption 5 1 true
 effect give @s minecraft:fire_resistance 40 0 true
-playsound minecraft:item.totem.use player @s ~ ~ ~ 1 1
-particle minecraft:totem_of_undying ~ ~1 ~ 0.5 1 0.5 0.1 30 normal
+execute in pubb:arena run playsound minecraft:item.totem.use player @s ~ ~ ~ 1 1
+execute in pubb:arena run particle minecraft:totem_of_undying ~ ~1 ~ 0.5 1 0.5 0.1 30 normal
 title @s actionbar {"text":"时不我待：你活下来了。","color":"#7fae5a"}

@@ -1,9 +1,9 @@
 # 每 tick：淘汰检测 → 存活人数 → 胜负判定
 # 只在 state 4..5（对局 / 终局）和 7（死斗）时被 flow 调用
-execute as @a[tag=alive,scores={rims_death=1..}] run function pubb:game/eliminate
+execute in pubb:arena run execute as @a[tag=alive,scores={rims_death=1..}] run function pubb:game/eliminate
 
 scoreboard players set alive rims_game 0
-execute as @a[tag=alive] run scoreboard players add alive rims_game 1
+execute in pubb:arena run execute as @a[tag=alive] run scoreboard players add alive rims_game 1
 
 # 全员阵亡：不看开局人数、也不等第一阶段，直接结束
 # （否则单人测试 / 单人局里人死亡后对局会一直空转，只能手动 pubb:stop）

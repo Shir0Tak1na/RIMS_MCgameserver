@@ -11,4 +11,4 @@ function pubb:drop/tp with storage pubb:drop args
 
 # 兜底：传送后如果人不在场地范围内，直接扔到地图中心上空
 # （防止宏参数异常时只抬了 Y、x/z 还留在原地的老问题）
-execute as @s unless entity @s[x=-240,y=200,z=-240,dx=240,dy=200,dz=240] run tp @s -120 300 -120
+execute in pubb:arena run execute as @s unless entity @s[x=-240,y=200,z=-240,dx=240,dy=200,dz=240] run tp @s -120 300 -120

@@ -12,5 +12,5 @@ function pubb:final/start
 title @a subtitle {"text":"边界压缩至 3×3 · 终局空投","color":"dark_red"}
 title @a title {"text":"DEATHMATCH","color":"red","bold":true}
 function pubb:border/bd5
-worldborder set 3 1200t
+execute in pubb:arena run worldborder set 3 1200t
 schedule function pubb:zone/deathmatch/shrink 1t

@@ -27,10 +27,10 @@ scoreboard players set mg_retry_ok mapgen 0
 scoreboard players set mg_failed mapgen 0
 scoreboard players set #mg_done mapgen 0
 scoreboard players set #map_failed rims_game 0
-forceload add -239 -239 0 0
+execute in pubb:arena run forceload add -120 -120 119 119
 # 清空分段常量：15x15 根 16x16 区块柱
 scoreboard players set #15 mapgen 15
 scoreboard players set #16 mapgen 16
-scoreboard players set #m239 mapgen -239
+scoreboard players set #m239 mapgen -120
 scoreboard players set mg_c mapgen 0
 schedule function pubb:mapgen/clear_step 1t

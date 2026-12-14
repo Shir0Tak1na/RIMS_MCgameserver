@@ -1,1 +1,1 @@
-$worldborder damage amount $(v)
+$execute in pubb:arena run worldborder damage amount $(v)

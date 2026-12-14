@@ -41,7 +41,7 @@ schedule clear pubb:zone/deathmatch/shrink
 schedule clear pubb:final/drop
 schedule clear pubb:final/tick
 schedule clear pubb:final/lava_step
-kill @e[type=minecraft:text_display,tag=rims_dmg]
+execute in pubb:arena run kill @e[type=minecraft:text_display,tag=rims_dmg]
 scoreboard players set #bomb_state safe_zone 0
 scoreboard players set mg_autostart mapgen 0
 scoreboard players set drop_wait rims_drop -1
@@ -50,7 +50,7 @@ bossbar set phase_barwait visible false
 # 2) 清场：物资箱、空投、安全区与边界、区域内的实体
 function pubb:reset/area
 # 清场时地图必须还加载着，loot/clear 才能清掉室内点位；清完再卸 forceload
-forceload remove -239 -239 0 0
+execute in pubb:arena run forceload remove -120 -120 119 119
 # 作废本轮建图的完成令牌：即便有漏网的 mapgen/done 被排上，也不会再宣布地图可用
 scoreboard objectives add mapgen dummy "MapGen"
 scoreboard players add mg_gen mapgen 1
@@ -60,12 +60,12 @@ execute as @a run attribute @s minecraft:max_health base set 20
 execute as @a run attribute @s minecraft:scale modifier remove rims:mushroom_scale
 scoreboard players set @a mushroom_expire 0
 effect give @a minecraft:instant_health 1 9 true
-gamemode survival @a[tag=eliminated]
+execute in pubb:arena run gamemode survival @a[tag=eliminated]
 spawnpoint @a -361 92 -307
 tag @a remove eliminated
 
 # 3) 回准备区
-function pubb:lobby/tp
+execute as @a if dimension pubb:arena run function rims:dim/to_overworld
 setworldspawn -361 92 -307
 # 3.5) 落地之后再清空投残留（空中摘鞘翅会摔死人，所以必须放在传送之后）
 tag @a remove skydiving

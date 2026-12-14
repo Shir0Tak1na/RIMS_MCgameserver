@@ -1,12 +1,12 @@
 # ============================================================
-# 清空游戏区域：x -239..0   z -239..0   y -64..320
+# 清空游戏区域：x -120..119   z -120..119   y -64..320
 # 只清"玩家留下的东西"和本数据包刷出来的箱子，不碰地图方块。
-# 要改区域，需要同时改 pubb:reset/box 和 pubb:reset/area 里的 x=-239,y=-64,z=-239,dx=240,dy=384,dz=240 这一串
+# 要改区域，需要同时改 pubb:reset/box 和 pubb:reset/area 里的 x=-120,y=-64,z=-120,dx=240,dy=384,dz=240 这一串
 # ============================================================
 
 # 1) 先清箱子和空投（要趁标记还在）
 function pubb:loot/clear
-execute if entity @e[type=armor_stand,tag=care_package_marker,limit=1] run function pubb:loot/reset
+execute in pubb:arena run execute if entity @e[type=armor_stand,tag=care_package_marker,limit=1] run function pubb:loot/reset
 
 # 1.5) 收掉还在空中的跳伞（收回鞘翅、清标记）
 function pubb:drop/stop

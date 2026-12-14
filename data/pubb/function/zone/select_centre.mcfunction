@@ -10,4 +10,4 @@ scoreboard players add #cz safe_zone 1
 execute store result storage pubb:zone/args x double 0.5 run scoreboard players get #cx safe_zone
 execute store result storage pubb:zone/args z double 0.5 run scoreboard players get #cz safe_zone
 function pubb:zone/set_border with storage pubb:zone/args
-execute as @e[type=armor_stand,tag=zonez_centre,limit=1,sort=nearest] run function pubb:zone/move_centre with storage pubb:zone/args
+execute in pubb:arena run execute as @e[type=armor_stand,tag=zonez_centre,limit=1,sort=nearest] run function pubb:zone/move_centre with storage pubb:zone/args

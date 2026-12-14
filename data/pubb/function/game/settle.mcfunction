@@ -12,7 +12,7 @@ effect clear @a minecraft:saturation
 # 解除世界边界：否则结算后还站在小圈里的人会被边界一直扣血
 function pubb:zone/reset
 # 比赛结束了，把旁观者放回生存并清掉标记，否则 flow 会一直把人按回旁观
-gamemode survival @a[tag=eliminated]
+execute in pubb:arena run gamemode survival @a[tag=eliminated]
 # 把比赛期间跟着玩家走的重生点复位回准备区（所有人）
 spawnpoint @a -361 92 -307
 tag @a remove eliminated
@@ -25,6 +25,6 @@ scoreboard players set state rims_game 0
 gamerule keep_inventory false
 scoreboard players set alive rims_game 0
 # 回准备区结算
-function pubb:lobby/tp
+execute as @a if dimension pubb:arena run function rims:dim/to_overworld
 setworldspawn -361 92 -307
 tellraw @a {"text":"[Game] 已归位。下一局： /function pubb:game/run","color":"green"}

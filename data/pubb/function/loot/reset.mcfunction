@@ -7,7 +7,7 @@ schedule clear pubb:loot/carepackage/glow
 schedule clear pubb:loot/carepackage/glow_end
 # 清掉本局的空投标记
 function pubb:loot/killout
-kill @e[tag=cp_glow]
+execute in pubb:arena run kill @e[tag=cp_glow]
 # 计分板不存在（从未空投过）就直接收尾，避免刷 Unknown objective 报错
 execute unless score #objdrop drop_info matches 1 run scoreboard objectives setdisplay sidebar rims_hud
 execute unless score #objdrop drop_info matches 1 run return 0

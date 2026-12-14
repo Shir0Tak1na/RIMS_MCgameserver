@@ -6,7 +6,7 @@
 scoreboard objectives add var dummy Var
 
 # 清掉上一次可能残留的取样点，避免 sort=nearest 读到旧标记
-kill @e[tag=rpg_tip]
+execute in pubb:arena run kill @e[tag=rpg_tip]
 
 execute store result score x1 var run data get entity @s Pos[0] 1000
 execute store result score y1 var run data get entity @s Pos[1] 1000
@@ -14,10 +14,10 @@ execute store result score z1 var run data get entity @s Pos[2] 1000
 
 # 视线前方 1 格：相对脚下取位，和玩家旋转一致，不含视高
 execute at @s positioned ^ ^ ^1 run summon marker ~ ~ ~ {Tags:["rpg_tip"]}
-execute store result score x2 var run data get entity @e[tag=rpg_tip,limit=1,sort=nearest] Pos[0] 1000
-execute store result score y2 var run data get entity @e[tag=rpg_tip,limit=1,sort=nearest] Pos[1] 1000
-execute store result score z2 var run data get entity @e[tag=rpg_tip,limit=1,sort=nearest] Pos[2] 1000
-kill @e[tag=rpg_tip]
+execute in pubb:arena run execute store result score x2 var run data get entity @e[tag=rpg_tip,limit=1,sort=nearest] Pos[0] 1000
+execute in pubb:arena run execute store result score y2 var run data get entity @e[tag=rpg_tip,limit=1,sort=nearest] Pos[1] 1000
+execute in pubb:arena run execute store result score z2 var run data get entity @e[tag=rpg_tip,limit=1,sort=nearest] Pos[2] 1000
+execute in pubb:arena run kill @e[tag=rpg_tip]
 
 scoreboard players operation x2 var -= x1 var
 scoreboard players operation y2 var -= y1 var

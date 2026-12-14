@@ -1,21 +1,21 @@
 # 起飞前最后一次清空：大厅 3 秒/末影箱/掉落物都可能夹带
 # 只清参赛者（alive）：创造 / 旁观是观众，不参与空投、不动背包
-gamemode survival @a[tag=alive]
-clear @a[tag=alive]
-clear @a[tag=alive] minecraft:elytra
-execute as @a[tag=alive] run data modify entity @s EnderItems set value []
-effect clear @a[tag=alive]
-xp set @a[tag=alive] 0 levels
-xp add @a[tag=alive] 30 levels
+execute in pubb:arena run gamemode survival @a[tag=alive]
+execute in pubb:arena run clear @a[tag=alive]
+execute in pubb:arena run clear @a[tag=alive] minecraft:elytra
+execute in pubb:arena run execute as @a[tag=alive] run data modify entity @s EnderItems set value []
+execute in pubb:arena run effect clear @a[tag=alive]
+execute in pubb:arena run xp set @a[tag=alive] 0 levels
+execute in pubb:arena run xp add @a[tag=alive] 30 levels
 function pubb:game/kit
-execute as @a[tag=alive] run function pubb:drop/equip
+execute in pubb:arena run execute as @a[tag=alive] run function pubb:drop/equip
 
 # 起飞：打标记、随机撒到地图上空、开 2 秒落地豁免
-tag @a[tag=alive] add skydiving
+execute in pubb:arena run tag @a[tag=alive] add skydiving
 scoreboard players set drop_grace rims_drop 40
 scoreboard players set drop_active rims_drop 1
 execute as @a[tag=skydiving] at @s run function pubb:drop/scatter
 # 空投期间给饱和：不让跳跃/冲刺消耗饥饿，落地由 pubb:drop/land 清掉
-effect give @a[tag=alive] minecraft:saturation 10 0 true
+execute in pubb:arena run effect give @a[tag=alive] minecraft:saturation 10 0 true
 title @a subtitle {"text":"空格开伞 / 右键烟花加速","color":"aqua"}
 title @a title {"text":"GO!","color":"green","bold":true}
