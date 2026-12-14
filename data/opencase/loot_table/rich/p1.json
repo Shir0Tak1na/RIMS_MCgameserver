@@ -1,0 +1,791 @@
+{
+    "type": "minecraft:chest",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_pickaxe",
+                    "weight": 54,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:pickaxe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:pickaxe"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_pickaxe",
+                    "weight": 36,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:pickaxe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:pickaxe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:pickaxe"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_pickaxe",
+                    "weight": 18,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:pickaxe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:pickaxe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:pickaxe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:pickaxe"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_shovel",
+                    "weight": 54,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:shovel"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:shovel"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_shovel",
+                    "weight": 36,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:shovel"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:shovel"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:shovel"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_shovel",
+                    "weight": 18,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:shovel"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:shovel"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:shovel"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:shovel"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_hoe",
+                    "weight": 29,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:hoe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:hoe"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_hoe",
+                    "weight": 19,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:hoe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:hoe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:hoe"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_hoe",
+                    "weight": 10,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:hoe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:hoe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:hoe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:hoe"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_pickaxe",
+                    "weight": 58,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:pickaxe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:pickaxe"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_pickaxe",
+                    "weight": 38,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:pickaxe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:pickaxe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:pickaxe"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_pickaxe",
+                    "weight": 19,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:pickaxe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:pickaxe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:pickaxe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:pickaxe"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_axe",
+                    "weight": 18,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:axe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:axe"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_axe",
+                    "weight": 12,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:axe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:axe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:axe"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_axe",
+                    "weight": 6,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:axe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:axe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:axe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": true,
+                            "options": "#rims:axe"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_shovel",
+                    "weight": 54,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:shovel"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:shovel"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_shovel",
+                    "weight": 36,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:shovel"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:shovel"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:shovel"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_shovel",
+                    "weight": 18,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:shovel"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:shovel"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:shovel"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:shovel"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_hoe",
+                    "weight": 29,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:hoe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:hoe"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_hoe",
+                    "weight": 19,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:hoe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:hoe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:hoe"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_hoe",
+                    "weight": 10,
+                    "modifier": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:hoe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:hoe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:hoe"
+                        },
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "only_compatible": false,
+                            "options": "#rims:hoe"
+                        },
+                        {
+                            "type": "minecraft:set_damage",
+                            "damage": {
+                                "type": "minecraft:uniform",
+                                "min": 0.05,
+                                "max": 0.95
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "add": true,
+                            "enchantments": {
+                                "minecraft:mending": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:empty",
+                    "weight": 185
+                }
+            ]
+        }
+    ]
+}

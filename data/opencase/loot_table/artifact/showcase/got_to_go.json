@@ -1,0 +1,84 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:blaze_rod",
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "回见！ | Got to Go",
+                                    "bold": true,
+                                    "color": "#ff9a3c",
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "热情欢送某人离开。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ffbd80"
+                                    },
+                                    {
+                                        "text": "A warm send-off for unwelcome guests.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ffbd80"
+                                    },
+                                    {
+                                        "text": "阻止他人靠近。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Keep them away.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "距离产生美。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ffbd80"
+                                    },
+                                    {
+                                        "text": "Distance makes the heart grow fonder.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ffbd80"
+                                    },
+                                    {
+                                        "text": "物品本身不会造成伤害。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ebe111"
+                                    },
+                                    {
+                                        "text": "The item itself deals no damage.",
+                                        "bold": false,
+                                        "italic": true,
+                                        "color": "#ebe111"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "type": "set_enchantments",
+                            "enchantments": {
+                                "minecraft:knockback": 10,
+                                "minecraft:fire_aspect": 2
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

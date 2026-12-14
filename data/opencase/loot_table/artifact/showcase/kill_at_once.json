@@ -1,0 +1,101 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "golden_axe",
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "只用一下 | Kill At Once",
+                                    "bold": true,
+                                    "color": "#ff0000",
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "这一击，贯穿星辰。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ff5959"
+                                    },
+                                    {
+                                        "text": "One strike, through the stars.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ff5959"
+                                    },
+                                    {
+                                        "text": "只能在主手使用。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ebe111"
+                                    },
+                                    {
+                                        "text": "Main hand only.",
+                                        "bold": false,
+                                        "italic": true,
+                                        "color": "#ebe111"
+                                    },
+                                    {
+                                        "text": "只能使用一次。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ebe111"
+                                    },
+                                    {
+                                        "text": "One use only.",
+                                        "bold": false,
+                                        "italic": true,
+                                        "color": "#ebe111"
+                                    }
+                                ],
+                                "repair_cost": 99999,
+                                "minecraft:tool": {
+                                    "damage_per_block": 0,
+                                    "rules": [],
+                                    "can_destroy_blocks_in_creative": false
+                                },
+                                "minecraft:max_damage": 1,
+                                "minecraft:weapon": {
+                                    "disable_blocking_for_seconds": 10
+                                }
+                            }
+                        },
+                        {
+                            "type": "set_attributes",
+                            "modifiers": [
+                                {
+                                    "attribute": "minecraft:attack_damage",
+                                    "id": "kill_at_once",
+                                    "amount": 114514,
+                                    "operation": "add_multiplied_total",
+                                    "slot": "mainhand"
+                                },
+                                {
+                                    "attribute": "minecraft:movement_speed",
+                                    "id": "kill_at_once_fast",
+                                    "amount": 0.1,
+                                    "operation": "add_multiplied_base",
+                                    "slot": "mainhand"
+                                }
+                            ],
+                            "replace": false
+                        },
+                        {
+                            "type": "set_enchantments",
+                            "enchantments": {
+                                "minecraft:sharpness": 1
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

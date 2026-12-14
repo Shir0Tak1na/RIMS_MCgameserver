@@ -1,0 +1,482 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 2,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:deepslate_bricks",
+                    "weight": 1,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 4,
+                            "max": 16
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:cherry_log",
+                    "weight": 3,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 4,
+                            "max": 16
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:obsidian",
+                    "weight": 1,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 4,
+                            "max": 16
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:redstone_block",
+                    "weight": 1,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 4,
+                            "max": 16
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:sponge",
+                    "weight": 1,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 4,
+                            "max": 16
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:crying_obsidian",
+                    "weight": 1,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 4,
+                            "max": 16
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:slime_block",
+                    "weight": 1,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 4,
+                            "max": 16
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:anvil",
+                    "weight": 1,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 4,
+                            "max": 8
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:enchanting_table",
+                    "weight": 1,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 4,
+                            "max": 8
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:tnt",
+                    "weight": 1,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 4,
+                            "max": 16
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:reinforced_deepslate",
+                    "weight": 1,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 4,
+                            "max": 16
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:empty",
+                    "weight": 13
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:ancient_debris",
+                    "weight": 2,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 4,
+                            "max": 16
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:cobbled_deepslate",
+                    "weight": 3,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 4,
+                            "max": 16
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:polished_deepslate",
+                    "weight": 2,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 4,
+                            "max": 16
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:deepslate_brick_stairs",
+                    "weight": 2,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 16,
+                            "max": 16
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:deepslate_tile_wall",
+                    "weight": 2,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 16,
+                            "max": 16
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:deepslate_brick_slab",
+                    "weight": 1,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 16,
+                            "max": 16
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:chiseled_deepslate",
+                    "weight": 1,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 4,
+                            "max": 16
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:wet_sponge",
+                    "weight": 1,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 4,
+                            "max": 8
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:beacon",
+                    "weight": 1,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 4,
+                            "max": 4
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:conduit",
+                    "weight": 1,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 4,
+                            "max": 4
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:respawn_anchor",
+                    "weight": 1,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 4,
+                            "max": 8
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:sculk",
+                    "weight": 2,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 4,
+                            "max": 16
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:sculk_catalyst",
+                    "weight": 1,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 4,
+                            "max": 8
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:deepslate_tile_slab",
+                    "weight": 6,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 16,
+                            "max": 16
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:deepslate_tile_stairs",
+                    "weight": 6,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 16,
+                            "max": 16
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:polished_blackstone_slab",
+                    "weight": 3,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 16,
+                            "max": 16
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:polished_blackstone_stairs",
+                    "weight": 3,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 16,
+                            "max": 16
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:quartz_slab",
+                    "weight": 3,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 16,
+                            "max": 16
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:quartz_stairs",
+                    "weight": 3,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 16,
+                            "max": 16
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_bars",
+                    "weight": 3,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 16,
+                            "max": 16
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:honey_block",
+                    "weight": 2,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 8,
+                            "max": 16
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_chain",
+                    "weight": 3,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 16,
+                            "max": 16
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:copper_chain",
+                    "weight": 3,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 16,
+                            "max": 16
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:black_cushion",
+                    "weight": 3,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 8,
+                            "max": 8
+                        }
+                    }
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:magenta_cushion",
+                    "weight": 2,
+                    "modifier": {
+                        "type": "minecraft:set_count",
+                        "count": {
+                            "type": "minecraft:uniform",
+                            "min": 8,
+                            "max": 8
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

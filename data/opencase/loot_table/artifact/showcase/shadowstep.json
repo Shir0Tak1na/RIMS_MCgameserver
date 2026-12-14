@@ -1,0 +1,98 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:chainmail_boots",
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "影步 | Shadowstep",
+                                    "color": "#a08cff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "如影随形。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#c1b4ff"
+                                    },
+                                    {
+                                        "text": "Ever at your heels, like a shadow.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#c1b4ff"
+                                    },
+                                    {
+                                        "text": "无需跳跃即可跨上一格高的台阶。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Step up one full block without jumping.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "移速 +0.2。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Movement speed +0.2.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "护甲很低。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ebe111"
+                                    },
+                                    {
+                                        "text": "Very low armor.",
+                                        "bold": false,
+                                        "italic": true,
+                                        "color": "#ebe111"
+                                    }
+                                ],
+                                "minecraft:unbreakable": {}
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_attributes",
+                            "modifiers": [
+                                {
+                                    "attribute": "minecraft:step_height",
+                                    "id": "shadow_step",
+                                    "amount": 1.5,
+                                    "operation": "add_value",
+                                    "slot": "feet"
+                                },
+                                {
+                                    "attribute": "minecraft:movement_speed",
+                                    "id": "shadow_speed",
+                                    "amount": 0.2,
+                                    "operation": "add_multiplied_total",
+                                    "slot": "feet"
+                                }
+                            ],
+                            "replace": false
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

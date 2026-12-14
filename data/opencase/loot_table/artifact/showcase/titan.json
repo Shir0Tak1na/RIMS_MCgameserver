@@ -1,0 +1,105 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:leather_chestplate",
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "巨人 | Titan",
+                                    "color": "#c0895a",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "那一天，人们回想起了被XX支配的恐惧。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#d6b294"
+                                    },
+                                    {
+                                        "text": "That day, they remembered the fear of being ruled by XX.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#d6b294"
+                                    },
+                                    {
+                                        "text": "体型 +0.4，攻击距离更远。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Scale +0.4; increased reach.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "生命 +10。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Max health +10.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "体型增大，也更容易受到攻击。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ebe111"
+                                    },
+                                    {
+                                        "text": "Larger size, easier to hit.",
+                                        "bold": false,
+                                        "italic": true,
+                                        "color": "#ebe111"
+                                    }
+                                ],
+                                "minecraft:unbreakable": {}
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_attributes",
+                            "modifiers": [
+                                {
+                                    "attribute": "minecraft:scale",
+                                    "id": "titan_scale",
+                                    "amount": 0.4,
+                                    "operation": "add_value",
+                                    "slot": "chest"
+                                },
+                                {
+                                    "attribute": "minecraft:max_health",
+                                    "id": "titan_hp",
+                                    "amount": 10,
+                                    "operation": "add_value",
+                                    "slot": "chest"
+                                },
+                                {
+                                    "attribute": "minecraft:attack_knockback",
+                                    "id": "titan_kb",
+                                    "amount": 0.5,
+                                    "operation": "add_value",
+                                    "slot": "chest"
+                                }
+                            ],
+                            "replace": false
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

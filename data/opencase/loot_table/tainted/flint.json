@@ -1,0 +1,58 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:flint",
+                    "weight": 3,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 1,
+                                "max": 6
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "异色燧石 | Tainted Flint",
+                                    "color": "#e0e0e0",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "每携带 1 个，近战伤害 +2.7%（最多计入 29 个）。",
+                                        "color": "#e0e0e0",
+                                        "italic": false,
+                                        "bold": false
+                                    },
+                                    {
+                                        "text": "Each carried item grants +2.7% melee damage",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "(up to 29 items count toward the bonus).",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_tint": "flint"
+                                },
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

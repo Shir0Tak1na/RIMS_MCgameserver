@@ -1,0 +1,105 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_helmet",
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "夜枭 | Owl",
+                                    "color": "#6f8cff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "天上天下，唯我独尊。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#a1b4ff"
+                                    },
+                                    {
+                                        "text": "Above heaven and below, I alone am honored.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#a1b4ff"
+                                    },
+                                    {
+                                        "text": "水下呼吸时间大幅延长。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Greatly extends underwater breathing time.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "在水中移动速度更快。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Move faster while in water.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "在陆地上几乎不提供额外效果。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ebe111"
+                                    },
+                                    {
+                                        "text": "Provides little benefit on land.",
+                                        "bold": false,
+                                        "italic": true,
+                                        "color": "#ebe111"
+                                    }
+                                ],
+                                "minecraft:unbreakable": {}
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_attributes",
+                            "modifiers": [
+                                {
+                                    "attribute": "minecraft:oxygen_bonus",
+                                    "id": "owl_oxygen",
+                                    "amount": 200,
+                                    "operation": "add_value",
+                                    "slot": "head"
+                                },
+                                {
+                                    "attribute": "minecraft:water_movement_efficiency",
+                                    "id": "owl_water",
+                                    "amount": 0.5,
+                                    "operation": "add_value",
+                                    "slot": "head"
+                                }
+                            ],
+                            "replace": false
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:respiration": 3,
+                                "minecraft:aqua_affinity": 1
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,72 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:diamond_chestplate",
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "荆棘之心 | Thorns",
+                                    "color": "#d24a5a",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "碰我的人都会后悔。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#e28994"
+                                    },
+                                    {
+                                        "text": "Anyone who touches me will regret it.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#e28994"
+                                    },
+                                    {
+                                        "text": "近战攻击者会被反伤。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Melee attackers take damage back.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "无法抵御远程攻击。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ebe111"
+                                    },
+                                    {
+                                        "text": "Does not protect against ranged attacks.",
+                                        "bold": false,
+                                        "italic": true,
+                                        "color": "#ebe111"
+                                    }
+                                ],
+                                "minecraft:unbreakable": {}
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {
+                                "minecraft:thorns": 10
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

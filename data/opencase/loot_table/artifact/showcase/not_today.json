@@ -1,0 +1,55 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:totem_of_undying",
+                    "modifier": {
+                        "type": "minecraft:set_components",
+                        "components": {
+                            "minecraft:item_name": {
+                                "text": "时不我待 | Not Today",
+                                "color": "#7fae5a",
+                                "bold": true,
+                                "italic": false
+                            },
+                            "minecraft:lore": [
+                                {
+                                    "text": "它替你死过一次。",
+                                    "bold": false,
+                                    "italic": false,
+                                    "color": "#23a84d"
+                                },
+                                {
+                                    "text": "It has died in your place once.",
+                                    "bold": false,
+                                    "italic": false,
+                                    "color": "#23a84d"
+                                },
+                                {
+                                    "text": "一次性物品；放在物品栏的任意位置均可生效。",
+                                    "bold": false,
+                                    "italic": false,
+                                    "color": "#ebe111"
+                                },
+                                {
+                                    "text": "Single use. Works from any inventory slot.",
+                                    "bold": false,
+                                    "italic": true,
+                                    "color": "#ebe111"
+                                }
+                            ],
+                            "minecraft:item_model": "minecraft:dead_bush",
+                            "minecraft:custom_data": {
+                                "rims_not_today": true
+                            }
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

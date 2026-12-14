@@ -1,0 +1,58 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:amethyst_shard",
+                    "weight": 1,
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": {
+                                "type": "minecraft:uniform",
+                                "min": 1,
+                                "max": 6
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "异色紫水晶 | Tainted Amethyst",
+                                    "color": "#b07cff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "每携带 1 个，伤害吸收 +1.33%（最多计入 30 个）。",
+                                        "color": "#b07cff",
+                                        "italic": false,
+                                        "bold": false
+                                    },
+                                    {
+                                        "text": "Each carried item grants +1.33% max absorption",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    },
+                                    {
+                                        "text": "(up to 30 items count toward the bonus).",
+                                        "color": "dark_gray",
+                                        "italic": true
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "rims_tint": "amethyst_shard"
+                                },
+                                "minecraft:enchantment_glint_override": true
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

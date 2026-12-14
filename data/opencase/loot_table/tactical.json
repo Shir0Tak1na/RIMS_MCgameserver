@@ -1,0 +1,40 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:loot_table",
+                    "value": "pubb:item/rescue_platform",
+                    "weight": 10
+                },
+                {
+                    "type": "minecraft:loot_table",
+                    "value": "pubb:item/throwable_tnt",
+                    "weight": 8
+                },
+                {
+                    "type": "minecraft:loot_table",
+                    "value": "pubb:item/paving_egg",
+                    "weight": 6
+                },
+                {
+                    "type": "minecraft:loot_table",
+                    "value": "pubb:item/wall_brick",
+                    "weight": 6
+                },
+                {
+                    "type": "minecraft:loot_table",
+                    "value": "pubb:item/throwable_fire_charge",
+                    "weight": 8
+                },
+                {
+                    "type": "minecraft:loot_table",
+                    "value": "pubb:item/tracking_pointer",
+                    "weight": 6
+                }
+            ]
+        }
+    ]
+}

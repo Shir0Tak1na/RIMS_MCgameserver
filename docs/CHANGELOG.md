@@ -1,5 +1,17 @@
 # 变更记录
 
+## 0.7.8 — 2026-12-14 · 保留一份 `opencase:` 战利品表，适配旧地图结构
+
+PUBB 的地图结构是从主世界整块搬来的，里面的箱子写的是旧命名空间 id（`opencase:rich/p8` 这一类）。
+重构把战利品表统一挪到 `pubb:` 之后，旧 id 变悬空 → 箱子打开是空的，而且**不报错**，只能靠肉眼发现。
+
+- 把 `data/pubb/loot_table/` 整份镜像到 `data/opencase/loot_table/`（163 张，逐字节一致）
+- `opencase:` 定为**只读兼容别名**：要改只改 `pubb:`，再 `robocopy /MIR` 重新镜像；新代码一律用 `pubb:`
+- 文档：名称空间结构新增「兼容别名」一节；README 目录树补一行
+
+---
+
+
 ## 0.7.7 — 2026-12-14 · 修 colorparty 生成函数语法错误（场地铺不出来）
 
 0.7.5 重写 `arena/gen_one` 时，32 条计数行写成了：
@@ -678,8 +690,3 @@ scoreboard players operation #c1 cp_count += #area
 
 - `flow`：重生点钉死从 state 3..7 收窄到 4..7（跳伞中摔死不再「空中原地复活→反复摔死」）。
 - `flow`：对局中途加入的玩家自动补 `alive` 与 `#match_players`，不再「打不死也不计入胜负」。
-- `flow`：开场保险按 `mg_autostart` 分流，/run 与 /start 两条入场链不再可能互相抢；空投保险加 `cfg_drop = 1`。
-- `pubb:loot/clear` 取消还在排队的 `summon_point/scan_tick/place_all/ensure/settle`，清场后不会再往场里放箱。
-- `pubb:zone/restrict`：最终缩圈后 `size_r` 由 2 修正为 3（7 格边界半径 3.5）。
-- `pubb:diag` / `pubb:game/status` 增加模块验收数、失败数、失败标记、建图令牌、最近失败模板坐标。
-- `rims:load` 提前创建 `mapgen` 计分板，`flow` 首局不会再读空目标。

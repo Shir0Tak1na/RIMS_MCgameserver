@@ -1,0 +1,86 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:iron_sword",
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "触及 | Reach",
+                                    "color": "#c8d2dc",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "单方面制裁。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#dbe2e8"
+                                    },
+                                    {
+                                        "text": "A one-sided sanction.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#dbe2e8"
+                                    },
+                                    {
+                                        "text": "攻击距离 +2.5 格。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Attack range +2.5 blocks.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "攻速大幅下降。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ebe111"
+                                    },
+                                    {
+                                        "text": "Greatly reduced attack speed.",
+                                        "bold": false,
+                                        "italic": true,
+                                        "color": "#ebe111"
+                                    }
+                                ],
+                                "minecraft:unbreakable": {}
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_attributes",
+                            "modifiers": [
+                                {
+                                    "attribute": "minecraft:entity_interaction_range",
+                                    "id": "reach_range",
+                                    "amount": 4,
+                                    "operation": "add_value",
+                                    "slot": "mainhand"
+                                },
+                                {
+                                    "attribute": "minecraft:attack_speed",
+                                    "id": "reach_slow",
+                                    "amount": -0.2,
+                                    "operation": "add_multiplied_total",
+                                    "slot": "mainhand"
+                                }
+                            ],
+                            "replace": false
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

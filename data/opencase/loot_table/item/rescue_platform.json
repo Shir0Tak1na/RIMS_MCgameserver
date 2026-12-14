@@ -1,0 +1,59 @@
+{
+    "type": "minecraft:command",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:slime_ball",
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "custom_data": {
+                                    "custom_item": true,
+                                    "consume_trigger_rescue_platform": true,
+                                    "id": "rims:rescue_platform"
+                                },
+                                "consumable": {
+                                    "animation": "none",
+                                    "consume_seconds": 0.05,
+                                    "has_consume_particles": false,
+                                    "sound": "minecraft:block.slime_block.place"
+                                },
+                                "use_cooldown": {
+                                    "seconds": 0.5,
+                                    "cooldown_group": "rims:rescue_platform"
+                                },
+                                "enchantment_glint_override": true,
+                                "minecraft:item_name": {
+                                    "text": "救援平台 | Rescue Platform",
+                                    "color": "#8fdc6a",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "使用：脚下展开两层粘液平台（上层 5×5、下层 3×3），留 2 格缓冲。",
+                                        "color": "#8fdc6a",
+                                        "italic": false,
+                                        "bold": false
+                                    },
+                                    {
+                                        "text": "Use: deploy a two-layer slime platform (5x5 top, 3x3 bottom) with 2 blocks of clearance.",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:enchantments": {
+                                    "minecraft:unbreaking": 1
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

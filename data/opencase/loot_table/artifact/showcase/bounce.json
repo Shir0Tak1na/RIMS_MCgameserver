@@ -1,0 +1,105 @@
+{
+    "type": "minecraft:generic",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:golden_boots",
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "minecraft:item_name": {
+                                    "text": "弹簧靴 | Bounce",
+                                    "color": "#8eff6b",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "我是不是在哪里见过？",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#b6ff9f"
+                                    },
+                                    {
+                                        "text": "Haven’t we met somewhere?",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#b6ff9f"
+                                    },
+                                    {
+                                        "text": "安全坠落距离 +100 格。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Safe fall distance increased by 100 blocks.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "跳跃能力与移动速度提升。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "Increased jump strength and movement speed.",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#23a84d"
+                                    },
+                                    {
+                                        "text": "仅提供靴子部位的防护，整体护甲较低。",
+                                        "bold": false,
+                                        "italic": false,
+                                        "color": "#ebe111"
+                                    },
+                                    {
+                                        "text": "Boots only; provides very little armor.",
+                                        "bold": false,
+                                        "italic": true,
+                                        "color": "#ebe111"
+                                    }
+                                ],
+                                "minecraft:unbreakable": {}
+                            }
+                        },
+                        {
+                            "type": "minecraft:set_attributes",
+                            "modifiers": [
+                                {
+                                    "attribute": "minecraft:safe_fall_distance",
+                                    "id": "bounce_fall",
+                                    "amount": 100,
+                                    "operation": "add_value",
+                                    "slot": "feet"
+                                },
+                                {
+                                    "attribute": "minecraft:jump_strength",
+                                    "id": "bounce_jump",
+                                    "amount": 1.5,
+                                    "operation": "add_multiplied_total",
+                                    "slot": "feet"
+                                },
+                                {
+                                    "attribute": "minecraft:movement_speed",
+                                    "id": "bounce_speed",
+                                    "amount": 0.12,
+                                    "operation": "add_multiplied_total",
+                                    "slot": "feet"
+                                }
+                            ],
+                            "replace": false
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
