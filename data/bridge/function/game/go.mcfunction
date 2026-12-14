@@ -1,4 +1,11 @@
 scoreboard players set state br_state 3
+# 入场：倒计时结束这一 tick 才把人从主世界拉进场地维度（to_red/to_blue 里含传送与出生点）
+execute in minecraft:overworld as @a[tag=br_red,tag=!br_alive,gamemode=survival] run function bridge:player/to_red
+execute in minecraft:overworld as @a[tag=br_red,tag=!br_alive,gamemode=adventure] run function bridge:player/to_red
+execute in minecraft:overworld as @a[tag=br_blue,tag=!br_alive,gamemode=survival] run function bridge:player/to_blue
+execute in minecraft:overworld as @a[tag=br_blue,tag=!br_alive,gamemode=adventure] run function bridge:player/to_blue
+execute as @a[tag=br_red,tag=br_alive] run tellraw @s {"text":"[战桥] 你在红队。","color":"red"}
+execute as @a[tag=br_blue,tag=br_alive] run tellraw @s {"text":"[战桥] 你在蓝队。","color":"blue"}
 gamemode survival @a[tag=br_red]
 gamemode survival @a[tag=br_blue]
 execute as @a[tag=br_alive] run function bridge:kit/give

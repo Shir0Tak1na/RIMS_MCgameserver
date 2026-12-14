@@ -23,14 +23,7 @@ execute as @a[tag=br_red,gamemode=adventure] run team join bridge_red @s
 execute as @a[tag=br_blue,gamemode=survival] run team join bridge_blue @s
 execute as @a[tag=br_blue,gamemode=adventure] run team join bridge_blue @s
 
-# to_red / to_blue 会把玩家切成冒险模式，所以第二条用 tag=!br_alive 兜住，避免同一人在同一 tick 被执行两遍
-execute as @a[tag=br_red,tag=!br_alive,gamemode=survival] run function bridge:player/to_red
-execute as @a[tag=br_red,tag=!br_alive,gamemode=adventure] run function bridge:player/to_red
-execute as @a[tag=br_blue,tag=!br_alive,gamemode=survival] run function bridge:player/to_blue
-execute as @a[tag=br_blue,tag=!br_alive,gamemode=adventure] run function bridge:player/to_blue
-# 分队结果直接告诉每个人，避免「我到底在哪队」（只发给真的进场的人）
-execute as @a[tag=br_red,tag=br_alive] run tellraw @s {"text":"[战桥] 你在红队。","color":"red"}
-execute as @a[tag=br_blue,tag=br_alive] run tellraw @s {"text":"[战桥] 你在蓝队。","color":"blue"}
+# 传送与 br_alive 登记留到 bridge:game/go（倒计时结束才入场），这里只分队
 
 scoreboard players set #lock br_tmp 0
 scoreboard players set #overtime br_tmp 0

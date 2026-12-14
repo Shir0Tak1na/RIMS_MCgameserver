@@ -1,3 +1,5 @@
+# 入场：3 秒准备结束、起跳这一 tick 才把人从主世界拉进场地维度
+execute in minecraft:overworld as @a[tag=alive] run execute in pubb:arena run tp @s 0.5 240 0.5
 # 起飞前最后一次清空：大厅 3 秒/末影箱/掉落物都可能夹带
 # 只清参赛者（alive）：创造 / 旁观是观众，不参与空投、不动背包
 execute in pubb:arena run gamemode survival @a[tag=alive]
