@@ -1,10 +1,10 @@
-# spreadplayers 会把每个标记丢到随机 x/z 的地表上，不用知道地形高度
-# 圆心固定用地图中心 (-120,-120)、半径 116：覆盖整张图（-239..0），又不会撒到图外的野地
-# （之前按「圈心到地图边界的最短距离」算半径，圈心又在 -180..-60 中间三分之一，
-#   半径只剩 55~60，物资就全挤在圈心附近了）
-# 只打散地面点位；tag=loot_indoor 的点是建筑/树冠下的固定点，绝不能参与 spreadplayers（会被甩回地表）
-spreadplayers -120 -120 6 116 false @e[type=armor_stand,tag=loot_point,tag=!loot_indoor]
-# 先做垂直复核：每个点从地表往下找「有顶空腔」（树叶/屋顶下面），完成后由 scan_tick 调 place_all
+# 撒点结束（summon_point 在数量归零时调用）
+# 点位此时已经在自然地表上（水面/半砖/花草都算），这里不再 spreadplayers
+# 先报一次数量：看到 0 就说明撒点链路断了（宏写错 / 区块没加载 / 圈心标记不在）
+scoreboard players set #loot_pts rims_game 0
+execute store result score #loot_pts rims_game run execute if entity @e[type=armor_stand,tag=loot_point,tag=!loot_indoor]
+tellraw @a {"text":"[dbg] 撒点完成：地面点位 ","color":"dark_gray","extra":[{"score":{"name":"#loot_pts","objective":"rims_game"}},{"text":" 个","color":"dark_gray"}]}
+# 垂直复核：按 cfg_roof 的比例往下找「有顶空腔」（屋顶/树叶下），完成后由 scan_tick 调 place_all
 schedule clear opencase:loot/ensure
 schedule clear opencase:loot/settle
 schedule clear opencase:loot/glow_end

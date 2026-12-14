@@ -10,6 +10,5 @@ execute if score time_limit br_cfg matches 0 run scoreboard players set timer br
 execute if score time_limit br_cfg matches 0 run scoreboard players set #max br_tmp 1
 scoreboard players set #lock br_tmp 0
 scoreboard players set #ui br_tmp 0
-title @a subtitle {"text":"冲进对方基地的 3x3 洞口得分","color":"gray"}
-title @a title {"text":"GO!","color":"green","bold":true}
+title @a actionbar {"text":"GO!","color":"green","bold":true,"extra":[{"text":" · ","color":"dark_gray"},{"text":"冲进对方基地的 3x3 洞口得分","color":"gray"}]}
 function bridge:ui/update

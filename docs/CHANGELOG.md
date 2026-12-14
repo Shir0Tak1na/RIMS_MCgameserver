@@ -1,5 +1,472 @@
 # 变更记录
 
+## 未发布 — 2026-12-13 · 可投掷火焰弹威力 4 → 3，并核对「同款方向问题」
+
+- `item/throwable_fire_charge/player/trigger/consumed`：`ExplosionPower` / `explosion_power` 由 **4 → 3**（原版火焰弹为 1）。
+- 同款问题核对（对照上一轮 RPG 的那几个坑）：
+  - **方向**：没有同样的错。它走公共工具 `rims:util/get_direction_vector`，两端都以**脚下**为基准（`@s.Pos` 与 `positioned ^ ^ ^1` 的差），不依赖 1.62 视高，潜行/爬行/缩放都不影响；
+  - **`var` 计分板**：`get_direction_vector` 第一行就 `objectives add var`，新世界也不会算出零向量；
+  - **残留标记**：`get_direction_vector/2` 用的是刚召唤的 `@s`（不是 `sort=nearest`），末尾 `kill @s`，不会被旧标记带偏；
+  - **NBT 键名**：`fireball` = `LargeFireball`，26.3 仍然是 `ExplosionPower`（camelCase，反编译确认）；`Owner` 也仍是 `Projectile` 的存盘键（反编译确认），两个都写对了。
+- 唯一与 RPG 不同的地方（不是错）：生成点用的是「脚下 + 视线前方 1 格」（共用 `shoot_in_direction` 的既有行为），比准星低约 1.62 格；
+  低头对着脚边扔时 `^ ^ ^1` 可能落在实心方块里，会立刻引爆自伤。要改成「眼前出膛」，得把「算方向」和「定生成点」拆开（不能直接给调用加 `anchored eyes`，否则差值会多出 1.62，反而复现 RPG 的老 bug）。
+
+---
+## 未发布 — 2026-12-13 · 修：铁拳火箭筒初始方向（视高假设 + var 板）
+
+**查出来的问题**（`item/firework_crossbow/rpg_aim.mcfunction`）：
+
+1. 方向基准用了「脚下 + `1620`（1.62 视高）」去减「眼睛 + 视线 1 格」。只有**站直**时两者才对得上；
+   潜行（视高 1.27）、爬行（0.4）、以及 `gnome`/蘑菇缩小（scale）时，算出的方向会整体向下偏 (1.62 − 实际视高) 每格，
+   —— 潜行开火约 19° 偏下，爬行约 50°，火箭直接往地上扎。
+2. `rpg_aim` 自己没有建 `var` 计分板；全靠 `rims:util/get_direction_vector` 顺手 `objectives add`。
+   在从未用过风弹/投射物工具的新世界里，`store result score … var` 全部失败 → 方向变成 `(0,0,0)`，火箭原地垂直掉落。
+3. 取样标记 `rpg_tip` 只在使用后 kill；若上一次中途出错留下旧标记，`sort=nearest` 可能读到旧点 → 方向乱。
+
+**改法**：两端都以**脚下**为基准（`@s` 的 `Pos` 与 `positioned ^ ^ ^1`，不含视高，姿势/缩放都不影响方向）；
+函数开头先 `scoreboard objectives add var dummy Var` 并 `kill @e[tag=rpg_tip]` 清残留。
+初速仍为 `单位向量 ×2`（2 格/tick），火球生成点仍是「眼睛前方 1 格」，未改。
+
+**另记**：`rpg_launch` 里 `data modify … nbt.power` 赋的是旧版列表字段；26.3 的 `AbstractHurtingProjectile` 用的是标量 `acceleration_power`（反编译可见 NBT 键），
+所以这行现在是死代码 —— 既不参与方向也不参与初速。未擅自改成 `acceleration_power`（那会改变飞行加速度），需要的话另开一条。
+
+---
+## 未发布 — 2026-12-13 · 战桥删掉风弹；全程抗性 III → I
+
+### 风弹整套移除
+
+| 文件 | 改动 |
+|---|---|
+| `kit/red`、`kit/blue` | 删掉 `give @s minecraft:wind_charge 1` 与 `br_winds` / `br_wind` 的初始化 |
+| `game/play_tick` | 删掉 `bridge:kit/wind_tick` 的每 tick 调用 |
+| `kit/wind_tick`、`kit/wind_cd` | **删除**（风弹的偏差阶梯恢复） |
+| `load` | 删掉 `br_wind` / `br_winds` / `br_winds_last` 三个计分板定义 |
+| `player/to_red`、`to_blue`、`to_lobby` | 删掉对应 `set` / `reset`（计分板已不存在，留着会每 tick 报错） |
+| `config/init` | 删掉 `wind_max` / `wind_base` / `wind_step` / `wind_min` 四项默认值 |
+| `help`、`README` | 同步删掉风弹相关说明 |
+
+补箭（`arrow_tick` / `arrow_cd`）不受影响，仍是「目标 3 支、满额 15 秒、每差 1 支 -2 秒」。
+
+### 全程抗性
+
+- `player/match_buffs`：`effect give @s minecraft:resistance infinite 2 true` → `… infinite 0 true`，即**抗性提升 I**（amplifier 从 0 起算）。
+- `player/respawn_done`：删掉 3 秒的 `resistance 3 1`（Resistance II）。理由：同一条效果只有一份，II 会把全程的 I 顶掉，3 秒到期后整条消失 —— 变成「复活后反而没有任何抗性」。出生保护只保留 3 秒**抗火**，actionbar 文案同步改成「3 秒抗火」。
+- 调用点仍是 `player/refresh`（开局 / 进球复位）与 `player/respawn_done`（复活），持续到比赛结束；`to_lobby` 的 `effect clear` 会摘掉。
+## 未发布 — 2026-12-13 · 战桥分队恢复「随机」
+
+**问题**：上一轮把「随机 50/50 + balance」换成「补进人少的那队」时，遍历用的是 `@a` 的固定顺序，于是分队其实变成了确定的——两人开局永远「第一个进服的去红队」，看起来像随机坏了。
+
+- `game/split`：第 2 遍不再直接 `as @a[...] run split_one`，改为先给没队标的人打 `br_need`，再交给 `game/split_pick`。
+- `game/split_pick` **新增**：每轮 `as @a[tag=br_need,limit=1,sort=random] run bridge:game/split_one`，处理完递归下一轮，直到没人带 `br_need`（一次开局最多递归 64 层）。
+- `game/split_one`：只负责「把手上这个人补进人少的那队」并摘掉 `br_need`；人数均衡仍由 `#r/#b` 实时累加保证。
+- `stop_impl` 顺手清 `br_need`，防止上一局的临时标记残留。
+- 结果：**谁去哪队是随机的**，而「两边人数差 ≤ 1 / 永不 0:N」的性质不变（2 人随机 1v1、5 人随机 3v2）。
+
+## 未发布 — 2026-12-13 · 战桥：全程抗性提升 III（持续到比赛结束）
+
+- 新增 `bridge:player/match_buffs`：`effect give @s minecraft:resistance infinite 2 true`（III = amplifier 2，`infinite` = 持续到比赛结束）。
+- 挂载点：
+  - `player/refresh` 末尾 —— 入场（`to_red`/`to_blue`）、每次进球复位（`round/reset`）都会走到；
+  - `player/respawn_done` 末尾 —— 复活后再贴一次（死亡会清空药水效果；且排在 3 秒出生保护之后，不会被较弱的 Resistance II 盖掉）。
+- 结束即失效：`stop_impl` → `player/to_lobby` 里的 `effect clear @s` 会一并摘掉；中途被淘汰送大厅时同理。
+- 原有的 3 秒出生保护（Resistance II）保留但已被 III 覆盖，`respawn_done` 的动作栏文案未改。
+
+---
+## 未发布 — 2026-12-13 · 战桥：队友之间关掉碰撞
+
+`bridge/function/game/start_build` 里两支队伍的 `collisionRule` 由 `pushOtherTeams` 改为 **`pushOwnTeam`**。
+
+- 26.3 的实际判定（反编译 `EntitySelector.pushableBy`，`Level.getPushableEntities` 用它筛可推挤对象）：
+  - `PUSH_OWN_TEAM` + `isAlliedTo` → 不推 → **同队之间可以穿身而过**；
+  - `PUSH_OTHER_TEAMS` + 非同队 → 不推 → 只跟队友互挤。
+  所以原来的 `pushOtherTeams` 恰好把队友留在碰撞里，这就是「队友互相顶」的根因。
+- 现在：队友之间不互推；**不同队之间照旧互挤**（保留卡位）。`gamerule pvp true`、`friendlyFire false` 不变。
+- 只动 `bridge_red` / `bridge_blue`，`rims` / `colorparty` 的队伍未改。
+
+---
+## 未发布 — 2026-12-13 · 铁壁（Bulwark）抗击退抗性 → +100
+
+| 文件 | 位置 | 旧值 | 新值 |
+|---|---|---|---|
+| `artifact/showcase/bulwark.json` | `bulwark_kb`（`minecraft:knockback_resistance`） | 1 | **100** |
+| `opencase:legacy`（空投 care_package 用）里的同名铁壁 | `bulwark_kb` | 0.3 | **100** |
+
+- 两条都只改抗击退抗性，护甲/韧性/词条文本未动。
+- `minecraft:knockback_resistance` 原版上限 1.0（=100%），所以 100 在结算时仍夹到满抗性；`rims:stats` 面板用 `attribute … get 100` 读数，会显示 **100**。
+
+---
+## 未发布 — 2026-12-13 · Y 微调（volcano +2）
+
+| 模块 | 旧 y | 新 y | 说明 |
+|---|---|---|---|
+| `volcano` | 100 | **102** | 山脚层抬高 2 格 |
+
+- 权重未动，总权重仍 **2477**。
+
+---
+## 未发布 — 2026-12-13 · Y 微调（mangrove 组 −5）
+
+| 模块 | 旧 y | 新 y | 说明 |
+|---|---|---|---|
+| `mangrovelt` / `mangrovert` | 79 | **74** | 整体偏高，整组降 5 格（两块统一，零公差可拼） |
+
+- 权重未动，总权重仍 **2477**；`y` 范围仍是 **68–104**。
+- 地基由 `mapgen/fill_module` 按 `base` 自动填到 `base-1`，降低 y 不会留空腔。
+
+---
+## 未发布 — 2026-12-13 · 修：铁拳火箭筒开火会把另一只手的物品一起清掉
+
+**问题**：`item/firework_crossbow/rpg_fire_main` 与 `rpg_fire_off` 里各有两行 `item replace`（一行清主手、一行清副手），
+不管火箭筒拿在哪只手，**两只手都会被换成空气** —— 双持时另一只手的物品（包括神器）直接消失。
+
+**改法**：
+
+- `rpg_fire_main`：发射后只清 `weapon.mainhand`，并先 `if items` 确认主手仍是铁拳；
+- `rpg_fire_off`：发射后只清 `weapon.offhand`，同样先确认；
+- 另一只手的物品原样保留。双持两把铁拳时各自打一发、各消耗一支（与原设计一致）。
+
+调用方 `player/trigger/shot`、`game/flow` 本来就是主/副手两条独立分支，未改动。
+
+---
+## 未发布 — 2026-12-13 · Y 微调（swamp 组 +1 / iceground +2）
+
+按实测接边效果调整两个模块的底面 `y`（`data/rims/function/mapgen/modules.mcfunction`）：
+
+| 模块 | 旧 y | 新 y | 说明 |
+|---|---|---|---|
+| `swampld` / `swamprd` / `swamplu` / `swampru` | 69 | **70** | 水面比邻居低 1 格，整组抬 1 格（组内仍统一，零公差可拼） |
+| `iceground` | 84 | **86** | 地面偏低，抬 2 格 |
+
+- 权重未动，总权重仍 **2477**；`y` 范围仍为 **68–104**。
+- 地基由 `mapgen/fill_module` 按 `base` 自动填到 `base-1`，抬 y 只是地基变高，不用补方块。
+- 室内固定点（`mapgen/indoor/*`）是相对模块原点写的，抬 y 不用重做。
+
+---
+## 未发布 — 2026-12-13 · 战桥复位补清 y 98 以上的方块
+
+**问题**：`arena/restore` 只 `clone` 备份区（`y 64..98`），玩家在场地顶上（`y ≥ 99`）堆出来的方块既不在备份里、也不会被覆盖，于是每回合都留着。
+
+- `data/bridge/function/arena/restore.mcfunction`：`clone` 之后补 3 条 `fill … air`，清 `y 99..119`（每层 37×113 = 4181 格，7 层一条 = 29267 格，`fill` 上限 32768 格，拆成 99..105 / 106..112 / 113..119）。
+- 同文件清理盒从 `dy=38`（y 63..101）扩到 `dy=56`（y 63..119），顶上塔上的人、射上去的箭、掉落物一起收掉。
+- 备份区（`arena/snapshot`）不动，仍是 `64..98`；想清更高照注释每 7 层加一条即可。
+## 未发布 — 2026-12-13 · 补箭 / 补风弹改为「偏差阶梯，15 秒基准」
+
+**规则**：以目标数量为满档，`冷却 = base − (目标 − 现有) × step`，夹到 min。
+
+| 补给 | 目标 | 满额 | 每差 1 个 | 实际阶梯 |
+|---|---|---|---|---|
+| 箭 | `arrow_max` 3 | `arrow_base` 300t（15 秒） | `arrow_step` 40t（2 秒） | 3 支 15s / 2 支 13s / 1 支 11s / 0 支 9s |
+| 风弹 | `wind_max` 1 | `wind_base` 300t（15 秒） | `wind_step` 40t（2 秒） | 1 个 15s（不补） / 0 个 13s |
+
+- 新增 `bridge:kit/arrow_cd`、`bridge:kit/wind_cd` 两个只负责算冷却的小函数；`arrow_tick` / `wind_tick` 变成「数数量 → 变化就重算 → 倒数 → 零点补 1」。
+- **数量一变就重算**（`br_arrows_last` / `br_winds_last` 记上一次的数量）：射空后立刻按 9 秒倒数，而不是把满额那个 15 秒走完 —— 这是本次唯一的行为差异点。
+- 补给前的零点分支会先填一次冷却，背包满导致物品掉地上时不会每 tick 刷一支。
+- `kit/cap_arrows` 删除：超额箭不再「全清再发 3 支」，改为每 tick 收走 1 支直到 `arrow_max`，这样改 `arrow_max` 不用改文件。
+- 配置项：`arrow_base` 70→300、新增 `arrow_max`(3) / `wind_base`(300) / `wind_step`(40) / `wind_min`(20)；`wind_regen` 作废。
+
+## 未发布 — 2026-12-13 · 战桥抬头改 actionbar；RIMS 移植「创造 / 旁观 = 观众」
+
+### 战桥：所有 title 改走 actionbar
+
+- 14 个文件、20 处 `title … title` / `title … subtitle` 全部改成 `title … actionbar`：大标题与副标题合成一行（`主体 · 说明`，中间 ` · ` 用 dark_gray）。
+- 同一处原先是「先 subtitle 再 title」的两条，现在是一条；原先按队伍分发的三条（全场 / 红队 / 蓝队）仍是三条，靠后执行的覆盖前面的，语义不变。
+- 涉及：`game/{prepare,start_build,countdown_tick,go,draw,overtime,win_red,win_blue,countdown_tick}`、`round/{reset,score_red,score_blue}`、`player/{on_death,fall_out,respawn_done}`。
+
+### RIMS：创造 / 旁观按观众处理（照抄战桥的判定）
+
+| 文件 | 改动 |
+|---|---|
+| `zonez/zstart/begin` | 只把「冒险」转生存（`gamemode survival @a[gamemode=adventure]`），再 `tag @a remove alive` + `tag @a[gamemode=survival] add alive` 定参赛名单；清包 / 末影箱 / 成就 / 弹药 / 效果 / 经验 / 50 血 / 缩放到 `@a[tag=alive]`；地面撒点同；新增观众提示与「一个参赛者都没有」警告 |
+| `rims/game/lobby` | 清包拆成 `rims:game/lobby_clear`，只对生存/冒险调用；`gamemode adventure @a` → `@a[gamemode=survival]` |
+| `rims/game/flow` | 中途加入改为 survival / adventure 两遍筛选 → `rims:game/join_match`；建图期只把生存转冒险 |
+| `rims/game/join_match` | **新增**：`#match_players += 1` + 提示 + `tag @s add alive` |
+| `rims/game/lobby_clear` | **新增**：清一名玩家的背包 / 鞘翅 / 末影箱 / 药水 |
+| `rims/game/kit` | 只发给 `@a[tag=alive]` |
+| `rims/drop/launch` | 起飞前清包 / 发鞘翅 / 饱和全部只对 `tag=alive` |
+| `rims/drop/end` | 清饱和只对 `tag=alive` |
+
+效果：创造模式管理员不再被 `gamemode survival @a` 拽进对局、不再被清背包、不进空投、不计入胜负人数；中途切回生存会自动补登记。文档同步到 `docs/游戏流程与状态机.md` 的「关键守卫」。
+## 未发布 — 2026-12-13 · 战桥 kit 与复位状态调整
+
+| 项 | 旧 | 新 |
+|---|---|---|
+| 皮革甲 | 无色（原色棕） | 按队伍染色：红 `#FF2D00`（`dyed_color=16723200`）、蓝 `#00E5FF`（`dyed_color=58879`），头胸腿脚整套 |
+| 金苹果 | 8 | **1** |
+| 雪球 | 16（击退效果已被取消） | 改为 **4 个风弹**（`minecraft:wind_charge`） |
+| 面包 | 无 | **4** |
+| 木剑击退 | 击退 I | **击退 II**（`bridge:kit/sword` 的 `minecraft:knockback` 1 → 2） |
+| 弓 | 白板弓 | **冲击 I**（新增 `bridge:kit/bow` 战利品表，`minecraft:punch` 1，与木剑同一种 `set_enchantments` 写法） |
+| 补箭 | 固定 `arrow_regen` 70t（3.5 秒）补 1 支 | **阶梯式**：`arrow_base 100t`（5 秒）起步，背包里每多 1 支箭减 `arrow_step 20t`（1 秒），下限 `arrow_min 20t`；0/1/2/3 支分别 5/4/3/2 秒 |
+| 风弹 | 4 个，无恢复 | **1 个**，用掉后每 `wind_regen`（100t = 5 秒）自然回 1 个，上限 `wind_max`（默认 1） |
+| 复位状态 | 只重发 kit，血量 / 饱食度保留 | 新增 `player/refresh`：进球复位、开局出生、复活都清效果 + 补满血量与饱食度 |
+
+- `player/refresh.mcfunction` **新增**：`effect clear` + `instant_health`（振幅 4）+ `saturation`（振幅 19，等价 `eat(20, 1.0)`）；调用点 `round/reset`、`player/to_red|to_blue`、`player/respawn_done`。
+- `respawn_done` 里 refresh 放在出生保护之前，避免 `effect clear` 把刚给的 Resistance 清掉。
+- 风弹恢复 **新增** [kit/wind_tick](<data/bridge/function/kit/wind_tick.mcfunction>)：`clear … 0` 数数量，满额时计时停在 0；新增计分板 `br_wind`（计时）/ `br_winds`（数量），由 `game/play_tick` 每 tick 对 `br_alive` 调用。
+- 补箭重写 [kit/arrow_tick](<data/bridge/function/kit/arrow_tick.mcfunction>)：`br_arrow = arrow_base - br_arrows × arrow_step`，再夹到 `arrow_min`；`arrow_regen` 这一项作废（旧世界里的残留分数不读取）。
+- 出生 / 复活 / 发 kit 时 `br_arrow` 置 0，由下一 tick 按当时箭数定档；`kit/cap_arrows` 压回 3 支时同步写回 `br_arrows`，避免那一 tick 用旧箭数算冷却。
+- 染色组件写法：26.3 的 `minecraft:dyed_color` 走 `ExtraCodecs.RGB_COLOR_CODEC`（整数或 `#RRGGBB` 都吃），这里用整数避免引号转义。
+
+## 未发布 — 2026-12-13 · 修复：地面物资一个都不刷（撒点命令语法错）
+
+**现象**：上一版改完之后开局一个物资箱都没有，聊天栏也没有 `[dbg] 物资点位复核完成`。
+
+**定位**（从存档里的 `data/minecraft/scoreboard.dat` / `data/opencase/command_storage.dat` 反推，不靠猜）：
+
+- `#r2=13456`、`#lr=-47`、`#lz=-94`、`#la=11045`、`#lx=-167` 都在 → 随机撒点 + 圆内判定**是正常的**；
+- `loot.args={x:-167,z:-214}` 已写进 storage → 宏**确实被调用了**；
+- `#glow_on=1`、`#loot_indoor_n=61` → `spread` / `scan_start` / `place_all` 都跑到了；
+- 但地面点位 0 个（`#lscan_ok` 根本没建出来，0 分不入档）→ **`scatter_one` 里那条宏命令每次都失败**。
+
+根因：26.3 的 `execute positioned over <heightmap>` **不带坐标参数**（反编译 `ExecuteCommand.register` 可证：`over` 只有 `heightmap` 一个子参数，它的 redirect 修饰符读的是**当前执行位置的 x/z**）。
+我却写成了 `positioned over world_surface ~ ~ ~`，多出来的 `~ ~ ~` 让整条命令解析失败 → 一个标记都没召唤出来。
+
+**改法**（顺手把这套写法彻底换成包里已验证过的原语，不再依赖 heightmap）：
+
+- `loot/summon_point`：圆内判定后，先在圈心 `summon` 一个 `loot_new` 标记（旧写法），再把坐标写进 storage 调宏。
+- `loot/scatter_one`：`$tp @e[type=armor_stand,tag=loot_new,limit=1,sort=nearest] $(x) 320 $(z)`（与 `opencase:snap_to_ground` 同一写法），然后调 `loot/sink`，最后把标记转正成 `loot_point`。
+- 新增 `loot/sink`：从 y=320 往下沉，**脚下不是空气就停** —— 水面、半砖、台阶、栅栏、花草、雪层、藤蔓、睡莲、树叶都算地表；400 层保护（与 `opencase:carepackage/scan` 同一套递归写法）。
+- `loot/spread`：新增 `[dbg] 撒点完成：地面点位 N 个` 一行，N=0 就说明链路又断了，下次一眼能看出来。
+- `loot/spawn` / `loot/clear` / `loot/test_zone`：补 `kill @e[type=armor_stand,tag=loot_new]`，清掉残留的待落位标记。
+- `loot/spawn` / `loot/test_zone`：开撒前先 `scoreboard objectives add loot_scan`（`sink` 的深度分要用，`scan_start` 也会补一次）。
+
+**记一笔坑**：`execute positioned over` 的正确用法是 `execute positioned <x> <y> <z> positioned over <heightmap>`，Y 由高度图覆盖；
+后面不要再跟坐标，`align` 之类照常接在它后面。
+
+---
+
+## 未发布 — 2026-12-13 · 战桥开局分队重写（人数不平均也能分队）
+
+**修的问题**：`bridge:start` 的分队步骤会被静默跳过 —— 两人开局可以两人进同一队、另一边 0 人，而且 `dc_grace` 也不判负，一局就这么空转。根因是 `#solo` 旗子：
+
+- `#solo` 只在 `start_impl` 里按 `#test` 赋值、在 `stop_impl` 里清零；`bridge:game/balance`（分队拉平）与 `game/check_players`（断线判负）都靠 `execute if score #solo br_tmp matches 1 run return 0` 整段跳过。
+- `#test` 持久化在计分板里，只要它停在 1（调试残留、`start/test` 中途退出、崩溃后重启），`#solo` 就变 1，**拉平与判负同时失效**且没有任何提示。
+- 现场证据：`logs/latest.log` 17:28:33 两人 `bridge:start` → 两人都拿到 `[蓝]` 前缀、红队 0 人，但 17:28:46 前后没有「蓝队获胜」播报（判负被一起跳过了）。
+
+**改法**：
+
+| 文件 | 改动 |
+|---|---|
+| `game/split` | **新增** 分队总入口：清观众陈旧队标 → 数已有队标 → 没队标的补进人少的那队 → 按 `auto_balance` 拉平 → 兜底保证两队都有人 |
+| `game/count_one` / `game/split_one` | **新增** 两遍走：先数完所有已有队标，再分配（结果与实体遍历顺序无关） |
+| `game/assign_red` / `game/assign_blue` | **新增** 加队标并同步 `#r` / `#b` |
+| `game/set_red` / `game/set_blue` | 同步维护 `#r` / `#b`，公告与后续补队判断用实时人数 |
+| `game/balance` | 守卫 `#solo matches 1` → `#n matches ..1`，不再依赖会卡住的旗子 |
+| `game/check_players` | 同上；`#n` 只在开局写，2 人局掉一个时 `#n` 仍是 2，宽限与判负照常工作 |
+| `start_impl` | 改用 `game/split`；人数门槛读 `min_players`；播报「分队完成：红 X 人 / 蓝 Y 人」；删掉 `#solo` |
+| `game/late_join`、`game/join_now`、`game/join_red_now`、`game/join_blue_now` | **新增** `late_join=1` 时中途加入自动补队（对局中立刻送到己方出生点并发 kit） |
+| `tick` | `late_join=1` 且状态 1..3 → 补队；其余情况仍进观战 |
+| `game/start_build` | 只把「生存 / 冒险」的人拉进赛场（这一 tick 切成创造/旁观的不传送、不发 kit）；进队播报 |
+| `join/auto` | 改为自动补进人少的那队；删除 `join/auto_red`、`join/auto_blue` |
+| `config/init` | 新增 `min_players`(2) / `auto_balance`(1) / `late_join`(0) |
+| `load`、`stop_impl` | `#test`、`#n`、`#r`、`#b`、`#diff`、`#side` 在 `/reload` 与 stop 时压回初值（自愈） |
+| `status`、`help` | 显示实时两队人数与三个新配置项；帮助里补分队规则 |
+
+**验证**：1~8 人 × 手动红/蓝/未分 × `auto_balance` 0/1 共 19,680 组穷举模拟 —— 无 0:N，`auto_balance=1` 时两队差恒 ≤ 1。详见 `docs/修复说明_战桥分队_2026-12-13.md`。
+
+## 未发布 — 2026-12-13 · 基础物资落点：水面 / 非完整方块 / 花草
+
+**问题**：地面物资（`opencase:loot/*`）用 `spreadplayers` 撒点。26.3 的 `spreadplayers` 会给每个落点跑 `Position.isSafe()`：
+脚下那格必须**不是流体**、且属于 `#minecraft:entities_can_teleport_to`（= `#minecraft:blocks_motion`）。
+于是水面、花草、雪层、藤蔓、睡莲这些位置会被反复重抽，物资永远刷不到上面 —— 水面点位 100% 丢失，花草点位同样被甩走。
+
+**做法**（不再依赖 `spreadplayers`）：
+
+- `loot/summon_point`：自己在 `[-116,116]²` 里掷 `dx/dz`，用 `dx²+dz² ≤ r²` 做圆内拒绝采样；抽到圆外不扣数量、下一 tick 重抽。
+- 新增 `loot/scatter_one`（宏）：`execute positioned $(x) 0 $(z) positioned over world_surface ~ ~ ~ align xyz run summon ...`，Y 直接取 `world_surface` 高度图（= 最高非空气方块的上方一格）。水面、半砖、台阶、栅栏、墙、雪层、藤蔓、睡莲、花草、树叶都算地表。
+- `loot/spread`：只负责收尾（清 schedule → `scan_start`），删掉 `spreadplayers`。
+- `loot/scan_step`（下沉找树冠/屋顶下的空腔）：支撑面从「必须是非可替换方块」放宽为「只要不是空气」——水面、雪层、半砖、台阶、栅栏、花草、冰面都能托住箱子；仍然排除树叶（下沉就是为了钻到树叶/屋顶**下面**）。箱子本体所在格与头顶格依旧禁止水/岩浆。
+- `loot/place` / `loot/fallback`：落位前先判 `#minecraft:replaceable`（并排除岩浆），点位那格被别的流程换成实心块就不再硬放，避免把墙/地板挖出一个箱子。
+- `loot/test_zone`：改成自选锚点（脚下，`align xyz` 之后再读 `Pos`，避免负数向零取整偏 1 格），半径 110，30 个点。
+- 删除 `loot/spread_at`（未被引用的 `spreadplayers` 宏，语义已失效）。
+  - `rims:help/opencase` 文案改为「地图中心半径 116 格（水面/半砖/花草上也会刷）」。
+
+**没动的**：品质权重 6:3:1（`cfg_tier1/2`）、点位总数 `cfg_loot`、下沉比例/深度 `cfg_roof`/`cfg_roof_d`、室内固定点（`loot_indoor`，建图时埋好、不参与撒点）、发光/落地兜底链路、`loot/clear` 的清场口径。
+
+**撒点范围**仍以地图中心 `(-120,-120)`、半径 116 为锚（落点 x/z ∈ -236..-4），不跟随 `zsetup` 的随机圈心 —— 否则会撒到图外的野地上。
+
+改动前的快照：`.dsh_review/before_loot_surface/` 与 `.dsh_review/backup_before_loot_surface_*.tar.gz`。
+
+---
+
+## 未发布 — 2026-12-13 · 全模块基准校准（标准地面 = 世界方块 Y 107）
+
+一次性把 31 个模块的 `y` 全部按同一口径重算，不再逐块微调。口径：
+
+- **陆地**：把「水平可站层最多的那一层」放到 **107**；
+- **水域**：把「开放水域最多的那一层」（顶层水方块）放到 **106**（标准 −1）；
+- **山脉**：把「山脚层」放到 **106**（标准 −1）；
+- **2×2 / 2×1 拼接组**（swamp / glacier / desert / mangrove）按四块（两半）合并统计取同一个 `y`，保证零公差可拼。
+
+| 模块 | 判定 | 基准层 | 新 y | 旧 y | 变化 |
+|---|---|---|---|---|---|
+| endfield | 陆地 | 9 | **98** | 98 | 0 |
+| volcano | 山脉 | 6（山脚） | **100** | 101 | −1 |
+| iceground | 陆地 | 20 | **87** | 83 | +4 |
+| pond | 陆地 | 6 | **101** | 102 | −1 |
+| mountain | 陆地（−1 已撤销） | 9 | **98** | 101 | −3 |
+| jungle | 陆地 | 5 | **102** | 100 | +2 |
+| snowdin | 陆地 | 4 | **103** | 102 | +1 |
+| kindom | 陆地 | 3 | **104** | 103 | +1 |
+| sand | 陆地 | 4 | **103** | 101 | +2 |
+| dragon | 陆地 | 6 | **101** | 102 | −1 |
+| ocean | 水域 | 23 | **83** | 82 | +1 |
+| cherry | 陆地 | 35 | **72** | 72 | 0 |
+| spruce | 陆地 | 21 | **86** | 85 | +1 |
+| white | 陆地 | 33 | **74** | 75 | −1 |
+| stoneshore1 | 山脉（石岸） | 9（肉眼） | **97** | 101 | −4 |
+| mushroom | 陆地 | 39 | **68** | 71 | −3 |
+| swamp ×4 | 水域 | 37 | **69** | 67 | +2 |
+| glacier ×4 | 陆地（冰面） | 24 | **83** | 82 | +1 |
+| mangrove ×2 | 陆地 | 28 | **79** | 79 | 0 |
+| desert ×4 | 陆地 | 39（合并） | **68** | 66 | +2 |
+| brich | 陆地 | 33 | **74** | 73 | +1 |
+
+- 权重全部未动，总权重仍 **2477**；y 范围 **68–104**，最低仍高于 `fill_module` 的地基下限 66。
+- `stoneshore1` 的海滩层 6 与崖顶层 18 并列，按用户肉眼校准取 **97**。
+- `mountain` 的山脉 −1 已按用户要求撤销：97 → **98**（改按陆地口径 107 − 9），其余模块不变。
+- 跑图后人工微调：`iceground` 87 → **84**（−3）、`mountain` 98 → **102**（+4）、`sand` 103 → **102**（−1）。
+- indoor 固定点位（8 个模块）与 endfield 的 `pit` 均按模块原点相对计算，改 `y` 不需要重做。
+
+## 未发布 — 2026-12-13 · glacier 系列 Y −2
+
+- `glacierld` / `glacierlu` / `glacierrd` / `glacierru`：84 → **82**（水面 109 → **107**，落进主带 105~108；冰/雪尖顶 131 → 129）。
+- 权重不变（各 31），总权重仍 **2477**。
+
+## 未发布 — 2026-12-13 · 第二轮 Y 微调（mangrove +2 / brich −2 / desert −1 / swamp −5 / spruce −2）
+
+以当前注册表为基准，只动 `y`，权重不变（总权重仍 **2477**）：
+
+- `mangrovelt` / `mangrovert`：77 → **79**（lt 地表 103~107、水面 106；rt 地表 107~110）
+- `brich`：75 → **73**（地表 108 → **106**，树冠 114）
+- `desertld` / `desertlu` / `desertrd` / `desertru`：67 → **66**（地表 108 / 107 / 105 / 106）
+- `swampld` / `swamprd` / `swamplu` / `swampru`：72 → **67**（水面 110 → **105**，从「比邻居高 2~5 格会溢水」变成与主带齐平）
+- `spruce`：87 → **85**（地表 108 → **106**）
+- ⚠ `desert` 的 66 是**底板下限**：`fill_module` 从 y65 填到 `base−1`，base=66 只剩一层；再减 1 会让填充高度变负，不要越线。
+
+## 未发布 — 2026-12-13 · 新增地图模块 brich（白桦林）
+
+- `mapgen/modules` 追加 `brich`（模板 `minecraft:brich`，与结构块存名一致）：`y = 75`（常用模块 102 − 27），权重 `94`（一般档 125 × 75%，125 × 0.75 = 93.75 取整）。
+- 地表在自身 33 层 → 落图 **108**，树冠最高 116；林内小水塘水顶 75 + 27 = 102（低于地表，属封闭水塘，不外溢）。
+- 新增结构 `data/minecraft/structure/brich.nbt`（48 × 48 × 48，DataVersion 5023，白桦原木/树叶、野花、灌木、滴水石与苔石）。
+- 总权重 2383 → **2477**，brich 单格占比约 3.80%。
+
+## 未发布 — 2026-12-13 · 新增沙漠四分之一：desertld / desertlu / desertrd / desertru
+
+`desert` 按 2×2 连续切出四块，抽取时各自独立：
+
+- `desertld` / `desertlu` / `desertrd` / `desertru`（模板 `minecraft:<同名>`）：`y = 67`（常用模块 102 − 35，目前最低的一档），权重各 `88`（一般档 125 × 70%，125 × 0.7 = 87.5 取整）。
+- 地表在自身 37~44 层 → 落图后 104~111（ld 109 / lu 108 / rd 106 / ru 107），与主带 105~108 齐平；无水体。
+- 地基只剩 `y 65~66` 两层（`fill_module` 从 65 填到 `base−1`），再往下就是地图底板，不能再压更低。
+- 新增结构 `data/minecraft/structure/{desertld,desertlu,desertrd,desertru}.nbt`（各 48 × 48 × 48，DataVersion 5023，沙/砂岩/仙人掌/枯灌木/干草；rd 带骨块，ru 带杜鹃与苔藓）。
+- 总权重 2031 → **2383**，四块合计约 14.77%（每块约 3.69%）。
+
+## 未发布 — 2026-12-13 · 新增红树林左右两半：mangrovelt / mangrovert
+
+`mangrove` 按 2×1 连续切出左右两半（lt 左、rt 右），抽取时各自独立：
+
+- `mangrovelt` / `mangrovert`（模板 `minecraft:<同名>`）：`y = 77`（常用模块 102 − 25），权重各 `31`（一般档 125 × 25%，125 × 0.25 = 31.25 取整）。
+- 落图后：lt 地表 101~105、水面顶层水方块 104；rt 地表 105~108、红树冠最高到 124；lt 有地表水与睡莲，rt 的水只在地下 86~87 层的空腔里。
+- 新增结构 `data/minecraft/structure/{mangrovelt,mangrovert}.nbt`（各 48 × 48 × 48，DataVersion 5023，泥/红树根/红树原木与树叶/胎生苗 + 海草、藤蔓、滴水石）。
+- 总权重 1969 → **2031**，两半合计约 3.05%（每块约 1.53%）。
+
+## 未发布 — 2026-12-13 · 新增冰川四分之一：glacierld / glacierlu / glacierrd / glacierru
+
+`glacier` 与 swamp 同样按 2×2 连续切出（四块水顶都在自身 24 层，同基准、零公差可拼接）；抽取时四块各自独立：
+
+- `glacierld` / `glacierlu` / `glacierrd` / `glacierru`（模板 `minecraft:<同名>`）：`y = 84`（常用模块 102 − 18），权重各 `31`（一般档 125 × 25%，125 × 0.25 = 31.25 取整）。
+- 冰川水面：顶层水方块 84 + 24 = 108、水面 109，比相邻模块地面（105~108）高 0~4 格；冰/雪最高升到 84 + 47 = 131。
+- 新增结构 `data/minecraft/structure/{glacierld,glacierlu,glacierrd,glacierru}.nbt`（各 48 × 48 × 48，DataVersion 5023，冰/浮冰/蓝冰/雪块 + 海水与气泡柱）。
+- 总权重 1845 → **1969**，四块合计约 6.30%（每块约 1.57%）。
+
+## 未发布 — 2026-12-13 · 新增沼泽四分之一：swampld / swamprd / swamplu / swampru
+
+`swamp` 是世界中 **2×2 连续切出的零公差四分之一**（四块水顶都在自身 37 层、地面 35~38 层，基准一致，相邻可直接拼接）；抽取时四块各自独立，不保证同时出现：
+
+- `swampld` / `swamprd` / `swamplu` / `swampru`（模板 `minecraft:<同名>`）：`y = 72`（常用模块 102 − 30），权重各 `75`（一般档 125 × 60%）。
+- 沼泽水很深：顶层水方块在自身 37 层 → 世界 109、水面 110，比相邻模块地面（105~108）**高 2~5 格**，接边会溢水；
+  若要水面与 ocean/stoneshore1 的 106~107 齐平，把 `y` 改成 `69` 即可。
+- 新增结构 `data/minecraft/structure/{swampld,swamprd,swamplu,swampru}.nbt`（各 48 × 48 × 48，DataVersion 5023，含睡莲/海草/甘蔗/藤蔓/萤火虫灌木）。
+- 总权重 1545 → **1845**，四块合计约 16.26%（每块约 4.07%）。
+
+## 未发布 — 2026-12-13 · 新增地图模块 mushroom
+
+- `mapgen/modules` 追加 `mushroom`（模板 `minecraft:mushroom`）：`y = 71`（常用模块 102 − 31；菌丝地表 71 + 39 = 110，地下水池在 71 + 17 = 88），
+  权重 `94`（一般档 125 × 75%，125 × 0.75 = 93.75 取整）。
+- 新增结构 `data/minecraft/structure/mushroom.nbt`（48 × 48 × 48，DataVersion 5023，菌丝与巨型蘑菇、洞穴空气、地下水池与一处岩浆）。
+- 总权重 1451 → **1545**，mushroom 单格占比约 6.08%。
+
+## 未发布 — 2026-12-13 · 新增地图模块 stoneshore1；dragon 权重下调
+
+- `mapgen/modules` 追加 `stoneshore1`（模板 `minecraft:stoneshore1`）：`y = 101`（常用模块 102 − 1；海面顶层水方块 101 + 5 = 106、水面 107，岸石最高 101 + 47 = 148），
+  权重 `38`（一般档 125 × 30%，125 × 0.3 = 37.5 取整）。
+- 新增结构 `data/minecraft/structure/stoneshore1.nbt`（48 × 48 × 48，DataVersion 5023，石岸：石/安山岩/砂砾/黏土/沙 + 海水与气泡柱、橡木与雏菊）。
+- `dragon` 权重 50 → **25**（= `endfield` 的 50%）。
+- `cherry.nbt` 同步为用户 16:07 重存的版本（地表分布不变，`y` 仍为 72）。
+- 总权重 1438 → **1451**。
+
+## 未发布 — 2026-12-13 · 地图模块 Y 微调（spruce +6 / cherry −4 / ocean −2 / white −4）
+
+以当前注册表为基准，只动 `y`，权重不变：
+
+- `spruce`：81 → **87**（地表 102 → 108）
+- `cherry`：76 → **72**（地表 111 → 107）
+- `ocean`：84 → **82**（水面 108 → 106）
+- `white`：79 → **75**（地表 111 → 107）
+- 总权重仍为 1438。
+
+## 未发布 — 2026-12-13 · 新增地图模块 white
+
+- `mapgen/modules` 追加 `white`（模板 `minecraft:white`）：`y = 75`（常用模块 102 − 27；地表 75 + 32 = 107、苍白橡树冠最高 75 + 45 = 120），
+  权重 `75`（一般档 125 × 60%）。
+- 新增结构 `data/minecraft/structure/white.nbt`（48 × 48 × 48，DataVersion 5023，苍白之园：苍白橡木、苍白苔藓、吱吱之心、眼球花，来自 `saves/Shrimp and Ryu/generated/minecraft/structure/white.nbt`）。
+- 总权重 1363 → 1438，white 单格占比约 5.2%；结构内没有箱柜，不需要 `indoor` 点位。
+
+## 未发布 — 2026-12-13 · 新增地图模块 spruce
+
+- `mapgen/modules` 追加 `spruce`（模板 `minecraft:spruce`）：`y = 87`（常用模块 102 − 15；地表 87 + 21 = 108），权重 `125`（一般档，无折扣）。
+- 新增结构 `data/minecraft/structure/spruce.nbt`（48 × 48 × 48，DataVersion 5023，来自 `saves/Shrimp and Ryu/generated/minecraft/structure/spruce.nbt`）。
+- 总权重 1238 → 1363，spruce 单格占比约 9.17%；结构内没有箱柜，不需要 `indoor` 点位。
+
+## 未发布 — 2026-12-13 · 新增地图模块 cherry
+
+- `mapgen/modules` 追加 `cherry`（模板 `minecraft:cherry`）：`y = 72`（常用模块 102 − 30；地表 72 + 35 = 107、树冠最高 72 + 45 = 117），
+  权重 `125`（一般档，无折扣）。
+- 新增结构 `data/minecraft/structure/cherry.nbt`（48 × 48 × 48，DataVersion 5023，来自 `saves/Shrimp and Ryu/generated/minecraft/structure/cherry.nbt`）。
+- 总权重 1113 → 1238，cherry 单格占比约 10.1%；结构内没有箱柜，不需要 `indoor` 点位。
+
+## 未发布 — 2026-12-13 · 新增地图模块 Ocean
+
+- `mapgen/modules` 追加 `ocean`（模板 `minecraft:ocean`）：`y = 82`（常用模块 102 − 20；顶层水方块 82 + 23 = 105、水面 106，与相邻模块地面 105~108 齐平），
+  权重 `63`（一般档 125 的 50%，125 × 0.5 = 62.5 取整）。
+- 新增结构 `data/minecraft/structure/ocean.nbt`（48 × 48 × 48，来自 `saves/Shrimp and Ryu/generated/minecraft/structure/ocean.nbt`）。
+- 总权重 1050 → 1113，ocean 单格占比约 5.66%；不需要 `indoor` 点位（箱柜已烘进结构本体）。
+
+## 未发布 — 2026-12-13 · 战桥审计修复
+
+依据 `docs/审计报告_战桥_2026-12-13.md`（基线 `bd2fb22`，与线上副本 69 个文件哈希一致）。
+
+### 严重
+
+**单人开局守卫失效**：`bridge:start_impl` 用 `if score #test ... matches 0` 判断测试标记，但 `#test` 从未初始化，
+`matches 0` 对「没有分数」恒假，守卫从来没生效过（日志 2026-12-13 14:22:58：单人开局 → 10 秒后被 `dc_grace` 判负）。
+改为 `unless score #test ... matches 1`；`colorparty/start_impl` 同缺陷一并修。
+
+### 修复
+
+ - `arena/restore`：清理盒 `x=-871,dx=39`（只到 -832）改为 `x=-870,dx=36`，盖满战场 -870..-834。
+ - `player/fall_out`：补 `br_death = 0`（与 `on_death` 对齐），避免「落水 + deathCount 同 tick」后多进一次复活。
+ - `game/reset_tick`：UI 节流改为「自增 → 判 ≥10 → 清零」，与 `play_tick` 一致，复位期不再每 tick 刷 bossbar。
+ - `game/time_up`：加 `#overtime` 守卫（加时期间 `timer` 恒为 0，原来每 tick 空转）；判胜统一调 `game/win`，消掉重复的三分支。
+ - `tick` / `start_impl`：创造模式视为观众 —— 不再被拉进观战，也不计入「至少 2 人」的参赛人数、不自动分队；两处都用 survival/adventure 两条替代重复的 `gamemode=` 参数。
+ - `debug/build_now`：去掉多余的 `arena/restore`（每次多搬 14.6 万方块）；`debug/restore_now` 无备份时改播报「先跑 debug/build」，不再谎报已还原。
+ - 进球/胜利音效：`playsound` 体积 1 → 4（半径 16 → 64 格），场地两端都能听到。
+ - `help`：配置行补 `dc_grace`。
+
+### 文档
+
+ - README 补 `bridge:debug/where`；修正「水面 64 / 判定 63」的自相矛盾、`debug/build` 提示语、以及「侧边栏被抢回」的实际兜底机制。
+
 ## 0.6.1 — 2026-12-12 · 游戏总流程修复
 
 合并「第二轮流程审查报告」与会话内实机日志审计的结论。日志证据：2026-12-12 19:28:40 的 `/reload` 有 5 个函数加载失败，随后 19:31 那局退化（无 zsetup / 无物资 / 靠兜底空投起身 / 结算后又被空投拉回 state 4）。

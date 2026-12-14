@@ -9,7 +9,7 @@ scoreboard players set drop_active rims_drop 0
 scoreboard players set state rims_game 4
 tellraw @a {"text":"[Drop] 空投阶段结束，准备阶段开始。","color":"green","bold":true}
 # 还在空中的人：空投阶段的饱和到此结束
-effect clear @a[gamemode=!spectator] minecraft:saturation
+effect clear @a[tag=alive] minecraft:saturation
 schedule function zonez:zphasepre 1t
 # 全员落地：熄灭物资箱发光（发光只服务于跳伞阶段）
 function opencase:loot/glow_end

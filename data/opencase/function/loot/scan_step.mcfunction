@@ -2,14 +2,14 @@
 # 注意：函数里 tp 之后 `~` 仍指函数入口的位置，所以每条方块检查都必须 execute at @s 重新取位
 tp @s ~ ~-1 ~
 scoreboard players add @s loot_scan 1
-# 地板：可替换方块（空气/水/草丛）不能当地板，否则箱子会悬空
-execute at @s if block ~ ~-1 ~ #minecraft:replaceable run return 0
-# 树叶当地板也算悬空：继续下沉，箱子落在树冠下真正的地面上
-execute at @s if block ~ ~-1 ~ #minecraft:leaves run return 0
-# 本格：必须是可替换方块，且不能是水/岩浆（箱子不埋水里）
+# 本格必须能放箱子：空气 / 能被箱子盖掉的花草都要；水、岩浆不行（箱子不埋水里）
 execute at @s unless block ~ ~ ~ #minecraft:replaceable run return 0
 execute at @s if block ~ ~ ~ minecraft:water run return 0
 execute at @s if block ~ ~ ~ minecraft:lava run return 0
+# 支撑面（下方一格）：只要不是空气就行 —— 水面、雪层、半砖、台阶、栅栏、花草、冰面都算地表。
+# 唯一仍然排除的是树叶：下沉是为了找树冠/屋顶下的空腔，箱子不该停在树叶上
+execute at @s if block ~ ~-1 ~ #minecraft:air run return 0
+execute at @s if block ~ ~-1 ~ #minecraft:leaves run return 0
 # 头顶留一格：上方一格也得能放下箱子（不能是实心天花板/水）
 execute at @s unless block ~ ~1 ~ #minecraft:replaceable run return 0
 execute at @s if block ~ ~1 ~ minecraft:water run return 0

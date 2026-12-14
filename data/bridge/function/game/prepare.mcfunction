@@ -5,5 +5,4 @@ scoreboard players set #build_wait br_tmp 1
 worldborder center 0 0
 worldborder set 10000000
 function bridge:arena/forceload_on
-title @a subtitle {"text":"正在加载战场…","color":"gray"}
-title @a title {"text":"LOADING","color":"gold","bold":true}
+title @a actionbar {"text":"LOADING","color":"gold","bold":true,"extra":[{"text":" · ","color":"dark_gray"},{"text":"正在加载战场…","color":"gray"}]}

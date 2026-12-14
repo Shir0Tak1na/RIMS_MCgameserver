@@ -23,9 +23,9 @@ execute if score state rims_game matches 3 if score cfg_drop rims_cfg matches 1 
 # 重生点跟着玩家走：doImmediateRespawn 开启后死亡瞬间原地复活，再由 eliminate 切成旁观
 execute if score state rims_game matches 4..7 as @a[tag=alive] at @s run spawnpoint @s ~ ~ ~
 # 对局中途特别加入的玩家：补登记为参赛者，否则他会「打不死也不计入胜负」
-execute if score state rims_game matches 4..7 as @a[tag=!alive,tag=!eliminated,gamemode=!spectator] run scoreboard players add #match_players rims_game 1
-execute if score state rims_game matches 4..7 as @a[tag=!alive,tag=!eliminated,gamemode=!spectator] run tellraw @s {"text":"[Game] 已把你这局补登记为参赛者。","color":"aqua"}
-execute if score state rims_game matches 4..7 as @a[tag=!alive,tag=!eliminated,gamemode=!spectator] run tag @s add alive
+# 只认生存 / 冒险（两条筛选，避免同一选择器里写两遍 gamemode=）；创造 / 旁观是观众，不登记
+execute if score state rims_game matches 4..7 as @a[tag=!alive,tag=!eliminated,gamemode=survival] run function rims:game/join_match
+execute if score state rims_game matches 4..7 as @a[tag=!alive,tag=!eliminated,gamemode=adventure] run function rims:game/join_match
 
 # 锭刀：按背包里对应锭的数量维护攻击力加成（0.5/个）
 execute as @a run function rims:ingot_sword/tick
@@ -41,7 +41,8 @@ execute if score state rims_game matches 1..7 as @a[tag=eliminated,gamemode=!spe
 execute if score state rims_game matches 3..5 run function rims:game/check
 execute if score state rims_game matches 7 run function rims:game/check
 # 大厅/建图阶段统一冒险模式，防止破坏地图；跳伞起飞时由 rims:drop/launch 切回生存
-execute if score state rims_game matches 1..2 as @a[gamemode=!spectator,gamemode=!adventure] run gamemode adventure @s
+# 只把「生存」转成冒险：创造 / 旁观是观众，不被拉过来
+execute if score state rims_game matches 1..2 as @a[gamemode=survival] run gamemode adventure @s
 # 一次性 RPG：打空后发射火球并消耗本体（同时兜底 shot 成就未触发）
 execute as @a if items entity @s weapon.mainhand minecraft:crossbow[minecraft:custom_data~{id:"rims:firework_crossbow",state:1}] unless data entity @s SelectedItem.components."minecraft:charged_projectiles"[0] run function rims:item/firework_crossbow/rpg_fire_main
 execute as @a if items entity @s weapon.offhand minecraft:crossbow[minecraft:custom_data~{id:"rims:firework_crossbow",state:1}] unless items entity @s weapon.mainhand minecraft:crossbow[minecraft:custom_data~{id:"rims:firework_crossbow"}] unless data entity @s Inventory[{Slot:-106b}].components."minecraft:charged_projectiles"[0] run function rims:item/firework_crossbow/rpg_fire_off

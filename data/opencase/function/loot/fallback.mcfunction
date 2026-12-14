@@ -1,4 +1,7 @@
 # 兜底：这个点位没有容器时，按 6:3:1 档位直接放对应颜色的潜影盒
+# 落位格必须还能被箱子占掉（空气/水/花草等）；实心块就放弃，别挖墙
+execute unless block ~ ~ ~ #minecraft:replaceable run return 0
+execute if block ~ ~ ~ minecraft:lava run return 0
 tag @s remove lt_poor
 tag @s remove lt_medium
 tag @s remove lt_rich

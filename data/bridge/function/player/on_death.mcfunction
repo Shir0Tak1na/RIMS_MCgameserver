@@ -6,5 +6,4 @@ gamemode spectator @s
 execute if entity @s[tag=br_red] run tp @s -851.5 86 -282.5 0 0
 execute if entity @s[tag=br_blue] run tp @s -851.5 86 -226.5 180 0
 scoreboard players operation @s br_respawn = respawn_delay br_cfg
-title @s subtitle {"text":"稍后在出生点复活","color":"gray"}
-title @s title {"text":"RESPAWNING","color":"red","bold":true}
+title @s actionbar {"text":"RESPAWNING","color":"red","bold":true,"extra":[{"text":" · ","color":"dark_gray"},{"text":"稍后在出生点复活","color":"gray"}]}

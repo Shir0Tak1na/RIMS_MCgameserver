@@ -10,7 +10,7 @@
           "modifier": {
             "type": "minecraft:set_enchantments",
             "enchantments": {
-              "minecraft:knockback": 1
+              "minecraft:knockback": 2
             }
           }
         }

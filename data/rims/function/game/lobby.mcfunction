@@ -7,11 +7,11 @@ execute if score state cp_state matches 1.. run return 0
 function rims:game/stop
 function rims:lobby/tp
 # 进大厅就先清空背包与状态：避免上一局的装备/药水带进等待区
-clear @a
-clear @a minecraft:elytra
-execute as @a run data modify entity @s EnderItems set value []
-effect clear @a
-gamemode adventure @a
+# 只清参赛者（生存 / 冒险）：创造与旁观是观众，不动他们的背包
+execute as @a[gamemode=survival] run function rims:game/lobby_clear
+execute as @a[gamemode=adventure] run function rims:game/lobby_clear
+# 只把生存转成冒险；创造 / 旁观原样保留（下面 start 时按观众处理）
+gamemode adventure @a[gamemode=survival]
 # 重置击杀信息状态
 scoreboard players reset @a kf_dmg
 scoreboard players reset @a kf_attacker

@@ -18,13 +18,20 @@ tag @a remove br_alive
 tag @a remove br_respawning
 tag @a remove br_scored
 tag @a remove br_spec
+tag @a remove br_need
 
 gamerule keep_inventory false
 gamerule pvp true
 gamerule immediate_respawn true
 
 scoreboard players set state br_state 0
-scoreboard players set #solo br_tmp 0
+# 把分队/守卫用的旗子全部压回初值：残留的 #test / #n / #r / #b 会让下一局的分队与判负判断错位
+scoreboard players set #test br_tmp 0
+scoreboard players set #n br_tmp 0
+scoreboard players set #r br_tmp 0
+scoreboard players set #b br_tmp 0
+scoreboard players set #diff br_tmp 0
+scoreboard players set #side br_tmp 0
 scoreboard players set #lock br_tmp 0
 scoreboard players set #overtime br_tmp 0
 scoreboard players set #reset br_tmp 0

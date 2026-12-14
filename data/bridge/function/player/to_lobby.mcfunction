@@ -9,3 +9,4 @@ scoreboard players reset @s br_y
 scoreboard players reset @s br_respawn
 scoreboard players reset @s br_arrow
 scoreboard players reset @s br_arrows
+scoreboard players reset @s br_arrows_last

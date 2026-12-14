@@ -90,7 +90,7 @@
                                 {
                                     "attribute": "minecraft:knockback_resistance",
                                     "id": "bulwark_kb",
-                                    "amount": 1,
+                                    "amount": 100,
                                     "operation": "add_value",
                                     "slot": "chest"
                                 }
