@@ -1,5 +1,22 @@
 # 变更记录
 
+## 0.7.7 — 2026-12-14 · 修 colorparty 生成函数语法错误（场地铺不出来）
+
+0.7.5 重写 `arena/gen_one` 时，32 条计数行写成了：
+
+```
+scoreboard players operation #c1 cp_count += #area
+```
+
+`scoreboard players operation` 的源分数必须带 objective，少了 `cp_tmp`。
+结果整条 `colorparty:arena/gen_one` 解析失败（日志：`Failed to load function colorparty:arena/gen_one`，`line 83 ... t += #area`），
+生成循环每 tick 调一个不存在的函数 → 棋盘一格都铺不出来。
+
+已改为 `+= #area cp_tmp`，并全包扫过：`operation` 源缺 objective 的行现在为 0。
+
+---
+
+
 ## 0.7.6 — 2026-12-14 · PUBB：修复撤离失效、观战坠落、无限系列给不出方块
 
 ### 结束后回城失效（根因：`if dimension` 判的是命令来源的维度）

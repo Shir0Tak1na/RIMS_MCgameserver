@@ -25,4 +25,4 @@
 
 ## 版本
 
-当前版本：**0.7.6**（2026-12-14）。版本号在 `data/rims/function/load.mcfunction` 的进服播报里。
+当前版本：**0.7.7**（2026-12-14）。版本号在 `data/rims/function/load.mcfunction` 的进服播报里。
