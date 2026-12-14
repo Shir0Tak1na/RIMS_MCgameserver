@@ -1,0 +1,7 @@
+# 本机/编辑器临时文件
+*.log
+.DS_Store
+Thumbs.db
+
+# 游戏运行时导出
+*.mca.bak

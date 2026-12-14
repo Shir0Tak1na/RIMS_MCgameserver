@@ -150,7 +150,6 @@ execute in pubb:arena run forceload remove -368 -320 -352 -296
 execute in pubb:arena run summon armor_stand -1 150 -1 {Tags:["zonez_centre"],Invisible:true,NoGravity:true,Marker:true,Invulnerable:true,CustomName:{"text":"zonez_centre"}}
 # 圈心坐标交给 zselectcentre 处理（那里会真的 tp 标记 + 设定边界中心）
 function pubb:zone/select_centre
-tellraw @a {"text":"[dbg] zsetup 执行完毕","color":"dark_gray"}
 
 # 进度条上限：必须在 bossbar add 之后设置
 execute store result bossbar phase_bar1 max run scoreboard players get phase1_time safe_zone

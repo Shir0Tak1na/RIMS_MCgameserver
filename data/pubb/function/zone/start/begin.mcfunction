@@ -9,7 +9,6 @@ tag @a remove alive
 execute in pubb:arena run tag @a[gamemode=survival] add alive
 # 开局再次兜底：清掉地图区域内残留的掉落物/船/矿车/生物等
 function pubb:reset/entities
-tellraw @a {"text":"[dbg] begin 开始","color":"dark_gray"}
 # 开局清空参赛者背包（主背包 + 装备 + 副手）；末影箱和鞘翅也单独清，避免夹带
 execute in pubb:arena run clear @a[tag=alive]
 execute in pubb:arena run clear @a[tag=alive] minecraft:elytra
@@ -54,10 +53,8 @@ execute in pubb:arena run scoreboard players set @a[tag=alive] rims_death 0
 execute in pubb:arena run scoreboard players set @a[tag=alive] rims_death_last 0
 # 一个人都没参赛（全员创造/旁观）：别让管理员对着一局空场发呆
 execute if score #match_players rims_game matches 0 run tellraw @a {"text":"[Game] 没有参赛者：创造 / 旁观按观众处理，不参赛；请让玩家切到生存模式再开局。","color":"red"}
-tellraw @a {"text":"[dbg] zsetup 即将执行","color":"dark_gray"}
 function pubb:zone/setup
 # 开局就把地面物资撒好（数量/权重在 pubb:loot/spawn 里改）
-tellraw @a {"text":"[dbg] zsetup 已返回，开始撒物资","color":"dark_gray"}
 function pubb:loot/spawn
 # 观众（创造 / 旁观）不参赛：只提示，不改状态
 execute in pubb:arena run execute as @a[gamemode=creative] run tellraw @s {"text":"[Game] 你在创造模式，本局按观众处理：不参赛、不计数、不进空投。切回生存即可参赛（下一局）。","color":"gray"}
@@ -66,7 +63,6 @@ execute in pubb:arena run execute as @a[gamemode=spectator] run tellraw @s {"tex
 # 全部落地后由 pubb:drop/end 自动开第一阶段，所以这里不再直接 schedule zphase1。
 # 想跳过空投、直接在地面开打：/scoreboard players set drop_enabled rims_drop 0
 # 除非显式关掉（cfg_drop = 0），否则一律走空投
-execute unless score cfg_drop rims_cfg matches 0 run tellraw @a {"text":"[dbg] 物资已撒，开始空投","color":"dark_gray"}
 execute if score cfg_drop rims_cfg matches 1 run function pubb:drop/start
 # 不开空投时退化成地面撒点（地图 x/z 都是 -120..119，中心 -1）
 # 不开空投时，就在这一步把人从主世界送进场地维度，再撒点

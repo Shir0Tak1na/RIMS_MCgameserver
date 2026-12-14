@@ -43,5 +43,4 @@ bossbar set phase_barwait players @a
 bossbar set phase_barwait visible true
 
 tellraw @a {"text":"[Game] 大厅等待开始，倒计时结束后入场。","color":"aqua"}
-tellraw @a {"text":"[dbg] lobby 已启动，倒计时开始","color":"dark_gray"}
 schedule function pubb:game/lobby_tick 1t

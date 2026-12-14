@@ -2,8 +2,16 @@
   "pack": {
     "description": [
       {
-        "text": "域栊™(R.I.M.S.)集成处理程式.复合数据包组",
+        "text": "域栊™(R.I.M.S.)集成处理程式.复合数据包组\n",
         "color": "#6efff5"
+      },
+      {
+        "text": "v0.7.2 · 2026-12-14 · Minecraft 26.3\n",
+        "color": "#95ffe9"
+      },
+      {
+        "text": "由凌泷泷和 dsh 提供技术支持和更新",
+        "color": "#f2a4e5"
       }
     ],
     "pack_format": 129,

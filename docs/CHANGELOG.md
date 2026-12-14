@@ -1,5 +1,42 @@
 # 变更记录
 
+## 0.7.2 — 2026-12-14 · 三个玩法迁入自定义维度，三局整局验收通过
+
+### 新特性
+
+| 玩法 | 场地维度 | 说明 |
+|---|---|---|
+| PUBB | `pubb:arena` | 基岩 −64 + 128 层水（水面 y64）；240×240 网格由 31 个地形模板现场生成 |
+| 战桥 | `bridge:arena` | 同款水面地形；5 段结构模板 `place template` 拼接 113 格 |
+| 色盲派对 | `colorparty:arena` | 同款水面地形；60×60 棋盘 `fill` 生成于 y200 |
+
+三个玩法共用一条出入口契约：主世界 `-361 92 -307` 等待 → 各自维度入场 → 结束时 `rims:dim/evacuate` 送回主世界（位置与重生点一起复位）。入场时机分别是 `pubb:drop/launch`（起跳那一 tick）、`bridge:game/go`（倒计时归零）、`colorparty:game/to_countdown`（倒计时开始），不再「启动即入场」。
+
+### 修复
+
+- **PUBB 无法开局**：包装脚本把一条中文注释包成了 `execute in ... run # ...`，整条 `pubb:zone/start/begin` 解析失败。
+- **战桥 debug 函数加载失败**：文件带 UTF-8 BOM，第 1 行不再是注释。
+- **bossbar 进度条全部停在满格**：`zone/tick` 以圈心标记为闸门，而标记被召唤到场地外未加载区块；改为按 `state 3..7` 驱动。
+- **物资只撒出 10/80**：`loot/summon_point` 用圈心标记当锚点，同一原因；改为固定坐标。
+- **战桥场地被抹平**：`#ready` 卡在 1 导致跳过重建、用空备份 `restore`；`bridge:load` 每次 reload 复位。
+- **桥贴在水平面上**：三段桥按 y64 放，实测桥体在 y 80..83；改为 y80。
+- **结束回主世界后死亡会重生回空场地**：`spawnpoint` 在场地维度里设置；改为在 overworld 设置，并补 `rims:dim/evacuate` 兜底。
+- **色盲派对边界被写到主世界**：`colorparty:game/prepare` 的两条 `worldborder` 没包维度。
+
+### 清理
+
+- 移除 10 条 `[dbg]` 调试播报（`pubb:lobby_go`、`pubb:zone/setup`、`pubb:zone/start/begin`、`pubb:loot/*`）。
+- 色盲派对去掉自带的等待台（y216）与观战台（y220），入场直接落到棋盘中央。
+- 战桥 `arena/build` 改为按 5 段模板重建，备份区从 `z -262..-150` 移到 `z 200..312`。
+- 版本播报与 `pack.mcmeta` 更新到 `v0.7.2`，署名改为「由凌泷泷和 dsh 提供技术支持和更新」。
+
+### 兼容性
+
+仅 **Minecraft 26.3** 实测。26.0~26.2 / 26.4 未验证：`dimension_type` 的 `attributes` / `default_clock` / `timelines` 与 `world_clock` 注册表是 26.3 的写法，旧版本若不认这些字段会导致整包加载失败。
+
+---
+
+
 ## 0.7.0 — 2026-12-14 · 名称空间重构（rims 拆成 pubb / bridge / colorparty / rims）
 
 **动机**：`rims:` 里塞了 547 个函数，大逃杀本体、物品系统、地图刷新混在一起；`pubb:` 是个只有 4 个小结构的空壳；`opencase:`（空投箱/物资）、`zonez:`（缩圈）和 `rims:` 互相反调。
