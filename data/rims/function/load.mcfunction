@@ -22,5 +22,8 @@ tellraw @a {"text": "域栊™集成处理程式 已就绪.", "color": "#95ffe9"
 tellraw @a {"text": "R.I.M.S. 準備完了.", "color": "#95ffe9", "bold": true}
 tellraw @a {"text": "当前版本Latest,2026/12/14,ver0.7.0","color": "#1fffa5"}
 
+# 场地维度的世界边界（pubb:arena / bridge:arena / colorparty:arena）
+function rims:dim/init
+
 # 分发：大逃杀（PUBB）
 function pubb:load

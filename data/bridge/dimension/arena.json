@@ -1,0 +1,22 @@
+{
+  "type": "bridge:arena",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "minecraft:deep_ocean",
+      "features": false,
+      "lakes": false,
+      "layers": [
+        {
+          "block": "minecraft:bedrock",
+          "height": 1
+        },
+        {
+          "block": "minecraft:water",
+          "height": 128
+        }
+      ],
+      "structure_overrides": []
+    }
+  }
+}
