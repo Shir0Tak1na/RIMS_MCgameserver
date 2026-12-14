@@ -2,7 +2,7 @@
 schedule clear bridge:debug/build_now
 scoreboard players set state br_state 1
 scoreboard players set #build_wait br_tmp 1
-worldborder center 0 0
-worldborder set 10000000
+execute in bridge:arena run worldborder center 0 0
+execute in bridge:arena run worldborder set 10000000
 function bridge:arena/forceload_on
 title @a actionbar {"text":"LOADING","color":"gold","bold":true,"extra":[{"text":" · ","color":"dark_gray"},{"text":"正在加载战场…","color":"gray"}]}

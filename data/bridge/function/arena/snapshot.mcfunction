@@ -1,1 +1,1 @@
-clone -870 64 -311 -834 98 -199 -617 64 -262 replace
+execute in bridge:arena run clone -18 64 -56 18 98 56 -18 64 200 replace

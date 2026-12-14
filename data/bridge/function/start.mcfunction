@@ -1,1 +1,1 @@
-execute in minecraft:overworld run function bridge:start_impl
+execute in bridge:arena run function bridge:start_impl

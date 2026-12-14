@@ -2,8 +2,8 @@
 # 原来 #r / #b 只在 play_tick → check_players 里写，空闲时显示的是上一局的陈旧数字
 scoreboard players set #r br_tmp 0
 scoreboard players set #b br_tmp 0
-execute as @a[tag=br_red] run scoreboard players add #r br_tmp 1
-execute as @a[tag=br_blue] run scoreboard players add #b br_tmp 1
+execute in bridge:arena run execute as @a[tag=br_red] run scoreboard players add #r br_tmp 1
+execute in bridge:arena run execute as @a[tag=br_blue] run scoreboard players add #b br_tmp 1
 tellraw @s {"text":"──────── 战桥状态 ────────","color":"gold","bold":true}
 tellraw @s {"text":"状态：","color":"gray","extra":[{"score":{"name":"state","objective":"br_state"}},{"text":"（0空闲 1准备 2倒计时 3对局 4进球复位 5终局）","color":"gray"}]}
 tellraw @s {"text":"比分  红 ","color":"red","extra":[{"score":{"name":"红队","objective":"br_score"}},{"text":"  :  蓝 ","color":"blue"},{"score":{"name":"蓝队","objective":"br_score"}}]}

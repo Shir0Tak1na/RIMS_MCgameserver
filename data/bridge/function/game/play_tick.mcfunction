@@ -10,8 +10,8 @@ execute as @a[tag=br_alive,scores={br_y=..63}] run function bridge:player/fall_o
 execute as @a[tag=br_alive,scores={br_death=1..}] run function bridge:player/on_death
 
 # 进球判定：蓝队进红洞，红队进蓝洞
-execute if score #lock br_tmp matches 0 as @a[tag=br_blue,tag=br_alive,tag=!br_red] at @s if entity @s[x=-853,y=81,z=-295,dx=2,dy=3,dz=2] run function bridge:round/score_blue
-execute if score #lock br_tmp matches 0 as @a[tag=br_red,tag=br_alive,tag=!br_blue] at @s if entity @s[x=-853,y=81,z=-217,dx=2,dy=3,dz=2] run function bridge:round/score_red
+execute if score #lock br_tmp matches 0 as @a[tag=br_blue,tag=br_alive,tag=!br_red] at @s if entity @s[x=-1,y=81,z=-40,dx=2,dy=3,dz=2] run function bridge:round/score_blue
+execute if score #lock br_tmp matches 0 as @a[tag=br_red,tag=br_alive,tag=!br_blue] at @s if entity @s[x=-1,y=81,z=38,dx=2,dy=3,dz=2] run function bridge:round/score_red
 
 # 箭矢自动回复：偏差阶梯（目标 3 支，满额 15 秒，每差 1 支 -2 秒）
 execute as @a[tag=br_alive] run function bridge:kit/arrow_tick

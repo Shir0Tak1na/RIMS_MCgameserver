@@ -1,1 +1,1 @@
-execute in minecraft:overworld run function bridge:stop_impl
+execute in bridge:arena run function bridge:stop_impl

@@ -1,2 +1,2 @@
-forceload add -872 -313 -832 -197
-forceload add -624 -268 -574 -144
+execute in bridge:arena run forceload add -20 -58 20 58
+execute in bridge:arena run forceload add -20 198 20 314

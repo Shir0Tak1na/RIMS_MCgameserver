@@ -1,6 +1,6 @@
 gamemode survival @s
-execute if entity @s[tag=br_red] run tp @s -851.5 86 -282.5 0 0
-execute if entity @s[tag=br_blue] run tp @s -851.5 86 -226.5 180 0
+execute if entity @s[tag=br_red] run execute in bridge:arena run tp @s 0.5 86 -27.5 0 0
+execute if entity @s[tag=br_blue] run execute in bridge:arena run tp @s 0.5 86 28.5 180 0
 tag @s remove br_respawning
 tag @s add br_alive
 # 复活时补满血量 / 饱食度，并重贴全程抗性（refresh 内部会调 player/match_buffs）

@@ -1,6 +1,6 @@
 execute unless score state br_state matches 4 run return 0
-execute as @a[tag=br_red] run tp @s -851.5 86 -282.5 0 0
-execute as @a[tag=br_blue] run tp @s -851.5 86 -226.5 180 0
+execute as @a[tag=br_red] run execute in bridge:arena run tp @s 0.5 86 -27.5 0 0
+execute as @a[tag=br_blue] run execute in bridge:arena run tp @s 0.5 86 28.5 180 0
 execute if score restore_goal br_cfg matches 1 run function bridge:arena/restore
 # 复位时把血量 / 饱食度一起拉满（旧版只重发 kit，不回血不回饥饿）
 execute as @a[tag=br_alive] run function bridge:player/refresh

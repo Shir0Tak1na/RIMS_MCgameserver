@@ -1,2 +1,2 @@
-forceload remove -872 -313 -832 -197
-forceload remove -624 -268 -574 -144
+execute in bridge:arena run forceload remove -20 -58 20 58
+execute in bridge:arena run forceload remove -20 198 20 314

@@ -1,8 +1,15 @@
-# 手工地图：build 不再生成方块，只负责「加载区块 → 拍快照 → 标记就绪」
-# 旧的红蓝混凝土生成器已移到 _disabled/functions/bridge/arena/build_legacy.mcfunction
-# 战场：x -870..-834 / y 64..98 / z -311..-199
-# 备份：x -617..-581 / y 64..98 / z -262..-150（独立区域，与战场同尺寸）
-execute in minecraft:overworld run function bridge:arena/forceload_on
-execute in minecraft:overworld run function bridge:arena/snapshot
+# 一次性建场：把主世界战场切成的 5 段结构模板平移到 bridge:arena
+# 战场（新坐标）：x -18..18 / z -56..56 / y 64..111    备份：x -18..18 / z 200..312 / y 64..98
+# 沿 z 轴拼接（旧图 z -311..-199 整体 +255）：
+#   红方基地 redbase 34 段 + 红桥 redbridge 20 + 中段 midconnector 5 + 蓝桥 bluebridge 20 + 蓝方基地 bluebase 34 = 113
+# 先强制加载（fill/clone/place 都走 getLoadedBlockPos，区块没加载会直接报 That position is not loaded）
+function bridge:arena/forceload_on
+execute in bridge:arena run fill -20 64 -58 20 120 58 minecraft:air
+execute in bridge:arena run place template bridge:redbase -17 64 -56 none
+execute in bridge:arena run place template bridge:redbridge 0 64 -22 none
+execute in bridge:arena run place template bridge:midconnector 0 64 -2 none
+execute in bridge:arena run place template bridge:bluebridge 0 64 3 none
+execute in bridge:arena run place template bridge:bluebase -17 64 23 none
+function bridge:arena/snapshot
 scoreboard players set #ready br_tmp 1
-tellraw @s {"text":"[战桥] 已建立备份：-870 64 -311 ~ -834 98 -199 → -617 64 -262 ~ -581 98 -150。","color":"green"}
+tellraw @s {"text":"[战桥] 已按 5 段模板重建战场并建立备份（x -18..18 / z -56..56 → 备份 z 200..312）。","color":"green"}

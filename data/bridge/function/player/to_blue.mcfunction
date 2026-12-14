@@ -13,5 +13,5 @@ scoreboard players set @s br_respawn 0
 scoreboard players set @s br_arrows 0
 scoreboard players set @s br_arrow 0
 # 冷却交给 kit/arrow_tick 按阶梯现算：0 表示下一 tick 立即定档
-tp @s -851.5 86 -226.5 180 0
-spawnpoint @s -852 86 -227
+execute in bridge:arena run tp @s 0.5 86 28.5 180 0
+execute in bridge:arena run spawnpoint @s 0 86 28
