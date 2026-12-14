@@ -2,7 +2,7 @@
 
 > Minecraft **26.3** 的小游戏服务端数据包组。三个小游戏各占一个**自定义维度**，互不干扰，也不再动主世界。
 
-![version](https://img.shields.io/badge/version-0.7.2-6efff5) ![mc](https://img.shields.io/badge/Minecraft-26.3-95ffe9)
+![version](https://img.shields.io/badge/version-0.7.3-6efff5) ![mc](https://img.shields.io/badge/Minecraft-26.3-95ffe9)
 
 ## 三个玩法
 
@@ -30,7 +30,7 @@ rims:dim/evacuate 送回主世界（位置 + 个人重生点一起复位）
 
 1. 把仓库内容放进 `world/datapacks/<任意名字>/`；
 2. `/reload`；
-3. 聊天栏出现 `ver0.7.2` 即加载成功。
+3. 聊天栏出现 `ver0.7.3` 即加载成功。
 
 首次进入会创建三个维度（`pubb:arena` / `bridge:arena` / `colorparty:arena`），地形统一为「基岩 −64 + 128 层水 = 水面 y64」。
 
@@ -48,6 +48,18 @@ rims:dim/evacuate 送回主世界（位置 + 个人重生点一起复位）
 | `/function colorparty:debug/build` | 重建派对棋盘 |
 | `/function rims:dim/back` | 把自己送回主世界等待区 |
 
+### 探针（排障用，只读）
+
+| 命令 | 看什么 |
+|---|---|
+| `/function probe:help` | 可点击的探针索引 |
+| `/function probe:all` | 环境 + 三个玩法 + 异常自检一次跑完 |
+| `/function probe:env` | 三个维度是否在位、边界、你在哪个维度 |
+| `/function probe:pubb` | 状态机、建图计数、阶段计时、空投、物资、圈心 |
+| `/function probe:bridge` | 状态、就绪标记、比分、场地与备份完整性 |
+| `/function probe:colorparty` | 状态、轮次、存活、棋盘完整性 |
+| `/function probe:anomaly` | 只报不符合预期的项 |
+
 ## 目录结构
 
 ```
@@ -61,6 +73,7 @@ data/
   bridge/        战桥（78 个函数 + 5 段结构模板）
   colorparty/    色盲派对（54 个函数 + 16 个方块标签）
   rims/          框架层：load / tick 分发、util 工具、被存档引用的冻结 id
+  probe/         只读探针：排障用，不出货、不改状态（8 个函数）
   minecraft/     只放必须占原版命名空间的东西：tags/function/{load,tick}.json
 docs/            设计、审计、回归、变更记录
 _legacy/         已退役的资源归档（不进游戏包）

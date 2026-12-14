@@ -1,5 +1,24 @@
 # 变更记录
 
+## 0.7.3 — 2026-12-14 · 新增只读探针命名空间 `probe:`
+
+排障用的独立命名空间，8 个函数，全部只读：不出货、不改状态、不挂 tick 链。
+
+| 命令 | 看什么 |
+|---|---|
+| `/function probe:help` | 可点击的索引 |
+| `/function probe:all` | 环境 + 三玩法 + 异常自检 |
+| `/function probe:env` | 三维度是否在位（y−64 基岩 / y64 水面）、边界直径、调用者所在维度 |
+| `/function probe:pubb` | state / 参赛 / 建图令牌与 25 格计数 / 五阶段计时 / 空投 / 物资 / 圈心标记 |
+| `/function probe:bridge` | state / `#ready` / 比分与目标 / timer / 两桥段与备份区是否在位 |
+| `/function probe:colorparty` | state / 轮次 / 存活与登记 / 棋盘是否在位 |
+| `/function probe:anomaly` | 只报异常：对局中缺圈心、物资 0 点、战桥 `#ready=0`、派对棋盘缺失、两玩法同时运行 |
+
+设计取舍：**不读 bossbar**（`bossbar get` 在本版本不可靠），改为读驱动它的那几个 `phase*_time` 分数；维度是否存在用「y−64 是不是基岩」这种不会误报的方块检查，而不是试传送或试召唤。
+
+---
+
+
 ## 0.7.2 — 2026-12-14 · 三个玩法迁入自定义维度，三局整局验收通过
 
 ### 新特性
