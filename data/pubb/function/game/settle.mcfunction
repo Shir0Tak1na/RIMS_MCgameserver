@@ -14,7 +14,7 @@ function pubb:zone/reset
 # 比赛结束了，把旁观者放回生存并清掉标记，否则 flow 会一直把人按回旁观
 execute in pubb:arena run gamemode survival @a[tag=eliminated]
 # 把比赛期间跟着玩家走的重生点复位回准备区（所有人）
-spawnpoint @a -361 92 -307
+execute in minecraft:overworld run spawnpoint @a -361 92 -307
 tag @a remove eliminated
 tag @a remove alive
 # 回到准备区后把生命上限恢复成原版 20
@@ -25,6 +25,6 @@ scoreboard players set state rims_game 0
 gamerule keep_inventory false
 scoreboard players set alive rims_game 0
 # 回准备区结算
-execute as @a if dimension pubb:arena run function rims:dim/to_overworld
-setworldspawn -361 92 -307
+function rims:dim/evacuate
+execute in minecraft:overworld run setworldspawn -361 92 -307
 tellraw @a {"text":"[Game] 已归位。下一局： /function pubb:game/run","color":"green"}

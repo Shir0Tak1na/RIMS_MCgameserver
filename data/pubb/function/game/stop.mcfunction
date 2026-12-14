@@ -61,12 +61,12 @@ execute as @a run attribute @s minecraft:scale modifier remove rims:mushroom_sca
 scoreboard players set @a mushroom_expire 0
 effect give @a minecraft:instant_health 1 9 true
 execute in pubb:arena run gamemode survival @a[tag=eliminated]
-spawnpoint @a -361 92 -307
+execute in minecraft:overworld run spawnpoint @a -361 92 -307
 tag @a remove eliminated
 
 # 3) 回准备区
-execute as @a if dimension pubb:arena run function rims:dim/to_overworld
-setworldspawn -361 92 -307
+function rims:dim/evacuate
+execute in minecraft:overworld run setworldspawn -361 92 -307
 # 3.5) 落地之后再清空投残留（空中摘鞘翅会摔死人，所以必须放在传送之后）
 tag @a remove skydiving
 clear @a minecraft:elytra

@@ -9,6 +9,8 @@ execute as @a[tag=br_red] run function bridge:player/to_lobby
 execute as @a[tag=br_blue] run function bridge:player/to_lobby
 # 中途加入的观战者也要送回大厅并恢复模式，否则会永久留在旁观
 execute as @a[tag=br_spec] run function bridge:player/to_lobby
+# 兜底：万一有人还留在场地维度里（迟到观众 / 刚复活的人）
+function rims:dim/evacuate
 
 team remove bridge_red
 team remove bridge_blue

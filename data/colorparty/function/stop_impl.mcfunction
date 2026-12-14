@@ -3,6 +3,8 @@ execute if score #ready cp_tmp matches 1 run function colorparty:arena/restore
 function colorparty:arena/forceload_off
 
 execute as @a[tag=cp_joined] run function colorparty:player/to_lobby
+# 兜底：万一有人还留在场地维度里（迟到观众 / 刚复活的人）
+function rims:dim/evacuate
 
 tag @a remove cp_joined
 tag @a remove cp_alive
