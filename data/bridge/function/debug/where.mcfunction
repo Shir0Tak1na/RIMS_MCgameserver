@@ -1,4 +1,4 @@
-﻿# 用法：站在洞口里执行 /function bridge:debug/where
+# 用法：站在洞口里执行 /function bridge:debug/where
 # 输出：你的队伍标签 + 你所在的洞口判定盒会给哪一队加分
 execute in bridge:arena run execute if entity @s[tag=br_red,tag=br_blue] run tellraw @s {"text":"[战桥] 队伍异常：你同时带着 br_red 和 br_blue 两个标签","color":"red"}
 execute in bridge:arena run execute if entity @s[tag=br_red,tag=!br_blue] run tellraw @s {"text":"[战桥] 你的队伍：红队（br_red）","color":"red"}

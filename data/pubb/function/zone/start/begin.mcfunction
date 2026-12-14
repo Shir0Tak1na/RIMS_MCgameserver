@@ -69,9 +69,9 @@ execute in pubb:arena run execute as @a[gamemode=spectator] run tellraw @s {"tex
 execute unless score cfg_drop rims_cfg matches 0 run tellraw @a {"text":"[dbg] 物资已撒，开始空投","color":"dark_gray"}
 execute if score cfg_drop rims_cfg matches 1 run function pubb:drop/start
 # 不开空投时退化成地面撒点（地图 x/z 都是 -120..119，中心 -1）
-execute in pubb:arena run # 不开空投时，就在这一步把人从主世界送进场地维度，再撒点
+# 不开空投时，就在这一步把人从主世界送进场地维度，再撒点
 execute if score cfg_drop rims_cfg matches 0 run execute in minecraft:overworld as @a[tag=alive] run execute in pubb:arena run tp @s 0.5 120 0.5
-execute if score cfg_drop rims_cfg matches 0 run spreadplayers -1 -1 10 110 false @a[tag=alive]
+execute if score cfg_drop rims_cfg matches 0 run execute in pubb:arena run spreadplayers -1 -1 10 110 false @a[tag=alive]
 execute if score cfg_drop rims_cfg matches 0 run scoreboard players set state rims_game 4
 # 不空投模式没有空投阶段：清掉可能残留的饱和
 execute in pubb:arena run execute if score cfg_drop rims_cfg matches 0 run effect clear @a[tag=alive] minecraft:saturation
