@@ -62,6 +62,7 @@ scoreboard objectives add inf_code dummy "Inf Block Code"
 scoreboard objectives add rims_px dummy
 scoreboard objectives add rims_py dummy
 scoreboard objectives add rims_pz dummy
+scoreboard objectives add cp_scan dummy "CP Scan"
 # 伤害数字 / 属性面板
 scoreboard objectives add rims_dmg dummy "RIMS Damage"
 scoreboard objectives add rims_hp_last dummy "RIMS HP Last"

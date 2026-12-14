@@ -1,5 +1,20 @@
 # 变更记录
 
+## 0.7.10 — 2026-12-14 · RIMS 全包审计：补回维度迁移漏掉的旧坐标 / 旧上下文
+
+2026-12-14 全包静态审计（`docs/审计报告_RIMS数据包_2026-12-14.md`），基线 v0.7.9。修的都是 12-14 维度迁移的漏网项。
+
+- `pubb:drop/scatter` 空投落点仍是旧地图 `-230..-10` → 改为 `-110..109`；兜底盒改 `x/z=-120,dx=240`，兜底落点 `0.5 300 0.5`
+- `pubb:tracker`：`lodestone_tracker.target.dimension` 还写 `minecraft:overworld`（7 处 / 4 个函数）→ `pubb:arena`
+- 空投箱：`loot/carepackage/place:4`、`loot/ensure_check:3-4` 的 `if block` 没带 `execute in pubb:arena run` → `cp_placed` 恒 0；8 秒兜底会把箱子重放一次
+- `colorparty:arena/place_tile` 的宏 `fill` 补 `execute in colorparty:arena run` → `colorparty:debug/build` 不再把棋盘铺到主世界
+- `pubb:load` 补建 `cp_scan` objective（`loot/carepackage/scan` 的 400 层保护原来失效）
+- `game/lobby` 删掉指向不存在 objective 的 `kf_cause` 重置
+- `game/stop` 补 3 条 `schedule clear`：`pubb:damage/clean`、`pubb:loot/carepackage/place_at`、`pubb:loot/glow_firework_repeat`
+- 文档：新增全包审计报告；`final/*` 的过期权重注释、README / 名称空间结构里过期的函数计数一并更正
+
+---
+
 ## 0.7.9 — 2026-12-14 · 色盲派对取消头顶的备份层
 
 棋盘上方 100 格（y300）原来挂着一层 60×60 的 `clone` 快照，用来「回合结束后还原地板」。

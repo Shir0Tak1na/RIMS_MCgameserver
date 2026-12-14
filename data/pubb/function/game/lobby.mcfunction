@@ -16,7 +16,6 @@ execute in pubb:arena run gamemode adventure @a[gamemode=survival]
 scoreboard players reset @a kf_dmg
 scoreboard players reset @a kf_attacker
 scoreboard players reset @a kf_last
-scoreboard players reset @a kf_cause
 scoreboard players reset @a kf_hp
 tag @a remove kf_hurt
 setworldspawn -361 92 -307

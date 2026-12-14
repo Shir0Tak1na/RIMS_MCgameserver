@@ -2,7 +2,7 @@
 
 > Minecraft **26.3** 的小游戏服务端数据包组。三个小游戏各占一个**自定义维度**，互不干扰，也不再动主世界。
 
-![version](https://img.shields.io/badge/version-0.7.9-6efff5) ![mc](https://img.shields.io/badge/Minecraft-26.3-95ffe9)
+![version](https://img.shields.io/badge/version-0.7.10-6efff5) ![mc](https://img.shields.io/badge/Minecraft-26.3-95ffe9)
 
 ## 三个玩法
 
@@ -30,7 +30,7 @@ rims:dim/evacuate 送回主世界（位置 + 个人重生点一起复位）
 
 1. 把仓库内容放进 `world/datapacks/<任意名字>/`；
 2. `/reload`；
-3. 聊天栏出现 `ver0.7.9` 即加载成功。
+3. 聊天栏出现 `ver0.7.10` 即加载成功。
 
 首次进入会创建三个维度（`pubb:arena` / `bridge:arena` / `colorparty:arena`），地形统一为「基岩 −64 + 128 层水 = 水面 y64」。
 
@@ -64,13 +64,13 @@ rims:dim/evacuate 送回主世界（位置 + 个人重生点一起复位）
 
 ```
 data/
-  pubb/          大逃杀本体（640 个函数）
+  pubb/          大逃杀本体（639 个函数）
     function/    game drop zone loot mapgen final bomb item tint infinite give tracker
                  mushroom ingot_sword artifact food wanted death damage killfeed stats
                  hud reset cfg help player dim
     structure/   31 个 48×48 地形模块（pubb:<name>）
     loot_table/  163 张 · advancement/ 77 个 · tags/
-  bridge/        战桥（78 个函数 + 5 段结构模板）
+  bridge/        战桥（79 个函数 + 5 段结构模板）
   colorparty/    色盲派对（54 个函数 + 16 个方块标签）
   rims/          框架层：load / tick 分发、util 工具、被存档引用的冻结 id
   probe/         只读探针：排障用，不出货、不改状态（8 个函数）

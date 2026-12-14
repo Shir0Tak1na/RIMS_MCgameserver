@@ -22,9 +22,11 @@ schedule clear pubb:loot/place_all
 schedule clear pubb:loot/settle
 schedule clear pubb:loot/ensure
 schedule clear pubb:loot/glow_end
+schedule clear pubb:loot/glow_firework_repeat
 schedule clear pubb:loot/scan_tick
 schedule clear pubb:loot/awarenotice
 schedule clear pubb:loot/carepackage/drop
+schedule clear pubb:loot/carepackage/place_at
 schedule clear pubb:loot/carepackage/ensure
 schedule clear pubb:loot/carepackage/glow
 schedule clear pubb:loot/carepackage/glow_end
@@ -41,6 +43,7 @@ schedule clear pubb:zone/deathmatch/shrink
 schedule clear pubb:final/drop
 schedule clear pubb:final/tick
 schedule clear pubb:final/lava_step
+schedule clear pubb:damage/clean
 execute in pubb:arena run kill @e[type=minecraft:text_display,tag=rims_dmg]
 scoreboard players set #bomb_state safe_zone 0
 scoreboard players set mg_autostart mapgen 0
