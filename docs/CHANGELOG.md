@@ -1,5 +1,174 @@
 # 变更记录
 
+## 0.8.0 — 2026-12-15 · 伤害追溯：结算重做、独立命名空间 `trace:`、战桥接入
+
+> 本轮迭代用 `snapshot YYYY/MM/DD HH:MM:SS` 区分（进游戏 `/reload` 后聊天栏最后一行），**12 项回归全部通过后定为 0.8.0**。
+> 下一轮迭代仍按同一规矩：先打快照，全过再升号。
+
+### 一、重做伤害结算
+
+原来只有“伤害量 + 武器”，看不到双方各自的加成、看不到各自打了多少、也看不出为什么是这个数。整条链重做后提成独立命名空间 `trace:`，`pubb:` 只留 4 个文件的适配层。
+
+- **掉血采样改成“伤害瞬间记录”**：`entity_hurt_player` 成就里立刻算 `上一 tick 快照 − 当前(生命/吸收)`。原来每 tick 对比血量的做法**拿不到致死那一击**——`doImmediateRespawn` 会当场把血补满，采样只看到 20。同一 tick 连挨两下也不会重复计（每段之后刷新快照）。
+- **攻击侧拆解**：不再按背包数量乘硬编码系数，直接 `attribute ... modifier value get` 读 `minecraft:base_attack_damage` / `pubb:ingot_sword` / `rims:tint_flint`，再加力量（每级 +3，不在属性里），剩余一律落进“余”。算出 `基 / 剑 / 锭 / 燧 / 力 / 余`。
+- **防御侧拆解**：`minecraft:armor` / `armor_toughness` / `resistance` 等级 / `AbsorptionAmount`，护甲减免按原版公式 `red = min(20, max(a/5, a − d/(2+t/4)))`、`减免 = red/25` 推演（×1000 整数运算）。
+- **推演 + 差额**：`预计 = 有效攻 × 护甲系数 × 抗性系数 − 吸收`，`差额 = 实测 − 预计`。差额如实标注来源（暴击 / 蓄力 / 附魔 / 取整），不摊回某一项。
+- **环境伤害也带抗性折算**：摔落/岩浆/窒息不吃护甲，但 `抗性提升` 照样递减。`env_calc` 反推抗性前的原始伤害，显示 `受到 6.4 摔落（环境）抗性 I −20% ← 原始 8.0`；虚空 / 致命伤害属于 `bypasses_resistance`，不打折也不反推。
+- **双向伤害**：每人 `trace_out/trace_in`（本局）与 `trace_oo/trace_oi/trace_oh/trace_opp`（对当前对手）。淘汰公示的“交锋”两行**两边各记各的**，不互相推断；对方 `trace_opp` 不是自己时显示 0，第三人插手不会串账。
+- **三个视图**：每击 actionbar（命中侧 / 受击侧各一行，含拆解）；淘汰公示扩成 9 行；`/trigger trace_panel set 1|2` 面板 + `/trigger rims_help set 5` 索引页。
+- **`stats/attack_panel` 改用同一份拆解**，顺手修掉旧面板把**异色燧石算成 0.27/个（实际 0.027）的 10 倍误差**，补“其他残差”一行。
+- **删除**：`damage/{check,tick}`、`killfeed/{hp,damage,credit,hit,msg_hit,msg_hurt,msg_kill,weapon}`；`damage/{show,number,clean}` 保留（飘字仍是那套 text_display）。`kf_hp`/`kf_last`/`kf_dmg`/`rims_hp_last` 不再写入但 objective 保留。
+- **清零补漏**：`game/lobby`、`game/run`（跳大厅开局原来不清 kf_*）、`game/join_match`。
+
+### 二、提成独立命名空间 `trace:`
+
+- **`trace:` 35 个函数**：`tick flush hurt hit attack side_atk side_def calc env_calc weapon zero fmt fmt1 fmt10 save meta build msg_hit msg_hurt msg_hurt_e msg_hurt_er msg_kill kill last panel panel_self dispatch reset reset_one probe help load cfg call_hook cause`（+ 本轮新增 `call_hook_k`）
+- **五个挂点**：`tag=trace_on`（追踪谁）、`trace_id`（玩家编号）、`trace_att`（受伤窗口 2 tick 内谁打的）、`function trace:hurt`（伤害瞬间）、`trace:reset`（开局清零）
+- **钩子 + 文案来源**（`trace:data cfg`，每次 reload 重置，玩法必须重写）：`hook_weapon` / `hook_float`（无参，走 `call_hook`）、`hook_kill`（宏函数，参数 `trace:data k`，走 `call_hook_k`）、`cause`（伤害类型文案从哪个 storage 抄）
+- **PUBB 适配层 `pubb:trace_adapt/`**：`load`（写 cfg）、`weapon`（锭刀 / 连弩）、`float`（复用飘字，自带 `if dimension pubb:arena`）、`kill`（带“剩余人数”的淘汰播报）
+- **追踪名单自愈**：`pubb:game/flow` 每 tick 让 `trace_on` 跟着 `alive` 走；漏标不会静默失效
+- **改名**：`storage pubb:trace` → `trace:data`；`rims_tr_vals`/`rims_trace` → `trace_vals`/`trace_panel`；`tr_*`（12 个）→ `trace_*`；`rims_pid` → `trace_id`
+- **接线**：`rims:load` 增加 `trace:load` + `trace:cfg`；`rims:tick` 增加 `trace:tick`（跨维度）；`pubb:tick` 相应移除
+
+### 三、战桥接入（第二个使用方）
+
+- **`bridge:trace_adapt/` 7 个函数** + **5 个成就**（`bridge:trace/{hurt,attack,cause_melee,cause_projectile,cause_fall}`）+ **2 个伤害类型标签**（`bridge:melee`、`bridge:fall`，远程用原版 `#minecraft:is_projectile`）
+- **追踪名单**：`bridge:tick` 让 `trace_on` 跟着 `br_alive` 走；`stop_impl` 兜底摘标；**编号懒分配**
+- **归因复用 `trace_win`**：不再自建「刚挨打」标签，直接找最近一个 `trace_win ≥ 1` 的人当受害者
+- **一局一次清零**：`bridge:game/go` 调 `trace:reset`（进球复位不清，那是同一局）
+- **修跨玩法串味**：`hook_float` 加维度守；`cfg` 改为每局开局由当前玩法重指（`pubb:game/{lobby,run}` / `bridge:game/go`）
+
+### 四、实测中修掉的
+
+第一轮进游戏后依次暴露、都已修：
+
+1. **加载期两处函数整条作废**（游戏里只表现为“什么都没发生”）：
+   - `trace:msg_kill` 第 4 行含 `$(pa)` 但**行首没有 `$`** → 选择器被当真解析。宏行在加载期不做参数解析，普通行会。
+   - `trace:hit` 第 40 行 `execute if data <源> <路径> {nbt}` → **26.3 的 `if data` 只接受数据源 + 路径**，带 NBT 复合匹配直接报「错误的命令参数」。改用分数旗子 `#bypass`。
+2. **淘汰公示不出**：`trace:kill` 用 `call_hook`（`$function $(f)`）调宏钩子，没带 `with storage` → 宏函数缺参整条失败。新增 `trace:call_hook_k`。
+3. **近战被算成环境伤害**：`pubb:killfeed/assign` 的前置是「没有 `rims_pid` 才跑」，老存档里 `rims_pid` 早就有 → **`trace_id` 从来没被赋值（一直是 0）** → 归因上不了。`killfeed/tick` 补建 + `killfeed/attack` 改写 `trace_id`。
+4. **`pubb:stats/attack_panel`** 的 `{"nbt":"atk.weapon"}` 没跟着命名空间改 → `ctx.weapon`。
+
+### 五、观感调整
+
+- **actionbar 只留一个百分比**：`命中 6.4 · 87%`、`受到 6.4 近战 · 87%`。原来那一长串拆解在实时对战里是噪音。分母 = 基础 + 武器自带（木剑 4.0），护甲 / 抗性 / 蓄力 / 虚弱压低它，力量 / 锭剑 / 燧石 / 暴击抬高它。
+- **淘汰公示改成全称、零项省略**：不再出现「基 / 剑 / 锭 / 燧 / 力 / 余」「甲 / 韧 / 抗 / 吸」这类缩写；为零的加成项整条不写。
+- **明细串在运行时拼**：`trace:parts_atk` / `parts_def` 把「全称 + 数值」拼成字符串数组（零项按分数跳过），再用 `{"nbt":…,"separator":"、"}` 渲染。这样「省略零项」不需要为每种组合各写一套模板。
+- 面板（`/trigger trace_panel set 1/2`）同步改用同一份明细串。
+
+### 六、收口调整
+
+- **百分比一位小数 + 按方向着色**：`命中 6.4 · 87.5%`。同一行 3 条守卫（>100% 绿 / <100% 红 / =1000 灰），解析器只让最后命中的那条生效，不需要三套文件。
+- **异色燧石改成乘算 +1%**（`add_multiplied_total`，原先是白值 +0.027）：29 层 = ×1.29，武器与锭剑的加成也一起吃这个倍率 —— 这才是「每携带 1 个，攻击伤害 +1%」该有的意思。
+  - 施加：新增 `pubb:tint/apply_mult`（与 `tint/apply` 的白值分开），`tint/flint` 改用 `0.01 × 层数` + `add_multiplied_total`
+  - 文本：`loot_table/tainted/flint.json` 的 lore 改为「攻击伤害 +1%（乘算，最多计入 29 个）」；`materials/*.json` 里嵌的同一段一并改；`opencase` 镜像同步（163 张表仍逐字节一致）；`RIMS_概率公示与异色表.md` 的燧石行与口径说明同步
+  - 拆解：`trace/side_atk` 不再把燧石当白值相减 —— 「余」改成 `属性总量 − (基+剑+锭) × (1+燧‰/1000)`，燧石本身按百分比显示（`异色燧石 +29.0%（乘算）`）
+  - 面板：`pubb:stats/attack_panel` 的燧石行改用百分比口径，末行改为「属性 =（基础 + 武器 + 锭剑）×（1 + 燧石%）；+ 力量 = 合计」
+
+### 七、淘汰公示又加载失败（`separator`）
+
+**`trace:msg_kill` / `trace:panel` / `trace:last` / `pubb:trace_adapt/kill` 四条一起在加载期作废**，日志：
+
+```
+Failed to load function trace:msg_kill
+Can't parse function line 7: 'tellraw @a [{"text":"│ 防御：","color":"gray"},{"nbt":"k.defparts","storage":"trace:data","separator":"、","color":"#b8b8b8"}]'
+```
+
+- **原因**：26.3 的 `{"nbt":…,"storage":…,"separator":…}` 解析不过（`probe` 里那种不带 `separator` 的裸写法是好的）。这是本轮新引入的第三个加载期坑。
+- **改法**：不用 `separator`。`parts_atk` / `parts_def` 追加的每一项自带前导「、」（`、韧性 2.0`），裸 `{"nbt":…,"storage":…}` 首尾相接正好拼成一句；护甲作为防御侧的第一项永远存在（裸身写 `护甲 0.0（减伤 0.0%）`），列表才有锚点。
+- 三条加载期规则已全部写进 `docs/回归测试清单.md` 开头与 `docs/伤害追溯.md` 的「三个 26.3 坑」。
+
+### 八、公示重排 · 附魔名 · 结算排行榜
+
+- **淘汰公示**：交锋两行改成直接写「A 对 B / B 对 A」（不再用击方 / 受害方这种第三人称）；删掉「本局输出 / 承伤」那一行。
+- **本局总数挪到结算**：新增 `pubb:rank/settle`，对局结束（`game/settle`）打印**输出前三 / 承伤前三**。名次用「比我高的人数」算，不需要排序算法；承伤含摔落、岩浆这类非玩家伤害。新增 objectives `rk` / `rk_i` / `rk_t`。
+- **非玩家淘汰补数值**：`msg_env` / `msg_self` 改成读 `trace:data last`，补上「致死一击（抗性折算过才带『本应 … 的 X%』）」与「当时的防御」两行。
+- **附魔名（方案 A）**：新增 `trace:enchant`，用 `SelectedItemSlot` + `Inventory[{Slot:Nb}]` 读主手的锋利 / 亡灵杀手 / 节肢杀手，按「、锋利 V」的形式追加到攻击侧明细串。**只报名字不折算数值** —— 附魔增伤不在 `attack_damage` 属性里，硬套公式会和版本脱节，数值仍落在「其他」残差。
+- 环境伤害现在一律走 `env_calc`（没抗性时 raw = 实测、百分比 = 100.0%），死亡块才能统一分支；受击 actionbar 仍只在真有抗性折算时才显示百分比。
+
+### 九、环境伤害分档（类别）
+
+原来所有没有攻击者的伤害都挂一句「（环境伤害）」，太笼统。现在加一层**类别**，把 51 种具体原因归到 10 档：
+
+| 类别 | 具体原因 |
+|---|---|
+| 近战 | 近战 / 怪物攻击 / 重锤 / 长矛 / 荆棘 / 蜂刺 |
+| 弹射物 | 箭 / 三叉戟 / 火球 / 凋零之首 / 投掷物 / 末影珍珠 / 风弹 / 怪物投射物 / 唾液 / 音爆 |
+| 爆炸 | 爆炸 / 重生点 / 烟花 |
+| 摔落 | 摔落 / 撞墙 |
+| 火焰 | 火焰 / 燃烧 / 岩浆 / 岩浆块 / 营火 / 硫磺方块 |
+| 持续 | 饥饿 / 凋零 / 冻伤 / 龙息 |
+| 窒息 | 溺水 / 脱水 / 窒息 |
+| 虚空 / 边界 / 强制 | 虚空 / 世界边界 / 致命伤害 |
+| 环境 | 仙人掌 / 甜浆果 / 铁砧 / 落石 / 钟乳石 / 石笋 / 挤压 / 魔法 / 闪电 / 未知 |
+
+- 每个 `dmg_*.mcfunction` 末尾加一行 `data modify storage trace:data ctx.kind set value "<类别>"`（51 个）；桥的三个 `cause_*` 同样补上。
+- `trace/meta` 把类别写进展示参数（缺省「未知」）；`hit` 读完就 `data remove` —— 这一击没有类别时不会沿用上一击的。
+- 文案：受击行改成 `受到 4.0 弹射物（箭）`，有抗性折算时 `受到 4.0 弹射物（箭）· 80.0%`；死亡块 `死于 弹射物（箭）`、`因 持续（凋零） 误伤了自己`。
+
+### 十、第四次加载期翻车：`No variables in macro`
+
+淘汰面板又没出来（受击 actionbar 正常）。日志：
+
+```
+Failed to load function trace:panel / trace:last / trace:msg_kill / pubb:trace_adapt/kill / trace:enchant
+Caused by: java.lang.IllegalArgumentException: No variables in macro
+```
+
+- **原因**：`$` 开头的行**必须至少含一个 `$(变量)`**。上一轮清 `separator` 时，把两条纯 `tellraw … {"nbt":…}` 行（防御那一行）留成了 `$` 前缀；`trace:enchant` 里 18 条「等级直接写在字面量里」的行也是纯字面量。这些行整条函数作废。
+- **改法**：脚本全包扫一遍「`$` 开头但没有 `$(`」的行，去掉 `$` 前缀（共 22 条）。
+- 规则「行内有 `$(变量)` ⇔ 行首有 `$`」现在是双向检查，写进了回归清单第 4 条与文档的「四个 26.3 坑」。
+
+### 十一、公示数值两处错：nbt 列表不拼接、交锋数字小 10 倍
+
+实测日志（`logs/latest.log` 的 `[CHAT]` 行）里抓到的原文：
+
+```
+│ 攻击：["基础 1.0"] → 有效 1.0
+│ RyuTaki 对 RyuTak1：4.1（6 击）
+│  #1 RyuTak1 47.5
+```
+
+- **`{"nbt":…}` 对列表不拼接**：它把 NBT 列表原样输出成 SNBT 文本（`["基础 1.0"]`），不是把元素当一个组件数组渲染。此前用 `separator` 想拼，26.3 又不认 `separator`。
+  → **放弃 nbt 组件**：明细改成**每项一行**（`│ 　　木剑 3.0`），纯 `$(…)` 宏 + `execute if score` 守卫，零项不写。`parts_atk` / `parts_def` 删除。
+- **交锋 / 本局数字小 10 倍**：`trace_out` / `trace_in` / `trace_oo` / `trace_oi` 存的是 ×100（百分之一颗心），但展示层一律按 ×1000 拆 i.t，于是同一份伤害在交锋里显示 4.1、在结算榜里显示 47.5。
+  → `trace:kill` 与 `trace:panel_self` 里给这四个量补 `*= #c10`。
+- 附魔名改为逐行显示：`trace:enchant` 去掉前导「、」并置 `#en1..3` 守卫分数，`meta` 把 `ctx.ench1..3` 抄进展示对象。
+- **排查福利**：聊天框内容会以 `[System] [CHAT] …` 写进 `logs/latest.log`，以后出问题直接翻日志就行，不用截图。
+
+### 测试记录（12 / 12 通过，2026-12-15）
+
+| # | 检查 | 结果 |
+|---|---|---|
+| 1 | 加载干净：无 `Failed to load function`，版本行正确 | ✅ |
+| 2 | 受击 actionbar：一行、伤害 + 一位小数百分比 | ✅ |
+| 3 | 百分比按方向着色（灰 / 红 / 绿） | ✅ |
+| 4 | 淘汰公示逐行明细、零项不写、无方括号串 | ✅ |
+| 5 | 交锋两行「A 对 B / B 对 A」、名字分色、数字与排行榜同量级 | ✅ |
+| 6 | 附魔名出现在明细里（锋利 V 之类） | ✅ |
+| 7 | 环境死亡块有「致死一击 + 防御」 | ✅ |
+| 8 | 伤害分档：弹射物 / 爆炸 / 持续 / 火焰 … | ✅ |
+| 9 | 结算排行榜：输出 / 承伤各前三，承伤含非玩家伤害 | ✅ |
+| 10 | 异色燧石 ×1.29、面板 `29.0`、lore「+1%（乘算）」 | ✅ |
+| 11 | `trace_panel` 两个面板与 `trace:probe` 的 id | ✅ |
+| 12 | 战桥：近战 / 摔落 / 箭矢（弹射物）分档 | ✅ |
+
+> 迭代期间踩到并修掉的加载期坑（`$` 前缀、`if data` 的 NBT 匹配、`separator`、`No variables in macro`）已写成常驻检查，见 `docs/回归测试清单.md` 开头。
+
+### 许可变更（同版本内，不升号）
+
+- 由「作者保留所有权利」改为 **RIMS Standard Restriction License 1.0（RSR-1.0）**：
+  `LICENSE`（中文正文为准 + 英文对照）、`LICENSE-FAQ.md`（常见问题与申请模板）。
+- **为什么不用现成许可**：先用 FCL-1.0-ALv2 试过一版，但 FCL 的 License Grant 明确允许再分发，与
+  「未经许可不得再分发、不得独立上传」直接冲突；靠「附加条款」打补丁会留下「授权-限制」自相矛盾的坑。
+  所以改为自定义许可：条款自洽，没有再分发授权，也没有需要声明优先级的冲突。
+- 与 FCL 版相比放弃的两点：① 没有「满两年转 Apache-2.0」的自动开闸（改为「作者可就特定版本另行发布别的许可」）；
+  ② 不再是公认许可，SPDX 记为 `LicenseRef-RSR-1.0`，平台显示为 “Other”。
+- 明确写进来的三点边界：**自建服务器运营（含赞助）不算再分发**；**内容创作注明出处即可**；
+  **整合包只能引用、不能附带文件**。
+- `README.md` 徽章与许可段同步；打包分发时须一并附带 `LICENSE`（3.5 禁止移除许可文件）。
+---
+
 ## 0.7.12 — 2026-12-15 · GPT 复核：PUBB 中途登记限维度；pack 格式 121.0；调试建场释放 forceload
 
 - **PUBB 中途加入**：`game/flow` 的补登记用了无空间参数的 `@a`，主世界的新生存玩家也会被登记 `alive`（人在场外、计数在场上）。两条补登记现在都加 `at @s if dimension pubb:arena`：只登记 `pubb:arena` 内的生存/冒险玩家；观众在场地内切回生存仍照旧自动参赛。`join_match` 注释同步

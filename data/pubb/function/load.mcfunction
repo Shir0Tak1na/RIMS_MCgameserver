@@ -65,7 +65,14 @@ scoreboard objectives add rims_pz dummy
 scoreboard objectives add cp_scan dummy "CP Scan"
 # 伤害数字 / 属性面板
 scoreboard objectives add rims_dmg dummy "RIMS Damage"
+# 结算排行榜：rk = 名次（比他高的人数），rk_i/rk_t = 显示的整数段与十分位
+scoreboard objectives add rk dummy "Rank"
+scoreboard objectives add rk_i dummy "Rank Int"
+scoreboard objectives add rk_t dummy "Rank Tenth"
 scoreboard objectives add rims_hp_last dummy "RIMS HP Last"
+# 伤害追溯（pubb:trace_adapt）—— 通用层 trace: 的 objectives / 常量 / 清零在 trace:load 里，
+# 这里只做 PUBB 侧的接线：伤害类型文案从 pubb:kf 取，自制武器名、飘字、淘汰公示各自挂过去
+function pubb:trace_adapt/load
 scoreboard objectives add rims_stats_vals dummy "RIMS Stats"
 scoreboard objectives add rims_stats trigger "RIMS Stats Panel"
 scoreboard objectives add rims_buff dummy "RIMS Buff"
@@ -74,6 +81,8 @@ scoreboard players set #100 rims_dmg 100
 scoreboard players set #10 rims_dmg 10
 scoreboard players set #100 rims_stats_vals 100
 scoreboard players set #10 rims_stats_vals 10
+# 千分位：属性面板用 stats/format3（÷1000 → i.t），这个常量原来靠 attack_panel 现场写，改到 load 里统一给
+scoreboard players set #1000 rims_stats_vals 1000
 advancement revoke @a only pubb:player/use_tracker
 advancement revoke @a only pubb:player/use_wanted
 advancement revoke @a only pubb:player/use_grow_mushroom

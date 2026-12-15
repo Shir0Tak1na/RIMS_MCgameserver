@@ -1,0 +1,163 @@
+# RIMS Standard Restriction License, Version 1.0
+# RIMS 标准限制许可 1.0
+
+Copyright 2026 白崎凌泷 / Shir0Tak1na  ·  https://github.com/Shir0Tak1na
+
+RIMS = **RyuAero Integrated Manage System**（RIMS 集成管理系统）
+SPDX：`LicenseRef-RSR-1.0`（自定义许可，平台通常显示为 “Other”）
+
+> 本许可以**中文**为准；文末英文仅为方便阅读的对照（any discrepancy, the Chinese text prevails）。
+
+## 0. 摘要（便于阅读，不构成条款；与正文冲突时以正文为准）
+
+| | 内容 |
+|---|---|
+| ✅ 不用问 | 自建/自管服务器与存档里使用；复制、修改自用；视频、直播、文章里展示并注明出处 |
+| ⚠️ 要先问 | 再分发、转载、镜像；把整包或改过的版本独立上传；放进整合包并**附带文件** |
+| ❌ 不可以 | 署名为自己的作品；做成与本软件竞争的商业产品或服务；移除版权与许可 |
+
+## 1. 定义
+
+1.1 **许可人**：本软件的版权持有人，即白崎凌泷（Shir0Tak1na）。
+
+1.2 **软件**：本仓库所含的全部内容，包括但不限于数据包代码（`data/`）、结构文件、战利品表、
+    文档、图片与其它随附文件，以及许可人后续发布的版本。
+
+1.3 **你**：依据本许可行使任何权利的自然人或组织。
+
+1.4 **再分发**：以任何方式将软件或其衍生作品的全部或实质性部分提供给第三方，包括但不限于
+    上传到代码托管平台、数据包/整合包平台、网盘、论坛、群文件、存档站，或随整合包、
+    安装包、镜像站一并发布。
+
+1.5 **独立上传**：将软件或衍生作品作为可单独获取、可独立下载的作品发布或上架，
+    无论是否注明来源。
+
+1.6 **衍生作品**：基于软件修改、增删、改名、翻译、拆解重组后形成的作品。
+
+1.7 **书面许可**：许可人以签名文件、电子邮件、或项目仓库 Issue 中明确答复的形式给出的许可。
+
+## 2. 授权
+
+在持续遵守本许可全部条款的前提下，许可人授予你一项**非独占、不可转授权、可撤销**的许可，允许你：
+
+2.1 在自建或自管的服务器、存档、单人世界中使用本软件；
+
+2.2 复制、修改本软件并创作衍生作品，**但仅限于自己使用**，不因此取得再分发权；
+
+2.3 在视频、直播、文章、教程中展示、演示、评测本软件，并注明出处与作者；
+
+2.4 在整合包、服务器包中**引用**本软件（即不打包本软件文件、不另行提供本软件的下载地址）。
+
+## 3. 限制
+
+3.1 未取得书面许可，**不得再分发**本软件或其衍生作品。
+
+3.2 未取得书面许可，**不得独立上传**本软件或其衍生作品。
+
+3.3 不得将本软件或其衍生作品署名为自己的作品，或删除、篡改作者信息与版权声明。
+
+3.4 不得将本软件用于与本软件构成竞争的商业产品或服务（例如提供与本软件功能相同或基本相同的
+    付费数据包、付费服务器端、付费代建服务）。
+
+3.5 不得移除、规避或修改本许可文件，亦不得以其它许可替代本许可（除非取得书面许可）。
+
+## 4. 无需申请即可进行的情形
+
+4.1 **服务器运营**：在自己搭建或管理的服务器上使用本软件向玩家提供服务（包括接受捐赠、
+    赞助或平台分成），不属于再分发。
+
+4.2 **内容创作**：视频、直播、图文中的展示与游玩，只需注明出处。
+
+4.3 **整合包引用**：仅在说明中声明依赖本软件并给出本项目地址，不附带本软件文件本身。
+
+4.4 **非商业教学与研究**：可用于教学演示与研究分析，但不得公开分发软件文件。
+
+## 5. 如何取得许可
+
+5.1 通过本项目仓库的 Issue，或邮件 `3090454831@qq.com` 提出申请，说明：用途、分发范围、
+    是否收费、是否修改。
+
+5.2 许可人的明确答复即为许可凭证；**许可范围以该答复的字面内容为限**，不自动延展到其它版本、
+    其它平台或其他人。
+
+5.3 许可人可对尚未开始执行的许可予以撤回；已依许可完成的分发不受追溯。
+
+## 6. 期限与终止
+
+6.1 本许可自你开始使用本软件时生效，以**持续遵守本许可**为存续条件。
+
+6.2 你违反本许可任一条款时，本许可**自动终止**；你应立即停止使用，并删除持有的全部副本与衍生作品。
+
+6.3 终止不影响许可人就终止前已发生的侵权行为主张权利。
+
+## 7. 免责声明
+
+本软件按「原样」提供，不作任何明示或默示的担保，包括但不限于适销性、特定用途适用性与不侵权。
+在任何情况下，许可人均不对因使用或无法使用本软件而产生的直接、间接、偶然、特殊或后果性损害
+承担责任，即使已被告知该等损害的可能性。
+
+## 8. 名称与标识
+
+除为表明出处外，你不得使用 RIMS、RyuAero、RyuAero Integrated Manage System、白崎凌泷、
+Shir0Tak1na 等名称、标识或图标。
+
+## 9. 其他
+
+9.1 本许可任一条款被认定无效或不可执行时，其余条款继续有效。
+
+9.2 本许可的解释与适用，以**中华人民共和国法律**为准。
+
+9.3 许可人可就特定版本另行采用其它许可（如 MIT、Apache-2.0）发布；若某版本随附了明确的
+    其它许可声明，该版本以该声明为准，本许可不适用于该版本。
+
+9.4 本许可的标题仅为便于阅读，不影响条款解释。
+
+---
+
+## English Reference（对照，不具优先效力 / Chinese text prevails）
+
+**RIMS Standard Restriction License, Version 1.0** — Copyright 2026 Shir0Tak1na.
+RIMS = RyuAero Integrated Manage System. SPDX: `LicenseRef-RSR-1.0`.
+
+1. **Definitions.** "Licensor" is the copyright holder. "Software" means everything in this
+   repository (datapack code, structures, loot tables, docs, images) and later versions.
+   "Redistribute" means making the Software or a derivative available to third parties in any
+   way, including uploading to code hosts, datapack/modpack platforms, file hosts, forums,
+   chat groups or archives, or shipping it inside modpacks, installers or mirrors.
+   "Standalone publication" means publishing the Software or a derivative as a separately
+   obtainable work, with or without attribution. "Written permission" means a signed
+   document, an email, or an explicit reply in a project issue.
+
+2. **Grant.** Subject to continued compliance, you are granted a non-exclusive,
+   non-sublicensable, revocable licence to: (a) use the Software on servers and worlds you own
+   or administer; (b) copy, modify and create derivatives **for your own use only**;
+   (c) display, demonstrate and review the Software in videos, streams and articles with
+   attribution; (d) *reference* the Software from a modpack or server pack without bundling
+   its files and without hosting them for download.
+
+3. **Restrictions.** Without written permission you may not: (a) redistribute the Software or
+   any derivative; (b) publish it standalone; (c) claim authorship or remove copyright and
+   attribution notices; (d) use it in a commercial product or service that competes with it;
+   (e) remove or replace this licence.
+
+4. **Always allowed.** Running it on your own server (including donations or sponsorships),
+   content creation with attribution, referencing it from a modpack, and non-commercial
+   teaching or research without distributing the files.
+
+5. **How to obtain permission.** Ask via a project issue or `3090454831@qq.com`, stating the
+   intended use, the distribution scope, whether it is paid, and whether you will modify it.
+   Any permission is limited to the literal scope of that reply and does not extend to other
+   versions, platforms or people.
+
+6. **Term and termination.** The licence lasts as long as you comply. Any breach terminates it
+   automatically; you must then stop using the Software and delete all copies and derivatives.
+
+7. **Disclaimer.** Provided "AS IS", without warranties of any kind. The Licensor is not liable
+   for any direct, indirect, incidental, special or consequential damages.
+
+8. **Names and marks.** You may not use RIMS, RyuAero, RyuAero Integrated Manage System,
+   白崎凌泷 or Shir0Tak1na except to state the origin of the Software.
+
+9. **Miscellaneous.** Severability applies. This licence is governed by the laws of the
+   People's Republic of China. The Licensor may release specific versions under another
+   licence (e.g. MIT or Apache-2.0); a version carrying such a notice is governed by it.

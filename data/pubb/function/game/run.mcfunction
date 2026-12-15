@@ -11,6 +11,14 @@ execute if score state br_state matches 1.. run return 0
 execute if score state cp_state matches 1.. run tellraw @a {"text":"[RIMS] 小游戏进行中，先结束小游戏。","color":"red"}
 execute if score state cp_state matches 1.. run return 0
 function pubb:game/stop
+# 跳过大厅时也得清一次：击杀信息 / 伤害追溯的累计不能带着上一局的数进新局
+scoreboard players reset @a kf_attacker
+tag @a remove kf_hurt
+tag @a remove kf_recent_killer
+scoreboard players reset @a kf_recent_k
+function trace:reset
+# 伤害追溯的文案来源重指回 PUBB（战桥开局会把它指到 bridge:trace）
+function pubb:trace_adapt/load
 # 建图期间把人放到准备区，避免被清空/填充波及
 function pubb:lobby/tp
 setworldspawn -361 92 -307

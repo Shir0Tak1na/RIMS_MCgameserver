@@ -3,6 +3,9 @@
 # 三个玩法的 tick 链各自在**自己的维度**里跑：@a / @e 选择器是维度作用域的，
 # 在主世界上下文里跑会看不见场地里的玩家与实体。
 # ============================================================
+# 通用层：伤害追溯（靠 tag 取追踪名单，跨维度）
+function trace:tick
+
 # PUBB
 execute in pubb:arena run function pubb:tick
 execute in pubb:arena run function pubb:zone/tick

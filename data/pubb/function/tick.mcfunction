@@ -6,7 +6,7 @@
 execute in pubb:arena run execute as @a[scores={rims_help=1..}] run function pubb:help/dispatch
 execute in pubb:arena run scoreboard players set @a[scores={rims_help=1..}] rims_help 0
 function pubb:final/skull_tick
-function pubb:damage/tick
+# 伤害追溯（trace:）在 rims:tick 里跨维度跑，不在这里
 function pubb:stats/tick
 function pubb:tracker/tick
 function pubb:mushroom/tick

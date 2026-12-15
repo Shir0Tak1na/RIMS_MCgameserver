@@ -24,6 +24,8 @@ scoreboard players set #match_live rims_game 0
 scoreboard players set state rims_game 0
 gamerule keep_inventory false
 scoreboard players set alive rims_game 0
+# 回准备区之前先出本局排行榜（分数还在）
+function pubb:rank/settle
 # 回准备区结算
 function rims:dim/evacuate
 execute in minecraft:overworld run setworldspawn -361 92 -307

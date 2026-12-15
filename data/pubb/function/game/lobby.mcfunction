@@ -12,12 +12,14 @@ execute in pubb:arena run execute as @a[gamemode=survival] run function pubb:gam
 execute in pubb:arena run execute as @a[gamemode=adventure] run function pubb:game/lobby_clear
 # 只把生存转成冒险；创造 / 旁观原样保留（下面 start 时按观众处理）
 execute in pubb:arena run gamemode adventure @a[gamemode=survival]
-# 重置击杀信息状态
-scoreboard players reset @a kf_dmg
+# 重置击杀信息 / 伤害追溯状态
 scoreboard players reset @a kf_attacker
-scoreboard players reset @a kf_last
-scoreboard players reset @a kf_hp
 tag @a remove kf_hurt
+tag @a remove kf_recent_killer
+scoreboard players reset @a kf_recent_k
+function trace:reset
+# 伤害追溯的文案来源重指回 PUBB（战桥开局会把它指到 bridge:trace）
+function pubb:trace_adapt/load
 setworldspawn -361 92 -307
 scoreboard players set state rims_game 1
 scoreboard players set #map_ready rims_game 0

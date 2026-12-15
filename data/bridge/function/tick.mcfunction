@@ -1,5 +1,10 @@
 # 战桥每 tick 主循环：只在非空闲状态工作
 execute unless score state br_state matches 1.. run return 0
+
+# 伤害追溯的追踪名单跟着 br_alive 走（进局标上、死亡/respawn 期间撤掉、复活再标回来）；没有编号的人补一个
+execute as @a[tag=br_alive,tag=!trace_on] run tag @s add trace_on
+execute as @a[tag=trace_on,tag=!br_alive] run tag @s remove trace_on
+execute as @a[tag=br_alive] unless score @s trace_id matches 1.. run function bridge:trace_adapt/assign
 # 中途加入的人：
 #   late_join=1 且在 建场/倒计时/对局（1..3）→ 自动补进人少的那队（game/late_join）
 #   其余情况（late_join=0，或正在复位/结算 4..5）→ 进观战，避免「透明玩家」

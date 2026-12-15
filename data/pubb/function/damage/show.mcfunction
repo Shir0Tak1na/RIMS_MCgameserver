@@ -1,6 +1,6 @@
-scoreboard players operation #dmg_i rims_dmg = #dmg rims_dmg
+scoreboard players operation #dmg_i rims_dmg = #d_total trace_vals
 scoreboard players operation #dmg_i rims_dmg /= #100 rims_dmg
-scoreboard players operation #dmg_t rims_dmg = #dmg rims_dmg
+scoreboard players operation #dmg_t rims_dmg = #d_total trace_vals
 scoreboard players operation #dmg_t rims_dmg %= #100 rims_dmg
 scoreboard players operation #dmg_t rims_dmg /= #10 rims_dmg
 execute store result storage pubb:damage args.i int 1 run scoreboard players get #dmg_i rims_dmg

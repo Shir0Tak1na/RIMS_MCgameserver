@@ -312,13 +312,13 @@
                                 },
                                 "minecraft:lore": [
                                     {
-                                        "text": "每携带 1 个，近战伤害 +2.7%（最多计入 29 个）。",
+                                        "text": "每携带 1 个，攻击伤害 +1%（乘算，最多计入 29 个）。",
                                         "color": "#e0e0e0",
                                         "italic": false,
                                         "bold": false
                                     },
                                     {
-                                        "text": "Each carried item grants +2.7% melee damage",
+                                        "text": "Each carried item grants +1% attack damage",
                                         "color": "dark_gray",
                                         "italic": false
                                     },

@@ -3,6 +3,7 @@
 #   rims:load   公共环境初始化 + 分发到各玩法命名空间
 #   rims:tick   每 tick 分发
 # 玩法本体：pubb:（大逃杀） / bridge:（战桥） / colorparty:（色盲派对）
+# 通用层：trace:（伤害追溯，跨玩法复用）
 # 通用工具：rims:util/*
 # ============================================================
 # 单条 /fill、/clone 的方块上限。mapgen 一次要清 240x255x240（约 1470 万格），
@@ -20,10 +21,18 @@ tellraw @a {"text": "反馈邮箱3090454831@qq.com", "color": "white"}
 tellraw @a {"text": "The R.I.M.S. has loaded.", "color": "#95ffe9","bold":true}
 tellraw @a {"text": "域栊™集成处理程式 已就绪.", "color": "#95ffe9","bold":false}
 tellraw @a {"text": "R.I.M.S. 準備完了.", "color": "#95ffe9", "bold": true}
-tellraw @a {"text": "当前版本Latest,2026/12/15,ver0.7.12","color": "#1fffa5"}
+tellraw @a {"text": "当前版本Latest,2026/12/15,ver0.8.0","color": "#1fffa5"}
 
 # 场地维度的世界边界（pubb:arena / bridge:arena / colorparty:arena）
 function rims:dim/init
+
+# 通用层：伤害追溯（跨玩法复用；trace:cfg 先写默认值，各玩法在自己的 load 里覆盖）
+function trace:load
+function trace:cfg
+
+# 各玩法的适配层必须在 trace:cfg 之后写，否则会被上面的默认值覆盖。
+# pubb 的写在 pubb:load 里（它在下面，顺序天然正确）；bridge:load 自己挂在 load.json 上、比这里早，所以只能在这儿补
+function bridge:trace_adapt/load
 
 # 分发：大逃杀（PUBB）
 function pubb:load

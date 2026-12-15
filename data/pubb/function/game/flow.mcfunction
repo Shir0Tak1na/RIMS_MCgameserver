@@ -29,6 +29,10 @@ execute if score state rims_game matches 4..7 as @a[tag=alive] at @s run spawnpo
 execute in pubb:arena run execute if score state rims_game matches 4..7 as @a[tag=!alive,tag=!eliminated,gamemode=survival] at @s if dimension pubb:arena run function pubb:game/join_match
 execute in pubb:arena run execute if score state rims_game matches 4..7 as @a[tag=!alive,tag=!eliminated,gamemode=adventure] at @s if dimension pubb:arena run function pubb:game/join_match
 
+# 伤害追溯的追踪名单跟着 alive 走：进对局就标上，淘汰/结算就摘掉（自愈，漏标也没关系）
+execute as @a[tag=alive,tag=!trace_on] run tag @s add trace_on
+execute as @a[tag=trace_on,tag=!alive] run tag @s remove trace_on
+
 # 锭刀：按背包里对应锭的数量维护攻击力加成（0.5/个）
 execute as @a run function pubb:ingot_sword/tick
 

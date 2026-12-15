@@ -2,6 +2,24 @@
 
 两个独立命名空间：`bridge:` 与 `colorparty:`。不依赖 `pubb:`；初始化由 `minecraft:tags/function/load.json` 里的 `bridge:load` / `colorparty:load` 完成，每 tick 由 `rims:tick` 分发到各自维度（`execute in bridge:arena run function bridge:tick`，色盲派对同理），公共环境（如 `max_block_modifications`）由框架层 `rims:load` 负责。
 
+## 伤害追溯
+
+战桥接的是通用层 `trace:`（和大逃杀同一套），所以对局中每次掉血都会给出双方构成：
+
+- 每击 actionbar：打的人看 `命中 <对方> 4.0 ╱攻 7.0 基1.0 剑5.0 锭0.0 燧0.0 力0.0 余1.0`，挨打的人看 `受到 4.0 近战 ╱敌攻 7.0 甲8.5 抗I 吸0.0 预计5.1`
+- 面板：`/trigger trace_panel set 1`（自己的攻/防加成 + 本局输出/承伤/命中 + 交锋）、`set 2`（最近一次伤害的完整追溯）
+- 自检：`/function trace:probe`
+
+战桥的装备是**木剑（击退 II）+ 冲击 I 弓**，没有锭剑 / 异色燧石，所以面板里那两行恒为 0，钱都在「基 / 剑 / 余」上。
+全程 **抗性提升 I** 会让受击侧的「抗 I −20%」一直挂着，推演里也扣掉这 20%。
+
+已知边界：
+
+- **箭矢命中不归因**（原版 `player_hurt_entity` 只在近战触发），所以远程那一下显示 `受到 X 箭矢（环境）`，数值对、但拿不到对方的加成
+- **没有飘字**：飘字那套 text_display 绑在 `pubb:arena` 里，战桥不共用（通用层不提供飘字）
+- **没有淘汰公示**：战桥死了 3 秒复活，不做淘汰播报
+- 「本局」在**一局**内累计，进球复位不清零
+
 ## 启动
 
 先 `/reload`（新增了 load/tick 注册和函数）。

@@ -17,6 +17,8 @@ team remove bridge_blue
 tag @a remove br_red
 tag @a remove br_blue
 tag @a remove br_alive
+# 伤害追溯的追踪标（br_alive 已经清空，这里再兜一次，防止有人在场地外还留着）
+tag @a remove trace_on
 tag @a remove br_respawning
 tag @a remove br_scored
 tag @a remove br_spec

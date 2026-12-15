@@ -1,4 +1,8 @@
 scoreboard players set state br_state 3
+# 一局一次：伤害追溯的本局累计从零开始（进球复位不清，那是同一局）
+function trace:reset
+# 文案来源重指回战桥（pubb:load 在 rims:load 末尾，会把 cfg 指回 pubb:kf）
+function bridge:trace_adapt/load
 # 入场：倒计时结束这一 tick 才把人从主世界拉进场地维度（to_red/to_blue 里含传送与出生点）
 execute in minecraft:overworld as @a[tag=br_red,tag=!br_alive,gamemode=survival] run function bridge:player/to_red
 execute in minecraft:overworld as @a[tag=br_red,tag=!br_alive,gamemode=adventure] run function bridge:player/to_red
