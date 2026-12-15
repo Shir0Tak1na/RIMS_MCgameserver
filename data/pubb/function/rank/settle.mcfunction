@@ -2,6 +2,10 @@
 # 名次 = 「比我高的人数」，不需要排序算法；同分并列
 tellraw @a {"text":"══════ 本局结算 ══════","color":"gold","bold":true}
 scoreboard players set @a rk 0
+# 先给所有人建 0 分：从没造成过伤害的人 trace_out 根本不存在，
+# 名次算法是「比我高的人数」，没有分数的人会与第一名并列（实测出现过两个 #1）
+scoreboard players add @a trace_out 0
+scoreboard players add @a trace_in 0
 execute as @a run function pubb:rank/out_one
 execute as @a run function pubb:rank/fmt_out
 tellraw @a {"text":"│ 输出（对玩家造成）","color":"yellow"}

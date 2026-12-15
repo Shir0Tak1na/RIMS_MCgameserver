@@ -21,4 +21,4 @@ tellraw @s [{"text":"附魔 锋利 ","color":"gray"},{"score":{"name":"#en1","ob
 # 上下文自检：这三项是「受害者自己的」，不该是全局共享的
 tellraw @s [{"text":"上下文 原因码 ","color":"gray"},{"score":{"name":"@s","objective":"trace_cause"}},{"text":" · 类别码 ","color":"gray"},{"score":{"name":"@s","objective":"trace_kind"}},{"text":" · 穿透 ","color":"gray"},{"score":{"name":"@s","objective":"trace_byp"}}]
 # 构建标记：用来区分「审计修复前 / 后」的包（版本号同为 0.8.0，只能靠这个认）
-tellraw @s {"text":"构建 0.8.0+build3（上下文同源修复后）","color":"#ffd36e","bold":true}
+tellraw @s {"text":"构建 0.8.0+build4（同源 + 排行榜并列修复）","color":"#ffd36e","bold":true}
