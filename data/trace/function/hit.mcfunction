@@ -1,9 +1,8 @@
 # @s = 受害者：一次伤害事件 —— 归因 → 双向记账 → 双方明细 → 推演 → 提示
 # 刻度：#d_hp / #d_ab / #d_total 是 ×100（百分之一颗心）；展示用的 #dmg 是 ×1000
 function trace:zero
-# 类别 / 原因 / 抗性穿透：读「受害者自己」的分数（多人同 tick 也不会串位），再翻成文案
+# 原因 / 类别 / 抗性穿透：读「受害者自己」的分数（多人同 tick 也不会串位），再由同一个代码派生出两个文案
 scoreboard players operation #cin trace_vals = @s trace_cause
-scoreboard players operation #kin trace_vals = @s trace_kind
 scoreboard players operation #byp trace_vals = @s trace_byp
 function trace:cause_text
 scoreboard players operation #d_hp trace_vals = @s trace_pend
@@ -56,7 +55,6 @@ data modify storage trace:data b set value {p:"h"}
 function trace:build with storage trace:data b
 data modify storage trace:data last set from storage trace:data h
 # 类别读完就清：这一击没有玩法给的类别时，下一击不会沿用上一击的
-data remove storage trace:data ctx.kind
 
 # ---- 提示：打的人看命中构成，挨打的人看减伤构成 ----
 execute if score #att trace_vals matches 1.. as @a if score @s trace_id = #att trace_vals run function trace:msg_hit with storage trace:data h
