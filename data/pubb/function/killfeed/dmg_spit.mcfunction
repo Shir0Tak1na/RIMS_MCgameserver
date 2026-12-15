@@ -1,4 +1,4 @@
 data modify storage pubb:kf cause set value "唾液"
-# 类别：给环境伤害分档（弹射物 / 爆炸 / 持续 …）
-data modify storage trace:data ctx.kind set value "弹射物"
+scoreboard players set @s trace_cause 39
+scoreboard players set @s trace_kind 2
 advancement revoke @s only pubb:killfeed/dmg_spit

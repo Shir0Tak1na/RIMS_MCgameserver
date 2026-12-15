@@ -18,3 +18,5 @@ execute if data storage trace:data last run tellraw @s {"text":"✓ 最近一次
 execute unless data storage trace:data last run tellraw @s {"text":"· 还没有记录到任何伤害","color":"dark_gray"}
 # 附魔自检：上面 side_atk 已经读过主手附魔，这里把三个探测分数打出来（1=读到，0=没读到）
 tellraw @s [{"text":"附魔 锋利 ","color":"gray"},{"score":{"name":"#en1","objective":"trace_vals"}},{"text":" · 亡灵杀手 ","color":"gray"},{"score":{"name":"#en2","objective":"trace_vals"}},{"text":" · 节肢杀手 ","color":"gray"},{"score":{"name":"#en3","objective":"trace_vals"}},{"text":" · 手持槽 ","color":"gray"},{"score":{"name":"#slot","objective":"trace_vals"}}]
+# 上下文自检：这三项是「受害者自己的」，不该是全局共享的
+tellraw @s [{"text":"上下文 原因码 ","color":"gray"},{"score":{"name":"@s","objective":"trace_cause"}},{"text":" · 类别码 ","color":"gray"},{"score":{"name":"@s","objective":"trace_kind"}},{"text":" · 穿透 ","color":"gray"},{"score":{"name":"@s","objective":"trace_byp"}}]

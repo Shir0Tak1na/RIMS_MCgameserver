@@ -1,4 +1,4 @@
 data modify storage pubb:kf cause set value "撞墙"
-# 类别：给环境伤害分档（弹射物 / 爆炸 / 持续 …）
-data modify storage trace:data ctx.kind set value "摔落"
+scoreboard players set @s trace_cause 17
+scoreboard players set @s trace_kind 4
 advancement revoke @s only pubb:killfeed/dmg_fly_into_wall

@@ -1,4 +1,4 @@
 data modify storage pubb:kf cause set value "荆棘"
-# 类别：给环境伤害分档（弹射物 / 爆炸 / 持续 …）
-data modify storage trace:data ctx.kind set value "近战"
+scoreboard players set @s trace_cause 45
+scoreboard players set @s trace_kind 1
 advancement revoke @s only pubb:killfeed/dmg_thorns

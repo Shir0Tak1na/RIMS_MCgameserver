@@ -2,6 +2,9 @@
 scoreboard players reset @a trace_hp
 scoreboard players reset @a trace_ab
 scoreboard players reset @a trace_pend
+scoreboard players reset @a trace_cause
+scoreboard players reset @a trace_kind
+scoreboard players reset @a trace_byp
 scoreboard players reset @a trace_pendab
 scoreboard players reset @a trace_last
 scoreboard players reset @a trace_out

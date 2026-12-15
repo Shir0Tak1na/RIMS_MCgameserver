@@ -1,10 +1,11 @@
 # @s = 受害者：一次伤害事件 —— 归因 → 双向记账 → 双方明细 → 推演 → 提示
 # 刻度：#d_hp / #d_ab / #d_total 是 ×100（百分之一颗心）；展示用的 #dmg 是 ×1000
 function trace:zero
-# 抗性穿透标记：玩法在伤害瞬间置 #bypass（虚空 / 致命伤害），这里读一次就清，免得上一次的事件漏到这一次
-scoreboard players set #byp trace_vals 0
-scoreboard players operation #byp trace_vals = #bypass trace_vals
-scoreboard players set #bypass trace_vals 0
+# 类别 / 原因 / 抗性穿透：读「受害者自己」的分数（多人同 tick 也不会串位），再翻成文案
+scoreboard players operation #cin trace_vals = @s trace_cause
+scoreboard players operation #kin trace_vals = @s trace_kind
+scoreboard players operation #byp trace_vals = @s trace_byp
+function trace:cause_text
 scoreboard players operation #d_hp trace_vals = @s trace_pend
 scoreboard players operation #d_ab trace_vals = @s trace_pendab
 scoreboard players operation #d_total trace_vals = #d_hp trace_vals
@@ -42,7 +43,11 @@ execute if score #att trace_vals matches 1.. run function trace:calc
 # 虚空 / 致命伤害在原版属于 bypasses_resistance，不吃抗性，也就不给「原始」这个数
 scoreboard players set #envr trace_vals 0
 execute if score #att trace_vals matches 0 if score #reslv trace_vals matches 1.. unless score #byp trace_vals matches 1 run scoreboard players set #envr trace_vals 1
-execute if score #att trace_vals matches 0 run function trace:env_calc
+# 默认：没折算时的「本应」就等于实测（百分比 100.0%），死亡块会走不带括号的分支
+execute if score #att trace_vals matches 0 run scoreboard players operation #exp trace_vals = #dmg1k trace_vals
+execute if score #att trace_vals matches 0 run scoreboard players set #pct trace_vals 1000
+# 只有抗性真的生效才反推原始伤害；虚空 / 致命伤害不做（它们本来就不吃抗性）
+execute if score #envr trace_vals matches 1 run function trace:env_calc
 # 没有攻击者时护甲不参与结算，面板里的减伤率不能冒充「护甲挡掉的」
 execute unless score #att trace_vals matches 1.. run scoreboard players set #red trace_vals 0
 
