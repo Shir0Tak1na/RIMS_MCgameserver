@@ -1,6 +1,9 @@
-# 重铺棋盘：清空地板层 → 按回合算色块大小 → 重置索引与计数
-# 首局由 arena/build 调用，之后每回合由 round/next 调用
-execute in colorparty:arena run fill -30 200 -30 29 200 29 minecraft:air
+# 重铺棋盘：按回合算色块大小 → 重置索引与计数 → 逐块覆盖旧棋盘
+# 首局由 arena/build 调用（它已经清过整列），之后每回合由 round/next 调用。
+# 不能在这里 fill air：round/next 时存活玩家还站在 y=200 的旧色块上，而重铺要
+# 3~40 tick；清空后脚会跌破 #fall_min（第 3 回合起 10 tick=4.06 格，直接全员出局）。
+# 新棋盘恰好铺满 20×20 格（n=ceil(20/S)，边缘 w 收窄，Σw=20），逐块 fill replace
+# 覆盖旧块时脚下始终有实心方块，所以不需要先清空。
 scoreboard players set #ready cp_tmp 0
 scoreboard players set #ti cp_tmp 0
 scoreboard players set #c1 cp_count 0
