@@ -27,7 +27,7 @@ execute as @a[tag=br_blue,gamemode=adventure] run team join bridge_blue @s
 
 scoreboard players set #lock br_tmp 0
 scoreboard players set #overtime br_tmp 0
-scoreboard players set #countdown br_tmp 60
+execute unless score plan_phase rims_plan matches 1..5 run scoreboard players set #countdown br_tmp 60
 scoreboard players set #reset br_tmp 0
 scoreboard players set #over br_tmp 0
 scoreboard players set #ui br_tmp 0
@@ -40,5 +40,7 @@ gamerule keep_inventory true
 gamerule pvp true
 gamerule immediate_respawn true
 scoreboard players set state br_state 2
-title @a actionbar {"text":"3","color":"gold","bold":true,"extra":[{"text":" · ","color":"dark_gray"},{"text":"3 秒后开始","color":"gray"}]}
+execute unless score plan_phase rims_plan matches 1..5 run title @a actionbar {"text":"3","color":"gold","bold":true,"extra":[{"text":" · ","color":"dark_gray"},{"text":"3 秒后开始","color":"gray"}]}
 tellraw @a {"text":"[战桥] 对局即将开始，目标分 ","color":"gold","extra":[{"score":{"name":"target_goals","objective":"br_cfg"}},{"text":"。"}]}
+# 备场完成：通知计划管理器；大厅倒计时由它推进（bridge:game/countdown_tick 只做显示）
+execute if score plan_game rims_plan matches 2 run function rims:plan/ready

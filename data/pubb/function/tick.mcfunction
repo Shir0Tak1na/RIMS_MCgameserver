@@ -10,3 +10,4 @@ function pubb:final/skull_tick
 function pubb:stats/tick
 function pubb:tracker/tick
 function pubb:mushroom/tick
+function pubb:ext/tick

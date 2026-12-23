@@ -5,9 +5,10 @@ execute if score state cp_state matches 1 run execute store result bossbar color
 execute if score state cp_state matches 1 run execute store result bossbar colorparty:round value run scoreboard players get #ti cp_tmp
 execute if score state cp_state matches 1 run bossbar set colorparty:round name {"text":"生成场地  ","color":"aqua","extra":[{"score":{"name":"#ti","objective":"cp_tmp"}},{"text":" / 400"}]}
 
-execute if score state cp_state matches 2 run bossbar set colorparty:round max 60
+execute if score state cp_state matches 2 if score plan_phase rims_plan matches 1..5 run execute store result bossbar colorparty:round max run scoreboard players get plan_ticks rims_plan
+execute if score state cp_state matches 2 unless score plan_phase rims_plan matches 1..5 run bossbar set colorparty:round max 60
 execute if score state cp_state matches 2 run execute store result bossbar colorparty:round value run scoreboard players get #countdown cp_tmp
-execute if score state cp_state matches 2 run bossbar set colorparty:round name {"text":"准备入场","color":"aqua"}
+execute if score state cp_state matches 2 run bossbar set colorparty:round name {"text":"大厅等待 · 准备入场","color":"aqua"}
 
 execute if score state cp_state matches 3 run execute store result bossbar colorparty:round max run scoreboard players get #max cp_tmp
 execute if score state cp_state matches 3 run execute store result bossbar colorparty:round value run scoreboard players get timer cp_time

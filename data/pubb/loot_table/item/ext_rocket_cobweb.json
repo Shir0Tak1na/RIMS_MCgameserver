@@ -1,0 +1,111 @@
+{
+  "type": "minecraft:command",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:crossbow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "custom_data": {
+                  "custom_item": true,
+                  "id": "rims:rocket_cobweb",
+                  "state": 1
+                },
+                "minecraft:charged_projectiles": [
+                  {
+                    "id": "minecraft:firework_rocket",
+                    "count": 1,
+                    "components": {
+                      "minecraft:fireworks": {
+                        "explosions": [],
+                        "flight_duration": 1
+                      }
+                    }
+                  }
+                ],
+                "enchantment_glint_override": true,
+                "minecraft:item_name": {
+                  "text": "盘丝火箭筒 | Cobweb Launcher",
+                  "color": "#dddddd",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "盘丝火箭筒。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#dddddd"
+                  },
+                  {
+                    "text": "A cobweb launcher.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#dddddd"
+                  },
+                  {
+                    "text": "仅在命中方块时触发织网。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#dddddd"
+                  },
+                  {
+                    "text": "Spreads webs only when it strikes a block.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#dddddd"
+                  },
+                  {
+                    "text": "在半径 4 格的球形范围内，每个未受保护的格位有 30% 的概率变为蜘蛛网。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#dddddd"
+                  },
+                  {
+                    "text": "Within a spherical radius of 4 blocks, each unprotected block position has a 30% chance to become cobweb.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#dddddd"
+                  },
+                  {
+                    "text": "各格独立判定，受保护的容器与功能方块不受影响。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#dddddd"
+                  },
+                  {
+                    "text": "Each position rolls independently; protected containers and functional blocks are unaffected.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#dddddd"
+                  },
+                  {
+                    "text": "发射后消耗。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#dddddd"
+                  },
+                  {
+                    "text": "Consumed on firing.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#dddddd"
+                  }
+                ],
+                "minecraft:enchantments": {
+                  "minecraft:unbreaking": 1
+                },
+                "minecraft:unbreakable": {}
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

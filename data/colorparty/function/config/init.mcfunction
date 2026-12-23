@@ -27,3 +27,5 @@ execute unless score clump_start cp_cfg matches 1.. run scoreboard players set c
 scoreboard players set #gen_mode cp_tmp 0
 scoreboard players set #n_chunks cp_tmp 1
 scoreboard players set #area cp_tmp 1
+# 大厅等待（秒）：对齐 PUBB 的 /function pubb:start 开局——先在大厅等倒计时，结束后才入场
+execute unless score lobby_time cp_cfg matches 1.. run scoreboard players set lobby_time cp_cfg 60

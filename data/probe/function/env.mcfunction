@@ -22,3 +22,10 @@ execute in colorparty:arena unless block 0 -64 0 minecraft:bedrock run tellraw @
 execute in colorparty:arena if block 0 64 0 minecraft:water run tellraw @s [{"text":"[派对] 水面在 y64","color":"green"}]
 execute store result score #wb probe run execute in colorparty:arena run worldborder get
 tellraw @s [{"text":"[派对] 边界直径 ","color":"gray"},{"score":{"name":"#wb","objective":"probe"}}]
+
+# 天弃之子：纯虚空维度，场地占用中心 239×239 区域，世界边界半径 512
+execute store success score #swon_dim probe run execute in swon:arena run worldborder get
+execute if score #swon_dim probe matches 1 run tellraw @s [{"text":"[天弃之子] 维度在位（swon:arena）","color":"green"}]
+execute unless score #swon_dim probe matches 1 run tellraw @s [{"text":"[天弃之子] 维度未注册","color":"red"}]
+execute store result score #wb probe run execute in swon:arena run worldborder get
+tellraw @s [{"text":"[天弃之子] 边界直径 ","color":"gray"},{"score":{"name":"#wb","objective":"probe"}},{"text":"（目标 1024）","color":"gray"}]

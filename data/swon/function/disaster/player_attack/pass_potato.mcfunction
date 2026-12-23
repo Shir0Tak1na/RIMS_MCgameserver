@@ -1,0 +1,1 @@
+execute as @a if score @s trace_id = #att trace_vals if items entity @s weapon.mainhand minecraft:nether_star[minecraft:custom_data~{swon_hot_potato:1b}] run function swon:disaster/player_attack/transfer_potato

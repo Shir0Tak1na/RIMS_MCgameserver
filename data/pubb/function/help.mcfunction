@@ -12,4 +12,4 @@ tellraw @s {"text":"▸ [2] 安全区 / 缩圈   → /trigger rims_help set 2","
 tellraw @s {"text":"▸ [3] 空投 / 物资     → /trigger rims_help set 3","color":"yellow"}
 tellraw @s {"text":"▸ [4] 核心 / 调试     → /trigger rims_help set 4","color":"yellow"}
 tellraw @s {"text":"▸ [5] 伤害追溯       → /trigger rims_help set 5","color":"yellow"}
-tellraw @s {"text":"ver0.8.0  |  pubb · bridge · colorparty · rims · probe","color":"gray","italic":true}
+tellraw @s {"text":"ver0.9.1  |  pubb · bridge · colorparty · swon · rims · probe","color":"gray","italic":true}

@@ -23,3 +23,5 @@ scoreboard players set #lock br_tmp 0
 scoreboard players set #ui br_tmp 0
 title @a actionbar {"text":"GO!","color":"green","bold":true,"extra":[{"text":" · ","color":"dark_gray"},{"text":"冲进对方基地的 3x3 洞口得分","color":"gray"}]}
 function bridge:ui/update
+# cue 2：游戏开始
+function rims:music/bridge_start

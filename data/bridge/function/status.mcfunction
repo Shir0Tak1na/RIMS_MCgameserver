@@ -11,3 +11,4 @@ tellraw @s {"text":"目标分：","color":"gray","extra":[{"score":{"name":"targ
 tellraw @s {"text":"加时：","color":"gray","extra":[{"score":{"name":"#overtime","objective":"br_tmp"}},{"text":"    进球锁定：","color":"gray"},{"score":{"name":"#lock","objective":"br_tmp"}}]}
 tellraw @s {"text":"场地就绪：","color":"gray","extra":[{"score":{"name":"#ready","objective":"br_tmp"}},{"text":"    红队在线：","color":"gray"},{"score":{"name":"#r","objective":"br_tmp"}},{"text":"    蓝队在线：","color":"gray"},{"score":{"name":"#b","objective":"br_tmp"}}]}
 tellraw @s {"text":"分队：参赛门槛 ","color":"gray","extra":[{"score":{"name":"min_players","objective":"br_cfg"}},{"text":" 人    auto_balance ","color":"gray"},{"score":{"name":"auto_balance","objective":"br_cfg"}},{"text":"（1=拉平 / 0=允许人数不等）    late_join ","color":"gray"},{"score":{"name":"late_join","objective":"br_cfg"}},{"text":"（1=中途补队 / 0=观战）","color":"gray"}]}
+function rims:plan/status

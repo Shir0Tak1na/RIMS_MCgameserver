@@ -14,3 +14,5 @@ title @a title {"text":"DEATHMATCH","color":"red","bold":true}
 function pubb:border/bd5
 execute in pubb:arena run worldborder set 3 1200t
 schedule function pubb:zone/deathmatch/shrink 1t
+# cue 5：Deathmatch 开始
+function rims:music/pubg_deathmatch

@@ -1,0 +1,10 @@
+{
+  "criteria": {
+    "using": {
+      "trigger": "minecraft:using_item"
+    }
+  },
+  "rewards": {
+    "function": "swon:disaster/item_used"
+  }
+}

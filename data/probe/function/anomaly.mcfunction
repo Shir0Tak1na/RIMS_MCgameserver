@@ -21,5 +21,27 @@ execute if score state rims_game matches 1..7 if score state cp_state matches 1.
 execute if score state rims_game matches 1..7 if score state cp_state matches 1..5 run scoreboard players add #an probe 1
 execute if score state br_state matches 1..5 if score state cp_state matches 1..5 run tellraw @s [{"text":"[互斥] 战桥与色盲派对同时在运行","color":"red"}]
 execute if score state br_state matches 1..5 if score state cp_state matches 1..5 run scoreboard players add #an probe 1
+execute if score #state swon_state matches 1..4 if score state rims_game matches 1..7 run tellraw @s [{"text":"[互斥] 天弃之子与 PUBB 同时在运行","color":"red"}]
+execute if score #state swon_state matches 1..4 if score state rims_game matches 1..7 run scoreboard players add #an probe 1
+execute if score #state swon_state matches 1..4 if score state br_state matches 1..5 run tellraw @s [{"text":"[互斥] 天弃之子与战桥同时在运行","color":"red"}]
+execute if score #state swon_state matches 1..4 if score state br_state matches 1..5 run scoreboard players add #an probe 1
+execute if score #state swon_state matches 1..4 if score state cp_state matches 1..6 run tellraw @s [{"text":"[互斥] 天弃之子与色盲派对同时在运行","color":"red"}]
+execute if score #state swon_state matches 1..4 if score state cp_state matches 1..6 run scoreboard players add #an probe 1
+# 6 开场计划与玩法状态脱节：计划在跑，对应玩法却回到 0（回调丢了 / 被外部归零）
+execute if score plan_phase rims_plan matches 2..5 if score plan_game rims_plan matches 1 if score state rims_game matches 0 run tellraw @s [{"text":"[计划] PUBB 的开场计划在跑，但 state rims_game 已经是 0","color":"red"}]
+execute if score plan_phase rims_plan matches 2..5 if score plan_game rims_plan matches 1 if score state rims_game matches 0 run scoreboard players add #an probe 1
+execute if score plan_phase rims_plan matches 2..5 if score plan_game rims_plan matches 2 if score state br_state matches 0 run tellraw @s [{"text":"[计划] 战桥的开场计划在跑，但 state br_state 已经是 0","color":"red"}]
+execute if score plan_phase rims_plan matches 2..5 if score plan_game rims_plan matches 2 if score state br_state matches 0 run scoreboard players add #an probe 1
+execute if score plan_phase rims_plan matches 2..5 if score plan_game rims_plan matches 3 if score state cp_state matches 0 run tellraw @s [{"text":"[计划] 色盲派对的开场计划在跑，但 state cp_state 已经是 0","color":"red"}]
+execute if score plan_phase rims_plan matches 2..5 if score plan_game rims_plan matches 3 if score state cp_state matches 0 run scoreboard players add #an probe 1
+# 7 备场偏慢：计划进了备场但 90 秒还没拿到场地就绪（120 秒会自动取消，先看 diag / 模板）
+execute if score plan_phase rims_plan matches 2 if score plan_age rims_plan matches 1800.. run tellraw @s [{"text":"[计划] 备场超过 90 秒仍未就绪：看 /function probe:plan 与对应玩法的 diag（120 秒会自动取消）","color":"red"}]
+execute if score plan_phase rims_plan matches 2 if score plan_age rims_plan matches 1800.. run scoreboard players add #an probe 1
+# 7b 建图失败后停在大厅：这是刻意不强推，但槽位会一直被占，需要管理员处理
+execute if score plan_phase rims_plan matches 5 if score plan_hold_stop rims_plan matches 1 run tellraw @s [{"text":"[计划] 建图失败，计划停在等待阶段（不会强推）；确认后用该玩法的 stop 归位","color":"red"}]
+execute if score plan_phase rims_plan matches 5 if score plan_hold_stop rims_plan matches 1 run scoreboard players add #an probe 1
+# 8 等场地过久：倒计时已归零 60 秒还没等到
+execute if score plan_phase rims_plan matches 5 if score plan_hold rims_plan matches 1200.. run tellraw @s [{"text":"[计划] 倒计时归零后已等场地 60 秒，建图可能失败（PUBB 看 #map_failed）","color":"red"}]
+execute if score plan_phase rims_plan matches 5 if score plan_hold rims_plan matches 1200.. run scoreboard players add #an probe 1
 tellraw @s [{"text":"异常项合计 ","color":"gray"},{"score":{"name":"#an","objective":"probe"}}]
 execute if score #an probe matches 0 run tellraw @s [{"text":"未发现已知异常。","color":"green"}]

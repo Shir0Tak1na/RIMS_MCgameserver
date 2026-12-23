@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:chorus_fruit",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "丰食·紫颂果 | Hearty Chorus Fruit",
+                  "color": "#ff8a5c",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后额外恢复饥饿值与饱和度。",
+                    "color": "#ff8a5c",
+                    "italic": false
+                  },
+                  {
+                    "text": "Restores additional hunger and saturation.",
+                    "color": "dark_gray",
+                    "italic": true
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "hearty"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

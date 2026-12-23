@@ -21,3 +21,5 @@ execute as @a[tag=skydiving] at @s run function pubb:drop/scatter
 execute in pubb:arena run effect give @a[tag=alive] minecraft:saturation 10 0 true
 title @a subtitle {"text":"空格开伞 / 右键烟花加速","color":"aqua"}
 title @a title {"text":"GO!","color":"green","bold":true}
+# cue 2：游戏开始（起跳这一 tick 才换维度，延迟 4t 播，避开客户端换维度清音）
+function rims:music/pubg_start

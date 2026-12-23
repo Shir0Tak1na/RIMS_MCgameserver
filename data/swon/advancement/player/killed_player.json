@@ -1,0 +1,22 @@
+{
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "entity_type": "minecraft:player",
+            "nbt": {
+              "Tags": ["swon_alive"]
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "swon:player/killed_player"
+  }
+}

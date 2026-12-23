@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:dried_kelp",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "奇食·干海带 | Odd Dried Kelp",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后随机获得一种状态效果。",
+                    "color": "#b48cff",
+                    "italic": false
+                  },
+                  {
+                    "text": "Grants a random status effect.",
+                    "color": "dark_gray",
+                    "italic": true
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "mystic"
+                },
+                "minecraft:enchantments": {
+                  "minecraft:fire_aspect": 1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

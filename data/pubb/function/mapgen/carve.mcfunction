@@ -1,4 +1,4 @@
-# 挖掉 endfield 那一格的地下（y 65 ~ 100），坐标钳制在场地内
+# 挖掉 endfield 那一格的地下（y 65..97，endfield 底面 98 与水面 64 都不动），坐标钳制在场地内
 execute in pubb:arena run forceload add -120 -120 119 119
 scoreboard players set #pits mapgen 0
 execute in pubb:arena run execute as @e[type=armor_stand,tag=endfield_pit] run scoreboard players add #pits mapgen 1

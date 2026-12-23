@@ -1,6 +1,319 @@
 # 变更记录
 
-## 未发布 — 2026-12-16 · 修：色盲派对重铺棋盘的间隙会让存活玩家掉下去
+## 0.9.1 — 2026-12-23 · PUBB 修复、异色食物直取与扩展物品
+
+> 版本串已同步：`pack.mcmeta`、`rims:load` 聊天栏、`pubb:help`、`trace:probe` 均为 **0.9.1**。本版把 0.9.0 之后积累的 2026-12-18／12-19／12-23 各批改动一并定版归档；2026-12-24 用户确认当时全部测试通过，随后复核并补修外部 issue 的吸收伤害追溯。各行证据见 [回归测试清单](回归测试清单.md)、[实现与验收记录](PUBB扩展物品_实现与验收.md) 与 [外部 issue 复核](外部issue复核_2026-12-24.md)；用户确认是汇总，复核后补入的 trace 分支不在那次实机汇总内。
+
+### PUBB 五项修复
+
+- **投掷方向（可投掷火焰弹、无限风弹）**：`rims:util/get_direction_vector` 改为在眼睛处取起点和前视 1 格的终点 marker 坐标差，不再用脚底玩家 `Pos` 与 marker 做差；旧 `/2.mcfunction` helper 删除。潜行姿势下初速方向与视线一致。
+- **仅剩 1 人的胜利结算**：`pubb:game/check` 的存活 1 人分支不再要求 `#match_live==1` 或 `timer>=200`；`state` 4 起（包括 prepare、restricting area）即可进入 `game/win`。state 3 的空投尚未开赛不触发，原多人门槛及 0 人平局分支保留。
+- **无限船不消失**：无限恢复不再让所有物品共用 `inf_last`。`pubb:infinite/tick` 改按已注册的独立状态 `inf_bucket`、`inf_milk`、`inf_wind`、`inf_boat`、`inf_block`、`inf_ladder`、`inf_web` 各自运行，避免船的恢复窗口被随后使用的其他无限物品覆盖。
+- **【无限】副手防吞多给 1 个**：`pubb:infinite/tick` 先判定原先副手是否有物并只在该情况下 `give`，之后才对原副手空的情况 `restore_off`；主手空时优先补主手并跳过副手分支。修复副手吃完后旧顺序把主手也给成物品、实际多出 1 个的问题。
+- **迅食·金苹果的药水效果**：`pubb:loot_table/medium/p6.json` 与 `rich/p6.json` 的迅食金苹果覆盖 `minecraft:consumable` 时补回 `on_consume_effects.apply_effects`：生命恢复 100 tick、II 级，伤害吸收 2400 tick、I 级，不再只吃食物而丢失原版金苹果效果。
+
+### 异色食物直接获取
+
+- 为 21 种基础食物 × 迅食／丰食／奇食三态共 **63 种**异色食物补齐独立 `pubb:loot_table/food/<slug>.json` 与 `pubb:give/food/<slug>.mcfunction`；slug 使用 `quick_`、`hearty_`、`odd_` 前缀。每条 function 直接 `loot give` 对应表。
+- 新表沿用原对应食物的基础物品及完整组件（迅食金苹果的药水效果、形态附魔等保留），但移除原随机堆叠数，**每次直接给 1 件**。
+- 新增 `/function pubb:give/food_list` 可点击菜单：每种一行九个、共七行；`/function pubb:give/list` 只追加「异色食物 · 迅食/丰食/奇食」入口。获取方式为“给成品”而不是再从随机池抽取。
+
+### PUBB 扩展物品系统（已落盘）
+
+- 新增 **7 种火箭筒、4 种陷阱、6 件背包干扰工具**，由 `/function pubb:give/ext_menu` 获取；也挂了 `pubb:load` → `pubb:ext/load` 和 `pubb:tick` → `pubb:ext/tick`。设计依据是已确认的 [PUBB 扩展物品设计案 v0.1](PUBB扩展物品_设计案.md)；落盘值、验证与仍待拍板边界以 [实现与验收记录](PUBB扩展物品_实现与验收.md) 为准。
+- 七火箭从铁拳同款装填态弩起步，共用自定义 `item_display` 视觉弹头、逐 tick 子步碰撞和 owner 排除，不是原版火球／雪球／末影珍珠实体。最终每 tick 速度：EMT 0.75、震爆 0.85、净化／盘丝／冲击／集束 1.00、传送 3.0 格，统一存活 600 tick（30 秒）。七种展示物分别是海晶砂粒、烈焰粉、下界之星、蜘蛛网、橙色染料、紫水晶碎片、雪球，尺寸 1.35、彩色 dust 轨迹每 tick 3 粒；净化早先的 `fire_charge` 过渡已由下界之星取代。
+- 四陷阱由丢出的自定义掉落物部署：地雷（红染料，末影水晶引爆）、陷坑（绿染料，7×6×7 清挖并铺滴水石锥）、迟滞陷阱（黑染料，黑暗／失明／挖掘疲劳／反胃 42 秒）、显形陷阱（白染料，只由隐身玩家触发，发光和缓慢 I 40 秒）；设置者按投出者 UUID 豁免，并只有设置者显示带正式陷阱名的 bossbar。
+- 六干扰工具走普通工具池：污染之剑、侵蚀、整理大师、除你武器（`minecraft:breeze_rod` 暂映射）、麒麟弓、腐化。污染之剑／侵蚀／整理大师／除你武器／腐化均为 `unbreakable:{}` 无限耐久；六件里仅麒麟弓保留原版 `max_damage=8` 并按使用消耗。除你武器只在有效命中玩家后清空攻击者主手，并清目标主副手一次。整理大师在背包与快捷栏共 36 格内随机做 12 次槽位交换，不丢、不复制、不改组件。侵蚀、腐化每次有效命中只随机处理 36 格（主背包 27＋快捷栏 9）中 1 个非空槽的 1 件，剩余堆叠及其组件保留。按实机反馈修正的 EMT 41 槽、36 格侵蚀／腐化与整理清理链路，以及真实 26.3 在线玩家回归，见验收记录的末节。
+- 战利品接入：普通工具池 `poor/medium/rich/p2.json` 中七火箭与原铁拳八等分原铁拳权重，四陷阱各为该档普通工具平均权重×25%，六干扰各×4%；空投 `care_package.json` 六干扰各权重 4（池总权 724）。具体权重大表与各档占比在实现记录中。17 件新物品已配正式中英双语名称／Lore。
+- 用户确认：2026-12-24 回复「全部测试通过」，确认当时 0.9.1 的 PUBB 修复、食物、火箭、陷阱、背包干扰与耐久等实机回归；该确认未逐项附日志／截图。部分半径、概率、自伤、卸载、视觉 ID 映射仍按记录为临时默认，用户全测通过不等于这些设计细节已被最终定案。
+
+### 文档
+
+- 新增 [PUBB 扩展物品设计案](PUBB扩展物品_设计案.md) 归档确认稿，原下载路径不再作为仓库入口；实现记录把落盘数据与尚未确认的边界分开。
+- 重整 [文档索引](README.md) 为现行参考／玩法资料／测试与发布／日期历史快照，并校正根 README 的版本、当前目录计数、四项玩法与 PUBB 物品获取入口。
+- [名称空间结构](名称空间结构.md) 更新 12-23 的真实计数、`swon`／`trace`／`rims`／`probe` 的当前定位和四玩法探针；明确 `opencase` 已是旧结构兼容快照（163 张，不再与 243 张的 `pubb` 镜像），新改动只写 `pubb`。
+- [回归测试清单](回归测试清单.md) 补本批 PUBB 五项、异色食物、扩展物品专项；2026-12-24 按用户汇总确认更新各行的证据列，并注明验收后的吸收-only 补修未计入该次实测。
+
+### 最终验证快照（2026-12-24）
+
+- **用户验收**：用户回复「全部测试通过」，确认当时 0.9.1 的实机回归；这是汇总确认，未附逐项截图或日志。验收前已做的静态检查、隔离 26.3 服务端动态冒烟与真实在线玩家背包回归保留在 [实现与验收记录](PUBB扩展物品_实现与验收.md)。
+- **最终静态校验**：`python tools/check_pack.py .` **通过**（exit 0）：函数 1805、被检查引用 6611、宏行 452、JSON 命令行 1036，未发现函数引用／宏规则／JSON 解析问题；仓库与 live 的 data 文件逐个 SHA-256 一致。
+- **外部 issue 复核**：v0.8.0 说明的 carve 右边界与 trace 吸收-only 漏结算都属实；前者本轮之前已在工作树等效修好，后者在 `trace:flush` 补了安全分支。另有 240 个位置边界与 4 组合调用次数的条件模拟，详见 [外部 issue 复核](外部issue复核_2026-12-24.md)。补入时用户的全测汇总已发生，因此它不冒充那次实机验收。
+- 精确文件、日志与验证边界见 [PUBB 扩展物品·实现与验收](PUBB扩展物品_实现与验收.md) 和 [外部 issue 复核](外部issue复核_2026-12-24.md)。
+
+### 2026-12-19 · 审计修复：SWON 灾害 / 开场计划器 / PUBB 死斗地板
+
+> 本批只做了静态校验，未启动游戏实跑。
+
+#### SWON：可配置化
+- 新增 `cfg_transition`（`swon_cfg`，默认 10，菜单 ±1，范围 1..120）：落地后的预备倒计时与阶段间转场都读它；初始/后续 `#timer`、worldborder 过渡时长、进度条上限和 UI 文案全部同步。老存档在 `swon:load` 自动补 10。
+- 修复「竞技条款概率」一直是摆设：`disaster/plan/competitive` 原来写死 `random 0..1` 五五开，现在按 `cfg_medium`（百分比 1..100）决定条款或附加刑（默认 50 与原行为一致；0=必出附加刑，100=必出条款）。`cfg_small`（标准条款）与街机三类概率本来就生效，未改。`cfg_extra` 从未被读取，已从 `cfg/dump` 摘要移除（旧值不再显示，免得误以为可调）。
+
+#### SWON：灾害条目修复（静态审计确认）
+- **灭绝**：`player/assign_id` 现在同时写 `@s swon_id`（此前只写 trace_id，`item_used/item_consumed/deferred_clear` 的 `scoreboard players get @s swon_id` 恒失败，`used_item.id` 缺参 → 记录/清物整条链不工作）。`used_on_block` 原本就不依赖 id。
+- **兴奋剂**：`effects/clause/stimulant/start` 开局清 `swon_hurt`，不再让本局早些时候受过伤的人一激活就永久吃迟缓 II。`swon_hurt` 仍是「本条款激活期间受过伤」的永久标记（设计如此）。
+- **迭代**：抽到已经 active 的重复主刑时，`activate/iteration_entry` 早退前先把 `current` 还原成 `iteration.parent`，不会再把重复主刑错追加进 active（原先会导致双份 tick/结束/HUD）。
+- **结束残留**：`add/blind`、`add/famine`、`add/frail`、`clause/tough` 的 `end` 分别 `effect clear` blindness/darkness、hunger、slowness、resistance（tick 每次给的是 2 秒效果，原先结束后还会残留约 2 秒）。
+- **手动计划**：`activate/prepare` 给缺省 `name_en` 补 id 兜底，手写 `manual.entries` 只填 id/cat/tier/expires 时标题宏不再缺参。
+- **UI**：「无灾害」行原先 set 完立刻 reset，永远看不到；删掉最后一条 reset。
+- 仍**未实现**（记录在案，未擅自改玩法）：猎杀者的「胜利目标改为击杀其他所有人」只做了剑/标签/自愈，胜负仍只走最后存活；设计案里的这一条需要独立设计后再造。
+
+#### 开场计划器（rims:plan）
+- **同 tick 多跑一阶段**：`plan/tick` 在 `tick_prepare` 把 phase 推到 3 后，同一函数的 `if plan_phase matches 3 → tick_countdown` 会立刻再执行，把刚设的 60 tick 多减 1（战桥/派对只有 59 tick；40/20 的「2/1」提示也被同一 tick 的两处调用各弹一遍）。现在 tick 开头快照 `#tick_phase rims_plan`，只按快照分派。
+- **swon:stop 取消备场**：`swon:start`（mode 2）在 admit 到 enter 之间 `#state` 还是 0，`swon:game/stop` 直接 return、只 `plan/release` 会留下建图 schedule / UI。现在若自己的 plan 在 phase 1..5 先走 `rims:plan/cancel`（abort → swon:lobby/cancel）再 return。
+- **色盲派对把创造当玩家**：`start_impl` 与 `game/prepare` 的 `gamemode=!spectator` 改成 survival / adventure 两条（对齐 PUBB / 战桥）；创造管理员不再被清包、切冒险、拉进场。
+- **regen_floor=0 的空棋盘**：`colorparty:stop_impl` 清掉 y200 棋盘却留着 `#ready cp_tmp 1`，下一局 `start_build` 会认出「现成场地」直接开局。现在 stop 同时把 `#ready` 置 0。
+- SWON 建图令牌：`arena/build` 写 `mg_gen_pending swon_map = mg_gen swon_map`，`arena/done` 先比令牌再宣布就绪；`arena/build` / `lobby/cancel` 补 `schedule clear swon:arena/build`，避免 finish 排的旧重建在取消后又跑一轮。
+- 另修两个会在下一局复现的旧账：`colorparty:stop_impl` 的 #ready（上条）、`swon:stop` 的途中取消（上条）。
+- **等场地 2 分钟兜底**：`tick_prepare` 的 2400t 超时在并行模式下走不到（倒计时先归零进阶段 5，SWON 的 hold_max=0 就永久卡住）。`tick_hold` 补同样的超时取消（`plan_hold_stop=1` 的建图失败仍按原约定停等管理员，不自动取消）。
+
+#### 四个玩法流程统一：给战桥 / 色盲派对补上 PUBB 同款大厅等待
+此前只有 PUBB 与 SWON 报名大厅有「大厅等待」，战桥 / 派对是建完场直接 3 秒倒数（`req_ticks=60`、`parallel=0`）。现在：
+- `bridge:start` / `colorparty:start` 改用各自的 `lobby_time` 配置（`br_cfg` / `cp_cfg`，默认 60 秒，= PUBB `cfg_lobby` 默认 60）：`req_ticks = lobby_time × 20`、`req_hold_max = 400`。
+- 受理钩子里把参赛者送回主世界等待区 `-361 92 -307`、清背包/鞘翅/末影箱/效果、切冒险（战桥 `bridge:plan/lobby|clear`；派对并入 `colorparty:game/prepare` 与 `player/join`）。派对倒计时开始不再把人先传送进棋盘，改由入场 `round/first → player/tp_random` 完成（`execute in colorparty:arena` 上下文照旧）。
+- 战桥新增 `bridge:plan/countdown_start`（场地就绪 + 大厅曲）与 `bridge:plan/hold`，派对新增 `colorparty:plan/hold`；`rims:plan/load` 的 hooks 表同步（countdown_start 不再 nop）。
+- `bridge:game/countdown_tick` / `colorparty:game/countdown_tick` 与派对 bossbar（`ui/update` 的 state 2 max 改读 `plan_ticks`）改为显示「大厅等待 · 剩余 N 秒」，60/40/20 tick 时 3/2/1。旧的无计划自走路径保留。
+- 仍保留的差异：战桥/派对 `req_parallel=0`（先备场就绪，再开始大厅倒计时），PUBB/SWON 是不依赖 `parallel=1` 的并行；本轮只补大厅等待，不把并行策略硬改。
+
+#### PUBB DEATHMATCH：岩浆上涌 → 地板掏空为空气（40t 一层）+ 虚空淘汰
+- 删除 `pubb:final/lava_start|lava_step|lava_fill`，新增 `air_start|air_step|air_fill`：仍从 y=65 起、圈心 X/Z ±1（3×3）逐层，但填充物换成 `minecraft:air`，间隔 60t → **40t（2 秒）**；范围、起点、y 上限 319 不变。`final/start` 改调 `air_start`；`game/stop`、`game/stop_zone` 的 schedule clear 同步改 `pubb:final/air_step`。
+- 新增 tick 检查（`pubb:game/check`，只在 state 7 DEATHMATCH 且 `tag=swon_alive`→PUBB 的 `tag=alive`）：每 tick 用 `Pos[1]*100` 写 `@s rims_py`（复用已有 objective；flow 后段马上会用正常整数 y 覆盖它，因此尸体箱/溯源不受影响），`≤ -6900`（= `min_y -64` 以下 5 层，y ≤ -69）立刻 `pubb:game/eliminate`——直接淘汰，不经过「时不我待」/尸体箱。
+
+#### 验证
+- `python tools/check_pack.py _rims_repo` 通过（函数引用 / 宏规则 / 内联 JSON；未覆盖运行时状态机与计分板语义）。
+- 本轮改动未在游戏内实跑；重点复核：SWON 转场配置、竞技概率边界 0/100、灭绝/兴奋剂/迭代、战桥/派对 60 秒大厅、死亡 PvP 终局空气层与虚空淘汰。`docs/回归测试清单.md` 已加条目。
+
+
+
+### 2026-12-19 · SWON 灾害条目完善（第二批）
+
+> 同上一批，未实跑。
+
+#### 实现有误 / 遗漏（已修）
+- **归因串位**：`tick_entry_go` 现在在每次事件 tick 前写 `swon:trace cause/env`（该事件自己的 `name lvl`）；`tick_entry` 在该 tick 后立刻对 `tag=trace_on` 执行 `trace:flush`，让 trace 用正确原因结算，不再等下一 tick 被后一个 add/clause 覆盖。同步直接伤害（酸雨/干旱/死星/周期伤害……）现在各自归到自己的灾名。
+- **洪/熔岩无视边界**：`disaster/bounds` 统一由 `#border_target` 算 [min,max]（D 奇数偶数都按中心 119.5：min=120−ceil(D/2), max=min+D−1；D=239→0..238，D=32→104..135）。`random_point`、`fissure_point`、死星 `scan_start`、飓风 `tick` 全部改用；洪水/熔岩四层 fill 改为按边界 `fill_*_area`（原写死 0..239 会把圈外继续灌/毁）。
+- **边界坐标差 1**：旧公式用 `#120` 当中心，D=239 得 1..239（漏 0、把 239 算进圈外）；现统一中心 119.5 / 上述 formula。`hurricane/start` 的 120,120 改 119.5,119.5。
+- **熔岩够不到地面**：默认 `#swon_lava_base` 65 → **85**（旧存盘 65/-64 在 load 自动迁移）；默认 60 秒阶段可从 85 到 116，约第 44 秒开始盖住 106/107 地面（65 起只到 95，整阶段无威胁）。仍每 2 秒 +1、阈值可改 `#swon_lava_base`。
+- **转场入夜写死 85/tick**：现在按 `17000 / (cfg_transition×20)` 均摊（day 1000 → midnight 18000），1..120 秒转场都正确；`phase/night_add` 为宏。
+- **冰雹没动**（复核后不是 bug）：`positioned over` 锚点上方 1 格，现有 fill 是在顶面铺冰再铺雪，符合「霜冻地面」；不是悬空高 1 格。
+- **狂欢节药水云**：`carnival/end` 只 kill `swon_carnival_drop`，但滞留药水落地生成的 `area_effect_cloud` 不继承抛射物 Tags，会残留约 600t 跨阶段；end 加 `execute in swon:arena run kill @e[type=minecraft:area_effect_cloud]`。
+- **死灵契约返场状态**：`player/revive_candidate` 清 `swon_hurt/swon_hit/swon_att/ab_cd`、去 `swon_hit_recv`，并立刻 `trace:flush`（否则死亡时设的 `swon_hurt=1` 会让同场兴奋剂只给缓慢、换心链接首击快照错）。
+- **荆棘小数**：`retaliate` 把 `hit_damage_cent×0.01` 直接存 double（同换心链接），修 4.05→4.50 的小数位×10 错误。
+- **烫手山芋持有者**：`tick` 每 tick 按真实背包重算 `swon_hot_carrier`（掉落/捡起/换手都会更新）；`end` 只炸 `swon_alive` 的持有者；`eliminate` 清持有者 tag（原先可被旁观者拿着 tag 在别处引爆）。
+- **联盟队伍**：`alliance` 先用 `alliance_find` 遍历 `swon_t1..swon_t#next` 找攻击者当前所在队，沿用原队 id（不再固定用攻击者 trace_id 导致 B 邀 C 时把 A 甩了、还绕过 2 人上限）；`alliance_join` 人数只数 `tag=swon_alive` 的队员；`eliminate` 立刻 `team leave @s`（死灵早退也先离队，返场需重新邀请；和平协议 tick 会把 alive 重新拉回）。
+- **终局选点仍用旧边界**：`final/wait_start` 收 7 时置 `#border_target=7`，`final/start` 收 3 时置 3（原停在 32，残留主刑在终局选错范围）。
+
+#### 用户 2026-12-19 的决定 / 第三批实现
+- **街机时长：保留现行实现**（主/附按 `cfg_x` 阶段到期；不改 999，不采用早期草案「整局持续」）。设计草案两行已同步修正。
+- **预知者：从竞技模式条款池移除**：`choose_clause` 抽到 `clause/seer` 时调 `choose_clause_retry`（删掉刚 append 的最后一条→重抽），标准模式保留。
+- **猎杀者：猎人死即结束，不转移**：`game/check_alive` 在 `active` 含 `add/hunter` 且没有 `tag=swon_hunter,tag=swon_alive` 时调新 `game/hunter_end`（标题「猎杀者已陨落」+ 存活时间 + `disaster/cleanup_all` + `game/finish`），优先于普通最后存活判胜；单人局仍走 solo。
+- **气压紊乱**：只有当前**没有** `levitation` 效果的存活玩家才会被本次抽中的漂浮生效（`unless data entity @s active_effects[{id:...}]`），避免每秒重 roll 一直续时长；II/III 的 72%/93% 漂浮率回落到间歇。
+- **尸潮/死灵节刷怪**：不再 `at 随机玩家 positioned ~5 ~15 ~5`（可能出圈/埋进实心）；改 `disaster/random_point`（收边界）→ `positioned x 319 z positioned over motion_blocking_no_leaves` 在地表召唤 `spawn_at`。`spawn_one/two/three` 重写。
+- **干旱免疫覆盖“任意药水”**：`used_potion` advancement 新增 `using_item`（开始饮用 potion 即触发，不必等喝完）与 `item_used_on_block` 的 `location.all_of → match_tool` 条件（喷溅/滞留药水对块使用时触发）。**仍未覆盖**朝空气投掷的喷溅/滞留药水（原版没有合适的无副作用触发器；`effects_changed` 会被其他灾害效果干扰，未用）。
+
+#### 仍未做 / 边界
+- 同 tick 多事件或药水效果等异步伤害的完全 per-hit 归因：第一批已让同步伤害正确，异步（凋零/中毒等）仍会落到该 tick 最后活动事件的 cause。
+- 换心链接同 tick 先治疗后受伤时 trace_hp 快照仍少算（trace 每 tick 才 flush — 事件内已 flush 后更少，但未单独做）。
+- 其余按设计草案已知近似（地震随机破坏未逐一实现、灾名/预告等）未动。
+
+#### 验证（第二批）
+- `python tools/check_pack.py _rims_repo` → OK（1438 函数 / 1938 引用 / 1006 JSON 行）。
+- 实机两次 reload 都报 `Failed to load function pubb:game/check`（13:47 在 `rims_void_y`，14:09 在 `rims_py`）：**根因不是 objective 创建顺序**，而是那条 `execute store result score @s <objective> …` 多写了一个 `rims_game` 参数（正确的是 `store result score @s rims_py run data get entity @s Pos[1] 100`）。已去掉多余参数并保留复用 `rims_py`（flow 后段马上覆盖，尸体箱不受影响）；等下一次 reload 验证。
+
+### 2026-12-18 · 通用开场计划管理器（`rims:plan`）
+
+> 回归清单新增 P1–P12。
+
+#### 为什么
+
+四个玩法的开场各写一套：互斥 12 条重复守卫、四套「等建图 + 倒计时 + 入场」。这次把开场收成一个计划管理器：一次只跑一份计划，阶段固定为「受理 → 备场 → 倒计时 → 入场」。
+
+#### 新增 `rims:plan`
+
+- `load`（计分板 + 钩子表）/ `open`（唯一入口，读 `req_*`）/ `taken`（互斥一张表）/ `tick` 及阶段函数（`tick_prepare`、`begin_countdown`、`tick_countdown`、`tick_hold`、`force_enter`、`enter`、`cancel`、`free`、`release`、`ready`）/ `status`。
+- 钩子只回答「这一段做什么」：`admit` / `build` / `countdown_start` / `countdown_tick` / `hold` / `enter` / `abort`，由 `rims:plan/_hook` → `_call`（`$function $(f)`）分派；钩子必须是普通函数。
+- 备场门禁：玩法在场地真正可用处调 `rims:plan/ready`；`parallel=1` 边建边倒数，`parallel=0` 建好再倒数；`req_hold_max` 控制强推，建图失败置 `plan_hold_stop` 后永不强推。
+
+#### 四个玩法接入
+
+- **PUBB**：`pubb:start`（大厅）与 `pubb:game/run`（直开）都只写 `req_*` 调 `rims:plan/open`；旧 `game/lobby_tick`、`game/lobby_launch` 删除；`mapgen/done` 改为调 `ready`；`flow` 的开场保险要求 `plan_phase=0`，不再抢跑；大厅 20 秒强推 / 建图失败不强推的语义保持不变。
+- **战桥**：`start` → 计划；`start_impl` 变成受理钩子（守卫交给 `taken`）；`start_build` 建完调 `ready`；`countdown_tick` 读 `plan_timer` 只做显示，没有计划时保留自走兼容。
+- **色盲派对**：同上；`gen_done` / `start_build` 调 `ready`；入场钩子 `colorparty:plan/enter` 显式 `execute in colorparty:arena` —— `round/first` 里的 `tp` 用当前执行维度坐标，在主世界直接调会把人 tp 到主世界。
+- **天弃之子**：`lobby` / `start` → 计划；报名大厅与立即发车分成 `admit_lobby` / `admit_start`；`lobby/tick` 改读 `plan_timer`；`lobby/finish` 变成入场钩子；`arena/done` 调 `ready`；`game/tick` 不再自己跑报名时钟。
+
+#### 其它
+
+- `rims:load` 增加 `rims:plan/load`；`rims:tick` 在各玩法 tick 之后跑 `rims:plan/tick`。
+- 四个 `stop` 入口统一调 `rims:plan/release`；`pubb:game/force_start` 先释放槽位。
+- 新增 `probe:plan`；`probe:all` / `probe:help` 接入；`probe:anomaly` 增加「计划与玩法脱节 / 备场超 2 分钟 / 等场地超 60 秒」；四个 `status` 末尾都带计划面板。
+- 新增 `tools/check_pack.py`：函数引用（含 `schedule clear`）、宏规则、tellraw/title/bossbar JSON、钩子表完整性一次查完（本轮结果 `OK`）。
+- 独立审查落到代码里的修正：备场 2 分钟兜底自动取消；`enter` / `tick_countdown` 在「钩子反悔」后不再把计划复活或把结果覆盖成「已入场」；钩子缺键默认走 `nop`；`/reload` 清零 `plan_game/mode/…`；拒绝文案去掉 `<玩法>` 占位符；SWON 无人报名只播一次；派对「3」补回 bold；`probe:anomaly` 增加「备场 90 秒」与「建图失败停等」两项。
+- 文档：新增 [开场计划管理器](开场计划管理器.md)；更新名称空间结构 / 游戏流程与状态机 / README / 回归清单。
+
+#### 音乐播放（`rims:music`）
+
+- 新增 `rims:music`：`load` / `play`（宏）/ `stop` / `lobby` / `pubg_start` / `pubg_shrink` / `pubg_final` / `pubg_deathmatch` / `swon_start` / `swon_transition` / `bridge_start` / `status`。
+- 曲目全部来自资源包 `rims_basic_resource` 已注册的 `extrarims:music.aiobahn_81_*` 事件（velvet / grim / mad / last wake、welcome shot、vice、reckoning、omen、black mass）。
+- 触发：大厅等待（PUBB / SWON 报名）随机四选一；PUBB 游戏开始 / 缩圈开始 / 最终阶段 / Deathmatch；SWON 游戏开始 / 转场；战桥游戏开始。随机二选一在 `pubg_shrink` 与 `pubg_final`。
+- 停止：每首新曲先 `stop` 全量；入场、计划取消 / 释放、三玩法结束与中止都会停；`stopsound` 按 id 精确停，不动原版音乐。
+- 接线：`rims:load` 调 `rims:music/load`；`rims:plan/{enter,cancel,release}` 停乐；`probe:music` 接入探针索引。
+- 文档：[音乐播放](音乐播放.md)。
+
+#### 天弃之子：入场状态对齐 PUBB
+
+- `game/start` 补齐 PUBB 同款开局复位：清背包 / 装备 / 副手 / 末影箱 / 鞘翅、清场地掉落物、撤销旧物品 advancement；`keep_inventory true` 开局、`finish` 关掉；`immediate_respawn` 在 `swon:load` 统一打开。
+- `player/return_player` 回城时除生命上限 20 外，再复位饥饿 20 / 饱和 20 / 疲劳 0、着火、氧气、摔落距离。
+- 饥饿/饱和改为 20/20，并补 `foodTickTimer=0` 与 `saturation` 效果兜底（直接写 foodLevel 在 26.3 可能被饥饿同步盖掉）。
+- 直开（`swon:start`）与手动 `/execute in swon:arena` 进场没有大厅清包，现在由 `game/start` 统一兜底。
+
+#### 天弃之子：灭绝与换心链接
+
+- **灭绝**：物品 id 从 `equipment.mainhand.id` / `equipment.offhand.id` 改为 `SelectedItem.id` / `Inventory[{Slot:-106b}].id`（26.3 玩家 NBT 里验证过的路径；旧路径读不到 id 时会直接 return，表现为「用了东西但什么都没发生」）。
+- 新增 `item_used_on_block` advancement + `swon:disaster/item_used_on_block`，覆盖方块放置、桶、骨粉、打火石这类原先未覆盖的「对块使用」。
+- 修「还没用完就灭绝」：`using_item` 不再立刻 clear，只记录物品并起 60t 延迟计时；食物/药水由 `consume_item` 完成时提前清并取消计时，弓/弩/投掷物等由 `extinction/tick` 的延迟兜底。`swon_ext_use` 只在 0 时起步，避免用弓时每 tick 重置计时。
+- **换心链接**：`game/start` 在给参赛者重置状态后补一次 `trace:flush`，保证第一击的 `trace_hp` 快照存在（否则 `#link_amount` 为负被钳成 0，第一击不复制）；快照法仍算不出时用本 tick 的 `trace_pend` 兜底。
+
+#### 天弃之子：高水位场地清理
+
+- 洪水/岩浆能涨到 y=215 以上；`arena/clear` 的一根 16×16×255 柱子原本是一条 65,280 格的 fill，改为拆成 4 段（65–128 / 129–192 / 193–256 / 257–319，每段 16,384 格），避免单条过大时被 `max_block_modifications` 截断导致「清不掉高处的岩浆」。
+- `swon:arena/build` 增加对局中守卫：`#state=1..4` 时拒绝手动重建并提示先 `swon:stop`（否则灾害边涨边清，永远清不干净）。
+
+#### 天弃之子：场地还原与入场状态
+
+- **场地还原**：`game/finish` 现在先把所有人送出 `swon:arena`（含观众），再 `schedule swon:arena/build 1t` 立即重建场地，把洪水 / 熔岩 / 裂谷 / 地震痕迹和木桶清干净；`game/start` 先把 `#map_dirty` 置 1，中途崩溃也能在下一局触发重建。
+- 报名大厅的建图改为「脏 / 未就绪 / 版本不符才重建」，直接复用 finish 的重建结果，不再让玩家多等一次 20 秒。
+- **入场状态**：`game/start` 在登记参赛后补一次 `gamemode survival`，修掉 `enter_one` 落脚判定失败时玩家以冒险模式参赛、不能挖不能打的问题。
+- 建图失败不再把缺模块的图当就绪图：`arena/step` 只有 25 格全部成功才回填/完成，否则走 `arena/fail` 播报并保持未就绪。
+
+#### 天弃之子：洪水节奏与凋零
+
+- 洪水上升由每 2 / 1 / 0.5 秒一格改为 **每 10 / 7 / 5 秒一格**（I / II / III，200 / 140 / 100 tick），简报与实现状态同步。
+- 修「有凋零图标但掉不了血」：原写法每秒给 `wither 1`（1 秒），而凋零的伤害判定是「剩余时长 % 40 == 0」，1 秒永远跨不过 40t，效果到期就被刷新。改为每 2 秒给 `wither 3`（3 秒），剩余时长会经过 40t，正常每 2 秒掉 1 点。
+
+#### PUBB 缩圈音乐
+
+- cue 3 从「只在第一次缩圈（shrink0）」改为「每个缩圈开始都放」：`shrink0`/`shrink1`/`shrink2`/`shrink3` 各自触发一次，`vice` / `reckoning` 随机。
+- 每段缩圈跑完（`zone/phase0` 里 `phase0_time` 归零）调用 `rims:music/stop`，缩圈曲只覆盖本次缩圈；最后一次缩圈（39→7）属于最终阶段，仍由 cue 4 接手。
+
+#### 天弃之子转场音乐
+
+- SWON cue 3 由固定 `reckoning` 改为 `omen` / `vice` 每次随机一首。
+- 转场音乐限制在转场时间内：`swon:phase/active_start`（灾害阶段开始）与 `swon:final/wait_start`（最后一次转场结束）调用 `rims:music/stop`，不再让转场曲延续到灾害时段。
+
+#### 维度生物群系
+
+- 四个场地维度（`pubb:arena` / `bridge:arena` / `colorparty:arena` / `swon:arena`）的 flat 生成器 `settings.biome` 全部改为 `minecraft:meadow`（草甸）：原地形层不动，只统一群系（水色 / 环境音 / 生物生成 / 天气表现）。dimension 注册表在进存档时读取，需退出重进（或重启服务器）才生效；已生成区块保留旧群系，需要 `/fillbiome` 或重新生成。
+
+#### 未验证
+
+- 未在游戏内实跑（本机没有起服务端）：静态检查通过，实际入场、倒计时手感与强推时序仍需按回归清单 P1–P12 验。
+- 音乐未实机试听：9 个事件 id 与 ogg 文件已逐条核对（`sounds.json` 里 `volume` 均为 0.25），实际音量、切歌时机与「阶段结束即停」的手感需按回归清单 M1–M6 听一遍。
+- 换维度清音：入场 cue（PUBB/SWON/战桥）改为写 `pending.id` + `schedule 4t` 后播；PUBB 的 cue 2 从 `zone/start/begin` 挪到 `drop/launch`（地面撒点模式留在 begin），避免起跳换维度时把刚播的 welcome shot 清掉。
+- 声道来回：首版 `music` 完全没声（本机 `options.txt` 的 `soundCategory_music` 是 0.0）；临时改过 `ui`，按需求最终回到 `music`（`playsound ... music` / `stopsound @a music <id>`），使用前需把游戏「音乐」音量调高。文档里记了 `ui` / `master` 两个备用声道。
+
+## 0.9.0 — 2026-12-18 · 天弃之子（swon）上架 + 全局修复
+
+> 版本串已同步：`pack.mcmeta`、`rims:load` 聊天栏、`pubb:help`、`trace:probe` 均为 `0.9.0`。本轮内容：
+
+### 天弃之子：完整一局
+
+- **40 个灾害**（12 主刑 / 20 附加刑 / 8 条款）接入统一 start/tick/end；每个灾害带聊天简报、中英标题，主刑红 / 附加刑金 / 条款黄。
+- **流程**：报名大厅（PUBB 同款等待区：tp -361 92 -307、清背包与药水、切冒险）→ 跳伞入场 → 10 秒转场 / 60 秒灾害时段 → 3 分钟终局等待 → DEATHMATCH（60 秒收 3×3 + 终局空投）。
+- **场地图**：复用 PUBB 的 48×48 模块铺 5×5（0..239，中心 120），每局发车前重建；地面物资固定 20 个木桶。
+- **UI**：bossbar（阶段 / 剩余 / 存活）、侧栏（生效中的灾害）、聊天预告与简报、分类配色的大标题。
+- **结算**：冠军 / 平局 / 单人挑战结束 + 生存时间；回城清空全部局内标签、药水与分数。
+- **开局状态复位**：发车与死灵契约返场时按 PUBB 同款重置——**基础生命上限 50**、生命回满、吸收清零、饥饿 20 / 饱和 5 / 疲劳 0、着火与氧气、XP 归零、摔落距离清零、药水清空、重力与跳跃力度回默认（`swon:player/reset_state`）；回城时生命上限还原 20。
+
+### 全局修复
+
+- **伤害追溯**：钩子不再跨玩法继承；开赛清非参赛者残留编号；归因窗口只认场上活人；环境死亡的展示残值（附魔「锋利 V」）清零；PUBB 环境/自杀面板拆分。
+- **mapgen**：新增全局 `mg_dy` 与模块 `dy`；mangrove 两块按同一水准线统一 `y=79`。
+
+### 迭代过程记录（2026-12-17 ~ 12-18）
+
+### 2026-12-18 · 竞技规则、建图与灾害实装修复
+
+- **竞技模式**：第 1 阶段必抽主刑；主刑持续 `cfg_x` 个阶段，到期后才抽下一条，正常主刑不重叠。每阶段在附加刑与条款中严格二选一，两者仅持续当前阶段；迭代额外主刑随迭代结束。
+- **开场与大厅**：全员落地后进入 10 秒预备；报名 BossBar 改为单一刷新源并隐藏 PUBB 残留条。倒计时到 0 后不再减成 -1，地图完成后能正常自动发车。
+- **场地图**：25 列模块放置后新增地下回填，65–91 为深板岩、92–96 为石头、97–100 为泥土；`map_ready` 延后到回填完成，避免空心地下和提前发车。
+- **物资**：保持每局 20 个木桶，权重修正为 10:5:2；木桶改挂 PUBB 的 poor / medium / rich 完整根战利品表，不再只装填单个子池。
+- **主刑**：熔岩三级统一 2 秒上升，并区分空气/非空气转换；陨石雨与人造物狂欢节间隔翻倍为 2 / 1 / 0.5 秒；冰雹改为落地引爆；死星直接清除顶层方块，避免 `destroy` 产生海量物品；飓风按等级半径/速度吸入对象并独立计时 7 秒。
+- **周期伤害**：干旱、幽闭/社交恐惧、吊桥效应、无光地、黑暗恐惧、多动症、脆骨症统一为每 3 / 2 / 1 秒造成 1 点伤害。瘟疫不再每 tick 重置剧毒伤害周期。
+- **条款**：生命之水改为直接短效再生 + 1/2/3 tick 计时清除；灭绝补充消耗完成触发链和物品 ID 暂存。方块放置与瞬发右键物品仍未完整覆盖。
+- **验证**：相关函数引用、数值周期、JSON/宏规则及源码/live 哈希已做静态核验；实际回血、开箱、爆炸落点与组合灾害仍需按回归清单实机确认。
+
+---
+
+### 2026-12-18 · 天弃之子：入场改为跳伞 + 大厅等待流程
+
+- **入场改为跳伞**：发车后每人随机落点、从该列地面 +40 格缓降（slow_falling 40 秒），落地不摔伤；不再投放额外物资箱（`game/skydive*`）。
+- **大厅等待（PUBB 同款）**：`join` 直接把报名者送到等待区 -361 92 -307；`lobby` 开局把报名者拉回等待区、清背包与药水、切冒险（`lobby/gather`、`lobby/clear_one`）。
+- **基础物资固定 20 个**木桶（无发光），由 `arena/done` 每局重建后撒一次。
+
+---
+
+### 2026-12-17 · 伤害追溯串台（天弃之子 + 战桥）
+
+`trace:data cfg` 是全服共享的一份配置，`trace:cfg` 只在 `/reload` 时清钩子；玩法开局只改 `cfg.cause`、不清 `hook_*` 就会继承上一个玩法的钩子。
+
+
+- **天弃之子（钩子继承）**：`swon:trace_adapt/load` 只改 `cfg.cause`，没清 `cfg.hook_kill/hook_float/hook_weapon`。PUBB 开过一局后，swon 的淘汰公示实际跑的是 `pubb:trace_adapt/kill`（读 `alive rims_game`，所以出现「剩余 0 人」），飘字也指向 PUBB 的 text_display。现在开赛时三个钩子全部 remove。
+- **残留编号**：只给参赛者发 `trace_id`，没清非参赛者身上上一局的编号；一旦撞号，命中提示与记账会跑到观众头上。现在开赛 `scoreboard players reset @a[tag=!swon_alive] trace_id`。
+- **归因窗口**：`swon_hit_recv` 原来对所有挨打的人生效（含旁观者），攻击侧 `sort=nearest` 可能挑中在别处挨了环境伤的观众。现在窗口与受害者选择器都加 `tag=swon_alive`。
+
+---
+
+### 2026-12-17 · 天弃之子：Deathmatch 接入 + 场地中心微调
+
+- **中心 119 → 119.5**：地图是 5×5 个 48 格模块 = 0..239（240 格），中心应在 119.5。之前边界 239 居中 119 会盖成 -0.5..238.5，最外一列被切掉半格。现在边界、落点、复活点、飓风风眼、临时石台、探针全部改用 119.5；边界 239 居中 119.5 正好是 0..239。
+- **洪水 / 熔岩铺满 0..239**：原来四个象限停在 238，最后一列永远不淹。
+- **Deathmatch 接入**：`final/start` 起 60 秒收圈 + 终局空投（`final/{threat_start,threat_tick,drop,schedule_drop}`，TNT/凋灵头/龙息/伤害药水，间隔 8s→1s），`final/tick` 计时并在到点后 `final/zone_lock` 锁定 3×3；清场时 `schedule clear` 两条投放链并 `kill @e[tag=swon_final]`。
+
+---
+
+### 2026-12-17 · 天弃之子界面改版
+
+- **预告改聊天框**：`[预告] 洪水（Flood）· 等级 II`，不再占用 title。
+- **生效改大号 title/subtitle**：主刑红色、附加刑金色、条款黄色；多条按 40 tick 依次弹（`ui/title_pump` 队列），不再互相抢时间。
+- **去掉底部 actionbar**（`ui/actionbar*` 已删）。
+- **侧栏改为「正在生效的灾害」列表**：条目名=中文灾名、分数=等级，空列表显示「无灾害」；阶段/剩余/存活改由进度条标题承载。
+- 相关：`ui/{setup,tick,update,cleanup,title_*}`,`disaster/phase/forecast*`, `disaster/activate/current`。
+
+---
+
+### 2026-12-17 · 天弃之子：界面 / 阶段兜底 / 生存模式
+
+**症状**：进得去、打得起来，但没有 HUD、看不到灾害与阶段，进去还是冒险模式。
+
+**原因**：
+
+- `swon:disaster/phase/forecast_show` 用了 `title @a times 10 70 20` —— 26.3 不认 `times` 子命令，整条函数**加载失败**（23:15 / 23:16 两次 reload 报 `Can't parse function line 2`），预告一条都不弹。
+- 灾害时段只靠 `#timer` 单向倒计：一旦被别的写法覆盖或没到 0，阶段就永远不结算（23:16 那局只激活了第一阶段的 3 个事件，之后 213 秒再没有新灾害）。
+- `swon:join` 把玩家设成冒险模式，进场后没恢复生存，打不了人、挖不了方块（日志 23:18 玩家自己在 `/gamemode survival`）。
+- 全包没有任何 bossbar / 侧栏 / actionbar，玩家看不到阶段、剩余时间、当前灾害。
+
+**改法**：新增 `swon:ui/{setup,tick,update,actionbar,actionbar_show,cleanup}`（bossbar + 侧栏 + actionbar，写法对齐 bridge/colorparty）；`enter_one` 落地即切 `gamemode survival`；`forecast_show` 去掉 `times`；灾害播报改中文名+等级并在生效瞬间弹 title；`phase/active_tick` 增加 `#phase_tick` 兜底计时，`phase/end` 防重入，`phase/prepare` 抽空补一个主刑，`phase/start` 空计划给出提示；`probe:swon` 增加计划条数 / 活跃事件 / 阶段计时。
+
+**验证**：审计 0 JSON 错误、0 缺失函数引用；title/tellraw JSON 42 条全部可解析。
+
+---
+
+### 2026-12-17 · 天弃之子场地图/预告/物资 + mangrovert 接缝校准
+
+**mangrove 组高度重校**：先前按「地面众数」校准（lt 24 / rt 28）得到 `mangrovert` 降 4 到 70，实测整体比其它组矮 8～9 格。两块是**同一水准线截取**的（两半水面都在结构内 y=27），因此必须共用同一个 `y`：标准水面 106 → `y = 79`，即 `mangrovelt` / `mangrovert` 同为 79（陆地 107 / 水面 106），接缝与水面都齐平。`swon:arena/build` 的地图版本随之升到 3，`swon:start` 会自动重建。
+
+**天弃之子**：
+
+- 场地图改为复用 PUBB 的 48×48 岛屿模块：`swon:arena/build` 用 `pubb:mapgen/modules` 的同一批模板与 y 校准随机铺 5×5 = 25 格，覆盖 x/z 0..239；清场按 16×16 区块柱分 225 段，地基从 65 填 deepslate、顶部 4 层换泥土。每局报名时重建，建完释放 forceload。
+- 灾害预告改用 `title` / `subtitle`：标题是中文灾名，副标题是英文名 + 等级（`Tier I/II/III`），多条按 30 tick 依次弹出。注册表补 `main_en / add_en / clause_en`。
+- 物资：`arena/done` 在场地里随机撒 28 个木桶，用 `pubb:loot_table/{poor,medium,rich}`（10:5:2 权重）装填。
+- 伤害追溯：`trace_id` 改单趟发号（原先每人拿到同一个编号，追溯对象全串）；淘汰归因改读 `swon_att`（`trace_att` 在 `trace:hit` 里读完即清）；原因文案按「灾名 等级 / 玩家 / 环境」三档。
+
+**验证**：`pubb:mapgen/modules` 两块 y 分别为 74 / 70；swon 审计 0 JSON 错误、0 缺失函数引用；102 条 tellraw/title JSON 全部可解析。
+
+---
+
+### 2026-12-16 · 修：色盲派对重铺棋盘的间隙会让存活玩家掉下去
 
 **症状**：第一回合站对颜色活下来的人，到第二回合开始后会掉下去 / 被卡进新地板；第 3 回合起必定全员出局（判平局）。
 
@@ -446,7 +759,7 @@ scoreboard players operation #c1 cp_count += #area
 
 ---
 
-## 未发布 — 2026-12-13 · 可投掷火焰弹威力 4 → 3，并核对「同款方向问题」
+### 2026-12-13 · 可投掷火焰弹威力 4 → 3，并核对「同款方向问题」
 
 - `item/throwable_fire_charge/player/trigger/consumed`：`ExplosionPower` / `explosion_power` 由 **4 → 3**（原版火焰弹为 1）。
 - 同款问题核对（对照上一轮 RPG 的那几个坑）：
@@ -458,7 +771,7 @@ scoreboard players operation #c1 cp_count += #area
   低头对着脚边扔时 `^ ^ ^1` 可能落在实心方块里，会立刻引爆自伤。要改成「眼前出膛」，得把「算方向」和「定生成点」拆开（不能直接给调用加 `anchored eyes`，否则差值会多出 1.62，反而复现 RPG 的老 bug）。
 
 ---
-## 未发布 — 2026-12-13 · 修：铁拳火箭筒初始方向（视高假设 + var 板）
+### 2026-12-13 · 修：铁拳火箭筒初始方向（视高假设 + var 板）
 
 **查出来的问题**（`item/firework_crossbow/rpg_aim.mcfunction`）：
 
@@ -477,7 +790,7 @@ scoreboard players operation #c1 cp_count += #area
 所以这行现在是死代码 —— 既不参与方向也不参与初速。未擅自改成 `acceleration_power`（那会改变飞行加速度），需要的话另开一条。
 
 ---
-## 未发布 — 2026-12-13 · 战桥删掉风弹；全程抗性 III → I
+### 2026-12-13 · 战桥删掉风弹；全程抗性 III → I
 
 ### 风弹整套移除
 
@@ -498,434 +811,8 @@ scoreboard players operation #c1 cp_count += #area
 - `player/match_buffs`：`effect give @s minecraft:resistance infinite 2 true` → `… infinite 0 true`，即**抗性提升 I**（amplifier 从 0 起算）。
 - `player/respawn_done`：删掉 3 秒的 `resistance 3 1`（Resistance II）。理由：同一条效果只有一份，II 会把全程的 I 顶掉，3 秒到期后整条消失 —— 变成「复活后反而没有任何抗性」。出生保护只保留 3 秒**抗火**，actionbar 文案同步改成「3 秒抗火」。
 - 调用点仍是 `player/refresh`（开局 / 进球复位）与 `player/respawn_done`（复活），持续到比赛结束；`to_lobby` 的 `effect clear` 会摘掉。
-## 未发布 — 2026-12-13 · 战桥分队恢复「随机」
+### 2026-12-13 · 战桥分队恢复「随机」
 
 **问题**：上一轮把「随机 50/50 + balance」换成「补进人少的那队」时，遍历用的是 `@a` 的固定顺序，于是分队其实变成了确定的——两人开局永远「第一个进服的去红队」，看起来像随机坏了。
 
 - `game/split`：第 2 遍不再直接 `as @a[...] run split_one`，改为先给没队标的人打 `br_need`，再交给 `game/split_pick`。
-- `game/split_pick` **新增**：每轮 `as @a[tag=br_need,limit=1,sort=random] run bridge:game/split_one`，处理完递归下一轮，直到没人带 `br_need`（一次开局最多递归 64 层）。
-- `game/split_one`：只负责「把手上这个人补进人少的那队」并摘掉 `br_need`；人数均衡仍由 `#r/#b` 实时累加保证。
-- `stop_impl` 顺手清 `br_need`，防止上一局的临时标记残留。
-- 结果：**谁去哪队是随机的**，而「两边人数差 ≤ 1 / 永不 0:N」的性质不变（2 人随机 1v1、5 人随机 3v2）。
-
-## 未发布 — 2026-12-13 · 战桥：全程抗性提升 III（持续到比赛结束）
-
-- 新增 `bridge:player/match_buffs`：`effect give @s minecraft:resistance infinite 2 true`（III = amplifier 2，`infinite` = 持续到比赛结束）。
-- 挂载点：
-  - `player/refresh` 末尾 —— 入场（`to_red`/`to_blue`）、每次进球复位（`round/reset`）都会走到；
-  - `player/respawn_done` 末尾 —— 复活后再贴一次（死亡会清空药水效果；且排在 3 秒出生保护之后，不会被较弱的 Resistance II 盖掉）。
-- 结束即失效：`stop_impl` → `player/to_lobby` 里的 `effect clear @s` 会一并摘掉；中途被淘汰送大厅时同理。
-- 原有的 3 秒出生保护（Resistance II）保留但已被 III 覆盖，`respawn_done` 的动作栏文案未改。
-
----
-## 未发布 — 2026-12-13 · 战桥：队友之间关掉碰撞
-
-`bridge/function/game/start_build` 里两支队伍的 `collisionRule` 由 `pushOtherTeams` 改为 **`pushOwnTeam`**。
-
-- 26.3 的实际判定（反编译 `EntitySelector.pushableBy`，`Level.getPushableEntities` 用它筛可推挤对象）：
-  - `PUSH_OWN_TEAM` + `isAlliedTo` → 不推 → **同队之间可以穿身而过**；
-  - `PUSH_OTHER_TEAMS` + 非同队 → 不推 → 只跟队友互挤。
-  所以原来的 `pushOtherTeams` 恰好把队友留在碰撞里，这就是「队友互相顶」的根因。
-- 现在：队友之间不互推；**不同队之间照旧互挤**（保留卡位）。`gamerule pvp true`、`friendlyFire false` 不变。
-- 只动 `bridge_red` / `bridge_blue`，`rims` / `colorparty` 的队伍未改。
-
----
-## 未发布 — 2026-12-13 · 铁壁（Bulwark）抗击退抗性 → +100
-
-| 文件 | 位置 | 旧值 | 新值 |
-|---|---|---|---|
-| `artifact/showcase/bulwark.json` | `bulwark_kb`（`minecraft:knockback_resistance`） | 1 | **100** |
-| `pubb:legacy`（空投 care_package 用）里的同名铁壁 | `bulwark_kb` | 0.3 | **100** |
-
-- 两条都只改抗击退抗性，护甲/韧性/词条文本未动。
-- `minecraft:knockback_resistance` 原版上限 1.0（=100%），所以 100 在结算时仍夹到满抗性；`pubb:stats` 面板用 `attribute … get 100` 读数，会显示 **100**。
-
----
-## 未发布 — 2026-12-13 · Y 微调（volcano +2）
-
-| 模块 | 旧 y | 新 y | 说明 |
-|---|---|---|---|
-| `volcano` | 100 | **102** | 山脚层抬高 2 格 |
-
-- 权重未动，总权重仍 **2477**。
-
----
-## 未发布 — 2026-12-13 · Y 微调（mangrove 组 −5）
-
-| 模块 | 旧 y | 新 y | 说明 |
-|---|---|---|---|
-| `mangrovelt` / `mangrovert` | 79 | **74** | 整体偏高，整组降 5 格（两块统一，零公差可拼） |
-
-- 权重未动，总权重仍 **2477**；`y` 范围仍是 **68–104**。
-- 地基由 `mapgen/fill_module` 按 `base` 自动填到 `base-1`，降低 y 不会留空腔。
-
----
-## 未发布 — 2026-12-13 · 修：铁拳火箭筒开火会把另一只手的物品一起清掉
-
-**问题**：`item/firework_crossbow/rpg_fire_main` 与 `rpg_fire_off` 里各有两行 `item replace`（一行清主手、一行清副手），
-不管火箭筒拿在哪只手，**两只手都会被换成空气** —— 双持时另一只手的物品（包括神器）直接消失。
-
-**改法**：
-
-- `rpg_fire_main`：发射后只清 `weapon.mainhand`，并先 `if items` 确认主手仍是铁拳；
-- `rpg_fire_off`：发射后只清 `weapon.offhand`，同样先确认；
-- 另一只手的物品原样保留。双持两把铁拳时各自打一发、各消耗一支（与原设计一致）。
-
-调用方 `player/trigger/shot`、`game/flow` 本来就是主/副手两条独立分支，未改动。
-
----
-## 未发布 — 2026-12-13 · Y 微调（swamp 组 +1 / iceground +2）
-
-按实测接边效果调整两个模块的底面 `y`（`data/rims/function/mapgen/modules.mcfunction`）：
-
-| 模块 | 旧 y | 新 y | 说明 |
-|---|---|---|---|
-| `swampld` / `swamprd` / `swamplu` / `swampru` | 69 | **70** | 水面比邻居低 1 格，整组抬 1 格（组内仍统一，零公差可拼） |
-| `iceground` | 84 | **86** | 地面偏低，抬 2 格 |
-
-- 权重未动，总权重仍 **2477**；`y` 范围仍为 **68–104**。
-- 地基由 `mapgen/fill_module` 按 `base` 自动填到 `base-1`，抬 y 只是地基变高，不用补方块。
-- 室内固定点（`mapgen/indoor/*`）是相对模块原点写的，抬 y 不用重做。
-
----
-## 未发布 — 2026-12-13 · 战桥复位补清 y 98 以上的方块
-
-**问题**：`arena/restore` 只 `clone` 备份区（`y 64..98`），玩家在场地顶上（`y ≥ 99`）堆出来的方块既不在备份里、也不会被覆盖，于是每回合都留着。
-
-- `data/bridge/function/arena/restore.mcfunction`：`clone` 之后补 3 条 `fill … air`，清 `y 99..119`（每层 37×113 = 4181 格，7 层一条 = 29267 格，`fill` 上限 32768 格，拆成 99..105 / 106..112 / 113..119）。
-- 同文件清理盒从 `dy=38`（y 63..101）扩到 `dy=56`（y 63..119），顶上塔上的人、射上去的箭、掉落物一起收掉。
-- 备份区（`arena/snapshot`）不动，仍是 `64..98`；想清更高照注释每 7 层加一条即可。
-## 未发布 — 2026-12-13 · 补箭 / 补风弹改为「偏差阶梯，15 秒基准」
-
-**规则**：以目标数量为满档，`冷却 = base − (目标 − 现有) × step`，夹到 min。
-
-| 补给 | 目标 | 满额 | 每差 1 个 | 实际阶梯 |
-|---|---|---|---|---|
-| 箭 | `arrow_max` 3 | `arrow_base` 300t（15 秒） | `arrow_step` 40t（2 秒） | 3 支 15s / 2 支 13s / 1 支 11s / 0 支 9s |
-| 风弹 | `wind_max` 1 | `wind_base` 300t（15 秒） | `wind_step` 40t（2 秒） | 1 个 15s（不补） / 0 个 13s |
-
-- 新增 `bridge:kit/arrow_cd`、`bridge:kit/wind_cd` 两个只负责算冷却的小函数；`arrow_tick` / `wind_tick` 变成「数数量 → 变化就重算 → 倒数 → 零点补 1」。
-- **数量一变就重算**（`br_arrows_last` / `br_winds_last` 记上一次的数量）：射空后立刻按 9 秒倒数，而不是把满额那个 15 秒走完 —— 这是本次唯一的行为差异点。
-- 补给前的零点分支会先填一次冷却，背包满导致物品掉地上时不会每 tick 刷一支。
-- `kit/cap_arrows` 删除：超额箭不再「全清再发 3 支」，改为每 tick 收走 1 支直到 `arrow_max`，这样改 `arrow_max` 不用改文件。
-- 配置项：`arrow_base` 70→300、新增 `arrow_max`(3) / `wind_base`(300) / `wind_step`(40) / `wind_min`(20)；`wind_regen` 作废。
-
-## 未发布 — 2026-12-13 · 战桥抬头改 actionbar；RIMS 移植「创造 / 旁观 = 观众」
-
-### 战桥：所有 title 改走 actionbar
-
-- 14 个文件、20 处 `title … title` / `title … subtitle` 全部改成 `title … actionbar`：大标题与副标题合成一行（`主体 · 说明`，中间 ` · ` 用 dark_gray）。
-- 同一处原先是「先 subtitle 再 title」的两条，现在是一条；原先按队伍分发的三条（全场 / 红队 / 蓝队）仍是三条，靠后执行的覆盖前面的，语义不变。
-- 涉及：`game/{prepare,start_build,countdown_tick,go,draw,overtime,win_red,win_blue,countdown_tick}`、`round/{reset,score_red,score_blue}`、`player/{on_death,fall_out,respawn_done}`。
-
-### RIMS：创造 / 旁观按观众处理（照抄战桥的判定）
-
-| 文件 | 改动 |
-|---|---|
-| `zonez/zstart/begin` | 只把「冒险」转生存（`gamemode survival @a[gamemode=adventure]`），再 `tag @a remove alive` + `tag @a[gamemode=survival] add alive` 定参赛名单；清包 / 末影箱 / 成就 / 弹药 / 效果 / 经验 / 50 血 / 缩放到 `@a[tag=alive]`；地面撒点同；新增观众提示与「一个参赛者都没有」警告 |
-| `rims/game/lobby` | 清包拆成 `pubb:game/lobby_clear`，只对生存/冒险调用；`gamemode adventure @a` → `@a[gamemode=survival]` |
-| `rims/game/flow` | 中途加入改为 survival / adventure 两遍筛选 → `pubb:game/join_match`；建图期只把生存转冒险 |
-| `rims/game/join_match` | **新增**：`#match_players += 1` + 提示 + `tag @s add alive` |
-| `rims/game/lobby_clear` | **新增**：清一名玩家的背包 / 鞘翅 / 末影箱 / 药水 |
-| `rims/game/kit` | 只发给 `@a[tag=alive]` |
-| `rims/drop/launch` | 起飞前清包 / 发鞘翅 / 饱和全部只对 `tag=alive` |
-| `rims/drop/end` | 清饱和只对 `tag=alive` |
-
-效果：创造模式管理员不再被 `gamemode survival @a` 拽进对局、不再被清背包、不进空投、不计入胜负人数；中途切回生存会自动补登记。文档同步到 `docs/游戏流程与状态机.md` 的「关键守卫」。
-## 未发布 — 2026-12-13 · 战桥 kit 与复位状态调整
-
-| 项 | 旧 | 新 |
-|---|---|---|
-| 皮革甲 | 无色（原色棕） | 按队伍染色：红 `#FF2D00`（`dyed_color=16723200`）、蓝 `#00E5FF`（`dyed_color=58879`），头胸腿脚整套 |
-| 金苹果 | 8 | **1** |
-| 雪球 | 16（击退效果已被取消） | 改为 **4 个风弹**（`minecraft:wind_charge`） |
-| 面包 | 无 | **4** |
-| 木剑击退 | 击退 I | **击退 II**（`bridge:kit/sword` 的 `minecraft:knockback` 1 → 2） |
-| 弓 | 白板弓 | **冲击 I**（新增 `bridge:kit/bow` 战利品表，`minecraft:punch` 1，与木剑同一种 `set_enchantments` 写法） |
-| 补箭 | 固定 `arrow_regen` 70t（3.5 秒）补 1 支 | **阶梯式**：`arrow_base 100t`（5 秒）起步，背包里每多 1 支箭减 `arrow_step 20t`（1 秒），下限 `arrow_min 20t`；0/1/2/3 支分别 5/4/3/2 秒 |
-| 风弹 | 4 个，无恢复 | **1 个**，用掉后每 `wind_regen`（100t = 5 秒）自然回 1 个，上限 `wind_max`（默认 1） |
-| 复位状态 | 只重发 kit，血量 / 饱食度保留 | 新增 `player/refresh`：进球复位、开局出生、复活都清效果 + 补满血量与饱食度 |
-
-- `player/refresh.mcfunction` **新增**：`effect clear` + `instant_health`（振幅 4）+ `saturation`（振幅 19，等价 `eat(20, 1.0)`）；调用点 `round/reset`、`player/to_red|to_blue`、`player/respawn_done`。
-- `respawn_done` 里 refresh 放在出生保护之前，避免 `effect clear` 把刚给的 Resistance 清掉。
-- 风弹恢复 **新增** [kit/wind_tick](<data/bridge/function/kit/wind_tick.mcfunction>)：`clear … 0` 数数量，满额时计时停在 0；新增计分板 `br_wind`（计时）/ `br_winds`（数量），由 `game/play_tick` 每 tick 对 `br_alive` 调用。
-- 补箭重写 [kit/arrow_tick](<data/bridge/function/kit/arrow_tick.mcfunction>)：`br_arrow = arrow_base - br_arrows × arrow_step`，再夹到 `arrow_min`；`arrow_regen` 这一项作废（旧世界里的残留分数不读取）。
-- 出生 / 复活 / 发 kit 时 `br_arrow` 置 0，由下一 tick 按当时箭数定档；`kit/cap_arrows` 压回 3 支时同步写回 `br_arrows`，避免那一 tick 用旧箭数算冷却。
-- 染色组件写法：26.3 的 `minecraft:dyed_color` 走 `ExtraCodecs.RGB_COLOR_CODEC`（整数或 `#RRGGBB` 都吃），这里用整数避免引号转义。
-
-## 未发布 — 2026-12-13 · 修复：地面物资一个都不刷（撒点命令语法错）
-
-**现象**：上一版改完之后开局一个物资箱都没有，聊天栏也没有 `[dbg] 物资点位复核完成`。
-
-**定位**（从存档里的 `data/minecraft/scoreboard.dat` / `data/opencase/command_storage.dat` 反推，不靠猜）：
-
-- `#r2=13456`、`#lr=-47`、`#lz=-94`、`#la=11045`、`#lx=-167` 都在 → 随机撒点 + 圆内判定**是正常的**；
-- `loot.args={x:-167,z:-214}` 已写进 storage → 宏**确实被调用了**；
-- `#glow_on=1`、`#loot_indoor_n=61` → `spread` / `scan_start` / `place_all` 都跑到了；
-- 但地面点位 0 个（`#lscan_ok` 根本没建出来，0 分不入档）→ **`scatter_one` 里那条宏命令每次都失败**。
-
-根因：26.3 的 `execute positioned over <heightmap>` **不带坐标参数**（反编译 `ExecuteCommand.register` 可证：`over` 只有 `heightmap` 一个子参数，它的 redirect 修饰符读的是**当前执行位置的 x/z**）。
-我却写成了 `positioned over world_surface ~ ~ ~`，多出来的 `~ ~ ~` 让整条命令解析失败 → 一个标记都没召唤出来。
-
-**改法**（顺手把这套写法彻底换成包里已验证过的原语，不再依赖 heightmap）：
-
-- `loot/summon_point`：圆内判定后，先在圈心 `summon` 一个 `loot_new` 标记（旧写法），再把坐标写进 storage 调宏。
-- `loot/scatter_one`：`$tp @e[type=armor_stand,tag=loot_new,limit=1,sort=nearest] $(x) 320 $(z)`（与 `pubb:loot/snap_to_ground` 同一写法），然后调 `loot/sink`，最后把标记转正成 `loot_point`。
-- 新增 `loot/sink`：从 y=320 往下沉，**脚下不是空气就停** —— 水面、半砖、台阶、栅栏、花草、雪层、藤蔓、睡莲、树叶都算地表；400 层保护（与 `pubb:loot/carepackage/scan` 同一套递归写法）。
-- `loot/spread`：新增 `[dbg] 撒点完成：地面点位 N 个` 一行，N=0 就说明链路又断了，下次一眼能看出来。
-- `loot/spawn` / `loot/clear` / `loot/test_zone`：补 `kill @e[type=armor_stand,tag=loot_new]`，清掉残留的待落位标记。
-- `loot/spawn` / `loot/test_zone`：开撒前先 `scoreboard objectives add loot_scan`（`sink` 的深度分要用，`scan_start` 也会补一次）。
-
-**记一笔坑**：`execute positioned over` 的正确用法是 `execute positioned <x> <y> <z> positioned over <heightmap>`，Y 由高度图覆盖；
-后面不要再跟坐标，`align` 之类照常接在它后面。
-
----
-
-## 未发布 — 2026-12-13 · 战桥开局分队重写（人数不平均也能分队）
-
-**修的问题**：`bridge:start` 的分队步骤会被静默跳过 —— 两人开局可以两人进同一队、另一边 0 人，而且 `dc_grace` 也不判负，一局就这么空转。根因是 `#solo` 旗子：
-
-- `#solo` 只在 `start_impl` 里按 `#test` 赋值、在 `stop_impl` 里清零；`bridge:game/balance`（分队拉平）与 `game/check_players`（断线判负）都靠 `execute if score #solo br_tmp matches 1 run return 0` 整段跳过。
-- `#test` 持久化在计分板里，只要它停在 1（调试残留、`start/test` 中途退出、崩溃后重启），`#solo` 就变 1，**拉平与判负同时失效**且没有任何提示。
-- 现场证据：`logs/latest.log` 17:28:33 两人 `bridge:start` → 两人都拿到 `[蓝]` 前缀、红队 0 人，但 17:28:46 前后没有「蓝队获胜」播报（判负被一起跳过了）。
-
-**改法**：
-
-| 文件 | 改动 |
-|---|---|
-| `game/split` | **新增** 分队总入口：清观众陈旧队标 → 数已有队标 → 没队标的补进人少的那队 → 按 `auto_balance` 拉平 → 兜底保证两队都有人 |
-| `game/count_one` / `game/split_one` | **新增** 两遍走：先数完所有已有队标，再分配（结果与实体遍历顺序无关） |
-| `game/assign_red` / `game/assign_blue` | **新增** 加队标并同步 `#r` / `#b` |
-| `game/set_red` / `game/set_blue` | 同步维护 `#r` / `#b`，公告与后续补队判断用实时人数 |
-| `game/balance` | 守卫 `#solo matches 1` → `#n matches ..1`，不再依赖会卡住的旗子 |
-| `game/check_players` | 同上；`#n` 只在开局写，2 人局掉一个时 `#n` 仍是 2，宽限与判负照常工作 |
-| `start_impl` | 改用 `game/split`；人数门槛读 `min_players`；播报「分队完成：红 X 人 / 蓝 Y 人」；删掉 `#solo` |
-| `game/late_join`、`game/join_now`、`game/join_red_now`、`game/join_blue_now` | **新增** `late_join=1` 时中途加入自动补队（对局中立刻送到己方出生点并发 kit） |
-| `tick` | `late_join=1` 且状态 1..3 → 补队；其余情况仍进观战 |
-| `game/start_build` | 只把「生存 / 冒险」的人拉进赛场（这一 tick 切成创造/旁观的不传送、不发 kit）；进队播报 |
-| `join/auto` | 改为自动补进人少的那队；删除 `join/auto_red`、`join/auto_blue` |
-| `config/init` | 新增 `min_players`(2) / `auto_balance`(1) / `late_join`(0) |
-| `load`、`stop_impl` | `#test`、`#n`、`#r`、`#b`、`#diff`、`#side` 在 `/reload` 与 stop 时压回初值（自愈） |
-| `status`、`help` | 显示实时两队人数与三个新配置项；帮助里补分队规则 |
-
-**验证**：1~8 人 × 手动红/蓝/未分 × `auto_balance` 0/1 共 19,680 组穷举模拟 —— 无 0:N，`auto_balance=1` 时两队差恒 ≤ 1。详见 `docs/修复说明_战桥分队_2026-12-13.md`。
-
-## 未发布 — 2026-12-13 · 基础物资落点：水面 / 非完整方块 / 花草
-
-**问题**：地面物资（`opencase:loot/*`）用 `spreadplayers` 撒点。26.3 的 `spreadplayers` 会给每个落点跑 `Position.isSafe()`：
-脚下那格必须**不是流体**、且属于 `#minecraft:entities_can_teleport_to`（= `#minecraft:blocks_motion`）。
-于是水面、花草、雪层、藤蔓、睡莲这些位置会被反复重抽，物资永远刷不到上面 —— 水面点位 100% 丢失，花草点位同样被甩走。
-
-**做法**（不再依赖 `spreadplayers`）：
-
-- `loot/summon_point`：自己在 `[-116,116]²` 里掷 `dx/dz`，用 `dx²+dz² ≤ r²` 做圆内拒绝采样；抽到圆外不扣数量、下一 tick 重抽。
-- 新增 `loot/scatter_one`（宏）：`execute positioned $(x) 0 $(z) positioned over world_surface ~ ~ ~ align xyz run summon ...`，Y 直接取 `world_surface` 高度图（= 最高非空气方块的上方一格）。水面、半砖、台阶、栅栏、墙、雪层、藤蔓、睡莲、花草、树叶都算地表。
-- `loot/spread`：只负责收尾（清 schedule → `scan_start`），删掉 `spreadplayers`。
-- `loot/scan_step`（下沉找树冠/屋顶下的空腔）：支撑面从「必须是非可替换方块」放宽为「只要不是空气」——水面、雪层、半砖、台阶、栅栏、花草、冰面都能托住箱子；仍然排除树叶（下沉就是为了钻到树叶/屋顶**下面**）。箱子本体所在格与头顶格依旧禁止水/岩浆。
-- `loot/place` / `loot/fallback`：落位前先判 `#minecraft:replaceable`（并排除岩浆），点位那格被别的流程换成实心块就不再硬放，避免把墙/地板挖出一个箱子。
-- `loot/test_zone`：改成自选锚点（脚下，`align xyz` 之后再读 `Pos`，避免负数向零取整偏 1 格），半径 110，30 个点。
-- 删除 `loot/spread_at`（未被引用的 `spreadplayers` 宏，语义已失效）。
-  - `pubb:help/opencase` 文案改为「地图中心半径 116 格（水面/半砖/花草上也会刷）」。
-
-**没动的**：品质权重 6:3:1（`cfg_tier1/2`）、点位总数 `cfg_loot`、下沉比例/深度 `cfg_roof`/`cfg_roof_d`、室内固定点（`loot_indoor`，建图时埋好、不参与撒点）、发光/落地兜底链路、`loot/clear` 的清场口径。
-
-**撒点范围**仍以地图中心 `(-120,-120)`、半径 116 为锚（落点 x/z ∈ -236..-4），不跟随 `zsetup` 的随机圈心 —— 否则会撒到图外的野地上。
-
-改动前的快照：`.dsh_review/before_loot_surface/` 与 `.dsh_review/backup_before_loot_surface_*.tar.gz`。
-
----
-
-## 未发布 — 2026-12-13 · 全模块基准校准（标准地面 = 世界方块 Y 107）
-
-一次性把 31 个模块的 `y` 全部按同一口径重算，不再逐块微调。口径：
-
-- **陆地**：把「水平可站层最多的那一层」放到 **107**；
-- **水域**：把「开放水域最多的那一层」（顶层水方块）放到 **106**（标准 −1）；
-- **山脉**：把「山脚层」放到 **106**（标准 −1）；
-- **2×2 / 2×1 拼接组**（swamp / glacier / desert / mangrove）按四块（两半）合并统计取同一个 `y`，保证零公差可拼。
-
-| 模块 | 判定 | 基准层 | 新 y | 旧 y | 变化 |
-|---|---|---|---|---|---|
-| endfield | 陆地 | 9 | **98** | 98 | 0 |
-| volcano | 山脉 | 6（山脚） | **100** | 101 | −1 |
-| iceground | 陆地 | 20 | **87** | 83 | +4 |
-| pond | 陆地 | 6 | **101** | 102 | −1 |
-| mountain | 陆地（−1 已撤销） | 9 | **98** | 101 | −3 |
-| jungle | 陆地 | 5 | **102** | 100 | +2 |
-| snowdin | 陆地 | 4 | **103** | 102 | +1 |
-| kindom | 陆地 | 3 | **104** | 103 | +1 |
-| sand | 陆地 | 4 | **103** | 101 | +2 |
-| dragon | 陆地 | 6 | **101** | 102 | −1 |
-| ocean | 水域 | 23 | **83** | 82 | +1 |
-| cherry | 陆地 | 35 | **72** | 72 | 0 |
-| spruce | 陆地 | 21 | **86** | 85 | +1 |
-| white | 陆地 | 33 | **74** | 75 | −1 |
-| stoneshore1 | 山脉（石岸） | 9（肉眼） | **97** | 101 | −4 |
-| mushroom | 陆地 | 39 | **68** | 71 | −3 |
-| swamp ×4 | 水域 | 37 | **69** | 67 | +2 |
-| glacier ×4 | 陆地（冰面） | 24 | **83** | 82 | +1 |
-| mangrove ×2 | 陆地 | 28 | **79** | 79 | 0 |
-| desert ×4 | 陆地 | 39（合并） | **68** | 66 | +2 |
-| brich | 陆地 | 33 | **74** | 73 | +1 |
-
-- 权重全部未动，总权重仍 **2477**；y 范围 **68–104**，最低仍高于 `fill_module` 的地基下限 66。
-- `stoneshore1` 的海滩层 6 与崖顶层 18 并列，按用户肉眼校准取 **97**。
-- `mountain` 的山脉 −1 已按用户要求撤销：97 → **98**（改按陆地口径 107 − 9），其余模块不变。
-- 跑图后人工微调：`iceground` 87 → **84**（−3）、`mountain` 98 → **102**（+4）、`sand` 103 → **102**（−1）。
-- indoor 固定点位（8 个模块）与 endfield 的 `pit` 均按模块原点相对计算，改 `y` 不需要重做。
-
-## 未发布 — 2026-12-13 · glacier 系列 Y −2
-
-- `glacierld` / `glacierlu` / `glacierrd` / `glacierru`：84 → **82**（水面 109 → **107**，落进主带 105~108；冰/雪尖顶 131 → 129）。
-- 权重不变（各 31），总权重仍 **2477**。
-
-## 未发布 — 2026-12-13 · 第二轮 Y 微调（mangrove +2 / brich −2 / desert −1 / swamp −5 / spruce −2）
-
-以当前注册表为基准，只动 `y`，权重不变（总权重仍 **2477**）：
-
-- `mangrovelt` / `mangrovert`：77 → **79**（lt 地表 103~107、水面 106；rt 地表 107~110）
-- `brich`：75 → **73**（地表 108 → **106**，树冠 114）
-- `desertld` / `desertlu` / `desertrd` / `desertru`：67 → **66**（地表 108 / 107 / 105 / 106）
-- `swampld` / `swamprd` / `swamplu` / `swampru`：72 → **67**（水面 110 → **105**，从「比邻居高 2~5 格会溢水」变成与主带齐平）
-- `spruce`：87 → **85**（地表 108 → **106**）
-- ⚠ `desert` 的 66 是**底板下限**：`fill_module` 从 y65 填到 `base−1`，base=66 只剩一层；再减 1 会让填充高度变负，不要越线。
-
-## 未发布 — 2026-12-13 · 新增地图模块 brich（白桦林）
-
-- `mapgen/modules` 追加 `brich`（模板 `pubb:brich`，与结构块存名一致）：`y = 75`（常用模块 102 − 27），权重 `94`（一般档 125 × 75%，125 × 0.75 = 93.75 取整）。
-- 地表在自身 33 层 → 落图 **108**，树冠最高 116；林内小水塘水顶 75 + 27 = 102（低于地表，属封闭水塘，不外溢）。
-- 新增结构 `data/minecraft/structure/brich.nbt`（48 × 48 × 48，DataVersion 5023，白桦原木/树叶、野花、灌木、滴水石与苔石）。
-- 总权重 2383 → **2477**，brich 单格占比约 3.80%。
-
-## 未发布 — 2026-12-13 · 新增沙漠四分之一：desertld / desertlu / desertrd / desertru
-
-`desert` 按 2×2 连续切出四块，抽取时各自独立：
-
-- `desertld` / `desertlu` / `desertrd` / `desertru`（模板 `minecraft:<同名>`）：`y = 67`（常用模块 102 − 35，目前最低的一档），权重各 `88`（一般档 125 × 70%，125 × 0.7 = 87.5 取整）。
-- 地表在自身 37~44 层 → 落图后 104~111（ld 109 / lu 108 / rd 106 / ru 107），与主带 105~108 齐平；无水体。
-- 地基只剩 `y 65~66` 两层（`fill_module` 从 65 填到 `base−1`），再往下就是地图底板，不能再压更低。
-- 新增结构 `data/pubb/structure/{desertld,desertlu,desertrd,desertru}.nbt`（各 48 × 48 × 48，DataVersion 5023，沙/砂岩/仙人掌/枯灌木/干草；rd 带骨块，ru 带杜鹃与苔藓）。
-- 总权重 2031 → **2383**，四块合计约 14.77%（每块约 3.69%）。
-
-## 未发布 — 2026-12-13 · 新增红树林左右两半：mangrovelt / mangrovert
-
-`mangrove` 按 2×1 连续切出左右两半（lt 左、rt 右），抽取时各自独立：
-
-- `mangrovelt` / `mangrovert`（模板 `minecraft:<同名>`）：`y = 77`（常用模块 102 − 25），权重各 `31`（一般档 125 × 25%，125 × 0.25 = 31.25 取整）。
-- 落图后：lt 地表 101~105、水面顶层水方块 104；rt 地表 105~108、红树冠最高到 124；lt 有地表水与睡莲，rt 的水只在地下 86~87 层的空腔里。
-- 新增结构 `data/pubb/structure/{mangrovelt,mangrovert}.nbt`（各 48 × 48 × 48，DataVersion 5023，泥/红树根/红树原木与树叶/胎生苗 + 海草、藤蔓、滴水石）。
-- 总权重 1969 → **2031**，两半合计约 3.05%（每块约 1.53%）。
-
-## 未发布 — 2026-12-13 · 新增冰川四分之一：glacierld / glacierlu / glacierrd / glacierru
-
-`glacier` 与 swamp 同样按 2×2 连续切出（四块水顶都在自身 24 层，同基准、零公差可拼接）；抽取时四块各自独立：
-
-- `glacierld` / `glacierlu` / `glacierrd` / `glacierru`（模板 `minecraft:<同名>`）：`y = 84`（常用模块 102 − 18），权重各 `31`（一般档 125 × 25%，125 × 0.25 = 31.25 取整）。
-- 冰川水面：顶层水方块 84 + 24 = 108、水面 109，比相邻模块地面（105~108）高 0~4 格；冰/雪最高升到 84 + 47 = 131。
-- 新增结构 `data/pubb/structure/{glacierld,glacierlu,glacierrd,glacierru}.nbt`（各 48 × 48 × 48，DataVersion 5023，冰/浮冰/蓝冰/雪块 + 海水与气泡柱）。
-- 总权重 1845 → **1969**，四块合计约 6.30%（每块约 1.57%）。
-
-## 未发布 — 2026-12-13 · 新增沼泽四分之一：swampld / swamprd / swamplu / swampru
-
-`swamp` 是世界中 **2×2 连续切出的零公差四分之一**（四块水顶都在自身 37 层、地面 35~38 层，基准一致，相邻可直接拼接）；抽取时四块各自独立，不保证同时出现：
-
-- `swampld` / `swamprd` / `swamplu` / `swampru`（模板 `minecraft:<同名>`）：`y = 72`（常用模块 102 − 30），权重各 `75`（一般档 125 × 60%）。
-- 沼泽水很深：顶层水方块在自身 37 层 → 世界 109、水面 110，比相邻模块地面（105~108）**高 2~5 格**，接边会溢水；
-  若要水面与 ocean/stoneshore1 的 106~107 齐平，把 `y` 改成 `69` 即可。
-- 新增结构 `data/pubb/structure/{swampld,swamprd,swamplu,swampru}.nbt`（各 48 × 48 × 48，DataVersion 5023，含睡莲/海草/甘蔗/藤蔓/萤火虫灌木）。
-- 总权重 1545 → **1845**，四块合计约 16.26%（每块约 4.07%）。
-
-## 未发布 — 2026-12-13 · 新增地图模块 mushroom
-
-- `mapgen/modules` 追加 `mushroom`（模板 `pubb:mushroom`）：`y = 71`（常用模块 102 − 31；菌丝地表 71 + 39 = 110，地下水池在 71 + 17 = 88），
-  权重 `94`（一般档 125 × 75%，125 × 0.75 = 93.75 取整）。
-- 新增结构 `data/minecraft/structure/mushroom.nbt`（48 × 48 × 48，DataVersion 5023，菌丝与巨型蘑菇、洞穴空气、地下水池与一处岩浆）。
-- 总权重 1451 → **1545**，mushroom 单格占比约 6.08%。
-
-## 未发布 — 2026-12-13 · 新增地图模块 stoneshore1；dragon 权重下调
-
-- `mapgen/modules` 追加 `stoneshore1`（模板 `pubb:stoneshore1`）：`y = 101`（常用模块 102 − 1；海面顶层水方块 101 + 5 = 106、水面 107，岸石最高 101 + 47 = 148），
-  权重 `38`（一般档 125 × 30%，125 × 0.3 = 37.5 取整）。
-- 新增结构 `data/minecraft/structure/stoneshore1.nbt`（48 × 48 × 48，DataVersion 5023，石岸：石/安山岩/砂砾/黏土/沙 + 海水与气泡柱、橡木与雏菊）。
-- `dragon` 权重 50 → **25**（= `endfield` 的 50%）。
-- `cherry.nbt` 同步为用户 16:07 重存的版本（地表分布不变，`y` 仍为 72）。
-- 总权重 1438 → **1451**。
-
-## 未发布 — 2026-12-13 · 地图模块 Y 微调（spruce +6 / cherry −4 / ocean −2 / white −4）
-
-以当前注册表为基准，只动 `y`，权重不变：
-
-- `spruce`：81 → **87**（地表 102 → 108）
-- `cherry`：76 → **72**（地表 111 → 107）
-- `ocean`：84 → **82**（水面 108 → 106）
-- `white`：79 → **75**（地表 111 → 107）
-- 总权重仍为 1438。
-
-## 未发布 — 2026-12-13 · 新增地图模块 white
-
-- `mapgen/modules` 追加 `white`（模板 `pubb:white`）：`y = 75`（常用模块 102 − 27；地表 75 + 32 = 107、苍白橡树冠最高 75 + 45 = 120），
-  权重 `75`（一般档 125 × 60%）。
-- 新增结构 `data/minecraft/structure/white.nbt`（48 × 48 × 48，DataVersion 5023，苍白之园：苍白橡木、苍白苔藓、吱吱之心、眼球花，来自 `saves/Shrimp and Ryu/generated/minecraft/structure/white.nbt`）。
-- 总权重 1363 → 1438，white 单格占比约 5.2%；结构内没有箱柜，不需要 `indoor` 点位。
-
-## 未发布 — 2026-12-13 · 新增地图模块 spruce
-
-- `mapgen/modules` 追加 `spruce`（模板 `pubb:spruce`）：`y = 87`（常用模块 102 − 15；地表 87 + 21 = 108），权重 `125`（一般档，无折扣）。
-- 新增结构 `data/minecraft/structure/spruce.nbt`（48 × 48 × 48，DataVersion 5023，来自 `saves/Shrimp and Ryu/generated/minecraft/structure/spruce.nbt`）。
-- 总权重 1238 → 1363，spruce 单格占比约 9.17%；结构内没有箱柜，不需要 `indoor` 点位。
-
-## 未发布 — 2026-12-13 · 新增地图模块 cherry
-
-- `mapgen/modules` 追加 `cherry`（模板 `pubb:cherry`）：`y = 72`（常用模块 102 − 30；地表 72 + 35 = 107、树冠最高 72 + 45 = 117），
-  权重 `125`（一般档，无折扣）。
-- 新增结构 `data/minecraft/structure/cherry.nbt`（48 × 48 × 48，DataVersion 5023，来自 `saves/Shrimp and Ryu/generated/minecraft/structure/cherry.nbt`）。
-- 总权重 1113 → 1238，cherry 单格占比约 10.1%；结构内没有箱柜，不需要 `indoor` 点位。
-
-## 未发布 — 2026-12-13 · 新增地图模块 Ocean
-
-- `mapgen/modules` 追加 `ocean`（模板 `pubb:ocean`）：`y = 82`（常用模块 102 − 20；顶层水方块 82 + 23 = 105、水面 106，与相邻模块地面 105~108 齐平），
-  权重 `63`（一般档 125 的 50%，125 × 0.5 = 62.5 取整）。
-- 新增结构 `data/minecraft/structure/ocean.nbt`（48 × 48 × 48，来自 `saves/Shrimp and Ryu/generated/minecraft/structure/ocean.nbt`）。
-- 总权重 1050 → 1113，ocean 单格占比约 5.66%；不需要 `indoor` 点位（箱柜已烘进结构本体）。
-
-## 未发布 — 2026-12-13 · 战桥审计修复
-
-依据 `docs/审计报告_战桥_2026-12-13.md`（基线 `bd2fb22`，与线上副本 69 个文件哈希一致）。
-
-### 严重
-
-**单人开局守卫失效**：`bridge:start_impl` 用 `if score #test ... matches 0` 判断测试标记，但 `#test` 从未初始化，
-`matches 0` 对「没有分数」恒假，守卫从来没生效过（日志 2026-12-13 14:22:58：单人开局 → 10 秒后被 `dc_grace` 判负）。
-改为 `unless score #test ... matches 1`；`colorparty/start_impl` 同缺陷一并修。
-
-### 修复
-
- - `arena/restore`：清理盒 `x=-871,dx=39`（只到 -832）改为 `x=-870,dx=36`，盖满战场 -870..-834。
- - `player/fall_out`：补 `br_death = 0`（与 `on_death` 对齐），避免「落水 + deathCount 同 tick」后多进一次复活。
- - `game/reset_tick`：UI 节流改为「自增 → 判 ≥10 → 清零」，与 `play_tick` 一致，复位期不再每 tick 刷 bossbar。
- - `game/time_up`：加 `#overtime` 守卫（加时期间 `timer` 恒为 0，原来每 tick 空转）；判胜统一调 `game/win`，消掉重复的三分支。
- - `tick` / `start_impl`：创造模式视为观众 —— 不再被拉进观战，也不计入「至少 2 人」的参赛人数、不自动分队；两处都用 survival/adventure 两条替代重复的 `gamemode=` 参数。
- - `debug/build_now`：去掉多余的 `arena/restore`（每次多搬 14.6 万方块）；`debug/restore_now` 无备份时改播报「先跑 debug/build」，不再谎报已还原。
- - 进球/胜利音效：`playsound` 体积 1 → 4（半径 16 → 64 格），场地两端都能听到。
- - `help`：配置行补 `dc_grace`。
-
-### 文档
-
- - README 补 `bridge:debug/where`；修正「水面 64 / 判定 63」的自相矛盾、`debug/build` 提示语、以及「侧边栏被抢回」的实际兜底机制。
-
-## 0.6.1 — 2026-12-12 · 游戏总流程修复
-
-合并「第二轮流程审查报告」与会话内实机日志审计的结论。日志证据：2026-12-12 19:28:40 的 `/reload` 有 5 个函数加载失败，随后 19:31 那局退化（无 zsetup / 无物资 / 靠兜底空投起身 / 结算后又被空投拉回 state 4）。
-
-### 严重
-
-- **结算不再让空投复活状态机**：`game/settle`、`win`、`draw` 会先 `pubb:drop/stop` 并清掉 `skydiving` / 鞘翅 / 烟花 / 缓降 / 饱和；`drop/end` 增加「只认 state 3」守卫，杜绝结算后 `state = 4` 的幽灵局。
-- **建图必须通过验收才算就绪**：`mapgen/finish` 硬校验「首次成功 + 重试成功 = 25 且失败 = 0」，否则走新增的 `mapgen/fail`：不挖地下、不标 `#map_ready`、不自动开局，并播报失败统计。
-- **建图失败时大厅不再强推入场**：`lobby_launch` 的「超时 20 秒强制入场」在 `#map_failed = 1` 时失效。
-
-### 流程时序
-
-- **首次缩圈改为串行**：准备结束 → `shrink0`(479→239) → `zphase0` 显示进度条并等它跑完 → 才进阶段1。原来是与阶段1倒计时并行，`zphase0` 的接力分支也补了「第 0 段」的判断。
-- 因此每局总时长增加 `cfg_s0`（默认 45 秒）；想保持原节奏请把 `cfg_s0` 调小（见 `docs/游戏流程与状态机.md`）。
-
-### 建图健壮性

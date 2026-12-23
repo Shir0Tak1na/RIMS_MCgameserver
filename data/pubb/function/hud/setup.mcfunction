@@ -1,6 +1,8 @@
 # 小游戏进行中不要抢侧边栏（reload 时也不要把 rims_hud 顶回去）
 execute if score state br_state matches 1.. run return 0
 execute if score state cp_state matches 1.. run return 0
+# 天弃之子用自己的 swon_hud 侧栏：对局/报名中 reload 也不能把它顶掉
+execute if score #state swon_state matches 1.. run return 0
 # 侧边栏状态面板
 # 名字不带引号：带引号会把引号本身存进名字里（实测）
 scoreboard objectives remove rims_hud

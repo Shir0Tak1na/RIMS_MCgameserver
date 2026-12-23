@@ -17,3 +17,5 @@ execute store result bossbar phase_bare value run scoreboard players get phaseba
 # 和 worldborder set 7 1200t 同步的 60 秒倒计时，由 zphasefinal 驱动
 schedule function pubb:zone/phase_final 1t
 scoreboard players set state rims_game 5
+# cue 4：最终阶段开始
+function rims:music/pubg_final

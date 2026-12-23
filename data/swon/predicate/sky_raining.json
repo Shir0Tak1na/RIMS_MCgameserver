@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:all_of",
+  "terms": [
+    {
+      "type": "minecraft:location_check",
+      "predicate": {
+        "can_see_sky": true
+      }
+    },
+    {
+      "type": "minecraft:weather_check",
+      "raining": true
+    }
+  ]
+}

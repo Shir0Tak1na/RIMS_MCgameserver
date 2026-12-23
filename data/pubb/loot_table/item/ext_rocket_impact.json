@@ -1,0 +1,111 @@
+{
+  "type": "minecraft:command",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:crossbow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "custom_data": {
+                  "custom_item": true,
+                  "id": "rims:rocket_impact",
+                  "state": 1
+                },
+                "minecraft:charged_projectiles": [
+                  {
+                    "id": "minecraft:firework_rocket",
+                    "count": 1,
+                    "components": {
+                      "minecraft:fireworks": {
+                        "explosions": [],
+                        "flight_duration": 1
+                      }
+                    }
+                  }
+                ],
+                "enchantment_glint_override": true,
+                "minecraft:item_name": {
+                  "text": "冲击火箭筒 | Impact Launcher",
+                  "color": "#ff8800",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "超高击退火箭筒。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#ff8800"
+                  },
+                  {
+                    "text": "A high-knockback launcher.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#ff8800"
+                  },
+                  {
+                    "text": "命中时，6 格内的玩家和生物受到 12 点爆炸伤害。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#ff8800"
+                  },
+                  {
+                    "text": "On impact, players and mobs within 6 blocks take 12 explosion damage.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#ff8800"
+                  },
+                  {
+                    "text": "8 格内的目标会受到从爆心向外的强力击退。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#ff8800"
+                  },
+                  {
+                    "text": "Targets within 8 blocks are violently knocked away from the blast center.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#ff8800"
+                  },
+                  {
+                    "text": "不会破坏方块。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#ff8800"
+                  },
+                  {
+                    "text": "Does not destroy blocks.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#ff8800"
+                  },
+                  {
+                    "text": "发射后消耗。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#ff8800"
+                  },
+                  {
+                    "text": "Consumed on firing.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#ff8800"
+                  }
+                ],
+                "minecraft:enchantments": {
+                  "minecraft:unbreaking": 1
+                },
+                "minecraft:unbreakable": {}
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

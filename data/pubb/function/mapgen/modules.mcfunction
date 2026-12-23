@@ -7,7 +7,7 @@
 #        旧副本已归档到 _legacy/minecraft_structure/，别再往 minecraft: 里加地形）
 #      占地必须是 48×48（网格间距 48），原点 = 结构最小角（西北下角）
 #   2) 在下面追加一行 modules append value 记录（字段见下）
-#   3) 需要室内物资点时，新建 data/rims/function/mapgen/indoor/<name>.mcfunction，
+#   3) 需要室内物资点时，新建 data/pubb/function/mapgen/indoor/<name>.mcfunction，
 #      用 summon 写相对坐标（原点 = 模块原点，y 以模块底面为 0），
 #      再在注册行的 indoor 字段填 "pubb:mapgen/indoor/<name>"
 #
@@ -18,6 +18,9 @@
 #   w       抽取权重，正整数；概率 = w / 总权重（必填）
 #   indoor  室内物资点函数 id（可选；省略 = 该模块没有室内点位）
 #   pit     1b = 需要 endfield 式地下开挖（可选；当前只有 endfield）
+#   dy      Y 偏移（可选，默认 0）：job.y = y + dy + 全局 mg_dy。
+#           拼接组（swamp/glacier/desert 2×2、mangrove 2×1）各块内部高度并不相等，
+#           要对齐接缝就给每块配 dy，或直接改该块的 y；只用「同组同 y」不成立。
 #
 # 抽取顺序 = 本列表顺序；总权重由 pubb:mapgen/sum 自动求和，不必手工凑数。
 # ============================================================
@@ -77,10 +80,11 @@ data modify storage pubb:mapgen modules append value {id:"glacierlu", tpl:"pubb:
 data modify storage pubb:mapgen modules append value {id:"glacierrd", tpl:"pubb:glacierrd", y:83, w:31}
 # glacierru：【glacier 组】同上（组内统一） → y = 83
 data modify storage pubb:mapgen modules append value {id:"glacierru", tpl:"pubb:glacierru", y:83, w:31}
-# mangrovelt：【mangrove 组】陆地·可站层 28 → 107−28（水顶层 27 同解） → 79，2026-12-13 −5（整体偏高）→ y = 74
-data modify storage pubb:mapgen modules append value {id:"mangrovelt", tpl:"pubb:mangrovelt", y:74, w:31}
-# mangrovert：【mangrove 组】同上（组内统一） → y = 74
-data modify storage pubb:mapgen modules append value {id:"mangrovert", tpl:"pubb:mangrovert", y:74, w:31}
+# mangrovelt / mangrovert：【mangrove 组】两块是同一水准线截取的，必须共用同一个 y。
+# 水面都在结构内 y=27，标准水面 106 → y = 79（陆地 107 / 水面 106，与其它组同高）。
+data modify storage pubb:mapgen modules append value {id:"mangrovelt", tpl:"pubb:mangrovelt", y:79, w:31}
+# mangrovert：【mangrove 组】同 y = 79（与 mangrovelt 统一，见上）。
+data modify storage pubb:mapgen modules append value {id:"mangrovert", tpl:"pubb:mangrovert", y:79, w:31}
 # desertld：【desert 组】陆地·可站层 39（合并）→ 107−39 → y = 68
 data modify storage pubb:mapgen modules append value {id:"desertld", tpl:"pubb:desertld", y:68, w:88}
 # desertlu：【desert 组】同上（组内统一） → y = 68

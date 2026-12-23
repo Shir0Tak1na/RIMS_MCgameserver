@@ -1,0 +1,95 @@
+{
+  "type": "minecraft:command",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:green_dye",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "陷坑 | Pitfall",
+                  "color": "#55ff55",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "陷坑。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#55ff55"
+                  },
+                  {
+                    "text": "Pitfall.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#55ff55"
+                  },
+                  {
+                    "text": "作为掉落物落地后自动布置，1 秒后进入待触发状态。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#55ff55"
+                  },
+                  {
+                    "text": "Deploys automatically after landing as a dropped item and arms after 1 second.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#55ff55"
+                  },
+                  {
+                    "text": "其他非旁观玩家进入 3 格内时触发：以设置方块为顶层，将 7×6×7 区域清为空气，并在底部空气格铺设朝上的尖头滴水石锥。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#55ff55"
+                  },
+                  {
+                    "text": "When another non-spectator player comes within 3 blocks, clears a 7×6×7 area with the placed block at its top and fills the bottom air layer with upward-pointing dripstone tips.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#55ff55"
+                  },
+                  {
+                    "text": "部分受保护的容器与功能方块不会被清除；触发后陷阱消失。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#55ff55"
+                  },
+                  {
+                    "text": "Some protected containers and functional blocks are not cleared; the trap is consumed on triggering.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#55ff55"
+                  },
+                  {
+                    "text": "设置者不会触发。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#55ff55"
+                  },
+                  {
+                    "text": "The placer cannot trigger it.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#55ff55"
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "custom_item": true,
+                  "id": "rims:trap_pit"
+                },
+                "minecraft:max_stack_size": 1,
+                "minecraft:enchantment_glint_override": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

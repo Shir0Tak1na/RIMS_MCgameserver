@@ -19,3 +19,32 @@ $data modify storage trace:data $(p).ench2 set value ""
 $data modify storage trace:data $(p).ench2 set from storage trace:data ctx.ench2
 $data modify storage trace:data $(p).ench3 set value ""
 $data modify storage trace:data $(p).ench3 set from storage trace:data ctx.ench3
+# 快照内的「这一项存不存在」标记：延迟展示（/trigger 2、环境淘汰）不能读实时分，
+# 否则任意一次后续伤害都会改掉行显隐，出现「数字是这一击、行是下一击」
+$data remove storage trace:data $(p).fw
+$execute if score #wep trace_vals matches 1.. run data modify storage trace:data $(p).fw set value 1b
+$data remove storage trace:data $(p).fing
+$execute if score #ing trace_vals matches 1.. run data modify storage trace:data $(p).fing set value 1b
+$data remove storage trace:data $(p).ffli
+$execute if score #fli trace_vals matches 1.. run data modify storage trace:data $(p).ffli set value 1b
+$data remove storage trace:data $(p).fstr
+$execute if score #str trace_vals matches 1.. run data modify storage trace:data $(p).fstr set value 1b
+$data remove storage trace:data $(p).foth
+$execute if score #oth trace_vals matches 1.. run data modify storage trace:data $(p).foth set value 1b
+$data remove storage trace:data $(p).ften1
+$execute if score #en1 trace_vals matches 1 run data modify storage trace:data $(p).ften1 set value 1b
+$data remove storage trace:data $(p).ften2
+$execute if score #en2 trace_vals matches 1 run data modify storage trace:data $(p).ften2 set value 1b
+$data remove storage trace:data $(p).ften3
+$execute if score #en3 trace_vals matches 1 run data modify storage trace:data $(p).ften3 set value 1b
+$data remove storage trace:data $(p).ftou
+$execute if score #tou trace_vals matches 1.. run data modify storage trace:data $(p).ftou set value 1b
+$data remove storage trace:data $(p).fres
+$execute if score #reslv trace_vals matches 1.. run data modify storage trace:data $(p).fres set value 1b
+$data remove storage trace:data $(p).fabs
+$execute if score #abs trace_vals matches 1.. run data modify storage trace:data $(p).fabs set value 1b
+# 有没有攻击者 / 抗性百分比是否真的折算了：环境淘汰要按快照走分支
+$data remove storage trace:data $(p).fpa
+$execute if score #pa trace_vals matches 1.. run data modify storage trace:data $(p).fpa set value 1b
+$data remove storage trace:data $(p).fb
+$execute if score #pct trace_vals matches 1..999 run data modify storage trace:data $(p).fb set value 1b

@@ -1,4 +1,6 @@
 # 阶段 0 缩圈：时长读 cfg_s0，并同步缓冲条
+# cue 3：缩圈开始
+function rims:music/pubg_shrink
 scoreboard players operation #t rims_cfg = cfg_s0 rims_cfg
 scoreboard players operation #t rims_cfg *= #20 rims_cfg
 scoreboard players operation phase0_time safe_zone = #t rims_cfg

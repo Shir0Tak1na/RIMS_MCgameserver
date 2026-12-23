@@ -13,7 +13,7 @@ schedule clear pubb:zone/deathmatch/shrink
 # 比赛结束：停掉终局空投链与轰炸状态
 schedule clear pubb:final/drop
 schedule clear pubb:final/tick
-schedule clear pubb:final/lava_step
+schedule clear pubb:final/air_step
 execute in pubb:arena run kill @e[type=minecraft:text_display,tag=rims_dmg]
 execute in pubb:arena run kill @e[type=minecraft:wither_skull,tag=rims_final_skull]
 execute in pubb:arena run kill @e[type=minecraft:wither_skull,tag=rims_final_black_skull]

@@ -26,6 +26,11 @@ execute if score #pa trace_vals matches 1.. as @a if score @s trace_id = #pa tra
 data modify storage trace:data b set value {p:"k"}
 function trace:build with storage trace:data b
 # 钩子 id 并进 k：这样玩法播报既能拿 $(f) 被 call_hook 调到，也能拿 $(wp) 这些参数
+data remove storage trace:data k.f
 data modify storage trace:data k.f set from storage trace:data cfg.hook_kill
-execute unless data storage trace:data k.f run function trace:msg_kill with storage trace:data k
+# 上面先 remove：cfg 里没有钩子时 set from 会失败并留下上一次的旧值（会跑 PUBB 的公示/飘字）
+# 有钩子就交给玩法播报；没有钩子时按「有没有击杀者」分成两种通用块
 execute if data storage trace:data k.f run function trace:call_hook_k with storage trace:data k
+execute unless data storage trace:data k.f if score #pa trace_vals matches 1.. run function trace:msg_kill with storage trace:data k
+# 没有击杀者（灾害 / 环境死亡）不能走「被 X 淘汰」：选择器匹配不到人，攻击侧数值也全是 0
+execute unless data storage trace:data k.f if score #pa trace_vals matches ..0 run function trace:msg_kill_env with storage trace:data k

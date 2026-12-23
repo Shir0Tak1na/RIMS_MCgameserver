@@ -39,7 +39,9 @@ scoreboard players operation #eff trace_vals = #atk trace_vals
 scoreboard players operation #eff trace_vals += #str trace_vals
 function trace:weapon
 # 玩法钩子：自制武器名（无参钩子，走 call_hook）；此刻 @s 仍是攻击者
+data remove storage trace:data arg.f
 data modify storage trace:data arg.f set from storage trace:data cfg.hook_weapon
+# 上面先 remove：cfg 里没有钩子时 set from 会失败并留下上一次的旧值（会跑 PUBB 的公示/飘字）
 execute if data storage trace:data arg.f run function trace:call_hook with storage trace:data arg
 # 附魔：先把手持槽位写进 ctx，再由宏读 Inventory —— 主手物品的附魔名会追加到攻击侧明细串里
 execute store result score #slot trace_vals run data get entity @s SelectedItemSlot

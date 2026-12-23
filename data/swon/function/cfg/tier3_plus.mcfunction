@@ -1,0 +1,3 @@
+scoreboard players add cfg_tier3 swon_cfg 1
+function swon:cfg/clamp
+function swon:cfg/random

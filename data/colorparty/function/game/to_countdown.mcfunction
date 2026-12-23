@@ -1,8 +1,10 @@
+# 大厅等待倒计时开始（rims:plan 的 countdown_start 钩子）
+# 场地已经就绪（parallel=0）；玩家此时在主世界等待区，入场由 colorparty:plan/enter → round/first 的 tp_random 完成
 scoreboard players set state cp_state 2
-scoreboard players set #countdown cp_tmp 60
+execute if score plan_phase rims_plan matches 1..5 run scoreboard players operation #countdown cp_tmp = plan_timer rims_plan
+execute unless score plan_phase rims_plan matches 1..5 run scoreboard players set #countdown cp_tmp 60
+execute unless score plan_phase rims_plan matches 1..5 run title @a title {"text":"3","color":"aqua","bold":true}
 scoreboard players set round cp_round 0
 function colorparty:ui/setup
-# 入场：倒计时开始这一 tick 才把人从主世界拉进场地维度，直接落到棋盘中央（地板 y200，站立 y201）
-execute in minecraft:overworld as @a[tag=cp_joined] run execute in colorparty:arena run tp @s 0.5 201 0.5 180 0
-title @a subtitle {"text":"准备入场","color":"gray"}
-title @a title {"text":"3","color":"aqua","bold":true}
+tellraw @a {"text":"[色盲派对] 场地已就绪，大厅等待开始，倒计时结束后入场。","color":"aqua"}
+function rims:music/lobby

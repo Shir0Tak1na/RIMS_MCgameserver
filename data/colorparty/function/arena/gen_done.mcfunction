@@ -68,5 +68,7 @@ scoreboard players set #ready cp_tmp 1
 execute if score #debug cp_tmp matches 1 run scoreboard players set state cp_state 0
 execute if score #debug cp_tmp matches 1 run function colorparty:ui/cleanup
 execute if score #debug cp_tmp matches 1 run return 0
-execute if score #gen_mode cp_tmp matches 1 run function colorparty:game/to_countdown
+# 开局生成完成：计划管理器在跑就交给它开倒计时；没有计划（手工 build）时退回旧路径
+execute if score #gen_mode cp_tmp matches 1 if score plan_game rims_plan matches 3 run function rims:plan/ready
+execute if score #gen_mode cp_tmp matches 1 if score plan_phase rims_plan matches 0 run function colorparty:game/to_countdown
 execute if score #gen_mode cp_tmp matches 2 run function colorparty:round/start

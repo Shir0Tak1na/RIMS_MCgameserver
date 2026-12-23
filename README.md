@@ -1,18 +1,31 @@
 # R.I.M.S. · 域栊集成处理程式
 
-> Minecraft **26.3** 的小游戏服务端数据包组。三个小游戏各占一个**自定义维度**，互不干扰，也不再动主世界。
+> Minecraft **26.3** 的小游戏服务端数据包组。四个小游戏各占一个**自定义维度**，互不干扰，也不再动主世界。
 
-![version](https://img.shields.io/badge/version-0.8.0-6efff5) ![mc](https://img.shields.io/badge/Minecraft-26.3-95ffe9) ![license](https://img.shields.io/badge/license-RSR--1.0-ffd36e)
+![version](https://img.shields.io/badge/version-0.9.1-6efff5) ![mc](https://img.shields.io/badge/Minecraft-26.3-95ffe9) ![license](https://img.shields.io/badge/license-RSR--1.0-ffd36e)
 
-## 三个玩法
+## 四个玩法
 
 | 玩法 | 开始 | 中止 | 场地维度 | 一句话 |
 |---|---|---|---|---|
 | **PUBB 大逃杀** | `/function pubb:start` | `/function pubb:stop` | `pubb:arena` | 240×240 网格由 31 个地形模板现场生成，跳伞空投、逐阶段缩圈、空投补给、终局死斗 |
-| **战桥** | `/function bridge:start` | `/function bridge:stop` | `bridge:arena` | 5 段结构模板拼出 113 格战场，红蓝分队、3 秒倒计时、冲进对方洞口得分；伤害追溯同 `trace:` |
+| **战桥** | `/function bridge:start` | `/function bridge:stop` | `bridge:arena` | 5 段结构模板拼出 113 格战场，红蓝分队、60 秒大厅等待（`lobby_time` 可调）、冲进对方洞口得分；伤害追溯同 `trace:` |
 | **色盲派对** | `/function colorparty:start` | `/function colorparty:stop` | `colorparty:arena` | 60×60 色块棋盘，踩错颜色塌陷，逐轮淘汰到最后一人 |
+| **天弃之子** | `/function swon:lobby` | `/function swon:stop` | `swon:arena` | 报名大厅倒计时、跳伞入场、40 种灾害轮转、终局 DEATHMATCH；伤害追溯同 `trace:` |
 
-三个玩法都跑过完整一局验收（见 [接受记录](docs/维度设计_2026-12-14.md)）。
+四个玩法都跑过完整一局验收（见 [接受记录](docs/维度设计_2026-12-14.md) 与 [变更记录](docs/CHANGELOG.md) 0.9.0）。
+
+### 开场计划管理器（四个玩法共用）
+
+四个玩法（含天弃之子 `swon`）的开场现在走同一条流水线 `rims:plan`：**受理 → 备场 → 倒计时 → 入场**。
+
+- 互斥从 12 条散落的 `if score … run return 0` 收成一张表（`rims:plan/taken`）；
+- 「等建图」「倒计时」「超时强推 / 建图失败不强推」只在一个地方实现；
+- 玩法只在 `<玩法>:plan/*` 写自己的钩子（人数、分队、清包、播报、入场），入口写 `req_*` 再调 `rims:plan/open`。
+
+细节与「加新玩法」的步骤见 [开场计划管理器](docs/开场计划管理器.md)。
+
+大厅、开场、缩圈、终局、死斗的音乐由 `rims:music` 统一播放（资源包里的 `extrarims:music.*` 事件），下一阶段会盖掉上一首，阶段结束也会停，见 [音乐播放](docs/音乐播放.md)。
 
 ### 出入口契约
 
@@ -20,7 +33,7 @@
 主世界 -361 92 -307 等待
         │  报名的人被拉进对应维度（没报名的原地不动）
         ▼
-  pubb:arena / bridge:arena / colorparty:arena
+  pubb:arena / bridge:arena / colorparty:arena / swon:arena
         │  一局结束
         ▼
 rims:dim/evacuate 送回主世界（位置 + 个人重生点一起复位）
@@ -30,15 +43,15 @@ rims:dim/evacuate 送回主世界（位置 + 个人重生点一起复位）
 
 1. 把本库根文件夹`rims`放进存档文件夹的数据包目录下。即 `[版本文件夹]/saves/<worldname>/datapacks/<任意位置>`；
 2. 启动游戏，进入对应存档`/reload`；
-3. 聊天栏出现 `ver0.8.0` 即加载成功。
+3. 聊天栏出现 `ver0.9.1` 即加载成功。
 
-### 版本与快照
+### 版本与批次
 
-- **已发布版本号只在整轮测试通过后才升**；当前已发布 **0.8.0**（2026-12-15，伤害追溯）。
-- 迭代期间不升号，用 `snapshot YYYY/MM/DD HH:MM:SS` 区分：`/reload` 后聊天栏最后一行就是这个时间戳，和 [变更记录](docs/CHANGELOG.md) 里「未发布」小节对得上，就是同一版。
-- 攒够一轮、清单全过之后再定版号，并把「未发布」那节收进正式版本。
+- **当前版本是 0.9.1**（2026-12-23 定版；2026-12-24 用户确认当时全部测试通过，并补修外部 issue 的吸收伤害追溯）。`/reload` 后聊天栏显示 `ver0.9.1`；本版把 0.9.0 之后 2026-12-18、12-19、12-23 各批改动一并归档，详见 [变更记录](docs/CHANGELOG.md)。
+- 版本号是发布批次标记，由维护者结合整体验收决定；通过证据分为用户实机汇总、静态检查和隔离服务端冒烟，不能互相替代。
+- 当前 0.9.1 已是定版，变更记录不再保留单独的「未发布」小节；之后的新改动以 git 历史和顶部新版本为准。
 
-首次进入会创建三个维度（`pubb:arena` / `bridge:arena` / `colorparty:arena`），地形统一为「基岩 −64 + 128 层水 = 水面 y64」。
+首次进入会创建四个维度（`pubb:arena` / `bridge:arena` / `colorparty:arena` / `swon:arena`），地形统一为「基岩 −64 + 128 层水 = 水面 y64」。
 
 ## 命令速查
 
@@ -53,17 +66,20 @@ rims:dim/evacuate 送回主世界（位置 + 个人重生点一起复位）
 | `/function bridge:debug/build` | 按模板重建战桥场地 |
 | `/function colorparty:debug/build` | 重建派对棋盘 |
 | `/function rims:dim/back` | 把自己送回主世界等待区 |
+| `/function rims:plan/status` | 开场计划：阶段、倒计时、备场等待、上次结果 |
+| `/function rims:music/status` | 音乐：当前 cue、是否在放、曲目 id；`/function rims:music/stop` 手动停 |
 
 ### 探针（排障用，只读）
 
 | 命令 | 看什么 |
 |---|---|
 | `/function probe:help` | 可点击的探针索引 |
-| `/function probe:all` | 环境 + 三个玩法 + 异常自检一次跑完 |
-| `/function probe:env` | 三个维度是否在位、边界、你在哪个维度 |
+| `/function probe:all` | 环境 + 四个玩法 + 开场计划 + 异常自检一次跑完 |
+| `/function probe:env` | 四个维度是否在位、边界、你在哪个维度 |
 | `/function probe:pubb` | 状态机、建图计数、阶段计时、空投、物资、圈心 |
 | `/function probe:bridge` | 状态、就绪标记、比分、场地与备份完整性 |
 | `/function probe:colorparty` | 状态、轮次、存活、棋盘完整性 |
+| `/function probe:plan` | 开场计划槽位、阶段、倒计时、备场等待 |
 | `/function probe:anomaly` | 只报不符合预期的项 |
 
 ### 伤害追溯（PUBB）
@@ -81,21 +97,34 @@ rims:dim/evacuate 送回主世界（位置 + 个人重生点一起复位）
 
 设计、公式与已知边界见 [伤害追溯](docs/伤害追溯.md)。
 
+### PUBB 物品获取
+
+| 入口 | 内容 |
+|---|---|
+| `/function pubb:give/list` | 原物品获取菜单；末行新增异色食物与扩展物品入口 |
+| `/function pubb:give/food_list` | 63 种异色食物的直接获取菜单（21 种基础食物 × 迅食／丰食／奇食），每种每次 1 件 |
+| `/function pubb:give/ext_menu` | 7 种火箭筒、4 种陷阱、6 件背包干扰工具，各有独立获取 function |
+
+设计口径见 [PUBB 扩展物品设计案](docs/PUBB扩展物品_设计案.md)，最终落盘值和限制见 [实现与验收记录](docs/PUBB扩展物品_实现与验收.md)。
+
 ## 目录结构
 
 ```
 data/
-  pubb/          大逃杀本体（660 个函数）
+  pubb/          大逃杀本体（958 个函数）
     function/    game drop zone loot mapgen final bomb item tint infinite give tracker
                  mushroom ingot_sword artifact food wanted death damage trace killfeed stats
-                 hud reset cfg help player dim
-    structure/   31 个 48×48 地形模块（pubb:<name>）
-    loot_table/  163 张 · advancement/ 77 个 · tags/
-  bridge/        战桥（80 个函数 + 5 段结构模板）
-  colorparty/    色盲派对（54 个函数 + 16 个方块标签）
-  rims/          框架层：load / tick 分发、util 工具、被存档引用的冻结 id
-  probe/         只读探针：排障用，不出货、不改状态（8 个函数）
-  opencase/      兼容别名：整份镜像 pubb 的 163 张战利品表，让旧结构里的箱子还能出货
+                 hud reset cfg help player dim plan ext projectile trap interference inventory
+                 border lobby rank
+    structure/   31 个地形结构（pubb:<name>）
+    loot_table/  243 张 · advancement/ 81 个 · tags/ 56 个
+  bridge/        战桥（91 个函数 + 5 段结构模板）
+  colorparty/    色盲派对（56 个函数 + 32 个方块标签）
+  swon/          天弃之子（554 个函数、7 个进度、6 个 predicate）
+  trace/         通用伤害追溯（39 个函数）
+  rims/          框架层：load / tick 分发、util 工具、plan 开场计划管理器、music 音乐播放、冻结 id
+  probe/         只读探针：排障用，不出货、不改状态（11 个函数）
+  opencase/      旧结构兼容快照：163 张旧战利品表，不是 pubb 的实时镜像（见名称空间结构）
   minecraft/     只放必须占原版命名空间的东西：tags/function/{load,tick}.json
 docs/            设计、审计、回归、变更记录
 _legacy/         已退役的资源归档（不进游戏包）
@@ -106,7 +135,7 @@ pack.mcmeta       数据包元信息
 
 | 版本 | 状态 | 说明 |
 |---|---|---|
-| **26.3** | ✅ 实测 | 本仓库唯一验证过的版本；三局整局通过 |
+| **26.3** | ✅ 实测 | 本仓库唯一验证过的版本；四局整局通过 |
 | 26.0 ~ 26.2 | ⚠ 未验证 | `dimension_type` 的 `attributes` / `default_clock` / `timelines` 与 `world_clock` 注册表是 26.3 的写法，旧版本不认这些字段会导致整包加载失败 |
 | 26.4 | ⚠ 未验证 | 字段若被重命名同样会失败；命令层（`place template`、`execute if dimension`、`function ... with storage`）本身是 1.20+ 的通用写法 |
 
@@ -117,12 +146,16 @@ pack.mcmeta       数据包元信息
 | 文档 | 内容 |
 |---|---|
 | [名称空间结构](docs/名称空间结构.md) | 四个命名空间各管什么、命名规则、哪些 id 冻结不能改 |
-| [维度设计](docs/维度设计_2026-12-14.md) | 三个维度的地形/边界/入场时机、战桥五段基线、验收记录 |
+| [维度设计](docs/维度设计_2026-12-14.md) | 各维度的地形/边界/入场时机、战桥五段基线、验收记录 |
+| [开场计划管理器](docs/开场计划管理器.md) | 四个玩法共用的开场流水线：钩子、分数、互斥、加新玩法 |
+| [音乐播放](docs/音乐播放.md) | 大厅 / 开场 / 缩圈 / 终局 / 死斗的音乐 cue 与停止策略 |
 | [游戏流程与状态机](docs/游戏流程与状态机.md) | 一局的完整链路、状态表、守卫 |
 | [伤害追溯](docs/伤害追溯.md) | 掉血结算：双方加成拆解、双向伤害、推演公式与已知边界 |
 | [回归测试清单](docs/回归测试清单.md) | 开服前／改包后按表验证 |
 | [变更记录](docs/CHANGELOG.md) | 按版本记录改动 |
+| [外部 issue 复核](docs/外部issue复核_2026-12-24.md) | v0.8.0 两项 issue 的真伪、补修与验证边界 |
 | [文档索引](docs/README.md) | 全部文档入口 |
+| [tools/check_pack.py](tools/check_pack.py) | 改完跑一次：函数引用 / 宏规则 / JSON / 钩子表（`python tools/check_pack.py .`） |
 
 ## 作者
 

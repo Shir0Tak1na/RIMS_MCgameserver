@@ -1,0 +1,10 @@
+{
+  "criteria": {
+    "consumed": {
+      "trigger": "minecraft:consume_item"
+    }
+  },
+  "rewards": {
+    "function": "swon:disaster/item_consumed"
+  }
+}

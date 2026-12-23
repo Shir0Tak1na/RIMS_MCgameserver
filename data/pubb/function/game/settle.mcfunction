@@ -1,5 +1,6 @@
 # 结算后归位。只认 state 6，避免中途被新开的 /function pubb:game/run 误伤
 execute unless score state rims_game matches 6 run return 0
+function rims:music/stop
 function pubb:game/stop_zone
 # 结算必须把空投链一起停掉：否则 drop/tick 会在归位后又把 state 改回 4，凭空开出一局
 function pubb:drop/stop

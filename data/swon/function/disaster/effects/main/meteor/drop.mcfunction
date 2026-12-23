@@ -1,0 +1,2 @@
+$execute if score #meteor_fire swon_tmp matches 1 in swon:arena run summon minecraft:fireball $(x) 320 $(z) {ExplosionPower:$(power),explosion_power:$(power),power:[0.0d,-1.2d,0.0d],Motion:[0.0d,-1.2d,0.0d],Glowing:1b,Team:"swon_meteor",Tags:["swon_meteor"]}
+$execute if score #meteor_fire swon_tmp matches 0 in swon:arena run summon minecraft:tnt $(x).5 320 $(z).5 {fuse:200,Glowing:1b,Team:"swon_meteor",Motion:[0.0d,-1.5d,0.0d],Tags:["swon_meteor"]}

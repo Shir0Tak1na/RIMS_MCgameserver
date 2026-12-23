@@ -24,18 +24,25 @@ scoreboard players operation #att trace_vals = @s trace_att
 scoreboard players reset @s trace_att
 execute if score #att trace_vals matches 1.. unless score @s trace_opp = #att trace_vals run scoreboard players set @s trace_oo 0
 execute if score #att trace_vals matches 1.. unless score @s trace_opp = #att trace_vals run scoreboard players set @s trace_oh 0
+# 承伤侧也要一起清：否则面板里的「他对你」会把旧对手的累计算进来
+execute if score #att trace_vals matches 1.. unless score @s trace_opp = #att trace_vals run scoreboard players set @s trace_oi 0
 execute if score #att trace_vals matches 1.. run scoreboard players operation @s trace_opp = #att trace_vals
 # 只有「确实有人打」才记进交锋；环境伤害不该算成对手打的
 execute if score #att trace_vals matches 1.. run scoreboard players operation @s trace_oi += #d_total trace_vals
 
 # ---- 飘字：玩法自己的伤害数字（可选钩子） ----
+data remove storage trace:data arg.f
 data modify storage trace:data arg.f set from storage trace:data cfg.hook_float
+# 上面先 remove：cfg 里没有钩子时 set from 会失败并留下上一次的旧值（会跑 PUBB 的公示/飘字）
 execute if data storage trace:data arg.f run function trace:call_hook with storage trace:data arg
 
 # ---- 双方明细 ----
 scoreboard players set #pa trace_vals 0
 execute if score #att trace_vals matches 1.. as @a if score @s trace_id = #att trace_vals run function trace:attack
 function trace:side_def
+# 本次被吸收掉的量（#d_ab 是 ×100，×10 换成展示刻度）交给推演扣减
+scoreboard players operation #abs_use trace_vals = #d_ab trace_vals
+scoreboard players operation #abs_use trace_vals *= #c10 trace_vals
 execute if score #att trace_vals matches 1.. run function trace:calc
 
 # ---- 环境伤害：抗性照样算，护甲不参与；反推原始伤害给个根据 ----

@@ -1,0 +1,1 @@
+$execute as @e[type=!minecraft:marker,type=!minecraft:item_display,type=!minecraft:block_display,type=!minecraft:item,type=!minecraft:experience_orb,type=!minecraft:area_effect_cloud,type=!minecraft:armor_stand,tag=!rims_proj_owner_$(owner),dx=-0.5,dy=-0.5,dz=-0.5,sort=nearest] at @s if data entity @s Health run function pubb:projectile/collision/entity_hit

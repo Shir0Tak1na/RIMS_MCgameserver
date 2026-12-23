@@ -16,3 +16,5 @@ execute unless score min_players br_cfg matches 1.. run scoreboard players set m
 execute unless score auto_balance br_cfg matches 0.. run scoreboard players set auto_balance br_cfg 1
 # 1 = 中途加入自动补进人少的一队；0 = 中途加入进观战（旧行为）
 execute unless score late_join br_cfg matches 0.. run scoreboard players set late_join br_cfg 0
+# 大厅等待（秒）：对齐 PUBB 的 /function pubb:start 开局——先在大厅等倒计时，结束后入场
+execute unless score lobby_time br_cfg matches 1.. run scoreboard players set lobby_time br_cfg 60

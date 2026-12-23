@@ -1,4 +1,5 @@
 # 中止对局：停掉所有异步链 → 清场 → 把人送回准备区
+function rims:music/stop
 execute if score state br_state matches 1.. run tellraw @a {"text":"[RIMS] 小游戏进行中，先结束小游戏。","color":"red"}
 execute if score state br_state matches 1.. run return 0
 execute if score state cp_state matches 1.. run tellraw @a {"text":"[RIMS] 小游戏进行中，先结束小游戏。","color":"red"}
@@ -15,7 +16,6 @@ schedule clear pubb:mapgen/carve
 schedule clear pubb:mapgen/done
 schedule clear pubb:mapgen/fill_under4
 schedule clear pubb:game/settle
-schedule clear pubb:game/lobby_tick
 schedule clear pubb:drop/launch
 schedule clear pubb:loot/summon_point
 schedule clear pubb:loot/place_all
@@ -42,7 +42,7 @@ schedule clear pubb:zone/deathmatch/wait
 schedule clear pubb:zone/deathmatch/shrink
 schedule clear pubb:final/drop
 schedule clear pubb:final/tick
-schedule clear pubb:final/lava_step
+schedule clear pubb:final/air_step
 schedule clear pubb:damage/clean
 execute in pubb:arena run kill @e[type=minecraft:text_display,tag=rims_dmg]
 scoreboard players set #bomb_state safe_zone 0

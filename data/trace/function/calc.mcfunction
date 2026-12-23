@@ -7,7 +7,8 @@ scoreboard players operation #prd2 trace_vals = #prd1 trace_vals
 scoreboard players operation #prd2 trace_vals *= #fr trace_vals
 scoreboard players operation #prd2 trace_vals /= #c1000 trace_vals
 scoreboard players operation #prd trace_vals = #prd2 trace_vals
-scoreboard players operation #prd trace_vals -= #abs trace_vals
+# 只扣「这一下真的被吸收掉」的部分；#abs 是伤害结算后的剩余吸收，拿它当扣减会低估推演
+scoreboard players operation #prd trace_vals -= #abs_use trace_vals
 execute if score #prd trace_vals matches ..0 run scoreboard players set #prd trace_vals 0
 # 差额 = 实测 − 推演（暴击 / 蓄力 / 附魔 / 取整都会落在这里）
 scoreboard players set #dif trace_vals 0

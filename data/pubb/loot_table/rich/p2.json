@@ -1,384 +1,469 @@
 {
-    "type": "minecraft:chest",
-    "pools": [
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
         {
-            "rolls": 1,
-            "entries": [
-                {
-                    "type": "minecraft:item",
-                    "name": "minecraft:iron_sword",
-                    "weight": 122,
-                    "modifier": [
-                        {
-                            "type": "minecraft:enchant_randomly",
-                            "only_compatible": true,
-                            "options": "#rims:sword"
-                        },
-                        {
-                            "type": "minecraft:enchant_randomly",
-                            "only_compatible": true,
-                            "options": "#rims:sword"
-                        },
-                        {
-                            "type": "minecraft:set_damage",
-                            "damage": {
-                                "type": "minecraft:uniform",
-                                "min": 0.05,
-                                "max": 0.95
-                            }
-                        },
-                        {
-                            "type": "minecraft:set_enchantments",
-                            "add": true,
-                            "enchantments": {
-                                "minecraft:mending": 1
-                            }
-                        }
-                    ]
-                },
-                {
-                    "type": "minecraft:item",
-                    "name": "minecraft:iron_sword",
-                    "weight": 82,
-                    "modifier": [
-                        {
-                            "type": "minecraft:enchant_randomly",
-                            "only_compatible": true,
-                            "options": "#rims:sword"
-                        },
-                        {
-                            "type": "minecraft:enchant_randomly",
-                            "only_compatible": true,
-                            "options": "#rims:sword"
-                        },
-                        {
-                            "type": "minecraft:enchant_randomly",
-                            "only_compatible": true,
-                            "options": "#rims:sword"
-                        },
-                        {
-                            "type": "minecraft:set_damage",
-                            "damage": {
-                                "type": "minecraft:uniform",
-                                "min": 0.05,
-                                "max": 0.95
-                            }
-                        },
-                        {
-                            "type": "minecraft:set_enchantments",
-                            "add": true,
-                            "enchantments": {
-                                "minecraft:mending": 1
-                            }
-                        }
-                    ]
-                },
-                {
-                    "type": "minecraft:item",
-                    "name": "minecraft:iron_sword",
-                    "weight": 41,
-                    "modifier": [
-                        {
-                            "type": "minecraft:enchant_randomly",
-                            "only_compatible": true,
-                            "options": "#rims:sword"
-                        },
-                        {
-                            "type": "minecraft:enchant_randomly",
-                            "only_compatible": true,
-                            "options": "#rims:sword"
-                        },
-                        {
-                            "type": "minecraft:enchant_randomly",
-                            "only_compatible": true,
-                            "options": "#rims:sword"
-                        },
-                        {
-                            "type": "minecraft:enchant_randomly",
-                            "only_compatible": true,
-                            "options": "#rims:sword"
-                        },
-                        {
-                            "type": "minecraft:set_damage",
-                            "damage": {
-                                "type": "minecraft:uniform",
-                                "min": 0.05,
-                                "max": 0.95
-                            }
-                        },
-                        {
-                            "type": "minecraft:set_enchantments",
-                            "add": true,
-                            "enchantments": {
-                                "minecraft:mending": 1
-                            }
-                        }
-                    ]
-                },
-                {
-                    "type": "minecraft:item",
-                    "name": "minecraft:diamond_spear",
-                    "weight": 11,
-                    "modifier": [
-                        {
-                            "type": "minecraft:enchant_randomly",
-                            "only_compatible": true,
-                            "options": "#rims:melee_spear"
-                        },
-                        {
-                            "type": "minecraft:enchant_randomly",
-                            "only_compatible": true,
-                            "options": "#rims:melee_spear"
-                        },
-                        {
-                            "type": "minecraft:set_damage",
-                            "damage": {
-                                "type": "minecraft:uniform",
-                                "min": 0.05,
-                                "max": 0.95
-                            }
-                        },
-                        {
-                            "type": "minecraft:set_enchantments",
-                            "add": true,
-                            "enchantments": {
-                                "minecraft:mending": 1
-                            }
-                        }
-                    ]
-                },
-                {
-                    "type": "minecraft:item",
-                    "name": "minecraft:diamond_spear",
-                    "weight": 7,
-                    "modifier": [
-                        {
-                            "type": "minecraft:enchant_randomly",
-                            "only_compatible": true,
-                            "options": "#rims:melee_spear"
-                        },
-                        {
-                            "type": "minecraft:enchant_randomly",
-                            "only_compatible": true,
-                            "options": "#rims:melee_spear"
-                        },
-                        {
-                            "type": "minecraft:enchant_randomly",
-                            "only_compatible": true,
-                            "options": "#rims:melee_spear"
-                        },
-                        {
-                            "type": "minecraft:set_damage",
-                            "damage": {
-                                "type": "minecraft:uniform",
-                                "min": 0.05,
-                                "max": 0.95
-                            }
-                        },
-                        {
-                            "type": "minecraft:set_enchantments",
-                            "add": true,
-                            "enchantments": {
-                                "minecraft:mending": 1
-                            }
-                        }
-                    ]
-                },
-                {
-                    "type": "minecraft:item",
-                    "name": "minecraft:diamond_spear",
-                    "weight": 4,
-                    "modifier": [
-                        {
-                            "type": "minecraft:enchant_randomly",
-                            "only_compatible": true,
-                            "options": "#rims:melee_spear"
-                        },
-                        {
-                            "type": "minecraft:enchant_randomly",
-                            "only_compatible": true,
-                            "options": "#rims:melee_spear"
-                        },
-                        {
-                            "type": "minecraft:enchant_randomly",
-                            "only_compatible": true,
-                            "options": "#rims:melee_spear"
-                        },
-                        {
-                            "type": "minecraft:enchant_randomly",
-                            "only_compatible": true,
-                            "options": "#rims:melee_spear"
-                        },
-                        {
-                            "type": "minecraft:set_damage",
-                            "damage": {
-                                "type": "minecraft:uniform",
-                                "min": 0.05,
-                                "max": 0.95
-                            }
-                        },
-                        {
-                            "type": "minecraft:set_enchantments",
-                            "add": true,
-                            "enchantments": {
-                                "minecraft:mending": 1
-                            }
-                        }
-                    ]
-                },
-                {
-                    "type": "minecraft:item",
-                    "name": "minecraft:diamond_sword",
-                    "weight": 25,
-                    "modifier": [
-                        {
-                            "type": "minecraft:enchant_randomly",
-                            "only_compatible": true,
-                            "options": "#rims:sword"
-                        },
-                        {
-                            "type": "minecraft:enchant_randomly",
-                            "only_compatible": true,
-                            "options": "#rims:sword"
-                        },
-                        {
-                            "type": "minecraft:set_damage",
-                            "damage": {
-                                "type": "minecraft:uniform",
-                                "min": 0.05,
-                                "max": 0.95
-                            }
-                        },
-                        {
-                            "type": "minecraft:set_enchantments",
-                            "add": true,
-                            "enchantments": {
-                                "minecraft:mending": 1
-                            }
-                        }
-                    ]
-                },
-                {
-                    "type": "minecraft:item",
-                    "name": "minecraft:diamond_sword",
-                    "weight": 17,
-                    "modifier": [
-                        {
-                            "type": "minecraft:enchant_randomly",
-                            "only_compatible": true,
-                            "options": "#rims:sword"
-                        },
-                        {
-                            "type": "minecraft:enchant_randomly",
-                            "only_compatible": true,
-                            "options": "#rims:sword"
-                        },
-                        {
-                            "type": "minecraft:enchant_randomly",
-                            "only_compatible": true,
-                            "options": "#rims:sword"
-                        },
-                        {
-                            "type": "minecraft:set_damage",
-                            "damage": {
-                                "type": "minecraft:uniform",
-                                "min": 0.05,
-                                "max": 0.95
-                            }
-                        },
-                        {
-                            "type": "minecraft:set_enchantments",
-                            "add": true,
-                            "enchantments": {
-                                "minecraft:mending": 1
-                            }
-                        }
-                    ]
-                },
-                {
-                    "type": "minecraft:item",
-                    "name": "minecraft:diamond_sword",
-                    "weight": 8,
-                    "modifier": [
-                        {
-                            "type": "minecraft:enchant_randomly",
-                            "only_compatible": true,
-                            "options": "#rims:sword"
-                        },
-                        {
-                            "type": "minecraft:enchant_randomly",
-                            "only_compatible": true,
-                            "options": "#rims:sword"
-                        },
-                        {
-                            "type": "minecraft:enchant_randomly",
-                            "only_compatible": true,
-                            "options": "#rims:sword"
-                        },
-                        {
-                            "type": "minecraft:enchant_randomly",
-                            "only_compatible": true,
-                            "options": "#rims:sword"
-                        },
-                        {
-                            "type": "minecraft:set_damage",
-                            "damage": {
-                                "type": "minecraft:uniform",
-                                "min": 0.05,
-                                "max": 0.95
-                            }
-                        },
-                        {
-                            "type": "minecraft:set_enchantments",
-                            "add": true,
-                            "enchantments": {
-                                "minecraft:mending": 1
-                            }
-                        }
-                    ]
-                },
-                {
-                    "type": "minecraft:empty",
-                    "weight": 192
-                },
-                {
-                    "type": "minecraft:loot_table",
-                    "value": "pubb:item/firework_crossbow",
-                    "weight": 19
-                },
-                {
-                    "type": "minecraft:item",
-                    "name": "minecraft:bow",
-                    "modifier": [
-                        {
-                            "type": "minecraft:enchant_randomly",
-                            "only_compatible": true,
-                            "options": "#rims:bow"
-                        },
-                        {
-                            "type": "minecraft:enchant_randomly",
-                            "only_compatible": true,
-                            "options": "#rims:bow"
-                        },
-                        {
-                            "type": "minecraft:set_damage",
-                            "damage": {
-                                "type": "minecraft:uniform",
-                                "min": 0.05,
-                                "max": 0.95
-                            }
-                        },
-                        {
-                            "type": "minecraft:set_enchantments",
-                            "add": true,
-                            "enchantments": {
-                                "minecraft:mending": 1
-                            }
-                        }
-                    ],
-                    "weight": 35
-                }
-            ]
+          "type": "minecraft:item",
+          "name": "minecraft:iron_sword",
+          "weight": 268400,
+          "modifier": [
+            {
+              "type": "minecraft:enchant_randomly",
+              "only_compatible": true,
+              "options": "#rims:sword"
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "only_compatible": true,
+              "options": "#rims:sword"
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_sword",
+          "weight": 180400,
+          "modifier": [
+            {
+              "type": "minecraft:enchant_randomly",
+              "only_compatible": true,
+              "options": "#rims:sword"
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "only_compatible": true,
+              "options": "#rims:sword"
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "only_compatible": true,
+              "options": "#rims:sword"
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_sword",
+          "weight": 90200,
+          "modifier": [
+            {
+              "type": "minecraft:enchant_randomly",
+              "only_compatible": true,
+              "options": "#rims:sword"
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "only_compatible": true,
+              "options": "#rims:sword"
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "only_compatible": true,
+              "options": "#rims:sword"
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "only_compatible": true,
+              "options": "#rims:sword"
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond_spear",
+          "weight": 24200,
+          "modifier": [
+            {
+              "type": "minecraft:enchant_randomly",
+              "only_compatible": true,
+              "options": "#rims:melee_spear"
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "only_compatible": true,
+              "options": "#rims:melee_spear"
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond_spear",
+          "weight": 15400,
+          "modifier": [
+            {
+              "type": "minecraft:enchant_randomly",
+              "only_compatible": true,
+              "options": "#rims:melee_spear"
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "only_compatible": true,
+              "options": "#rims:melee_spear"
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "only_compatible": true,
+              "options": "#rims:melee_spear"
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond_spear",
+          "weight": 8800,
+          "modifier": [
+            {
+              "type": "minecraft:enchant_randomly",
+              "only_compatible": true,
+              "options": "#rims:melee_spear"
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "only_compatible": true,
+              "options": "#rims:melee_spear"
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "only_compatible": true,
+              "options": "#rims:melee_spear"
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "only_compatible": true,
+              "options": "#rims:melee_spear"
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond_sword",
+          "weight": 55000,
+          "modifier": [
+            {
+              "type": "minecraft:enchant_randomly",
+              "only_compatible": true,
+              "options": "#rims:sword"
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "only_compatible": true,
+              "options": "#rims:sword"
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond_sword",
+          "weight": 37400,
+          "modifier": [
+            {
+              "type": "minecraft:enchant_randomly",
+              "only_compatible": true,
+              "options": "#rims:sword"
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "only_compatible": true,
+              "options": "#rims:sword"
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "only_compatible": true,
+              "options": "#rims:sword"
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond_sword",
+          "weight": 17600,
+          "modifier": [
+            {
+              "type": "minecraft:enchant_randomly",
+              "only_compatible": true,
+              "options": "#rims:sword"
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "only_compatible": true,
+              "options": "#rims:sword"
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "only_compatible": true,
+              "options": "#rims:sword"
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "only_compatible": true,
+              "options": "#rims:sword"
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 422400
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:item/firework_crossbow",
+          "weight": 5225
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:item/ext_rocket_emt",
+          "weight": 5225
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:item/ext_rocket_blast",
+          "weight": 5225
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:item/ext_rocket_purge",
+          "weight": 5225
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:item/ext_rocket_cobweb",
+          "weight": 5225
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:item/ext_rocket_impact",
+          "weight": 5225
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:item/ext_rocket_pearl",
+          "weight": 5225
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:item/ext_rocket_cluster",
+          "weight": 5225
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bow",
+          "modifier": [
+            {
+              "type": "minecraft:enchant_randomly",
+              "only_compatible": true,
+              "options": "#rims:bow"
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "only_compatible": true,
+              "options": "#rims:bow"
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              }
+            }
+          ],
+          "weight": 77000
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:item/trap_mine",
+          "weight": 18550
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:item/trap_pit",
+          "weight": 18550
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:item/trap_status",
+          "weight": 18550
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:item/trap_reveal",
+          "weight": 18550
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:item/interfere_pollute",
+          "weight": 2968
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:item/interfere_erode",
+          "weight": 2968
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:item/interfere_shuffle",
+          "weight": 2968
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:item/interfere_disarm",
+          "weight": 2968
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:item/interfere_qilin",
+          "weight": 2968
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:item/interfere_corrupt",
+          "weight": 2968
         }
-    ]
+      ]
+    }
+  ]
 }

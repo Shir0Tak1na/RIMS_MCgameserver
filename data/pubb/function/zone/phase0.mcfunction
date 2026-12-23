@@ -8,6 +8,8 @@ bossbar set phase_bar4 visible false
 bossbar set phase_bar0 visible true
 bossbar set phase_bar0 players @a
 scoreboard players remove phase0_time safe_zone 1
+# 本次缩圈跑完（phase0_time 归零）就停缩圈曲：只在缩圈环节播放
+execute if score phase0_time safe_zone matches 0 run function rims:music/stop
 execute if score phase0_time safe_zone > #shrink_red safe_zone run bossbar set phase_bar0 color blue
 execute if score phase0_time safe_zone <= #shrink_red safe_zone run bossbar set phase_bar0 color red
 # 缩圈进度由 phase_bar0 bossbar 显示，不再占用 actionbar 提示位

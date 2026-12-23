@@ -11,8 +11,9 @@ execute if score timer rims_game matches 12000 if score state rims_game matches 
 
 # ===== 开场保险 =====
 # 状态 2（建图中）且地图已就绪：不管大厅倒计时那条链有没有断，直接入场
-# mg_autostart=1（/game/run 一键开局）时入场由 mapgen/done 负责，这里不抢；=0（大厅开局）时才是兜底
-execute if score state rims_game matches 2 if score mg_autostart mapgen matches 0 if score #map_ready rims_game matches 1 if score lobby_time rims_game matches ..0 run function pubb:game/lobby_go
+# 计划管理器接管后，正常入场由 rims:plan/enter 负责；这里只在「没有计划在跑」时兜底，
+# 否则倒计时还没走完就被这一行抢跑（旧版靠 lobby_time 区分，现在看 plan_phase）
+execute if score plan_phase rims_plan matches 0 if score state rims_game matches 2 if score mg_autostart mapgen matches 0 if score #map_ready rims_game matches 1 if score lobby_time rims_game matches ..0 run function pubb:game/lobby_go
 
 # ===== 空投保险 =====
 # 状态 3（该空投了）但 drop_active 还是 0：说明 launch 没被排上，5 秒后重排一次

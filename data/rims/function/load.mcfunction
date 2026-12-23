@@ -21,7 +21,13 @@ tellraw @a {"text": "反馈邮箱3090454831@qq.com", "color": "white"}
 tellraw @a {"text": "The R.I.M.S. has loaded.", "color": "#95ffe9","bold":true}
 tellraw @a {"text": "域栊™集成处理程式 已就绪.", "color": "#95ffe9","bold":false}
 tellraw @a {"text": "R.I.M.S. 準備完了.", "color": "#95ffe9", "bold": true}
-tellraw @a {"text": "当前版本Latest,2026/12/15,ver0.8.0","color": "#1fffa5"}
+tellraw @a {"text": "当前版本Latest,2026/12/23,ver0.9.1","color": "#1fffa5"}
+
+# 通用开场计划管理器：计分板 + 钩子表（四个玩法的开场都接入这里）
+function rims:plan/load
+
+# 音乐播放：计分板 + 先停一遍上一轮残留
+function rims:music/load
 
 # 场地维度的世界边界（pubb:arena / bridge:arena / colorparty:arena）
 function rims:dim/init
@@ -30,9 +36,16 @@ function rims:dim/init
 function trace:load
 function trace:cfg
 
+# 天弃之子：初始化配置并设定 swon:arena 的空闲边界
+function swon:load
+function swon:dim/init
+
 # 各玩法的适配层必须在 trace:cfg 之后写，否则会被上面的默认值覆盖。
 # pubb 的写在 pubb:load 里（它在下面，顺序天然正确）；bridge:load 自己挂在 load.json 上、比这里早，所以只能在这儿补
 function bridge:trace_adapt/load
 
 # 分发：大逃杀（PUBB）
 function pubb:load
+
+# trace:data cfg 全局共享；reload 时按仍在运行的玩法恢复最后配置
+execute if score #state swon_state matches 1..4 run function swon:trace_adapt/load

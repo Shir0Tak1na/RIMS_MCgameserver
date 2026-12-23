@@ -14,6 +14,14 @@ scoreboard players reset @a trace_opp
 scoreboard players reset @a trace_oo
 scoreboard players reset @a trace_oi
 scoreboard players reset @a trace_oh
+# 受伤窗口与一次性攻击者：新一局第一次受击不能沿用上一局的归因
+scoreboard players reset @a trace_win
+scoreboard players reset @a trace_att
+# 全局键复位：调用方漏写 #killer 时，不能把上一局/上一次的击杀者带进来
+scoreboard players set #killer trace_vals 0
+scoreboard players set #pa trace_vals 0
+scoreboard players set #pb trace_vals 0
+scoreboard players set #abs_use trace_vals 0
 data modify storage trace:data ctx.weapon set value "空手"
 data modify storage trace:data ctx.rs set value "无"
 # last 先摆成完整形状：第一次伤害之前 /trigger trace_panel set 2 也不会因缺键整条失败

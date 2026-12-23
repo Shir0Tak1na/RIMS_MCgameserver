@@ -1,0 +1,10 @@
+{
+  "criteria": {
+    "using": {
+      "trigger": "minecraft:item_used_on_block"
+    }
+  },
+  "rewards": {
+    "function": "swon:disaster/item_used_on_block"
+  }
+}

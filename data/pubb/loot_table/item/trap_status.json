@@ -1,0 +1,83 @@
+{
+  "type": "minecraft:command",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:black_dye",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "迟滞陷阱 | Dread Mine",
+                  "color": "#777777",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "迟滞陷阱。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#777777"
+                  },
+                  {
+                    "text": "Dread Mine.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#777777"
+                  },
+                  {
+                    "text": "作为掉落物落地后自动布置，1 秒后进入待触发状态。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#777777"
+                  },
+                  {
+                    "text": "Deploys automatically after landing as a dropped item and arms after 1 second.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#777777"
+                  },
+                  {
+                    "text": "其他非旁观玩家进入 3 格内时触发，使触发者获得 42 秒的黑暗、失明、挖掘疲劳与反胃。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#777777"
+                  },
+                  {
+                    "text": "When another non-spectator player comes within 3 blocks, inflicts 42 seconds of Darkness, Blindness, Mining Fatigue and Nausea.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#777777"
+                  },
+                  {
+                    "text": "设置者不会触发。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#777777"
+                  },
+                  {
+                    "text": "The placer cannot trigger it.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#777777"
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "custom_item": true,
+                  "id": "rims:trap_status"
+                },
+                "minecraft:max_stack_size": 1,
+                "minecraft:enchantment_glint_override": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

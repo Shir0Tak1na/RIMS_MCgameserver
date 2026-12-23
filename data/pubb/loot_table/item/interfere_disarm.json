@@ -1,0 +1,72 @@
+{
+  "type": "minecraft:command",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:breeze_rod",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "除你武器 | Disarm",
+                  "color": "#88ddff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "命中玩家时，清除其主手与副手中的物品。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#88ddff"
+                  },
+                  {
+                    "text": "On hitting a player, clears the items from both their main hand and offhand.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#88ddff"
+                  },
+                  {
+                    "text": "被清除的物品不会掉落。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#88ddff"
+                  },
+                  {
+                    "text": "Cleared items are not dropped.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#88ddff"
+                  },
+                  {
+                    "text": "成功命中并清除目标手持物后消耗；无法破坏。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#88ddff"
+                  },
+                  {
+                    "text": "Consumed after a successful hit clears the target held items; unbreakable.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#88ddff"
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "custom_item": true,
+                  "id": "rims:interfere_disarm"
+                },
+                "minecraft:max_stack_size": 1,
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:unbreakable": {}
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

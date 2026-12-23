@@ -73,3 +73,5 @@ execute if score cfg_drop rims_cfg matches 0 run scoreboard players set state ri
 execute in pubb:arena run execute if score cfg_drop rims_cfg matches 0 run effect clear @a[tag=alive] minecraft:saturation
 execute if score cfg_drop rims_cfg matches 0 run schedule function pubb:zone/phase_pre 1t
 tellraw @a {"text":"游戏开始！第一阶段结束后开始第一次缩圈。","color":"green","bold":true}
+# cue 2：游戏开始（仅地面撒点模式；空投模式在 drop/launch 里放，避开换维度清音）
+execute if score cfg_drop rims_cfg matches 0 run function rims:music/pubg_start

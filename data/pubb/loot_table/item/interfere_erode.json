@@ -1,0 +1,75 @@
+{
+  "type": "minecraft:command",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stone_sword",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "侵蚀 | Erosion",
+                  "color": "#888888",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "命中玩家时，随机摧毁其背包与快捷栏共 36 格中的 1 件物品。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#888888"
+                  },
+                  {
+                    "text": "On hitting a player, randomly destroys 1 item from the 36 inventory and hotbar slots.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#888888"
+                  },
+                  {
+                    "text": "若该格堆叠多于 1 个，只减少 1 个，余下物品及其组件保留。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#888888"
+                  },
+                  {
+                    "text": "If the chosen stack contains more than 1 item, only 1 is removed and the remainder keeps its components.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#888888"
+                  },
+                  {
+                    "text": "无法破坏。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#888888"
+                  },
+                  {
+                    "text": "Unbreakable.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#888888"
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "custom_item": true,
+                  "id": "rims:interfere_erode"
+                },
+                "minecraft:max_stack_size": 1,
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:enchantments": {
+                  "minecraft:sharpness": 1
+                },
+                "minecraft:unbreakable": {}
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

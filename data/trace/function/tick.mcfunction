@@ -4,5 +4,5 @@
 execute as @a[scores={trace_win=1..}] run scoreboard players remove @s trace_win 1
 execute as @a[scores={trace_win=0}] run scoreboard players reset @s trace_att
 execute as @a[tag=trace_on] run function trace:flush
-# 抗性穿透标记用完即清：hit 里已经读过一次，剩下的是「没有结算到」的残留（例如没打 tag 的玩家）
+# /trigger trace_panel：每位玩家每 tick 最多处理一次面板请求
 execute as @a[scores={trace_panel=1..}] run function trace:dispatch

@@ -2,6 +2,8 @@
 # 注意 title 的 subtitle 必须在 title 之前设置，否则不会显示
 # 已经在结算状态里就不要重复播报 / 重复排 settle
 execute if score state rims_game matches 6 run return 0
+# 本局结束：停掉音乐
+function rims:music/stop
 scoreboard players set state rims_game 6
 function pubb:game/stop_zone
 # 兜底：确保结算后没有任何空投链残留

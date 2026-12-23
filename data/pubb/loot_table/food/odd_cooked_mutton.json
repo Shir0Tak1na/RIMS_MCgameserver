@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cooked_mutton",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "奇食·熟羊肉 | Odd Cooked Mutton",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后随机获得一种状态效果。",
+                    "color": "#b48cff",
+                    "italic": false
+                  },
+                  {
+                    "text": "Grants a random status effect.",
+                    "color": "dark_gray",
+                    "italic": true
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "mystic"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "type": "minecraft:command",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stone_sword",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "背包整理大师 | Inventory Shuffler",
+                  "color": "#cccccc",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "命中玩家时，随机打乱其背包与快捷栏共 36 格内物品的位置。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#cccccc"
+                  },
+                  {
+                    "text": "On hitting a player, randomly shuffles the positions of items across the 36 inventory and hotbar slots.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#cccccc"
+                  },
+                  {
+                    "text": "物品的数量、NBT 与组件保持不变。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#cccccc"
+                  },
+                  {
+                    "text": "Item counts, NBT and components are preserved.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#cccccc"
+                  },
+                  {
+                    "text": "无法破坏。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#cccccc"
+                  },
+                  {
+                    "text": "Unbreakable.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#cccccc"
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "custom_item": true,
+                  "id": "rims:interfere_shuffle"
+                },
+                "minecraft:max_stack_size": 1,
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:enchantments": {
+                  "minecraft:knockback": 3
+                },
+                "minecraft:unbreakable": {}
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

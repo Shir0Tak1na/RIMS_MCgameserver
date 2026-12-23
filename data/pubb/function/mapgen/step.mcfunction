@@ -20,7 +20,14 @@ function pubb:mapgen/pick
 data modify storage pubb:mapgen job set value {}
 execute store result storage pubb:mapgen job.x int 1 run scoreboard players get mg_sx mapgen
 execute store result storage pubb:mapgen job.z int 1 run scoreboard players get mg_sz mapgen
-execute store result storage pubb:mapgen job.y int 1 run data get storage pubb:mapgen sel.y
+# job.y = 模块 y + 可选 dy + 全局 mg_dy（没有 dy、mg_dy=0 时与旧行为完全一致）
+scoreboard players set #job_y mapgen 0
+execute store result score #job_y mapgen run data get storage pubb:mapgen sel.y
+scoreboard players set #dy mapgen 0
+execute if data storage pubb:mapgen sel.dy run execute store result score #dy mapgen run data get storage pubb:mapgen sel.dy
+scoreboard players operation #job_y mapgen += #dy mapgen
+scoreboard players operation #job_y mapgen += mg_dy mapgen
+execute store result storage pubb:mapgen job.y int 1 run scoreboard players get #job_y mapgen
 data modify storage pubb:mapgen job.tpl set from storage pubb:mapgen sel.tpl
 execute if data storage pubb:mapgen sel.indoor run data modify storage pubb:mapgen job.indoor set from storage pubb:mapgen sel.indoor
 execute if data storage pubb:mapgen sel.pit run data modify storage pubb:mapgen job.pit set from storage pubb:mapgen sel.pit
@@ -31,7 +38,7 @@ execute if score mg_rot mapgen matches 0 run data modify storage pubb:mapgen job
 execute if score mg_rot mapgen matches 1 if score mg_r mapgen matches 1 run data modify storage pubb:mapgen job.rot set value "none"
 execute if score mg_rot mapgen matches 1 if score mg_r mapgen matches 2 run data modify storage pubb:mapgen job.rot set value "clockwise_90"
 execute if score mg_rot mapgen matches 1 if score mg_r mapgen matches 3 run data modify storage pubb:mapgen job.rot set value "180"
-execute if score mg_rot mapgen matches 1 if score mg_r mapgen matches 4 run data modify storage pubb:mapgen job.rot set value "anticlockwise_90"
+execute if score mg_rot mapgen matches 1 if score mg_r mapgen matches 4 run data modify storage pubb:mapgen job.rot set value "counterclockwise_90"
 execute unless data storage pubb:mapgen job.rot run data modify storage pubb:mapgen job.rot set value "none"
 
 # 放置：成功 → 通用收尾；失败 → 入重试队列（连同 indoor/pit 一起，重试后才不会丢点位）

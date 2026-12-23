@@ -1,0 +1,83 @@
+{
+  "type": "minecraft:command",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:red_dye",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "地雷 | Mine",
+                  "color": "#ff5555",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "地雷。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#ff5555"
+                  },
+                  {
+                    "text": "Mine.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#ff5555"
+                  },
+                  {
+                    "text": "作为掉落物落地后自动布置，1 秒后进入待触发状态。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#ff5555"
+                  },
+                  {
+                    "text": "Deploys automatically after landing as a dropped item and arms after 1 second.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#ff5555"
+                  },
+                  {
+                    "text": "其他非旁观玩家进入 2 格内时触发一次末影水晶爆炸。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#ff5555"
+                  },
+                  {
+                    "text": "When another non-spectator player comes within 2 blocks, triggers a single End Crystal explosion.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#ff5555"
+                  },
+                  {
+                    "text": "设置者不会触发。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#ff5555"
+                  },
+                  {
+                    "text": "The placer cannot trigger it.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#ff5555"
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "custom_item": true,
+                  "id": "rims:trap_mine"
+                },
+                "minecraft:max_stack_size": 1,
+                "minecraft:enchantment_glint_override": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

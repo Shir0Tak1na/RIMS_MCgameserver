@@ -1,4 +1,5 @@
 # 幂等停止：还原场地、清理状态、送回准备区
+function rims:music/stop
 schedule clear bridge:debug/build_now
 schedule clear bridge:game/balance
 schedule clear bridge:debug/restore_now

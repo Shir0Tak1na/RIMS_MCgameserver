@@ -1,0 +1,75 @@
+{
+  "type": "minecraft:command",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_sword",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "污染之剑 | Pollution Blade",
+                  "color": "#aaaaaa",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "命中玩家时，给予其一片无法堆叠的淡灰色染色玻璃板。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#aaaaaa"
+                  },
+                  {
+                    "text": "On hitting a player, gives them a non-stackable light gray stained glass pane.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#aaaaaa"
+                  },
+                  {
+                    "text": "玻璃板最多堆叠 1 个，背包已满时会掉落在附近。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#aaaaaa"
+                  },
+                  {
+                    "text": "Each pane has a maximum stack size of 1; any that cannot fit is dropped nearby.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#aaaaaa"
+                  },
+                  {
+                    "text": "无法破坏。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#aaaaaa"
+                  },
+                  {
+                    "text": "Unbreakable.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#aaaaaa"
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "custom_item": true,
+                  "id": "rims:interfere_pollute"
+                },
+                "minecraft:max_stack_size": 1,
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:enchantments": {
+                  "minecraft:sharpness": 1
+                },
+                "minecraft:unbreakable": {}
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

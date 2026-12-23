@@ -59,6 +59,14 @@ scoreboard objectives add kf_recent_k dummy "KF Recent"
 data modify storage pubb:kf cause set value "未知"
 scoreboard objectives add inf_snow dummy "Inf Snow"
 scoreboard objectives add inf_code dummy "Inf Block Code"
+# 无限物品各自的待补回状态：分类隔离，使用其他无限物品不会覆盖还在排队的补回
+scoreboard objectives add inf_bucket dummy "Inf Bucket"
+scoreboard objectives add inf_milk dummy "Inf Milk"
+scoreboard objectives add inf_wind dummy "Inf Wind Charge"
+scoreboard objectives add inf_boat dummy "Inf Boat"
+scoreboard objectives add inf_block dummy "Inf Block"
+scoreboard objectives add inf_ladder dummy "Inf Ladder"
+scoreboard objectives add inf_web dummy "Inf Web"
 scoreboard objectives add rims_px dummy
 scoreboard objectives add rims_py dummy
 scoreboard objectives add rims_pz dummy
@@ -89,3 +97,4 @@ advancement revoke @a only pubb:player/use_grow_mushroom
 advancement revoke @a only pubb:player/use_shrink_mushroom
 advancement revoke @a only pubb:player/mushroom_hurt_player
 advancement revoke @a only pubb:player/mushroom_attack
+function pubb:ext/load
