@@ -819,7 +819,15 @@
                                     "consume_seconds": 0.4,
                                     "animation": "eat",
                                     "has_consume_particles": false,
-                                    "sound": "minecraft:entity.generic.eat"
+                                    "sound": "minecraft:entity.generic.eat",
+                                    "on_consume_effects": [
+                                        {
+                                            "type": "minecraft:remove_effects",
+                                            "effects": [
+                                                "minecraft:poison"
+                                            ]
+                                        }
+                                    ]
                                 }
                             }
                         }
@@ -1077,7 +1085,24 @@
                                     "consume_seconds": 0.4,
                                     "animation": "eat",
                                     "has_consume_particles": false,
-                                    "sound": "minecraft:entity.generic.eat"
+                                    "sound": "minecraft:entity.generic.eat",
+                                    "on_consume_effects": [
+                                        {
+                                            "type": "minecraft:apply_effects",
+                                            "effects": [
+                                                {
+                                                    "id": "minecraft:regeneration",
+                                                    "duration": 100,
+                                                    "amplifier": 1
+                                                },
+                                                {
+                                                    "id": "minecraft:absorption",
+                                                    "duration": 2400,
+                                                    "amplifier": 0
+                                                }
+                                            ]
+                                        }
+                                    ]
                                 }
                             }
                         }
@@ -1206,7 +1231,13 @@
                                     "consume_seconds": 0.4,
                                     "animation": "eat",
                                     "has_consume_particles": false,
-                                    "sound": "minecraft:entity.generic.eat"
+                                    "sound": "minecraft:entity.generic.eat",
+                                    "on_consume_effects": [
+                                        {
+                                            "type": "minecraft:teleport_randomly",
+                                            "diameter": 16.0
+                                        }
+                                    ]
                                 }
                             }
                         }
