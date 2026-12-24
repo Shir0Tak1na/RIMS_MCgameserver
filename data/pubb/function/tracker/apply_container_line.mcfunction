@@ -1,1 +1,0 @@
-$execute if items entity @s container.$(slot) minecraft:recovery_compass[minecraft:custom_data~{rims_tracker:true}] run data modify entity @s Inventory[{Slot:$(slot)b}].components."minecraft:lodestone_tracker" set value {target:{dimension:"pubb:arena",pos:[I;$(x),$(y),$(z)]},tracked:true}

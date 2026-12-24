@@ -67,6 +67,12 @@ scoreboard objectives add inf_boat dummy "Inf Boat"
 scoreboard objectives add inf_block dummy "Inf Block"
 scoreboard objectives add inf_ladder dummy "Inf Ladder"
 scoreboard objectives add inf_web dummy "Inf Web"
+# 追踪指针状态（延迟一拍原地补回与指向更新，防满包吞物品与多玩家同 tick 串位）
+scoreboard objectives add tracker_state dummy
+scoreboard objectives add tracker_slot dummy
+scoreboard objectives add tracker_tx dummy
+scoreboard objectives add tracker_ty dummy
+scoreboard objectives add tracker_tz dummy
 scoreboard objectives add rims_px dummy
 scoreboard objectives add rims_py dummy
 scoreboard objectives add rims_pz dummy
