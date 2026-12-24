@@ -21,7 +21,7 @@ tellraw @a {"text": "反馈邮箱3090454831@qq.com", "color": "white"}
 tellraw @a {"text": "The R.I.M.S. has loaded.", "color": "#95ffe9","bold":true}
 tellraw @a {"text": "域栊™集成处理程式 已就绪.", "color": "#95ffe9","bold":false}
 tellraw @a {"text": "R.I.M.S. 準備完了.", "color": "#95ffe9", "bold": true}
-tellraw @a {"text": "当前版本Latest,2026/12/23,ver0.9.1","color": "#1fffa5"}
+tellraw @a {"text": "当前版本Latest,ver0.9.1+20261224-221147","color": "#1fffa5"}
 
 # 通用开场计划管理器：计分板 + 钩子表（四个玩法的开场都接入这里）
 function rims:plan/load
