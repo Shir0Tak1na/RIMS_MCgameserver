@@ -49,7 +49,7 @@ rims:dim/evacuate 送回主世界（位置 + 个人重生点一起复位）
 
 - **当前版本是 0.9.1**（2026-12-23 定版；2026-12-24 用户确认当时全部测试通过，并补修外部 issue 的吸收伤害追溯）。`/reload` 后聊天栏显示 `ver0.9.1`；本版把 0.9.0 之后 2026-12-18、12-19、12-23 各批改动一并归档，详见 [变更记录](docs/CHANGELOG.md)。
 - 版本号是发布批次标记，由维护者结合整体验收决定；通过证据分为用户实机汇总、静态检查和隔离服务端冒烟，不能互相替代。
-- 当前 0.9.1 已是定版，变更记录不再保留单独的「未发布」小节；之后的新改动以 git 历史和顶部新版本为准。
+- 2026-12-24 晚 main 快进并入 Vellow 的 5 个上游修复，**版本串仍为 0.9.1、原 v0.9.1 tag 不移动**；这不代表上游 12-24 的后续修复已升版，详见 [变更记录](docs/CHANGELOG.md)。定版后的改动保存在 git 历史，是否再定版由维护者决定。
 
 首次进入会创建四个维度（`pubb:arena` / `bridge:arena` / `colorparty:arena` / `swon:arena`），地形统一为「基岩 −64 + 128 层水 = 水面 y64」。
 
@@ -111,7 +111,7 @@ rims:dim/evacuate 送回主世界（位置 + 个人重生点一起复位）
 
 ```
 data/
-  pubb/          大逃杀本体（958 个函数）
+  pubb/          大逃杀本体（1009 个函数；含 2026-12-24 并入的上游修复）
     function/    game drop zone loot mapgen final bomb item tint infinite give tracker
                  mushroom ingot_sword artifact food wanted death damage trace killfeed stats
                  hud reset cfg help player dim plan ext projectile trap interference inventory
