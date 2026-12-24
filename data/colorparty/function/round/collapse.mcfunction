@@ -4,7 +4,7 @@ scoreboard players operation #fall cp_tmp = fall_delay cp_cfg
 execute as @a[tag=cp_alive] run item replace entity @s hotbar.4 with minecraft:air
 title @a subtitle {"text":"没有站在目标颜色上","color":"gray"}
 title @a title {"text":"掉落！","color":"red","bold":true}
-execute in colorparty:arena run playsound minecraft:entity.generic.explode master @a 0 201 0 0.7 1
+execute in colorparty:arena run playsound minecraft:entity.generic.explode master @a[distance=0..] 0 201 0 0.7 1
 execute in colorparty:arena run particle minecraft:explosion 0 201 0 0 0 0 0 1
 # 只保留目标那一类方块，其余 31 类全部清掉
 execute in colorparty:arena run execute unless score #target cp_tmp matches 1 run fill -30 200 -30 29 200 29 minecraft:air replace #colorparty:white_concrete

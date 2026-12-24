@@ -1,5 +1,15 @@
 # 变更记录
 
+### 2026-12-24 · 跨维度选择器安全修复（版本不变，未升版）
+
+- **根因实证**：隔离 26.3 服务端 marker 计分探针确认，裸 `@a/@e` 即使位于 `execute in <维度>` / `execute in … run execute as @e` 内仍跨所有已加载维度；选择器加 `distance=0..` 才锁定执行维度。此前 `rims:tick` 的“选择器是维度作用域”注释不成立，已修正。
+- **PUBB**：`ext/tick` 由每种实体四条维度分支收敛为一条，修复弹道/陷阱每 tick 跑四次的 4 倍速（20t 布防恢复正常）；`death/tick` 只处理 arena 内 `alive`；`death/drop` 28 处最近尸体物品查找、`killfeed/attack` 两处最近受伤者、`itemkiller` 清掉落物全部加 `distance=0..`。
+- **战桥**：`tick` 的 `br_spec` 发放与 `game/late_join` 加 `distance=0..`，不再自动拉场外玩家观战/补队（主世界新进服者保持原状）；原因适配 `cause_*` 限定 `bridge:arena`，`attack` 候选加距离。
+- **天弃之子**：`game/start`、`arena/done` 清掉落物，`carnival/end` 清滞留云雾，`lava/rise` 既有物品标记/转换物清理，`hot_potato/end` 山芋星清理，以及灾害收尾按 `swon_participant` 清效果/属性/队伍均加 `distance=0..`，不再误删其他维度掉落物或动到场外报名失败者。
+- **探针/派对**：`probe:pubb` / `probe:anomaly` 圈心检查真正限定 arena；色盲派对五处固定场地音效听众限定 arena。
+- **仍需决策**：PUBB/战桥/色盲派对无显式报名、自动把全服生存/冒险者当参赛者（含 PUBB 大厅清末影箱，原审计 P0#1）属产品/架构问题，未在本轮硬改，见 `docs/issues/ISSUE-001…`；另立 gamerule 原值恢复与战利品容量两 issue。
+- **检查**：新增 `tools/check_dimension_scope.py` 与 GitHub Actions；`check_pack.py` exit 0（函数 1810，引用 6607，宏 491，JSON 1037），`check_dimension_scope.py` exit 0（保留 ISSUE-001 的 10 条 WARN），`check_loot.py` exit 0（原容量 WARN）。详见 `docs/修复报告_跨维度选择器_2026-12-24.md`；尚未做真人整局回归。
+
 ## 0.9.1 — 2026-12-23 · PUBB 修复、异色食物直取与扩展物品
 
 > 版本串已同步：`pack.mcmeta`、`rims:load` 聊天栏、`pubb:help`、`trace:probe` 均为 **0.9.1**。本版把 0.9.0 之后积累的 2026-12-18／12-19／12-23 各批改动一并定版归档；2026-12-24 用户确认当时全部测试通过，随后复核并补修外部 issue 的吸收伤害追溯。各行证据见 [回归测试清单](回归测试清单.md)、[实现与验收记录](PUBB扩展物品_实现与验收.md) 与 [外部 issue 复核](外部issue复核_2026-12-24.md)；用户确认是汇总，复核后补入的 trace 分支不在那次实机汇总内。
