@@ -1,6 +1,5 @@
 {
     "values": [
-        "fbo:maps/classic49/build",
         "fbo:mapgen/map/build"
     ]
 }

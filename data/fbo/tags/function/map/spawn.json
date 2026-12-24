@@ -1,6 +1,5 @@
 {
     "values": [
-        "fbo:maps/classic49/spawn",
         "fbo:mapgen/map/spawn"
     ]
 }

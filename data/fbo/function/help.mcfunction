@@ -1,7 +1,7 @@
 # FBO 命令索引。报名、退出口令及发车模式入口均可直接点击执行。
 function fbo:load
 tellraw @s [{"text":"Force Back Others","color":"aqua","bold":true},{"text":"　—— 把其他玩家击落擂台；to_death 最后存活者胜，to_top 限时最高分胜，random 发车时随机抽取。","color":"gray"}]
-tellraw @s [{"text":"装备：","color":"gold"},{"text":"击退 I 木棍、冲击 I 不可破坏弓、64 白色羊毛（约 5 秒后消失）、效率 V 不可破坏剪刀（可拆白色羊毛）。","color":"gray"}]
+tellraw @s [{"text":"装备：","color":"gold"},{"text":"击退 I 木棍、冲击 II 不可破坏弓、64 白色羊毛（约 5 秒后消失）、效率 V 不可破坏剪刀（可拆白色羊毛）。","color":"gray"}]
 tellraw @s [{"text":"[点击加入候场]","color":"green","bold":true,"click_event":{"action":"run_command","command":"/function fbo:join"},"hover_event":{"action":"show_text","value":"/function fbo:join — 加入候场（主世界）"}},{"text":"　加入候场；报名开始后也可直接点击报名广播","color":"gray"}]
 tellraw @s [{"text":"[点击退出入口]","color":"red","bold":true,"click_event":{"action":"run_command","command":"/function fbo:leave"},"hover_event":{"action":"show_text","value":"/function fbo:leave — 退出报名或候场"}},{"text":"　退出报名或候场（报名阶段会广播人数变化）","color":"gray"}]
 tellraw @s [{"text":"[打开 start 模式选择菜单]","color":"aqua","bold":true,"click_event":{"action":"run_command","command":"/function fbo:start"},"hover_event":{"action":"show_text","value":"/function fbo:start — 点击选择 random / to_death / to_top"}},{"text":"　先点选本局模式，再开启 60 秒聊天报名；时间到后达到 min_players 才发车","color":"gray"}]
@@ -24,4 +24,4 @@ tellraw @s [{"text":"配置：","color":"gold"},{"text":"/scoreboard players set
 tellraw @s [{"text":"配置：","color":"gold"},{"text":"/scoreboard players set refill_interval fbo_cfg 1200","color":"gray"},{"text":"（每多少 tick 补一次装备）","color":"gray"}]
 tellraw @s [{"text":"配置：","color":"gold"},{"text":"/scoreboard players set top_duration fbo_cfg 180","color":"gray"},{"text":"（to_top 限时秒数，10..3600）","color":"gray"}]
 tellraw @s [{"text":"配置：","color":"gold"},{"text":"/scoreboard players set top_score_window fbo_cfg 200","color":"gray"},{"text":"（击落前多少 tick 内的最后一次玩家伤害算归因，20..1200）","color":"gray"}]
-tellraw @s [{"text":"配置：","color":"gold"},{"text":"/scoreboard players set map fbo_cfg 0","color":"gray"},{"text":"（已注册地图编号，默认 0=classic49；发车前生效，未注册会回退 0）","color":"gray"}]
+tellraw @s [{"text":"配置：","color":"gold"},{"text":"当前固定使用地图 1=mapgen 随机地图；旧地图 0=classic49 已停用，发车前会回退到 mapgen。","color":"gray"}]

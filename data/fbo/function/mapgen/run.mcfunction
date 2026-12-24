@@ -10,5 +10,7 @@ function fbo:mapgen/pick
 execute unless data storage fbo:mapgen sel.id run tellraw @a [{"text":"[FBO MapGen] ","color":"red","bold":true},{"text":"加权抽取失败，已中止。","color":"red"}]
 execute unless data storage fbo:mapgen sel.id run return 0
 tellraw @a [{"text":"[FBO MapGen] ","color":"light_purple","bold":true},{"text":"本局场地模块：","color":"gray"},{"nbt":"sel.name","storage":"fbo:mapgen","color":"gold"}]
-$execute in fbo:arena run function $(fn)
+# 宏展开必须随带参调用发生。fn 在抽取完成后才确定，所以复制到 args 再交给专用的宏函数。
+data modify storage fbo:mapgen args.fn set from storage fbo:mapgen sel.fn
+function fbo:mapgen/build_selected with storage fbo:mapgen args
 return 1

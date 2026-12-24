@@ -20,7 +20,7 @@
             {
               "type": "minecraft:set_enchantments",
               "enchantments": {
-                "minecraft:punch": 1
+                "minecraft:punch": 2
               }
             }
           ]
