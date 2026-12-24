@@ -1,5 +1,7 @@
 # 只在 fbo:arena 里执行。先测高度，与当前地图的 #fall_y 淘汰线比较，再按模式处理，最后判终局。
 execute unless score #state fbo_state matches 1 run return 0
+# FBO 不用末影螨机制：末影珍珠落地产生后会立刻清除，避免留下末影螨或误伤玩家。
+kill @e[type=minecraft:endermite]
 execute as @a[tag=fbo_alive] run function fbo:player/probe_height
 execute if score #mode fbo_tmp matches 0 as @a[tag=fbo_alive] if score @s fbo_py <= #fall_y fbo_tmp run function fbo:player/eliminate
 execute if score #mode fbo_tmp matches 1 as @a[tag=fbo_alive] if score @s fbo_py <= #fall_y fbo_tmp run function fbo:mode/fall_top

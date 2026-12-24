@@ -1,6 +1,6 @@
 # Force Back Others（FBO）说明
 
-> 状态：双模式开发版（2026-12-24，含天空周期掉落的箭与末影珍珠、效率 V 剪刀、约 5 秒自动消失的临时羊毛、60 秒聊天报名自动发车、可点击报名与三模式菜单、可按编号注册/选择新地图的地图接口，以及仿 PUBB 的 MapGen）。新命名空间 `fbo`、新维度 `fbo:arena`，数据包静态检查与地图接口契约检查通过。原有玩法、点击报名、三模式菜单与临时羊毛/末影珍珠已由用户实机验证；**MapGen 与地图接口仍以实机复测为准**。
+> 状态：双模式开发版（2026-12-24，含天空周期掉落的箭与末影珍珠、效率 V 剪刀、约 5 秒自动消失的临时羊毛、60 秒聊天报名自动发车、可点击报名与三模式菜单、可按编号注册/选择新地图的地图接口、仿 PUBB 的 MapGen、开局持续饱和与 2 秒缓慢 IV/失明及末影螨即时清理）。新命名空间 `fbo`、新维度 `fbo:arena`，数据包静态检查与地图接口契约检查通过。原有玩法、点击报名、三模式菜单与临时羊毛/末影珍珠已由用户实机验证；**MapGen、地图接口与最新状态效果/清理调整仍以实机复测为准**。
 >
 > 基线：`main` v0.9.1（`c700240`）；开发分支 `feature/fbo`。本功能只新增/修改 `data/fbo/**`、`tools/check_pack.py` 中 FBO 静态检查兼容改动和 `docs/FBO_*.md`，不修改原有函数、标签、维度、计分板、规则或资源。新增地图请从 [FBO 地图接口与新增地图指南](FBO_地图接口.md) 开始。
 
@@ -39,13 +39,14 @@
 - 新装备配套场地：四角各有一个 5×5 的贯通缺口（可直接击落、可用羊毛搭桥/封口，都不压出生点），内圈有四根 3×3×2 的深板岩砖掩体柱（挡住平射箭线、可绕柱近战，柱子顶面可垫羊毛上去捡箭）。场地不上屋顶，避免天降箭落在无法到达的顶上。
 - 最多 8 个随机分配、面向中心的出场点，默认图围在台面上；新图在 `spawn` 钩子中按 `fbo_slot` 1..8 提供各自出生点。
 - 入场清空背包、清效果，设冒险模式；每人发一组 64 个白色羊毛（带 `minecraft:can_place_on: {}`，因此冒险模式也能放置来搭桥/挡箭，但仍不能破坏擂台）、一根击退 I 木棍、一把冲击 II 且无法破坏的弓、一把效率 V 且无法破坏的剪刀，并给抗性提升 V（放大器 4、无限、隐藏粒子）避免被意外打死；同时给发光（`minecraft:glowing`，放大器 0、无限、隐藏粒子），让所有存活参赛者隔着方块也能看见彼此。剪刀带 `fbo_kit:"shears"` 标记，附魔效率 V、`minecraft:unbreakable: {}`，冒险模式可通过 `minecraft:can_break` 只破坏 `minecraft:white_wool`（不能破坏擂台、掩体柱或其他方块）。
+- **开局饱和与短暂负面效果**：`player/equip` 在抗性 V、发光之后额外给持续饱和（`minecraft:saturation`，放大器 0、无限时长、隐藏粒子），因此从开局起整局拥有饱和；to_top 每次复活重新调用 `equip`，也会补回持续饱和。`game/start` 在给所有 `fbo_alive` 发装之后，再分别以 `effect give @s minecraft:slowness 2 3 true` 给 2 秒缓慢 IV（amplifier 3）、以 `effect give @s minecraft:blindness 2 0 true` 给 2 秒失明；这两条只在发车函数里执行一次，`equip`/`fall_top` 不含它们，所以复活不会再次被缓慢或失明。`help` 的装备提示同步说明。
 - 木棍、弓和剪刀分别带 `fbo_kit:"stick"` / `fbo_kit:"bow"` / `fbo_kit:"shears"` 自定义数据，补装时只数这三件初始装备，不会把普通木棍/弓/剪刀误当成补装目标。FBO 羊毛也带 `fbo_kit:"wool"` 标记，供放置成就精确识别。
 - **临时羊毛**：对局中在 `fbo:arena` 用 FBO 白色羊毛放下的每块羊毛，都会被 `placed_block` 成就奖励函数（`advancement/blocks/place.json` → `blocks/on_place`）捕获；它从玩家眼睛沿视线以 0.05 格步进、最远 5.0 格找白羊毛，在方块坐标召唤带 `fbo_wool_tracked` 的 marker，并把 `fbo_wool_age` 设为 100。`game/tick_in_arena` 每 tick 调 `blocks/tick`，marker 扣 1；到 0 时若该格仍是白色羊毛就 `setblock ... air`，随后删除 marker，所以正常追踪时是**放置后约 100 tick（5 秒）自动消失**，每块独立计时。若羊毛被其他方式提前拆掉，marker 发现自己下方不是白羊毛就删除，不再清除该格后来的方块。`game/start` 发车前的 `arena/wipe` 会整区清空（所有方块和非玩家实体），因此也清掉旧地图、旧羊毛与旧 marker；`game/cleanup` 与 `game/stop` 仍调 `blocks/clear_all`：先删除仍有效的标记，再对 forceload 的 4×4 区块（x/z=-32..31）从 y=-64 到 y=319 逐段执行 `minecraft:air replace minecraft:white_wool`（55 段、每段最多 28672 格，不超过默认修改上限）。终局/中止清理不依赖 marker 是否命中，整个已加载游戏区的白色羊毛都会被清掉，包括漏标的临时羊毛；计时到期仍使用 marker 路线。
 - 对局中默认每 100 tick（5 秒）在随机一名存活玩家上方 30 格生成一支可拾取的箭；箭落在 `fbo:arena`，持续到本局结束。频率可由 `arrow_interval` 调整。旧版默认 40 tick 会在更新后首次加载 FBO 配置时由 `fbo:config/defaults` 一次性迁移为 100 tick（用 `fbo_meta` 的 `#arrow_default_100` 记录迁移已完成），其他合法自定义值不覆盖。
-- 对局中默认每 200 tick（10 秒）再在随机一名存活玩家上方 30 格生成一颗末影珍珠，`PickupDelay:10s`，落在 `fbo:arena`，捡起后可投掷传送；频率由 `pearl_interval` 调整（默认 200，范围 100..7200 tick）。`game/start` 把 `#arrow_timer`、`#pearl_timer`、`#kit_timer` 清零；`kit/tick` 分别累计，达到阈值后调用 `kit/drop_arrow`、`kit/drop_pearl` 或 `kit/refill_all` 并把对应计时清零。终局与中止时 `arena/clear_drops` 还会清除投掷出去的 `minecraft:ender_pearl` 实体。
+- 对局中默认每 200 tick（10 秒）再在随机一名存活玩家上方 30 格生成一颗末影珍珠，`PickupDelay:10s`，落在 `fbo:arena`，捡起后可投掷传送；频率由 `pearl_interval` 调整（默认 200，范围 100..7200 tick）。`game/start` 把 `#arrow_timer`、`#pearl_timer`、`#kit_timer` 清零；`kit/tick` 分别累计，达到阈值后调用 `kit/drop_arrow`、`kit/drop_pearl` 或 `kit/refill_all` 并把对应计时清零。终局与中止时 `arena/clear_drops` 还会清除投掷出去的 `minecraft:ender_pearl` 实体。原版末影珍珠落地有 5% 概率生成末影螨；FBO 不使用末影螨机制，`game/tick_in_arena` 在 state=1 守卫之后每 tick 执行 `kill @e[type=minecraft:endermite]`，`arena/clear_drops` 也追加同一清理，因此 FBO 对局中珍珠仍可传送但不会留下末影螨，终局/中止/下次发车前会清掉残留。
 - 默认每 1200 tick（1 分钟）检查所有存活玩家的整套装备：白色羊毛少于 64 个时补回 64 个；初始木棍、弓或剪刀缺失时各补一件。检测覆盖整背包（含副手），不动箭和其他物品；补装间隔可由 `refill_interval` 调整。
 - **to_death**：每 tick 经 `player/probe_height` 读取存活玩家 Y 并与当前局 `#fall_y fbo_tmp` 比较；**Y ≤ `#fall_y` 即淘汰**（当前 MapGen 三种图均为 56，其他地图可在 `meta` 声明）：移出存活名单、清包清效果、改旁观并调用 `#fbo:map/spectate`（默认图送到擂台上空俯视）。两人及以上参赛（`#participants ≥ 2`）时，只剩 1 名存活者则该玩家获胜并加 1 胜场；0 人存活则平局。单人测试局（`#participants = 1`）：存活 1 人时不结算并继续自调度，掉箭/补装计时照常；玩家落台后存活 0 人，按平局调用 `finish` 并送回。管理员可随时 `stop`。
-- **to_top**：同一动态高度线 `Y ≤ #fall_y`（当前 MapGen 为 56），但掉台玩家不淘汰：立即清背包/效果，调用 `#fbo:map/spawn` 随机传送到八个出生点之一（核心临时将 `fbo_slot` 换成 `random value 1..8`，传送后恢复），重新 `player/equip`（其中包含发光、剪刀与羊毛）并发持续生命恢复 V（amplifier 4），再用 `player/probe_height` 将 `fbo_py` 重置为实际 Y（不再写死 65）。`fbo_alive` 从不缩减；每 tick 继续自调度直到 `#elapsed >= #top_total`，与剩余人数无关。普通伤害用抗性 V + 再生 V 抑制，核心是积分而非耗血。
+- **to_top**：同一动态高度线 `Y ≤ #fall_y`（当前 MapGen 为 56），但掉台玩家不淘汰：立即清背包/效果，调用 `#fbo:map/spawn` 随机传送到八个出生点之一（核心临时将 `fbo_slot` 换成 `random value 1..8`，传送后恢复），重新 `player/equip`（其中包含发光、剪刀、羊毛与持续饱和）并发持续生命恢复 V（amplifier 4），再用 `player/probe_height` 将 `fbo_py` 重置为实际 Y（不再写死 65）。`fbo_alive` 从不缩减；每 tick 继续自调度直到 `#elapsed >= #top_total`，与剩余人数无关。普通伤害用抗性 V + 再生 V 抑制，核心是积分而非耗血。复活不会再次施放开局 2 秒缓慢/失明。
 - **to_top 归因**：`fbo:mode/hurt` 由自定义 `entity_hurt_player` 成就奖励触发，每次先 `advancement revoke @s only fbo:mode/hurt`，仅在 to_top 进行中把当前 `execute on attacker` 的有效存活参赛者槽位写入 `#hit_att fbo_tmp`，再以受害者 `@s` 调 `mode/record_hit`；自伤忽略，记录 victim 的 `fbo_last_hit=攻击者槽位` 与 `fbo_hit_time=#elapsed`。掉台时 `fall_top` 若发现 `0 ≤ #elapsed - fbo_hit_time ≤ top_score_window fbo_cfg` 且 `fbo_last_hit≥1`，则给该槽位参赛者 `fbo_score +1`，然后清空受害者记录。超时/环境/自己导致的掉台不得分；同一次掉台只计一次。
 - **to_top 结算**：时间到取 participant 的最高 `fbo_score`；最高分≥1 时所有同分者成为 `fbo_winner` 并 `fbo_wins +1`，1 人/多人分别显示胜者/并列胜者标题与广播；全为 0 分则平局。`scoreboard objectives setdisplay sidebar fbo_score` 在开局显示积分榜，结算或 `stop` 时按 `colorparty`/`bridge` 的既有权衡恢复 `scoreboard objectives setdisplay sidebar rims_hud`；actionbar 由 `mode/tick` 展示向上取整的剩余秒数。若单独使用 FBO、没有 `rims_hud`，恢复命令失败但分数清除后侧栏自然为空。
 - **管理员调试分支**（仅 `ministerstart` 设置 `#debug fbo_tmp=1`，并给调用者 `fbo_debug_admin` 标签；正式 `start` 时 `#debug=0`）：`ministerstart` 调用期间临时设置 `min_players=1`、`top_duration=20` 供 `game/start` 快照，返回后还原。to_death 在 `tick_in_arena` 中改为 `#elapsed>=200` 即调 `finish`，`finish_to_death` 把 `fbo_debug_admin` 直接标为 `fbo_winner` 并 `fbo_wins +1`，忽略存活人数；to_top 的 `start_top` 把调用者的 `fbo_score` 设为 1（其他人为 0），`give_point` 对非调用者提前 `return 0`，使调用者保持唯一最高分并在 `#top_total=400` 时正常结算。`game/cleanup` / `game/stop` 清除调试标签并把 `#debug` 归零；`ministerstart` 发车失败也会回滚。调试发车同样经地图接口解析/建图（当前只启用 `map=1`，每次随机抽一张 MapGen 整图；设 `0` 会被改回 `1`）。
@@ -144,7 +145,7 @@ data/fbo/
    │  ├─ reserve_chunks.mcfunction   # forceload add -32 -32 16 16
    │  ├─ wipe.mcfunction             # 发车前清空管理区 x/z=-32..31、y=-64..319，并清非玩家实体
    │  ├─ build.mcfunction            # 兼容别名：用已解析的 #map 转调 #fbo:map/build
-   │  ├─ clear_drops.mcfunction      # 清 fbo:arena 内残留的物品/箭矢/末影珍珠实体
+   │  ├─ clear_drops.mcfunction      # 清 fbo:arena 内残留的物品/箭矢/末影珍珠/末影螨实体
    │  └─ release_chunks.mcfunction   # forceload remove -32 -32 16 16
    ├─ map/
    │  ├─ resolve.mcfunction          # 快照 map 配置、校验注册、初始化 #fall_y/#map_ok，失败回退1=mapgen
@@ -162,7 +163,7 @@ data/fbo/
    │  └─ enter.mcfunction            # 对 fbo_alive 调用 #fbo:map/spawn（出生点已迁入各图模块）
    ├─ player/
    │  ├─ prepare.mcfunction          # 记录坐标、清包清效果、冒险
-   │  ├─ equip.mcfunction            # 羊毛/木棍/弓/剪刀 + 抗性提升 V + 发光
+   │  ├─ equip.mcfunction            # 羊毛/木棍/弓/剪刀 + 抗性提升 V + 发光 + 持续饱和
    │  ├─ probe_height.mcfunction     # 写入 fbo_py
    │  ├─ eliminate.mcfunction        # 淘汰 → 旁观并调用 #fbo:map/spectate
    │  └─ release.mcfunction          # 回主世界原坐标、清 FBO 状态、生存
@@ -170,7 +171,7 @@ data/fbo/
    │  ├─ start.mcfunction
    │  ├─ stop.mcfunction
    │  ├─ tick.mcfunction             # 调度入口：execute in fbo:arena
-   │  ├─ tick_in_arena.mcfunction    # 测高 → 按 #fall_y/模式淘汰或复活 → 事件/kit/羊毛 tick → 终局判定 → 自调度
+   │  ├─ tick_in_arena.mcfunction    # 清末影螨 → 测高/淘汰或复活 → 事件/kit/羊毛 tick → 终局判定 → 自调度
    │  ├─ finish.mcfunction           # 按模式调 finish_to_* → on_finish → cleanup
    │  └─ cleanup.mcfunction          # 取消调度、送回、调 #fbo:map/cleanup、清标签/分数/掉落物、释放区块票据
    ├─ mode/
@@ -257,3 +258,4 @@ data/fbo/
 - **2026-12-24 MapGen 复活点修复**：玩家反馈 `to_top` 掉下虚空后回到的位置不对。`mapgen/map/spawn.mcfunction` 原先的八条 `tp` 没有 `fbo_slot` 守卫，每次调用会依次执行并把玩家落在最后一个坐标；现在每条都加 `execute if score @s fbo_slot matches 1..8 run tp`，坐标与 `maps/classic49/spawn.mcfunction` 逐槽位一致。发车进入地图和 `to_top` 立即复活共用该钩子，因此同一局每次复活都会回到自己的原出生点。静态检查通过；包外 `verify_fbo_mapgen.py` 增加了槽位 1..8 守卫与坐标对照检查。
 - **2026-12-24 停用 classic49，仅用 MapGen**：按“不用经典，用 mapgen 抽取”，从 `tags/function/map/{meta,build,spawn,spectate,info}.json` 删去 `fbo:maps/classic49/*`，当前只登记 `fbo:mapgen/map/*`；`maps/classic49/*` 文件保留为参考，不再执行。`config/defaults` 把 `map` 限制为 `1..999`，旧 `0` 或越界值加载时统一改回 `1`；`map/resolve` 的无效/未注册回退也改为 `1=mapgen`。`map/list`、`help`、`FBO_使用说明.md`、`FBO_地图接口.md`、`FBO_mapgen.md` 已同步；`check_pack.py` 与 `verify_fbo_mapgen.py` 通过。旧存档更新后先 `/reload`，空闲时运行 `status` 确认为地图 1；进入正式局应按日志 `[FBO MapGen]` 广播抽查三种随机整图、8 个出生点与 `to_top` 复活，再验证清理。此项尚未实机验证。
 - **2026-12-24 to_top 随机复活**：反馈“没有随机复活”。`mode/fall_top` 现先暂存 `@s fbo_slot`，用 `execute store result score @s fbo_slot run random value 1..8` 选本次复活槽位，调用 `#fbo:map/spawn` 后恢复原 `fbo_slot`。每次掉台独立随机到八个出生点之一；本局固定槽位与击落归因不变；发车初始槽位分配不变。可能连续抽到同一点。更新后 `/reload` 用 `to_top` 连续掉台验证。
+- **2026-12-24 开局饱和、缓慢 IV/失明与末影螨清理（尚未实机验证，静态与专项检查通过）**：按“饱和开始就要，开始再添加 2s 缓慢 4 和失明，末影珍珠不要生成末影螨”调整。`player/equip` 新增 `effect give @s minecraft:saturation infinite 0 true`，从开局整局保留并在每次 to_top 复活发装时补回；`mode/fall_top` 原 1 秒高等级饱和仍负责复活瞬间回饱食度，随后由 `equip` 的持续饱和接续。`game/start` 在发装之后对 `fbo_alive` 各执行一次 `effect give @s minecraft:slowness 2 3 true` 与 `effect give @s minecraft:blindness 2 0 true`，只影响开局 2 秒，复位不重施。`game/tick_in_arena` 在 state=1 守卫之后每 tick 清 `fbo:arena` 内末影螨，`arena/clear_drops` 也清末影螨实体；不修改原版 5% 生成概率，只保证生成后立即清除、不残留不攻击。`help` 同步更新；静态检查通过，包外专项测试核对上述函数位置/顺序与范围。实机请 `/reload` 后观察开局饱和、2 秒缓慢/失明，再用末影珍珠落地及终局检查无末影螨。

@@ -38,6 +38,9 @@ execute as @a[tag=fbo_participant,sort=random] run function fbo:lobby/assign_slo
 execute as @a[tag=fbo_participant] run function fbo:player/prepare
 function fbo:lobby/enter
 execute as @a[tag=fbo_alive] run function fbo:player/equip
+# 开局 2 秒的缓慢 IV（amplifier 3）与失明（amplifier 0）；只在发车时给一次，不进入复活补装流程。
+execute as @a[tag=fbo_alive] run effect give @s minecraft:slowness 2 3 true
+execute as @a[tag=fbo_alive] run effect give @s minecraft:blindness 2 0 true
 execute as @a[tag=fbo_participant] run function fbo:mode/prepare_player
 
 execute store result score #alive fbo_tmp run execute if entity @a[tag=fbo_alive]
