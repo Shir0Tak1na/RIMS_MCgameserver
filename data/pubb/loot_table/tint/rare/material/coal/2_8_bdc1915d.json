@@ -1,0 +1,92 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 8
+      },
+      "entries": [
+        {
+          "name": "minecraft:coal",
+          "type": "minecraft:item",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 9
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:coal",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色煤 | Tainted Coal",
+                  "color": "#4f4f4f",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，挖掘速度 +1.33%（最多计入 30 个）。",
+                    "color": "#9a9a9a",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +1.33% block break speed",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "coal"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            }
+          ],
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3078 @@
+{
+  "tier": "carepackage",
+  "category": "artifact",
+  "offers": [
+    {
+      "weight": 9032955,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:container_loot": {
+                "loot_table": "pubb:artifact/lamp"
+              },
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#ffd700",
+                "italic": false,
+                "text": "阿拉丁神灯"
+              },
+              "minecraft:lore": [
+                {
+                  "color": "#ffd700",
+                  "italic": false,
+                  "text": "放置在地面上即可开启，并转化为你所缺少的物品。"
+                },
+                {
+                  "color": "dark_gray",
+                  "italic": true,
+                  "text": "Place it on the ground to open; it becomes something you lack."
+                },
+                {
+                  "text": "ARTIFACT | 神器",
+                  "color": "#FF5555",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:yellow_shulker_box",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 6158833,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:custom_data": {
+                "rims_code": 10,
+                "rims_infinite": "block"
+              },
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#6a6a6a",
+                "italic": false,
+                "text": "无限铁砧 | Everanvil"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#6a6a6a",
+                  "italic": false,
+                  "text": "敲不完的铁砧。"
+                },
+                {
+                  "bold": true,
+                  "color": "#6a6a6a",
+                  "italic": false,
+                  "text": "An anvil without end."
+                },
+                {
+                  "bold": false,
+                  "color": "#6a6a6a",
+                  "italic": false,
+                  "text": "放置后不会被消耗。"
+                },
+                {
+                  "bold": true,
+                  "color": "#6a6a6a",
+                  "italic": false,
+                  "text": "Not consumed when placed."
+                },
+                {
+                  "text": "ARTIFACT | 神器",
+                  "color": "#FF5555",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:max_stack_size": 1
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:anvil",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 6158833,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:custom_data": {
+                "rims_code": 12,
+                "rims_infinite": "block"
+              },
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#6a4a8a",
+                "italic": false,
+                "text": "无限附魔台 | Everenchant"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#6a4a8a",
+                  "italic": false,
+                  "text": "附魔之书永不枯竭。"
+                },
+                {
+                  "bold": true,
+                  "color": "#6a4a8a",
+                  "italic": false,
+                  "text": "The table of enchantment, forever."
+                },
+                {
+                  "bold": false,
+                  "color": "#6a4a8a",
+                  "italic": false,
+                  "text": "放置后不会被消耗。"
+                },
+                {
+                  "bold": true,
+                  "color": "#6a4a8a",
+                  "italic": false,
+                  "text": "Not consumed when placed."
+                },
+                {
+                  "text": "ARTIFACT | 神器",
+                  "color": "#FF5555",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:max_stack_size": 1
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:enchanting_table",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 6158833,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:custom_data": {
+                "rims_code": 13,
+                "rims_infinite": "block"
+              },
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#3a2a6a",
+                "italic": false,
+                "text": "无限哭泣的黑曜石 | Everweep"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#3a2a6a",
+                  "italic": false,
+                  "text": "紫光不熄，泪水不止。"
+                },
+                {
+                  "bold": true,
+                  "color": "#3a2a6a",
+                  "italic": false,
+                  "text": "Weeping purple light, forever."
+                },
+                {
+                  "bold": false,
+                  "color": "#3a2a6a",
+                  "italic": false,
+                  "text": "放置后不会被消耗。"
+                },
+                {
+                  "bold": true,
+                  "color": "#3a2a6a",
+                  "italic": false,
+                  "text": "Not consumed when placed."
+                },
+                {
+                  "text": "ARTIFACT | 神器",
+                  "color": "#FF5555",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:max_stack_size": 1
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:crying_obsidian",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 3613182,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:custom_data": {
+                "rims_ingot_sword": "copper"
+              },
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#c77d4a",
+                "italic": false,
+                "text": "铜锭刀 | Copperedge"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#c77d4a",
+                  "italic": false,
+                  "text": "零钱磨成刃。"
+                },
+                {
+                  "bold": true,
+                  "color": "#c77d4a",
+                  "italic": false,
+                  "text": "Spare change, sharpened."
+                },
+                {
+                  "bold": false,
+                  "color": "#c77d4a",
+                  "italic": false,
+                  "text": "每携带 1 个铜锭，攻击伤害 +0.1；最终攻击力上限为 20。"
+                },
+                {
+                  "bold": true,
+                  "color": "#c77d4a",
+                  "italic": false,
+                  "text": "Each copper ingot carried grants +0.1 attack damage;"
+                },
+                {
+                  "bold": true,
+                  "color": "#c77d4a",
+                  "italic": false,
+                  "text": "final attack damage is capped at 20."
+                },
+                {
+                  "bold": false,
+                  "color": "#c77d4a",
+                  "italic": false,
+                  "text": "无法破坏。"
+                },
+                {
+                  "bold": true,
+                  "color": "#c77d4a",
+                  "italic": false,
+                  "text": "Unbreakable."
+                },
+                {
+                  "text": "ARTIFACT | 神器",
+                  "color": "#FF5555",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:unbreakable": {}
+            },
+            "type": "minecraft:set_components"
+          },
+          {
+            "enchantments": {
+              "minecraft:unbreaking": 1
+            },
+            "type": "minecraft:set_enchantments"
+          }
+        ],
+        "name": "minecraft:wooden_sword",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2917342,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#37d0c6",
+                "italic": false,
+                "text": "龟壳 | Shell"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#7de0da",
+                  "italic": false,
+                  "text": "我只是想要与世无争。"
+                },
+                {
+                  "bold": false,
+                  "color": "#7de0da",
+                  "italic": false,
+                  "text": "I only want to be left alone."
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "永不磨损。"
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "Never wears out."
+                },
+                {
+                  "bold": false,
+                  "color": "#ebe111",
+                  "italic": false,
+                  "text": "举盾格挡期间无法攻击。"
+                },
+                {
+                  "bold": false,
+                  "color": "#ebe111",
+                  "italic": true,
+                  "text": "Cannot attack while blocking with the shield."
+                },
+                {
+                  "text": "LEGACY | 遗物",
+                  "color": "#00E5C7",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:unbreakable": {}
+            },
+            "type": "minecraft:set_components"
+          },
+          {
+            "enchantments": {
+              "minecraft:unbreaking": 3
+            },
+            "type": "minecraft:set_enchantments"
+          }
+        ],
+        "name": "minecraft:shield",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2917342,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#4fc3f7",
+                "italic": false,
+                "text": "水上漂 | Waterstrider"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "在液体表面行动更加自如。"
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "Move freely across liquid surfaces."
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "脚下的水面会结冰。"
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "Freezes the water beneath your feet."
+                },
+                {
+                  "bold": false,
+                  "color": "#ebe111",
+                  "italic": false,
+                  "text": "在陆地上不提供额外效果。"
+                },
+                {
+                  "bold": false,
+                  "color": "#ebe111",
+                  "italic": true,
+                  "text": "Provides no additional effect on land."
+                },
+                {
+                  "text": "LEGACY | 遗物",
+                  "color": "#00E5C7",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:unbreakable": {}
+            },
+            "type": "minecraft:set_components"
+          },
+          {
+            "enchantments": {
+              "minecraft:depth_strider": 3,
+              "minecraft:feather_falling": 4,
+              "minecraft:frost_walker": 2
+            },
+            "type": "minecraft:set_enchantments"
+          }
+        ],
+        "name": "minecraft:iron_boots",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2917342,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#6f8cff",
+                "italic": false,
+                "text": "夜枭 | Owl"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#a1b4ff",
+                  "italic": false,
+                  "text": "天上天下，唯我独尊。"
+                },
+                {
+                  "bold": false,
+                  "color": "#a1b4ff",
+                  "italic": false,
+                  "text": "Above heaven and below, I alone am honored."
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "水下呼吸时间大幅延长。"
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "Greatly extends underwater breathing time."
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "在水中移动速度更快。"
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "Move faster while in water."
+                },
+                {
+                  "bold": false,
+                  "color": "#ebe111",
+                  "italic": false,
+                  "text": "在陆地上几乎不提供额外效果。"
+                },
+                {
+                  "bold": false,
+                  "color": "#ebe111",
+                  "italic": true,
+                  "text": "Provides little benefit on land."
+                },
+                {
+                  "text": "LEGACY | 遗物",
+                  "color": "#00E5C7",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:unbreakable": {}
+            },
+            "type": "minecraft:set_components"
+          },
+          {
+            "modifiers": [
+              {
+                "amount": 200,
+                "attribute": "minecraft:oxygen_bonus",
+                "id": "owl_oxygen",
+                "operation": "add_value",
+                "slot": "head"
+              },
+              {
+                "amount": 0.5,
+                "attribute": "minecraft:water_movement_efficiency",
+                "id": "owl_water",
+                "operation": "add_value",
+                "slot": "head"
+              }
+            ],
+            "replace": false,
+            "type": "minecraft:set_attributes"
+          },
+          {
+            "enchantments": {
+              "minecraft:aqua_affinity": 1,
+              "minecraft:respiration": 3
+            },
+            "type": "minecraft:set_enchantments"
+          }
+        ],
+        "name": "minecraft:iron_helmet",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2917342,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#7fc45a",
+                "italic": false,
+                "text": "侏儒 | Gnome"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#acd994",
+                  "italic": false,
+                  "text": "小有小的好。"
+                },
+                {
+                  "bold": false,
+                  "color": "#acd994",
+                  "italic": false,
+                  "text": "There are perks to being small."
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "体型 −0.25，更难被击中。"
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "Scale −0.35; harder to hit."
+                },
+                {
+                  "bold": false,
+                  "color": "#ebe111",
+                  "italic": false,
+                  "text": "攻击距离缩短。"
+                },
+                {
+                  "bold": false,
+                  "color": "#ebe111",
+                  "italic": true,
+                  "text": "Reduced reach; keep your distance."
+                },
+                {
+                  "bold": false,
+                  "color": "#acd994",
+                  "italic": false,
+                  "text": "给我电死他！"
+                },
+                {
+                  "bold": false,
+                  "color": "#acd994",
+                  "italic": false,
+                  "text": "Give him a shock!"
+                },
+                {
+                  "text": "LEGACY | 遗物",
+                  "color": "#00E5C7",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:unbreakable": {}
+            },
+            "type": "minecraft:set_components"
+          },
+          {
+            "modifiers": [
+              {
+                "amount": -0.25,
+                "attribute": "minecraft:scale",
+                "id": "gnome_scale",
+                "operation": "add_value",
+                "slot": "feet"
+              },
+              {
+                "amount": 0.05,
+                "attribute": "minecraft:movement_speed",
+                "id": "gnome_speed",
+                "operation": "add_multiplied_total",
+                "slot": "feet"
+              },
+              {
+                "amount": 10,
+                "attribute": "minecraft:safe_fall_distance",
+                "id": "gnome_fall",
+                "operation": "add_value",
+                "slot": "feet"
+              }
+            ],
+            "replace": false,
+            "type": "minecraft:set_attributes"
+          }
+        ],
+        "name": "minecraft:leather_boots",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2917342,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#8eff6b",
+                "italic": false,
+                "text": "弹簧靴 | Bounce"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#b6ff9f",
+                  "italic": false,
+                  "text": "我是不是在哪里见过？"
+                },
+                {
+                  "bold": false,
+                  "color": "#b6ff9f",
+                  "italic": false,
+                  "text": "Haven’t we met somewhere?"
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "安全坠落距离 +100 格。"
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "Safe fall distance increased by 100 blocks."
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "跳跃能力与移动速度提升。"
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "Increased jump strength and movement speed."
+                },
+                {
+                  "text": "LEGACY | 遗物",
+                  "color": "#00E5C7",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:unbreakable": {}
+            },
+            "type": "minecraft:set_components"
+          },
+          {
+            "modifiers": [
+              {
+                "amount": 100,
+                "attribute": "minecraft:safe_fall_distance",
+                "id": "bounce_fall",
+                "operation": "add_value",
+                "slot": "feet"
+              },
+              {
+                "amount": 1.5,
+                "attribute": "minecraft:jump_strength",
+                "id": "bounce_jump",
+                "operation": "add_multiplied_total",
+                "slot": "feet"
+              },
+              {
+                "amount": 0.12,
+                "attribute": "minecraft:movement_speed",
+                "id": "bounce_speed",
+                "operation": "add_multiplied_total",
+                "slot": "feet"
+              }
+            ],
+            "replace": false,
+            "type": "minecraft:set_attributes"
+          }
+        ],
+        "name": "minecraft:golden_boots",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2917342,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#8f6bff",
+                "italic": false,
+                "text": "穿心 | Piercer"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "蓄力，然后贯穿目标。"
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "Charge up, then pierce the target."
+                },
+                {
+                  "text": "LEGACY | 遗物",
+                  "color": "#00E5C7",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:unbreakable": {}
+            },
+            "type": "minecraft:set_components"
+          },
+          {
+            "enchantments": {
+              "minecraft:channeling": 1,
+              "minecraft:impaling": 5,
+              "minecraft:loyalty": 3,
+              "minecraft:unbreaking": 3
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "modifiers": [
+              {
+                "amount": 3,
+                "attribute": "minecraft:attack_damage",
+                "id": "piercer_damage",
+                "operation": "add_value",
+                "slot": "mainhand"
+              }
+            ],
+            "replace": false,
+            "type": "minecraft:set_attributes"
+          }
+        ],
+        "name": "minecraft:trident",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2917342,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#8fa8b8",
+                "italic": false,
+                "text": "防弹衣 | Kevlar"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#b6c6d1",
+                  "italic": false,
+                  "text": "它其实不防弹，只防被推。"
+                },
+                {
+                  "bold": false,
+                  "color": "#b6c6d1",
+                  "italic": false,
+                  "text": "It does not stop bullets; it stops the shove."
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "大幅提高击退抗性。"
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "Greatly increased knockback resistance."
+                },
+                {
+                  "bold": false,
+                  "color": "#ebe111",
+                  "italic": false,
+                  "text": "护甲值仅相当于皮革装备。"
+                },
+                {
+                  "bold": false,
+                  "color": "#ebe111",
+                  "italic": true,
+                  "text": "Armor value is comparable to leather armor."
+                },
+                {
+                  "text": "LEGACY | 遗物",
+                  "color": "#00E5C7",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:unbreakable": {}
+            },
+            "type": "minecraft:set_components"
+          },
+          {
+            "modifiers": [
+              {
+                "amount": 0.5,
+                "attribute": "minecraft:knockback_resistance",
+                "id": "kevlar_kb",
+                "operation": "add_value",
+                "slot": "chest"
+              }
+            ],
+            "replace": false,
+            "type": "minecraft:set_attributes"
+          },
+          {
+            "enchantments": {
+              "minecraft:projectile_protection": 10,
+              "minecraft:unbreaking": 3
+            },
+            "type": "minecraft:set_enchantments"
+          }
+        ],
+        "name": "minecraft:leather_chestplate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2917342,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#9aa7bd",
+                "italic": false,
+                "text": "铁壁 | Bulwark"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#bdc6d4",
+                  "italic": false,
+                  "text": "风雨不动安如山。"
+                },
+                {
+                  "bold": false,
+                  "color": "#bdc6d4",
+                  "italic": false,
+                  "text": "Unshaken by storm and rain."
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "完全免疫击退。"
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "Immune to knockback."
+                },
+                {
+                  "bold": false,
+                  "color": "#ebe111",
+                  "italic": false,
+                  "text": "不提供摔落或爆炸防护。"
+                },
+                {
+                  "bold": false,
+                  "color": "#ebe111",
+                  "italic": true,
+                  "text": "Provides no protection against falls or explosions."
+                },
+                {
+                  "text": "LEGACY | 遗物",
+                  "color": "#00E5C7",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:unbreakable": {}
+            },
+            "type": "minecraft:set_components"
+          },
+          {
+            "modifiers": [
+              {
+                "amount": 6,
+                "attribute": "minecraft:armor",
+                "id": "bulwark_armor",
+                "operation": "add_value",
+                "slot": "chest"
+              },
+              {
+                "amount": 3,
+                "attribute": "minecraft:armor_toughness",
+                "id": "bulwark_tough",
+                "operation": "add_value",
+                "slot": "chest"
+              },
+              {
+                "amount": 100,
+                "attribute": "minecraft:knockback_resistance",
+                "id": "bulwark_kb",
+                "operation": "add_value",
+                "slot": "chest"
+              }
+            ],
+            "replace": false,
+            "type": "minecraft:set_attributes"
+          }
+        ],
+        "name": "minecraft:iron_chestplate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2917342,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#a08cff",
+                "italic": false,
+                "text": "影步 | Shadowstep"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#c1b4ff",
+                  "italic": false,
+                  "text": "如影随形。"
+                },
+                {
+                  "bold": false,
+                  "color": "#c1b4ff",
+                  "italic": false,
+                  "text": "Ever at your heels, like a shadow."
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "无需跳跃即可跨上一格高的台阶。"
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "Step up one full block without jumping."
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "移动速度 ×1.2。"
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "Movement speed +20%."
+                },
+                {
+                  "text": "LEGACY | 遗物",
+                  "color": "#00E5C7",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:unbreakable": {}
+            },
+            "type": "minecraft:set_components"
+          },
+          {
+            "modifiers": [
+              {
+                "amount": 1.5,
+                "attribute": "minecraft:step_height",
+                "id": "shadow_step",
+                "operation": "add_value",
+                "slot": "feet"
+              },
+              {
+                "amount": 0.2,
+                "attribute": "minecraft:movement_speed",
+                "id": "shadow_speed",
+                "operation": "add_multiplied_total",
+                "slot": "feet"
+              }
+            ],
+            "replace": false,
+            "type": "minecraft:set_attributes"
+          }
+        ],
+        "name": "minecraft:chainmail_boots",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2917342,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#c0895a",
+                "italic": false,
+                "text": "巨人 | Titan"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#d6b294",
+                  "italic": false,
+                  "text": "那一天，人们回想起了被XX支配的恐惧。"
+                },
+                {
+                  "bold": false,
+                  "color": "#d6b294",
+                  "italic": false,
+                  "text": "That day, they remembered the fear of being ruled by XX."
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "体型 +0.4，攻击距离更远。"
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "Scale +0.4; increased reach."
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "生命 +10。"
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "Max health +10."
+                },
+                {
+                  "bold": false,
+                  "color": "#ebe111",
+                  "italic": false,
+                  "text": "体型增大，也更容易受到攻击。"
+                },
+                {
+                  "bold": false,
+                  "color": "#ebe111",
+                  "italic": true,
+                  "text": "Larger size, easier to hit."
+                },
+                {
+                  "text": "LEGACY | 遗物",
+                  "color": "#00E5C7",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:unbreakable": {}
+            },
+            "type": "minecraft:set_components"
+          },
+          {
+            "modifiers": [
+              {
+                "amount": 0.4,
+                "attribute": "minecraft:scale",
+                "id": "titan_scale",
+                "operation": "add_value",
+                "slot": "chest"
+              },
+              {
+                "amount": 10,
+                "attribute": "minecraft:max_health",
+                "id": "titan_hp",
+                "operation": "add_value",
+                "slot": "chest"
+              },
+              {
+                "amount": 0.5,
+                "attribute": "minecraft:attack_knockback",
+                "id": "titan_kb",
+                "operation": "add_value",
+                "slot": "chest"
+              }
+            ],
+            "replace": false,
+            "type": "minecraft:set_attributes"
+          }
+        ],
+        "name": "minecraft:leather_chestplate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2917342,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#c8d2dc",
+                "italic": false,
+                "text": "触及 | Reach"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#dbe2e8",
+                  "italic": false,
+                  "text": "单方面制裁。"
+                },
+                {
+                  "bold": false,
+                  "color": "#dbe2e8",
+                  "italic": false,
+                  "text": "A one-sided sanction."
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "攻击距离 +2.5 格。"
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "Attack range +2.5 blocks."
+                },
+                {
+                  "bold": false,
+                  "color": "#ebe111",
+                  "italic": false,
+                  "text": "攻速下降。"
+                },
+                {
+                  "bold": false,
+                  "color": "#ebe111",
+                  "italic": true,
+                  "text": "Reduced attack speed."
+                },
+                {
+                  "text": "LEGACY | 遗物",
+                  "color": "#00E5C7",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:unbreakable": {}
+            },
+            "type": "minecraft:set_components"
+          },
+          {
+            "modifiers": [
+              {
+                "amount": 4,
+                "attribute": "minecraft:entity_interaction_range",
+                "id": "reach_range",
+                "operation": "add_value",
+                "slot": "mainhand"
+              },
+              {
+                "amount": -0.2,
+                "attribute": "minecraft:attack_speed",
+                "id": "reach_slow",
+                "operation": "add_multiplied_total",
+                "slot": "mainhand"
+              }
+            ],
+            "replace": false,
+            "type": "minecraft:set_attributes"
+          }
+        ],
+        "name": "minecraft:iron_sword",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2917342,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#d24a5a",
+                "italic": false,
+                "text": "荆棘之心 | Thorns"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#e28994",
+                  "italic": false,
+                  "text": "碰我的人都会后悔。"
+                },
+                {
+                  "bold": false,
+                  "color": "#e28994",
+                  "italic": false,
+                  "text": "Anyone who touches me will regret it."
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "近战攻击者会被反伤。"
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "Melee attackers take damage back."
+                },
+                {
+                  "text": "LEGACY | 遗物",
+                  "color": "#00E5C7",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:unbreakable": {}
+            },
+            "type": "minecraft:set_components"
+          },
+          {
+            "enchantments": {
+              "minecraft:thorns": 10
+            },
+            "type": "minecraft:set_enchantments"
+          }
+        ],
+        "name": "minecraft:diamond_chestplate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2917342,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#e0c85a",
+                "italic": false,
+                "text": "撬棍 | Crowbar"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#ebdb94",
+                  "italic": false,
+                  "text": "破拆违章建筑。"
+                },
+                {
+                  "bold": false,
+                  "color": "#ebdb94",
+                  "italic": false,
+                  "text": "For demolishing unauthorized structures."
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "可以快速挖掘各类方块。"
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "Breaks all blocks quickly."
+                },
+                {
+                  "bold": false,
+                  "color": "#ebe111",
+                  "italic": false,
+                  "text": "不提供额外近战伤害。"
+                },
+                {
+                  "bold": false,
+                  "color": "#ebe111",
+                  "italic": true,
+                  "text": "Provides no bonus melee damage."
+                },
+                {
+                  "text": "LEGACY | 遗物",
+                  "color": "#00E5C7",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:unbreakable": {}
+            },
+            "type": "minecraft:set_components"
+          },
+          {
+            "enchantments": {
+              "minecraft:efficiency": 5
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "modifiers": [
+              {
+                "amount": 10,
+                "attribute": "minecraft:block_break_speed",
+                "id": "rims:crowbar_break_speed",
+                "operation": "add_multiplied_base",
+                "replace": false,
+                "slot": "mainhand"
+              }
+            ],
+            "type": "minecraft:set_attributes"
+          }
+        ],
+        "name": "minecraft:diamond_pickaxe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2917342,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#ffe14d",
+                "italic": false,
+                "text": "《一瞬》 | Blink"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#ffec8b",
+                  "italic": false,
+                  "text": "你无法在我的时间里移动。"
+                },
+                {
+                  "bold": false,
+                  "color": "#ffec8b",
+                  "italic": false,
+                  "text": "You cannot move inside my time."
+                },
+                {
+                  "bold": false,
+                  "color": "#ebe111",
+                  "italic": false,
+                  "text": "单次攻击伤害较低。"
+                },
+                {
+                  "bold": false,
+                  "color": "#ebe111",
+                  "italic": true,
+                  "text": "Low damage per hit."
+                },
+                {
+                  "text": "LEGACY | 遗物",
+                  "color": "#00E5C7",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:unbreakable": {}
+            },
+            "type": "minecraft:set_components"
+          },
+          {
+            "modifiers": [
+              {
+                "amount": 10,
+                "attribute": "minecraft:attack_speed",
+                "id": "blink_speed",
+                "operation": "add_multiplied_total",
+                "slot": "mainhand"
+              },
+              {
+                "amount": -3,
+                "attribute": "minecraft:attack_damage",
+                "id": "blink_damage",
+                "operation": "add_value",
+                "slot": "mainhand"
+              }
+            ],
+            "replace": false,
+            "type": "minecraft:set_attributes"
+          }
+        ],
+        "name": "minecraft:diamond_sword",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2709887,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:custom_data": {
+                "rims_ingot_sword": "iron"
+              },
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#d8d8d8",
+                "italic": false,
+                "text": "铁锭刀 | Ironedge"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#d8d8d8",
+                  "italic": false,
+                  "text": "带得越多，砍得越狠。"
+                },
+                {
+                  "bold": true,
+                  "color": "#d8d8d8",
+                  "italic": false,
+                  "text": "The more you carry, the harder it hits."
+                },
+                {
+                  "bold": false,
+                  "color": "#d8d8d8",
+                  "italic": false,
+                  "text": "每携带 1 个铁锭，攻击伤害 +0.2；最终攻击力上限为 20。"
+                },
+                {
+                  "bold": true,
+                  "color": "#d8d8d8",
+                  "italic": false,
+                  "text": "Each iron ingot carried grants +0.2 attack damage;"
+                },
+                {
+                  "bold": true,
+                  "color": "#d8d8d8",
+                  "italic": false,
+                  "text": "final attack damage is capped at 20."
+                },
+                {
+                  "bold": false,
+                  "color": "#d8d8d8",
+                  "italic": false,
+                  "text": "无法破坏。"
+                },
+                {
+                  "bold": true,
+                  "color": "#d8d8d8",
+                  "italic": false,
+                  "text": "Unbreakable."
+                },
+                {
+                  "text": "ARTIFACT | 神器",
+                  "color": "#FF5555",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:unbreakable": {}
+            },
+            "type": "minecraft:set_components"
+          },
+          {
+            "enchantments": {
+              "minecraft:unbreaking": 2
+            },
+            "type": "minecraft:set_enchantments"
+          }
+        ],
+        "name": "minecraft:wooden_sword",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1806591,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:custom_data": {
+                "rims_ingot_sword": "gold"
+              },
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#ffd700",
+                "italic": false,
+                "text": "金锭刀 | Goldedge"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#ffd700",
+                  "italic": false,
+                  "text": "财富就是力量。"
+                },
+                {
+                  "bold": true,
+                  "color": "#ffd700",
+                  "italic": false,
+                  "text": "Wealth is power."
+                },
+                {
+                  "bold": false,
+                  "color": "#ffd700",
+                  "italic": false,
+                  "text": "每携带 1 个金锭，攻击伤害 +0.3；最终攻击力上限为 20。"
+                },
+                {
+                  "bold": true,
+                  "color": "#ffd700",
+                  "italic": false,
+                  "text": "Each gold ingot carried grants +0.3 attack damage;"
+                },
+                {
+                  "bold": true,
+                  "color": "#ffd700",
+                  "italic": false,
+                  "text": "final attack damage is capped at 20."
+                },
+                {
+                  "bold": false,
+                  "color": "#ffd700",
+                  "italic": false,
+                  "text": "无法破坏。"
+                },
+                {
+                  "bold": true,
+                  "color": "#ffd700",
+                  "italic": false,
+                  "text": "Unbreakable."
+                },
+                {
+                  "text": "ARTIFACT | 神器",
+                  "color": "#FF5555",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:unbreakable": {}
+            },
+            "type": "minecraft:set_components"
+          },
+          {
+            "enchantments": {
+              "minecraft:unbreaking": 3
+            },
+            "type": "minecraft:set_enchantments"
+          }
+        ],
+        "name": "minecraft:wooden_sword",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1458671,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:consumable": {
+                "animation": "spyglass"
+              },
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#9fd8ff",
+                "italic": false,
+                "text": "SSG 8000"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": true,
+                  "color": "#c1e6ff",
+                  "italic": false,
+                  "text": "高机动狙击用具."
+                },
+                {
+                  "bold": false,
+                  "color": "#c1e6ff",
+                  "italic": false,
+                  "text": "High-mobility sniper tool."
+                },
+                {
+                  "bold": true,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "移动过程中仍可射击。"
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "Can fire while moving."
+                },
+                {
+                  "bold": true,
+                  "color": "#ebe111",
+                  "italic": false,
+                  "text": "需要通用弹药。"
+                },
+                {
+                  "bold": false,
+                  "color": "#ebe111",
+                  "italic": true,
+                  "text": "Requires generic ammunition."
+                },
+                {
+                  "text": "LEGACY | 遗物",
+                  "color": "#00E5C7",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:max_damage": 15,
+              "minecraft:unbreakable": {},
+              "minecraft:weapon": {
+                "disable_blocking_for_seconds": 0
+              },
+              "repair_cost": 99999,
+              "use_effects": {
+                "can_sprint": true,
+                "speed_multiplier": 1
+              }
+            },
+            "type": "minecraft:set_components"
+          },
+          {
+            "modifiers": [
+              {
+                "amount": 0.8,
+                "attribute": "minecraft:movement_speed",
+                "id": "ssg8000_movement",
+                "operation": "add_multiplied_total",
+                "slot": "mainhand"
+              },
+              {
+                "amount": -0.95,
+                "attribute": "minecraft:air_drag_modifier",
+                "id": "ssg8000_air_drug_reduce",
+                "operation": "add_value",
+                "slot": "mainhand"
+              },
+              {
+                "amount": 0.1,
+                "attribute": "minecraft:jump_strength",
+                "id": "ssg8000_jump_boost",
+                "operation": "add_value",
+                "slot": "mainhand"
+              },
+              {
+                "amount": -0.05,
+                "attribute": "minecraft:gravity",
+                "id": "ssg8000_lose_gravity",
+                "operation": "add_value",
+                "slot": "mainhand"
+              }
+            ],
+            "replace": false,
+            "type": "set_attributes"
+          },
+          {
+            "enchantments": {
+              "minecraft:punch": 3
+            },
+            "type": "set_enchantments"
+          }
+        ],
+        "name": "minecraft:bow",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1458671,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:custom_data": {
+                "rims_not_today": true
+              },
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_model": "minecraft:dead_bush",
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#7fae5a",
+                "italic": false,
+                "text": "时不我待 | Not Today"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "它替你死过一次。"
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "It has died in your place once."
+                },
+                {
+                  "bold": false,
+                  "color": "#ebe111",
+                  "italic": false,
+                  "text": "一次性物品；放在物品栏的任意位置均可生效。"
+                },
+                {
+                  "bold": false,
+                  "color": "#ebe111",
+                  "italic": true,
+                  "text": "Single use. Works from any inventory slot."
+                },
+                {
+                  "text": "LEGACY | 遗物",
+                  "color": "#00E5C7",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:totem_of_undying",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1458671,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:damage": 420,
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#eaf6ff",
+                "italic": false,
+                "text": "风之斗篷 | Windcloak"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#f1f9ff",
+                  "italic": false,
+                  "text": "我向往自由。"
+                },
+                {
+                  "bold": false,
+                  "color": "#f1f9ff",
+                  "italic": false,
+                  "text": "I long for freedom."
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "可以在空中滑翔。"
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "Allows you to glide through the air."
+                },
+                {
+                  "text": "LEGACY | 遗物",
+                  "color": "#00E5C7",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:unbreakable": {}
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:elytra",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1458671,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#44ff9f",
+                "italic": false,
+                "text": "Protector"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#44ff9f",
+                  "italic": false,
+                  "text": "周全防护。"
+                },
+                {
+                  "bold": true,
+                  "color": "#44ff9f",
+                  "italic": false,
+                  "text": "Get Well-Protected."
+                },
+                {
+                  "text": "LEGACY | 遗物",
+                  "color": "#00E5C7",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:unbreakable": {}
+            },
+            "type": "minecraft:set_components"
+          },
+          {
+            "modifiers": [
+              {
+                "amount": 8,
+                "attribute": "minecraft:max_health",
+                "id": "protector_max_health",
+                "operation": "add_value",
+                "slot": "feet"
+              },
+              {
+                "amount": 2,
+                "attribute": "minecraft:armor",
+                "id": "protector_max_armor",
+                "operation": "add_value",
+                "slot": "feet"
+              },
+              {
+                "amount": 1,
+                "attribute": "minecraft:armor_toughness",
+                "id": "protector_max_armor_toughness",
+                "operation": "add_value",
+                "slot": "feet"
+              },
+              {
+                "amount": 1,
+                "attribute": "minecraft:water_movement_efficiency",
+                "id": "protector_max_water_moving",
+                "operation": "add_value",
+                "slot": "feet"
+              }
+            ],
+            "type": "set_attributes"
+          },
+          {
+            "enchantments": {
+              "minecraft:blast_protection": 4,
+              "minecraft:feather_falling": 10,
+              "minecraft:fire_protection": 5,
+              "minecraft:mending": 10,
+              "minecraft:projectile_protection": 4,
+              "minecraft:protection": 4,
+              "minecraft:soul_speed": 2,
+              "minecraft:unbreaking": 10
+            },
+            "type": "set_enchantments"
+          },
+          {
+            "toggles": {
+              "enchantments": false
+            },
+            "type": "toggle_tooltips"
+          }
+        ],
+        "name": "minecraft:netherite_boots",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1458671,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#ff0000",
+                "italic": false,
+                "text": "只用一下 | Kill At Once"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#ff5959",
+                  "italic": false,
+                  "text": "这一击，贯穿星辰。"
+                },
+                {
+                  "bold": false,
+                  "color": "#ff5959",
+                  "italic": false,
+                  "text": "One strike, through the stars."
+                },
+                {
+                  "bold": false,
+                  "color": "#ebe111",
+                  "italic": false,
+                  "text": "只能在主手使用。"
+                },
+                {
+                  "bold": false,
+                  "color": "#ebe111",
+                  "italic": true,
+                  "text": "Main hand only."
+                },
+                {
+                  "bold": false,
+                  "color": "#ebe111",
+                  "italic": false,
+                  "text": "只能使用一次。"
+                },
+                {
+                  "bold": false,
+                  "color": "#ebe111",
+                  "italic": true,
+                  "text": "One use only."
+                },
+                {
+                  "text": "LEGACY | 遗物",
+                  "color": "#00E5C7",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:max_damage": 1,
+              "minecraft:tool": {
+                "can_destroy_blocks_in_creative": false,
+                "damage_per_block": 0,
+                "rules": []
+              },
+              "minecraft:weapon": {
+                "disable_blocking_for_seconds": 10
+              },
+              "repair_cost": 99999
+            },
+            "type": "minecraft:set_components"
+          },
+          {
+            "modifiers": [
+              {
+                "amount": 114514,
+                "attribute": "minecraft:attack_damage",
+                "id": "kill_at_once",
+                "operation": "add_multiplied_total",
+                "slot": "mainhand"
+              },
+              {
+                "amount": 0.1,
+                "attribute": "minecraft:movement_speed",
+                "id": "kill_at_once_fast",
+                "operation": "add_multiplied_base",
+                "slot": "mainhand"
+              }
+            ],
+            "replace": false,
+            "type": "set_attributes"
+          },
+          {
+            "enchantments": {
+              "minecraft:sharpness": 1
+            },
+            "type": "set_enchantments"
+          }
+        ],
+        "name": "minecraft:golden_axe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1458671,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#ff2e6a",
+                "italic": false,
+                "text": "只用一吓 | K1ll At Once"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#ff779e",
+                  "italic": false,
+                  "text": "分不清?"
+                },
+                {
+                  "bold": false,
+                  "color": "#ff779e",
+                  "italic": false,
+                  "text": "Can you tell?"
+                },
+                {
+                  "bold": false,
+                  "color": "#ebe111",
+                  "italic": false,
+                  "text": "只能在主手使用？"
+                },
+                {
+                  "bold": false,
+                  "color": "#ebe111",
+                  "italic": true,
+                  "text": "Main hand only?"
+                },
+                {
+                  "bold": false,
+                  "color": "#ebe111",
+                  "italic": false,
+                  "text": "只能使用一次？"
+                },
+                {
+                  "bold": false,
+                  "color": "#ebe111",
+                  "italic": true,
+                  "text": "One use only?"
+                },
+                {
+                  "text": "LEGACY | 遗物",
+                  "color": "#00E5C7",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:max_damage": 1,
+              "minecraft:tool": {
+                "can_destroy_blocks_in_creative": false,
+                "damage_per_block": 0,
+                "rules": []
+              },
+              "minecraft:unbreakable": {},
+              "minecraft:weapon": {
+                "disable_blocking_for_seconds": 0
+              },
+              "repair_cost": 99999
+            },
+            "type": "minecraft:set_components"
+          },
+          {
+            "modifiers": [
+              {
+                "amount": -1,
+                "attribute": "minecraft:attack_damage",
+                "id": "fake_kill_at_once",
+                "operation": "add_multiplied_total",
+                "slot": "mainhand"
+              },
+              {
+                "amount": 0.1,
+                "attribute": "minecraft:movement_speed",
+                "id": "fake_kill_at_once_fast",
+                "operation": "add_multiplied_base",
+                "slot": "mainhand"
+              }
+            ],
+            "replace": false,
+            "type": "set_attributes"
+          },
+          {
+            "enchantments": {
+              "minecraft:unbreaking": 1
+            },
+            "type": "set_enchantments"
+          }
+        ],
+        "name": "minecraft:golden_axe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1458671,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#ff9a3c",
+                "italic": false,
+                "text": "回见！ | Got to Go"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#ffbd80",
+                  "italic": false,
+                  "text": "热情欢送某人离开。"
+                },
+                {
+                  "bold": false,
+                  "color": "#ffbd80",
+                  "italic": false,
+                  "text": "A warm send-off for unwelcome guests."
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "阻止他人靠近。"
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "Keep them away."
+                },
+                {
+                  "bold": false,
+                  "color": "#ffbd80",
+                  "italic": false,
+                  "text": "距离产生美。"
+                },
+                {
+                  "bold": false,
+                  "color": "#ffbd80",
+                  "italic": false,
+                  "text": "Distance makes the heart grow fonder."
+                },
+                {
+                  "bold": false,
+                  "color": "#ebe111",
+                  "italic": false,
+                  "text": "物品本身不会造成伤害。"
+                },
+                {
+                  "bold": false,
+                  "color": "#ebe111",
+                  "italic": true,
+                  "text": "The item itself deals no damage."
+                },
+                {
+                  "text": "LEGACY | 遗物",
+                  "color": "#00E5C7",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          },
+          {
+            "enchantments": {
+              "minecraft:fire_aspect": 2,
+              "minecraft:knockback": 10
+            },
+            "type": "set_enchantments"
+          }
+        ],
+        "name": "minecraft:blaze_rod",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1458671,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#ffd23f",
+                "italic": false,
+                "text": "《天降正义》 | Skyfall"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#ffe282",
+                  "italic": false,
+                  "text": "你有没有听说过一种从天而降的..."
+                },
+                {
+                  "bold": false,
+                  "color": "#ffe282",
+                  "italic": false,
+                  "text": "Ever heard of a strike from the heavens...?"
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "从高处落下发动砸击；落差越大，伤害越高。"
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "Smash damage increases with fall distance."
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "命中时会击飞周围的目标。"
+                },
+                {
+                  "text": "LEGACY | 遗物",
+                  "color": "#00E5C7",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:unbreakable": {}
+            },
+            "type": "minecraft:set_components"
+          },
+          {
+            "enchantments": {
+              "minecraft:density": 5,
+              "minecraft:unbreaking": 3,
+              "minecraft:wind_burst": 2
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "modifiers": [
+              {
+                "amount": 1.5,
+                "attribute": "minecraft:jump_strength",
+                "id": "skyfall_jump",
+                "operation": "add_value",
+                "slot": "mainhand"
+              },
+              {
+                "amount": 0.1,
+                "attribute": "minecraft:movement_speed",
+                "id": "skyfall_speed",
+                "operation": "add_multiplied_total",
+                "slot": "mainhand"
+              },
+              {
+                "amount": 100,
+                "attribute": "minecraft:safe_fall_distance",
+                "id": "skyfall_fall",
+                "operation": "add_value",
+                "slot": "mainhand"
+              }
+            ],
+            "replace": false,
+            "type": "minecraft:set_attributes"
+          }
+        ],
+        "name": "minecraft:mace",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1458671,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#b3001b",
+                "italic": false,
+                "text": "C4"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#d95757",
+                  "italic": false,
+                  "text": "这不是炸弹。"
+                },
+                {
+                  "bold": false,
+                  "color": "#d95757",
+                  "italic": false,
+                  "text": "This is not a bomb."
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "在主世界点燃后会发生爆炸。"
+                },
+                {
+                  "bold": false,
+                  "color": "#23a84d",
+                  "italic": false,
+                  "text": "Igniting it in the Overworld causes an explosion."
+                },
+                {
+                  "bold": false,
+                  "color": "#ebe111",
+                  "italic": false,
+                  "text": "最多可使用 4 次。"
+                },
+                {
+                  "bold": false,
+                  "color": "#ebe111",
+                  "italic": true,
+                  "text": "Up to four uses."
+                },
+                {
+                  "text": "LEGACY | 遗物",
+                  "color": "#00E5C7",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:respawn_anchor",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1458671,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGACY | 遗物",
+                  "color": "#00E5C7",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:glowstone_dust",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1458671,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 8,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:lore": [
+                {
+                  "text": "LEGACY | 遗物",
+                  "color": "#00E5C7",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:arrow",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1313884,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:custom_data": {
+                "rims_infinite": "ladder"
+              },
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#c98b4b",
+                "italic": false,
+                "text": "无限梯子 | Everladder"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#c98b4b",
+                  "italic": false,
+                  "text": "梯级延伸，永无尽头。"
+                },
+                {
+                  "bold": true,
+                  "color": "#c98b4b",
+                  "italic": false,
+                  "text": "Steps without end."
+                },
+                {
+                  "bold": false,
+                  "color": "#c98b4b",
+                  "italic": false,
+                  "text": "放置后不会被消耗。"
+                },
+                {
+                  "bold": true,
+                  "color": "#c98b4b",
+                  "italic": false,
+                  "text": "Not consumed when placed."
+                },
+                {
+                  "text": "ARTIFACT | 神器",
+                  "color": "#FF5555",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:max_stack_size": 1
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:ladder",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1313884,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:custom_data": {
+                "rims_infinite": "lava"
+              },
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#ff7a1a",
+                "italic": false,
+                "text": "无限熔岩桶 | Everlava"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#ff7a1a",
+                  "italic": false,
+                  "text": "熔流不竭，倾之不尽。"
+                },
+                {
+                  "bold": true,
+                  "color": "#ff7a1a",
+                  "italic": false,
+                  "text": "An endless flow of lava."
+                },
+                {
+                  "bold": false,
+                  "color": "#ff7a1a",
+                  "italic": false,
+                  "text": "放置后不会被消耗。"
+                },
+                {
+                  "bold": true,
+                  "color": "#ff7a1a",
+                  "italic": false,
+                  "text": "Not consumed when placed."
+                },
+                {
+                  "text": "ARTIFACT | 神器",
+                  "color": "#FF5555",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:max_stack_size": 1
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:lava_bucket",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1313884,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:custom_data": {
+                "rims_infinite": "snow"
+              },
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#eaf6ff",
+                "italic": false,
+                "text": "无限细雪桶 | Eversnow"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#eaf6ff",
+                  "italic": false,
+                  "text": "雪落无声，永不消融。"
+                },
+                {
+                  "bold": true,
+                  "color": "#eaf6ff",
+                  "italic": false,
+                  "text": "Snow that stays soft, forever."
+                },
+                {
+                  "bold": false,
+                  "color": "#eaf6ff",
+                  "italic": false,
+                  "text": "放置后不会被消耗。"
+                },
+                {
+                  "bold": true,
+                  "color": "#eaf6ff",
+                  "italic": false,
+                  "text": "Not consumed when placed."
+                },
+                {
+                  "text": "ARTIFACT | 神器",
+                  "color": "#FF5555",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:max_stack_size": 1
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:powder_snow_bucket",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1313884,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:custom_data": {
+                "rims_infinite": "water"
+              },
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#3aa0ff",
+                "italic": false,
+                "text": "无限水桶 | Everwater"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#3aa0ff",
+                  "italic": false,
+                  "text": "清水不竭，取之不尽。"
+                },
+                {
+                  "bold": true,
+                  "color": "#3aa0ff",
+                  "italic": false,
+                  "text": "Water that never runs dry."
+                },
+                {
+                  "bold": false,
+                  "color": "#3aa0ff",
+                  "italic": false,
+                  "text": "放置后不会被消耗。"
+                },
+                {
+                  "bold": true,
+                  "color": "#3aa0ff",
+                  "italic": false,
+                  "text": "Not consumed when placed."
+                },
+                {
+                  "text": "ARTIFACT | 神器",
+                  "color": "#FF5555",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:max_stack_size": 1
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:water_bucket",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1313884,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:custom_data": {
+                "rims_infinite": "web"
+              },
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#d9d9d9",
+                "italic": false,
+                "text": "无限蜘蛛网 | Everweb"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#d9d9d9",
+                  "italic": false,
+                  "text": "蛛丝绵延，永无止境。"
+                },
+                {
+                  "bold": true,
+                  "color": "#d9d9d9",
+                  "italic": false,
+                  "text": "A web that never ends."
+                },
+                {
+                  "bold": false,
+                  "color": "#d9d9d9",
+                  "italic": false,
+                  "text": "放置后不会被消耗。"
+                },
+                {
+                  "bold": true,
+                  "color": "#d9d9d9",
+                  "italic": false,
+                  "text": "Not consumed when placed."
+                },
+                {
+                  "text": "ARTIFACT | 神器",
+                  "color": "#FF5555",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:max_stack_size": 1
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:cobweb",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 903296,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:custom_data": {
+                "rims_ingot_sword": "diamond"
+              },
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#4aedd9",
+                "italic": false,
+                "text": "钻石锭刀 | Diamondedge"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#4aedd9",
+                  "italic": false,
+                  "text": "越富有，越锋利。"
+                },
+                {
+                  "bold": true,
+                  "color": "#4aedd9",
+                  "italic": false,
+                  "text": "The richer you are, the keener it gets."
+                },
+                {
+                  "bold": false,
+                  "color": "#4aedd9",
+                  "italic": false,
+                  "text": "每携带 1 个钻石，攻击伤害 +0.4；最终攻击力上限为 20。"
+                },
+                {
+                  "bold": true,
+                  "color": "#4aedd9",
+                  "italic": false,
+                  "text": "Each diamond carried grants +0.4 attack damage;"
+                },
+                {
+                  "bold": true,
+                  "color": "#4aedd9",
+                  "italic": false,
+                  "text": "final attack damage is capped at 20."
+                },
+                {
+                  "bold": false,
+                  "color": "#4aedd9",
+                  "italic": false,
+                  "text": "无法破坏。"
+                },
+                {
+                  "bold": true,
+                  "color": "#4aedd9",
+                  "italic": false,
+                  "text": "Unbreakable."
+                },
+                {
+                  "text": "ARTIFACT | 神器",
+                  "color": "#FF5555",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Artifact | 神器",
+                  "color": "#FF5555",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:unbreakable": {}
+            },
+            "type": "minecraft:set_components"
+          },
+          {
+            "enchantments": {
+              "minecraft:unbreaking": 4
+            },
+            "type": "minecraft:set_enchantments"
+          }
+        ],
+        "name": "minecraft:wooden_sword",
+        "type": "minecraft:item"
+      }
+    }
+  ]
+}

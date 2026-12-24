@@ -1,0 +1,3385 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_leggings",
+          "type": "minecraft:item",
+          "weight": 5136343
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_boots",
+          "type": "minecraft:item",
+          "weight": 5136343
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_helmet",
+          "type": "minecraft:item",
+          "weight": 5136343
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_chestplate",
+          "type": "minecraft:item",
+          "weight": 4622708
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_leggings",
+          "type": "minecraft:item",
+          "weight": 3951033
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_boots",
+          "type": "minecraft:item",
+          "weight": 3951033
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_helmet",
+          "type": "minecraft:item",
+          "weight": 3951033
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:leather_boots",
+          "type": "minecraft:item",
+          "weight": 3852257
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_chestplate",
+          "type": "minecraft:item",
+          "weight": 3555930
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:leather_boots",
+          "type": "minecraft:item",
+          "weight": 2963275
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_leggings",
+          "type": "minecraft:item",
+          "weight": 2765723
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_boots",
+          "type": "minecraft:item",
+          "weight": 2765723
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_helmet",
+          "type": "minecraft:item",
+          "weight": 2765723
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:copper_leggings",
+          "type": "minecraft:item",
+          "weight": 2568171
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:leather_chestplate",
+          "type": "minecraft:item",
+          "weight": 2568171
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:leather_leggings",
+          "type": "minecraft:item",
+          "weight": 2568171
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:copper_boots",
+          "type": "minecraft:item",
+          "weight": 2568171
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:copper_helmet",
+          "type": "minecraft:item",
+          "weight": 2568171
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:leather_helmet",
+          "type": "minecraft:item",
+          "weight": 2568171
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_chestplate",
+          "type": "minecraft:item",
+          "weight": 2489151
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:copper_chestplate",
+          "type": "minecraft:item",
+          "weight": 2311354
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:leather_boots",
+          "type": "minecraft:item",
+          "weight": 2074292
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:copper_leggings",
+          "type": "minecraft:item",
+          "weight": 1975516
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:leather_chestplate",
+          "type": "minecraft:item",
+          "weight": 1975516
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:leather_leggings",
+          "type": "minecraft:item",
+          "weight": 1975516
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:copper_boots",
+          "type": "minecraft:item",
+          "weight": 1975516
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:copper_helmet",
+          "type": "minecraft:item",
+          "weight": 1975516
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:leather_helmet",
+          "type": "minecraft:item",
+          "weight": 1975516
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:copper_chestplate",
+          "type": "minecraft:item",
+          "weight": 1777965
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:copper_leggings",
+          "type": "minecraft:item",
+          "weight": 1382861
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:leather_chestplate",
+          "type": "minecraft:item",
+          "weight": 1382861
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:leather_leggings",
+          "type": "minecraft:item",
+          "weight": 1382861
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:copper_boots",
+          "type": "minecraft:item",
+          "weight": 1382861
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:copper_helmet",
+          "type": "minecraft:item",
+          "weight": 1382861
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:leather_helmet",
+          "type": "minecraft:item",
+          "weight": 1382861
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:shield",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:shield",
+          "type": "minecraft:item",
+          "weight": 1284086
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:copper_chestplate",
+          "type": "minecraft:item",
+          "weight": 1244575
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:shield",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:shield",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:shield",
+          "type": "minecraft:item",
+          "weight": 987758
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:shield",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:shield",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:shield",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:shield",
+          "type": "minecraft:item",
+          "weight": 691431
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_boots",
+          "type": "minecraft:item",
+          "weight": 62220
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_chestplate",
+          "type": "minecraft:item",
+          "weight": 54753
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_leggings",
+          "type": "minecraft:item",
+          "weight": 54753
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_helmet",
+          "type": "minecraft:item",
+          "weight": 54753
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:diamond_boots",
+          "type": "minecraft:item",
+          "weight": 49776
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_boots",
+          "type": "minecraft:item",
+          "weight": 46665
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:diamond_leggings",
+          "type": "minecraft:item",
+          "weight": 44798
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_chestplate",
+          "type": "minecraft:item",
+          "weight": 41065
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_leggings",
+          "type": "minecraft:item",
+          "weight": 41065
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_helmet",
+          "type": "minecraft:item",
+          "weight": 41065
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:diamond_helmet",
+          "type": "minecraft:item",
+          "weight": 39821
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:diamond_chestplate",
+          "type": "minecraft:item",
+          "weight": 37332
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:diamond_boots",
+          "type": "minecraft:item",
+          "weight": 37332
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:diamond_leggings",
+          "type": "minecraft:item",
+          "weight": 33599
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_boots",
+          "type": "minecraft:item",
+          "weight": 31110
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:diamond_helmet",
+          "type": "minecraft:item",
+          "weight": 29866
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:diamond_chestplate",
+          "type": "minecraft:item",
+          "weight": 27999
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_chestplate",
+          "type": "minecraft:item",
+          "weight": 27377
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_leggings",
+          "type": "minecraft:item",
+          "weight": 27377
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_helmet",
+          "type": "minecraft:item",
+          "weight": 27377
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:diamond_boots",
+          "type": "minecraft:item",
+          "weight": 24888
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:diamond_leggings",
+          "type": "minecraft:item",
+          "weight": 22399
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:diamond_helmet",
+          "type": "minecraft:item",
+          "weight": 19910
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:diamond_chestplate",
+          "type": "minecraft:item",
+          "weight": 18666
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_boots",
+          "type": "minecraft:item",
+          "weight": 15555
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_chestplate",
+          "type": "minecraft:item",
+          "weight": 13688
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_leggings",
+          "type": "minecraft:item",
+          "weight": 13688
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_helmet",
+          "type": "minecraft:item",
+          "weight": 13688
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:boots",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:diamond_boots",
+          "type": "minecraft:item",
+          "weight": 12444
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:shield",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:shield",
+          "type": "minecraft:item",
+          "weight": 12444
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:diamond_leggings",
+          "type": "minecraft:item",
+          "weight": 11200
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:helmet",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:diamond_helmet",
+          "type": "minecraft:item",
+          "weight": 9955
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:armor",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:diamond_chestplate",
+          "type": "minecraft:item",
+          "weight": 9333
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:shield",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:shield",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:shield",
+          "type": "minecraft:item",
+          "weight": 9333
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:shield",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:shield",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:shield",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:shield",
+          "type": "minecraft:item",
+          "weight": 6222
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:shield",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:shield",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:shield",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:shield",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:shield",
+          "type": "minecraft:item",
+          "weight": 3111
+        }
+      ]
+    }
+  ]
+}

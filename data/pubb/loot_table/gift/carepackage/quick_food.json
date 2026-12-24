@@ -1,0 +1,1157 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:apple",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "迅食·苹果 | Quick Apple",
+                  "color": "#ffd166",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用所需时间大幅缩短。",
+                    "color": "#ffd166",
+                    "italic": false
+                  },
+                  {
+                    "text": "Eating time is greatly reduced.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "fast"
+                },
+                "minecraft:consumable": {
+                  "consume_seconds": 0.4,
+                  "animation": "eat",
+                  "has_consume_particles": false,
+                  "sound": "minecraft:entity.generic.eat"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:baked_potato",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "迅食·烤马铃薯 | Quick Baked Potato",
+                  "color": "#ffd166",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用所需时间大幅缩短。",
+                    "color": "#ffd166",
+                    "italic": false
+                  },
+                  {
+                    "text": "Eating time is greatly reduced.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "fast"
+                },
+                "minecraft:consumable": {
+                  "consume_seconds": 0.4,
+                  "animation": "eat",
+                  "has_consume_particles": false,
+                  "sound": "minecraft:entity.generic.eat"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:beetroot_soup",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "迅食·甜菜汤 | Quick Beetroot Soup",
+                  "color": "#ffd166",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用所需时间大幅缩短。",
+                    "color": "#ffd166",
+                    "italic": false
+                  },
+                  {
+                    "text": "Eating time is greatly reduced.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "fast"
+                },
+                "minecraft:consumable": {
+                  "consume_seconds": 0.4,
+                  "animation": "eat",
+                  "has_consume_particles": false,
+                  "sound": "minecraft:entity.generic.eat"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bread",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "迅食·面包 | Quick Bread",
+                  "color": "#ffd166",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用所需时间大幅缩短。",
+                    "color": "#ffd166",
+                    "italic": false
+                  },
+                  {
+                    "text": "Eating time is greatly reduced.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "fast"
+                },
+                "minecraft:consumable": {
+                  "consume_seconds": 0.4,
+                  "animation": "eat",
+                  "has_consume_particles": false,
+                  "sound": "minecraft:entity.generic.eat"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:chorus_fruit",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "迅食·紫颂果 | Quick Chorus Fruit",
+                  "color": "#ffd166",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用所需时间大幅缩短。",
+                    "color": "#ffd166",
+                    "italic": false
+                  },
+                  {
+                    "text": "Eating time is greatly reduced.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "fast"
+                },
+                "minecraft:consumable": {
+                  "consume_seconds": 0.4,
+                  "animation": "eat",
+                  "has_consume_particles": false,
+                  "sound": "minecraft:entity.generic.eat",
+                  "on_consume_effects": [
+                    {
+                      "type": "minecraft:teleport_randomly",
+                      "diameter": 16.0
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cooked_beef",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "迅食·熟牛肉 | Quick Cooked Beef",
+                  "color": "#ffd166",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用所需时间大幅缩短。",
+                    "color": "#ffd166",
+                    "italic": false
+                  },
+                  {
+                    "text": "Eating time is greatly reduced.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "fast"
+                },
+                "minecraft:consumable": {
+                  "consume_seconds": 0.4,
+                  "animation": "eat",
+                  "has_consume_particles": false,
+                  "sound": "minecraft:entity.generic.eat"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cooked_chicken",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "迅食·熟鸡肉 | Quick Cooked Chicken",
+                  "color": "#ffd166",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用所需时间大幅缩短。",
+                    "color": "#ffd166",
+                    "italic": false
+                  },
+                  {
+                    "text": "Eating time is greatly reduced.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "fast"
+                },
+                "minecraft:consumable": {
+                  "consume_seconds": 0.4,
+                  "animation": "eat",
+                  "has_consume_particles": false,
+                  "sound": "minecraft:entity.generic.eat"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cooked_cod",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "迅食·熟鳕鱼 | Quick Cooked Cod",
+                  "color": "#ffd166",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用所需时间大幅缩短。",
+                    "color": "#ffd166",
+                    "italic": false
+                  },
+                  {
+                    "text": "Eating time is greatly reduced.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "fast"
+                },
+                "minecraft:consumable": {
+                  "consume_seconds": 0.4,
+                  "animation": "eat",
+                  "has_consume_particles": false,
+                  "sound": "minecraft:entity.generic.eat"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cooked_mutton",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "迅食·熟羊肉 | Quick Cooked Mutton",
+                  "color": "#ffd166",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用所需时间大幅缩短。",
+                    "color": "#ffd166",
+                    "italic": false
+                  },
+                  {
+                    "text": "Eating time is greatly reduced.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "fast"
+                },
+                "minecraft:consumable": {
+                  "consume_seconds": 0.4,
+                  "animation": "eat",
+                  "has_consume_particles": false,
+                  "sound": "minecraft:entity.generic.eat"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cooked_porkchop",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "迅食·熟猪排 | Quick Cooked Porkchop",
+                  "color": "#ffd166",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用所需时间大幅缩短。",
+                    "color": "#ffd166",
+                    "italic": false
+                  },
+                  {
+                    "text": "Eating time is greatly reduced.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "fast"
+                },
+                "minecraft:consumable": {
+                  "consume_seconds": 0.4,
+                  "animation": "eat",
+                  "has_consume_particles": false,
+                  "sound": "minecraft:entity.generic.eat"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cooked_rabbit",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "迅食·熟兔肉 | Quick Cooked Rabbit",
+                  "color": "#ffd166",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用所需时间大幅缩短。",
+                    "color": "#ffd166",
+                    "italic": false
+                  },
+                  {
+                    "text": "Eating time is greatly reduced.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "fast"
+                },
+                "minecraft:consumable": {
+                  "consume_seconds": 0.4,
+                  "animation": "eat",
+                  "has_consume_particles": false,
+                  "sound": "minecraft:entity.generic.eat"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cooked_salmon",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "迅食·熟鲑鱼 | Quick Cooked Salmon",
+                  "color": "#ffd166",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用所需时间大幅缩短。",
+                    "color": "#ffd166",
+                    "italic": false
+                  },
+                  {
+                    "text": "Eating time is greatly reduced.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "fast"
+                },
+                "minecraft:consumable": {
+                  "consume_seconds": 0.4,
+                  "animation": "eat",
+                  "has_consume_particles": false,
+                  "sound": "minecraft:entity.generic.eat"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cookie",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "迅食·曲奇 | Quick Cookie",
+                  "color": "#ffd166",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用所需时间大幅缩短。",
+                    "color": "#ffd166",
+                    "italic": false
+                  },
+                  {
+                    "text": "Eating time is greatly reduced.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "fast"
+                },
+                "minecraft:consumable": {
+                  "consume_seconds": 0.4,
+                  "animation": "eat",
+                  "has_consume_particles": false,
+                  "sound": "minecraft:entity.generic.eat"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:dried_kelp",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "迅食·干海带 | Quick Dried Kelp",
+                  "color": "#ffd166",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用所需时间大幅缩短。",
+                    "color": "#ffd166",
+                    "italic": false
+                  },
+                  {
+                    "text": "Eating time is greatly reduced.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "fast"
+                },
+                "minecraft:consumable": {
+                  "consume_seconds": 0.4,
+                  "animation": "eat",
+                  "has_consume_particles": false,
+                  "sound": "minecraft:entity.generic.eat"
+                },
+                "minecraft:enchantments": {
+                  "minecraft:fire_aspect": 1
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_apple",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "迅食·金苹果 | Quick Golden Apple",
+                  "color": "#ffd166",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用所需时间大幅缩短。",
+                    "color": "#ffd166",
+                    "italic": false
+                  },
+                  {
+                    "text": "Eating time is greatly reduced.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "fast"
+                },
+                "minecraft:consumable": {
+                  "consume_seconds": 0.4,
+                  "animation": "eat",
+                  "has_consume_particles": false,
+                  "sound": "minecraft:entity.generic.eat",
+                  "on_consume_effects": [
+                    {
+                      "type": "minecraft:apply_effects",
+                      "effects": [
+                        {
+                          "id": "minecraft:regeneration",
+                          "duration": 100,
+                          "amplifier": 1
+                        },
+                        {
+                          "id": "minecraft:absorption",
+                          "duration": 2400,
+                          "amplifier": 0
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_carrot",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "迅食·金胡萝卜 | Quick Golden Carrot",
+                  "color": "#ffd166",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用所需时间大幅缩短。",
+                    "color": "#ffd166",
+                    "italic": false
+                  },
+                  {
+                    "text": "Eating time is greatly reduced.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "fast"
+                },
+                "minecraft:consumable": {
+                  "consume_seconds": 0.4,
+                  "animation": "eat",
+                  "has_consume_particles": false,
+                  "sound": "minecraft:entity.generic.eat"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:honey_bottle",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "迅食·蜂蜜瓶 | Quick Honey Bottle",
+                  "color": "#ffd166",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用所需时间大幅缩短。",
+                    "color": "#ffd166",
+                    "italic": false
+                  },
+                  {
+                    "text": "Eating time is greatly reduced.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "fast"
+                },
+                "minecraft:consumable": {
+                  "consume_seconds": 0.4,
+                  "animation": "eat",
+                  "has_consume_particles": false,
+                  "sound": "minecraft:entity.generic.eat",
+                  "on_consume_effects": [
+                    {
+                      "type": "minecraft:remove_effects",
+                      "effects": [
+                        "minecraft:poison"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:mushroom_stew",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "迅食·蘑菇煲 | Quick Mushroom Stew",
+                  "color": "#ffd166",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用所需时间大幅缩短。",
+                    "color": "#ffd166",
+                    "italic": false
+                  },
+                  {
+                    "text": "Eating time is greatly reduced.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "fast"
+                },
+                "minecraft:consumable": {
+                  "consume_seconds": 0.4,
+                  "animation": "eat",
+                  "has_consume_particles": false,
+                  "sound": "minecraft:entity.generic.eat"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:pumpkin_pie",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "迅食·南瓜派 | Quick Pumpkin Pie",
+                  "color": "#ffd166",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用所需时间大幅缩短。",
+                    "color": "#ffd166",
+                    "italic": false
+                  },
+                  {
+                    "text": "Eating time is greatly reduced.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "fast"
+                },
+                "minecraft:consumable": {
+                  "consume_seconds": 0.4,
+                  "animation": "eat",
+                  "has_consume_particles": false,
+                  "sound": "minecraft:entity.generic.eat"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:rabbit_stew",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "迅食·兔肉煲 | Quick Rabbit Stew",
+                  "color": "#ffd166",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用所需时间大幅缩短。",
+                    "color": "#ffd166",
+                    "italic": false
+                  },
+                  {
+                    "text": "Eating time is greatly reduced.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "fast"
+                },
+                "minecraft:consumable": {
+                  "consume_seconds": 0.4,
+                  "animation": "eat",
+                  "has_consume_particles": false,
+                  "sound": "minecraft:entity.generic.eat"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:suspicious_stew",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "迅食·迷之炖菜 | Quick Suspicious Stew",
+                  "color": "#ffd166",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用所需时间大幅缩短。",
+                    "color": "#ffd166",
+                    "italic": false
+                  },
+                  {
+                    "text": "Eating time is greatly reduced.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "fast"
+                },
+                "minecraft:consumable": {
+                  "consume_seconds": 0.4,
+                  "animation": "eat",
+                  "has_consume_particles": false,
+                  "sound": "minecraft:entity.generic.eat"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

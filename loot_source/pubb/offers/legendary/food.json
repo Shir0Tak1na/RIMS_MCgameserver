@@ -1,0 +1,342 @@
+{
+  "tier": "legendary",
+  "category": "food",
+  "offers": [
+    {
+      "weight": 10380623,
+      "recipe": {
+        "id": "legendary/food/cooked_mutton/2_8_e58f4fbd",
+        "family": "food",
+        "base": "cooked_mutton",
+        "min": 2,
+        "max": 8
+      }
+    },
+    {
+      "weight": 6920415,
+      "recipe": {
+        "id": "legendary/food/apple/4_16_8314fa4e",
+        "family": "food",
+        "base": "apple",
+        "min": 4,
+        "max": 16
+      }
+    },
+    {
+      "weight": 6920415,
+      "recipe": {
+        "id": "legendary/food/beetroot_soup/1_1_30c1a9f8",
+        "family": "food",
+        "base": "beetroot_soup",
+        "min": 1,
+        "max": 1
+      }
+    },
+    {
+      "weight": 6920415,
+      "recipe": {
+        "id": "legendary/food/cooked_beef/2_8_8e7040f1",
+        "family": "food",
+        "base": "cooked_beef",
+        "min": 2,
+        "max": 8
+      }
+    },
+    {
+      "weight": 6920415,
+      "recipe": {
+        "id": "legendary/food/cooked_cod/2_8_5af22307",
+        "family": "food",
+        "base": "cooked_cod",
+        "min": 2,
+        "max": 8
+      }
+    },
+    {
+      "weight": 6920415,
+      "recipe": {
+        "id": "legendary/food/cooked_salmon/2_8_4b76660b",
+        "family": "food",
+        "base": "cooked_salmon",
+        "min": 2,
+        "max": 8
+      }
+    },
+    {
+      "weight": 6920415,
+      "recipe": {
+        "id": "legendary/food/honey_bottle/2_8_1dbb4241",
+        "family": "food",
+        "base": "honey_bottle",
+        "min": 2,
+        "max": 8
+      }
+    },
+    {
+      "weight": 6920415,
+      "recipe": {
+        "id": "legendary/food/mushroom_stew/1_2_b00176be",
+        "family": "food",
+        "base": "mushroom_stew",
+        "min": 1,
+        "max": 2
+      }
+    },
+    {
+      "weight": 6920415,
+      "recipe": {
+        "id": "legendary/food/rabbit_stew/1_2_4f905aba",
+        "family": "food",
+        "base": "rabbit_stew",
+        "min": 1,
+        "max": 2
+      }
+    },
+    {
+      "weight": 6920415,
+      "recipe": {
+        "id": "legendary/food/suspicious_stew/1_2_aebd2cb9",
+        "family": "food",
+        "base": "suspicious_stew",
+        "min": 1,
+        "max": 2
+      }
+    },
+    {
+      "weight": 3460208,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Food | 食物",
+                  "color": "#FFB86B",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:cake",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 3460208,
+      "recipe": {
+        "id": "legendary/food/chorus_fruit/4_16_5578fea7",
+        "family": "food",
+        "base": "chorus_fruit",
+        "min": 4,
+        "max": 16
+      }
+    },
+    {
+      "weight": 3460208,
+      "recipe": {
+        "id": "legendary/food/cooked_chicken/2_8_ece6288b",
+        "family": "food",
+        "base": "cooked_chicken",
+        "min": 2,
+        "max": 8
+      }
+    },
+    {
+      "weight": 3460208,
+      "recipe": {
+        "id": "legendary/food/golden_apple/1_6_76db4e91",
+        "family": "food",
+        "base": "golden_apple",
+        "min": 1,
+        "max": 6
+      }
+    },
+    {
+      "weight": 3460208,
+      "recipe": {
+        "id": "legendary/food/golden_carrot/2_8_d1d5a5f7",
+        "family": "food",
+        "base": "golden_carrot",
+        "min": 2,
+        "max": 8
+      }
+    },
+    {
+      "weight": 3460208,
+      "recipe": {
+        "id": "legendary/food/pumpkin_pie/2_8_e0d9e46d",
+        "family": "food",
+        "base": "pumpkin_pie",
+        "min": 2,
+        "max": 8
+      }
+    },
+    {
+      "weight": 438293,
+      "recipe": {
+        "id": "legendary/food/apple/2_4_8314fa4e",
+        "family": "food",
+        "base": "apple",
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "weight": 438293,
+      "recipe": {
+        "id": "legendary/food/beetroot_soup/2_4_30c1a9f8",
+        "family": "food",
+        "base": "beetroot_soup",
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "weight": 438293,
+      "recipe": {
+        "id": "legendary/food/chorus_fruit/2_4_5578fea7",
+        "family": "food",
+        "base": "chorus_fruit",
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "weight": 438293,
+      "recipe": {
+        "id": "legendary/food/cooked_beef/2_4_8e7040f1",
+        "family": "food",
+        "base": "cooked_beef",
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "weight": 438293,
+      "recipe": {
+        "id": "legendary/food/cooked_chicken/2_4_ece6288b",
+        "family": "food",
+        "base": "cooked_chicken",
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "weight": 438293,
+      "recipe": {
+        "id": "legendary/food/cooked_cod/2_4_5af22307",
+        "family": "food",
+        "base": "cooked_cod",
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "weight": 438293,
+      "recipe": {
+        "id": "legendary/food/cooked_mutton/2_4_e58f4fbd",
+        "family": "food",
+        "base": "cooked_mutton",
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "weight": 438293,
+      "recipe": {
+        "id": "legendary/food/cooked_salmon/2_4_4b76660b",
+        "family": "food",
+        "base": "cooked_salmon",
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "weight": 438293,
+      "recipe": {
+        "id": "legendary/food/golden_apple/2_4_76db4e91",
+        "family": "food",
+        "base": "golden_apple",
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "weight": 438293,
+      "recipe": {
+        "id": "legendary/food/golden_carrot/2_4_d1d5a5f7",
+        "family": "food",
+        "base": "golden_carrot",
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "weight": 438293,
+      "recipe": {
+        "id": "legendary/food/honey_bottle/2_4_1dbb4241",
+        "family": "food",
+        "base": "honey_bottle",
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "weight": 438293,
+      "recipe": {
+        "id": "legendary/food/mushroom_stew/2_4_b00176be",
+        "family": "food",
+        "base": "mushroom_stew",
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "weight": 438293,
+      "recipe": {
+        "id": "legendary/food/pumpkin_pie/2_4_e0d9e46d",
+        "family": "food",
+        "base": "pumpkin_pie",
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "weight": 438293,
+      "recipe": {
+        "id": "legendary/food/rabbit_stew/2_4_4f905aba",
+        "family": "food",
+        "base": "rabbit_stew",
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "weight": 438293,
+      "recipe": {
+        "id": "legendary/food/suspicious_stew/2_4_aebd2cb9",
+        "family": "food",
+        "base": "suspicious_stew",
+        "min": 2,
+        "max": 4
+      }
+    }
+  ]
+}

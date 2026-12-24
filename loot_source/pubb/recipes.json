@@ -1,0 +1,2437 @@
+{
+  "recipes": [
+    {
+      "id": "epic/food/apple/4_16_8314fa4e",
+      "tier": "epic",
+      "family": "food",
+      "base": "apple",
+      "min": 4,
+      "max": 16,
+      "original": {
+        "name": "minecraft:apple",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/food/baked_potato/2_4_42555ccf",
+      "tier": "epic",
+      "family": "food",
+      "base": "baked_potato",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:baked_potato",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/food/baked_potato/2_8_42555ccf",
+      "tier": "epic",
+      "family": "food",
+      "base": "baked_potato",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:baked_potato",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/food/beetroot_soup/1_1_30c1a9f8",
+      "tier": "epic",
+      "family": "food",
+      "base": "beetroot_soup",
+      "min": 1,
+      "max": 1,
+      "original": {
+        "name": "minecraft:beetroot_soup",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/food/beetroot_soup/2_4_30c1a9f8",
+      "tier": "epic",
+      "family": "food",
+      "base": "beetroot_soup",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:beetroot_soup",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/food/bread/2_4_99bb3982",
+      "tier": "epic",
+      "family": "food",
+      "base": "bread",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:bread",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/food/bread/2_8_99bb3982",
+      "tier": "epic",
+      "family": "food",
+      "base": "bread",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:bread",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/food/chorus_fruit/2_4_5578fea7",
+      "tier": "epic",
+      "family": "food",
+      "base": "chorus_fruit",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:chorus_fruit",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/food/chorus_fruit/4_16_5578fea7",
+      "tier": "epic",
+      "family": "food",
+      "base": "chorus_fruit",
+      "min": 4,
+      "max": 16,
+      "original": {
+        "name": "minecraft:chorus_fruit",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/food/cooked_beef/2_8_8e7040f1",
+      "tier": "epic",
+      "family": "food",
+      "base": "cooked_beef",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:cooked_beef",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/food/cooked_chicken/2_4_ece6288b",
+      "tier": "epic",
+      "family": "food",
+      "base": "cooked_chicken",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:cooked_chicken",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/food/cooked_chicken/2_8_ece6288b",
+      "tier": "epic",
+      "family": "food",
+      "base": "cooked_chicken",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:cooked_chicken",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/food/cooked_cod/2_4_5af22307",
+      "tier": "epic",
+      "family": "food",
+      "base": "cooked_cod",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:cooked_cod",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/food/cooked_cod/2_8_5af22307",
+      "tier": "epic",
+      "family": "food",
+      "base": "cooked_cod",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:cooked_cod",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/food/cooked_mutton/2_4_e58f4fbd",
+      "tier": "epic",
+      "family": "food",
+      "base": "cooked_mutton",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:cooked_mutton",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/food/cooked_mutton/2_8_e58f4fbd",
+      "tier": "epic",
+      "family": "food",
+      "base": "cooked_mutton",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:cooked_mutton",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/food/cooked_porkchop/2_4_7908518e",
+      "tier": "epic",
+      "family": "food",
+      "base": "cooked_porkchop",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:cooked_porkchop",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/food/cooked_porkchop/2_8_7908518e",
+      "tier": "epic",
+      "family": "food",
+      "base": "cooked_porkchop",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:cooked_porkchop",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/food/cooked_rabbit/2_4_f7c732f8",
+      "tier": "epic",
+      "family": "food",
+      "base": "cooked_rabbit",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:cooked_rabbit",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/food/cooked_rabbit/2_8_f7c732f8",
+      "tier": "epic",
+      "family": "food",
+      "base": "cooked_rabbit",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:cooked_rabbit",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/food/cooked_salmon/2_4_4b76660b",
+      "tier": "epic",
+      "family": "food",
+      "base": "cooked_salmon",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:cooked_salmon",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/food/cooked_salmon/2_8_4b76660b",
+      "tier": "epic",
+      "family": "food",
+      "base": "cooked_salmon",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:cooked_salmon",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/food/golden_apple/1_6_76db4e91",
+      "tier": "epic",
+      "family": "food",
+      "base": "golden_apple",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:golden_apple",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/food/golden_apple/2_4_76db4e91",
+      "tier": "epic",
+      "family": "food",
+      "base": "golden_apple",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:golden_apple",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/food/golden_apple/2_8_76db4e91",
+      "tier": "epic",
+      "family": "food",
+      "base": "golden_apple",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:golden_apple",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/food/golden_carrot/2_4_d1d5a5f7",
+      "tier": "epic",
+      "family": "food",
+      "base": "golden_carrot",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:golden_carrot",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/food/golden_carrot/2_8_d1d5a5f7",
+      "tier": "epic",
+      "family": "food",
+      "base": "golden_carrot",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:golden_carrot",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/food/honey_bottle/2_4_1dbb4241",
+      "tier": "epic",
+      "family": "food",
+      "base": "honey_bottle",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:honey_bottle",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/food/honey_bottle/2_8_1dbb4241",
+      "tier": "epic",
+      "family": "food",
+      "base": "honey_bottle",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:honey_bottle",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/food/mushroom_stew/1_2_b00176be",
+      "tier": "epic",
+      "family": "food",
+      "base": "mushroom_stew",
+      "min": 1,
+      "max": 2,
+      "original": {
+        "name": "minecraft:mushroom_stew",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/food/mushroom_stew/2_4_b00176be",
+      "tier": "epic",
+      "family": "food",
+      "base": "mushroom_stew",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:mushroom_stew",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/food/pumpkin_pie/2_4_e0d9e46d",
+      "tier": "epic",
+      "family": "food",
+      "base": "pumpkin_pie",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:pumpkin_pie",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/food/pumpkin_pie/2_8_e0d9e46d",
+      "tier": "epic",
+      "family": "food",
+      "base": "pumpkin_pie",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:pumpkin_pie",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/food/rabbit_stew/1_2_4f905aba",
+      "tier": "epic",
+      "family": "food",
+      "base": "rabbit_stew",
+      "min": 1,
+      "max": 2,
+      "original": {
+        "name": "minecraft:rabbit_stew",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/food/suspicious_stew/1_2_aebd2cb9",
+      "tier": "epic",
+      "family": "food",
+      "base": "suspicious_stew",
+      "min": 1,
+      "max": 2,
+      "original": {
+        "name": "minecraft:suspicious_stew",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/food/suspicious_stew/2_4_aebd2cb9",
+      "tier": "epic",
+      "family": "food",
+      "base": "suspicious_stew",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:suspicious_stew",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/material/amethyst_shard/1_3_fb3fca64",
+      "tier": "epic",
+      "family": "material",
+      "base": "amethyst_shard",
+      "min": 1,
+      "max": 3,
+      "original": {
+        "name": "minecraft:amethyst_shard",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/material/amethyst_shard/1_6_fb3fca64",
+      "tier": "epic",
+      "family": "material",
+      "base": "amethyst_shard",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:amethyst_shard",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/material/book/1_3_2ec6ac9b",
+      "tier": "epic",
+      "family": "material",
+      "base": "book",
+      "min": 1,
+      "max": 3,
+      "original": {
+        "modifier": [
+          {
+            "levels": 30,
+            "type": "minecraft:enchant_with_levels"
+          }
+        ],
+        "name": "minecraft:book",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/material/book/1_3_433d09bc",
+      "tier": "epic",
+      "family": "material",
+      "base": "book",
+      "min": 1,
+      "max": 3,
+      "original": {
+        "name": "minecraft:book",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/material/book/1_6_433d09bc",
+      "tier": "epic",
+      "family": "material",
+      "base": "book",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:book",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/material/brick/1_6_860c134e",
+      "tier": "epic",
+      "family": "material",
+      "base": "brick",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:brick",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/material/brick/2_6_860c134e",
+      "tier": "epic",
+      "family": "material",
+      "base": "brick",
+      "min": 2,
+      "max": 6,
+      "original": {
+        "name": "minecraft:brick",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/material/charcoal/1_6_5a7d5c50",
+      "tier": "epic",
+      "family": "material",
+      "base": "charcoal",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:charcoal",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/material/charcoal/2_8_5a7d5c50",
+      "tier": "epic",
+      "family": "material",
+      "base": "charcoal",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:charcoal",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/material/clay_ball/1_6_58cfd2de",
+      "tier": "epic",
+      "family": "material",
+      "base": "clay_ball",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:clay_ball",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/material/clay_ball/2_8_58cfd2de",
+      "tier": "epic",
+      "family": "material",
+      "base": "clay_ball",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:clay_ball",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/material/coal/1_6_bdc1915d",
+      "tier": "epic",
+      "family": "material",
+      "base": "coal",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:coal",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/material/coal/2_8_bdc1915d",
+      "tier": "epic",
+      "family": "material",
+      "base": "coal",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:coal",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/material/feather/1_6_758222c4",
+      "tier": "epic",
+      "family": "material",
+      "base": "feather",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:feather",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/material/feather/2_8_758222c4",
+      "tier": "epic",
+      "family": "material",
+      "base": "feather",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:feather",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/material/flint/1_6_a7c55a5a",
+      "tier": "epic",
+      "family": "material",
+      "base": "flint",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:flint",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/material/flint/2_6_a7c55a5a",
+      "tier": "epic",
+      "family": "material",
+      "base": "flint",
+      "min": 2,
+      "max": 6,
+      "original": {
+        "name": "minecraft:flint",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/material/gunpowder/1_6_8f1580c6",
+      "tier": "epic",
+      "family": "material",
+      "base": "gunpowder",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:gunpowder",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/material/gunpowder/2_6_8f1580c6",
+      "tier": "epic",
+      "family": "material",
+      "base": "gunpowder",
+      "min": 2,
+      "max": 6,
+      "original": {
+        "name": "minecraft:gunpowder",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/material/leather/1_6_b959e689",
+      "tier": "epic",
+      "family": "material",
+      "base": "leather",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:leather",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/material/leather/2_6_b959e689",
+      "tier": "epic",
+      "family": "material",
+      "base": "leather",
+      "min": 2,
+      "max": 6,
+      "original": {
+        "name": "minecraft:leather",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/material/paper/1_6_6ccfc408",
+      "tier": "epic",
+      "family": "material",
+      "base": "paper",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:paper",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/material/paper/2_8_6ccfc408",
+      "tier": "epic",
+      "family": "material",
+      "base": "paper",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:paper",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/material/quartz/1_4_6fa5c71d",
+      "tier": "epic",
+      "family": "material",
+      "base": "quartz",
+      "min": 1,
+      "max": 4,
+      "original": {
+        "name": "minecraft:quartz",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/material/quartz/1_6_6fa5c71d",
+      "tier": "epic",
+      "family": "material",
+      "base": "quartz",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:quartz",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/material/redstone/1_6_ecbdc92d",
+      "tier": "epic",
+      "family": "material",
+      "base": "redstone",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:redstone",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/material/redstone/2_8_ecbdc92d",
+      "tier": "epic",
+      "family": "material",
+      "base": "redstone",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:redstone",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/material/slime_ball/1_4_755ca496",
+      "tier": "epic",
+      "family": "material",
+      "base": "slime_ball",
+      "min": 1,
+      "max": 4,
+      "original": {
+        "name": "minecraft:slime_ball",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/material/slime_ball/1_6_755ca496",
+      "tier": "epic",
+      "family": "material",
+      "base": "slime_ball",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:slime_ball",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/material/stick/1_6_aaaa8a1e",
+      "tier": "epic",
+      "family": "material",
+      "base": "stick",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:stick",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/material/stick/4_12_aaaa8a1e",
+      "tier": "epic",
+      "family": "material",
+      "base": "stick",
+      "min": 4,
+      "max": 12,
+      "original": {
+        "name": "minecraft:stick",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/material/string/1_6_c54bdd2c",
+      "tier": "epic",
+      "family": "material",
+      "base": "string",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:string",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "epic/material/string/2_8_c54bdd2c",
+      "tier": "epic",
+      "family": "material",
+      "base": "string",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:string",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/food/apple/2_4_8314fa4e",
+      "tier": "legendary",
+      "family": "food",
+      "base": "apple",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:apple",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/food/apple/4_16_8314fa4e",
+      "tier": "legendary",
+      "family": "food",
+      "base": "apple",
+      "min": 4,
+      "max": 16,
+      "original": {
+        "name": "minecraft:apple",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/food/beetroot_soup/1_1_30c1a9f8",
+      "tier": "legendary",
+      "family": "food",
+      "base": "beetroot_soup",
+      "min": 1,
+      "max": 1,
+      "original": {
+        "name": "minecraft:beetroot_soup",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/food/beetroot_soup/2_4_30c1a9f8",
+      "tier": "legendary",
+      "family": "food",
+      "base": "beetroot_soup",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:beetroot_soup",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/food/chorus_fruit/2_4_5578fea7",
+      "tier": "legendary",
+      "family": "food",
+      "base": "chorus_fruit",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:chorus_fruit",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/food/chorus_fruit/4_16_5578fea7",
+      "tier": "legendary",
+      "family": "food",
+      "base": "chorus_fruit",
+      "min": 4,
+      "max": 16,
+      "original": {
+        "name": "minecraft:chorus_fruit",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/food/cooked_beef/2_4_8e7040f1",
+      "tier": "legendary",
+      "family": "food",
+      "base": "cooked_beef",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:cooked_beef",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/food/cooked_beef/2_8_8e7040f1",
+      "tier": "legendary",
+      "family": "food",
+      "base": "cooked_beef",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:cooked_beef",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/food/cooked_chicken/2_4_ece6288b",
+      "tier": "legendary",
+      "family": "food",
+      "base": "cooked_chicken",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:cooked_chicken",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/food/cooked_chicken/2_8_ece6288b",
+      "tier": "legendary",
+      "family": "food",
+      "base": "cooked_chicken",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:cooked_chicken",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/food/cooked_cod/2_4_5af22307",
+      "tier": "legendary",
+      "family": "food",
+      "base": "cooked_cod",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:cooked_cod",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/food/cooked_cod/2_8_5af22307",
+      "tier": "legendary",
+      "family": "food",
+      "base": "cooked_cod",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:cooked_cod",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/food/cooked_mutton/2_4_e58f4fbd",
+      "tier": "legendary",
+      "family": "food",
+      "base": "cooked_mutton",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:cooked_mutton",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/food/cooked_mutton/2_8_e58f4fbd",
+      "tier": "legendary",
+      "family": "food",
+      "base": "cooked_mutton",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:cooked_mutton",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/food/cooked_salmon/2_4_4b76660b",
+      "tier": "legendary",
+      "family": "food",
+      "base": "cooked_salmon",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:cooked_salmon",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/food/cooked_salmon/2_8_4b76660b",
+      "tier": "legendary",
+      "family": "food",
+      "base": "cooked_salmon",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:cooked_salmon",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/food/golden_apple/1_6_76db4e91",
+      "tier": "legendary",
+      "family": "food",
+      "base": "golden_apple",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:golden_apple",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/food/golden_apple/2_4_76db4e91",
+      "tier": "legendary",
+      "family": "food",
+      "base": "golden_apple",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:golden_apple",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/food/golden_carrot/2_4_d1d5a5f7",
+      "tier": "legendary",
+      "family": "food",
+      "base": "golden_carrot",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:golden_carrot",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/food/golden_carrot/2_8_d1d5a5f7",
+      "tier": "legendary",
+      "family": "food",
+      "base": "golden_carrot",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:golden_carrot",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/food/honey_bottle/2_4_1dbb4241",
+      "tier": "legendary",
+      "family": "food",
+      "base": "honey_bottle",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:honey_bottle",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/food/honey_bottle/2_8_1dbb4241",
+      "tier": "legendary",
+      "family": "food",
+      "base": "honey_bottle",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:honey_bottle",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/food/mushroom_stew/1_2_b00176be",
+      "tier": "legendary",
+      "family": "food",
+      "base": "mushroom_stew",
+      "min": 1,
+      "max": 2,
+      "original": {
+        "name": "minecraft:mushroom_stew",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/food/mushroom_stew/2_4_b00176be",
+      "tier": "legendary",
+      "family": "food",
+      "base": "mushroom_stew",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:mushroom_stew",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/food/pumpkin_pie/2_4_e0d9e46d",
+      "tier": "legendary",
+      "family": "food",
+      "base": "pumpkin_pie",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:pumpkin_pie",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/food/pumpkin_pie/2_8_e0d9e46d",
+      "tier": "legendary",
+      "family": "food",
+      "base": "pumpkin_pie",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:pumpkin_pie",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/food/rabbit_stew/1_2_4f905aba",
+      "tier": "legendary",
+      "family": "food",
+      "base": "rabbit_stew",
+      "min": 1,
+      "max": 2,
+      "original": {
+        "name": "minecraft:rabbit_stew",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/food/rabbit_stew/2_4_4f905aba",
+      "tier": "legendary",
+      "family": "food",
+      "base": "rabbit_stew",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:rabbit_stew",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/food/suspicious_stew/1_2_aebd2cb9",
+      "tier": "legendary",
+      "family": "food",
+      "base": "suspicious_stew",
+      "min": 1,
+      "max": 2,
+      "original": {
+        "name": "minecraft:suspicious_stew",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/food/suspicious_stew/2_4_aebd2cb9",
+      "tier": "legendary",
+      "family": "food",
+      "base": "suspicious_stew",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:suspicious_stew",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/material/amethyst_shard/1_3_fb3fca64",
+      "tier": "legendary",
+      "family": "material",
+      "base": "amethyst_shard",
+      "min": 1,
+      "max": 3,
+      "original": {
+        "name": "minecraft:amethyst_shard",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/material/amethyst_shard/1_6_fb3fca64",
+      "tier": "legendary",
+      "family": "material",
+      "base": "amethyst_shard",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:amethyst_shard",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/material/book/1_3_2ec6ac9b",
+      "tier": "legendary",
+      "family": "material",
+      "base": "book",
+      "min": 1,
+      "max": 3,
+      "original": {
+        "modifier": [
+          {
+            "levels": 30,
+            "type": "minecraft:enchant_with_levels"
+          }
+        ],
+        "name": "minecraft:book",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/material/book/1_3_433d09bc",
+      "tier": "legendary",
+      "family": "material",
+      "base": "book",
+      "min": 1,
+      "max": 3,
+      "original": {
+        "name": "minecraft:book",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/material/book/1_6_433d09bc",
+      "tier": "legendary",
+      "family": "material",
+      "base": "book",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:book",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/material/brick/1_6_860c134e",
+      "tier": "legendary",
+      "family": "material",
+      "base": "brick",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:brick",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/material/brick/2_6_860c134e",
+      "tier": "legendary",
+      "family": "material",
+      "base": "brick",
+      "min": 2,
+      "max": 6,
+      "original": {
+        "name": "minecraft:brick",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/material/charcoal/1_6_5a7d5c50",
+      "tier": "legendary",
+      "family": "material",
+      "base": "charcoal",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:charcoal",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/material/charcoal/2_8_5a7d5c50",
+      "tier": "legendary",
+      "family": "material",
+      "base": "charcoal",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:charcoal",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/material/clay_ball/1_6_58cfd2de",
+      "tier": "legendary",
+      "family": "material",
+      "base": "clay_ball",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:clay_ball",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/material/clay_ball/2_8_58cfd2de",
+      "tier": "legendary",
+      "family": "material",
+      "base": "clay_ball",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:clay_ball",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/material/coal/1_6_bdc1915d",
+      "tier": "legendary",
+      "family": "material",
+      "base": "coal",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:coal",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/material/coal/2_8_bdc1915d",
+      "tier": "legendary",
+      "family": "material",
+      "base": "coal",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:coal",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/material/feather/1_6_758222c4",
+      "tier": "legendary",
+      "family": "material",
+      "base": "feather",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:feather",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/material/feather/2_8_758222c4",
+      "tier": "legendary",
+      "family": "material",
+      "base": "feather",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:feather",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/material/flint/1_6_a7c55a5a",
+      "tier": "legendary",
+      "family": "material",
+      "base": "flint",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:flint",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/material/flint/2_6_a7c55a5a",
+      "tier": "legendary",
+      "family": "material",
+      "base": "flint",
+      "min": 2,
+      "max": 6,
+      "original": {
+        "name": "minecraft:flint",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/material/gunpowder/1_6_8f1580c6",
+      "tier": "legendary",
+      "family": "material",
+      "base": "gunpowder",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:gunpowder",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/material/gunpowder/2_6_8f1580c6",
+      "tier": "legendary",
+      "family": "material",
+      "base": "gunpowder",
+      "min": 2,
+      "max": 6,
+      "original": {
+        "name": "minecraft:gunpowder",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/material/leather/1_6_b959e689",
+      "tier": "legendary",
+      "family": "material",
+      "base": "leather",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:leather",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/material/leather/2_6_b959e689",
+      "tier": "legendary",
+      "family": "material",
+      "base": "leather",
+      "min": 2,
+      "max": 6,
+      "original": {
+        "name": "minecraft:leather",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/material/paper/1_1_55098a9b",
+      "tier": "legendary",
+      "family": "material",
+      "base": "paper",
+      "min": 1,
+      "max": 1,
+      "original": {
+        "modifier": [
+          {
+            "components": {
+              "consumable": {
+                "animation": "none",
+                "consume_seconds": 0.05,
+                "has_consume_particles": false,
+                "sound": "minecraft:item.book.page_turn"
+              },
+              "minecraft:custom_data": {
+                "rims_wanted": true
+              },
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#ff5555",
+                "italic": false,
+                "text": "通缉令 | Wanted Poster"
+              },
+              "minecraft:lore": [
+                {
+                  "color": "#ff8080",
+                  "italic": false,
+                  "text": "使用后全部存活玩家发光 5 秒。一次性。"
+                },
+                {
+                  "color": "dark_gray",
+                  "italic": false,
+                  "text": "Makes every alive player glow for 5s. Single use."
+                }
+              ],
+              "minecraft:max_stack_size": 1
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:paper",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/material/paper/1_6_6ccfc408",
+      "tier": "legendary",
+      "family": "material",
+      "base": "paper",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:paper",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/material/paper/2_8_6ccfc408",
+      "tier": "legendary",
+      "family": "material",
+      "base": "paper",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:paper",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/material/quartz/1_4_6fa5c71d",
+      "tier": "legendary",
+      "family": "material",
+      "base": "quartz",
+      "min": 1,
+      "max": 4,
+      "original": {
+        "name": "minecraft:quartz",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/material/quartz/1_6_6fa5c71d",
+      "tier": "legendary",
+      "family": "material",
+      "base": "quartz",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:quartz",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/material/redstone/1_6_ecbdc92d",
+      "tier": "legendary",
+      "family": "material",
+      "base": "redstone",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:redstone",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/material/redstone/2_8_ecbdc92d",
+      "tier": "legendary",
+      "family": "material",
+      "base": "redstone",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:redstone",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/material/slime_ball/1_4_755ca496",
+      "tier": "legendary",
+      "family": "material",
+      "base": "slime_ball",
+      "min": 1,
+      "max": 4,
+      "original": {
+        "name": "minecraft:slime_ball",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/material/slime_ball/1_6_755ca496",
+      "tier": "legendary",
+      "family": "material",
+      "base": "slime_ball",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:slime_ball",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/material/stick/1_6_aaaa8a1e",
+      "tier": "legendary",
+      "family": "material",
+      "base": "stick",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:stick",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/material/stick/4_12_aaaa8a1e",
+      "tier": "legendary",
+      "family": "material",
+      "base": "stick",
+      "min": 4,
+      "max": 12,
+      "original": {
+        "name": "minecraft:stick",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/material/string/1_6_c54bdd2c",
+      "tier": "legendary",
+      "family": "material",
+      "base": "string",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:string",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "legendary/material/string/2_8_c54bdd2c",
+      "tier": "legendary",
+      "family": "material",
+      "base": "string",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:string",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/food/apple/2_4_8314fa4e",
+      "tier": "rare",
+      "family": "food",
+      "base": "apple",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:apple",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/food/apple/4_16_8314fa4e",
+      "tier": "rare",
+      "family": "food",
+      "base": "apple",
+      "min": 4,
+      "max": 16,
+      "original": {
+        "name": "minecraft:apple",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/food/baked_potato/2_4_42555ccf",
+      "tier": "rare",
+      "family": "food",
+      "base": "baked_potato",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:baked_potato",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/food/baked_potato/2_8_42555ccf",
+      "tier": "rare",
+      "family": "food",
+      "base": "baked_potato",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:baked_potato",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/food/baked_potato/4_16_42555ccf",
+      "tier": "rare",
+      "family": "food",
+      "base": "baked_potato",
+      "min": 4,
+      "max": 16,
+      "original": {
+        "name": "minecraft:baked_potato",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/food/beetroot_soup/1_1_30c1a9f8",
+      "tier": "rare",
+      "family": "food",
+      "base": "beetroot_soup",
+      "min": 1,
+      "max": 1,
+      "original": {
+        "name": "minecraft:beetroot_soup",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/food/bread/2_4_99bb3982",
+      "tier": "rare",
+      "family": "food",
+      "base": "bread",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:bread",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/food/bread/2_8_99bb3982",
+      "tier": "rare",
+      "family": "food",
+      "base": "bread",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:bread",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/food/bread/4_16_99bb3982",
+      "tier": "rare",
+      "family": "food",
+      "base": "bread",
+      "min": 4,
+      "max": 16,
+      "original": {
+        "name": "minecraft:bread",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/food/chorus_fruit/4_16_5578fea7",
+      "tier": "rare",
+      "family": "food",
+      "base": "chorus_fruit",
+      "min": 4,
+      "max": 16,
+      "original": {
+        "name": "minecraft:chorus_fruit",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/food/cooked_beef/2_8_8e7040f1",
+      "tier": "rare",
+      "family": "food",
+      "base": "cooked_beef",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:cooked_beef",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/food/cooked_chicken/2_8_ece6288b",
+      "tier": "rare",
+      "family": "food",
+      "base": "cooked_chicken",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:cooked_chicken",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/food/cooked_cod/2_4_5af22307",
+      "tier": "rare",
+      "family": "food",
+      "base": "cooked_cod",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:cooked_cod",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/food/cooked_cod/2_8_5af22307",
+      "tier": "rare",
+      "family": "food",
+      "base": "cooked_cod",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:cooked_cod",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/food/cooked_cod/4_16_5af22307",
+      "tier": "rare",
+      "family": "food",
+      "base": "cooked_cod",
+      "min": 4,
+      "max": 16,
+      "original": {
+        "name": "minecraft:cooked_cod",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/food/cooked_mutton/2_8_e58f4fbd",
+      "tier": "rare",
+      "family": "food",
+      "base": "cooked_mutton",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:cooked_mutton",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/food/cooked_porkchop/2_8_7908518e",
+      "tier": "rare",
+      "family": "food",
+      "base": "cooked_porkchop",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:cooked_porkchop",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/food/cooked_rabbit/2_8_f7c732f8",
+      "tier": "rare",
+      "family": "food",
+      "base": "cooked_rabbit",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:cooked_rabbit",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/food/cooked_salmon/2_8_4b76660b",
+      "tier": "rare",
+      "family": "food",
+      "base": "cooked_salmon",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:cooked_salmon",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/food/cookie/2_4_bac45097",
+      "tier": "rare",
+      "family": "food",
+      "base": "cookie",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:cookie",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/food/cookie/4_16_bac45097",
+      "tier": "rare",
+      "family": "food",
+      "base": "cookie",
+      "min": 4,
+      "max": 16,
+      "original": {
+        "name": "minecraft:cookie",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/food/dried_kelp/2_4_ea5d6220",
+      "tier": "rare",
+      "family": "food",
+      "base": "dried_kelp",
+      "min": 2,
+      "max": 4,
+      "original": {
+        "name": "minecraft:dried_kelp",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/food/dried_kelp/4_16_e882693d",
+      "tier": "rare",
+      "family": "food",
+      "base": "dried_kelp",
+      "min": 4,
+      "max": 16,
+      "original": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:enchantments": {
+                "minecraft:fire_aspect": 1
+              },
+              "minecraft:item_name": {
+                "bold": true,
+                "italic": false,
+                "text": "DriedKelp"
+              }
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:dried_kelp",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/food/golden_apple/1_6_76db4e91",
+      "tier": "rare",
+      "family": "food",
+      "base": "golden_apple",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:golden_apple",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/food/golden_apple/2_8_76db4e91",
+      "tier": "rare",
+      "family": "food",
+      "base": "golden_apple",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:golden_apple",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/food/golden_carrot/2_8_d1d5a5f7",
+      "tier": "rare",
+      "family": "food",
+      "base": "golden_carrot",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:golden_carrot",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/food/honey_bottle/2_8_1dbb4241",
+      "tier": "rare",
+      "family": "food",
+      "base": "honey_bottle",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:honey_bottle",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/food/mushroom_stew/1_2_b00176be",
+      "tier": "rare",
+      "family": "food",
+      "base": "mushroom_stew",
+      "min": 1,
+      "max": 2,
+      "original": {
+        "name": "minecraft:mushroom_stew",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/food/pumpkin_pie/2_8_e0d9e46d",
+      "tier": "rare",
+      "family": "food",
+      "base": "pumpkin_pie",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:pumpkin_pie",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/food/rabbit_stew/1_2_4f905aba",
+      "tier": "rare",
+      "family": "food",
+      "base": "rabbit_stew",
+      "min": 1,
+      "max": 2,
+      "original": {
+        "name": "minecraft:rabbit_stew",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/food/suspicious_stew/1_2_aebd2cb9",
+      "tier": "rare",
+      "family": "food",
+      "base": "suspicious_stew",
+      "min": 1,
+      "max": 2,
+      "original": {
+        "name": "minecraft:suspicious_stew",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/material/amethyst_shard/1_3_fb3fca64",
+      "tier": "rare",
+      "family": "material",
+      "base": "amethyst_shard",
+      "min": 1,
+      "max": 3,
+      "original": {
+        "name": "minecraft:amethyst_shard",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/material/amethyst_shard/1_6_fb3fca64",
+      "tier": "rare",
+      "family": "material",
+      "base": "amethyst_shard",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:amethyst_shard",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/material/book/1_3_2ec6ac9b",
+      "tier": "rare",
+      "family": "material",
+      "base": "book",
+      "min": 1,
+      "max": 3,
+      "original": {
+        "modifier": [
+          {
+            "levels": 30,
+            "type": "minecraft:enchant_with_levels"
+          }
+        ],
+        "name": "minecraft:book",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/material/book/1_3_433d09bc",
+      "tier": "rare",
+      "family": "material",
+      "base": "book",
+      "min": 1,
+      "max": 3,
+      "original": {
+        "name": "minecraft:book",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/material/book/1_6_433d09bc",
+      "tier": "rare",
+      "family": "material",
+      "base": "book",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:book",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/material/brick/1_6_860c134e",
+      "tier": "rare",
+      "family": "material",
+      "base": "brick",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:brick",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/material/brick/2_6_860c134e",
+      "tier": "rare",
+      "family": "material",
+      "base": "brick",
+      "min": 2,
+      "max": 6,
+      "original": {
+        "name": "minecraft:brick",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/material/charcoal/1_6_5a7d5c50",
+      "tier": "rare",
+      "family": "material",
+      "base": "charcoal",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:charcoal",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/material/charcoal/2_8_5a7d5c50",
+      "tier": "rare",
+      "family": "material",
+      "base": "charcoal",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:charcoal",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/material/clay_ball/1_6_58cfd2de",
+      "tier": "rare",
+      "family": "material",
+      "base": "clay_ball",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:clay_ball",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/material/clay_ball/2_8_58cfd2de",
+      "tier": "rare",
+      "family": "material",
+      "base": "clay_ball",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:clay_ball",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/material/coal/1_6_bdc1915d",
+      "tier": "rare",
+      "family": "material",
+      "base": "coal",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:coal",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/material/coal/2_8_bdc1915d",
+      "tier": "rare",
+      "family": "material",
+      "base": "coal",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:coal",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/material/feather/1_6_758222c4",
+      "tier": "rare",
+      "family": "material",
+      "base": "feather",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:feather",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/material/feather/2_8_758222c4",
+      "tier": "rare",
+      "family": "material",
+      "base": "feather",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:feather",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/material/flint/1_6_a7c55a5a",
+      "tier": "rare",
+      "family": "material",
+      "base": "flint",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:flint",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/material/flint/2_6_a7c55a5a",
+      "tier": "rare",
+      "family": "material",
+      "base": "flint",
+      "min": 2,
+      "max": 6,
+      "original": {
+        "name": "minecraft:flint",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/material/gunpowder/1_6_8f1580c6",
+      "tier": "rare",
+      "family": "material",
+      "base": "gunpowder",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:gunpowder",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/material/gunpowder/2_6_8f1580c6",
+      "tier": "rare",
+      "family": "material",
+      "base": "gunpowder",
+      "min": 2,
+      "max": 6,
+      "original": {
+        "name": "minecraft:gunpowder",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/material/leather/1_6_b959e689",
+      "tier": "rare",
+      "family": "material",
+      "base": "leather",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:leather",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/material/leather/2_6_b959e689",
+      "tier": "rare",
+      "family": "material",
+      "base": "leather",
+      "min": 2,
+      "max": 6,
+      "original": {
+        "name": "minecraft:leather",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/material/paper/1_6_6ccfc408",
+      "tier": "rare",
+      "family": "material",
+      "base": "paper",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:paper",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/material/paper/2_8_6ccfc408",
+      "tier": "rare",
+      "family": "material",
+      "base": "paper",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:paper",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/material/quartz/1_4_6fa5c71d",
+      "tier": "rare",
+      "family": "material",
+      "base": "quartz",
+      "min": 1,
+      "max": 4,
+      "original": {
+        "name": "minecraft:quartz",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/material/quartz/1_6_6fa5c71d",
+      "tier": "rare",
+      "family": "material",
+      "base": "quartz",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:quartz",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/material/redstone/1_6_ecbdc92d",
+      "tier": "rare",
+      "family": "material",
+      "base": "redstone",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:redstone",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/material/redstone/2_8_ecbdc92d",
+      "tier": "rare",
+      "family": "material",
+      "base": "redstone",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:redstone",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/material/slime_ball/1_4_755ca496",
+      "tier": "rare",
+      "family": "material",
+      "base": "slime_ball",
+      "min": 1,
+      "max": 4,
+      "original": {
+        "name": "minecraft:slime_ball",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/material/slime_ball/1_6_755ca496",
+      "tier": "rare",
+      "family": "material",
+      "base": "slime_ball",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:slime_ball",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/material/stick/1_6_aaaa8a1e",
+      "tier": "rare",
+      "family": "material",
+      "base": "stick",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:stick",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/material/stick/4_12_aaaa8a1e",
+      "tier": "rare",
+      "family": "material",
+      "base": "stick",
+      "min": 4,
+      "max": 12,
+      "original": {
+        "name": "minecraft:stick",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/material/string/1_6_c54bdd2c",
+      "tier": "rare",
+      "family": "material",
+      "base": "string",
+      "min": 1,
+      "max": 6,
+      "original": {
+        "name": "minecraft:string",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "id": "rare/material/string/2_8_c54bdd2c",
+      "tier": "rare",
+      "family": "material",
+      "base": "string",
+      "min": 2,
+      "max": 8,
+      "original": {
+        "name": "minecraft:string",
+        "type": "minecraft:item"
+      }
+    }
+  ]
+}

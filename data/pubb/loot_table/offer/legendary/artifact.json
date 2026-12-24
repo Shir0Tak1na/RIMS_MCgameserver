@@ -1,0 +1,1699 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "modifier": [
+            {
+              "components": {
+                "minecraft:consumable": {
+                  "animation": "none",
+                  "consume_seconds": 0.05,
+                  "has_consume_particles": false,
+                  "sound": "minecraft:entity.boat.paddle_land"
+                },
+                "minecraft:custom_data": {
+                  "rims_infinite": "boat"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:item_model": "minecraft:oak_boat",
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#c08a4a",
+                  "italic": false,
+                  "text": "无限船 | Everboat"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#c08a4a",
+                    "italic": false,
+                    "text": "随叫随到的船。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#c08a4a",
+                    "italic": false,
+                    "text": "A boat always at hand."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#c08a4a",
+                    "italic": false,
+                    "text": "使用后不会被消耗。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#c08a4a",
+                    "italic": false,
+                    "text": "Not consumed when used."
+                  },
+                  {
+                    "text": "ARTIFACT | 神器",
+                    "color": "#FF5555",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Artifact | 神器",
+                    "color": "#FF5555",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:max_stack_size": 1
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:stick",
+          "type": "minecraft:item",
+          "weight": 2359781
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "minecraft:consumable": {
+                  "animation": "none",
+                  "consume_seconds": 0.05,
+                  "has_consume_particles": false,
+                  "sound": "minecraft:entity.wind_charge.throw"
+                },
+                "minecraft:custom_data": {
+                  "rims_infinite": "wind"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:item_model": "minecraft:wind_charge",
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#bfe6ff",
+                  "italic": false,
+                  "text": "无限风弹 | Everwind"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#bfe6ff",
+                    "italic": false,
+                    "text": "掷之不尽的风。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#bfe6ff",
+                    "italic": false,
+                    "text": "Wind without end."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#bfe6ff",
+                    "italic": false,
+                    "text": "使用后不会被消耗。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#bfe6ff",
+                    "italic": false,
+                    "text": "Not consumed when used."
+                  },
+                  {
+                    "text": "ARTIFACT | 神器",
+                    "color": "#FF5555",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Artifact | 神器",
+                    "color": "#FF5555",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:max_stack_size": 1,
+                "minecraft:use_cooldown": {
+                  "cooldown_group": "pubb:wind_charge",
+                  "seconds": 0.35
+                }
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:stick",
+          "type": "minecraft:item",
+          "weight": 2359781
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "minecraft:custom_data": {
+                  "rims_infinite": "milk"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#f5f5dc",
+                  "italic": false,
+                  "text": "无限牛奶桶 | Evermilk"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#f5f5dc",
+                    "italic": false,
+                    "text": "喝完还有，永远新鲜。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#f5f5dc",
+                    "italic": false,
+                    "text": "Always fresh, never empty."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#f5f5dc",
+                    "italic": false,
+                    "text": "使用后不会被消耗。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#f5f5dc",
+                    "italic": false,
+                    "text": "Not consumed when used."
+                  },
+                  {
+                    "text": "ARTIFACT | 神器",
+                    "color": "#FF5555",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Artifact | 神器",
+                    "color": "#FF5555",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:max_stack_size": 1
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:milk_bucket",
+          "type": "minecraft:item",
+          "weight": 2359781
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "minecraft:custom_data": {
+                  "rims_code": 1,
+                  "rims_infinite": "block"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#9a9a9a",
+                  "italic": false,
+                  "text": "无限圆石 | Evercobblestone"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#9a9a9a",
+                    "italic": false,
+                    "text": "铺路者的梦想。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#9a9a9a",
+                    "italic": false,
+                    "text": "A builder's dream."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#9a9a9a",
+                    "italic": false,
+                    "text": "放置后不会被消耗。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#9a9a9a",
+                    "italic": false,
+                    "text": "Not consumed when placed."
+                  },
+                  {
+                    "text": "ARTIFACT | 神器",
+                    "color": "#FF5555",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Artifact | 神器",
+                    "color": "#FF5555",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:max_stack_size": 1
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:cobblestone",
+          "type": "minecraft:item",
+          "weight": 746694
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "minecraft:custom_data": {
+                  "rims_code": 11,
+                  "rims_infinite": "block"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#e8e8c8",
+                  "italic": false,
+                  "text": "无限末地石 | Everend"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#e8e8c8",
+                    "italic": false,
+                    "text": "来自末地的建材。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#e8e8c8",
+                    "italic": false,
+                    "text": "Building blocks from the End."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#e8e8c8",
+                    "italic": false,
+                    "text": "放置后不会被消耗。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#e8e8c8",
+                    "italic": false,
+                    "text": "Not consumed when placed."
+                  },
+                  {
+                    "text": "ARTIFACT | 神器",
+                    "color": "#FF5555",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Artifact | 神器",
+                    "color": "#FF5555",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:max_stack_size": 1
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:end_stone",
+          "type": "minecraft:item",
+          "weight": 746694
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "minecraft:custom_data": {
+                  "rims_code": 14,
+                  "rims_infinite": "block"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#c08a4a",
+                  "italic": false,
+                  "text": "无限木楼梯 | Everstairs"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#c08a4a",
+                    "italic": false,
+                    "text": "一步一步，没有尽头。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#c08a4a",
+                    "italic": false,
+                    "text": "Step by step, forever."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#c08a4a",
+                    "italic": false,
+                    "text": "放置后不会被消耗。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#c08a4a",
+                    "italic": false,
+                    "text": "Not consumed when placed."
+                  },
+                  {
+                    "text": "ARTIFACT | 神器",
+                    "color": "#FF5555",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Artifact | 神器",
+                    "color": "#FF5555",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:max_stack_size": 1
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:oak_stairs",
+          "type": "minecraft:item",
+          "weight": 746694
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "minecraft:custom_data": {
+                  "rims_code": 15,
+                  "rims_infinite": "block"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#9a9a9a",
+                  "italic": false,
+                  "text": "无限石楼梯 | Evercobble Stairs"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#9a9a9a",
+                    "italic": false,
+                    "text": "石阶通天。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#9a9a9a",
+                    "italic": false,
+                    "text": "Stone stairs to the sky."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#9a9a9a",
+                    "italic": false,
+                    "text": "放置后不会被消耗。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#9a9a9a",
+                    "italic": false,
+                    "text": "Not consumed when placed."
+                  },
+                  {
+                    "text": "ARTIFACT | 神器",
+                    "color": "#FF5555",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Artifact | 神器",
+                    "color": "#FF5555",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:max_stack_size": 1
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:cobblestone_stairs",
+          "type": "minecraft:item",
+          "weight": 746694
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "minecraft:custom_data": {
+                  "rims_code": 16,
+                  "rims_infinite": "block"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#c08a4a",
+                  "italic": false,
+                  "text": "无限木台阶 | Everslab"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#c08a4a",
+                    "italic": false,
+                    "text": "半格也能铺满。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#c08a4a",
+                    "italic": false,
+                    "text": "Half blocks, whole worlds."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#c08a4a",
+                    "italic": false,
+                    "text": "放置后不会被消耗。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#c08a4a",
+                    "italic": false,
+                    "text": "Not consumed when placed."
+                  },
+                  {
+                    "text": "ARTIFACT | 神器",
+                    "color": "#FF5555",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Artifact | 神器",
+                    "color": "#FF5555",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:max_stack_size": 1
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:oak_slab",
+          "type": "minecraft:item",
+          "weight": 746694
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "minecraft:custom_data": {
+                  "rims_code": 17,
+                  "rims_infinite": "block"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#9a9a9a",
+                  "italic": false,
+                  "text": "无限石台阶 | Evercobble Slab"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#9a9a9a",
+                    "italic": false,
+                    "text": "层叠的石板。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#9a9a9a",
+                    "italic": false,
+                    "text": "Layered stone, layer by layer."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#9a9a9a",
+                    "italic": false,
+                    "text": "放置后不会被消耗。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#9a9a9a",
+                    "italic": false,
+                    "text": "Not consumed when placed."
+                  },
+                  {
+                    "text": "ARTIFACT | 神器",
+                    "color": "#FF5555",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Artifact | 神器",
+                    "color": "#FF5555",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:max_stack_size": 1
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:cobblestone_slab",
+          "type": "minecraft:item",
+          "weight": 746694
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "minecraft:custom_data": {
+                  "rims_code": 18,
+                  "rims_infinite": "block"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#c08a4a",
+                  "italic": false,
+                  "text": "无限木栅栏 | Everfence"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#c08a4a",
+                    "italic": false,
+                    "text": "围出你的领地。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#c08a4a",
+                    "italic": false,
+                    "text": "Fence off the world."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#c08a4a",
+                    "italic": false,
+                    "text": "放置后不会被消耗。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#c08a4a",
+                    "italic": false,
+                    "text": "Not consumed when placed."
+                  },
+                  {
+                    "text": "ARTIFACT | 神器",
+                    "color": "#FF5555",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Artifact | 神器",
+                    "color": "#FF5555",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:max_stack_size": 1
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:oak_fence",
+          "type": "minecraft:item",
+          "weight": 746694
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "minecraft:custom_data": {
+                  "rims_code": 19,
+                  "rims_infinite": "block"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#9a9a9a",
+                  "italic": false,
+                  "text": "无限石栅栏 | Everwall"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#9a9a9a",
+                    "italic": false,
+                    "text": "石墙不倒。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#9a9a9a",
+                    "italic": false,
+                    "text": "A wall that stands forever."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#9a9a9a",
+                    "italic": false,
+                    "text": "放置后不会被消耗。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#9a9a9a",
+                    "italic": false,
+                    "text": "Not consumed when placed."
+                  },
+                  {
+                    "text": "ARTIFACT | 神器",
+                    "color": "#FF5555",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Artifact | 神器",
+                    "color": "#FF5555",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:max_stack_size": 1
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:cobblestone_wall",
+          "type": "minecraft:item",
+          "weight": 746694
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "minecraft:custom_data": {
+                  "rims_code": 2,
+                  "rims_infinite": "block"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#c08a4a",
+                  "italic": false,
+                  "text": "无限橡木木板 | Everplanks"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#c08a4a",
+                    "italic": false,
+                    "text": "木板堆成山。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#c08a4a",
+                    "italic": false,
+                    "text": "Planks as far as the eye can see."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#c08a4a",
+                    "italic": false,
+                    "text": "放置后不会被消耗。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#c08a4a",
+                    "italic": false,
+                    "text": "Not consumed when placed."
+                  },
+                  {
+                    "text": "ARTIFACT | 神器",
+                    "color": "#FF5555",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Artifact | 神器",
+                    "color": "#FF5555",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:max_stack_size": 1
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:oak_planks",
+          "type": "minecraft:item",
+          "weight": 746694
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "minecraft:custom_data": {
+                  "rims_code": 20,
+                  "rims_infinite": "block"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#c08a4a",
+                  "italic": false,
+                  "text": "无限门 | Everdoor"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#c08a4a",
+                    "italic": false,
+                    "text": "永远敞开的门。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#c08a4a",
+                    "italic": false,
+                    "text": "A door that never runs out."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#c08a4a",
+                    "italic": false,
+                    "text": "放置后不会被消耗。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#c08a4a",
+                    "italic": false,
+                    "text": "Not consumed when placed."
+                  },
+                  {
+                    "text": "ARTIFACT | 神器",
+                    "color": "#FF5555",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Artifact | 神器",
+                    "color": "#FF5555",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:max_stack_size": 1
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:oak_door",
+          "type": "minecraft:item",
+          "weight": 746694
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "minecraft:custom_data": {
+                  "rims_code": 21,
+                  "rims_infinite": "block"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#c08a4a",
+                  "italic": false,
+                  "text": "无限活板门 | Evertrapdoor"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#c08a4a",
+                    "italic": false,
+                    "text": "开合自如。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#c08a4a",
+                    "italic": false,
+                    "text": "Open and close, forever."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#c08a4a",
+                    "italic": false,
+                    "text": "放置后不会被消耗。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#c08a4a",
+                    "italic": false,
+                    "text": "Not consumed when placed."
+                  },
+                  {
+                    "text": "ARTIFACT | 神器",
+                    "color": "#FF5555",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Artifact | 神器",
+                    "color": "#FF5555",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:max_stack_size": 1
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:oak_trapdoor",
+          "type": "minecraft:item",
+          "weight": 746694
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "minecraft:custom_data": {
+                  "rims_code": 22,
+                  "rims_infinite": "block"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#d02020",
+                  "italic": false,
+                  "text": "无限红石块 | Everredstone"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#d02020",
+                    "italic": false,
+                    "text": "能量取之不尽。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#d02020",
+                    "italic": false,
+                    "text": "Endless power."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#d02020",
+                    "italic": false,
+                    "text": "放置后不会被消耗。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#d02020",
+                    "italic": false,
+                    "text": "Not consumed when placed."
+                  },
+                  {
+                    "text": "ARTIFACT | 神器",
+                    "color": "#FF5555",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Artifact | 神器",
+                    "color": "#FF5555",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:max_stack_size": 1
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:redstone_block",
+          "type": "minecraft:item",
+          "weight": 746694
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "minecraft:custom_data": {
+                  "rims_code": 23,
+                  "rims_infinite": "block"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#6a4a3a",
+                  "italic": false,
+                  "text": "无限灵魂沙 | Eversoulsand"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#6a4a3a",
+                    "italic": false,
+                    "text": "灵魂的重量。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#6a4a3a",
+                    "italic": false,
+                    "text": "The weight of souls."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#6a4a3a",
+                    "italic": false,
+                    "text": "放置后不会被消耗。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#6a4a3a",
+                    "italic": false,
+                    "text": "Not consumed when placed."
+                  },
+                  {
+                    "text": "ARTIFACT | 神器",
+                    "color": "#FF5555",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Artifact | 神器",
+                    "color": "#FF5555",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:max_stack_size": 1
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:soul_sand",
+          "type": "minecraft:item",
+          "weight": 746694
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "minecraft:custom_data": {
+                  "rims_code": 24,
+                  "rims_infinite": "block"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#ff8a1a",
+                  "italic": false,
+                  "text": "无限岩浆块 | Evermagma"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#ff8a1a",
+                    "italic": false,
+                    "text": "永远滚烫。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#ff8a1a",
+                    "italic": false,
+                    "text": "Forever molten."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#ff8a1a",
+                    "italic": false,
+                    "text": "放置后不会被消耗。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#ff8a1a",
+                    "italic": false,
+                    "text": "Not consumed when placed."
+                  },
+                  {
+                    "text": "ARTIFACT | 神器",
+                    "color": "#FF5555",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Artifact | 神器",
+                    "color": "#FF5555",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:max_stack_size": 1
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:magma_block",
+          "type": "minecraft:item",
+          "weight": 746694
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "minecraft:custom_data": {
+                  "rims_code": 25,
+                  "rims_infinite": "block"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#8a8a8a",
+                  "italic": false,
+                  "text": "无限沙砾 | Evergravel"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#8a8a8a",
+                    "italic": false,
+                    "text": "松散的砾石。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#8a8a8a",
+                    "italic": false,
+                    "text": "Loose gravel, no end."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#8a8a8a",
+                    "italic": false,
+                    "text": "放置后不会被消耗。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#8a8a8a",
+                    "italic": false,
+                    "text": "Not consumed when placed."
+                  },
+                  {
+                    "text": "ARTIFACT | 神器",
+                    "color": "#FF5555",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Artifact | 神器",
+                    "color": "#FF5555",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:max_stack_size": 1
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:gravel",
+          "type": "minecraft:item",
+          "weight": 746694
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "minecraft:custom_data": {
+                  "rims_code": 26,
+                  "rims_infinite": "block"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#e8e8e8",
+                  "italic": false,
+                  "text": "无限混凝土粉末 | Everpowder"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#e8e8e8",
+                    "italic": false,
+                    "text": "白色粉末，随心浇筑。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#e8e8e8",
+                    "italic": false,
+                    "text": "White powder, endless pouring."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#e8e8e8",
+                    "italic": false,
+                    "text": "放置后不会被消耗。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#e8e8e8",
+                    "italic": false,
+                    "text": "Not consumed when placed."
+                  },
+                  {
+                    "text": "ARTIFACT | 神器",
+                    "color": "#FF5555",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Artifact | 神器",
+                    "color": "#FF5555",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:max_stack_size": 1
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:white_concrete_powder",
+          "type": "minecraft:item",
+          "weight": 746694
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "minecraft:custom_data": {
+                  "rims_code": 27,
+                  "rims_infinite": "block"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#ff4a3a",
+                  "italic": false,
+                  "text": "无限TNT | EverTNT"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#ff4a3a",
+                    "italic": false,
+                    "text": "炸不完的炸药。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#ff4a3a",
+                    "italic": false,
+                    "text": "Explosives without end."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#ff4a3a",
+                    "italic": false,
+                    "text": "使用后不会被消耗。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#ff4a3a",
+                    "italic": false,
+                    "text": "Not consumed when used."
+                  },
+                  {
+                    "text": "ARTIFACT | 神器",
+                    "color": "#FF5555",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Artifact | 神器",
+                    "color": "#FF5555",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:max_stack_size": 1
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:tnt",
+          "type": "minecraft:item",
+          "weight": 746694
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "minecraft:custom_data": {
+                  "rims_code": 3,
+                  "rims_infinite": "block"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#cfefff",
+                  "italic": false,
+                  "text": "无限玻璃 | Everglass"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#cfefff",
+                    "italic": false,
+                    "text": "透明的墙，不会碎。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#cfefff",
+                    "italic": false,
+                    "text": "A wall of glass that never breaks."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#cfefff",
+                    "italic": false,
+                    "text": "放置后不会被消耗。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#cfefff",
+                    "italic": false,
+                    "text": "Not consumed when placed."
+                  },
+                  {
+                    "text": "ARTIFACT | 神器",
+                    "color": "#FF5555",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Artifact | 神器",
+                    "color": "#FF5555",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:max_stack_size": 1
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:glass",
+          "type": "minecraft:item",
+          "weight": 746694
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "minecraft:custom_data": {
+                  "rims_code": 4,
+                  "rims_infinite": "block"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#8a5a3a",
+                  "italic": false,
+                  "text": "无限泥土 | Everdirt"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#8a5a3a",
+                    "italic": false,
+                    "text": "填坑专用。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#8a5a3a",
+                    "italic": false,
+                    "text": "For filling holes, forever."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#8a5a3a",
+                    "italic": false,
+                    "text": "放置后不会被消耗。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#8a5a3a",
+                    "italic": false,
+                    "text": "Not consumed when placed."
+                  },
+                  {
+                    "text": "ARTIFACT | 神器",
+                    "color": "#FF5555",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Artifact | 神器",
+                    "color": "#FF5555",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:max_stack_size": 1
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:dirt",
+          "type": "minecraft:item",
+          "weight": 746694
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "minecraft:custom_data": {
+                  "rims_code": 5,
+                  "rims_infinite": "block"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#e8d9a0",
+                  "italic": false,
+                  "text": "无限沙土 | Eversand"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#e8d9a0",
+                    "italic": false,
+                    "text": "沙丘取之不尽。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#e8d9a0",
+                    "italic": false,
+                    "text": "Dunes without end."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#e8d9a0",
+                    "italic": false,
+                    "text": "放置后不会被消耗。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#e8d9a0",
+                    "italic": false,
+                    "text": "Not consumed when placed."
+                  },
+                  {
+                    "text": "ARTIFACT | 神器",
+                    "color": "#FF5555",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Artifact | 神器",
+                    "color": "#FF5555",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:max_stack_size": 1
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:sand",
+          "type": "minecraft:item",
+          "weight": 746694
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "minecraft:custom_data": {
+                  "rims_code": 6,
+                  "rims_infinite": "block"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#8a6a3a",
+                  "italic": false,
+                  "text": "无限橡木原木 | Everlog"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#8a6a3a",
+                    "italic": false,
+                    "text": "木头永远够用。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#8a6a3a",
+                    "italic": false,
+                    "text": "Enough logs for any build."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#8a6a3a",
+                    "italic": false,
+                    "text": "放置后不会被消耗。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#8a6a3a",
+                    "italic": false,
+                    "text": "Not consumed when placed."
+                  },
+                  {
+                    "text": "ARTIFACT | 神器",
+                    "color": "#FF5555",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Artifact | 神器",
+                    "color": "#FF5555",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:max_stack_size": 1
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:oak_log",
+          "type": "minecraft:item",
+          "weight": 746694
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "minecraft:custom_data": {
+                  "rims_code": 7,
+                  "rims_infinite": "block"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#f0f0f0",
+                  "italic": false,
+                  "text": "无限白羊毛 | Everwool"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#f0f0f0",
+                    "italic": false,
+                    "text": "柔软且无穷。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#f0f0f0",
+                    "italic": false,
+                    "text": "Soft and endless."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#f0f0f0",
+                    "italic": false,
+                    "text": "放置后不会被消耗。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#f0f0f0",
+                    "italic": false,
+                    "text": "Not consumed when placed."
+                  },
+                  {
+                    "text": "ARTIFACT | 神器",
+                    "color": "#FF5555",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Artifact | 神器",
+                    "color": "#FF5555",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:max_stack_size": 1
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:white_wool",
+          "type": "minecraft:item",
+          "weight": 746694
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "minecraft:custom_data": {
+                  "rims_code": 8,
+                  "rims_infinite": "block"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#ffd24a",
+                  "italic": false,
+                  "text": "无限火把 | Evertorch"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#ffd24a",
+                    "italic": false,
+                    "text": "黑暗永远会被点亮。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#ffd24a",
+                    "italic": false,
+                    "text": "Darkness shall always yield."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#ffd24a",
+                    "italic": false,
+                    "text": "放置后不会被消耗。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#ffd24a",
+                    "italic": false,
+                    "text": "Not consumed when placed."
+                  },
+                  {
+                    "text": "ARTIFACT | 神器",
+                    "color": "#FF5555",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Artifact | 神器",
+                    "color": "#FF5555",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:max_stack_size": 1
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:torch",
+          "type": "minecraft:item",
+          "weight": 746694
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "minecraft:custom_data": {
+                  "rims_code": 9,
+                  "rims_infinite": "block"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#a0703c",
+                  "italic": false,
+                  "text": "无限工作台 | Evercrafting"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#a0703c",
+                    "italic": false,
+                    "text": "就地开工。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#a0703c",
+                    "italic": false,
+                    "text": "Build anywhere."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#a0703c",
+                    "italic": false,
+                    "text": "放置后不会被消耗。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#a0703c",
+                    "italic": false,
+                    "text": "Not consumed when placed."
+                  },
+                  {
+                    "text": "ARTIFACT | 神器",
+                    "color": "#FF5555",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Artifact | 神器",
+                    "color": "#FF5555",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:max_stack_size": 1
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:crafting_table",
+          "type": "minecraft:item",
+          "weight": 746694
+        }
+      ]
+    }
+  ]
+}

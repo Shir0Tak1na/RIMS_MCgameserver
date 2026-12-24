@@ -1,0 +1,44 @@
+{
+  "carepackage": {
+    "note": "额外异色赠礼：从互不相交的 family 中无放回选种，再各选 1 个变体；kind_count 与每件数量为暂定等概率。",
+    "kind_count_weights": {
+      "2": 1,
+      "3": 1
+    },
+    "pieces_per_kind": {
+      "type": "minecraft:uniform",
+      "min": 1,
+      "max": 2
+    },
+    "families": [
+      {
+        "id": "tainted_material",
+        "category": "material",
+        "group": "materials",
+        "kind": "tainted",
+        "weight": 1
+      },
+      {
+        "id": "quick_food",
+        "category": "food",
+        "group": "foods",
+        "kind": "quick",
+        "weight": 1
+      },
+      {
+        "id": "hearty_food",
+        "category": "food",
+        "group": "foods",
+        "kind": "hearty",
+        "weight": 1
+      },
+      {
+        "id": "odd_food",
+        "category": "food",
+        "group": "foods",
+        "kind": "odd",
+        "weight": 1
+      }
+    ]
+  }
+}

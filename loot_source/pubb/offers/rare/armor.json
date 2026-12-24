@@ -1,0 +1,3184 @@
+{
+  "tier": "rare",
+  "category": "armor",
+  "offers": [
+    {
+      "weight": 11646262,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:leather_boots",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 9528760,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:leather_boots",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 9317010,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:copper_boots",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 7623008,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:copper_boots",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 5823131,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:copper_leggings",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 5823131,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:leather_chestplate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 5823131,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:leather_leggings",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 5823131,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:copper_helmet",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 5823131,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:leather_helmet",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 4764380,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:copper_leggings",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 4764380,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:leather_chestplate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 4764380,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:leather_leggings",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 4764380,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:copper_helmet",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 4764380,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:leather_helmet",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2329252,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:copper_chestplate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1905752,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:copper_chestplate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 256383,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_boots",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 246507,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_leggings",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 246507,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_helmet",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 229099,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_chestplate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 195635,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_boots",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 188228,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_leggings",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 188228,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_helmet",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 174837,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_chestplate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 134887,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_boots",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 130564,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:leather_boots",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 129949,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_leggings",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 129949,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_helmet",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 120575,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_chestplate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 100434,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:leather_boots",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 87043,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:copper_leggings",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 87043,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:leather_chestplate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 87043,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:leather_leggings",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 87043,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:copper_boots",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 87043,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:copper_helmet",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 87043,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:leather_helmet",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 78338,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:copper_chestplate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 70304,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:leather_boots",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 66956,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:copper_leggings",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 66956,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:leather_chestplate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 66956,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:leather_leggings",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 66956,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:copper_boots",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 66956,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:copper_helmet",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 66956,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:leather_helmet",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 65838,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_boots",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 60260,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:copper_chestplate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 59981,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:shield",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:shield",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 59254,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_leggings",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 52670,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_helmet",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 49379,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_chestplate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 49379,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_boots",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 46869,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:copper_leggings",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 46869,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:leather_chestplate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 46869,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:leather_leggings",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 46869,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:copper_boots",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 46869,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:copper_helmet",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 46869,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:leather_helmet",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 45823,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:shield",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shield",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:shield",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 44441,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_leggings",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 42182,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:copper_chestplate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 39503,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_helmet",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 37034,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_chestplate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 32919,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_boots",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 31664,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:shield",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shield",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shield",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:shield",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 29627,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_leggings",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 26335,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_helmet",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 24689,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_chestplate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 20574,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_boots",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 18105,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_chestplate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 18105,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_leggings",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 18105,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_helmet",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 16460,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_boots",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 14814,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_leggings",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 13168,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_helmet",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 12345,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_chestplate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 4115,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:shield",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shield",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shield",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shield",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:shield",
+        "type": "minecraft:item"
+      }
+    }
+  ]
+}

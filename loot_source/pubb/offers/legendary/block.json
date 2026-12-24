@@ -1,0 +1,1302 @@
+{
+  "tier": "legendary",
+  "category": "block",
+  "offers": [
+    {
+      "weight": 8850355,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:deepslate_tile_slab",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 8850355,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:deepslate_tile_stairs",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 4425177,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_bars",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 4425177,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:polished_blackstone_slab",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 4425177,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:polished_blackstone_stairs",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 4425177,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:quartz_slab",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 4425177,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:quartz_stairs",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 4425177,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:cherry_log",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 4425177,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:cobbled_deepslate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 4425177,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 8,
+              "min": 8,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:black_cushion",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2950118,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:deepslate_brick_stairs",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2950118,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:deepslate_tile_wall",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2950118,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:polished_deepslate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2950118,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 8,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:honey_block",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2950118,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 8,
+              "min": 8,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:magenta_cushion",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2330819,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:scaffolding",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2330819,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 8,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:redstone_torch",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2330819,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 6,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:cobweb",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1475059,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:deepslate_brick_slab",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1475059,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:chiseled_deepslate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1475059,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:crying_obsidian",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1475059,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:deepslate_bricks",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1475059,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:obsidian",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1475059,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:redstone_block",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1475059,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:reinforced_deepslate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1475059,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:slime_block",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1475059,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:sponge",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1475059,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 4,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:beacon",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1475059,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 4,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:conduit",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1475059,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 8,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:anvil",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1475059,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 8,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:enchanting_table",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1475059,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 8,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:respawn_anchor",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1475059,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 8,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:sculk_catalyst",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1475059,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 8,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:wet_sponge",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 776940,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:armor_stand",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 776940,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:totem_of_undying",
+        "type": "minecraft:item"
+      }
+    }
+  ]
+}

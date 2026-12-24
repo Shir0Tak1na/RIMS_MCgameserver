@@ -1,0 +1,49 @@
+{
+  "id": "epic",
+  "legacy_id": "medium",
+  "label": "epic",
+  "rolls": 29,
+  "categories": [
+    {
+      "category": "weapon",
+      "weight": 762863
+    },
+    {
+      "category": "armor",
+      "weight": 822015
+    },
+    {
+      "category": "tool",
+      "weight": 1334326
+    },
+    {
+      "category": "tactic",
+      "weight": 292102
+    },
+    {
+      "category": "material",
+      "weight": 5681196
+    },
+    {
+      "category": "block",
+      "weight": 1744815
+    },
+    {
+      "category": "food",
+      "weight": 2422866
+    },
+    {
+      "category": "ammo",
+      "weight": 502057
+    },
+    {
+      "category": "potion",
+      "weight": 2530748
+    },
+    {
+      "category": "artifact",
+      "weight": 196078
+    }
+  ],
+  "empty_weight": 12710934
+}

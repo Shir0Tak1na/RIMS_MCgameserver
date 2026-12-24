@@ -1,0 +1,2638 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:sword",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:stone_sword",
+          "type": "minecraft:item",
+          "weight": 24230668
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:sword",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:sword",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:stone_sword",
+          "type": "minecraft:item",
+          "weight": 18638975
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:sword",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:sword",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:sword",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:stone_sword",
+          "type": "minecraft:item",
+          "weight": 13047283
+        },
+        {
+          "modifier": [
+            {
+              "count": {
+                "max": 1,
+                "min": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_count"
+            },
+            {
+              "enchantments": {
+                "minecraft:piercing": 2,
+                "minecraft:quick_charge": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:crossbow",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:crossbow",
+          "type": "minecraft:item",
+          "weight": 9638616
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:bow",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:bow",
+          "type": "minecraft:item",
+          "weight": 8387539
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:sword",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_sword",
+          "type": "minecraft:item",
+          "weight": 5591693
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:sword",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:sword",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_sword",
+          "type": "minecraft:item",
+          "weight": 4301302
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:sword",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:sword",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:sword",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_sword",
+          "type": "minecraft:item",
+          "weight": 3010911
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:melee_spear",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_spear",
+          "type": "minecraft:item",
+          "weight": 2795846
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:melee_spear",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:melee_spear",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_spear",
+          "type": "minecraft:item",
+          "weight": 2150651
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:melee_spear",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:melee_spear",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:melee_spear",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "damage": {
+                "max": 0.95,
+                "min": 0.05,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_damage"
+            },
+            {
+              "add": true,
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_spear",
+          "type": "minecraft:item",
+          "weight": 1505456
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "custom_data": {
+                  "custom_item": true,
+                  "id": "rims:firework_crossbow",
+                  "state": 1
+                },
+                "enchantment_glint_override": true,
+                "minecraft:charged_projectiles": [
+                  {
+                    "components": {
+                      "minecraft:fireworks": {
+                        "explosions": [
+                          {
+                            "colors": [
+                              15790320,
+                              16776960
+                            ],
+                            "has_trail": true,
+                            "has_twinkle": true,
+                            "shape": "large_ball"
+                          },
+                          {
+                            "colors": [
+                              15790320,
+                              16776960
+                            ],
+                            "has_trail": true,
+                            "has_twinkle": true,
+                            "shape": "large_ball"
+                          }
+                        ],
+                        "flight_duration": 1
+                      }
+                    },
+                    "count": 1,
+                    "id": "minecraft:firework_rocket"
+                  }
+                ],
+                "minecraft:enchantments": {
+                  "minecraft:unbreaking": 1
+                },
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#ff9f43",
+                  "italic": false,
+                  "text": "铁拳火箭筒 | Panzerfaust"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#ff9f43",
+                    "italic": false,
+                    "text": "一次性：发射一枚火箭弹，命中后爆炸；使用后消失。"
+                  },
+                  {
+                    "color": "dark_gray",
+                    "italic": false,
+                    "text": "Single use. Fires one explosive rocket; the launcher is consumed."
+                  },
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:unbreakable": {}
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:crossbow",
+          "type": "minecraft:item",
+          "weight": 555585
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "custom_data": {
+                  "custom_item": true,
+                  "id": "rims:rocket_blast",
+                  "state": 1
+                },
+                "enchantment_glint_override": true,
+                "minecraft:charged_projectiles": [
+                  {
+                    "components": {
+                      "minecraft:fireworks": {
+                        "explosions": [],
+                        "flight_duration": 1
+                      }
+                    },
+                    "count": 1,
+                    "id": "minecraft:firework_rocket"
+                  }
+                ],
+                "minecraft:enchantments": {
+                  "minecraft:unbreaking": 1
+                },
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#ffff55",
+                  "italic": false,
+                  "text": "震爆火箭筒 | Shockwave Launcher"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#ffff55",
+                    "italic": false,
+                    "text": "威力 1 的震爆火箭筒。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#ffff55",
+                    "italic": false,
+                    "text": "A power-1 concussive launcher."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#ffff55",
+                    "italic": false,
+                    "text": "命中产生半径 5 格、不破坏方块的爆炸，造成 6 点爆炸伤害并击退玩家和生物。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#ffff55",
+                    "italic": false,
+                    "text": "Hits with a block-safe blast of radius 5, dealing 6 explosion damage and knocking back players and mobs."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#ffff55",
+                    "italic": false,
+                    "text": "范围内的玩家还会获得 14 秒的缓慢 X、失明与黑暗。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#ffff55",
+                    "italic": false,
+                    "text": "Players in range also receive 14 seconds of Slowness X, Blindness and Darkness."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#ffff55",
+                    "italic": false,
+                    "text": "发射后消耗。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#ffff55",
+                    "italic": false,
+                    "text": "Consumed on firing."
+                  },
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:unbreakable": {}
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:crossbow",
+          "type": "minecraft:item",
+          "weight": 555585
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "custom_data": {
+                  "custom_item": true,
+                  "id": "rims:rocket_cluster",
+                  "state": 1
+                },
+                "enchantment_glint_override": true,
+                "minecraft:charged_projectiles": [
+                  {
+                    "components": {
+                      "minecraft:fireworks": {
+                        "explosions": [],
+                        "flight_duration": 1
+                      }
+                    },
+                    "count": 1,
+                    "id": "minecraft:firework_rocket"
+                  }
+                ],
+                "minecraft:enchantments": {
+                  "minecraft:unbreaking": 1
+                },
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#ff5555",
+                  "italic": false,
+                  "text": "集束火箭筒 | Cluster Launcher"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#ff5555",
+                    "italic": false,
+                    "text": "集束火箭筒。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#ff5555",
+                    "italic": false,
+                    "text": "A cluster launcher."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#ff5555",
+                    "italic": false,
+                    "text": "命中方块或生物时，立刻在原地生成 4 枚点燃的 TNT。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#ff5555",
+                    "italic": false,
+                    "text": "On hitting a block or creature, immediately spawns 4 primed TNT at the impact point."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#ff5555",
+                    "italic": false,
+                    "text": "每枚 TNT 的引信为 3 秒（60 刻），点燃后会向四周弹开。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#ff5555",
+                    "italic": false,
+                    "text": "Each TNT has a 3-second (60-tick) fuse and scatters outward when primed."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#ff5555",
+                    "italic": false,
+                    "text": "TNT 爆炸会破坏方块并伤及周围目标。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#ff5555",
+                    "italic": false,
+                    "text": "The TNT explosions can destroy blocks and harm nearby targets."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#ff5555",
+                    "italic": false,
+                    "text": "发射后消耗。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#ff5555",
+                    "italic": false,
+                    "text": "Consumed on firing."
+                  },
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:unbreakable": {}
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:crossbow",
+          "type": "minecraft:item",
+          "weight": 555585
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "custom_data": {
+                  "custom_item": true,
+                  "id": "rims:rocket_cobweb",
+                  "state": 1
+                },
+                "enchantment_glint_override": true,
+                "minecraft:charged_projectiles": [
+                  {
+                    "components": {
+                      "minecraft:fireworks": {
+                        "explosions": [],
+                        "flight_duration": 1
+                      }
+                    },
+                    "count": 1,
+                    "id": "minecraft:firework_rocket"
+                  }
+                ],
+                "minecraft:enchantments": {
+                  "minecraft:unbreaking": 1
+                },
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#dddddd",
+                  "italic": false,
+                  "text": "盘丝火箭筒 | Cobweb Launcher"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#dddddd",
+                    "italic": false,
+                    "text": "盘丝火箭筒。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#dddddd",
+                    "italic": false,
+                    "text": "A cobweb launcher."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#dddddd",
+                    "italic": false,
+                    "text": "命中方块或实体时触发织网。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#dddddd",
+                    "italic": false,
+                    "text": "Spreads webs when it strikes a block or entity."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#dddddd",
+                    "italic": false,
+                    "text": "在半径 4 格的球形范围内，每个未受保护的格位有 30% 的概率变为蜘蛛网。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#dddddd",
+                    "italic": false,
+                    "text": "Within a spherical radius of 4 blocks, each unprotected block position has a 30% chance to become cobweb."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#dddddd",
+                    "italic": false,
+                    "text": "各格独立判定，受保护的容器与功能方块不受影响。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#dddddd",
+                    "italic": false,
+                    "text": "Each position rolls independently; protected containers and functional blocks are unaffected."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#dddddd",
+                    "italic": false,
+                    "text": "发射后消耗。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#dddddd",
+                    "italic": false,
+                    "text": "Consumed on firing."
+                  },
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:unbreakable": {}
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:crossbow",
+          "type": "minecraft:item",
+          "weight": 555585
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "custom_data": {
+                  "custom_item": true,
+                  "id": "rims:rocket_emt",
+                  "state": 1
+                },
+                "enchantment_glint_override": true,
+                "minecraft:charged_projectiles": [
+                  {
+                    "components": {
+                      "minecraft:fireworks": {
+                        "explosions": [],
+                        "flight_duration": 1
+                      }
+                    },
+                    "count": 1,
+                    "id": "minecraft:firework_rocket"
+                  }
+                ],
+                "minecraft:enchantments": {
+                  "minecraft:unbreaking": 1
+                },
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#55ffff",
+                  "italic": false,
+                  "text": "EMT火箭筒 | EMT Launcher"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#55ffff",
+                    "italic": false,
+                    "text": "无伤冲击火箭筒。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#55ffff",
+                    "italic": false,
+                    "text": "A shockwave launcher that deals no direct damage."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#55ffff",
+                    "italic": false,
+                    "text": "命中时，击退半径 7 格内的玩家和生物。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#55ffff",
+                    "italic": false,
+                    "text": "On impact, knocks back players and mobs within 7 blocks."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#55ffff",
+                    "italic": false,
+                    "text": "范围内的玩家会丢弃背包、快捷栏与装备栏中的全部物品；非玩家生物会丢弃装备。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#55ffff",
+                    "italic": false,
+                    "text": "Players in range drop everything from their inventory, hotbar and equipment slots; non-player mobs drop their equipment."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#55ffff",
+                    "italic": false,
+                    "text": "发射后消耗。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#55ffff",
+                    "italic": false,
+                    "text": "Consumed on firing."
+                  },
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:unbreakable": {}
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:crossbow",
+          "type": "minecraft:item",
+          "weight": 555585
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "custom_data": {
+                  "custom_item": true,
+                  "id": "rims:rocket_impact",
+                  "state": 1
+                },
+                "enchantment_glint_override": true,
+                "minecraft:charged_projectiles": [
+                  {
+                    "components": {
+                      "minecraft:fireworks": {
+                        "explosions": [],
+                        "flight_duration": 1
+                      }
+                    },
+                    "count": 1,
+                    "id": "minecraft:firework_rocket"
+                  }
+                ],
+                "minecraft:enchantments": {
+                  "minecraft:unbreaking": 1
+                },
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#ff8800",
+                  "italic": false,
+                  "text": "冲击火箭筒 | Impact Launcher"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#ff8800",
+                    "italic": false,
+                    "text": "超高击退火箭筒。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#ff8800",
+                    "italic": false,
+                    "text": "A high-knockback launcher."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#ff8800",
+                    "italic": false,
+                    "text": "命中时，6 格内的玩家和生物受到 12 点爆炸伤害。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#ff8800",
+                    "italic": false,
+                    "text": "On impact, players and mobs within 6 blocks take 12 explosion damage."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#ff8800",
+                    "italic": false,
+                    "text": "8 格内的目标会受到从爆心向外的强力击退。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#ff8800",
+                    "italic": false,
+                    "text": "Targets within 8 blocks are violently knocked away from the blast center."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#ff8800",
+                    "italic": false,
+                    "text": "不会破坏方块。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#ff8800",
+                    "italic": false,
+                    "text": "Does not destroy blocks."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#ff8800",
+                    "italic": false,
+                    "text": "发射后消耗。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#ff8800",
+                    "italic": false,
+                    "text": "Consumed on firing."
+                  },
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:unbreakable": {}
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:crossbow",
+          "type": "minecraft:item",
+          "weight": 555585
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "custom_data": {
+                  "custom_item": true,
+                  "id": "rims:rocket_pearl",
+                  "state": 1
+                },
+                "enchantment_glint_override": true,
+                "minecraft:charged_projectiles": [
+                  {
+                    "components": {
+                      "minecraft:fireworks": {
+                        "explosions": [],
+                        "flight_duration": 1
+                      }
+                    },
+                    "count": 1,
+                    "id": "minecraft:firework_rocket"
+                  }
+                ],
+                "minecraft:enchantments": {
+                  "minecraft:unbreaking": 1
+                },
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#aa55ff",
+                  "italic": false,
+                  "text": "传送火箭筒 | Warp Launcher"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#aa55ff",
+                    "italic": false,
+                    "text": "传送火箭筒。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#aa55ff",
+                    "italic": false,
+                    "text": "A warp launcher."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#aa55ff",
+                    "italic": false,
+                    "text": "沿视线发射一枚高速直线飞行的珍珠，不受重力影响。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#aa55ff",
+                    "italic": false,
+                    "text": "Fires a fast pearl in a straight line along your line of sight, unaffected by gravity."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#aa55ff",
+                    "italic": false,
+                    "text": "命中方块时，将射手传送到弹道上最后一处安全位置。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#aa55ff",
+                    "italic": false,
+                    "text": "On hitting a block, teleports the shooter to the last safe point along its path."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#aa55ff",
+                    "italic": false,
+                    "text": "不会造成伤害。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#aa55ff",
+                    "italic": false,
+                    "text": "Deals no damage."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#aa55ff",
+                    "italic": false,
+                    "text": "发射后消耗。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#aa55ff",
+                    "italic": false,
+                    "text": "Consumed on firing."
+                  },
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:unbreakable": {}
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:crossbow",
+          "type": "minecraft:item",
+          "weight": 555585
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "custom_data": {
+                  "custom_item": true,
+                  "id": "rims:rocket_purge",
+                  "state": 1
+                },
+                "enchantment_glint_override": true,
+                "minecraft:charged_projectiles": [
+                  {
+                    "components": {
+                      "minecraft:fireworks": {
+                        "explosions": [],
+                        "flight_duration": 1
+                      }
+                    },
+                    "count": 1,
+                    "id": "minecraft:firework_rocket"
+                  }
+                ],
+                "minecraft:enchantments": {
+                  "minecraft:unbreaking": 1
+                },
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#ffffff",
+                  "italic": false,
+                  "text": "净化火箭筒 | Purifier Launcher"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#ffffff",
+                    "italic": false,
+                    "text": "净化火箭筒。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#ffffff",
+                    "italic": false,
+                    "text": "A purifying launcher."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#ffffff",
+                    "italic": false,
+                    "text": "命中后，清除半径 6 格内玩家和生物的全部状态效果。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#ffffff",
+                    "italic": false,
+                    "text": "On impact, removes all status effects from players and mobs within 6 blocks."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#ffffff",
+                    "italic": false,
+                    "text": "不会造成伤害，也不会影响物品、装备或附魔。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#ffffff",
+                    "italic": false,
+                    "text": "Deals no damage and does not affect items, equipment or enchantments."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#ffffff",
+                    "italic": false,
+                    "text": "发射后消耗。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#ffffff",
+                    "italic": false,
+                    "text": "Consumed on firing."
+                  },
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:unbreakable": {}
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:crossbow",
+          "type": "minecraft:item",
+          "weight": 555585
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "minecraft:custom_data": {
+                  "custom_item": true,
+                  "id": "rims:interfere_corrupt"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:enchantments": {
+                  "minecraft:sharpness": 3
+                },
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#aa8844",
+                  "italic": false,
+                  "text": "腐化 | Corruption"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#aa8844",
+                    "italic": false,
+                    "text": "命中玩家时，等概率将其背包与快捷栏共 36 格中的 1 件物品转化为灵魂沙或灵魂土。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#aa8844",
+                    "italic": false,
+                    "text": "On hitting a player, converts 1 item from the 36 inventory and hotbar slots into soul sand or soul soil with equal probability."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#aa8844",
+                    "italic": false,
+                    "text": "堆叠多于 1 个时只转化其中 1 个，其余物品及其组件保留。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#aa8844",
+                    "italic": false,
+                    "text": "If the chosen stack contains more than 1 item, only 1 is converted and the remainder keeps its components."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#aa8844",
+                    "italic": false,
+                    "text": "无法破坏。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#aa8844",
+                    "italic": false,
+                    "text": "Unbreakable."
+                  },
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:max_stack_size": 1,
+                "minecraft:unbreakable": {}
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:golden_sword",
+          "type": "minecraft:item",
+          "weight": 320382
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "minecraft:custom_data": {
+                  "custom_item": true,
+                  "id": "rims:interfere_disarm"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#88ddff",
+                  "italic": false,
+                  "text": "除你武器 | Disarm"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#88ddff",
+                    "italic": false,
+                    "text": "命中玩家时，清除其主手与副手中的物品。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#88ddff",
+                    "italic": false,
+                    "text": "On hitting a player, clears the items from both their main hand and offhand."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#88ddff",
+                    "italic": false,
+                    "text": "被清除的物品不会掉落。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#88ddff",
+                    "italic": false,
+                    "text": "Cleared items are not dropped."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#88ddff",
+                    "italic": false,
+                    "text": "成功命中并清除目标手持物后消耗；无法破坏。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#88ddff",
+                    "italic": false,
+                    "text": "Consumed after a successful hit clears the target held items; unbreakable."
+                  },
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:max_stack_size": 1,
+                "minecraft:unbreakable": {}
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:breeze_rod",
+          "type": "minecraft:item",
+          "weight": 320382
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "minecraft:custom_data": {
+                  "custom_item": true,
+                  "id": "rims:interfere_erode"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:enchantments": {
+                  "minecraft:sharpness": 1
+                },
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#888888",
+                  "italic": false,
+                  "text": "侵蚀 | Erosion"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#888888",
+                    "italic": false,
+                    "text": "命中玩家时，随机摧毁其背包与快捷栏共 36 格中的 1 件物品。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#888888",
+                    "italic": false,
+                    "text": "On hitting a player, randomly destroys 1 item from the 36 inventory and hotbar slots."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#888888",
+                    "italic": false,
+                    "text": "若该格堆叠多于 1 个，只减少 1 个，余下物品及其组件保留。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#888888",
+                    "italic": false,
+                    "text": "If the chosen stack contains more than 1 item, only 1 is removed and the remainder keeps its components."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#888888",
+                    "italic": false,
+                    "text": "无法破坏。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#888888",
+                    "italic": false,
+                    "text": "Unbreakable."
+                  },
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:max_stack_size": 1,
+                "minecraft:unbreakable": {}
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:stone_sword",
+          "type": "minecraft:item",
+          "weight": 320382
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "minecraft:custom_data": {
+                  "custom_item": true,
+                  "id": "rims:interfere_pollute"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:enchantments": {
+                  "minecraft:sharpness": 1
+                },
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#aaaaaa",
+                  "italic": false,
+                  "text": "污染之剑 | Pollution Blade"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#aaaaaa",
+                    "italic": false,
+                    "text": "命中玩家时，给予其一片无法堆叠的淡灰色染色玻璃板。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#aaaaaa",
+                    "italic": false,
+                    "text": "On hitting a player, gives them a non-stackable light gray stained glass pane."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#aaaaaa",
+                    "italic": false,
+                    "text": "玻璃板最多堆叠 1 个，背包已满时会掉落在附近。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#aaaaaa",
+                    "italic": false,
+                    "text": "Each pane has a maximum stack size of 1; any that cannot fit is dropped nearby."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#aaaaaa",
+                    "italic": false,
+                    "text": "无法破坏。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#aaaaaa",
+                    "italic": false,
+                    "text": "Unbreakable."
+                  },
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:max_stack_size": 1,
+                "minecraft:unbreakable": {}
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_sword",
+          "type": "minecraft:item",
+          "weight": 320382
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "minecraft:custom_data": {
+                  "custom_item": true,
+                  "id": "rims:interfere_qilin"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#ffaa55",
+                  "italic": false,
+                  "text": "麒麟弓 | Qilin Bow"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#ffaa55",
+                    "italic": false,
+                    "text": "箭命中玩家时，从主背包、快捷栏及盔甲栏共 40 格中随机销毁 1 件装备。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#ffaa55",
+                    "italic": false,
+                    "text": "When an arrow hits a player, randomly destroys 1 piece of equipment from the 40 slots across the main inventory, hotbar and armor slots."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#ffaa55",
+                    "italic": false,
+                    "text": "只影响盔甲、武器与工具，不影响主手和副手。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#ffaa55",
+                    "italic": false,
+                    "text": "Affects only armor, weapons and tools, never the held main-hand or offhand item."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#ffaa55",
+                    "italic": false,
+                    "text": "耐久有限。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#ffaa55",
+                    "italic": false,
+                    "text": "Limited durability."
+                  },
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:max_damage": 8,
+                "minecraft:max_stack_size": 1
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:bow",
+          "type": "minecraft:item",
+          "weight": 320382
+        },
+        {
+          "modifier": [
+            {
+              "components": {
+                "minecraft:custom_data": {
+                  "custom_item": true,
+                  "id": "rims:interfere_shuffle"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:enchantments": {
+                  "minecraft:knockback": 3
+                },
+                "minecraft:item_name": {
+                  "bold": true,
+                  "color": "#cccccc",
+                  "italic": false,
+                  "text": "背包整理大师 | Inventory Shuffler"
+                },
+                "minecraft:lore": [
+                  {
+                    "bold": false,
+                    "color": "#cccccc",
+                    "italic": false,
+                    "text": "命中玩家时，随机打乱其背包与快捷栏共 36 格内物品的位置。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#cccccc",
+                    "italic": false,
+                    "text": "On hitting a player, randomly shuffles the positions of items across the 36 inventory and hotbar slots."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#cccccc",
+                    "italic": false,
+                    "text": "物品的数量、NBT 与组件保持不变。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#cccccc",
+                    "italic": false,
+                    "text": "Item counts, NBT and components are preserved."
+                  },
+                  {
+                    "bold": false,
+                    "color": "#cccccc",
+                    "italic": false,
+                    "text": "无法破坏。"
+                  },
+                  {
+                    "bold": true,
+                    "color": "#cccccc",
+                    "italic": false,
+                    "text": "Unbreakable."
+                  },
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:max_stack_size": 1,
+                "minecraft:unbreakable": {}
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:stone_sword",
+          "type": "minecraft:item",
+          "weight": 320382
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:sword",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_sword",
+          "type": "minecraft:item",
+          "weight": 91180
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:sword",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:sword",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_sword",
+          "type": "minecraft:item",
+          "weight": 68385
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:sword",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:sword",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:sword",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_sword",
+          "type": "minecraft:item",
+          "weight": 45590
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:sword",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:sword",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:sword",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:sword",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:iron_sword",
+          "type": "minecraft:item",
+          "weight": 22795
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:sword",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:diamond_sword",
+          "type": "minecraft:item",
+          "weight": 18772
+        },
+        {
+          "modifier": [
+            {
+              "count": {
+                "max": 1,
+                "min": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_count"
+            },
+            {
+              "enchantments": {
+                "minecraft:impaling": 2,
+                "minecraft:loyalty": 3
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:trident",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:trident",
+          "type": "minecraft:item",
+          "weight": 18206
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:sword",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:sword",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:diamond_sword",
+          "type": "minecraft:item",
+          "weight": 14079
+        },
+        {
+          "modifier": [
+            {
+              "count": {
+                "max": 1,
+                "min": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_count"
+            },
+            {
+              "enchantments": {
+                "minecraft:density": 2
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:mace",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:mace",
+          "type": "minecraft:item",
+          "weight": 12138
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:sword",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:sword",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:sword",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:diamond_sword",
+          "type": "minecraft:item",
+          "weight": 9386
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:melee_spear",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:diamond_spear",
+          "type": "minecraft:item",
+          "weight": 8045
+        },
+        {
+          "modifier": [
+            {
+              "count": {
+                "max": 1,
+                "min": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_count"
+            },
+            {
+              "enchantments": {
+                "minecraft:multishot": 1,
+                "minecraft:piercing": 4,
+                "minecraft:quick_charge": 3
+              },
+              "type": "minecraft:set_enchantments"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:crossbow",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:crossbow",
+          "type": "minecraft:item",
+          "weight": 6069
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:melee_spear",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:melee_spear",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:diamond_spear",
+          "type": "minecraft:item",
+          "weight": 6034
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:sword",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:sword",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:sword",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:sword",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:diamond_sword",
+          "type": "minecraft:item",
+          "weight": 4693
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:melee_spear",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:melee_spear",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:melee_spear",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:diamond_spear",
+          "type": "minecraft:item",
+          "weight": 4023
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:melee_spear",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:melee_spear",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:melee_spear",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:melee_spear",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:diamond_spear",
+          "type": "minecraft:item",
+          "weight": 2011
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:bow",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:bow",
+          "type": "minecraft:item",
+          "weight": 670
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:bow",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:bow",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:bow",
+          "type": "minecraft:item",
+          "weight": 670
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:bow",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:bow",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:bow",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:bow",
+          "type": "minecraft:item",
+          "weight": 670
+        },
+        {
+          "modifier": [
+            {
+              "only_compatible": true,
+              "options": "#rims:bow",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:bow",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:bow",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "only_compatible": true,
+              "options": "#rims:bow",
+              "type": "minecraft:enchant_randomly"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              },
+              "type": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:bow",
+          "type": "minecraft:item",
+          "weight": 670
+        }
+      ]
+    }
+  ]
+}

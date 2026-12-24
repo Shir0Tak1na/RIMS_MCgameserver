@@ -1,0 +1,27 @@
+{
+  "rare": {
+    "english": "RARE",
+    "chinese": "稀有",
+    "color": "#55FFFF"
+  },
+  "epic": {
+    "english": "EPIC",
+    "chinese": "史诗",
+    "color": "#C86BFF"
+  },
+  "legendary": {
+    "english": "LEGENDARY",
+    "chinese": "传说",
+    "color": "#FFAA00"
+  },
+  "artifact": {
+    "english": "ARTIFACT",
+    "chinese": "神器",
+    "color": "#FF5555"
+  },
+  "legacy": {
+    "english": "LEGACY",
+    "chinese": "遗物",
+    "color": "#00E5C7"
+  }
+}

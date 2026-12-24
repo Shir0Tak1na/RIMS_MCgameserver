@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/tactic",
+          "weight": 9
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/tactic",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

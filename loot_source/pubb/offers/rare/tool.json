@@ -1,0 +1,3490 @@
+{
+  "tier": "rare",
+  "category": "tool",
+  "offers": [
+    {
+      "weight": 8153537,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:milk_bucket",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 6067319,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:oak_boat",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 6060897,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:fishing_rod",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:fishing_rod",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 4405957,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": false,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:copper_pickaxe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 4405957,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": false,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone_pickaxe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 4405957,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": false,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:copper_shovel",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 4405957,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": false,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone_shovel",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 4085221,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 8,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:ladder",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 4076768,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:cod_bucket",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 4076768,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:salmon_bucket",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 4040598,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:bucket",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 4040598,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:water_bucket",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 3604874,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": false,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": false,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:copper_pickaxe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 3604874,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": false,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": false,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone_pickaxe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 3604874,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": false,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": false,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:copper_shovel",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 3604874,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": false,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": false,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone_shovel",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2753723,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:wooden_axe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2253046,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:wooden_axe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2038384,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:axolotl_bucket",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2038384,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:pufferfish_bucket",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2026721,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:birch_boat",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2026721,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:powder_snow_bucket",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2020299,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:lead",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2020299,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:spyglass",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2020299,
+      "entry": {
+        "modifier": [
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:shears",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2020299,
+      "entry": {
+        "modifier": [
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:flint_and_steel",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1101489,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": false,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:copper_hoe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1101489,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": false,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone_hoe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 901218,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": false,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": false,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:copper_hoe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 901218,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": false,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": false,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone_hoe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 785595,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:ladder",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 73809,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_pickaxe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 73809,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_shovel",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 56367,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_pickaxe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 56367,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_shovel",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 54256,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:bucket",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 52525,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone_pickaxe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 52525,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone_shovel",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 44623,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:fishing_rod",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 40404,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone_pickaxe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 40404,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone_shovel",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 39381,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:spyglass",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 38925,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_pickaxe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 38925,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_shovel",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 36170,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:water_bucket",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 36170,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 2,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:lead",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 33862,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_hoe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 29749,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:oak_boat",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 29749,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:birch_boat",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 29749,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:powder_snow_bucket",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 29749,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:shears",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 29749,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:flint_and_steel",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 28283,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone_pickaxe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 28283,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone_shovel",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 25830,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_hoe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 22703,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_pickaxe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 22511,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone_hoe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 21284,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_shovel",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 18759,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:wooden_axe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 17797,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_hoe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 17316,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone_hoe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 17027,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_pickaxe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 15963,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_shovel",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 15007,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone_axe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 14430,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:wooden_axe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 12121,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone_hoe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 11544,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone_axe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 11351,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_hoe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 11351,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_pickaxe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 10642,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_shovel",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 10101,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:wooden_axe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 9633,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:fishing_rod",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 9633,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:flint_and_steel",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 9633,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:shears",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 8514,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_hoe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 8081,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone_axe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 7095,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_axe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 5676,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_hoe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 5676,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_pickaxe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 5321,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_axe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 5321,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_pickaxe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 5321,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_shovel",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 5321,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_shovel",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 3547,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_axe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2838,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_hoe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2838,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_hoe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1774,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_axe",
+        "type": "minecraft:item"
+      }
+    }
+  ]
+}

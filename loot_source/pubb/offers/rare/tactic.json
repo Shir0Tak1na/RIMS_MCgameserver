@@ -1,0 +1,1036 @@
+{
+  "tier": "rare",
+  "category": "tactic",
+  "offers": [
+    {
+      "weight": 14424203,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tactic | 战术物品",
+                  "color": "#FFD166",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:tnt",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 14170501,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 2,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tactic | 战术物品",
+                  "color": "#FFD166",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:ender_pearl",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 9898817,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "consumable": {
+                "animation": "none",
+                "consume_seconds": 0.05,
+                "has_consume_particles": false,
+                "sound": "minecraft:block.slime_block.place"
+              },
+              "custom_data": {
+                "consume_trigger_rescue_platform": true,
+                "custom_item": true,
+                "id": "rims:rescue_platform"
+              },
+              "enchantment_glint_override": true,
+              "minecraft:enchantments": {
+                "minecraft:unbreaking": 1
+              },
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#8fdc6a",
+                "italic": false,
+                "text": "救援平台 | Rescue Platform"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#8fdc6a",
+                  "italic": false,
+                  "text": "使用：脚下展开两层粘液平台（上层 5×5、下层 3×3），留 2 格缓冲。"
+                },
+                {
+                  "color": "dark_gray",
+                  "italic": false,
+                  "text": "Use: deploy a two-layer slime platform (5x5 top, 3x3 bottom) with 2 blocks of clearance."
+                },
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tactic | 战术物品",
+                  "color": "#FFD166",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "use_cooldown": {
+                "cooldown_group": "rims:rescue_platform",
+                "seconds": 0.5
+              }
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:slime_ball",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 7919053,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "consumable": {
+                "animation": "none",
+                "consume_seconds": 0.01,
+                "has_consume_particles": false,
+                "sound": "minecraft:item.firecharge.use"
+              },
+              "custom_data": {
+                "consume_trigger_fire_charge": true,
+                "custom_item": true,
+                "id": "rims:throwable_fire_charge"
+              },
+              "enchantment_glint_override": true,
+              "item_model": "minecraft:fire_charge",
+              "item_name": {
+                "bold": true,
+                "color": "#ff7a1f",
+                "italic": false,
+                "text": "可投掷火焰弹 | Throwable Fire Charge"
+              },
+              "lore": [
+                {
+                  "bold": false,
+                  "color": "#ff7a1f",
+                  "italic": false,
+                  "text": "使用：沿视线扔出一枚火焰弹，命中爆炸并击退。"
+                },
+                {
+                  "color": "dark_gray",
+                  "italic": false,
+                  "text": "Use: hurl a fire charge that explodes and knocks back on impact."
+                },
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tactic | 战术物品",
+                  "color": "#FFD166",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:enchantments": {
+                "minecraft:unbreaking": 1
+              },
+              "use_cooldown": {
+                "cooldown_group": "rims:throwable_fire_charge",
+                "seconds": 0.8
+              }
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stick",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 7919053,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "consumable": {
+                "animation": "none",
+                "consume_seconds": 0.05,
+                "has_consume_particles": false,
+                "sound": "minecraft:entity.tnt.primed"
+              },
+              "custom_data": {
+                "consume_trigger_throwable_tnt": true,
+                "custom_item": true,
+                "id": "rims:throwable_tnt"
+              },
+              "enchantment_glint_override": true,
+              "minecraft:enchantments": {
+                "minecraft:unbreaking": 1
+              },
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#ff5a3c",
+                "italic": false,
+                "text": "可投掷 TNT | Throwable TNT"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#ff5a3c",
+                  "italic": false,
+                  "text": "使用：沿视线扔出一枚点燃的 TNT，引信约 2 秒。"
+                },
+                {
+                  "color": "dark_gray",
+                  "italic": false,
+                  "text": "Use: hurl a lit TNT along your line of sight, about a 2 second fuse."
+                },
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tactic | 战术物品",
+                  "color": "#FFD166",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "use_cooldown": {
+                "cooldown_group": "rims:throwable_tnt",
+                "seconds": 0.8
+              }
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:tnt_minecart",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 6804270,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:custom_data": {
+                "custom_item": true,
+                "id": "rims:trap_mine"
+              },
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#ff5555",
+                "italic": false,
+                "text": "地雷 | Mine"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#ff5555",
+                  "italic": false,
+                  "text": "地雷。"
+                },
+                {
+                  "bold": true,
+                  "color": "#ff5555",
+                  "italic": false,
+                  "text": "Mine."
+                },
+                {
+                  "bold": false,
+                  "color": "#ff5555",
+                  "italic": false,
+                  "text": "作为掉落物落地后自动布置，1 秒后进入待触发状态。"
+                },
+                {
+                  "bold": true,
+                  "color": "#ff5555",
+                  "italic": false,
+                  "text": "Deploys automatically after landing as a dropped item and arms after 1 second."
+                },
+                {
+                  "bold": false,
+                  "color": "#ff5555",
+                  "italic": false,
+                  "text": "其他非旁观玩家进入 2 格内时触发一次末影水晶爆炸。"
+                },
+                {
+                  "bold": true,
+                  "color": "#ff5555",
+                  "italic": false,
+                  "text": "When another non-spectator player comes within 2 blocks, triggers a single End Crystal explosion."
+                },
+                {
+                  "bold": false,
+                  "color": "#ff5555",
+                  "italic": false,
+                  "text": "设置者不会触发。"
+                },
+                {
+                  "bold": true,
+                  "color": "#ff5555",
+                  "italic": false,
+                  "text": "The placer cannot trigger it."
+                },
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tactic | 战术物品",
+                  "color": "#FFD166",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:max_stack_size": 1
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:red_dye",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 6804270,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:custom_data": {
+                "custom_item": true,
+                "id": "rims:trap_pit"
+              },
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#55ff55",
+                "italic": false,
+                "text": "陷坑 | Pitfall"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#55ff55",
+                  "italic": false,
+                  "text": "陷坑。"
+                },
+                {
+                  "bold": true,
+                  "color": "#55ff55",
+                  "italic": false,
+                  "text": "Pitfall."
+                },
+                {
+                  "bold": false,
+                  "color": "#55ff55",
+                  "italic": false,
+                  "text": "作为掉落物落地后自动布置，1 秒后进入待触发状态。"
+                },
+                {
+                  "bold": true,
+                  "color": "#55ff55",
+                  "italic": false,
+                  "text": "Deploys automatically after landing as a dropped item and arms after 1 second."
+                },
+                {
+                  "bold": false,
+                  "color": "#55ff55",
+                  "italic": false,
+                  "text": "其他非旁观玩家进入 3 格内时触发：以设置方块为顶层，将 7×6×7 区域清为空气，并在底部空气格铺设朝上的尖头滴水石锥。"
+                },
+                {
+                  "bold": true,
+                  "color": "#55ff55",
+                  "italic": false,
+                  "text": "When another non-spectator player comes within 3 blocks, clears a 7×6×7 area with the placed block at its top and fills the bottom air layer with upward-pointing dripstone tips."
+                },
+                {
+                  "bold": false,
+                  "color": "#55ff55",
+                  "italic": false,
+                  "text": "部分受保护的容器与功能方块不会被清除；触发后陷阱消失。"
+                },
+                {
+                  "bold": true,
+                  "color": "#55ff55",
+                  "italic": false,
+                  "text": "Some protected containers and functional blocks are not cleared; the trap is consumed on triggering."
+                },
+                {
+                  "bold": false,
+                  "color": "#55ff55",
+                  "italic": false,
+                  "text": "设置者不会触发。"
+                },
+                {
+                  "bold": true,
+                  "color": "#55ff55",
+                  "italic": false,
+                  "text": "The placer cannot trigger it."
+                },
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tactic | 战术物品",
+                  "color": "#FFD166",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:max_stack_size": 1
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:green_dye",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 6804270,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:custom_data": {
+                "custom_item": true,
+                "id": "rims:trap_reveal"
+              },
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#ffffff",
+                "italic": false,
+                "text": "显形陷阱 | Reveal Mine"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#ffffff",
+                  "italic": false,
+                  "text": "显形陷阱。"
+                },
+                {
+                  "bold": true,
+                  "color": "#ffffff",
+                  "italic": false,
+                  "text": "Reveal Mine."
+                },
+                {
+                  "bold": false,
+                  "color": "#ffffff",
+                  "italic": false,
+                  "text": "作为掉落物落地后自动布置，1 秒后进入待触发状态。"
+                },
+                {
+                  "bold": true,
+                  "color": "#ffffff",
+                  "italic": false,
+                  "text": "Deploys automatically after landing as a dropped item and arms after 1 second."
+                },
+                {
+                  "bold": false,
+                  "color": "#ffffff",
+                  "italic": false,
+                  "text": "仅有隐身效果的玩家进入 14 格内才会触发；触发者获得 40 秒发光与缓慢 I。"
+                },
+                {
+                  "bold": true,
+                  "color": "#ffffff",
+                  "italic": false,
+                  "text": "Only players with the Invisibility effect can trigger it within 14 blocks; the triggering player receives 40 seconds of Glowing and Slowness I."
+                },
+                {
+                  "bold": false,
+                  "color": "#ffffff",
+                  "italic": false,
+                  "text": "设置者不会触发。"
+                },
+                {
+                  "bold": true,
+                  "color": "#ffffff",
+                  "italic": false,
+                  "text": "The placer cannot trigger it."
+                },
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tactic | 战术物品",
+                  "color": "#FFD166",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:max_stack_size": 1
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:white_dye",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 6804270,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:custom_data": {
+                "custom_item": true,
+                "id": "rims:trap_status"
+              },
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#777777",
+                "italic": false,
+                "text": "迟滞陷阱 | Dread Mine"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#777777",
+                  "italic": false,
+                  "text": "迟滞陷阱。"
+                },
+                {
+                  "bold": true,
+                  "color": "#777777",
+                  "italic": false,
+                  "text": "Dread Mine."
+                },
+                {
+                  "bold": false,
+                  "color": "#777777",
+                  "italic": false,
+                  "text": "作为掉落物落地后自动布置，1 秒后进入待触发状态。"
+                },
+                {
+                  "bold": true,
+                  "color": "#777777",
+                  "italic": false,
+                  "text": "Deploys automatically after landing as a dropped item and arms after 1 second."
+                },
+                {
+                  "bold": false,
+                  "color": "#777777",
+                  "italic": false,
+                  "text": "其他非旁观玩家进入 3 格内时触发，使触发者获得 42 秒的黑暗、失明、挖掘疲劳与反胃。"
+                },
+                {
+                  "bold": true,
+                  "color": "#777777",
+                  "italic": false,
+                  "text": "When another non-spectator player comes within 3 blocks, inflicts 42 seconds of Darkness, Blindness, Mining Fatigue and Nausea."
+                },
+                {
+                  "bold": false,
+                  "color": "#777777",
+                  "italic": false,
+                  "text": "设置者不会触发。"
+                },
+                {
+                  "bold": true,
+                  "color": "#777777",
+                  "italic": false,
+                  "text": "The placer cannot trigger it."
+                },
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tactic | 战术物品",
+                  "color": "#FFD166",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:max_stack_size": 1
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:black_dye",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 5939290,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "consumable": {
+                "animation": "none",
+                "consume_seconds": 0.05,
+                "has_consume_particles": false,
+                "sound": "minecraft:block.nether_bricks.place"
+              },
+              "custom_data": {
+                "consume_trigger_wall_brick": true,
+                "custom_item": true,
+                "id": "rims:wall_brick"
+              },
+              "enchantment_glint_override": true,
+              "minecraft:enchantments": {
+                "minecraft:unbreaking": 1
+              },
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#a25a68",
+                "italic": false,
+                "text": "筑墙砖 | Wall Brick"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#a25a68",
+                  "italic": false,
+                  "text": "使用：在面前展开 5×4 的末地石墙。"
+                },
+                {
+                  "color": "dark_gray",
+                  "italic": false,
+                  "text": "Use: raise a 5x4 end stone wall in front of you."
+                },
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tactic | 战术物品",
+                  "color": "#FFD166",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "use_cooldown": {
+                "cooldown_group": "rims:wall_brick",
+                "seconds": 1
+              }
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:nether_brick",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 5939290,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "consumable": {
+                "animation": "none",
+                "consume_seconds": 0.05,
+                "has_consume_particles": false,
+                "sound": "minecraft:entity.egg.throw"
+              },
+              "custom_data": {
+                "consume_trigger_paving_egg": true,
+                "custom_item": true,
+                "id": "rims:paving_egg"
+              },
+              "enchantment_glint_override": true,
+              "minecraft:enchantments": {
+                "minecraft:unbreaking": 1
+              },
+              "minecraft:item_model": "minecraft:brown_egg",
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#d8b46a",
+                "italic": false,
+                "text": "铺路鸡蛋 | Paving Egg"
+              },
+              "minecraft:lore": [
+                {
+                  "bold": false,
+                  "color": "#d8b46a",
+                  "italic": false,
+                  "text": "使用：扔出一枚鸡蛋，轨迹上留下砖块。"
+                },
+                {
+                  "color": "dark_gray",
+                  "italic": false,
+                  "text": "Use: throw an egg that leaves a trail of bricks."
+                },
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tactic | 战术物品",
+                  "color": "#FFD166",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "use_cooldown": {
+                "cooldown_group": "rims:paving_egg",
+                "seconds": 0.6
+              }
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stick",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 5939290,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:consumable": {
+                "animation": "none",
+                "consume_seconds": 0.05,
+                "has_consume_particles": false,
+                "sound": "minecraft:item.spyglass.use"
+              },
+              "minecraft:custom_data": {
+                "rims_tracker": true
+              },
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_model": "minecraft:compass",
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#6fe7ff",
+                "italic": false,
+                "text": "追踪指针 | Tracking Pointer"
+              },
+              "minecraft:lodestone_tracker": {
+                "tracked": false
+              },
+              "minecraft:lore": [
+                {
+                  "color": "#6fe7ff",
+                  "italic": false,
+                  "text": "右键使用：锁定距离最近的玩家，冷却 3 秒，不消耗。"
+                },
+                {
+                  "color": "dark_gray",
+                  "italic": false,
+                  "text": "Right-click: lock onto the nearest player. 3s cooldown, not consumed."
+                },
+                {
+                  "color": "#6fe7ff",
+                  "italic": false,
+                  "text": "冷却期间无法再次使用。"
+                },
+                {
+                  "color": "dark_gray",
+                  "italic": false,
+                  "text": "Spins randomly when not in a player's inventory."
+                },
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tactic | 战术物品",
+                  "color": "#FFD166",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:max_stack_size": 1,
+              "minecraft:use_cooldown": {
+                "cooldown_group": "rims:tracking_pointer",
+                "seconds": 3.0
+              },
+              "minecraft:use_remainder": {
+                "components": {
+                  "minecraft:custom_data": {
+                    "rims_tracker": true,
+                    "rims_tracker_pending": true
+                  },
+                  "minecraft:enchantment_glint_override": true,
+                  "minecraft:item_model": "minecraft:compass",
+                  "minecraft:item_name": {
+                    "bold": true,
+                    "color": "#6fe7ff",
+                    "italic": false,
+                    "text": "追踪指针 | Tracking Pointer"
+                  },
+                  "minecraft:lodestone_tracker": {
+                    "tracked": false
+                  },
+                  "minecraft:max_stack_size": 1,
+                  "minecraft:use_cooldown": {
+                    "cooldown_group": "rims:tracking_pointer",
+                    "seconds": 3.0
+                  }
+                },
+                "count": 1,
+                "id": "minecraft:recovery_compass"
+              }
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:recovery_compass",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 312987,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tactic | 战术物品",
+                  "color": "#FFD166",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:ender_pearl",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 140261,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tactic | 战术物品",
+                  "color": "#FFD166",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:tnt",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 90087,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "consumable": {
+                "animation": "none",
+                "consume_seconds": 0.01,
+                "has_consume_particles": false,
+                "sound": "minecraft:item.firecharge.use"
+              },
+              "custom_data": {
+                "consume_trigger_fire_charge": true,
+                "custom_item": true,
+                "id": "rims:throwable_fire_charge"
+              },
+              "enchantment_glint_override": true,
+              "item_model": "minecraft:fire_charge",
+              "item_name": {
+                "bold": true,
+                "color": "#ff7a1f",
+                "italic": false,
+                "text": "可投掷火焰弹 | Throwable Fire Charge"
+              },
+              "lore": [
+                {
+                  "bold": false,
+                  "color": "#ff7a1f",
+                  "italic": false,
+                  "text": "使用：沿视线扔出一枚火焰弹，命中爆炸并击退。"
+                },
+                {
+                  "color": "dark_gray",
+                  "italic": false,
+                  "text": "Use: hurl a fire charge that explodes and knocks back on impact."
+                },
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tactic | 战术物品",
+                  "color": "#FFD166",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:enchantments": {
+                "minecraft:unbreaking": 1
+              },
+              "use_cooldown": {
+                "cooldown_group": "rims:throwable_fire_charge",
+                "seconds": 0.8
+              }
+            },
+            "type": "minecraft:set_components"
+          },
+          {
+            "count": {
+              "max": 8,
+              "min": 6,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          }
+        ],
+        "name": "minecraft:stick",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 90087,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 2,
+              "min": 2,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tactic | 战术物品",
+                  "color": "#FFD166",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:ender_pearl",
+        "type": "minecraft:item"
+      }
+    }
+  ]
+}
