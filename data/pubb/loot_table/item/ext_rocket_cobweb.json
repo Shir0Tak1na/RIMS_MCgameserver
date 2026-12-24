@@ -49,13 +49,13 @@
                     "color": "#dddddd"
                   },
                   {
-                    "text": "仅在命中方块时触发织网。",
+                    "text": "命中方块或实体时触发织网。",
                     "bold": false,
                     "italic": false,
                     "color": "#dddddd"
                   },
                   {
-                    "text": "Spreads webs only when it strikes a block.",
+                    "text": "Spreads webs when it strikes a block or entity.",
                     "bold": true,
                     "italic": false,
                     "color": "#dddddd"
