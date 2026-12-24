@@ -42,7 +42,8 @@ execute if score #busy rims_plan matches 1 run return 0
 # 4) 受理钩子（人数、分队、清场、回等待区……）；钩子可以置 plan_reject 表达拒绝
 function rims:plan/hook/admit
 execute if score plan_reject rims_plan matches 1 run function rims:plan/free
-execute if score plan_reject rims_plan matches 1 run return 0
+# free 会同时清 plan_reject；释放后改看阶段，确保拒绝/自行释放的钩子不会掉进备场推进
+execute unless score plan_phase rims_plan matches 1 run return 0
 
 # 5) 备场钩子 → 阶段推进
 function rims:plan/hook/build
