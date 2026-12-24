@@ -1,0 +1,10 @@
+execute if score @s tracker_slot matches 0 unless items entity @s hotbar.0 * run loot replace entity @s hotbar.0 loot pubb:item/tracking_pointer
+execute if score @s tracker_slot matches 1 unless items entity @s hotbar.1 * run loot replace entity @s hotbar.1 loot pubb:item/tracking_pointer
+execute if score @s tracker_slot matches 2 unless items entity @s hotbar.2 * run loot replace entity @s hotbar.2 loot pubb:item/tracking_pointer
+execute if score @s tracker_slot matches 3 unless items entity @s hotbar.3 * run loot replace entity @s hotbar.3 loot pubb:item/tracking_pointer
+execute if score @s tracker_slot matches 4 unless items entity @s hotbar.4 * run loot replace entity @s hotbar.4 loot pubb:item/tracking_pointer
+execute if score @s tracker_slot matches 5 unless items entity @s hotbar.5 * run loot replace entity @s hotbar.5 loot pubb:item/tracking_pointer
+execute if score @s tracker_slot matches 6 unless items entity @s hotbar.6 * run loot replace entity @s hotbar.6 loot pubb:item/tracking_pointer
+execute if score @s tracker_slot matches 7 unless items entity @s hotbar.7 * run loot replace entity @s hotbar.7 loot pubb:item/tracking_pointer
+execute if score @s tracker_slot matches 8 unless items entity @s hotbar.8 * run loot replace entity @s hotbar.8 loot pubb:item/tracking_pointer
+execute if score @s tracker_slot matches 100 unless items entity @s weapon.offhand * run loot replace entity @s weapon.offhand loot pubb:item/tracking_pointer
