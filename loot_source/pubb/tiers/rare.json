@@ -1,0 +1,49 @@
+{
+  "id": "rare",
+  "legacy_id": "poor",
+  "label": "rare",
+  "rolls": 25,
+  "categories": [
+    {
+      "category": "weapon",
+      "weight": 435167
+    },
+    {
+      "category": "armor",
+      "weight": 576623
+    },
+    {
+      "category": "tool",
+      "weight": 1337774
+    },
+    {
+      "category": "tactic",
+      "weight": 190727
+    },
+    {
+      "category": "material",
+      "weight": 4783479
+    },
+    {
+      "category": "block",
+      "weight": 1051298
+    },
+    {
+      "category": "food",
+      "weight": 2609483
+    },
+    {
+      "category": "ammo",
+      "weight": 360037
+    },
+    {
+      "category": "potion",
+      "weight": 1014474
+    },
+    {
+      "category": "artifact",
+      "weight": 132034
+    }
+  ],
+  "empty_weight": 12508902
+}

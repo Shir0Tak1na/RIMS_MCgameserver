@@ -1,0 +1,3230 @@
+{
+  "tier": "epic",
+  "category": "tool",
+  "offers": [
+    {
+      "weight": 4804455,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": false,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_pickaxe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 4804455,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": false,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone_pickaxe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 4804455,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": false,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_shovel",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 4804455,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": false,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone_shovel",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 4422362,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:milk_bucket",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 3695734,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": false,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": false,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_pickaxe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 3695734,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": false,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": false,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone_pickaxe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 3695734,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": false,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": false,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_shovel",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 3695734,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": false,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": false,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone_shovel",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 3316771,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:bucket",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 3306362,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:fishing_rod",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 3306362,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 8,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:ladder",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2587014,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": false,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": false,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": false,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_pickaxe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2587014,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": false,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": false,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": false,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone_pickaxe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2587014,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": false,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": false,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": false,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_shovel",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2587014,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": false,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": false,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": false,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone_shovel",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2214650,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:spyglass",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2211181,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:water_bucket",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2211181,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:cod_bucket",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2211181,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:salmon_bucket",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2211181,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 2,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:lead",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2204242,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:oak_boat",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2204242,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:birch_boat",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2204242,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:powder_snow_bucket",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2204242,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:shears",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2204242,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:flint_and_steel",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2059052,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": false,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_hoe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2059052,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": false,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone_hoe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1715877,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:wooden_axe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1583886,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": false,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": false,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_hoe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1583886,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": false,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": false,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone_hoe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1372701,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone_axe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1319905,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:wooden_axe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1108720,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": false,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": false,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": false,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_hoe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1108720,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": false,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": false,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": false,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone_hoe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1105590,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:axolotl_bucket",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1105590,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:pufferfish_bucket",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1055924,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone_axe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 923934,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:wooden_axe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 739147,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone_axe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 24532,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_pickaxe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 22998,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_pickaxe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 22998,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_shovel",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 22998,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_shovel",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 18399,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_pickaxe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 17249,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_pickaxe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 17249,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_shovel",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 17249,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_shovel",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 12266,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_hoe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 12266,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_hoe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 12266,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_pickaxe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 11499,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_pickaxe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 11499,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_shovel",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 11499,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_shovel",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 10409,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:fishing_rod",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 10409,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:flint_and_steel",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 10409,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:shears",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 10409,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:ladder",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 9199,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_hoe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 9199,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_hoe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 7666,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_axe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 6939,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:birch_boat",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 6939,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:powder_snow_bucket",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 6939,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:oak_boat",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 6133,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_hoe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 6133,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_hoe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 6133,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_pickaxe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 5750,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_axe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 5750,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:pickaxe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_pickaxe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 5750,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_shovel",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 5750,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shovel",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_shovel",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 3833,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_axe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 3066,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_hoe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 3066,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:hoe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_hoe",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1917,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:axe",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Tool | 工具",
+                  "color": "#8BE3B0",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_axe",
+        "type": "minecraft:item"
+      }
+    }
+  ]
+}

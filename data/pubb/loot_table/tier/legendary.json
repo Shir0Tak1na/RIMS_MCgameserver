@@ -1,0 +1,64 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 30,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/weapon",
+          "weight": 741291
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/armor",
+          "weight": 761874
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/tool",
+          "weight": 1196712
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/tactic",
+          "weight": 352312
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/material",
+          "weight": 7006749
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/block",
+          "weight": 1473780
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/food",
+          "weight": 2281579
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/ammo",
+          "weight": 492366
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/potion",
+          "weight": 2566667
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/artifact",
+          "weight": 242615
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 12884053
+        }
+      ]
+    }
+  ]
+}

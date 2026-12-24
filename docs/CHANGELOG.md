@@ -12,6 +12,27 @@
 
 > 版本串已同步：`pack.mcmeta`、`rims:load` 聊天栏、`pubb:help`、`trace:probe` 均为 **0.9.1**。本版把 0.9.0 之后积累的 2026-12-18／12-19／12-23 各批改动一并定版归档；2026-12-24 用户确认当时全部测试通过，随后复核并补修外部 issue 的吸收伤害追溯。各行证据见 [回归测试清单](回归测试清单.md)、[实现与验收记录](PUBB扩展物品_实现与验收.md) 与 [外部 issue 复核](外部issue复核_2026-12-24.md)；用户确认是汇总，复核后补入的 trace 分支不在那次实机汇总内。
 
+### 2026-12-24 · PUBB 战利品表结构重构（版本不变）
+
+- **最终状态与口径**：合并 Vellow 修复后的后续改动已提交并推送到 `origin/main`，**版本串仍是 0.9.1，未升版**；`data/` 已同步 Shrimp and Ryu 的 live，SHA-256 核对 repo／live 各 **2540** 文件全同。本节是用户最终澄清「逐池逐次抽取独立升档」后的最终实现，**不是整箱只定一个最终档**；早先 promote 函数、整箱 draw 表和旧验证快照均已被本轮取代、删除或停止作为现行证据。完整修改指南与边界见 [PUBB 战利品表重构：实现与验收](PUBB战利品表重构_实现与验收.md)。
+- **源数据与结构**：`loot_source/pubb/` 的 50 个 JSON 经 `tools/build_loot.py` 生成 **286** 张原生静态表（原 266 + 20 张逐抽路由），固定顺序和格式、可复现。四档 `rare`／`epic`／`legendary`／不升档的 `carepackage`，十个语义类别 `weapon`／`armor`／`tool`／`tactic`／`material`／`block`／`food`／`ammo`／`potion`／`artifact`；`legacy` 是空投外特殊神器的青色物品稀有度，不是抽取档。`bonus` 中继、数字 `pN` 池与旧独立异色食物随机旁路已退役；各类 rolls、权重、空权在 `tiers/<档>.json`，候选在 `offers/<档>/<类别>.json`，改动入口详见验收文档。物品本体仍保留在 `artifact`／`food`／`item`／`tainted`。
+- **逐抽升档规则**：`draw/rare` 与 `draw/epic` 沿用 `tier` 同档的 rolls（25／29）、十类别权重与 empty；类别选中后只通过 `pubb:roll/<起始档>/<同类别>` 的独立档位门，目标为该类别在本档或更高档的 offer。每个 rare 路由为 rare:epic:legendary 权重 **90／9／1**，每个 epic 路由为 **9／1**；只有 rare 起始的那一次 roll 可先 10% 升 epic 再 10% 升 legendary，个次独立。legendary 固定，carepackage 完全无升档。`loot_source/pubb/upgrade.json` 的 1/10 驱动生成与整数归一，20 张路由逐张静态核对。
+- **发箱与兼容**：默认起始阈值仍为可调 `cfg_tier1=60`、`cfg_tier2=90`（6:3:1），保留其它预设；`pubb:loot/place`／`fallback` 只判起始档，挂 `pubb:draw/*`，箱色、名字、`lt_*` 标签只标起始档，不预测或冒充整箱最终档。`loot/test` 同样用 draw；`promote_rare`／`promote_epic` 已从 repo 与 live 删除，不再有函数或菜单文案把整箱升档。四个旧 PUBB 根、三个 `opencase` 根一层转发 draw；原 163 张旧拷贝删去；7 个现用结构 NBT（endfield、iceground、kindom、mountain、pond、sand、snowdin）已迁至 `pubb:draw/*`，已生成存档区块的 `.mca` 未逐区块扫描。**SWON 保持原样**：`swon:arena/loot_loop` 按 10:5:2 直接挂不升档的 `pubb:tier/rare|epic|legendary`，不许改走 draw。
+- **提示与数量（继承的最终修正）**：每条直接物品 offer 在原有 Lore 之后写两行独立印章：稀有度行加粗非斜体，类别行常规非斜体，各用本表颜色；rare 淡蓝 `#55FFFF`、epic 紫 `#C86BFF`、legendary 橙 `#FFAA00`，神器红、遗物青，空投普通物品与赠礼只标类别。源抽取不再剥掉 `minecraft:set_count`；从重构前原表恢复 **642 条显式 set_count**（1769 条直接物品 offer），拆数量规格后 offer entry **1966**（含 197 条 tint 引用），modifier 顺序、本体和组件保留。`stamp()` 生成两行、`check_loot.py` 逐条核对并拒绝旧合并单行。
+- **异色与赠礼不改规则**：普通三档材料每件 9/10 原物、1/10 异色；食物每件 27/30 原物、迅食／丰食／奇食各 1/30，先原物再逐件判变，件数不变；旧独立异色食物随机旁路不再入池，直接给成品 function 保留。空投普通 8 抽后追加赠礼：四族无放回选 2 或 3 族、每族等权选一变体给 1～2 件，不走普通 10% 异色。197 条 tint 配方、79 条赠礼项、4 族、10 组合静态已核。
+- **最终静态检查**：`build_loot.py --check` exit 0（`loot source OK: 286 generated tables match source`）；`check_loot.py` exit 0：owned_generated **286**、tables **463**、refs／graph_edges **385**、max_depth 6、inbound0 153、offer_entries **1966**、tint_recipes **197**、draw_gates 4、**roll_routes 20**、gift_variants 79／families 4／combinations 10／entries_checked 79；三条容量 WARN 保留。`check_pack.py` 对 repo 与 live 均 exit 0：**1810 函数、6619 引用、491 宏行、1037 JSON 命令行**。总数据文件 repo／live 各 2540。
+- **最终隔离 26.3 服务端验证**：隔离服真实 `/reload`、无加载错误；出货解析 Item NBT 的两行 Lore 印章共 **452 次**（draw rare190／epic140／legendary32／carepackage12，另 raw tier rare28／epic28／legendary22），**ERRORS 0**。draw/rare 的 190 箱有 143 箱同箱出现多种普通稀有度（130 箱 epic+rare、4 箱 legendary+rare、9 箱三者都有；另有 47 箱只有 rare）；draw/epic 的 140 箱有 113 箱 epic+legendary、27 箱仅 epic；draw/legendary 32 箱仅 legendary。三次 raw tier 各自仅见本档或特殊印章。**证明实际可加载、逐次可混档、raw 档不被升级污染，不是分布比例拟合**；精确比例由静态权重确认，实体堆叠计数只作描述、不拿来证明概率。测试物品 finally 清、清理时发现旧长连接问题后改为每批重连重试，最终采样 exit 成功并打印 `ROLL_PROMOTION_RUNTIME_OK`。测试服保存后停止，未做最终真人客户端整局回归。
+- **同步与保留边界**：同步前 repo2540／live2522，仅 repo 有 20 张新 roll 表，仅 live 有已删的 2 个 promote 函数，不同恰 8 文件（draw rare/epic、place、fallback、test、cfg/loot_menu、cfg/menu_info、help/opencase）；只镜像 `data/` 后缺失／多余／不同均为 0。`check_loot.py` 的容量 WARN 仍是已知边界：全抽到不可堆叠汤类时三档理论槽上界 rare 50、epic 116、legendary 120，可能超过潜影盒 27 格而由原版溢出掉落；赠礼最坏 6 槽，未改 rolls 或回收规则，待讨论。
+
+### 2026-12-24 · main 并入 Vellow 的 5 个上游修复（版本不变）
+
+- **合并口径**：本地 `main` 从 `c700240` 快进到 `origin/main` 的 `de86050`，纳入 Vellow 的 5 个提交；`pack.mcmeta` 与各处版本串保持 **0.9.1**，没有升新版本、没有移动旧的 `v0.9.1` tag。合入只通过版本库完成，未改 live 存档；本次验证为静态。这次并入晚于本版先前的用户验收，不能把上游 5 个提交当作用户已实机确认。
+- **SWON 烫手山芋**（`818345b`）：补全副手、光标和合成格里的持有判定，并清理残留持有状态，避免只看主手或留下旧持有者。
+- **迅食物品效果**（`573a347`）：补全迅食紫颂果与迅食蜂蜜瓶的 `on_consume_effects`；`opencase` 里的迅食金苹果也同步保留原版效果，旧箱子不再因此失效。
+- **追踪指针**（`19f3057`、`1c15bc1`）：修满背包时静默吞物品、指向不更新及掉落宏缺参；补同一 tick 内换手／丢弃可复制的问题，并清掉 pending 占位体残留。
+- **盘丝火箭筒**（`de86050`）：直接命中实体时也触发织网，并同步物品描述，不再只在方块命中时生效。
+- **并入后静态快照**：`python tools/check_pack.py .` 通过（exit 0）：函数 **1810**、被检查引用 **6619**、宏行 **491**、JSON 命令行 **1036**。函数数从 1805 到 1810 对应上游新增的追踪指针等函数；本轮没有重跑完整实机回归。当前结构与 `opencase` 只剩 4 张差异见 [名称空间结构](名称空间结构.md)。
+
 ### PUBB 五项修复
 
 - **投掷方向（可投掷火焰弹、无限风弹）**：`rims:util/get_direction_vector` 改为在眼睛处取起点和前视 1 格的终点 marker 坐标差，不再用脚底玩家 `Pos` 与 marker 做差；旧 `/2.mcfunction` helper 删除。潜行姿势下初速方向与视线一致。
@@ -42,10 +63,10 @@
 - [名称空间结构](名称空间结构.md) 更新 12-23 的真实计数、`swon`／`trace`／`rims`／`probe` 的当前定位和四玩法探针；明确 `opencase` 已是旧结构兼容快照（163 张，不再与 243 张的 `pubb` 镜像），新改动只写 `pubb`。
 - [回归测试清单](回归测试清单.md) 补本批 PUBB 五项、异色食物、扩展物品专项；2026-12-24 按用户汇总确认更新各行的证据列，并注明验收后的吸收-only 补修未计入该次实测。
 
-### 最终验证快照（2026-12-24）
+### 0.9.1 发布构建验证快照（2026-12-24，合并 Vellow 前）
 
 - **用户验收**：用户回复「全部测试通过」，确认当时 0.9.1 的实机回归；这是汇总确认，未附逐项截图或日志。验收前已做的静态检查、隔离 26.3 服务端动态冒烟与真实在线玩家背包回归保留在 [实现与验收记录](PUBB扩展物品_实现与验收.md)。
-- **最终静态校验**：`python tools/check_pack.py .` **通过**（exit 0）：函数 1805、被检查引用 6611、宏行 452、JSON 命令行 1036，未发现函数引用／宏规则／JSON 解析问题；仓库与 live 的 data 文件逐个 SHA-256 一致。
+- **发布构建静态校验**：`python tools/check_pack.py .` **通过**（exit 0）：函数 1805、被检查引用 6611、宏行 452、JSON 命令行 1036，未发现函数引用／宏规则／JSON 解析问题；仓库与 live 的 data 文件逐个 SHA-256 一致。这是 `c700240` 发布构建／并入 Vellow 前的数字，当前 main 数字见上节。
 - **外部 issue 复核**：v0.8.0 说明的 carve 右边界与 trace 吸收-only 漏结算都属实；前者本轮之前已在工作树等效修好，后者在 `trace:flush` 补了安全分支。另有 240 个位置边界与 4 组合调用次数的条件模拟，详见 [外部 issue 复核](外部issue复核_2026-12-24.md)。补入时用户的全测汇总已发生，因此它不冒充那次实机验收。
 - 精确文件、日志与验证边界见 [PUBB 扩展物品·实现与验收](PUBB扩展物品_实现与验收.md) 和 [外部 issue 复核](外部issue复核_2026-12-24.md)。
 

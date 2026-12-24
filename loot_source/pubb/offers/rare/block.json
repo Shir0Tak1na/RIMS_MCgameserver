@@ -1,0 +1,6334 @@
+{
+  "tier": "rare",
+  "category": "block",
+  "offers": [
+    {
+      "weight": 7769254,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 8,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:scaffolding",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 7712471,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 2,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:cobweb",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2627606,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 8,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:redstone_torch",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2574910,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:armor_stand",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1974820,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:oak_log",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1645683,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:birch_log",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1645683,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:dirt",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1645683,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:sand",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1645683,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:spruce_log",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1316546,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:cobblestone",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1316546,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:cobblestone_slab",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1316546,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:cobblestone_stairs",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1316546,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:acacia_log",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1316546,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:birch_planks",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1316546,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:clay",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1316546,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:dark_oak_log",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1316546,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:grass_block",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1316546,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:gravel",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1316546,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:jungle_log",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1316546,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:oak_slab",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1316546,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:oak_stairs",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1316546,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:spruce_planks",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1037883,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:sandstone",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1025894,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:cherry_log",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1000028,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:pale_oak_log",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 987410,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:glass",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 987410,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:sandstone_slab",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 987410,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:sandstone_stairs",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 987410,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:spruce_slab",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 987410,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:spruce_stairs",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 987410,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:acacia_planks",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 987410,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:bamboo_planks",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 987410,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:cherry_planks",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 987410,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:coarse_dirt",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 987410,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:dark_oak_planks",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 987410,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:hay_block",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 987410,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:jungle_planks",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 987410,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:mangrove_log",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 987410,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:mangrove_planks",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 987410,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:moss_block",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 987410,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:mud",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 987410,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:oak_planks",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 987410,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:white_wool",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 987410,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 2,
+              "min": 2,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:white_cushion",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 987410,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 4,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:crafting_table",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 987410,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 8,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:barrel",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 987410,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 8,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:chest",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 670892,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:soul_sand",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 658273,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:bamboo_block",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 658273,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:bamboo_mosaic",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 658273,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:black_wool",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 658273,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:blue_wool",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 658273,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:brown_wool",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 658273,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:crimson_planks",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 658273,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:crimson_stem",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 658273,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:cyan_wool",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 658273,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:deepslate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 658273,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:gray_wool",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 658273,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:green_wool",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 658273,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:lantern",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 658273,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:light_gray_wool",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 658273,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:lily_pad",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 658273,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:lime_wool",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 658273,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:magenta_wool",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 658273,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:moss_carpet",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 658273,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:mycelium",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 658273,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:orange_wool",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 658273,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:pink_wool",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 658273,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:podzol",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 658273,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:purple_wool",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 658273,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:quartz_bricks",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 658273,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:red_sand",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 658273,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:red_wool",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 658273,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:rooted_dirt",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 658273,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:snow_block",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 658273,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:soul_soil",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 658273,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:torch",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 658273,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:vine",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 658273,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:warped_planks",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 658273,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:warped_stem",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 658273,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:yellow_wool",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 658273,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 2,
+              "min": 2,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:gray_cushion",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 354583,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 8,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:anvil",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 354583,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 8,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:enchanting_table",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 329137,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:glow_lichen",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 329137,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:sea_pickle",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 329137,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 4,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:cartography_table",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 329137,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 4,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:fletching_table",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 329137,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 4,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:smithing_table",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 329137,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 8,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:basalt",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 329137,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 8,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:bookshelf",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 114822,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:deepslate_tile_slab",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 114822,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:deepslate_tile_stairs",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 88957,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:cobbled_deepslate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 75710,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:cobblestone",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 75710,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 63720,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:quartz_slab",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 63720,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:quartz_stairs",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 63511,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:polished_deepslate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 56782,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 3,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:cobweb",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 50473,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone_brick_slab",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 50473,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone_brick_stairs",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 50473,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:andesite",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 50473,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:bricks",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 50473,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diorite",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 50473,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:granite",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 50473,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone_bricks",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 50473,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:terracotta",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 50473,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:tuff",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 38484,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_bars",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 38484,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:polished_blackstone_slab",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 38484,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:polished_blackstone_stairs",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 38484,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 8,
+              "min": 8,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:black_cushion",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 38065,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:deepslate_bricks",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 37855,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:blackstone_slab",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 37855,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:blackstone_stairs",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 37855,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:cut_copper_slab",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 37855,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:cut_copper_stairs",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 37855,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:blackstone",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 37855,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:calcite",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 37855,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:glass",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 37855,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:mossy_cobblestone",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 37855,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:mossy_stone_bricks",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 37855,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:mud_bricks",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 37855,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:nether_bricks",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 37855,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:netherrack",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 37855,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:quartz_block",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 37855,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:red_sandstone",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 37855,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 4,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:red_cushion",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 25656,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:deepslate_brick_stairs",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 25656,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:deepslate_tile_wall",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 25656,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 8,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:honey_block",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 25656,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 8,
+              "min": 8,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:magenta_cushion",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 25237,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:cracked_stone_bricks",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 25237,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:dark_prismarine",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 25237,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:deepslate_tiles",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 25237,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:end_stone",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 25237,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:end_stone_bricks",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 25237,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:glowstone",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 25237,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:gray_terracotta",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 25237,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:orange_terracotta",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 25237,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:prismarine",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 25237,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:purpur_block",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 25237,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:sea_lantern",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 25237,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:shroomlight",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 25237,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:smooth_basalt",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 25237,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:smooth_sandstone",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 25237,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:white_terracotta",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 25237,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:yellow_terracotta",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 25237,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 4,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:blue_cushion",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 18927,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:armor_stand",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 12828,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:deepslate_brick_slab",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 12828,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:chiseled_deepslate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 12828,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:crying_obsidian",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 12828,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:obsidian",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 12828,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:redstone_block",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 12828,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:reinforced_deepslate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 12828,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:slime_block",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 12828,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:sponge",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 12828,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 4,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:beacon",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 12828,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 4,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:conduit",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 12828,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 8,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:respawn_anchor",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 12828,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 8,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:sculk_catalyst",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 12828,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 8,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:wet_sponge",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 12618,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:amethyst_block",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 12618,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:basalt",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 12618,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:bookshelf",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 12618,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:chiseled_stone_bricks",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 12618,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:gilded_blackstone",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 12618,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:magma_block",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 12618,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:purpur_pillar",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 12618,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:tinted_glass",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 12258,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:scaffolding",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 12258,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 8,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:redstone_torch",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 12258,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 6,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:cobweb",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 4086,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "RARE | 稀有",
+                  "color": "#55FFFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:totem_of_undying",
+        "type": "minecraft:item"
+      }
+    }
+  ]
+}

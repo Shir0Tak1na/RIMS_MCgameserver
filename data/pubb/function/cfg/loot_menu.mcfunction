@@ -1,10 +1,17 @@
+# 显示「起始档位权重」（升档前）；旧内部显示分名 #tier_poor/#tier_med/#tier_rich 保留不变。
+scoreboard players operation #tier_poor rims_cfg = cfg_tier1 rims_cfg
+scoreboard players operation #tier_med rims_cfg = cfg_tier2 rims_cfg
+scoreboard players operation #tier_med rims_cfg -= cfg_tier1 rims_cfg
+scoreboard players operation #tier_rich rims_cfg = 100 rims_cfg
+scoreboard players operation #tier_rich rims_cfg -= cfg_tier2 rims_cfg
 tellraw @a {"text":"──── 物资与空投 ────","color":"gold","bold":true}
 tellraw @a {"text":"地面物资点 ","color":"gray","extra":[{"text":"[−20] ","color":"red","click_event":{"action":"run_command","command":"/function pubb:cfg/loot_minus20"}},{"text":"[−5] ","color":"gold","click_event":{"action":"run_command","command":"/function pubb:cfg/loot_minus5"}},{"score":{"name":"cfg_loot","objective":"rims_cfg"},"color":"white"},{"text":" 个 "},{"text":"[+5] ","color":"gold","click_event":{"action":"run_command","command":"/function pubb:cfg/loot_plus5"}},{"text":"[+20] ","color":"green","click_event":{"action":"run_command","command":"/function pubb:cfg/loot_plus20"}}]}
-tellraw @a {"text":"档位权重（总和 100）：","color":"gray"}
-tellraw @a {"text":"Rare      ","color":"aqua","extra":[{"score":{"name":"#tier_poor","objective":"rims_cfg"}},{"text":"%  "},{"text":"[−5] ","color":"red","click_event":{"action":"run_command","command":"/function pubb:cfg/tier_rare_minus5"}},{"text":"[+5]","color":"green","click_event":{"action":"run_command","command":"/function pubb:cfg/tier_rare_plus5"}}]}
-tellraw @a {"text":"Epic      ","color":"light_purple","extra":[{"score":{"name":"#tier_med","objective":"rims_cfg"}},{"text":"%（自动）","color":"dark_gray"}]}
-tellraw @a {"text":"Legendary ","color":"gold","extra":[{"score":{"name":"#tier_rich","objective":"rims_cfg"}},{"text":"%  "},{"text":"[−5] ","color":"red","click_event":{"action":"run_command","command":"/function pubb:cfg/tier_leg_minus5"}},{"text":"[+5]","color":"green","click_event":{"action":"run_command","command":"/function pubb:cfg/tier_leg_plus5"}}]}
+tellraw @a {"text":"起始档位权重（升档前，总和 100）：","color":"gray"}
+tellraw @a {"text":"Rare | 稀有      ","color":"#55FFFF","extra":[{"score":{"name":"#tier_poor","objective":"rims_cfg"}},{"text":"%  "},{"text":"[−5] ","color":"red","click_event":{"action":"run_command","command":"/function pubb:cfg/tier_rare_minus5"}},{"text":"[+5]","color":"green","click_event":{"action":"run_command","command":"/function pubb:cfg/tier_rare_plus5"}}]}
+tellraw @a {"text":"Epic | 史诗      ","color":"#C86BFF","extra":[{"score":{"name":"#tier_med","objective":"rims_cfg"}},{"text":"%（自动）","color":"dark_gray"}]}
+tellraw @a {"text":"Legendary | 传说 ","color":"#FFAA00","extra":[{"score":{"name":"#tier_rich","objective":"rims_cfg"}},{"text":"%  "},{"text":"[−5] ","color":"red","click_event":{"action":"run_command","command":"/function pubb:cfg/tier_leg_minus5"}},{"text":"[+5]","color":"green","click_event":{"action":"run_command","command":"/function pubb:cfg/tier_leg_plus5"}}]}
 tellraw @a {"text":"预设： ","color":"gray","extra":[{"text":"[6:3:1] ","color":"yellow","click_event":{"action":"run_command","command":"/function pubb:cfg/tier_preset_631"}},{"text":"[5:4:1] ","color":"yellow","click_event":{"action":"run_command","command":"/function pubb:cfg/tier_preset_541"}},{"text":"[7:2:1]","color":"yellow","click_event":{"action":"run_command","command":"/function pubb:cfg/tier_preset_721"}}]}
+tellraw @a {"text":"升档按每次抽取独立判定：先按起始档的类别权重选类别；每次有 10% 改从下一档同一类别的 pool 抽取。只有起始档为 Rare 的抽取升到 Epic 后，同一次还可再以 10% 升到 Legendary；空投不升档。箱色、名称只表示起始档，内容以物品提示为准。","color":"dark_gray"}
 tellraw @a {"text":"── 基础物资箱 ──","color":"dark_aqua"}
 tellraw @a {"text":"室内/屋顶比例 ","color":"gray","extra":[{"text":"[−10] ","color":"red","click_event":{"action":"run_command","command":"/function pubb:cfg/roof_minus10"}},{"text":" "},{"score":{"name":"cfg_roof","objective":"rims_cfg"}},{"text":"% "},{"text":"[+10]","color":"green","click_event":{"action":"run_command","command":"/function pubb:cfg/roof_plus10"}}]}
 tellraw @a {"text":"最大下沉深度 ","color":"gray","extra":[{"text":"[−2] ","color":"red","click_event":{"action":"run_command","command":"/function pubb:cfg/depth_minus2"}},{"text":" "},{"score":{"name":"cfg_roof_d","objective":"rims_cfg"}},{"text":" 格 "},{"text":"[+2]","color":"green","click_event":{"action":"run_command","command":"/function pubb:cfg/depth_plus2"}}]}

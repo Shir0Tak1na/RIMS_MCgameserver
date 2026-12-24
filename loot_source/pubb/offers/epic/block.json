@@ -1,0 +1,3382 @@
+{
+  "tier": "epic",
+  "category": "block",
+  "offers": [
+    {
+      "weight": 3371333,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:cobblestone",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 3371333,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2528500,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 8,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:scaffolding",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2528500,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 3,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:cobweb",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2528500,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 8,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:redstone_torch",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2272547,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:cobbled_deepslate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2247556,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone_brick_slab",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2247556,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone_brick_stairs",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2247556,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:andesite",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2247556,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:bricks",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2247556,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diorite",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2247556,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:granite",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2247556,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:sandstone",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2247556,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:stone_bricks",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2247556,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:terracotta",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2247556,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:tuff",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1735649,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:deepslate_tile_slab",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1735649,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:deepslate_tile_stairs",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1702327,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:polished_deepslate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1685667,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:blackstone_slab",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1685667,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:blackstone_stairs",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1685667,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:cut_copper_slab",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1685667,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:cut_copper_stairs",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1685667,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:blackstone",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1685667,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:calcite",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1685667,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:glass",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1685667,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:mossy_cobblestone",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1685667,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:mossy_stone_bricks",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1685667,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:mud_bricks",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1685667,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:nether_bricks",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1685667,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:netherrack",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1685667,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:quartz_block",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1685667,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:red_sandstone",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1685667,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 4,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:red_cushion",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1148769,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:quartz_slab",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1148769,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:quartz_stairs",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1132108,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:deepslate_bricks",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1123778,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:cracked_stone_bricks",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1123778,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:dark_prismarine",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1123778,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:deepslate_tiles",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1123778,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:end_stone",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1123778,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:end_stone_bricks",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1123778,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:glowstone",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1123778,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:gray_terracotta",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1123778,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:orange_terracotta",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1123778,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:prismarine",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1123778,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:purpur_block",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1123778,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:sea_lantern",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1123778,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:shroomlight",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1123778,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:smooth_basalt",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1123778,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:smooth_sandstone",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1123778,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:white_terracotta",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1123778,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:yellow_terracotta",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 1123778,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 4,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:blue_cushion",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 842833,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:armor_stand",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 570219,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 8,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:anvil",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 570219,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 8,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:enchanting_table",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 561889,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:amethyst_block",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 561889,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:basalt",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 561889,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:bookshelf",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 561889,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:chiseled_stone_bricks",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 561889,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:gilded_blackstone",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 561889,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:magma_block",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 561889,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:pale_oak_log",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 561889,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:purpur_pillar",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 561889,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:soul_sand",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 561889,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:tinted_glass",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 24991,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_bars",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 24991,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:polished_blackstone_slab",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 24991,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:polished_blackstone_stairs",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 24991,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:cherry_log",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 24991,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 8,
+              "min": 8,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:black_cushion",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 16661,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:deepslate_brick_stairs",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 16661,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:deepslate_tile_wall",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 16661,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 8,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:honey_block",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 16661,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 8,
+              "min": 8,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:magenta_cushion",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 8330,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:deepslate_brick_slab",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 8330,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:chiseled_deepslate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 8330,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:crying_obsidian",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 8330,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:obsidian",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 8330,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:redstone_block",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 8330,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:reinforced_deepslate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 8330,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:slime_block",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 8330,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:sponge",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 8330,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 4,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:beacon",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 8330,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 4,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:conduit",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 8330,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 8,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:respawn_anchor",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 8330,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 8,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:sculk_catalyst",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 8330,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 8,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:wet_sponge",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 7960,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:scaffolding",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 7960,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 8,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:redstone_torch",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 7960,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 6,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:cobweb",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2653,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:armor_stand",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 2653,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 1,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Block | 方块",
+                  "color": "#9FCBFF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:totem_of_undying",
+        "type": "minecraft:item"
+      }
+    }
+  ]
+}

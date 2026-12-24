@@ -1,0 +1,270 @@
+{
+  "materials": {
+    "amethyst_shard": {
+      "stock": "pubb:tainted/amethyst_shard",
+      "variants": {
+        "tainted": "pubb:tainted/amethyst_shard"
+      }
+    },
+    "book": {
+      "stock": "pubb:tainted/book",
+      "variants": {
+        "tainted": "pubb:tainted/book"
+      }
+    },
+    "brick": {
+      "stock": "pubb:tainted/brick",
+      "variants": {
+        "tainted": "pubb:tainted/brick"
+      }
+    },
+    "charcoal": {
+      "stock": "pubb:tainted/charcoal",
+      "variants": {
+        "tainted": "pubb:tainted/charcoal"
+      }
+    },
+    "clay_ball": {
+      "stock": "pubb:tainted/clay_ball",
+      "variants": {
+        "tainted": "pubb:tainted/clay_ball"
+      }
+    },
+    "coal": {
+      "stock": "pubb:tainted/coal",
+      "variants": {
+        "tainted": "pubb:tainted/coal"
+      }
+    },
+    "feather": {
+      "stock": "pubb:tainted/feather",
+      "variants": {
+        "tainted": "pubb:tainted/feather"
+      }
+    },
+    "flint": {
+      "stock": "pubb:tainted/flint",
+      "variants": {
+        "tainted": "pubb:tainted/flint"
+      }
+    },
+    "gunpowder": {
+      "stock": "pubb:tainted/gunpowder",
+      "variants": {
+        "tainted": "pubb:tainted/gunpowder"
+      }
+    },
+    "leather": {
+      "stock": "pubb:tainted/leather",
+      "variants": {
+        "tainted": "pubb:tainted/leather"
+      }
+    },
+    "paper": {
+      "stock": "pubb:tainted/paper",
+      "variants": {
+        "tainted": "pubb:tainted/paper"
+      }
+    },
+    "quartz": {
+      "stock": "pubb:tainted/quartz",
+      "variants": {
+        "tainted": "pubb:tainted/quartz"
+      }
+    },
+    "redstone": {
+      "stock": "pubb:tainted/redstone",
+      "variants": {
+        "tainted": "pubb:tainted/redstone"
+      }
+    },
+    "slime_ball": {
+      "stock": "pubb:tainted/slime_ball",
+      "variants": {
+        "tainted": "pubb:tainted/slime_ball"
+      }
+    },
+    "stick": {
+      "stock": "pubb:tainted/stick",
+      "variants": {
+        "tainted": "pubb:tainted/stick"
+      }
+    },
+    "string": {
+      "stock": "pubb:tainted/string",
+      "variants": {
+        "tainted": "pubb:tainted/string"
+      }
+    }
+  },
+  "foods": {
+    "apple": {
+      "stock": null,
+      "variants": {
+        "hearty": "pubb:food/hearty_apple",
+        "odd": "pubb:food/odd_apple",
+        "quick": "pubb:food/quick_apple"
+      }
+    },
+    "baked_potato": {
+      "stock": null,
+      "variants": {
+        "hearty": "pubb:food/hearty_baked_potato",
+        "odd": "pubb:food/odd_baked_potato",
+        "quick": "pubb:food/quick_baked_potato"
+      }
+    },
+    "beetroot_soup": {
+      "stock": null,
+      "variants": {
+        "hearty": "pubb:food/hearty_beetroot_soup",
+        "odd": "pubb:food/odd_beetroot_soup",
+        "quick": "pubb:food/quick_beetroot_soup"
+      }
+    },
+    "bread": {
+      "stock": null,
+      "variants": {
+        "hearty": "pubb:food/hearty_bread",
+        "odd": "pubb:food/odd_bread",
+        "quick": "pubb:food/quick_bread"
+      }
+    },
+    "chorus_fruit": {
+      "stock": null,
+      "variants": {
+        "hearty": "pubb:food/hearty_chorus_fruit",
+        "odd": "pubb:food/odd_chorus_fruit",
+        "quick": "pubb:food/quick_chorus_fruit"
+      }
+    },
+    "cooked_beef": {
+      "stock": null,
+      "variants": {
+        "hearty": "pubb:food/hearty_cooked_beef",
+        "odd": "pubb:food/odd_cooked_beef",
+        "quick": "pubb:food/quick_cooked_beef"
+      }
+    },
+    "cooked_chicken": {
+      "stock": null,
+      "variants": {
+        "hearty": "pubb:food/hearty_cooked_chicken",
+        "odd": "pubb:food/odd_cooked_chicken",
+        "quick": "pubb:food/quick_cooked_chicken"
+      }
+    },
+    "cooked_cod": {
+      "stock": null,
+      "variants": {
+        "hearty": "pubb:food/hearty_cooked_cod",
+        "odd": "pubb:food/odd_cooked_cod",
+        "quick": "pubb:food/quick_cooked_cod"
+      }
+    },
+    "cooked_mutton": {
+      "stock": null,
+      "variants": {
+        "hearty": "pubb:food/hearty_cooked_mutton",
+        "odd": "pubb:food/odd_cooked_mutton",
+        "quick": "pubb:food/quick_cooked_mutton"
+      }
+    },
+    "cooked_porkchop": {
+      "stock": null,
+      "variants": {
+        "hearty": "pubb:food/hearty_cooked_porkchop",
+        "odd": "pubb:food/odd_cooked_porkchop",
+        "quick": "pubb:food/quick_cooked_porkchop"
+      }
+    },
+    "cooked_rabbit": {
+      "stock": null,
+      "variants": {
+        "hearty": "pubb:food/hearty_cooked_rabbit",
+        "odd": "pubb:food/odd_cooked_rabbit",
+        "quick": "pubb:food/quick_cooked_rabbit"
+      }
+    },
+    "cooked_salmon": {
+      "stock": null,
+      "variants": {
+        "hearty": "pubb:food/hearty_cooked_salmon",
+        "odd": "pubb:food/odd_cooked_salmon",
+        "quick": "pubb:food/quick_cooked_salmon"
+      }
+    },
+    "cookie": {
+      "stock": null,
+      "variants": {
+        "hearty": "pubb:food/hearty_cookie",
+        "odd": "pubb:food/odd_cookie",
+        "quick": "pubb:food/quick_cookie"
+      }
+    },
+    "dried_kelp": {
+      "stock": null,
+      "variants": {
+        "hearty": "pubb:food/hearty_dried_kelp",
+        "odd": "pubb:food/odd_dried_kelp",
+        "quick": "pubb:food/quick_dried_kelp"
+      }
+    },
+    "golden_apple": {
+      "stock": null,
+      "variants": {
+        "hearty": "pubb:food/hearty_golden_apple",
+        "odd": "pubb:food/odd_golden_apple",
+        "quick": "pubb:food/quick_golden_apple"
+      }
+    },
+    "golden_carrot": {
+      "stock": null,
+      "variants": {
+        "hearty": "pubb:food/hearty_golden_carrot",
+        "odd": "pubb:food/odd_golden_carrot",
+        "quick": "pubb:food/quick_golden_carrot"
+      }
+    },
+    "honey_bottle": {
+      "stock": null,
+      "variants": {
+        "hearty": "pubb:food/hearty_honey_bottle",
+        "odd": "pubb:food/odd_honey_bottle",
+        "quick": "pubb:food/quick_honey_bottle"
+      }
+    },
+    "mushroom_stew": {
+      "stock": null,
+      "variants": {
+        "hearty": "pubb:food/hearty_mushroom_stew",
+        "odd": "pubb:food/odd_mushroom_stew",
+        "quick": "pubb:food/quick_mushroom_stew"
+      }
+    },
+    "pumpkin_pie": {
+      "stock": null,
+      "variants": {
+        "hearty": "pubb:food/hearty_pumpkin_pie",
+        "odd": "pubb:food/odd_pumpkin_pie",
+        "quick": "pubb:food/quick_pumpkin_pie"
+      }
+    },
+    "rabbit_stew": {
+      "stock": null,
+      "variants": {
+        "hearty": "pubb:food/hearty_rabbit_stew",
+        "odd": "pubb:food/odd_rabbit_stew",
+        "quick": "pubb:food/quick_rabbit_stew"
+      }
+    },
+    "suspicious_stew": {
+      "stock": null,
+      "variants": {
+        "hearty": "pubb:food/hearty_suspicious_stew",
+        "odd": "pubb:food/odd_suspicious_stew",
+        "quick": "pubb:food/quick_suspicious_stew"
+      }
+    }
+  }
+}

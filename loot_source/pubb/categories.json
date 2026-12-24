@@ -1,0 +1,52 @@
+{
+  "weapon": {
+    "english": "Weapon",
+    "chinese": "武器",
+    "color": "#FF7A7A"
+  },
+  "armor": {
+    "english": "Armor",
+    "chinese": "盔甲",
+    "color": "#C6D8FF"
+  },
+  "tool": {
+    "english": "Tool",
+    "chinese": "工具",
+    "color": "#8BE3B0"
+  },
+  "tactic": {
+    "english": "Tactic",
+    "chinese": "战术物品",
+    "color": "#FFD166"
+  },
+  "material": {
+    "english": "Material",
+    "chinese": "原材料",
+    "color": "#D4D4D4"
+  },
+  "block": {
+    "english": "Block",
+    "chinese": "方块",
+    "color": "#9FCBFF"
+  },
+  "food": {
+    "english": "Food",
+    "chinese": "食物",
+    "color": "#FFB86B"
+  },
+  "ammo": {
+    "english": "Ammo",
+    "chinese": "弹药",
+    "color": "#E3C56B"
+  },
+  "potion": {
+    "english": "Potion",
+    "chinese": "药水",
+    "color": "#D8A2FF"
+  },
+  "artifact": {
+    "english": "Artifact",
+    "chinese": "神器",
+    "color": "#FF5555"
+  }
+}

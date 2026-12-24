@@ -1,0 +1,69 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 8,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/weapon",
+          "weight": 226519
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/tool",
+          "weight": 192308
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/tactic",
+          "weight": 192308
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/material",
+          "weight": 2586047
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/block",
+          "weight": 774597
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/food",
+          "weight": 728086
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/ammo",
+          "weight": 192308
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/potion",
+          "weight": 1109123
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/artifact",
+          "weight": 784930
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 1213774
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:gift/carepackage",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

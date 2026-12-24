@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/rare/weapon",
+          "weight": 90
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/weapon",
+          "weight": 9
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/weapon",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

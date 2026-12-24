@@ -1,0 +1,916 @@
+{
+  "tier": "epic",
+  "category": "material",
+  "offers": [
+    {
+      "weight": 16631742,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 8,
+              "min": 2,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "enchantments": {
+              "minecraft:unbreaking": 2
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Material | 原材料",
+                  "color": "#D4D4D4",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_ingot",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 12473806,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 6,
+              "min": 2,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "enchantments": {
+              "minecraft:unbreaking": 2
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Material | 原材料",
+                  "color": "#D4D4D4",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:gold_ingot",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 6533748,
+      "recipe": {
+        "id": "epic/material/feather/2_8_758222c4",
+        "family": "material",
+        "base": "feather",
+        "min": 2,
+        "max": 8
+      }
+    },
+    {
+      "weight": 6533748,
+      "recipe": {
+        "id": "epic/material/stick/4_12_aaaa8a1e",
+        "family": "material",
+        "base": "stick",
+        "min": 4,
+        "max": 12
+      }
+    },
+    {
+      "weight": 6533748,
+      "recipe": {
+        "id": "epic/material/string/2_8_c54bdd2c",
+        "family": "material",
+        "base": "string",
+        "min": 2,
+        "max": 8
+      }
+    },
+    {
+      "weight": 6236903,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 4,
+              "min": 1,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "enchantments": {
+              "minecraft:fortune": 2
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Material | 原材料",
+                  "color": "#D4D4D4",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 5226998,
+      "recipe": {
+        "id": "epic/material/flint/2_6_a7c55a5a",
+        "family": "material",
+        "base": "flint",
+        "min": 2,
+        "max": 6
+      }
+    },
+    {
+      "weight": 4157935,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 8,
+              "min": 2,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "enchantments": {
+              "minecraft:unbreaking": 2
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Material | 原材料",
+                  "color": "#D4D4D4",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:copper_ingot",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 3920249,
+      "recipe": {
+        "id": "epic/material/coal/2_8_bdc1915d",
+        "family": "material",
+        "base": "coal",
+        "min": 2,
+        "max": 8
+      }
+    },
+    {
+      "weight": 3920249,
+      "recipe": {
+        "id": "epic/material/leather/2_6_b959e689",
+        "family": "material",
+        "base": "leather",
+        "min": 2,
+        "max": 6
+      }
+    },
+    {
+      "weight": 3920249,
+      "recipe": {
+        "id": "epic/material/paper/2_8_6ccfc408",
+        "family": "material",
+        "base": "paper",
+        "min": 2,
+        "max": 8
+      }
+    },
+    {
+      "weight": 2613499,
+      "recipe": {
+        "id": "epic/material/charcoal/2_8_5a7d5c50",
+        "family": "material",
+        "base": "charcoal",
+        "min": 2,
+        "max": 8
+      }
+    },
+    {
+      "weight": 2613499,
+      "recipe": {
+        "id": "epic/material/clay_ball/2_8_58cfd2de",
+        "family": "material",
+        "base": "clay_ball",
+        "min": 2,
+        "max": 8
+      }
+    },
+    {
+      "weight": 1960124,
+      "recipe": {
+        "id": "epic/material/brick/2_6_860c134e",
+        "family": "material",
+        "base": "brick",
+        "min": 2,
+        "max": 6
+      }
+    },
+    {
+      "weight": 1960124,
+      "recipe": {
+        "id": "epic/material/gunpowder/2_6_8f1580c6",
+        "family": "material",
+        "base": "gunpowder",
+        "min": 2,
+        "max": 6
+      }
+    },
+    {
+      "weight": 1960124,
+      "recipe": {
+        "id": "epic/material/redstone/2_8_ecbdc92d",
+        "family": "material",
+        "base": "redstone",
+        "min": 2,
+        "max": 8
+      }
+    },
+    {
+      "weight": 1306750,
+      "recipe": {
+        "id": "epic/material/book/1_3_2ec6ac9b",
+        "family": "material",
+        "base": "book",
+        "min": 1,
+        "max": 3
+      }
+    },
+    {
+      "weight": 1306750,
+      "recipe": {
+        "id": "epic/material/quartz/1_4_6fa5c71d",
+        "family": "material",
+        "base": "quartz",
+        "min": 1,
+        "max": 4
+      }
+    },
+    {
+      "weight": 1306750,
+      "recipe": {
+        "id": "epic/material/slime_ball/1_4_755ca496",
+        "family": "material",
+        "base": "slime_ball",
+        "min": 1,
+        "max": 4
+      }
+    },
+    {
+      "weight": 875122,
+      "recipe": {
+        "id": "epic/material/feather/1_6_758222c4",
+        "family": "material",
+        "base": "feather",
+        "min": 1,
+        "max": 6
+      }
+    },
+    {
+      "weight": 875122,
+      "recipe": {
+        "id": "epic/material/stick/1_6_aaaa8a1e",
+        "family": "material",
+        "base": "stick",
+        "min": 1,
+        "max": 6
+      }
+    },
+    {
+      "weight": 875122,
+      "recipe": {
+        "id": "epic/material/string/1_6_c54bdd2c",
+        "family": "material",
+        "base": "string",
+        "min": 1,
+        "max": 6
+      }
+    },
+    {
+      "weight": 748111,
+      "recipe": {
+        "id": "epic/material/flint/1_6_a7c55a5a",
+        "family": "material",
+        "base": "flint",
+        "min": 1,
+        "max": 6
+      }
+    },
+    {
+      "weight": 653375,
+      "recipe": {
+        "id": "epic/material/amethyst_shard/1_3_fb3fca64",
+        "family": "material",
+        "base": "amethyst_shard",
+        "min": 1,
+        "max": 3
+      }
+    },
+    {
+      "weight": 653375,
+      "recipe": {
+        "id": "epic/material/book/1_3_433d09bc",
+        "family": "material",
+        "base": "book",
+        "min": 1,
+        "max": 3
+      }
+    },
+    {
+      "weight": 501067,
+      "recipe": {
+        "id": "epic/material/coal/1_6_bdc1915d",
+        "family": "material",
+        "base": "coal",
+        "min": 1,
+        "max": 6
+      }
+    },
+    {
+      "weight": 501067,
+      "recipe": {
+        "id": "epic/material/leather/1_6_b959e689",
+        "family": "material",
+        "base": "leather",
+        "min": 1,
+        "max": 6
+      }
+    },
+    {
+      "weight": 501067,
+      "recipe": {
+        "id": "epic/material/paper/1_6_6ccfc408",
+        "family": "material",
+        "base": "paper",
+        "min": 1,
+        "max": 6
+      }
+    },
+    {
+      "weight": 374056,
+      "recipe": {
+        "id": "epic/material/charcoal/1_6_5a7d5c50",
+        "family": "material",
+        "base": "charcoal",
+        "min": 1,
+        "max": 6
+      }
+    },
+    {
+      "weight": 374056,
+      "recipe": {
+        "id": "epic/material/clay_ball/1_6_58cfd2de",
+        "family": "material",
+        "base": "clay_ball",
+        "min": 1,
+        "max": 6
+      }
+    },
+    {
+      "weight": 372893,
+      "recipe": {
+        "id": "epic/material/brick/1_6_860c134e",
+        "family": "material",
+        "base": "brick",
+        "min": 1,
+        "max": 6
+      }
+    },
+    {
+      "weight": 249370,
+      "recipe": {
+        "id": "epic/material/amethyst_shard/1_6_fb3fca64",
+        "family": "material",
+        "base": "amethyst_shard",
+        "min": 1,
+        "max": 6
+      }
+    },
+    {
+      "weight": 249370,
+      "recipe": {
+        "id": "epic/material/gunpowder/1_6_8f1580c6",
+        "family": "material",
+        "base": "gunpowder",
+        "min": 1,
+        "max": 6
+      }
+    },
+    {
+      "weight": 249370,
+      "recipe": {
+        "id": "epic/material/redstone/1_6_ecbdc92d",
+        "family": "material",
+        "base": "redstone",
+        "min": 1,
+        "max": 6
+      }
+    },
+    {
+      "weight": 177685,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Material | 原材料",
+                  "color": "#D4D4D4",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:sculk",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 130277,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 12,
+              "min": 3,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "enchantments": {
+              "minecraft:unbreaking": 3
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Material | 原材料",
+                  "color": "#D4D4D4",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_ingot",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 125848,
+      "recipe": {
+        "id": "epic/material/book/1_6_433d09bc",
+        "family": "material",
+        "base": "book",
+        "min": 1,
+        "max": 6
+      }
+    },
+    {
+      "weight": 125848,
+      "recipe": {
+        "id": "epic/material/quartz/1_6_6fa5c71d",
+        "family": "material",
+        "base": "quartz",
+        "min": 1,
+        "max": 6
+      }
+    },
+    {
+      "weight": 125848,
+      "recipe": {
+        "id": "epic/material/slime_ball/1_6_755ca496",
+        "family": "material",
+        "base": "slime_ball",
+        "min": 1,
+        "max": 6
+      }
+    },
+    {
+      "weight": 72376,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 6,
+              "min": 2,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "enchantments": {
+              "minecraft:fortune": 3
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Material | 原材料",
+                  "color": "#D4D4D4",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 28951,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 8,
+              "min": 2,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "enchantments": {
+              "minecraft:unbreaking": 3
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Material | 原材料",
+                  "color": "#D4D4D4",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:gold_ingot",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 8685,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "consumable": {
+                "animation": "none",
+                "consume_seconds": 0.05,
+                "has_consume_particles": false,
+                "sound": "minecraft:entity.generic.eat"
+              },
+              "minecraft:custom_data": {
+                "rims_mushroom": "grow"
+              },
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#d8a35a",
+                "italic": false,
+                "text": "膨大菇 | Growth Mushroom"
+              },
+              "minecraft:lore": [
+                {
+                  "color": "#d8a35a",
+                  "italic": false,
+                  "text": "右键：对自己使用，放大 50%（30 秒）\n左键攻击玩家：对目标使用"
+                },
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Material | 原材料",
+                  "color": "#D4D4D4",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:max_stack_size": 1
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:brown_mushroom",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 8685,
+      "entry": {
+        "modifier": [
+          {
+            "components": {
+              "consumable": {
+                "animation": "none",
+                "consume_seconds": 0.05,
+                "has_consume_particles": false,
+                "sound": "minecraft:entity.generic.eat"
+              },
+              "minecraft:custom_data": {
+                "rims_mushroom": "shrink"
+              },
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:item_name": {
+                "bold": true,
+                "color": "#ff6b6b",
+                "italic": false,
+                "text": "缩小菇 | Shrinking Mushroom"
+              },
+              "minecraft:lore": [
+                {
+                  "color": "#ff6b6b",
+                  "italic": false,
+                  "text": "右键：对自己使用，缩小 50%（30 秒）\n左键攻击玩家：对目标使用"
+                },
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Material | 原材料",
+                  "color": "#D4D4D4",
+                  "bold": false,
+                  "italic": false
+                }
+              ],
+              "minecraft:max_stack_size": 1
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:red_mushroom",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 7675,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Material | 原材料",
+                  "color": "#D4D4D4",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:copper_chain",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 7675,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 16,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Material | 原材料",
+                  "color": "#D4D4D4",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_chain",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 5790,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 10,
+              "min": 2,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "enchantments": {
+              "minecraft:unbreaking": 3
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Material | 原材料",
+                  "color": "#D4D4D4",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:copper_ingot",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 5117,
+      "entry": {
+        "modifier": [
+          {
+            "count": {
+              "max": 16,
+              "min": 4,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_count"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "EPIC | 史诗",
+                  "color": "#C86BFF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Material | 原材料",
+                  "color": "#D4D4D4",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:ancient_debris",
+        "type": "minecraft:item"
+      }
+    }
+  ]
+}

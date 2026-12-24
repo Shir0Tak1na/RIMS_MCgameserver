@@ -1,0 +1,1000 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:apple",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "奇食·苹果 | Odd Apple",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后随机获得一种状态效果。",
+                    "color": "#b48cff",
+                    "italic": false
+                  },
+                  {
+                    "text": "Grants a random status effect.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "mystic"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:baked_potato",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "奇食·烤马铃薯 | Odd Baked Potato",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后随机获得一种状态效果。",
+                    "color": "#b48cff",
+                    "italic": false
+                  },
+                  {
+                    "text": "Grants a random status effect.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "mystic"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:beetroot_soup",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "奇食·甜菜汤 | Odd Beetroot Soup",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后随机获得一种状态效果。",
+                    "color": "#b48cff",
+                    "italic": false
+                  },
+                  {
+                    "text": "Grants a random status effect.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "mystic"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bread",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "奇食·面包 | Odd Bread",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后随机获得一种状态效果。",
+                    "color": "#b48cff",
+                    "italic": false
+                  },
+                  {
+                    "text": "Grants a random status effect.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "mystic"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:chorus_fruit",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "奇食·紫颂果 | Odd Chorus Fruit",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后随机获得一种状态效果。",
+                    "color": "#b48cff",
+                    "italic": false
+                  },
+                  {
+                    "text": "Grants a random status effect.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "mystic"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cooked_beef",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "奇食·熟牛肉 | Odd Cooked Beef",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后随机获得一种状态效果。",
+                    "color": "#b48cff",
+                    "italic": false
+                  },
+                  {
+                    "text": "Grants a random status effect.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "mystic"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cooked_chicken",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "奇食·熟鸡肉 | Odd Cooked Chicken",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后随机获得一种状态效果。",
+                    "color": "#b48cff",
+                    "italic": false
+                  },
+                  {
+                    "text": "Grants a random status effect.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "mystic"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cooked_cod",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "奇食·熟鳕鱼 | Odd Cooked Cod",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后随机获得一种状态效果。",
+                    "color": "#b48cff",
+                    "italic": false
+                  },
+                  {
+                    "text": "Grants a random status effect.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "mystic"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cooked_mutton",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "奇食·熟羊肉 | Odd Cooked Mutton",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后随机获得一种状态效果。",
+                    "color": "#b48cff",
+                    "italic": false
+                  },
+                  {
+                    "text": "Grants a random status effect.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "mystic"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cooked_porkchop",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "奇食·熟猪排 | Odd Cooked Porkchop",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后随机获得一种状态效果。",
+                    "color": "#b48cff",
+                    "italic": false
+                  },
+                  {
+                    "text": "Grants a random status effect.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "mystic"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cooked_rabbit",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "奇食·熟兔肉 | Odd Cooked Rabbit",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后随机获得一种状态效果。",
+                    "color": "#b48cff",
+                    "italic": false
+                  },
+                  {
+                    "text": "Grants a random status effect.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "mystic"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cooked_salmon",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "奇食·熟鲑鱼 | Odd Cooked Salmon",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后随机获得一种状态效果。",
+                    "color": "#b48cff",
+                    "italic": false
+                  },
+                  {
+                    "text": "Grants a random status effect.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "mystic"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cookie",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "奇食·曲奇 | Odd Cookie",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后随机获得一种状态效果。",
+                    "color": "#b48cff",
+                    "italic": false
+                  },
+                  {
+                    "text": "Grants a random status effect.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "mystic"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:dried_kelp",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "奇食·干海带 | Odd Dried Kelp",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后随机获得一种状态效果。",
+                    "color": "#b48cff",
+                    "italic": false
+                  },
+                  {
+                    "text": "Grants a random status effect.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "mystic"
+                },
+                "minecraft:enchantments": {
+                  "minecraft:fire_aspect": 1
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_apple",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "奇食·金苹果 | Odd Golden Apple",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后随机获得一种状态效果。",
+                    "color": "#b48cff",
+                    "italic": false
+                  },
+                  {
+                    "text": "Grants a random status effect.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "mystic"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_carrot",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "奇食·金胡萝卜 | Odd Golden Carrot",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后随机获得一种状态效果。",
+                    "color": "#b48cff",
+                    "italic": false
+                  },
+                  {
+                    "text": "Grants a random status effect.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "mystic"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:honey_bottle",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "奇食·蜂蜜瓶 | Odd Honey Bottle",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后随机获得一种状态效果。",
+                    "color": "#b48cff",
+                    "italic": false
+                  },
+                  {
+                    "text": "Grants a random status effect.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "mystic"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:mushroom_stew",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "奇食·蘑菇煲 | Odd Mushroom Stew",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后随机获得一种状态效果。",
+                    "color": "#b48cff",
+                    "italic": false
+                  },
+                  {
+                    "text": "Grants a random status effect.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "mystic"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:pumpkin_pie",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "奇食·南瓜派 | Odd Pumpkin Pie",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后随机获得一种状态效果。",
+                    "color": "#b48cff",
+                    "italic": false
+                  },
+                  {
+                    "text": "Grants a random status effect.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "mystic"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:rabbit_stew",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "奇食·兔肉煲 | Odd Rabbit Stew",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后随机获得一种状态效果。",
+                    "color": "#b48cff",
+                    "italic": false
+                  },
+                  {
+                    "text": "Grants a random status effect.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "mystic"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:suspicious_stew",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "奇食·迷之炖菜 | Odd Suspicious Stew",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后随机获得一种状态效果。",
+                    "color": "#b48cff",
+                    "italic": false
+                  },
+                  {
+                    "text": "Grants a random status effect.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "mystic"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 29,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/weapon",
+          "weight": 762863
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/armor",
+          "weight": 822015
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/tool",
+          "weight": 1334326
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/tactic",
+          "weight": 292102
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/material",
+          "weight": 5681196
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/block",
+          "weight": 1744815
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/food",
+          "weight": 2422866
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/ammo",
+          "weight": 502057
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/potion",
+          "weight": 2530748
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/artifact",
+          "weight": 196078
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 12710934
+        }
+      ]
+    }
+  ]
+}

@@ -53,7 +53,8 @@ rims:dim/evacuate 送回主世界（位置 + 个人重生点一起复位）
 
 - **当前版本是 0.9.1**（2026-12-23 定版；2026-12-24 用户确认当时全部测试通过，并补修外部 issue 的吸收伤害追溯）。`/reload` 后聊天栏显示 `ver0.9.1`；本版把 0.9.0 之后 2026-12-18、12-19、12-23 各批改动一并归档，详见 [变更记录](docs/CHANGELOG.md)。
 - 版本号是发布批次标记，由维护者结合整体验收决定；通过证据分为用户实机汇总、静态检查和隔离服务端冒烟，不能互相替代。
-- 当前 0.9.1 已是定版，变更记录不再保留单独的「未发布」小节；之后的新改动以 git 历史和顶部新版本为准。
+- 2026-12-24 晚 main 快进并入 Vellow 的 5 个上游修复，**版本串仍为 0.9.1、原 v0.9.1 tag 不移动**；这不代表上游 12-24 的后续修复已升版，详见 [变更记录](docs/CHANGELOG.md)。定版后的改动保存在 git 历史，是否再定版由维护者决定。
+- 当前 main 已包含未升版的 PUBB 战利品表重构，并已同步 live 数据包：内容与权重改由 `loot_source/pubb` 生成，新增独立的弹药类别、逐池逐抽升档、数量恢复、双行配色提示、逐件异色与空投赠礼；验证范围与容量边界见 [战利品表重构实现与验收](docs/PUBB战利品表重构_实现与验收.md)。
 
 首次进入会创建四个维度（`pubb:arena` / `bridge:arena` / `colorparty:arena` / `swon:arena`），地形统一为「基岩 −64 + 128 层水 = 水面 y64」。
 
@@ -110,27 +111,29 @@ rims:dim/evacuate 送回主世界（位置 + 个人重生点一起复位）
 | `/function pubb:give/ext_menu` | 7 种火箭筒、4 种陷阱、6 件背包干扰工具，各有独立获取 function |
 
 设计口径见 [PUBB 扩展物品设计案](docs/PUBB扩展物品_设计案.md)，最终落盘值和限制见 [实现与验收记录](docs/PUBB扩展物品_实现与验收.md)。
+PUBB 地面箱子／空投的战利品内容、权重、稀有度提示及兼容入口见 [PUBB 战利品表重构：实现与验收](docs/PUBB战利品表重构_实现与验收.md)。
 
 ## 目录结构
 
 ```
 data/
-  pubb/          大逃杀本体（958 个函数）
+  pubb/          大逃杀本体（1009 个函数；含 2026-12-24 并入的上游修复与后续重构）
     function/    game drop zone loot mapgen final bomb item tint infinite give tracker
                  mushroom ingot_sword artifact food wanted death damage trace killfeed stats
                  hud reset cfg help player dim plan ext projectile trap interference inventory
                  border lobby rank
     structure/   31 个地形结构（pubb:<name>）
-    loot_table/  243 张 · advancement/ 81 个 · tags/ 56 个
+    loot_table/  458 张（其中生成器自有 286 张；另有物品本体表） · advancement/ 81 个 · tags/ 56 个
   bridge/        战桥（91 个函数 + 5 段结构模板）
   colorparty/    色盲派对（56 个函数 + 32 个方块标签）
   swon/          天弃之子（554 个函数、7 个进度、6 个 predicate）
   trace/         通用伤害追溯（39 个函数）
   rims/          框架层：load / tick 分发、util 工具、plan 开场计划管理器、music 音乐播放、冻结 id
   probe/         只读探针：排障用，不出货、不改状态（11 个函数）
-  opencase/      旧结构兼容快照：163 张旧战利品表，不是 pubb 的实时镜像（见名称空间结构）
+  opencase/      3 张旧顶级 id 的转发入口；原 163 张旧快照已退役（见名称空间结构）
   minecraft/     只放必须占原版命名空间的东西：tags/function/{load,tick}.json
 docs/            设计、审计、回归、变更记录
+loot_source/pubb/ PUBB 战利品源数据（tiers、offers、异色、赠礼）；改源后用 tools/build_loot.py 生成
 _legacy/         已退役的资源归档（不进游戏包）
 pack.mcmeta       数据包元信息
 ```
@@ -162,6 +165,7 @@ pack.mcmeta       数据包元信息
 | [回归测试清单](docs/回归测试清单.md) | 开服前／改包后按表验证 |
 | [变更记录](docs/CHANGELOG.md) | 按版本记录改动 |
 | [外部 issue 复核](docs/外部issue复核_2026-12-24.md) | v0.8.0 两项 issue 的真伪、补修与验证边界 |
+| [PUBB 战利品表重构](docs/PUBB战利品表重构_实现与验收.md) | 源数据与生成器、逐池逐抽升档、双行提示与数量、十类别、异色与空投赠礼、兼容入口及容量警告 |
 | [文档索引](docs/README.md) | 全部文档入口 |
 | [tools/check_pack.py](tools/check_pack.py) | 改完跑一次：函数引用 / 宏规则 / JSON / 钩子表（`python tools/check_pack.py .`） |
 

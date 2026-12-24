@@ -1,0 +1,49 @@
+{
+  "id": "legendary",
+  "legacy_id": "rich",
+  "label": "legendary",
+  "rolls": 30,
+  "categories": [
+    {
+      "category": "weapon",
+      "weight": 741291
+    },
+    {
+      "category": "armor",
+      "weight": 761874
+    },
+    {
+      "category": "tool",
+      "weight": 1196712
+    },
+    {
+      "category": "tactic",
+      "weight": 352312
+    },
+    {
+      "category": "material",
+      "weight": 7006749
+    },
+    {
+      "category": "block",
+      "weight": 1473780
+    },
+    {
+      "category": "food",
+      "weight": 2281579
+    },
+    {
+      "category": "ammo",
+      "weight": 492366
+    },
+    {
+      "category": "potion",
+      "weight": 2566667
+    },
+    {
+      "category": "artifact",
+      "weight": 242615
+    }
+  ],
+  "empty_weight": 12884053
+}

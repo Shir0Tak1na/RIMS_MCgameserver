@@ -1,0 +1,1572 @@
+{
+  "tier": "legendary",
+  "category": "armor",
+  "offers": [
+    {
+      "weight": 90,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_boots",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 79,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_chestplate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 79,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_leggings",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 79,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_helmet",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 72,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_boots",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 65,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_leggings",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 60,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_boots",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 58,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_helmet",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 54,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_chestplate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 53,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_chestplate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 53,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_leggings",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 53,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_helmet",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 48,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_boots",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 43,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_leggings",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 38,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_helmet",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 36,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_chestplate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 30,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_boots",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 26,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_chestplate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 26,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_leggings",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 26,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:iron_helmet",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 24,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:boots",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_boots",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 22,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_leggings",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 19,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:helmet",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_helmet",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 18,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:armor",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:diamond_chestplate",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 18,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:shield",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shield",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:shield",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 12,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:shield",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shield",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shield",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:shield",
+        "type": "minecraft:item"
+      }
+    },
+    {
+      "weight": 6,
+      "entry": {
+        "modifier": [
+          {
+            "only_compatible": true,
+            "options": "#rims:shield",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shield",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shield",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "only_compatible": true,
+            "options": "#rims:shield",
+            "type": "minecraft:enchant_randomly"
+          },
+          {
+            "damage": {
+              "max": 0.95,
+              "min": 0.05,
+              "type": "minecraft:uniform"
+            },
+            "type": "minecraft:set_damage"
+          },
+          {
+            "add": true,
+            "enchantments": {
+              "minecraft:mending": 1
+            },
+            "type": "minecraft:set_enchantments"
+          },
+          {
+            "components": {
+              "minecraft:lore": [
+                {
+                  "text": "LEGENDARY | 传说",
+                  "color": "#FFAA00",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Armor | 盔甲",
+                  "color": "#C6D8FF",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            "type": "minecraft:set_components"
+          }
+        ],
+        "name": "minecraft:shield",
+        "type": "minecraft:item"
+      }
+    }
+  ]
+}

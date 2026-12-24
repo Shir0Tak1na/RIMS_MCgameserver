@@ -1,0 +1,15 @@
+{
+  "generated_dirs": [
+    "draw",
+    "offer",
+    "roll",
+    "tier",
+    "tint",
+    "gift"
+  ],
+  "legacy_ids": [
+    "poor",
+    "medium",
+    "rich"
+  ]
+}

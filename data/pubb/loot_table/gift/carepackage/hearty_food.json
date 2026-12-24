@@ -1,0 +1,1000 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:apple",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "丰食·苹果 | Hearty Apple",
+                  "color": "#ff8a5c",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后额外恢复饥饿值与饱和度。",
+                    "color": "#ff8a5c",
+                    "italic": false
+                  },
+                  {
+                    "text": "Restores additional hunger and saturation.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "hearty"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:baked_potato",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "丰食·烤马铃薯 | Hearty Baked Potato",
+                  "color": "#ff8a5c",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后额外恢复饥饿值与饱和度。",
+                    "color": "#ff8a5c",
+                    "italic": false
+                  },
+                  {
+                    "text": "Restores additional hunger and saturation.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "hearty"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:beetroot_soup",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "丰食·甜菜汤 | Hearty Beetroot Soup",
+                  "color": "#ff8a5c",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后额外恢复饥饿值与饱和度。",
+                    "color": "#ff8a5c",
+                    "italic": false
+                  },
+                  {
+                    "text": "Restores additional hunger and saturation.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "hearty"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bread",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "丰食·面包 | Hearty Bread",
+                  "color": "#ff8a5c",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后额外恢复饥饿值与饱和度。",
+                    "color": "#ff8a5c",
+                    "italic": false
+                  },
+                  {
+                    "text": "Restores additional hunger and saturation.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "hearty"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:chorus_fruit",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "丰食·紫颂果 | Hearty Chorus Fruit",
+                  "color": "#ff8a5c",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后额外恢复饥饿值与饱和度。",
+                    "color": "#ff8a5c",
+                    "italic": false
+                  },
+                  {
+                    "text": "Restores additional hunger and saturation.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "hearty"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cooked_beef",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "丰食·熟牛肉 | Hearty Cooked Beef",
+                  "color": "#ff8a5c",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后额外恢复饥饿值与饱和度。",
+                    "color": "#ff8a5c",
+                    "italic": false
+                  },
+                  {
+                    "text": "Restores additional hunger and saturation.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "hearty"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cooked_chicken",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "丰食·熟鸡肉 | Hearty Cooked Chicken",
+                  "color": "#ff8a5c",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后额外恢复饥饿值与饱和度。",
+                    "color": "#ff8a5c",
+                    "italic": false
+                  },
+                  {
+                    "text": "Restores additional hunger and saturation.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "hearty"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cooked_cod",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "丰食·熟鳕鱼 | Hearty Cooked Cod",
+                  "color": "#ff8a5c",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后额外恢复饥饿值与饱和度。",
+                    "color": "#ff8a5c",
+                    "italic": false
+                  },
+                  {
+                    "text": "Restores additional hunger and saturation.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "hearty"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cooked_mutton",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "丰食·熟羊肉 | Hearty Cooked Mutton",
+                  "color": "#ff8a5c",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后额外恢复饥饿值与饱和度。",
+                    "color": "#ff8a5c",
+                    "italic": false
+                  },
+                  {
+                    "text": "Restores additional hunger and saturation.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "hearty"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cooked_porkchop",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "丰食·熟猪排 | Hearty Cooked Porkchop",
+                  "color": "#ff8a5c",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后额外恢复饥饿值与饱和度。",
+                    "color": "#ff8a5c",
+                    "italic": false
+                  },
+                  {
+                    "text": "Restores additional hunger and saturation.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "hearty"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cooked_rabbit",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "丰食·熟兔肉 | Hearty Cooked Rabbit",
+                  "color": "#ff8a5c",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后额外恢复饥饿值与饱和度。",
+                    "color": "#ff8a5c",
+                    "italic": false
+                  },
+                  {
+                    "text": "Restores additional hunger and saturation.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "hearty"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cooked_salmon",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "丰食·熟鲑鱼 | Hearty Cooked Salmon",
+                  "color": "#ff8a5c",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后额外恢复饥饿值与饱和度。",
+                    "color": "#ff8a5c",
+                    "italic": false
+                  },
+                  {
+                    "text": "Restores additional hunger and saturation.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "hearty"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cookie",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "丰食·曲奇 | Hearty Cookie",
+                  "color": "#ff8a5c",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后额外恢复饥饿值与饱和度。",
+                    "color": "#ff8a5c",
+                    "italic": false
+                  },
+                  {
+                    "text": "Restores additional hunger and saturation.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "hearty"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:dried_kelp",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "丰食·干海带 | Hearty Dried Kelp",
+                  "color": "#ff8a5c",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后额外恢复饥饿值与饱和度。",
+                    "color": "#ff8a5c",
+                    "italic": false
+                  },
+                  {
+                    "text": "Restores additional hunger and saturation.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "hearty"
+                },
+                "minecraft:enchantments": {
+                  "minecraft:fire_aspect": 1
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_apple",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "丰食·金苹果 | Hearty Golden Apple",
+                  "color": "#ff8a5c",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后额外恢复饥饿值与饱和度。",
+                    "color": "#ff8a5c",
+                    "italic": false
+                  },
+                  {
+                    "text": "Restores additional hunger and saturation.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "hearty"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_carrot",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "丰食·金胡萝卜 | Hearty Golden Carrot",
+                  "color": "#ff8a5c",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后额外恢复饥饿值与饱和度。",
+                    "color": "#ff8a5c",
+                    "italic": false
+                  },
+                  {
+                    "text": "Restores additional hunger and saturation.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "hearty"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:honey_bottle",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "丰食·蜂蜜瓶 | Hearty Honey Bottle",
+                  "color": "#ff8a5c",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后额外恢复饥饿值与饱和度。",
+                    "color": "#ff8a5c",
+                    "italic": false
+                  },
+                  {
+                    "text": "Restores additional hunger and saturation.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "hearty"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:mushroom_stew",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "丰食·蘑菇煲 | Hearty Mushroom Stew",
+                  "color": "#ff8a5c",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后额外恢复饥饿值与饱和度。",
+                    "color": "#ff8a5c",
+                    "italic": false
+                  },
+                  {
+                    "text": "Restores additional hunger and saturation.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "hearty"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:pumpkin_pie",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "丰食·南瓜派 | Hearty Pumpkin Pie",
+                  "color": "#ff8a5c",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后额外恢复饥饿值与饱和度。",
+                    "color": "#ff8a5c",
+                    "italic": false
+                  },
+                  {
+                    "text": "Restores additional hunger and saturation.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "hearty"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:rabbit_stew",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "丰食·兔肉煲 | Hearty Rabbit Stew",
+                  "color": "#ff8a5c",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后额外恢复饥饿值与饱和度。",
+                    "color": "#ff8a5c",
+                    "italic": false
+                  },
+                  {
+                    "text": "Restores additional hunger and saturation.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "hearty"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:suspicious_stew",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "丰食·迷之炖菜 | Hearty Suspicious Stew",
+                  "color": "#ff8a5c",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用后额外恢复饥饿值与饱和度。",
+                    "color": "#ff8a5c",
+                    "italic": false
+                  },
+                  {
+                    "text": "Restores additional hunger and saturation.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "hearty"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

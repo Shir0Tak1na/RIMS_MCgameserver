@@ -1,0 +1,45 @@
+{
+  "id": "carepackage",
+  "legacy_id": "care_package",
+  "label": "carepackage",
+  "rolls": 8,
+  "categories": [
+    {
+      "category": "weapon",
+      "weight": 226519
+    },
+    {
+      "category": "tool",
+      "weight": 192308
+    },
+    {
+      "category": "tactic",
+      "weight": 192308
+    },
+    {
+      "category": "material",
+      "weight": 2586047
+    },
+    {
+      "category": "block",
+      "weight": 774597
+    },
+    {
+      "category": "food",
+      "weight": 728086
+    },
+    {
+      "category": "ammo",
+      "weight": 192308
+    },
+    {
+      "category": "potion",
+      "weight": 1109123
+    },
+    {
+      "category": "artifact",
+      "weight": 784930
+    }
+  ],
+  "empty_weight": 1213774
+}
