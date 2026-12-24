@@ -15,6 +15,10 @@
 
 四个玩法都跑过完整一局验收（见 [接受记录](docs/维度设计_2026-12-14.md) 与 [变更记录](docs/CHANGELOG.md) 0.9.0）。
 
+### FBO · Force Back Others（`feature/fbo` 开发分支）
+
+新增的 8 人击退小游戏，使用独立的 `fbo` 命名空间与 `fbo:arena` 维度：`to_death` 最后存活者获胜，`to_top` 限时击落得分，`random` 发车时随机二选一。聊天栏可点击报名；管理员用 `/function fbo:start` 选择模式并开启 60 秒报名，也可用 `/function fbo:status`、`/function fbo:stop` 查看或中止。地图支持固定模板注册与 `mapgen` 加权随机模块，详见 [FBO 使用说明](docs/FBO_使用说明.md)、[地图接口](docs/FBO_地图接口.md) 和 [FBO_mapgen](docs/FBO_mapgen.md)。该玩法尚未并入 `v0.9.1` 发布版。
+
 ### 开场计划管理器（四个玩法共用）
 
 四个玩法（含天弃之子 `swon`）的开场现在走同一条流水线 `rims:plan`：**受理 → 备场 → 倒计时 → 入场**。
@@ -149,6 +153,10 @@ pack.mcmeta       数据包元信息
 | [维度设计](docs/维度设计_2026-12-14.md) | 各维度的地形/边界/入场时机、战桥五段基线、验收记录 |
 | [开场计划管理器](docs/开场计划管理器.md) | 四个玩法共用的开场流水线：钩子、分数、互斥、加新玩法 |
 | [音乐播放](docs/音乐播放.md) | 大厅 / 开场 / 缩圈 / 终局 / 死斗的音乐 cue 与停止策略 |
+| [FBO 使用说明](docs/FBO_使用说明.md) | Force Back Others：装备、两种模式、报名发车、管理员调试与实机验收清单 |
+| [FBO 地图接口](docs/FBO_地图接口.md) | 新增固定地图的钩子、模板、注册与验收 |
+| [FBO_mapgen](docs/FBO_mapgen.md) | 随机地图模块注册、权重抽取与扩展方式 |
+| [FBO 实现说明](docs/FBO_Force_Back_Others.md) | FBO 内部函数索引、状态与开发记录 |
 | [游戏流程与状态机](docs/游戏流程与状态机.md) | 一局的完整链路、状态表、守卫 |
 | [伤害追溯](docs/伤害追溯.md) | 掉血结算：双方加成拆解、双向伤害、推演公式与已知边界 |
 | [回归测试清单](docs/回归测试清单.md) | 开服前／改包后按表验证 |

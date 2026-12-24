@@ -1,0 +1,57 @@
+# 对局开始。只操作 FBO 自己的计分板、标签、玩家和 fbo:arena。
+execute if score #state fbo_state matches 1 run tellraw @a {"text":"[FBO] 已有一局在进行中。","color":"red"}
+execute if score #state fbo_state matches 1 run return 0
+# 报名阶段只能由 lobby/signup_finish 在倒计时归零后发车，避免绕过 60 秒报名。
+execute if score #state fbo_state matches 2 run tellraw @a {"text":"[FBO] 报名进行中，请等待倒计时结束或先取消报名。","color":"red"}
+execute if score #state fbo_state matches 2 run return 0
+execute store result score #pending fbo_tmp run execute if entity @a[tag=fbo_pending]
+execute if score #pending fbo_tmp < min_players fbo_cfg run tellraw @a [{"text":"[FBO] 人数不足：至少需要 ","color":"red"},{"score":{"name":"min_players","objective":"fbo_cfg"},"color":"yellow"},{"text":" 名候场玩家，当前 ","color":"red"},{"score":{"name":"#pending","objective":"fbo_tmp"},"color":"yellow"},{"text":" 人。","color":"red"}]
+execute if score #pending fbo_tmp < min_players fbo_cfg run return 0
+execute if score #pending fbo_tmp > max_players fbo_cfg run tellraw @a {"text":"[FBO] 候场人数超过 max_players 上限。","color":"red"}
+execute if score #pending fbo_tmp > max_players fbo_cfg run return 0
+
+# 地图接口：把 map 配置解析成已注册的地图，并让地图 meta 设置淘汰线等参数。
+function fbo:map/resolve
+# 擂台只在 fbo:arena 内重建，与主世界和其他玩法完全隔离。
+# 新维度没有常驻区块，必须先 forceload，否则 fill / tp 找不到落点。
+execute in fbo:arena run function fbo:arena/reserve_chunks
+# 整区清空，避免上一张地图或临时羊毛残留到新地图。
+execute in fbo:arena run function fbo:arena/wipe
+# 地图接口：只有当前选中的地图会执行 build。
+execute in fbo:arena run function #fbo:map/build
+# 清掉建图可能产生的掉落物/箭，再进入统一发装流程。
+execute in fbo:arena run function fbo:arena/clear_drops
+
+scoreboard players set #slot fbo_tmp 0
+scoreboard players set #elapsed fbo_tmp 0
+scoreboard players set #kit_timer fbo_tmp 0
+scoreboard players set #arrow_timer fbo_tmp 0
+scoreboard players set #pearl_timer fbo_tmp 0
+scoreboard players set #alive fbo_tmp 0
+scoreboard players operation #mode fbo_tmp = mode fbo_cfg
+# mode=2（random）在本局发车时随机抽取 to_death(0) 或 to_top(1)；后续只读取已确定的 #mode。
+execute if score #mode fbo_tmp matches 2 store result score #mode fbo_tmp run random value 0..1
+tag @a[tag=fbo_pending] add fbo_participant
+tag @a[tag=fbo_pending] remove fbo_pending
+tag @a[tag=fbo_participant] add fbo_alive
+execute as @a[tag=fbo_participant,sort=random] run function fbo:lobby/assign_slot
+execute as @a[tag=fbo_participant] run function fbo:player/prepare
+function fbo:lobby/enter
+execute as @a[tag=fbo_alive] run function fbo:player/equip
+execute as @a[tag=fbo_participant] run function fbo:mode/prepare_player
+
+execute store result score #alive fbo_tmp run execute if entity @a[tag=fbo_alive]
+scoreboard players set #state fbo_state 1
+execute if score #mode fbo_tmp matches 1 run function fbo:mode/start_top
+schedule function fbo:game/tick 1t
+execute if score #mode fbo_tmp matches 0 run tellraw @a [{"text":"[FBO] ","color":"aqua","bold":true},{"text":"模式：","color":"gray"},{"text":"to_death","color":"gold","bold":true},{"text":" — 最后存活者获胜。","color":"green"}]
+execute if score #mode fbo_tmp matches 1 run tellraw @a [{"text":"[FBO] ","color":"aqua","bold":true},{"text":"模式：","color":"gray"},{"text":"to_top","color":"gold","bold":true},{"text":" — 限时 ","color":"green"},{"score":{"name":"top_duration","objective":"fbo_cfg"},"color":"yellow"},{"text":" 秒，最高分获胜；把对手打下虚空者得 1 分。","color":"green"}]
+tellraw @a [{"text":"[FBO] ","color":"aqua","bold":true},{"text":"Force Back Others 开始！存活 ","color":"green"},{"score":{"name":"#alive","objective":"fbo_tmp"},"color":"yellow"},{"text":" 人。","color":"green"}]
+execute if score #mode fbo_tmp matches 0 run tellraw @a [{"text":"用击退木棍和冲击弓把其他人送下擂台；羊毛可搭桥挡箭，但放置约 5 秒后消失，效率 V 剪刀可提前拆羊毛，天上会掉落箭和末影珍珠，每分钟补齐缺失的装备。掉到擂台下方淘汰线以下即出局（默认地图为 y=56）。","color":"gray"}]
+execute if score #mode fbo_tmp matches 1 run tellraw @a [{"text":"用击退木棍和冲击弓把其他人送下擂台；掉到淘汰线以下会立即满状态复活（默认地图为 y=56）。把对手打下虚空的人 +1 分，时间到时分最高者获胜；羊毛可搭桥挡箭但约 5 秒后消失，可用剪刀提前拆；天上会掉落箭和末影珍珠。","color":"gray"}]
+execute if score #debug fbo_tmp matches 1 if score #mode fbo_tmp matches 0 run tellraw @a [{"text":"[FBO 调试] ","color":"light_purple","bold":true},{"text":"to_death：固定 10 秒后判定调用者获胜。","color":"yellow"}]
+execute if score #debug fbo_tmp matches 1 if score #mode fbo_tmp matches 1 run tellraw @a [{"text":"[FBO 调试] ","color":"light_purple","bold":true},{"text":"to_top：固定 20 秒，调用者已自动获得 1 分；本调试局只有调用者可以得分。","color":"yellow"}]
+execute as @a[tag=fbo_participant] run title @s title {"text":"Force Back Others","color":"aqua","bold":true}
+execute if score #mode fbo_tmp matches 0 as @a[tag=fbo_participant] run title @s subtitle {"text":"把对手击落擂台！","color":"yellow"}
+execute if score #mode fbo_tmp matches 1 as @a[tag=fbo_participant] run title @s subtitle {"text":"限时积分 · 击落对手得 1 分！","color":"yellow"}
+function fbo:event/on_start

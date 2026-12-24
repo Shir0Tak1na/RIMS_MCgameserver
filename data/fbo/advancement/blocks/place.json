@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "place": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "type": "minecraft:match_tool",
+              "predicate": {
+                "items": "minecraft:white_wool",
+                "predicates": {
+                  "minecraft:custom_data": {
+                    "fbo_kit": "wool"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "fbo:blocks/on_place"
+  }
+}

@@ -1,0 +1,11 @@
+# 以管理员 fbo:start/*（random、to_death、to_top）调用：进入报名阶段并广播。每 20 tick 由 signup_tick 递减 1 秒，60 次后检查并发车。
+scoreboard players set #state fbo_state 2
+scoreboard players set #signup fbo_tmp 60
+schedule clear fbo:lobby/signup_tick
+schedule function fbo:lobby/signup_tick 20t
+execute store result score #pending fbo_tmp run execute if entity @a[tag=fbo_pending]
+tellraw @a [{"text":"[FBO] ","color":"aqua","bold":true},{"text":"报名开始！","color":"green","bold":true},{"text":" 60 秒内点击 ","color":"gray"},{"text":"[点击报名]","color":"green","bold":true,"click_event":{"action":"run_command","command":"/function fbo:join"},"hover_event":{"action":"show_text","value":"点击立即加入本局报名"}},{"text":" 加入，或点击 ","color":"gray"},{"text":"[退出报名]","color":"red","bold":true,"click_event":{"action":"run_command","command":"/function fbo:leave"},"hover_event":{"action":"show_text","value":"点击退出报名或候场"}},{"text":" 退出。当前已报名 ","color":"gray"},{"score":{"name":"#pending","objective":"fbo_tmp"},"color":"yellow"},{"text":" 人。","color":"gray"}]
+execute if score mode fbo_cfg matches 0 run tellraw @a [{"text":"[FBO] ","color":"aqua","bold":true},{"text":"时间到后至少 ","color":"gray"},{"score":{"name":"min_players","objective":"fbo_cfg"},"color":"yellow"},{"text":" 人即自动发车；本局模式：","color":"gray"},{"text":"to_death","color":"gold","bold":true},{"text":" — 最后存活者获胜。","color":"gray"}]
+execute if score mode fbo_cfg matches 1 run tellraw @a [{"text":"[FBO] ","color":"aqua","bold":true},{"text":"时间到后至少 ","color":"gray"},{"score":{"name":"min_players","objective":"fbo_cfg"},"color":"yellow"},{"text":" 人即自动发车；本局模式：","color":"gray"},{"text":"to_top","color":"gold","bold":true},{"text":" — 限时 ","color":"gray"},{"score":{"name":"top_duration","objective":"fbo_cfg"},"color":"yellow"},{"text":" 秒，最高分获胜。","color":"gray"}]
+execute if score mode fbo_cfg matches 2 run tellraw @a [{"text":"[FBO] ","color":"aqua","bold":true},{"text":"时间到后至少 ","color":"gray"},{"score":{"name":"min_players","objective":"fbo_cfg"},"color":"yellow"},{"text":" 人即自动发车；本局模式：","color":"gray"},{"text":"random","color":"light_purple","bold":true},{"text":" — 发车时随机抽取 to_death 或 to_top。","color":"gray"}]
+tellraw @a [{"text":"[FBO] ","color":"aqua","bold":true},{"text":"管理员可用 ","color":"gray"},{"text":"/function fbo:stop","color":"yellow"},{"text":" 取消报名。","color":"gray"}]
