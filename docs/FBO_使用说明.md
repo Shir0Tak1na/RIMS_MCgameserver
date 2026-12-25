@@ -249,7 +249,7 @@ scoreboard players set top_score_window fbo_cfg 200
 - 伤害触发成就：[data/fbo/advancement/mode/hurt.json](../data/fbo/advancement/mode/hurt.json)
 - 公共终局清理：[data/fbo/function/game/cleanup.mcfunction](../data/fbo/function/game/cleanup.mcfunction)
 
-FBO 早期改动曾限定在新增的 `data/fbo/**` 与 `docs/FBO_*.md`；2026-12-25 合并最新 `dac6339` 后还包含上游对 `rims:plan`、`probe:anomaly` 等接入改动，当前尚未提交、未推送。
+FBO 早期改动曾限定在新增的 `data/fbo/**` 与 `docs/FBO_*.md`；2026-12-25 合并最新 `dac6339` 后还包含上游对 `rims:plan`、`probe:anomaly` 等接入改动，这批改动已随 `feature/fbo` 上传 GitHub。
 
 ## 8. 本轮变更速记（2026-12-24：点击报名 + start 三模式）
 

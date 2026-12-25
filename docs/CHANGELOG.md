@@ -2,9 +2,11 @@
 
 > 记录约定：每次上传 GitHub 的变更在顶部登记；上传时间取实际推送时刻，精确到秒，时区为 UTC+08:00。
 
-## 未上传（工作区）— 天坑修复并与 main `7f84df5` 对齐（2026-12-25）
+## 2026-12-25 20:44:23（UTC+08:00）— 预置Pit，FBO实机
 
-**状态：已提交本地天坑功能与审查修复，并合并 `origin/main` 最新提交 `7f84df5`；尚未推送。**
+**上传时间：2026-12-25 20:44:23（UTC+08:00）**
+
+**状态：已推送至 `origin/feature/fbo`。**
 
 - **已合入的上游改动**：以 `dac6339` 为准。FBO 报名、备场清场和 ministerstart 通过 `fbo:plan/*` 接入 `rims:plan`；清场改为 `arena/wipe_start|wipe_step|wipe_step_one|wipe_cancel` 每 tick 推进 28 层；建图要求 `#build_ok=1`；新增 `fbo:on_reload` 和侧栏所有权辅助函数。具体实现与接口见最新 FBO 文档。
 - **保留的本地修复**：`rims:plan/open` 先做互斥检查再写入计划槽；`fbo:stop` 先取消自己的在途计划，对局中不再无条件按 `plan_game` 释放槽位；`probe:anomaly` 补齐 FBO 检查并对齐 SWON 范围 1..6；音乐与 SWON 收尾修复仍保留。FBO 旧报名函数仅保留为兼容入口，不再驱动最新 `rims:plan` 流程。
