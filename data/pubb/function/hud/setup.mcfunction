@@ -38,4 +38,3 @@ team join hud_phase 阶段
 team join hud_time 剩余
 team join hud_alive 存活
 team join hud_border 边界
-

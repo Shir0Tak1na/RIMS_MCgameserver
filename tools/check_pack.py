@@ -37,7 +37,7 @@ def load_functions(data_root: Path):
 
 
 def load_function_tags(data_root: Path):
-    """加载 fbo:map/meta 这类函数标签 id（路径 tags/function 下的 JSON，不含 #）。"""
+    """加载 <namespace>:<path> 形式的函数标签 id（路径 tags/function 下的 JSON，不含 #）。"""
     tags = set()
     for p in data_root.glob("*/tags/function/**/*.json"):
         rel = p.relative_to(data_root)
