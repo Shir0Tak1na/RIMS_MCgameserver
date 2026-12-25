@@ -1,0 +1,430 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/weapon_armor_tool",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/weapon_armor_tactic",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/weapon_armor_material",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/weapon_armor_block",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/weapon_armor_food",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/weapon_armor_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/weapon_armor_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/weapon_tool_tactic",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/weapon_tool_material",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/weapon_tool_block",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/weapon_tool_food",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/weapon_tool_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/weapon_tool_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/weapon_tactic_material",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/weapon_tactic_block",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/weapon_tactic_food",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/weapon_tactic_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/weapon_tactic_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/weapon_material_block",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/weapon_material_food",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/weapon_material_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/weapon_material_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/weapon_block_food",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/weapon_block_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/weapon_block_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/weapon_food_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/weapon_food_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/weapon_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/armor_tool_tactic",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/armor_tool_material",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/armor_tool_block",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/armor_tool_food",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/armor_tool_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/armor_tool_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/armor_tactic_material",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/armor_tactic_block",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/armor_tactic_food",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/armor_tactic_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/armor_tactic_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/armor_material_block",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/armor_material_food",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/armor_material_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/armor_material_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/armor_block_food",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/armor_block_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/armor_block_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/armor_food_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/armor_food_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/armor_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/tool_tactic_material",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/tool_tactic_block",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/tool_tactic_food",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/tool_tactic_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/tool_tactic_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/tool_material_block",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/tool_material_food",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/tool_material_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/tool_material_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/tool_block_food",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/tool_block_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/tool_block_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/tool_food_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/tool_food_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/tool_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/tactic_material_block",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/tactic_material_food",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/tactic_material_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/tactic_material_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/tactic_block_food",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/tactic_block_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/tactic_block_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/tactic_food_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/tactic_food_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/tactic_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/material_block_food",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/material_block_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/material_block_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/material_food_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/material_food_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/material_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/block_food_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/block_food_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/block_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/triples/food_ammo_potion",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

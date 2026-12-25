@@ -7,56 +7,47 @@
         {
           "type": "minecraft:loot_table",
           "value": "pubb:offer/rare/weapon",
-          "weight": 435167
+          "weight": 9
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:offer/rare/armor",
-          "weight": 576623
+          "weight": 10
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:offer/rare/tool",
-          "weight": 1337774
+          "weight": 16
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:offer/rare/tactic",
-          "weight": 190727
+          "weight": 11
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:offer/rare/material",
-          "weight": 4783479
+          "weight": 7
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:offer/rare/block",
-          "weight": 1051298
+          "weight": 12
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:offer/rare/food",
-          "weight": 2609483
+          "weight": 15
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:offer/rare/ammo",
-          "weight": 360037
+          "weight": 12
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:offer/rare/potion",
-          "weight": 1014474
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:offer/rare/artifact",
-          "weight": 132034
-        },
-        {
-          "type": "minecraft:empty",
-          "weight": 12508902
+          "weight": 8
         }
       ]
     }

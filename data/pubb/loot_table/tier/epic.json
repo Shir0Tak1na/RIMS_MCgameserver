@@ -7,56 +7,47 @@
         {
           "type": "minecraft:loot_table",
           "value": "pubb:offer/epic/weapon",
-          "weight": 762863
+          "weight": 6
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:offer/epic/armor",
-          "weight": 822015
+          "weight": 13
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:offer/epic/tool",
-          "weight": 1334326
+          "weight": 13
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:offer/epic/tactic",
-          "weight": 292102
+          "weight": 16
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:offer/epic/material",
-          "weight": 5681196
+          "weight": 10
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:offer/epic/block",
-          "weight": 1744815
+          "weight": 10
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:offer/epic/food",
-          "weight": 2422866
+          "weight": 9
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:offer/epic/ammo",
-          "weight": 502057
+          "weight": 7
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:offer/epic/potion",
-          "weight": 2530748
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:offer/epic/artifact",
-          "weight": 196078
-        },
-        {
-          "type": "minecraft:empty",
-          "weight": 12710934
+          "weight": 16
         }
       ]
     }

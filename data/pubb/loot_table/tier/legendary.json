@@ -7,56 +7,47 @@
         {
           "type": "minecraft:loot_table",
           "value": "pubb:offer/legendary/weapon",
-          "weight": 741291
+          "weight": 6
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:offer/legendary/armor",
-          "weight": 761874
+          "weight": 11
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:offer/legendary/tool",
-          "weight": 1196712
+          "weight": 9
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:offer/legendary/tactic",
-          "weight": 352312
+          "weight": 16
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:offer/legendary/material",
-          "weight": 7006749
+          "weight": 20
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:offer/legendary/block",
-          "weight": 1473780
+          "weight": 16
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:offer/legendary/food",
-          "weight": 2281579
+          "weight": 10
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:offer/legendary/ammo",
-          "weight": 492366
+          "weight": 5
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:offer/legendary/potion",
-          "weight": 2566667
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:offer/legendary/artifact",
-          "weight": 242615
-        },
-        {
-          "type": "minecraft:empty",
-          "weight": 12884053
+          "weight": 7
         }
       ]
     }

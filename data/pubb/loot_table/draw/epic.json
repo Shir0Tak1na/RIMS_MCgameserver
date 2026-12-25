@@ -7,56 +7,916 @@
         {
           "type": "minecraft:loot_table",
           "value": "pubb:roll/epic/weapon",
-          "weight": 762863
+          "weight": 6
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:roll/epic/armor",
-          "weight": 822015
+          "weight": 13
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:roll/epic/tool",
-          "weight": 1334326
+          "weight": 13
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:roll/epic/tactic",
-          "weight": 292102
+          "weight": 16
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:roll/epic/material",
-          "weight": 5681196
+          "weight": 10
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:roll/epic/block",
-          "weight": 1744815
+          "weight": 10
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:roll/epic/food",
-          "weight": 2422866
+          "weight": 9
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:roll/epic/ammo",
-          "weight": 502057
+          "weight": 7
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:roll/epic/potion",
-          "weight": 2530748
+          "weight": 16
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:wooden_sword",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "铜锭刀 | Copperedge",
+                  "bold": true,
+                  "italic": false,
+                  "color": "#c77d4a"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "零钱磨成刃。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#c77d4a"
+                  },
+                  {
+                    "text": "Spare change, sharpened.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#c77d4a"
+                  },
+                  {
+                    "text": "每携带 1 个铜锭，攻击伤害 +0.1；最终攻击力上限为 20。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#c77d4a"
+                  },
+                  {
+                    "text": "Each copper ingot carried grants +0.1 attack damage;",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#c77d4a"
+                  },
+                  {
+                    "text": "final attack damage is capped at 20.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#c77d4a"
+                  },
+                  {
+                    "text": "无法破坏。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#c77d4a"
+                  },
+                  {
+                    "text": "Unbreakable.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#c77d4a"
+                  },
+                  {
+                    "text": "LEGACY | 遗物",
+                    "color": "#00E5C7",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:unbreakable": {},
+                "minecraft:custom_data": {
+                  "rims_ingot_sword": "copper"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:unbreaking": 1
+              }
+            }
+          ],
+          "weight": 1
         },
         {
-          "type": "minecraft:loot_table",
-          "value": "pubb:roll/epic/artifact",
-          "weight": 196078
+          "type": "minecraft:item",
+          "name": "minecraft:wooden_sword",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "铁锭刀 | Ironedge",
+                  "bold": true,
+                  "italic": false,
+                  "color": "#d8d8d8"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "带得越多，砍得越狠。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#d8d8d8"
+                  },
+                  {
+                    "text": "The more you carry, the harder it hits.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#d8d8d8"
+                  },
+                  {
+                    "text": "每携带 1 个铁锭，攻击伤害 +0.2；最终攻击力上限为 20。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#d8d8d8"
+                  },
+                  {
+                    "text": "Each iron ingot carried grants +0.2 attack damage;",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#d8d8d8"
+                  },
+                  {
+                    "text": "final attack damage is capped at 20.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#d8d8d8"
+                  },
+                  {
+                    "text": "无法破坏。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#d8d8d8"
+                  },
+                  {
+                    "text": "Unbreakable.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#d8d8d8"
+                  },
+                  {
+                    "text": "LEGACY | 遗物",
+                    "color": "#00E5C7",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:unbreakable": {},
+                "minecraft:custom_data": {
+                  "rims_ingot_sword": "iron"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:unbreaking": 2
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:wooden_sword",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "金锭刀 | Goldedge",
+                  "bold": true,
+                  "italic": false,
+                  "color": "#ffd700"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "财富就是力量。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#ffd700"
+                  },
+                  {
+                    "text": "Wealth is power.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#ffd700"
+                  },
+                  {
+                    "text": "每携带 1 个金锭，攻击伤害 +0.3；最终攻击力上限为 20。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#ffd700"
+                  },
+                  {
+                    "text": "Each gold ingot carried grants +0.3 attack damage;",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#ffd700"
+                  },
+                  {
+                    "text": "final attack damage is capped at 20.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#ffd700"
+                  },
+                  {
+                    "text": "无法破坏。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#ffd700"
+                  },
+                  {
+                    "text": "Unbreakable.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#ffd700"
+                  },
+                  {
+                    "text": "LEGACY | 遗物",
+                    "color": "#00E5C7",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:unbreakable": {},
+                "minecraft:custom_data": {
+                  "rims_ingot_sword": "gold"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:unbreaking": 3
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:wooden_sword",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "钻石锭刀 | Diamondedge",
+                  "bold": true,
+                  "italic": false,
+                  "color": "#4aedd9"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "越富有，越锋利。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#4aedd9"
+                  },
+                  {
+                    "text": "The richer you are, the keener it gets.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#4aedd9"
+                  },
+                  {
+                    "text": "每携带 1 个钻石，攻击伤害 +0.4；最终攻击力上限为 20。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#4aedd9"
+                  },
+                  {
+                    "text": "Each diamond carried grants +0.4 attack damage;",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#4aedd9"
+                  },
+                  {
+                    "text": "final attack damage is capped at 20.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#4aedd9"
+                  },
+                  {
+                    "text": "无法破坏。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#4aedd9"
+                  },
+                  {
+                    "text": "Unbreakable.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#4aedd9"
+                  },
+                  {
+                    "text": "LEGACY | 遗物",
+                    "color": "#00E5C7",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:unbreakable": {},
+                "minecraft:custom_data": {
+                  "rims_ingot_sword": "diamond"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:unbreaking": 4
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_sword",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "腐化 | Corruption",
+                  "color": "#aa8844",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "命中玩家时，等概率将其背包与快捷栏共 36 格中的 1 件物品转化为灵魂沙或灵魂土。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#aa8844"
+                  },
+                  {
+                    "text": "On hitting a player, converts 1 item from the 36 inventory and hotbar slots into soul sand or soul soil with equal probability.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#aa8844"
+                  },
+                  {
+                    "text": "堆叠多于 1 个时只转化其中 1 个，其余物品及其组件保留。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#aa8844"
+                  },
+                  {
+                    "text": "If the chosen stack contains more than 1 item, only 1 is converted and the remainder keeps its components.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#aa8844"
+                  },
+                  {
+                    "text": "无法破坏。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#aa8844"
+                  },
+                  {
+                    "text": "Unbreakable.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#aa8844"
+                  },
+                  {
+                    "text": "LEGACY | 遗物",
+                    "color": "#00E5C7",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "custom_item": true,
+                  "id": "rims:interfere_corrupt"
+                },
+                "minecraft:max_stack_size": 1,
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:enchantments": {
+                  "minecraft:sharpness": 3
+                },
+                "minecraft:unbreakable": {}
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:breeze_rod",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "除你武器 | Disarm",
+                  "color": "#88ddff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "命中玩家时，清除其主手与副手中的物品。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#88ddff"
+                  },
+                  {
+                    "text": "On hitting a player, clears the items from both their main hand and offhand.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#88ddff"
+                  },
+                  {
+                    "text": "被清除的物品不会掉落。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#88ddff"
+                  },
+                  {
+                    "text": "Cleared items are not dropped.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#88ddff"
+                  },
+                  {
+                    "text": "成功命中并清除目标手持物后消耗；无法破坏。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#88ddff"
+                  },
+                  {
+                    "text": "Consumed after a successful hit clears the target held items; unbreakable.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#88ddff"
+                  },
+                  {
+                    "text": "LEGACY | 遗物",
+                    "color": "#00E5C7",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Tool | 工具",
+                    "color": "#8BE3B0",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "custom_item": true,
+                  "id": "rims:interfere_disarm"
+                },
+                "minecraft:max_stack_size": 1,
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:unbreakable": {}
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stone_sword",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "侵蚀 | Erosion",
+                  "color": "#888888",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "命中玩家时，随机摧毁其背包与快捷栏共 36 格中的 1 件物品。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#888888"
+                  },
+                  {
+                    "text": "On hitting a player, randomly destroys 1 item from the 36 inventory and hotbar slots.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#888888"
+                  },
+                  {
+                    "text": "若该格堆叠多于 1 个，只减少 1 个，余下物品及其组件保留。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#888888"
+                  },
+                  {
+                    "text": "If the chosen stack contains more than 1 item, only 1 is removed and the remainder keeps its components.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#888888"
+                  },
+                  {
+                    "text": "无法破坏。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#888888"
+                  },
+                  {
+                    "text": "Unbreakable.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#888888"
+                  },
+                  {
+                    "text": "LEGACY | 遗物",
+                    "color": "#00E5C7",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "custom_item": true,
+                  "id": "rims:interfere_erode"
+                },
+                "minecraft:max_stack_size": 1,
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:enchantments": {
+                  "minecraft:sharpness": 1
+                },
+                "minecraft:unbreakable": {}
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_sword",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "污染之剑 | Pollution Blade",
+                  "color": "#aaaaaa",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "命中玩家时，给予其一片无法堆叠的淡灰色染色玻璃板。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#aaaaaa"
+                  },
+                  {
+                    "text": "On hitting a player, gives them a non-stackable light gray stained glass pane.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#aaaaaa"
+                  },
+                  {
+                    "text": "玻璃板最多堆叠 1 个，背包已满时会掉落在附近。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#aaaaaa"
+                  },
+                  {
+                    "text": "Each pane has a maximum stack size of 1; any that cannot fit is dropped nearby.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#aaaaaa"
+                  },
+                  {
+                    "text": "无法破坏。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#aaaaaa"
+                  },
+                  {
+                    "text": "Unbreakable.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#aaaaaa"
+                  },
+                  {
+                    "text": "LEGACY | 遗物",
+                    "color": "#00E5C7",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "custom_item": true,
+                  "id": "rims:interfere_pollute"
+                },
+                "minecraft:max_stack_size": 1,
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:enchantments": {
+                  "minecraft:sharpness": 1
+                },
+                "minecraft:unbreakable": {}
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "麒麟弓 | Qilin Bow",
+                  "color": "#ffaa55",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "箭命中玩家时，从主背包、快捷栏及盔甲栏共 40 格中随机销毁 1 件装备。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#ffaa55"
+                  },
+                  {
+                    "text": "When an arrow hits a player, randomly destroys 1 piece of equipment from the 40 slots across the main inventory, hotbar and armor slots.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#ffaa55"
+                  },
+                  {
+                    "text": "只影响盔甲、武器与工具，不影响主手和副手。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#ffaa55"
+                  },
+                  {
+                    "text": "Affects only armor, weapons and tools, never the held main-hand or offhand item.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#ffaa55"
+                  },
+                  {
+                    "text": "耐久有限。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#ffaa55"
+                  },
+                  {
+                    "text": "Limited durability.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#ffaa55"
+                  },
+                  {
+                    "text": "LEGACY | 遗物",
+                    "color": "#00E5C7",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "custom_item": true,
+                  "id": "rims:interfere_qilin"
+                },
+                "minecraft:max_stack_size": 1,
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:max_damage": 8
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stone_sword",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "背包整理大师 | Inventory Shuffler",
+                  "color": "#cccccc",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "命中玩家时，随机打乱其背包与快捷栏共 36 格内物品的位置。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#cccccc"
+                  },
+                  {
+                    "text": "On hitting a player, randomly shuffles the positions of items across the 36 inventory and hotbar slots.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#cccccc"
+                  },
+                  {
+                    "text": "物品的数量、NBT 与组件保持不变。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#cccccc"
+                  },
+                  {
+                    "text": "Item counts, NBT and components are preserved.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#cccccc"
+                  },
+                  {
+                    "text": "无法破坏。",
+                    "bold": false,
+                    "italic": false,
+                    "color": "#cccccc"
+                  },
+                  {
+                    "text": "Unbreakable.",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#cccccc"
+                  },
+                  {
+                    "text": "LEGACY | 遗物",
+                    "color": "#00E5C7",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "custom_item": true,
+                  "id": "rims:interfere_shuffle"
+                },
+                "minecraft:max_stack_size": 1,
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:enchantments": {
+                  "minecraft:knockback": 3
+                },
+                "minecraft:unbreakable": {}
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "阿拉丁神灯 | Aladdin's Lamp",
+                  "color": "#FFD700",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "右键饮用，消耗神灯并补全你所缺少的装备与补给。",
+                    "color": "#FFD700",
+                    "italic": false
+                  },
+                  {
+                    "text": "Right-click to drink; the lamp is consumed and grants the gear and supplies you lack.",
+                    "color": "dark_gray",
+                    "italic": true
+                  },
+                  {
+                    "text": "LEGACY | 遗物",
+                    "color": "#00E5C7",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Tool | 工具",
+                    "color": "#8BE3B0",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_lamp": true
+                },
+                "minecraft:max_stack_size": 1,
+                "minecraft:consumable": {
+                  "consume_seconds": 0.05,
+                  "animation": "none",
+                  "has_consume_particles": false,
+                  "sound": "minecraft:block.beacon.activate"
+                },
+                "minecraft:use_cooldown": {
+                  "seconds": 1.0,
+                  "cooldown_group": "pubb:lamp"
+                },
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:item_model": "minecraft:yellow_shulker_box"
+              }
+            }
+          ],
+          "weight": 1
         },
         {
           "type": "minecraft:empty",
-          "weight": 12710934
+          "weight": 539
         }
       ]
     }

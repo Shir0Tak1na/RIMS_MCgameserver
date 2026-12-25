@@ -1,0 +1,390 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_boots",
+          "modifier": [
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_boots",
+          "modifier": [
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_boots",
+          "modifier": [
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_boots",
+          "modifier": [
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_boots",
+          "modifier": [
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

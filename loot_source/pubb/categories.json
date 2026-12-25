@@ -48,5 +48,11 @@
     "english": "Artifact",
     "chinese": "神器",
     "color": "#FF5555"
+  },
+  "infinite": {
+    "english": "Infinite",
+    "chinese": "无限",
+    "color": "#E0FF63",
+    "label": "无限 | Infinite"
   }
 }
