@@ -1,10 +1,10 @@
 # R.I.M.S. · 域栊集成处理程式
 
-> Minecraft **26.3** 的小游戏服务端数据包组。四个小游戏各占一个**自定义维度**，互不干扰，也不再动主世界。
+> Minecraft **26.3** 的小游戏服务端数据包组。四个主线玩法与 FBO 各占一个**自定义维度**，互不干扰，也不再动主世界。
 
 ![version](https://img.shields.io/badge/version-0.9.1-6efff5) ![mc](https://img.shields.io/badge/Minecraft-26.3-95ffe9) ![license](https://img.shields.io/badge/license-RSR--1.0-ffd36e)
 
-## 四个玩法
+## 主线玩法
 
 | 玩法 | 开始 | 中止 | 场地维度 | 一句话 |
 |---|---|---|---|---|
@@ -17,11 +17,11 @@
 
 ### FBO · Force Back Others（`feature/fbo` 开发分支）
 
-新增的 8 人击退小游戏，使用独立的 `fbo` 命名空间与 `fbo:arena` 维度：`to_death` 最后存活者获胜，`to_top` 限时击落得分，`random` 发车时随机二选一。聊天栏可点击报名；管理员用 `/function fbo:start` 选择模式并开启 60 秒报名，也可用 `/function fbo:status`、`/function fbo:stop` 查看或中止。地图支持固定模板注册与 `mapgen` 加权随机模块，详见 [FBO 使用说明](docs/FBO_使用说明.md)、[地图接口](docs/FBO_地图接口.md) 和 [FBO_mapgen](docs/FBO_mapgen.md)。该玩法尚未并入 `v0.9.1` 发布版。
+新增的 8 人击退小游戏，使用独立的 `fbo` 命名空间与 `fbo:arena` 维度：`to_death` 最后存活者获胜，`to_top` 限时击落得分，`random` 发车时随机二选一。聊天栏可点击报名；管理员用 `/function fbo:start` 选择模式并经通用开场计划开启 60 秒报名，也可用 `/function fbo:status`、`/function fbo:stop` 查看或中止。地图支持固定模板注册与 `mapgen` 加权随机模块，详见 [FBO 使用说明](docs/FBO_使用说明.md)、[地图接口](docs/FBO_地图接口.md) 和 [FBO_mapgen](docs/FBO_mapgen.md)。该玩法尚未并入 `v0.9.1` 发布版。
 
-### 开场计划管理器（四个玩法共用）
+### 开场计划管理器（六个玩法共用）
 
-四个玩法（含天弃之子 `swon`）的开场现在走同一条流水线 `rims:plan`：**受理 → 备场 → 倒计时 → 入场**。
+四个主线玩法、FBO 与天坑的开场现在走同一条流水线 `rims:plan`：**受理 → 备场 → 倒计时 → 入场**。天坑同步建场，受理后直接进入「备场 → 入场」，不额外等待倒计时。
 
 - 互斥从 12 条散落的 `if score … run return 0` 收成一张表（`rims:plan/taken`）；
 - 「等建图」「倒计时」「超时强推 / 建图失败不强推」只在一个地方实现；
@@ -37,7 +37,7 @@
 主世界 -361 92 -307 等待
         │  报名的人被拉进对应维度（没报名的原地不动）
         ▼
-  pubb:arena / bridge:arena / colorparty:arena / swon:arena
+  pubb:arena / bridge:arena / colorparty:arena / swon:arena / fbo:arena
         │  一局结束
         ▼
 rims:dim/evacuate 送回主世界（位置 + 个人重生点一起复位）
@@ -79,7 +79,7 @@ rims:dim/evacuate 送回主世界（位置 + 个人重生点一起复位）
 | 命令 | 看什么 |
 |---|---|
 | `/function probe:help` | 可点击的探针索引 |
-| `/function probe:all` | 环境 + 四个玩法 + 开场计划 + 异常自检一次跑完 |
+| `/function probe:all` | 环境 + 现有玩法探针（PUBB、战桥、派对、天弃之子；暂不含 FBO）+ 开场计划 + 音乐 + 异常自检一次跑完 |
 | `/function probe:env` | 四个维度是否在位、边界、你在哪个维度 |
 | `/function probe:pubb` | 状态机、建图计数、阶段计时、空投、物资、圈心 |
 | `/function probe:bridge` | 状态、就绪标记、比分、场地与备份完整性 |
@@ -152,9 +152,9 @@ pack.mcmeta       数据包元信息
 
 | 文档 | 内容 |
 |---|---|
-| [名称空间结构](docs/名称空间结构.md) | 四个命名空间各管什么、命名规则、哪些 id 冻结不能改 |
+| [名称空间结构](docs/名称空间结构.md) | 各命名空间各管什么、命名规则、哪些 id 冻结不能改 |
 | [维度设计](docs/维度设计_2026-12-14.md) | 各维度的地形/边界/入场时机、战桥五段基线、验收记录 |
-| [开场计划管理器](docs/开场计划管理器.md) | 四个玩法共用的开场流水线：钩子、分数、互斥、加新玩法 |
+| [开场计划管理器](docs/开场计划管理器.md) | 五个玩法共用的开场流水线：钩子、分数、互斥、加新玩法 |
 | [音乐播放](docs/音乐播放.md) | 大厅 / 开场 / 缩圈 / 终局 / 死斗的音乐 cue 与停止策略 |
 | [FBO 使用说明](docs/FBO_使用说明.md) | Force Back Others：装备、两种模式、报名发车、管理员调试与实机验收清单 |
 | [FBO 地图接口](docs/FBO_地图接口.md) | 新增固定地图的钩子、模板、注册与验收 |

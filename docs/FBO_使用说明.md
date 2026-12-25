@@ -11,16 +11,16 @@ Force Back Others 是一个最多 8 人参加的击退小游戏：用击退木�
 ## 1. 快速开始
 
 1. 将数据包放入世界的 `datapacks` 目录；第一次加载或更新维度 JSON 后，**退出重进世界或重启服务器**，让游戏注册 `fbo:arena`。
-2. 玩家可先在主世界点击 `/function fbo:help` 中的 `[点击加入候场]` 或执行 `/function fbo:join` 加入候场；之后管理员执行 `/function fbo:start` 打开模式选择菜单，点击 `[随机模式]`、`[to_death]` 或 `[to_top]`（也可直接执行 `/function fbo:start/random`、`/function fbo:start/to_death`、`/function fbo:start/to_top`），会在聊天栏公告并开启 **60 秒报名倒计时**。报名广播内可直接点击 `[点击报名]`、`[退出报名]`；已在候场名单里的玩家自动计入报名人数。
+2. 玩家可先在主世界点击 `/function fbo:help` 中的 `[点击加入候场]` 或执行 `/function fbo:join` 加入候场；之后管理员执行 `/function fbo:start` 打开模式选择菜单，点击 `[随机模式]`、`[to_death]` 或 `[to_top]`（也可直接执行 `/function fbo:start/random`、`/function fbo:start/to_death`、`/function fbo:start/to_top`），会经通用开场计划在聊天栏公告并开启 **60 秒报名倒计时**。报名广播内可直接点击 `[点击报名]`、`[退出报名]`；已在候场名单里的玩家自动计入报名人数。
 3. 模式在点击 `start` 的模式选项时确定，本次报名期间锁定。默认仍是 to_death；空闲时可用 `/function fbo:mode/to_death`、`/function fbo:mode/to_top` 或 `/function fbo:mode/random` 预选，对局或报名进行中拒绝切换。若选 random，`game/start` 在真正发车时随机抽取 to_death 或 to_top，并在开局广播实际模式。
-4. 60 秒倒计时归零后，服务器自动统计报名人数：达到 `min_players` 且不超过 `max_players` 才自动发车；人数不足或超上限时会广播原因，本次不发车，候场名单保留。管理员在倒计时期间再次执行 `/function fbo:start` 或其三个子命令，只会提示报名仍在进行，不会重置或延长倒计时。
-5. 对局或报名中输入 `/function fbo:status` 查看状态；`/function fbo:stop` 在报名阶段会取消本次报名（不发车、保留候场名单），在对局阶段会中止本局并送回玩家。
+4. 60 秒倒计时归零后，服务器自动统计报名人数：达到 `min_players` 且不超过 `max_players` 才自动发车；人数不足或超上限时会广播原因，本次不发车，候场名单保留，同时释放本次开场计划槽位。管理员在倒计时期间再次执行 `/function fbo:start` 或其三个子命令，只会提示报名仍在进行，不会重置或延长倒计时。
+5. 对局或报名中输入 `/function fbo:status` 查看状态；`/function fbo:stop` 在报名阶段会取消本次报名及对应的开场计划（不发车、保留候场名单、释放计划槽位），在对局阶段会中止本局并送回玩家。
 
 当前只启用 `1 = mapgen`，每次发车按权重从“四柱竞技场 / 环形护城河 / 阶梯神庙”中随机抽一张整图模块。原 `0 = classic49` 经典固定擂台已停用并从函数标签移除，文件仅保留作参考；旧存档里的 `map=0` 或越界编号会在加载时改回 `1`，发车时遇到未注册编号也会回退到 `1=mapgen`。可用 `/function fbo:map/list` 查看当前已启用地图。手工新增固定地图（模板、五个函数标签注册、验收）见 [FBO 地图接口与新增地图指南](FBO_地图接口.md)；给随机地图添加新场地（模块注册）见 [FBO_mapgen.md](FBO_mapgen.md)。地图编号在真正 `game/start` 时解析并快照，建议发车前选好，不要在对局中改。
 
 管理员调试测试：在主世界、空闲状态（报名期间会被拒绝）执行 `/function fbo:ministerstart`；按当前 `mode` 调试，若为 random 会先随机抽取实际模式。也可使用 `/function fbo:ministerstart/to_death`、`/function fbo:ministerstart/to_top` 直接选择模式并发起调试局。不需要先 `join`，也不需要把 `min_players` 改成 1；命令需要作弊/管理员权限。调试局有专用限时和自动判胜规则，详见 [3.1 管理员调试发车](#31-管理员调试发车)。
 
-如果只是更新函数、战利品表或文档，没有改维度注册文件，可以在**没有报名或对局进行时**执行 `/reload`。报名或对局中执行 reload 可能清掉已调度的函数（报名可能停在“报名中”，可用 `/function fbo:stop` 取消）。
+如果只是更新函数、战利品表或文档，没有改维度注册文件，可以在**没有报名或对局进行时**执行 `/reload`。报名或对局中执行 reload（例如 FBO 正在通过 `rims:plan` 计时或对局循环还在 `schedule`）可能清掉计划槽/已调度的函数，报名可能停在“报名中”；可用 `/function fbo:stop` 取消并释放计划槽位。
 
 ## 2. 一局怎么玩
 
@@ -80,7 +80,7 @@ Force Back Others 是一个最多 8 人参加的击退小游戏：用击退木�
 
 ### 2.6 发车模式：random / to_death / to_top
 
-管理员用 `/function fbo:start` 打开聊天栏菜单，或直接执行三个子命令选择本局的 `mode` 并开启 60 秒报名：`random`（2，发车时随机抽取）、`to_death`（0）、`to_top`（1）。模式在报名开始后锁定到本次报名结束，整局按该局模式进行。空闲时仍可用 `mode/to_death`、`mode/to_top`、`mode/random` 预选配置，报名或对局中拒绝切换；想改模式请先 `stop` 取消报名。
+管理员用 `/function fbo:start` 打开聊天栏菜单，或直接执行三个子命令选择本局的 `mode` 并经 `rims:plan` 开启 60 秒报名：`random`（2，发车时随机抽取）、`to_death`（0）、`to_top`（1）。模式在报名开始后锁定到本次报名结束，整局按该局模式进行。空闲时仍可用 `mode/to_death`、`mode/to_top`、`mode/random` 预选配置，报名或对局中拒绝切换；想改模式请先 `stop` 取消报名。开场计划一次只允许一个，其他玩法正在开局或对局时会拒绝 FBO，需先停掉占用中的玩法；`fbo:stop` 可取消 FBO 自己的报名计划并释放槽位。
 
 `random` 在真正发车时由 `game/start` 公平抽取 0 或 1，之后全程按实际 `#mode` 走 to_death 或 to_top 的规则并广播实际模式。`game/start` 快照的是配置值，但所有下游只读取解析后的实际 `#mode`。
 
@@ -130,7 +130,7 @@ Force Back Others 是一个最多 8 人参加的击退小游戏：用击退木�
 | `/function fbo:ministerstart` | 管理员 | 按当前 `mode` 发起管理员调试局（当前为 random 时先随机抽取实际模式）：自动加入调用者、跳过人数门槛；to_death 固定 10 秒后调用者获胜，to_top 固定 20 秒且调用者自动 1 分并保持最高 |
 | `/function fbo:ministerstart/to_death` | 管理员 | 直接选择 to_death 并发起调试局（固定 10 秒后调用者获胜） |
 | `/function fbo:ministerstart/to_top` | 管理员 | 直接选择 to_top 并发起调试局（固定 20 秒、调用者自动 1 分并保持最高） |
-| `/function fbo:stop` | 管理员 | 报名阶段取消本次报名（不发车、保留候场名单）；对局阶段中止本局、清掉调度并送回所有参赛者 |
+| `/function fbo:stop` | 管理员 | 报名阶段取消本次报名和对应的 `rims:plan` 开场计划（不发车、保留候场名单、释放计划槽位）；对局阶段中止本局、清掉调度并送回所有参赛者 |
 | `/function fbo:status` | 所有人 | 只读查看状态（空闲/报名中/对局中）；空闲和报名阶段显示剩余秒数、已报名人数和配置模式（to_death / to_top / random），对局阶段显示存活/参赛人数、已进行 tick、实际模式与 to_top 剩余秒数 |
 | `/function fbo:help` | 所有人 | 游戏内命令与配置提示；加入候场、退出、打开模式选择菜单及三个直接开启报名的入口可直接点击执行 |
 | `/function fbo:load` | 所有人 | 幂等初始化计分板和默认配置；入口函数会自动调用 |
@@ -234,7 +234,7 @@ scoreboard players set top_score_window fbo_cfg 200
 - 掉箭与补装：[data/fbo/function/kit](../data/fbo/function/kit)
 - 天空末影珍珠：[drop_pearl.mcfunction](../data/fbo/function/kit/drop_pearl.mcfunction)
 - 开发者单人发车：[data/fbo/function/ministerstart.mcfunction](../data/fbo/function/ministerstart.mcfunction)
-- 60 秒报名、倒计时、发车/取消：[data/fbo/function/lobby](../data/fbo/function/lobby)（`signup_start`、`signup_tick`、`signup_announce`、`signup_finish`、`signup_cancel`）
+- 60 秒报名、倒计时、发车/取消：[data/fbo/function/plan](../data/fbo/function/plan)（`admit_signup`、`countdown_start`、`countdown_tick`、`enter_signup`、`enter_minister`、`abort`）、[data/fbo/function/lobby/signup_announce.mcfunction](../data/fbo/function/lobby/signup_announce.mcfunction)（旧 `signup_start`/`signup_tick`/`signup_finish` 仅保留兼容，不再由最新计划流程调用）
 - 报名点击入口与模式菜单：[data/fbo/function/start.mcfunction](../data/fbo/function/start.mcfunction)、[data/fbo/function/help.mcfunction](../data/fbo/function/help.mcfunction)、[data/fbo/function/lobby/signup_start.mcfunction](../data/fbo/function/lobby/signup_start.mcfunction)、[data/fbo/function/lobby/signup_announce.mcfunction](../data/fbo/function/lobby/signup_announce.mcfunction)、[data/fbo/function/join.mcfunction](../data/fbo/function/join.mcfunction)
 - 三模式发车入口：[data/fbo/function/start](../data/fbo/function/start)（`random`、`to_death`、`to_top`）；`mode/random.mcfunction` 及 `game/start.mcfunction` 中的 random→0/1 解析
 - 管理员调试直达入口：[to_death.mcfunction](../data/fbo/function/ministerstart/to_death.mcfunction)、[to_top.mcfunction](../data/fbo/function/ministerstart/to_top.mcfunction)
@@ -249,12 +249,12 @@ scoreboard players set top_score_window fbo_cfg 200
 - 伤害触发成就：[data/fbo/advancement/mode/hurt.json](../data/fbo/advancement/mode/hurt.json)
 - 公共终局清理：[data/fbo/function/game/cleanup.mcfunction](../data/fbo/function/game/cleanup.mcfunction)
 
-改动范围仅限新增的 `data/fbo/**` 与 `docs/FBO_*.md`；`main` 和原有玩法没有修改。当前改动尚未提交、未推送。
+FBO 早期改动曾限定在新增的 `data/fbo/**` 与 `docs/FBO_*.md`；2026-12-25 合并最新 `dac6339` 后还包含上游对 `rims:plan`、`probe:anomaly` 等接入改动，当前尚未提交、未推送。
 
 ## 8. 本轮变更速记（2026-12-24：点击报名 + start 三模式）
 
-- **点击报名**：`lobby/signup_start` 开场广播与 `lobby/signup_announce` 每次倒计时广播都加入 `[点击报名]`（`/function fbo:join`）与 `[退出报名]`（`/function fbo:leave`）；`join` 成功后的提示也提供 `[退出报名]`/`[选择模式并报名]` 点击入口；`help` 的加入、退出、`start` 菜单、三个 `start/*` 直接入口均可点击。
-- **start 拆成三选一**：根 `fbo:start` 改为聊天栏模式选择菜单；`fbo:start/random`、`fbo:start/to_death`、`fbo:start/to_top` 先检查状态（对局/报名中拒绝），空闲时分别设置 `mode fbo_cfg=2/0/1` 并调用 `lobby/signup_start`（仍 60 秒、到点人数达标才自动发车）。
+- **点击报名（历史记录）**：`lobby/signup_start` 开场广播与 `lobby/signup_announce` 每次倒计时广播都加入 `[点击报名]`（`/function fbo:join`）与 `[退出报名]`（`/function fbo:leave`）；`join` 成功后的提示也提供 `[退出报名]`/`[选择模式并报名]` 点击入口；`help` 的加入、退出、`start` 菜单、三个 `start/*` 直接入口均可点击。
+- **start 拆成三选一（历史记录，最新入口改由 `rims:plan` 承接）**：根 `fbo:start` 改为聊天栏模式选择菜单；`fbo:start/random`、`fbo:start/to_death`、`fbo:start/to_top` 先检查状态（对局/报名/清场中拒绝），空闲时经 `rims:plan/open` 发起 60 秒报名；请求模式在 `admit_signup` 受理成功后才写入 `mode fbo_cfg`，人数达标才自动发车。`lobby/signup_start` 现仅作兼容入口。
 - **random 解析**：`game/start` 在 `scoreboard players operation #mode fbo_tmp = mode fbo_cfg` 后增加 `execute if score #mode fbo_tmp matches 2 store result score #mode fbo_tmp run random value 0..1`；之后的开局、tick、得分、结算全部使用实际 `#mode`（0/1），`mode` 配置可为 0..2。
 - **模式锁定**：`lobby/signup_start` 依据 `mode fbo_cfg` 显示 to_death / to_top / random；`mode/to_death`、`mode/to_top` 的守卫只拒 state1 改为拒绝 state1..2；新增 `mode/random` 供空闲预选；`status` 在空闲/报名显示 random。
 - **待验证**：本轮仅静态检查通过，尚未实机验证；具体按钮/菜单/模式切换验收见第 6 节第 1、13 条。
@@ -307,3 +307,9 @@ scoreboard players set top_score_window fbo_cfg 200
 - `game/start` 在所有存活参赛者拿完装备后，额外给 2 秒 `minecraft:slowness`（放大器 3 = 缓慢 IV）和 2 秒 `minecraft:blindness`（放大器 0、隐藏粒子）。只在发车时施加一次；`equip` 与 `fall_top` 均不重复施加，因此 to_top 复活不会再次被缓慢/失明。
 - 末影螨：原版末影珍珠落地有概率生成末影螨。`game/tick_in_arena` 在 state=1 守卫之后每 tick 执行 `kill @e[type=minecraft:endermite]`，`arena/clear_drops` 也追加同一清理；因此对局中不会留下末影螨，终局、中止和下次发车前清场也可清掉残留。珍珠的投掷传送不受影响；FBO 不提供关闭原版 5% 生成概率的开关，采用的是生成后立即清除。
 - `help` 的开局提示同步更新。静态检查与新增的专项验证通过；本轮尚未在 Minecraft 客户端实机验证，更新后请 `/reload` 并复测：正式 to_death、to_top 与 `ministerstart` 三种发车入口的开局 2 秒缓慢 IV/失明和持续饱和；to_top 掉台复活的饱和仍在；多次投掷末影珍珠后确认场地里没有末影螨残留或攻击。
+
+## 17. 2026-12-25 同步最新 dac6339 后的流程说明
+
+- 报名/备场清场由最新 `rims:plan` 驱动。`start/*` 提交计划，`fbo:plan/admit_signup` 置 `state=2` 并设 `#signup=60`、`#wipe_done=0`；`fbo:plan/build` 启动 `arena/wipe_start`，`arena/wipe_step` 每 tick 清 28 层，完成时调 `rims:plan/ready`。倒计时在整秒由 `fbo:plan/countdown_tick` 更新 `#signup` 并直接调 `signup_announce`。倒计时结束后 `fbo:plan/enter_signup` 核对人数，合格才 `fbo:game/start`，不合格释放计划槽并保留候场。
+- `ministerstart` 经 `req_mode=2/req_ticks=0` 计划，先进入 `state=3` 分 tick 清场，ready 后立即入场并恢复临时配置；`state=3` 是备场清场中。`fbo:stop` 在报名/清场时会取消自己的计划，对局中会中止并送回玩家；`/reload` 会调用 `fbo:on_reload` 回收孤立 state2/3，但不要在报名/清场/对局中依赖 reload，异常时用 `fbo:stop`。
+- 更新存档后请 `/reload`，空闲时用 `/function fbo:status` 确认状态，再用 `start` 测试完整 60 秒报名+清场+发车流程；本次合并尚未在 Minecraft 26.3 中实机回归。

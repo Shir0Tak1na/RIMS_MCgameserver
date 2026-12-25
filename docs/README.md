@@ -8,7 +8,7 @@
 |---|---|
 | [名称空间结构](名称空间结构.md) | 各命名空间、目录和注册表的当前分工；冻结 id；新增内容该放哪；`opencase` 的兼容定位 |
 | [游戏流程与状态机](游戏流程与状态机.md) | 一局的完整链路、状态表、入口、守卫与配置项 |
-| [开场计划管理器](开场计划管理器.md) | 四个玩法共用的开场流水线：阶段、钩子表、互斥、备场门禁、加新玩法 |
+| [开场计划管理器](开场计划管理器.md) | 六个玩法共用的开场流水线：阶段、钩子表、互斥、备场门禁、加新玩法 |
 | [音乐播放](音乐播放.md) | `rims:music`：大厅 / 开场 / 缩圈 / 终局 / 死斗 cue、停止策略、加曲步骤 |
 | [伤害追溯](伤害追溯.md) | `trace:` 通用层：接入契约、加成拆解、双向伤害、推演链与已知边界 |
 | [自定义维度](维度设计_2026-12-14.md) | 各场地维度的 id、地形、边界、归零坐标方案与进出规则 |
@@ -17,6 +17,8 @@
 
 | 文档 | 用途 |
 |---|---|
+| [天坑模式](天坑模式.md) | 天坑 The Pit：命令、规则、配置、`rims:plan` 接入与实机验收步骤 |
+| [天坑初始装备说明](天坑初始装备说明.md) | 起始武器、护甲、附魔与箭矢清单，发放/重发时机、入场效果、修改入口与验收要点 |
 | [天弃之子设计草案](天弃之子设计草案.md) | 阶段流程、灾害模式、配置与对局规则的设计口径 |
 | [天弃之子灾害目录](天弃之子灾害目录.md) | 主刑、附加刑、条款的完整设计案与待明确交互 |
 | [天弃之子实现状态](天弃之子实现状态.md) | 灾害实现范围、近似处理、场地参数与验证说明 |
@@ -61,6 +63,7 @@
 - 战桥：`/function bridge:start`（分队规则见 `README_bridge_colorparty.md`）；中止 `/function bridge:stop`
 - 色盲派对：`/function colorparty:start`；中止 `/function colorparty:stop`
 - 天弃之子：`/function swon:lobby`（报名大厅）/ `/function swon:start`（立即发车）；中止 `/function swon:stop`
+- 天坑：`/function pit:start`（或 `pit:join`）；单人退出 `/function pit:leave`（最后一人离场后自动结束）；管理员中止 `/function pit:stop`
 - 开场计划：`/function rims:plan/status`；排障 `/function probe:plan`
 - 音乐：`/function rims:music/status`；排障 `/function probe:music`
 

@@ -1,6 +1,6 @@
 # 计划状态摘要： /function rims:plan/status
 tellraw @s {"text":"──────── 开场计划 ────────","color":"#95ffe9","bold":true}
-tellraw @s [{"text":"阶段：","color":"gray"},{"score":{"name":"plan_phase","objective":"rims_plan"}},{"text":"（0空闲 2备场 3倒计时 4入场 5等场地）  玩法：","color":"gray"},{"score":{"name":"plan_game","objective":"rims_plan"}},{"text":"（1PUBB 2战桥 3派对 4天弃之子 5FBO）","color":"gray"}]
+tellraw @s [{"text":"阶段：","color":"gray"},{"score":{"name":"plan_phase","objective":"rims_plan"}},{"text":"（0空闲 2备场 3倒计时 4入场 5等场地）  玩法：","color":"gray"},{"score":{"name":"plan_game","objective":"rims_plan"}},{"text":"（1PUBB 2战桥 3派对 4天弃之子 5FBO 6天坑）","color":"gray"}]
 tellraw @s [{"text":"倒计时：","color":"gray"},{"score":{"name":"plan_timer","objective":"rims_plan"}},{"text":" / ","color":"gray"},{"score":{"name":"plan_ticks","objective":"rims_plan"}},{"text":" tick   场地就绪：","color":"gray"},{"score":{"name":"plan_ready","objective":"rims_plan"}},{"text":"   并行：","color":"gray"},{"score":{"name":"plan_parallel","objective":"rims_plan"}}]
 tellraw @s [{"text":"等场地：","color":"gray"},{"score":{"name":"plan_hold","objective":"rims_plan"}},{"text":" / ","color":"gray"},{"score":{"name":"plan_hold_max","objective":"rims_plan"}},{"text":"（0=无限等）  本阶段已 ","color":"gray"},{"score":{"name":"plan_age","objective":"rims_plan"}},{"text":" tick","color":"gray"}]
 tellraw @s [{"text":"上次计划：玩法 ","color":"gray"},{"score":{"name":"plan_last_game","objective":"rims_plan"}},{"text":" 结果 ","color":"gray"},{"score":{"name":"plan_last_result","objective":"rims_plan"}},{"text":"（0=已入场 2=已取消）","color":"gray"}]

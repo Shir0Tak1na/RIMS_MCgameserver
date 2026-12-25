@@ -2,6 +2,19 @@
 
 > 记录约定：每次上传 GitHub 的变更在顶部登记；上传时间取实际推送时刻，精确到秒，时区为 UTC+08:00。
 
+## 未上传（工作区）— 合并最新 dac6339 并保留本地修复
+
+**状态：工作区已包含 `origin/feature/fbo` 最新提交 `dac6339`（分 tick 清场、建图结果校验、计划互斥与侧栏所有权），并保留此前的本地审查修复、FBO 功能与文档；尚未提交或推送。**
+
+- **已合入的上游改动**：以 `dac6339` 为准。FBO 报名、备场清场和 ministerstart 通过 `fbo:plan/*` 接入 `rims:plan`；清场改为 `arena/wipe_start|wipe_step|wipe_step_one|wipe_cancel` 每 tick 推进 28 层；建图要求 `#build_ok=1`；新增 `fbo:on_reload` 和侧栏所有权辅助函数。具体实现与接口见最新 FBO 文档。
+- **保留的本地修复**：`rims:plan/open` 先做互斥检查再写入计划槽；`fbo:stop` 先取消自己的在途计划，对局中不再无条件按 `plan_game` 释放槽位；`probe:anomaly` 补齐 FBO 检查并对齐 SWON 范围 1..6；音乐与 SWON 收尾修复仍保留。FBO 旧报名函数仅保留为兼容入口，不再驱动最新 `rims:plan` 流程。
+- **天坑接入 `rims:plan`（2026-12-25）**：`pit:start` / `pit:join` 空闲时只写 `req_*` 并提交 `rims:plan/open`，经 `pit:plan/build` 同步建场并 `ready`，由 `pit:plan/enter` 入场；`admit`、倒计时与等场地复用 `rims:plan/nop`。计划互斥表、钩子表、状态文案与 `probe:anomaly` 增加天坑（game=6）；运行中的 `pit:start` 仍直接恢复服务/加入，不重复占计划。开局、加入、恢复共用 `pit:session/activate`，停止与计划取消共用 `pit:session/stop`。**仅静态检查通过，尚未在 Minecraft 实机验证。**
+- **天坑单人退出（2026-12-25）**：新增 `/function pit:leave`，只对带 `pit_player` 标签的参赛玩家生效，复用 `pit:player/exit` 清理个人会话状态并回主世界；不结束天坑会话、不释放计划槽、不影响其他玩家，持久战绩保留。未参赛玩家只收到提示；`pit:help` 与天坑/命令文档已同步。**仅静态检查通过，尚未在 Minecraft 实机验证。**
+- **天坑初始装备说明文档（2026-12-25）**：新增 [天坑初始装备说明](天坑初始装备说明.md)，列明铁剑、弓、整套铁甲、32 支箭及逐项附魔，说明入场/重发/清空时机、基础效果、修改入口和实机检查要点；不改玩法代码，并在天坑模式与文档索引中添加入口。
+- **天坑空场自动结束（2026-12-25，主动退出即时检查）**：新增 `pit:session/check_empty` 统一检查 `pit:arena` 维度内是否还有在线 `pit_player`，用 `distance` 限定维度；空场复用统一 `pit:stop` 收尾。玩家主动 `pit:leave` 清完自身后立即调用检查，最后一人退出当次即结束；原版数据包不能直接监听断线，断线由 `pit:tick` 通过独立的 `#scan_t pit_tmp` 每 100 tick（5 秒）调用同一检查兜底（不再每 tick 扫描玩家），最迟约 5 秒收尾。仍有人在场时单人退出不影响对局；离线玩家的遗留标签与位置仍受原有 `pit:stop` 只处理在线玩家的边界限制。天坑模式、初始装备说明、README 与 `pit:help` 已同步；`python tools/check_pack.py .` 通过（1974 个函数、6996 条引用、505 条 macro、1272 条 JSON 命令行），`git diff --check` 通过。**仅静态检查通过，尚未在 Minecraft 实机验证。**
+- **仍保留的本地功能**：FBO 三模式报名、分模式计分/复活、地图接口与 MapGen、装备/回城/侧栏及截图中的既有修复；本地文档已按 `dac6339` 的实际接口修订。
+- 离线检查（2026-12-25 合并工作区、接入天坑并新增单人退出与空场自动结束后）：`python tools/check_pack.py` 通过（1974 个函数、6996 条引用、505 条 macro、1272 条 JSON 命令行）；`git diff --check` 通过。**未在 Minecraft 实机验证合并后的完整流程，也未同步到存档。**
+
 ## 2026-12-24 23:08:37（UTC+08:00）— 合并 main 战利品表重构与文档更新
 
 **上传时间：2026-12-24 23:08:37（UTC+08:00）**
