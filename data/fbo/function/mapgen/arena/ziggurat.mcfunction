@@ -12,3 +12,4 @@ fill -21 63 -21 -17 64 -17 minecraft:air
 fill -7 65 -7 7 65 7 minecraft:red_sandstone
 fill -4 66 -4 4 66 4 minecraft:chiseled_red_sandstone
 fill -1 67 -1 1 67 1 minecraft:sea_lantern
+return 1

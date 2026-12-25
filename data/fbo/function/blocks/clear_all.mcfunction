@@ -1,60 +1,9 @@
-# 只在 fbo:arena 调用：对局结束、中止或重新发车前清掉全部临时羊毛与追踪标记。
-# 游戏区是 forceload 的 4×4 区块（方块 x/z=-32..31），专属维度只生成空气，白色羊毛只可能来自 FBO。
-# 不只按 marker 清理：逐段扫描整个已加载游戏区的全部高度（64×64×7=28672<32768），漏标的羊毛也会被清掉。
-# 每段 7 层，覆盖维度高度 -64..319（共 55 段）；白名单 replace 只移除白色羊毛，其他方块不受影响。
-fill -32 -64 -32 31 -58 31 minecraft:air replace minecraft:white_wool
-fill -32 -57 -32 31 -51 31 minecraft:air replace minecraft:white_wool
-fill -32 -50 -32 31 -44 31 minecraft:air replace minecraft:white_wool
-fill -32 -43 -32 31 -37 31 minecraft:air replace minecraft:white_wool
-fill -32 -36 -32 31 -30 31 minecraft:air replace minecraft:white_wool
-fill -32 -29 -32 31 -23 31 minecraft:air replace minecraft:white_wool
-fill -32 -22 -32 31 -16 31 minecraft:air replace minecraft:white_wool
-fill -32 -15 -32 31 -9 31 minecraft:air replace minecraft:white_wool
-fill -32 -8 -32 31 -2 31 minecraft:air replace minecraft:white_wool
-fill -32 -1 -32 31 5 31 minecraft:air replace minecraft:white_wool
-fill -32 6 -32 31 12 31 minecraft:air replace minecraft:white_wool
-fill -32 13 -32 31 19 31 minecraft:air replace minecraft:white_wool
-fill -32 20 -32 31 26 31 minecraft:air replace minecraft:white_wool
-fill -32 27 -32 31 33 31 minecraft:air replace minecraft:white_wool
-fill -32 34 -32 31 40 31 minecraft:air replace minecraft:white_wool
-fill -32 41 -32 31 47 31 minecraft:air replace minecraft:white_wool
-fill -32 48 -32 31 54 31 minecraft:air replace minecraft:white_wool
-fill -32 55 -32 31 61 31 minecraft:air replace minecraft:white_wool
-fill -32 62 -32 31 68 31 minecraft:air replace minecraft:white_wool
-fill -32 69 -32 31 75 31 minecraft:air replace minecraft:white_wool
-fill -32 76 -32 31 82 31 minecraft:air replace minecraft:white_wool
-fill -32 83 -32 31 89 31 minecraft:air replace minecraft:white_wool
-fill -32 90 -32 31 96 31 minecraft:air replace minecraft:white_wool
-fill -32 97 -32 31 103 31 minecraft:air replace minecraft:white_wool
-fill -32 104 -32 31 110 31 minecraft:air replace minecraft:white_wool
-fill -32 111 -32 31 117 31 minecraft:air replace minecraft:white_wool
-fill -32 118 -32 31 124 31 minecraft:air replace minecraft:white_wool
-fill -32 125 -32 31 131 31 minecraft:air replace minecraft:white_wool
-fill -32 132 -32 31 138 31 minecraft:air replace minecraft:white_wool
-fill -32 139 -32 31 145 31 minecraft:air replace minecraft:white_wool
-fill -32 146 -32 31 152 31 minecraft:air replace minecraft:white_wool
-fill -32 153 -32 31 159 31 minecraft:air replace minecraft:white_wool
-fill -32 160 -32 31 166 31 minecraft:air replace minecraft:white_wool
-fill -32 167 -32 31 173 31 minecraft:air replace minecraft:white_wool
-fill -32 174 -32 31 180 31 minecraft:air replace minecraft:white_wool
-fill -32 181 -32 31 187 31 minecraft:air replace minecraft:white_wool
-fill -32 188 -32 31 194 31 minecraft:air replace minecraft:white_wool
-fill -32 195 -32 31 201 31 minecraft:air replace minecraft:white_wool
-fill -32 202 -32 31 208 31 minecraft:air replace minecraft:white_wool
-fill -32 209 -32 31 215 31 minecraft:air replace minecraft:white_wool
-fill -32 216 -32 31 222 31 minecraft:air replace minecraft:white_wool
-fill -32 223 -32 31 229 31 minecraft:air replace minecraft:white_wool
-fill -32 230 -32 31 236 31 minecraft:air replace minecraft:white_wool
-fill -32 237 -32 31 243 31 minecraft:air replace minecraft:white_wool
-fill -32 244 -32 31 250 31 minecraft:air replace minecraft:white_wool
-fill -32 251 -32 31 257 31 minecraft:air replace minecraft:white_wool
-fill -32 258 -32 31 264 31 minecraft:air replace minecraft:white_wool
-fill -32 265 -32 31 271 31 minecraft:air replace minecraft:white_wool
-fill -32 272 -32 31 278 31 minecraft:air replace minecraft:white_wool
-fill -32 279 -32 31 285 31 minecraft:air replace minecraft:white_wool
-fill -32 286 -32 31 292 31 minecraft:air replace minecraft:white_wool
-fill -32 293 -32 31 299 31 minecraft:air replace minecraft:white_wool
-fill -32 300 -32 31 306 31 minecraft:air replace minecraft:white_wool
-fill -32 307 -32 31 313 31 minecraft:air replace minecraft:white_wool
-fill -32 314 -32 31 319 31 minecraft:air replace minecraft:white_wool
+# 只在 fbo:arena 调用：对局结束、中止或发车中止时清掉全部临时羊毛与追踪标记。
+# 1) 优先按追踪标记精确清除所有已知羊毛；
+execute as @e[type=minecraft:marker,tag=fbo_wool_tracked] at @s run function fbo:blocks/expire
+# 2) 仅当本局确实放置过羊毛时，按记录的 Y 边界（±6..+8 格）兜底扫描漏标羊毛；未放羊毛时 0 条 fill。
+execute if score #wool_has_bounds fbo_tmp matches 1 run scoreboard players operation #cb_y fbo_tmp = #wool_min_y fbo_tmp
+execute if score #wool_has_bounds fbo_tmp matches 1 run function fbo:blocks/clear_band_step
+# 3) 重置本局边界与残留标记
+scoreboard players set #wool_has_bounds fbo_tmp 0
 kill @e[type=minecraft:marker,tag=fbo_wool_tracked]

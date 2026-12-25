@@ -23,3 +23,4 @@ fill 6 65 6 7 66 7 minecraft:deepslate_bricks
 fill -7 65 6 -6 66 7 minecraft:deepslate_bricks
 fill 6 65 -7 7 66 -6 minecraft:deepslate_bricks
 fill -7 65 -7 -6 66 -6 minecraft:deepslate_bricks
+return 1

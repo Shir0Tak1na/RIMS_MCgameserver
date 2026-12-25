@@ -1,6 +1,8 @@
 # 地图接口：发车前由 game/start 在 fbo:arena 内调用。清空整块已加载管理区（x/z=-32..31，y=-64..319）。
 # 每段 64×64×7=28672 格，低于原版 fill 上限 32768；最后一段只到 y=319（高 6）。
 # 然后清掉该独占维度里的所有非玩家实体，避免旧地图的展示实体、标记、箭等残留。
+# 注：正常发车与 mapgen/all 已改用分 tick 的 fbo:arena/wipe_start；本文件保留作同步手动兜底。
+schedule clear fbo:arena/wipe_step
 fill -32 -64 -32 31 -58 31 minecraft:air
 fill -32 -57 -32 31 -51 31 minecraft:air
 fill -32 -50 -32 31 -44 31 minecraft:air
@@ -57,3 +59,5 @@ fill -32 300 -32 31 306 31 minecraft:air
 fill -32 307 -32 31 313 31 minecraft:air
 fill -32 314 -32 31 319 31 minecraft:air
 kill @e[type=!minecraft:player]
+scoreboard players set #wipe_active fbo_tmp 0
+scoreboard players set #wipe_done fbo_tmp 1

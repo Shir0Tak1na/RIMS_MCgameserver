@@ -2,6 +2,8 @@
 function fbo:load
 execute if score #state fbo_state matches 1 run tellraw @s {"text":"[FBO] 对局进行中，暂时不能退出候场。","color":"red"}
 execute if score #state fbo_state matches 1 run return 0
+execute if score #state fbo_state matches 3 run tellraw @s {"text":"[FBO] 竞技场正在清理备场中，暂时不能退出候场。","color":"red"}
+execute if score #state fbo_state matches 3 run return 0
 execute unless entity @s[tag=fbo_pending] run tellraw @s {"text":"[FBO] 你不在候场名单里。","color":"gray"}
 execute unless entity @s[tag=fbo_pending] run return 0
 tag @s remove fbo_pending

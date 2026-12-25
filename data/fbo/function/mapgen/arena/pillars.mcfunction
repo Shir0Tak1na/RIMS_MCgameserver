@@ -14,3 +14,4 @@ fill 8 65 8 10 66 10 minecraft:deepslate_bricks
 fill -10 65 8 -8 66 10 minecraft:deepslate_bricks
 fill 8 65 -10 10 66 -8 minecraft:deepslate_bricks
 fill -10 65 -10 -8 66 -8 minecraft:deepslate_bricks
+return 1

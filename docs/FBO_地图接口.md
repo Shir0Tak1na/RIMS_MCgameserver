@@ -69,7 +69,7 @@ execute unless score #map fbo_tmp matches <你的编号> run return 0
 | 标签（`data/fbo/tags/function/map/…json`） | 调用时机 | 执行上下文 | 必须做的事 |
 |---|---|---|---|
 | `meta` → `#fbo:map/meta` | `fbo:map/resolve` 在发车前，清场之前 | 无固定维度 / `@s`；只适合写计分板和 storage | 守卫后设 `scoreboard players set #map_ok fbo_tmp 1`；用 `scoreboard players set #fall_y fbo_tmp <整数>` 设置淘汰线（可负数）。不读取、不操作世界。 |
-| `build` → `#fbo:map/build` | `arena/reserve_chunks`、`arena/wipe` 之后 | `fbo:arena`，无固定 `@s` | 守卫后只用绝对坐标/自己的 storage 建造。不要 tp 玩家、不要读 `fbo_slot`、不要调用 `game/start` 或自建调度。核心之后会统一清掉落物、发装备、spawn。 |
+| `build` → `#fbo:map/build` | `arena/reserve_chunks`、`arena/wipe`（或分 tick 清场）之后 | `fbo:arena`，无固定 `@s` | 守卫后只用绝对坐标/自己的 storage 建造，**成功时必须执行 `scoreboard players set #build_ok fbo_tmp 1`**（否则 `game/start` 会按建图失败中止发车）。不要 tp 玩家、不要读 `fbo_slot`、不要调用 `game/start` 或自建调度。核心之后会统一清掉落物、发装备、spawn。 |
 | `spawn` → `#fbo:map/spawn` | `fbo:lobby/enter`（发车入图）以及 `fbo:mode/fall_top`（to_top 掉台立即随机复活） | `fbo:arena`，`@s` 是单个 `fbo_alive` 玩家；发车时 `fbo_slot` 为本局固定槽位，复活时核心临时将其换成随机 1..8，调用后恢复 | 守卫后按当前 `@s fbo_slot` 处理 1..8，把该玩家 tp 到对应安全出生点；可以给朝向。不要清背包/加效果/改模式，也不要依赖调用期间槽位的临时值做持久记录，核心在调用前后已经处理。 |
 | `spectate` → `#fbo:map/spectate` | `fbo:player/eliminate`，已移出 `fbo_alive` 并切旁观之后 | `fbo:arena`，`@s` 是淘汰者 | 守卫后把该旁观者 tp 到不挡比赛、能看到场地的位置。不要改回冒险或复活。 |
 | `tick` → `#fbo:map/tick` | 对局进行中每 tick，由 `fbo:event/tick` 调用；在 `event/tick`、`kit/tick`、`blocks/tick` 之前 | `fbo:arena`，无固定 `@s` | 可选。守卫后写自己的逻辑；要操作玩家需 `execute as @a[...]`。不要 `schedule` 自建循环（核心 tick 已驱动）。没有逐 tick 需求时不要在 `tick.json` 登记。 |
@@ -81,6 +81,7 @@ execute unless score #map fbo_tmp matches <你的编号> run return 0
 - `map fbo_cfg`：地图编号配置；当前只启用 `1=mapgen`，`0=classic49` 已停用，加载时 `0` 或越界值会改为 `1`。
 - `#map fbo_tmp`：本次发车解析后的活动地图编号；所有运行时钩子只用它。
 - `#map_ok fbo_tmp`：`resolve` 每次调用前清零；被匹配图的 `meta` 设 `1` 表示注册成功。
+- `#build_ok fbo_tmp`：`game/start` 调用 `#fbo:map/build` 前清零；活动图的 `build` 建造成功时设 `1`，否则发车中止且保留 `fbo_pending` 在主世界。
 - `#fall_y fbo_tmp`：淘汰线。每 tick 玩家 `fbo_py`（整数 Y）`<= #fall_y` 时：
   - `to_death` → `player/eliminate` → `spectate`；
   - `to_top` → `mode/fall_top` 计分、临时随机选 1..8 槽位并调用 `spawn` 立即复活，随后恢复本局固定槽位。
@@ -127,7 +128,7 @@ execute unless score #map fbo_tmp matches 2 run return 0
 然后把内容替换成你的地图：
 
 1. `meta.mcfunction`：保留守卫；保留 `scoreboard players set #map_ok fbo_tmp 1`；把 `fall_y` 改成你需要的高度。淘汰线应低于出生点脚底 Y；例如站在 y=70 的场上，可设为 62。
-2. `build.mcfunction`：模板的 9×9 石台只是最小示例。用 `fill`/`setblock`/`function` 建自己的地图。建议分层、重复调用保持幂等（同一个种子/状态得到同一张图，不残留状态）；每次 fill 的体积 ≤ 32768。所有坐标必须在第 2 节的范围内。不要调用 `fbo:arena/wipe`、`fbo:arena/build` 或 `fbo:game/start`。
+2. `build.mcfunction`：模板的 9×9 石台只是最小示例。用 `fill`/`setblock`/`function` 建自己的地图，建造成功后执行 `scoreboard players set #build_ok fbo_tmp 1`（模板已包含该行与 `return 1`）。建议分层、重复调用保持幂等（同一个种子/状态得到同一张图，不残留状态）；每次 fill 的体积 ≤ 32768。所有坐标必须在第 2 节的范围内。不要调用 `fbo:arena/wipe`、`fbo:arena/build` 或 `fbo:game/start`。
 3. `spawn.mcfunction`：模板中是 9×9 示例台的 8 个示例点。务必为 `fbo_slot=1..8` 各给一个安全、站得住的出生点。`tp @s <x> <y> <z> <yaw> <pitch>` 里的 y 是**脚底**坐标（站在方块顶面时 y = 方块顶面的上一格，例如台面方块 y=63 则人站在 y=64）。
 4. `spectate.mcfunction`：模板用 `tp @s 0.5 72 0.5 0 90`；改成适合你地图尺寸的高空/看台视野。
 5. `tick.mcfunction` / `cleanup.mcfunction`：只有需要时才保留并登记。模板里 `tick`/`cleanup` 只有守卫+`return 0`，没有实际逻辑。不需要时不要登记到对应 JSON 即可（留文件不影响）。
@@ -241,5 +242,5 @@ execute unless score #map fbo_tmp matches 2 run return 0
 - 注册表：`data/fbo/function/mapgen/modules.mcfunction`，每个模块一条 `append value {id,name,w,fn}`。
 - 手动预览：`/function fbo:mapgen/all`（只允许 `#state=0` 空闲时；预留区块 → 全清 `fbo:arena` → 抽取并建造）。只读统计：`/function fbo:mapgen/registry_check`。
 - 正式使用：`/scoreboard players set map fbo_cfg 1` 后正常走 `start` → 报名 → 发车；每次 `game/start` 的 build 标签调用 `fbo:mapgen/run`，随机结果写入 `storage fbo:mapgen sel` 并广播模块名。
-- **添加新随机场地的完整步骤、字段说明、坐标/出生点安全约定、排错与自检命令见 [FBO_mapgen.md](FBO_mapgen.md)。** 添加一个模块只需要新增一个 `mapgen/arena/<id>.mcfunction` 并在 `modules.mcfunction` 追加一行，无需复制整套地图钩子，也不要改 `game/start` 等核心函数。
+- **添加新随机场地的完整步骤、字段说明、坐标/出生点安全约定、排错与自检命令见 [FBO_mapgen.md](FBO_mapgen.md)。** 添加一个模块只需要新增一个 `mapgen/arena/<id>.mcfunction`（**函数末尾必须显式写 `return 1`**，否则 `mapgen/run` 会判定建图失败并中止发车）并在 `modules.mcfunction` 追加一行，无需复制整套地图钩子，也不要改 `game/start` 等核心函数。
 - 当前启用的地图：仅编号 `1` 的 `mapgen` 会按权重随机抽一个 `mapgen/arena/<id>.mcfunction` 模块；`0` 不再登记，`2+` 可留给 `maps/_template` 方式的固定图（如以后需要）。若想让新地图参与随机抽取，直接把建造逻辑写成 `mapgen/arena/<id>.mcfunction` 并在 `mapgen/modules.mcfunction` 追加一行。

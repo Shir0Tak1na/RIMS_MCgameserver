@@ -2,6 +2,21 @@
 advancement revoke @s only fbo:blocks/place
 execute unless score #state fbo_state matches 1 run return 0
 execute unless dimension fbo:arena run return 0
+# 记录本次放置玩家的 Y 边界（-6..+8 格，覆盖 5 格触及距离及玩家身高），用于终局缩小兜底扫描范围。
+execute store result score #wy fbo_tmp run data get entity @s Pos[1] 1
+scoreboard players operation #wy_lo fbo_tmp = #wy fbo_tmp
+scoreboard players remove #wy_lo fbo_tmp 6
+execute if score #wy_lo fbo_tmp matches ..-65 run scoreboard players set #wy_lo fbo_tmp -64
+execute if score #wy_lo fbo_tmp matches 320.. run scoreboard players set #wy_lo fbo_tmp 319
+scoreboard players operation #wy_hi fbo_tmp = #wy fbo_tmp
+scoreboard players add #wy_hi fbo_tmp 8
+execute if score #wy_hi fbo_tmp matches ..-65 run scoreboard players set #wy_hi fbo_tmp -64
+execute if score #wy_hi fbo_tmp matches 320.. run scoreboard players set #wy_hi fbo_tmp 319
+execute if score #wool_has_bounds fbo_tmp matches 0 run scoreboard players operation #wool_min_y fbo_tmp = #wy_lo fbo_tmp
+execute if score #wool_has_bounds fbo_tmp matches 0 run scoreboard players operation #wool_max_y fbo_tmp = #wy_hi fbo_tmp
+execute if score #wool_has_bounds fbo_tmp matches 1 if score #wy_lo fbo_tmp < #wool_min_y fbo_tmp run scoreboard players operation #wool_min_y fbo_tmp = #wy_lo fbo_tmp
+execute if score #wool_has_bounds fbo_tmp matches 1 if score #wy_hi fbo_tmp > #wool_max_y fbo_tmp run scoreboard players operation #wool_max_y fbo_tmp = #wy_hi fbo_tmp
+scoreboard players set #wool_has_bounds fbo_tmp 1
 # 步长 0.05 格、最远 5 格；命中且该格还没有追踪标记时创建标记，避免对同一片羊毛重复计时。
 execute anchored eyes positioned ^ ^ ^0.05 align xyz if block ~ ~ ~ minecraft:white_wool unless entity @e[type=minecraft:marker,tag=fbo_wool_tracked,distance=..0.1] run function fbo:blocks/track_here
 execute anchored eyes positioned ^ ^ ^0.10 align xyz if block ~ ~ ~ minecraft:white_wool unless entity @e[type=minecraft:marker,tag=fbo_wool_tracked,distance=..0.1] run function fbo:blocks/track_here

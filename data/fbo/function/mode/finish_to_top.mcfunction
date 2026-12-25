@@ -11,5 +11,4 @@ execute if score #top_winner_count fbo_tmp matches 1.. run title @a[tag=fbo_winn
 execute if score #top_winner_count fbo_tmp matches 1.. run title @a[tag=fbo_winner] subtitle {"text":"to_top 最高分！","color":"yellow"}
 execute if score #top_winner_count fbo_tmp matches 2.. run title @a[tag=fbo_winner] subtitle {"text":"to_top 并列最高分！","color":"yellow"}
 execute if score #top_winner_count fbo_tmp matches 0 run title @a[tag=fbo_participant] title {"text":"DRAW","color":"gray","bold":true}
-# 恢复 RIMS 默认 HUD 侧栏（与 bridge/colorparty 的清理约定一致）；若未安装原 HUD 则侧栏为空。
-scoreboard objectives setdisplay sidebar rims_hud
+# 侧栏由随后的 fbo:game/cleanup 通过 RIMS 侧栏所有权服务统一释放（不硬编码 rims_hud）。

@@ -1,24 +1,64 @@
 # 对局开始。只操作 FBO 自己的计分板、标签、玩家和 fbo:arena。
+function fbo:load
 execute if score #state fbo_state matches 1 run tellraw @a {"text":"[FBO] 已有一局在进行中。","color":"red"}
 execute if score #state fbo_state matches 1 run return 0
-# 报名阶段只能由 lobby/signup_finish 在倒计时归零后发车，避免绕过 60 秒报名。
+# 报名阶段只能由 rims:plan/enter 在倒计时归零后发车，避免绕过 60 秒报名。
 execute if score #state fbo_state matches 2 run tellraw @a {"text":"[FBO] 报名进行中，请等待倒计时结束或先取消报名。","color":"red"}
 execute if score #state fbo_state matches 2 run return 0
+execute if score #state fbo_state matches 3 run tellraw @a {"text":"[FBO] 竞技场正在清理备场中，请稍候。","color":"red"}
+execute if score #state fbo_state matches 3 run return 0
+
+# 全局互斥直调守卫：若不是从 FBO 自己的 rims:plan/enter 进来，先查 plan_phase 与 rims:plan/taken。
+scoreboard players set #in_fbo_enter fbo_tmp 0
+execute if score plan_game rims_plan matches 5 if score plan_phase rims_plan matches 4 run scoreboard players set #in_fbo_enter fbo_tmp 1
+execute if score #in_fbo_enter fbo_tmp matches 0 if score plan_phase rims_plan matches 1..5 run tellraw @a [{"text":"[RIMS] 已有一场开场计划在进行（玩法 ","color":"red"},{"score":{"name":"plan_game","objective":"rims_plan"}},{"text":"）。先等它结束，或用占用中那个玩法的 stop 命令中止。","color":"red"}]
+execute if score #in_fbo_enter fbo_tmp matches 0 if score plan_phase rims_plan matches 1..5 if score #wipe_done fbo_tmp matches 1 in fbo:arena run function fbo:arena/release_chunks
+execute if score #in_fbo_enter fbo_tmp matches 0 if score plan_phase rims_plan matches 1..5 if score #wipe_done fbo_tmp matches 1 run scoreboard players set #wipe_done fbo_tmp 0
+execute if score #in_fbo_enter fbo_tmp matches 0 if score plan_phase rims_plan matches 1..5 run return 0
+execute if score #in_fbo_enter fbo_tmp matches 0 run scoreboard players set req_game rims_plan 5
+execute if score #in_fbo_enter fbo_tmp matches 0 run scoreboard players set req_force rims_plan 0
+execute if score #in_fbo_enter fbo_tmp matches 0 run function rims:plan/taken
+execute if score #in_fbo_enter fbo_tmp matches 0 if score #busy rims_plan matches 1 run tellraw @a [{"text":"[RIMS] 已有对局或开场在进行（玩法 ","color":"red"},{"score":{"name":"#busy_id","objective":"rims_plan"}},{"text":"）。先结束它（用那个玩法的 stop 命令），再开这一局。","color":"red"}]
+execute if score #in_fbo_enter fbo_tmp matches 0 if score #busy rims_plan matches 1 if score #wipe_done fbo_tmp matches 1 in fbo:arena run function fbo:arena/release_chunks
+execute if score #in_fbo_enter fbo_tmp matches 0 if score #busy rims_plan matches 1 if score #wipe_done fbo_tmp matches 1 run scoreboard players set #wipe_done fbo_tmp 0
+execute if score #in_fbo_enter fbo_tmp matches 0 if score #busy rims_plan matches 1 run return 0
+
 execute store result score #pending fbo_tmp run execute if entity @a[tag=fbo_pending]
 execute if score #pending fbo_tmp < min_players fbo_cfg run tellraw @a [{"text":"[FBO] 人数不足：至少需要 ","color":"red"},{"score":{"name":"min_players","objective":"fbo_cfg"},"color":"yellow"},{"text":" 名候场玩家，当前 ","color":"red"},{"score":{"name":"#pending","objective":"fbo_tmp"},"color":"yellow"},{"text":" 人。","color":"red"}]
+execute if score #pending fbo_tmp < min_players fbo_cfg if score #in_fbo_enter fbo_tmp matches 1 run function fbo:game/abort_start
+execute if score #pending fbo_tmp < min_players fbo_cfg if score #wipe_done fbo_tmp matches 1 run function fbo:game/abort_start
 execute if score #pending fbo_tmp < min_players fbo_cfg run return 0
 execute if score #pending fbo_tmp > max_players fbo_cfg run tellraw @a {"text":"[FBO] 候场人数超过 max_players 上限。","color":"red"}
+execute if score #pending fbo_tmp > max_players fbo_cfg if score #in_fbo_enter fbo_tmp matches 1 run function fbo:game/abort_start
+execute if score #pending fbo_tmp > max_players fbo_cfg if score #wipe_done fbo_tmp matches 1 run function fbo:game/abort_start
 execute if score #pending fbo_tmp > max_players fbo_cfg run return 0
+
+# 若绕过 rims:plan 直接调用 fbo:game/start 且尚未清场，启动分 tick 清场并由回调重新进入。
+execute unless score #wipe_done fbo_tmp matches 1 run scoreboard players set #state fbo_state 3
+execute unless score #wipe_done fbo_tmp matches 1 run scoreboard players set #wipe_mode fbo_tmp 3
+execute unless score #wipe_done fbo_tmp matches 1 run tellraw @a [{"text":"[FBO] ","color":"aqua","bold":true},{"text":"正在清理竞技场并准备发车...","color":"gray"}]
+execute unless score #wipe_done fbo_tmp matches 1 run function fbo:arena/wipe_start
+execute unless score #wipe_done fbo_tmp matches 1 run return 0
+# 消费本次清场完成标志
+scoreboard players set #wipe_done fbo_tmp 0
 
 # 地图接口：把 map 配置解析成已注册的地图，并让地图 meta 设置淘汰线等参数。
 function fbo:map/resolve
+execute unless score #map_ok fbo_tmp matches 1 run tellraw @a [{"text":"[FBO] ","color":"red","bold":true},{"text":"地图解析失败（无可用已注册地图），已中止发车；候场名单保留在主世界。","color":"red"}]
+execute unless score #map_ok fbo_tmp matches 1 run function fbo:game/abort_start
+execute unless score #map_ok fbo_tmp matches 1 run return 0
+
 # 擂台只在 fbo:arena 内重建，与主世界和其他玩法完全隔离。
 # 新维度没有常驻区块，必须先 forceload，否则 fill / tp 找不到落点。
 execute in fbo:arena run function fbo:arena/reserve_chunks
-# 整区清空，避免上一张地图或临时羊毛残留到新地图。
-execute in fbo:arena run function fbo:arena/wipe
-# 地图接口：只有当前选中的地图会执行 build。
+# 地图接口：只有当前选中的地图会执行 build；成功时须置 #build_ok=1。
+scoreboard players set #build_ok fbo_tmp 0
+scoreboard players set #wool_has_bounds fbo_tmp 0
 execute in fbo:arena run function #fbo:map/build
+execute unless score #build_ok fbo_tmp matches 1 run tellraw @a [{"text":"[FBO] ","color":"red","bold":true},{"text":"地图建造失败，已中止发车；候场名单保留在主世界。","color":"red"}]
+execute unless score #build_ok fbo_tmp matches 1 run function fbo:game/abort_start
+execute unless score #build_ok fbo_tmp matches 1 run return 0
+
 # 清掉建图可能产生的掉落物/箭，再进入统一发装流程。
 execute in fbo:arena run function fbo:arena/clear_drops
 

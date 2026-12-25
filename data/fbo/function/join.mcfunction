@@ -4,6 +4,8 @@ execute unless dimension minecraft:overworld run tellraw @s {"text":"[FBO] 请�
 execute unless dimension minecraft:overworld run return 0
 execute if score #state fbo_state matches 1 run tellraw @s {"text":"[FBO] 对局进行中，请等本局结束后再加入。","color":"red"}
 execute if score #state fbo_state matches 1 run return 0
+execute if score #state fbo_state matches 3 run tellraw @s {"text":"[FBO] 竞技场正在清理备场中，请稍候。","color":"red"}
+execute if score #state fbo_state matches 3 run return 0
 execute if entity @s[tag=fbo_pending] run tellraw @s {"text":"[FBO] 你已经在候场名单里了。","color":"gray"}
 execute if entity @s[tag=fbo_pending] run return 0
 execute store result score #pending fbo_tmp run execute if entity @a[tag=fbo_pending]
