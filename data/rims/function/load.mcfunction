@@ -40,12 +40,19 @@ function trace:cfg
 function swon:load
 function swon:dim/init
 
+# Duel 单挑：初始化计分板、配置与 duel:arena 边界
+function duel:load
+function duel:dim/init
+
 # 各玩法的适配层必须在 trace:cfg 之后写，否则会被上面的默认值覆盖。
 # pubb 的写在 pubb:load 里（它在下面，顺序天然正确）；bridge:load 自己挂在 load.json 上、比这里早，所以只能在这儿补
 function bridge:trace_adapt/load
 
 # 分发：大逃杀（PUBB）
 function pubb:load
+
+# Duel /reload 恢复与孤立报名清理
+function duel:on_reload
 
 # trace:data cfg 全局共享；reload 时按仍在运行的玩法恢复最后配置
 execute if score #state swon_state matches 1..4 run function swon:trace_adapt/load

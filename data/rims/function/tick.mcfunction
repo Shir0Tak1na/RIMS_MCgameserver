@@ -18,10 +18,11 @@ execute in pubb:arena run function pubb:game/flow
 execute in pubb:arena run function pubb:hud/tick
 execute in pubb:arena run function pubb:item/paving_egg/tick
 execute in pubb:arena run function pubb:bomb/tick
-# 战桥 / 色盲派对 / 天弃之子
+# 战桥 / 色盲派对 / 天弃之子 / 单挑
 execute in bridge:arena run function bridge:tick
 execute in colorparty:arena run function colorparty:tick
 execute in swon:arena run function swon:tick
+execute in duel:arena run function duel:tick
 
 # 通用开场计划（受理 → 备场 → 倒计时 → 入场）：放在各玩法 tick 之后，
 # 这样「本 tick 刚建好场地」的 ready 能在同一 tick 推进到倒计时 / 入场

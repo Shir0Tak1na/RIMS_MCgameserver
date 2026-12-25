@@ -1,6 +1,6 @@
 # ============================================================
 # 开一场开场计划（唯一入口）：调用前先把 req_* 写好
-#   req_game      1=pubb 2=bridge 3=colorparty 4=swon
+#   req_game      1=pubb 2=bridge 3=colorparty 4=swon 6=duel（5 预留给 fbo）
 #   req_mode      1=大厅（有倒计时） 2=直开（跳过大厅）
 #   req_parallel  1=倒计时与备场并行（PUBB / SWON） 0=备好再倒计时（战桥 / 派对）
 #   req_ticks     倒计时总长（tick；0=不倒数，备好就入场）
@@ -32,6 +32,7 @@ execute if score plan_game rims_plan matches 1 run data modify storage rims:plan
 execute if score plan_game rims_plan matches 2 run data modify storage rims:plan cur set from storage rims:plan hooks.bridge
 execute if score plan_game rims_plan matches 3 run data modify storage rims:plan cur set from storage rims:plan hooks.colorparty
 execute if score plan_game rims_plan matches 4 run data modify storage rims:plan cur set from storage rims:plan hooks.swon
+execute if score plan_game rims_plan matches 6 run data modify storage rims:plan cur set from storage rims:plan hooks.duel
 
 # 3) 互斥：别的玩法在跑、或自己这套没开 force，就拒绝
 function rims:plan/taken
@@ -42,7 +43,7 @@ execute if score #busy rims_plan matches 1 run return 0
 # 4) 受理钩子（人数、分队、清场、回等待区……）；钩子可以置 plan_reject 表达拒绝
 function rims:plan/hook/admit
 execute if score plan_reject rims_plan matches 1 run function rims:plan/free
-execute if score plan_reject rims_plan matches 1 run return 0
+execute unless score plan_phase rims_plan matches 1 run return 0
 
 # 5) 备场钩子 → 阶段推进
 function rims:plan/hook/build

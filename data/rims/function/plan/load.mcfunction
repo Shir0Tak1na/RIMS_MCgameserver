@@ -13,6 +13,7 @@ data modify storage rims:plan hooks.pubb set value {admit:"pubb:plan/admit",buil
 data modify storage rims:plan hooks.bridge set value {admit:"bridge:start_impl",build:"rims:plan/nop",countdown_start:"bridge:plan/countdown_start",countdown_tick:"bridge:game/countdown_tick",hold:"bridge:plan/hold",enter:"bridge:game/go",abort:"bridge:stop_impl"}
 data modify storage rims:plan hooks.colorparty set value {admit:"colorparty:start_impl",build:"rims:plan/nop",countdown_start:"colorparty:game/to_countdown",countdown_tick:"colorparty:game/countdown_tick",hold:"colorparty:plan/hold",enter:"colorparty:plan/enter",abort:"colorparty:stop_impl"}
 data modify storage rims:plan hooks.swon set value {admit:"swon:plan/admit",build:"swon:plan/build",countdown_start:"swon:plan/countdown_start",countdown_tick:"swon:lobby/tick",hold:"swon:plan/hold",enter:"swon:lobby/finish",abort:"swon:lobby/cancel"}
+data modify storage rims:plan hooks.duel set value {admit:"duel:plan/admit",build:"duel:plan/build",countdown_start:"duel:plan/countdown_start",countdown_tick:"duel:plan/countdown_tick",hold:"duel:plan/hold",enter:"duel:plan/enter",abort:"duel:plan/abort"}
 
 # /reload 后计划槽一律归零：旧排程 / 旧回调不能把新会话拉回上一局的半截流程
 function rims:plan/free

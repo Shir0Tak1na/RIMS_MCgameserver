@@ -1,0 +1,19 @@
+# 选手入场前状态准备：保存主世界回传坐标、清背包/状态、满血满饱食、接入 trace: 伤害统计
+function duel:lobby/save_pos
+clear @s
+effect clear @s
+gamemode survival @s
+effect give @s minecraft:instant_health 1 10 true
+effect give @s minecraft:saturation 1 10 true
+scoreboard players set @s duel_heal 0
+scoreboard players set @s duel_hp_last 200
+scoreboard players set @s duel_death 0
+scoreboard players add @s duel_wins 0
+# 接入 RIMS 通用伤害追溯层 trace:
+tag @s add trace_on
+scoreboard players operation @s trace_id = @s duel_slot
+function trace:reset_one
+scoreboard players set @s trace_out 0
+scoreboard players set @s trace_in 0
+advancement revoke @s only duel:trace/attack
+advancement revoke @s only duel:trace/hurt
