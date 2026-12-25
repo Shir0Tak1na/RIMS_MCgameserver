@@ -21,7 +21,9 @@
 
 ### 开场计划管理器（六个玩法共用）
 
-四个主线玩法、FBO 与天坑的开场现在走同一条流水线 `rims:plan`：**受理 → 备场 → 倒计时 → 入场**。天坑同步建场，受理后直接进入「备场 → 入场」，不额外等待倒计时。
+四个主线玩法、FBO 与天坑的开场现在走同一条流水线 `rims:plan`：**受理 → 备场 → 倒计时 → 入场**。
+
+**报名流程（2026-12-25）**：PUBB、战桥、色盲派对、天坑的正常开局已接入与 FBO 一致的聊天栏报名：管理员 `<玩法>:start` 开启报名 → 玩家 `<玩法>:join` / `<玩法>:leave` 加入或退出候场 → 倒计时结束按 `min_players..max_players` 校验，达标才发车；人数不足或中途取消时**候场名单保留**。核心统一复用 `data/rims/function/signup/`，不新增 tick；SWON 与 FBO 原有报名流程不改，`pubb:game/run`、`bridge:start/test`、`colorparty:start/test` 等调试/旧直开入口保留。天坑运行中保留 `pit:join` 中途加入，但仅主世界可发起，并会先恢复会话计时/侧栏；战桥与色盲派对只收生存/冒险报名，战桥预选只在空闲或本局 mode1 报名/备场开放。细节见 [报名流程](docs/报名流程.md)。
 
 - 互斥从 12 条散落的 `if score … run return 0` 收成一张表（`rims:plan/taken`）；
 - 「等建图」「倒计时」「超时强推 / 建图失败不强推」只在一个地方实现；
@@ -64,10 +66,15 @@ rims:dim/evacuate 送回主世界（位置 + 个人重生点一起复位）
 |---|---|
 | `/function rims:load` | `/reload` 后入口（由 `minecraft:tags/function/load.json` 调用） |
 | `/function rims:dim/where` | 告诉你现在在哪个维度 |
-| `/function pubb:start` / `pubb:game/run` | 大厅开局（60 秒倒计时）/ 跳过大厅直接开 |
+| `/function pubb:start` | 开启 PUBB 报名（默认 60 秒，报名与建图并行；人数达标自动发车） |
+| `/function pubb:join` / `pubb:leave` | 玩家加入 / 退出 PUBB 报名候场（可提前预报名） |
+| `/function pubb:game/run` | 训练/调试直开：跳过报名与倒计时，建好即入场 |
 | `/function pubb:cfg` | PUBB 配置菜单（阶段时长、圈速、物资数量……） |
 | `/function pubb:diag` | 建图/失败诊断 |
+| `/function bridge:start` / `/function bridge:join` / `/function bridge:leave` | 战桥开启报名 / 玩家报名、退出候场（预选队仍用 `bridge:join/red`、`blue`、`leave`） |
+| `/function colorparty:start` / `/function colorparty:join` / `/function colorparty:leave` | 色盲派对开启报名 / 玩家报名、退出候场 |
 | `/function bridge:status` | 战桥比分与就绪状态 |
+| `/function pit:start` / `/function pit:join` / `/function pit:leave` | 天坑：管理员开启报名 / 玩家报名候场（主世界对局中可直接加入，并恢复计时/侧栏）/ 退出候场或对局 |
 | `/function bridge:debug/build` | 按模板重建战桥场地 |
 | `/function colorparty:debug/build` | 重建派对棋盘 |
 | `/function rims:dim/back` | 把自己送回主世界等待区 |

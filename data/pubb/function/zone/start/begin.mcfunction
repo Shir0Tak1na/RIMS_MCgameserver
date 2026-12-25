@@ -1,12 +1,14 @@
 # 初始化世界与边界，然后自动开始第一阶段
 # 参赛者 = 生存 / 冒险；创造 / 旁观 = 观众：不转生存、不登记、不清包、不发装备、不计数
 # 上一局被淘汰的人放回生存（stop 里已经做过，这里兜底）
-execute in pubb:arena run gamemode survival @a[tag=eliminated]
-execute in pubb:arena run gamemode survival @a[gamemode=adventure]
+# 参赛候选：报名模式由入场钩子只给报名成功者，直开/旧调试路径全体生存冒险（roster/all）
+execute unless entity @a[tag=pubb_roster] run function pubb:roster/all
+execute in pubb:arena run gamemode survival @a[tag=pubb_roster,tag=eliminated]
+execute in pubb:arena run gamemode survival @a[tag=pubb_roster,gamemode=adventure]
 gamerule keep_inventory true
 # 先把参赛名单定下来：下面所有「清包 / 发装备 / 加血量」都只对这份名单生效
 tag @a remove alive
-execute in pubb:arena run tag @a[gamemode=survival] add alive
+execute in pubb:arena run tag @a[tag=pubb_roster,gamemode=survival] add alive
 # 开局再次兜底：清掉地图区域内残留的掉落物/船/矿车/生物等
 function pubb:reset/entities
 # 开局清空参赛者背包（主背包 + 装备 + 副手）；末影箱和鞘翅也单独清，避免夹带

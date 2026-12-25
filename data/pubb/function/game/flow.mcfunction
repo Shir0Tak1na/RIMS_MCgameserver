@@ -48,8 +48,9 @@ execute in pubb:arena run execute if score state rims_game matches 1..7 as @a[ta
 execute if score state rims_game matches 3..5 run function pubb:game/check
 execute if score state rims_game matches 7 run function pubb:game/check
 # 大厅/建图阶段统一冒险模式，防止破坏地图；跳伞起飞时由 pubb:drop/launch 切回生存
-# 只把「生存」转成冒险：创造 / 旁观是观众，不被拉过来
-execute in pubb:arena run execute if score state rims_game matches 1..2 as @a[gamemode=survival] run gamemode adventure @s
+# mode1 报名/备场时不能在这里按全服模式抓人：正常入场只由 plan/admit_player 转换报名者。
+# mode2 直开保留旧行为：只把「生存」转成冒险；创造 / 旁观是观众，不被拉过来
+execute unless score plan_mode rims_plan matches 1 in pubb:arena run execute if score state rims_game matches 1..2 as @a[gamemode=survival] run gamemode adventure @s
 # 一次性 RPG：打空后发射火球并消耗本体（同时兜底 shot 成就未触发）
 execute as @a if items entity @s weapon.mainhand minecraft:crossbow[minecraft:custom_data~{id:"rims:firework_crossbow",state:1}] unless data entity @s SelectedItem.components."minecraft:charged_projectiles"[0] run function pubb:item/firework_crossbow/rpg_fire_main
 execute as @a if items entity @s weapon.offhand minecraft:crossbow[minecraft:custom_data~{id:"rims:firework_crossbow",state:1}] unless items entity @s weapon.mainhand minecraft:crossbow[minecraft:custom_data~{id:"rims:firework_crossbow"}] unless data entity @s Inventory[{Slot:-106b}].components."minecraft:charged_projectiles"[0] run function pubb:item/firework_crossbow/rpg_fire_off

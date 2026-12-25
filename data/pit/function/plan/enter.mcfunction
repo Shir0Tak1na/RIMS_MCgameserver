@@ -1,3 +1,5 @@
-# 入场钩子：build 已建立会话并激活服务；只把玩家调用者送入天坑。
-# 控制台/命令方块调用时不传送，仅完成开局。
-execute if entity @s[type=minecraft:player] run function pit:player/enter
+# 入场钩子：mode 2 直开沿用旧路径（只送入玩家调用者）；mode 1 按报名名单入场
+execute if score plan_mode rims_plan matches 2 run function pit:plan/enter_direct
+execute if score plan_mode rims_plan matches 2 run return 0
+execute unless score plan_mode rims_plan matches 1 run return 0
+function pit:plan/enter_signup

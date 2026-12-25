@@ -21,6 +21,8 @@ scoreboard players operation @s pit_rank = @s pit_kills
 scoreboard players add @s pit_health 0
 tag @s add pit_player
 tag @s remove pit_dead
+# 报名成功的玩家在入场时消费通用候场标记（直接加入者也清掉可能残留的候场身份）
+execute if entity @s[tag=rims_signup_pending,scores={rims_signup_game=6}] run function rims:signup/consume
 gamemode adventure @s
 clear @s
 effect clear @s

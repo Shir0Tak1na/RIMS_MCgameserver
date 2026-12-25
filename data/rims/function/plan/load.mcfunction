@@ -10,11 +10,11 @@ scoreboard objectives add rims_plan dummy "RIMS Plan"
 # 钩子表：阶段 → 函数 id。每一项都必须有值，空缺的用 rims:plan/nop 顶。
 # 注意：钩子必须是普通（非宏）函数，否则 _call 会因缺参整条失败。
 data modify storage rims:plan hooks.pubb set value {admit:"pubb:plan/admit",build:"pubb:plan/build",countdown_start:"pubb:plan/countdown_start",countdown_tick:"pubb:plan/countdown_tick",hold:"pubb:plan/hold",enter:"pubb:plan/enter",abort:"pubb:plan/abort"}
-data modify storage rims:plan hooks.bridge set value {admit:"bridge:start_impl",build:"rims:plan/nop",countdown_start:"bridge:plan/countdown_start",countdown_tick:"bridge:game/countdown_tick",hold:"bridge:plan/hold",enter:"bridge:game/go",abort:"bridge:stop_impl"}
-data modify storage rims:plan hooks.colorparty set value {admit:"colorparty:start_impl",build:"rims:plan/nop",countdown_start:"colorparty:game/to_countdown",countdown_tick:"colorparty:game/countdown_tick",hold:"colorparty:plan/hold",enter:"colorparty:plan/enter",abort:"colorparty:stop_impl"}
+data modify storage rims:plan hooks.bridge set value {admit:"bridge:start_impl",build:"rims:plan/nop",countdown_start:"bridge:plan/countdown_start",countdown_tick:"bridge:game/countdown_tick",hold:"bridge:plan/hold",enter:"bridge:plan/enter",abort:"bridge:plan/abort"}
+data modify storage rims:plan hooks.colorparty set value {admit:"colorparty:start_impl",build:"rims:plan/nop",countdown_start:"colorparty:game/to_countdown",countdown_tick:"colorparty:game/countdown_tick",hold:"colorparty:plan/hold",enter:"colorparty:plan/enter",abort:"colorparty:plan/abort"}
 data modify storage rims:plan hooks.swon set value {admit:"swon:plan/admit",build:"swon:plan/build",countdown_start:"swon:plan/countdown_start",countdown_tick:"swon:lobby/tick",hold:"swon:plan/hold",enter:"swon:lobby/finish",abort:"swon:lobby/cancel"}
 data modify storage rims:plan hooks.fbo set value {admit:"fbo:plan/admit",build:"fbo:plan/build",countdown_start:"fbo:plan/countdown_start",countdown_tick:"fbo:plan/countdown_tick",hold:"fbo:plan/hold",enter:"fbo:plan/enter",abort:"fbo:plan/abort"}
-data modify storage rims:plan hooks.pit set value {admit:"rims:plan/nop",build:"pit:plan/build",countdown_start:"rims:plan/nop",countdown_tick:"rims:plan/nop",hold:"rims:plan/nop",enter:"pit:plan/enter",abort:"pit:plan/abort"}
+data modify storage rims:plan hooks.pit set value {admit:"rims:plan/nop",build:"pit:plan/build",countdown_start:"pit:plan/countdown_start",countdown_tick:"pit:plan/countdown_tick",hold:"rims:plan/nop",enter:"pit:plan/enter",abort:"pit:plan/abort"}
 
 # /reload 后计划槽一律归零：旧排程 / 旧回调不能把新会话拉回上一局的半截流程
 function rims:plan/free

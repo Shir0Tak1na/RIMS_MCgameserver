@@ -8,6 +8,7 @@
 |---|---|
 | [名称空间结构](名称空间结构.md) | 各命名空间、目录和注册表的当前分工；冻结 id；新增内容该放哪；`opencase` 的兼容定位 |
 | [游戏流程与状态机](游戏流程与状态机.md) | 一局的完整链路、状态表、入口、守卫与配置项 |
+| [报名流程](报名流程.md) | 2026-12-25 起 PUBB／战桥／色盲派对／天坑共用 FBO 式聊天栏报名：命令、人数门槛、候场保留、mode1/mode2 分工、通用 `rims:signup` 模块 |
 | [开场计划管理器](开场计划管理器.md) | 六个玩法共用的开场流水线：阶段、钩子表、互斥、备场门禁、加新玩法 |
 | [音乐播放](音乐播放.md) | `rims:music`：大厅 / 开场 / 缩圈 / 终局 / 死斗 cue、停止策略、加曲步骤 |
 | [伤害追溯](伤害追溯.md) | `trace:` 通用层：接入契约、加成拆解、双向伤害、推演链与已知边界 |
@@ -54,16 +55,17 @@
 
 ## 快速入口
 
-- 开一局：`/function pubb:game/run`（跳过大厅，建完图就进）
-- 大厅开局：`/function pubb:start`（60 秒倒计时 + 后台建图）
+- 开一局：`/function pubb:game/run`（调试直开，跳过报名，建完图就进）
+- 报名开局：`/function pubb:start`（60 秒报名 + 后台建图）；玩家用 `pubb:join` / `pubb:leave` 报名或退出，人数达标自动发车
 - 中止：`/function pubb:stop`
 - 看状态：`/function pubb:game/status`；看建图/失败详情：`/function pubb:diag`
 - 配置菜单：`/function pubb:cfg`
 - PUBB 获取菜单：`/function pubb:give/list`；异色食物直取：`/function pubb:give/food_list`；扩展物品：`/function pubb:give/ext_menu`
-- 战桥：`/function bridge:start`（分队规则见 `README_bridge_colorparty.md`）；中止 `/function bridge:stop`
-- 色盲派对：`/function colorparty:start`；中止 `/function colorparty:stop`
+- 战桥：`/function bridge:start` 开启报名，玩家 `/function bridge:join` / `bridge:leave`（预选队仍用 `bridge:join/red|blue`，分队规则见 `README_bridge_colorparty.md`）；中止 `/function bridge:stop`
+- 色盲派对：`/function colorparty:start` 开启报名，玩家 `/function colorparty:join` / `colorparty:leave`；中止 `/function colorparty:stop`
 - 天弃之子：`/function swon:lobby`（报名大厅）/ `/function swon:start`（立即发车）；中止 `/function swon:stop`
-- 天坑：`/function pit:start`（或 `pit:join`）；单人退出 `/function pit:leave`（最后一人离场后自动结束）；管理员中止 `/function pit:stop`
+- 天坑：`/function pit:start` 开启报名，玩家 `/function pit:join` / `pit:leave`（主世界对局进行中 `pit:join` 可直接中途加入并先恢复计时/侧栏；最后一人离场后自动结束）；管理员中止 `/function pit:stop`
+- 报名机制总览：见 [报名流程](报名流程.md)
 - 开场计划：`/function rims:plan/status`；排障 `/function probe:plan`
 - 音乐：`/function rims:music/status`；排障 `/function probe:music`
 

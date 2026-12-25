@@ -54,8 +54,8 @@ execute if score plan_phase rims_plan matches 2..5 if score plan_game rims_plan 
 execute if score plan_phase rims_plan matches 2..5 if score plan_game rims_plan matches 3 if score state cp_state matches 0 run scoreboard players add #an probe 1
 execute if score plan_phase rims_plan matches 2..5 if score plan_game rims_plan matches 5 if score #state fbo_state matches 0 run tellraw @s [{"text":"[计划] FBO 的开场计划在跑，但 #state fbo_state 已经是 0","color":"red"}]
 execute if score plan_phase rims_plan matches 2..5 if score plan_game rims_plan matches 5 if score #state fbo_state matches 0 run scoreboard players add #an probe 1
-execute if score plan_phase rims_plan matches 2..5 if score plan_game rims_plan matches 6 if score #state pit_state matches 0 run tellraw @s [{"text":"[计划] 天坑的开场计划在跑，但 #state pit_state 已经是 0","color":"red"}]
-execute if score plan_phase rims_plan matches 2..5 if score plan_game rims_plan matches 6 if score #state pit_state matches 0 run scoreboard players add #an probe 1
+execute if score plan_phase rims_plan matches 2..5 if score plan_game rims_plan matches 6 if score plan_mode rims_plan matches 2 if score #state pit_state matches 0 run tellraw @s [{"text":"[计划] 天坑直开计划（mode 2）在跑，但 #state pit_state 已经是 0","color":"red"}]
+execute if score plan_phase rims_plan matches 2..5 if score plan_game rims_plan matches 6 if score plan_mode rims_plan matches 2 if score #state pit_state matches 0 run scoreboard players add #an probe 1
 # 7 备场偏慢：计划进了备场但 90 秒还没拿到场地就绪（120 秒会自动取消，先看 diag / 模板）
 execute if score plan_phase rims_plan matches 2 if score plan_age rims_plan matches 1800.. run tellraw @s [{"text":"[计划] 备场超过 90 秒仍未就绪：看 /function probe:plan 与对应玩法的 diag（120 秒会自动取消）","color":"red"}]
 execute if score plan_phase rims_plan matches 2 if score plan_age rims_plan matches 1800.. run scoreboard players add #an probe 1

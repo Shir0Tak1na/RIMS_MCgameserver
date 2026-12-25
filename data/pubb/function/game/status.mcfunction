@@ -4,4 +4,6 @@ tellraw @s {"text":"状态机：","color":"gray","extra":[{"score":{"name":"stat
 tellraw @s {"text":"地图就绪：","color":"gray","extra":[{"score":{"name":"#map_ready","objective":"rims_game"}},{"text":"   建图进度：","color":"gray"},{"score":{"name":"mg_i","objective":"mapgen"}},{"text":" / 25   失败标记：","color":"gray"},{"score":{"name":"#map_failed","objective":"rims_game"}},{"text":"   失败模块：","color":"gray"},{"score":{"name":"mg_failed","objective":"mapgen"}}]}
 tellraw @s {"text":"空投：active=","color":"gray","extra":[{"score":{"name":"drop_active","objective":"rims_drop"}},{"text":"  wait=","color":"gray"},{"score":{"name":"drop_wait","objective":"rims_drop"}},{"text":"  timer=","color":"gray"},{"score":{"name":"drop_timer","objective":"rims_drop"}}]}
 tellraw @s {"text":"开场等待：","color":"gray","extra":[{"score":{"name":"lobby_time","objective":"rims_game"}},{"text":"   存活：","color":"gray"},{"score":{"name":"alive","objective":"rims_game"}}]}
+function pubb:signup/limits
+function rims:signup/status
 function rims:plan/status
