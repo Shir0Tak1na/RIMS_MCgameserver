@@ -26,6 +26,9 @@ tellraw @a {"text": "当前版本Latest,2026/12/23,ver0.9.1","color": "#1fffa5"}
 # 通用开场计划管理器：计分板 + 钩子表（四个玩法的开场都接入这里）
 function rims:plan/load
 
+# 通用 UI 侧栏所有权服务
+function rims:ui/load
+
 # 音乐播放：计分板 + 先停一遍上一轮残留
 function rims:music/load
 

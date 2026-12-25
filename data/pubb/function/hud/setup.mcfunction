@@ -1,3 +1,5 @@
+# 注册默认侧栏（即使小游戏进行中提前 return，reload 后也能保持默认项可回退）
+data modify storage rims:ui default_sidebar set value "rims_hud"
 # 小游戏进行中不要抢侧边栏（reload 时也不要把 rims_hud 顶回去）
 execute if score state br_state matches 1.. run return 0
 execute if score state cp_state matches 1.. run return 0
@@ -34,4 +36,3 @@ team join hud_phase 阶段
 team join hud_time 剩余
 team join hud_alive 存活
 team join hud_border 边界
-

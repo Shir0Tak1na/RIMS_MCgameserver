@@ -14,7 +14,14 @@ execute if score plan_phase rims_plan matches 1..5 unless score req_force rims_p
 execute if score plan_phase rims_plan matches 1..5 unless score req_force rims_plan matches 1 run return 0
 execute if score plan_phase rims_plan matches 1..5 run function rims:plan/free
 
-# 2) 受理：把请求抄进计划槽
+# 2) 互斥：先判定再写入计划槽——被拒时不覆盖 plan_game，避免留下「玩法已写入但计划空闲」的残影
+#    taken 只看 req_game / req_force 与各玩法状态，不依赖 plan_game
+function rims:plan/taken
+execute if score #busy rims_plan matches 1 run tellraw @s [{"text":"[RIMS] 已有对局或开场在进行（玩法 ","color":"red"},{"score":{"name":"#busy_id","objective":"rims_plan"}},{"text":"）。先结束它（用那个玩法的 stop 命令），再开这一局。","color":"red"}]
+execute if score #busy rims_plan matches 1 run function rims:plan/free
+execute if score #busy rims_plan matches 1 run return 0
+
+# 3) 受理：把请求抄进计划槽
 scoreboard players operation plan_game rims_plan = req_game rims_plan
 scoreboard players operation plan_mode rims_plan = req_mode rims_plan
 scoreboard players operation plan_parallel rims_plan = req_parallel rims_plan
@@ -33,16 +40,11 @@ execute if score plan_game rims_plan matches 2 run data modify storage rims:plan
 execute if score plan_game rims_plan matches 3 run data modify storage rims:plan cur set from storage rims:plan hooks.colorparty
 execute if score plan_game rims_plan matches 4 run data modify storage rims:plan cur set from storage rims:plan hooks.swon
 
-# 3) 互斥：别的玩法在跑、或自己这套没开 force，就拒绝
-function rims:plan/taken
-execute if score #busy rims_plan matches 1 run tellraw @s [{"text":"[RIMS] 已有对局或开场在进行（玩法 ","color":"red"},{"score":{"name":"#busy_id","objective":"rims_plan"}},{"text":"）。先结束它（用那个玩法的 stop 命令），再开这一局。","color":"red"}]
-execute if score #busy rims_plan matches 1 run function rims:plan/free
-execute if score #busy rims_plan matches 1 run return 0
-
 # 4) 受理钩子（人数、分队、清场、回等待区……）；钩子可以置 plan_reject 表达拒绝
 function rims:plan/hook/admit
 execute if score plan_reject rims_plan matches 1 run function rims:plan/free
-execute if score plan_reject rims_plan matches 1 run return 0
+# free 会同时清 plan_reject；释放后改看阶段，确保拒绝/自行释放的钩子不会掉进备场推进
+execute unless score plan_phase rims_plan matches 1 run return 0
 
 # 5) 备场钩子 → 阶段推进
 function rims:plan/hook/build

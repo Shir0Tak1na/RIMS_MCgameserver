@@ -1,5 +1,20 @@
 # 变更记录
 
+> 上传记录约定：每次上传 GitHub 的变更在顶部登记；上传时间取实际推送时刻，精确到秒（UTC+08:00）。条目名只用于标记这次上传，不代表版本号；版本仍以 `pack.mcmeta` 和各处版本串为准。
+
+## 2026-12-25 20:50:19（UTC+08:00）— 公共层修复
+
+**上传时间：2026-12-25 20:50:19（UTC+08:00）**
+**状态：已推送至 `origin/main`**
+
+- **开场计划互斥**：`rims:plan/open` 改为先调用 `rims:plan/taken` 判定互斥，再写入计划槽；被其他对局拒绝时不再覆盖原 `plan_game`。受理钩子清掉 `plan_reject` 后改为检查 `plan_phase`，钩子自行释放计分板后不会继续进入备场。
+- **天弃之子**：`final/tick` 只在计时从 1 归零时触发 `final/zone_lock`；平局与猎杀者结束的存活时间私信只发给参赛者本人，不再把 `@s` 计分板内容广播给所有人。
+- **音乐**：`rims:music/stop` 同时撤销尚未到点的 `play_pending` 延迟任务并移除 `pending.id`，避免停歌后 4 tick 又被旧回调重新起歌。
+- **公共 UI 侧栏**：新增 `rims:ui/load` 与 `rims:ui/sidebar/{acquire,apply,release,sync}` 所有权栈；`rims:load` 负责初始化，PUBB 的 `hud/setup` 注册默认侧栏，供各玩法接入时避免互相抢侧边栏。
+- **探针**：互斥探针覆盖天弃之子的 1..6 状态区间。
+- **静态检查工具**：`tools/check_pack.py` 支持校验函数标签引用及所有命名空间下的函数标签文件。
+- **验证**：`check_pack.py` 通过（函数 1815，引用 6614，宏 496，JSON 行 1037）；`check_dimension_scope.py` 通过（仅保留既有的 10 条 WARN）；`check_loot.py` 通过（仅保留既有的 3 条容量 WARN）。未运行游戏内回归。
+
 ### 2026-12-24 · 跨维度选择器安全修复（版本不变，未升版）
 
 - **根因实证**：隔离 26.3 服务端 marker 计分探针确认，裸 `@a/@e` 即使位于 `execute in <维度>` / `execute in … run execute as @e` 内仍跨所有已加载维度；选择器加 `distance=0..` 才锁定执行维度。此前 `rims:tick` 的“选择器是维度作用域”注释不成立，已修正。
