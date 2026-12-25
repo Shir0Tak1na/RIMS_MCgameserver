@@ -5,577 +5,92 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "minecraft:copper_ingot",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 1
-            }
-          ],
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:copper_ingot",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 2
-            }
-          ],
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:copper_ingot",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 3
-            }
-          ],
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:copper_ingot",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 4
-            }
-          ],
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:iron_ingot",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 1
-            }
-          ],
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:iron_ingot",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 2
-            }
-          ],
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:iron_ingot",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 3
-            }
-          ],
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:iron_ingot",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 4
-            }
-          ],
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:gold_ingot",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 1
-            }
-          ],
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:gold_ingot",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 2
-            }
-          ],
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:gold_ingot",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 3
-            }
-          ],
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:gold_ingot",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 4
-            }
-          ],
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:diamond",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 1
-            }
-          ],
-          "weight": 1
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:diamond",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 2
-            }
-          ],
-          "weight": 1
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:diamond",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 3
-            }
-          ],
-          "weight": 1
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:diamond",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 4
-            }
-          ],
-          "weight": 1
-        },
-        {
-          "type": "minecraft:empty",
-          "weight": 4
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/material/rare/feather",
-          "weight": 9
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/material/rare/stick",
-          "weight": 9
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/material/rare/string",
-          "weight": 9
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/material/rare/flint",
-          "weight": 9
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/material/rare/leather",
-          "weight": 9
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/material/rare/coal",
-          "weight": 9
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/material/rare/paper",
-          "weight": 9
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/material/rare/charcoal",
-          "weight": 9
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/material/rare/clay_ball",
-          "weight": 9
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/material/rare/brick",
-          "weight": 9
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/material/rare/gunpowder",
-          "weight": 9
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/material/rare/redstone",
-          "weight": 9
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/material/rare/book",
-          "weight": 9
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/material/rare/quartz",
-          "weight": 9
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/material/rare/slime_ball",
-          "weight": 9
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/material/rare/amethyst_shard",
-          "weight": 9
+          "weight": 153
         },
         {
           "type": "minecraft:empty",
-          "weight": 16
+          "weight": 272
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 480
         }
       ]
     }

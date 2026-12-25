@@ -7,9 +7,9 @@ Static item templates (artifact/, food/, tainted/, item/) are source assets, not
 """
 from pathlib import Path
 from fractions import Fraction
-from math import gcd, lcm
+from math import factorial, gcd, lcm
 import argparse, copy, hashlib, json, shutil, sys
-from itertools import combinations
+from itertools import combinations, product
 
 REPO = Path(__file__).resolve().parents[1]
 SRC = REPO / "loot_source/pubb"
@@ -325,6 +325,21 @@ def normalize_entries(entries):
     return entries
 
 
+def normalize_high_precision_entries(entries):
+    fs = [Fraction(e.get("weight", 1)) for e in entries]
+    target = 100_000_000
+    total = sum(fs)
+    weights = []
+    for fraction in fs:
+        value = fraction * target / total
+        whole, remainder = divmod(value.numerator, value.denominator)
+        weights.append(max(1, whole + int(2 * remainder >= value.denominator)))
+    divisor = gcd(*weights)
+    for entry, weight in zip(entries, weights):
+        entry["weight"] = weight // divisor
+    return entries
+
+
 def as_ref(id, weight=None, quality=None):
     e = {"type": "minecraft:loot_table", "value": id}
     if weight is not None:
@@ -348,13 +363,24 @@ def make_offer(entries):
     return rawwith(entries, 1)
 
 
+def add_empty_probability(obj, probability=Fraction(15, 100)):
+    """Append one empty outcome at the requested probability in every pool."""
+    for pool in obj.get("pools", []):
+        entries = pool.get("entries", [])
+        total = sum(Fraction(entry.get("weight", 1)) for entry in entries)
+        empty_weight = total * probability / (1 - probability)
+        entries.append({"type": "minecraft:empty", "weight": empty_weight})
+        pool["entries"] = normalize_entries(entries)
+    return obj
+
+
 # Outer category weights in percent. Every row sums to exactly 100.
 OUTER = {
     "rare": {"weapon": 9, "armor": 10, "tool": 16, "tactic": 11, "material": 7, "block": 12, "food": 15, "ammo": 12, "potion": 8},
     "epic": {"weapon": 6, "armor": 13, "tool": 13, "tactic": 16, "material": 10, "block": 10, "food": 9, "ammo": 7, "potion": 16},
     "legendary": {"weapon": 6, "armor": 11, "tool": 9, "tactic": 16, "material": 20, "block": 16, "food": 10, "ammo": 5, "potion": 7},
 }
-ROLLS = {"rare": 25, "epic": 29, "legendary": 30, "carepackage": 30}
+CATEGORY_DRAWS = {"rare": 12, "epic": 14, "legendary": 16}
 CATS = load(SRC / "categories.json")
 RARE = load(SRC / "rarity.json")
 assert CATS["infinite"]["english"] == "Infinite" and RARE["iridescent"]["english"] == "IRIDESCENT"
@@ -518,6 +544,10 @@ def tactic_item(tier, name, count=None):
     return with_count(e, count)
 
 
+def tactic_weight_scale(name):
+    return Fraction(1, 5) if (LT / "item" / (name + ".json")).exists() else Fraction(1)
+
+
 def mark_tactic(entry):
     """Tag this generated tactic so the lamp can identify it after pickup.
 
@@ -543,11 +573,12 @@ def build_tactic(tier):
     for g in tactic_groups():
         total = Fraction(sum(g["weights"].values()))
         gs = Fraction(g["weights"][tier], 1) / total
-        units = Fraction(len(g["items"]), 1) + Fraction(len(g["inf"]), 10)
+        units = sum((tactic_weight_scale(name) for name in g["items"]), Fraction(0)) \
+            + Fraction(len(g["inf"]), 50)
         for name in g["items"]:
             for count, subw in tactic_variants(tier, name):
                 e = mark_tactic(tactic_item(tier, name, count))
-                e["weight"] = gs * subw / units
+                e["weight"] = gs * subw * tactic_weight_scale(name) / units
                 entries.append(e)
         for inf in g["inf"]:
             # Infinite templates carry their own IRIDESCENT/Infinite stamps.  They are
@@ -555,22 +586,39 @@ def build_tactic(tier):
             # canonical source must already be classified; stamping here would both
             # duplicate the labels and leave those runtime paths unclassified.
             e = mark_tactic(read_stock("pubb:artifact/infinite/" + inf))
-            e["weight"] = gs * Fraction(1, 10) / units
+            e["weight"] = gs * Fraction(1, 50) / units
             entries.append(e)
-    return make_offer(entries)
+    return {"type": "minecraft:generic", "pools": [
+        {"rolls": 1, "entries": normalize_high_precision_entries(entries)}
+    ]}
 
 
 MATERIAL_TINT_BASES = ["feather", "stick", "string", "flint", "leather", "coal", "paper", "charcoal", "clay_ball", "brick", "gunpowder", "redstone", "book", "quartz", "slime_ball", "amethyst_shard"]
 
 
+METAL_WEIGHTS = {
+    "rare": {"copper_ingot": 30, "iron_ingot": 30, "gold_ingot": 20, "diamond": 10},
+    "epic": {"copper_ingot": 18, "iron_ingot": 27, "gold_ingot": 27, "diamond": 18},
+    "legendary": {"copper_ingot": 45, "iron_ingot": 90, "gold_ingot": 90, "diamond": 135},
+}
+
+
+def metal_count_max(tier, item):
+    base_max = {"rare": 4, "epic": 6, "legendary": 8}[tier]
+    return base_max if item == "diamond" else base_max * 2
+
+
+def build_metal_offer(tier):
+    entries = [fresh_item(name, tier, "material", count=(1, metal_count_max(tier, name)), weight=weight)
+               for name, weight in METAL_WEIGHTS[tier].items()]
+    return make_offer(entries)
+
+
 def build_material(tier, care=False):
-    metal = {"rare": {"copper_ingot": 30, "iron_ingot": 30, "gold_ingot": 20, "diamond": 10}, "epic": {"copper_ingot": 18, "iron_ingot": 27, "gold_ingot": 27, "diamond": 18}, "legendary": {"copper_ingot": 45, "iron_ingot": 90, "gold_ingot": 90, "diamond": 135}}[tier]
-    ment = [fresh_item(name, tier, "material", count=(1, 4), weight=w) for name, w in metal.items()]
-    ment.append({"type": "minecraft:empty", "weight": 40 if tier == "legendary" else 10})
     tint_tier = "carepackage" if care else tier
     oent = [as_ref(f"pubb:tint/material/{tint_tier}/{base}", 45) for base in MATERIAL_TINT_BASES]
     oent.append({"type": "minecraft:empty", "weight": 80})
-    return {"type": "minecraft:generic", "pools": [{"rolls": 1, "entries": normalize_entries(ment)}, {"rolls": 1, "entries": normalize_entries(oent)}]}
+    return {"type": "minecraft:generic", "pools": [{"rolls": 1, "entries": normalize_entries(oent)}]}
 
 
 CARE_MATERIAL_TINT_KMAX = 12
@@ -586,7 +634,7 @@ def build_tint_material(tier, base, care=False):
         t = stamp(template, "iridescent", "material", RARE, CATS)
         t["weight"] = variant_weight
         entries.append(t)
-    kmax = CARE_MATERIAL_TINT_KMAX if care else {"rare": 4, "epic": 8, "legendary": 16}[tier]
+    kmax = CARE_MATERIAL_TINT_KMAX if care else {"rare": 4, "epic": 8, "legendary": 12}[tier]
     return rawwith(entries, (1, kmax))
 
 
@@ -601,6 +649,35 @@ BLOCK_SHARES = {
     "rare": {"soil": 3, "decor": 2, "rare": 1, "high": 1},
     "epic": {"soil": 2, "decor": 3, "rare": 2, "high": 1},
     "legendary": {"soil": 1, "decor": 3, "rare": 3, "high": 2},
+}
+BLOCK_MEDIUM = set(BLOCK_GROUPS["decor"]) | {
+    "amethyst_block", "andesite", "basalt", "blackstone", "blackstone_slab",
+    "blackstone_stairs", "bricks", "chiseled_stone_bricks", "cobblestone",
+    "cobblestone_slab", "cobblestone_stairs", "cracked_stone_bricks",
+    "dark_prismarine", "diorite", "granite", "gray_terracotta",
+    "mossy_cobblestone", "mossy_stone_bricks", "mud_bricks", "nether_bricks",
+    "orange_terracotta", "polished_blackstone_slab", "polished_blackstone_stairs",
+    "prismarine", "purpur_block", "purpur_pillar", "quartz_bricks",
+    "smooth_basalt", "smooth_sandstone", "stone", "stone_brick_slab",
+    "stone_brick_stairs", "stone_bricks", "terracotta", "tuff",
+    "white_terracotta", "yellow_terracotta", "shroomlight",
+}
+BLOCK_HARD = {
+    "anvil", "chiseled_deepslate", "cobbled_deepslate", "conduit",
+    "crying_obsidian", "cut_copper_slab", "cut_copper_stairs", "deepslate",
+    "deepslate_brick_slab", "deepslate_brick_stairs", "deepslate_bricks",
+    "deepslate_tile_slab", "deepslate_tile_stairs", "deepslate_tiles",
+    "enchanting_table", "end_stone", "end_stone_bricks", "gilded_blackstone",
+    "lantern", "obsidian", "polished_deepslate", "redstone_block",
+    "respawn_anchor", "ancient_debris", "sculk_catalyst", "beacon",
+    "reinforced_deepslate", "cobweb",
+}
+BLOCK_NAMES = set().union(*[set(names) for names in BLOCK_GROUPS.values()])
+assert not BLOCK_MEDIUM & BLOCK_HARD
+assert BLOCK_MEDIUM | BLOCK_HARD <= BLOCK_NAMES
+BLOCK_COUNT_RANGES = {
+    name: (1, 4) if name in BLOCK_HARD else (1, 8) if name in BLOCK_MEDIUM else (1, 16)
+    for name in BLOCK_NAMES
 }
 INFINITE_BY_BASE = {}
 
@@ -622,7 +699,7 @@ def build_block(tier, care=False):
         units = Fraction(len(names), 1) + Fraction(len(inf), 10)
         gs = Fraction(share, sum(BLOCK_SHARES[tier].values()))
         for n in names:
-            entries.append(fresh_item(n, rare, "block", count=(1, 32), weight=gs / units))
+            entries.append(fresh_item(n, rare, "block", count=BLOCK_COUNT_RANGES[n], weight=gs / units))
         for sid in inf:
             e = read_stock(sid)
             e["weight"] = gs * Fraction(1, 10) / units
@@ -641,7 +718,7 @@ FOOD_GROUPS = {
     "T4": ["golden_apple", "enchanted_golden_apple", "golden_carrot", "cooked_beef", "cooked_porkchop", "rabbit_stew"],
 }
 FOOD_WEIGHTS = {"rare": [2, 6, 4, 1], "epic": [1, 3, 5, 2], "legendary": [0, 1, 3, 2]}
-FOOD_KMAX = {"rare": [16, 8, 4, 3], "epic": [16, 8, 4, 3], "legendary": [16, 8, 4, 3]}
+FOOD_KMAX = {"rare": [3, 4, 6, 8], "epic": [3, 4, 6, 8], "legendary": [3, 4, 6, 8]}
 FOOD_GROUP_OF = {b: i for i, g in enumerate(FOOD_GROUPS.values()) for b in g}
 FOOD_TINT_BASES = [b for g in FOOD_GROUPS.values() for b in g if b != "cake"]
 FOOD_STATES = ("hearty", "odd", "quick")
@@ -658,10 +735,8 @@ def food_plain_rarity(care):
 
 
 def food_count(tier, base, care=False):
-    if base == "cake":
+    if base in ("cake", "enchanted_golden_apple"):
         return 1
-    if base == "enchanted_golden_apple":
-        return 3 if care else 1
     if base in FOOD_NONSTACK:
         return 2
     return FOOD_KMAX[tier][FOOD_GROUP_OF[base]]
@@ -677,18 +752,16 @@ def soup_clone(entry, effect):
 
 
 def build_tint_food(tkey, base):
-    """A tint family: 90% plain in total, 10% iridescent; the inner roll is uniform 1..K."""
+    """A tint family: 90% plain in total and 10% iridescent, with tiered stack counts."""
     care = tkey == "carepackage"
     tier = "legendary" if care else tkey
     assert base != "cake" and base in FOOD_TINT_BASES
     count = food_count(tier, base, care)
-    kmax = count if base in FOOD_NONSTACK or base == "enchanted_golden_apple" else FOOD_KMAX[tier][FOOD_GROUP_OF[base]]
-    if base in FOOD_NONSTACK:
-        kmax = 2
-    if base == "enchanted_golden_apple":
-        kmax = 3 if care else 1
+    unstackable_servings = base in FOOD_NONSTACK
+    stack_count = 1 if unstackable_servings or count == 1 else (1, count)
+    rolls = (1, count) if unstackable_servings else 1
     entries = []
-    ordinary = fresh_item(base, food_plain_rarity(care), "food", weight=27)
+    ordinary = fresh_item(base, food_plain_rarity(care), "food", count=stack_count, weight=27)
     if base == "suspicious_stew":
         for effect in STEW_EFFECTS:
             entries.append(soup_clone(ordinary, effect))
@@ -696,13 +769,24 @@ def build_tint_food(tkey, base):
         entries.append(ordinary)
     for state in FOOD_STATES:
         variant = stamp(read_stock("pubb:food/" + state + "_" + base), "iridescent", "food", RARE, CATS)
+        setmods(variant, [m for m in mods(variant) if mtype(m) != "set_count"])
+        with_count(variant, stack_count)
         variant["weight"] = 1
         if base == "suspicious_stew":
             for effect in STEW_EFFECTS:
                 entries.append(soup_clone(variant, effect))
         else:
             entries.append(variant)
-    return rawwith(entries, 1 if kmax == 1 else (1, kmax))
+    if tkey == "rare" and base == "dried_kelp":
+        recipe = next(
+            recipe for recipe in load(SRC / "recipes.json")["recipes"]
+            if recipe.get("id") == "rare/food/dried_kelp/4_16_e882693d"
+        )
+        flame_kelp = stamp(recipe["original"], None, "food", RARE, CATS)
+        with_count(flame_kelp, (1, 3))
+        flame_kelp["weight"] = 1
+        entries.append(flame_kelp)
+    return rawwith(entries, rolls)
 
 
 def build_food(tier, care=False):
@@ -929,27 +1013,59 @@ def build_rockets_offer():
 ALL_CATEGORIES = ["weapon", "armor", "tool", "tactic", "material", "block", "food", "ammo", "potion"]
 
 
+def category_count_patterns(tier):
+    # Condition weighted category draws on the per-category cap of two.
+    draws = CATEGORY_DRAWS[tier]
+    weights = {
+        cat: OUTER[tier][cat] * (1 if cat in ("weapon", "armor", "tool") else 2)
+        for cat in ALL_CATEGORIES
+    }
+    patterns = []
+    for counts in product(range(3), repeat=len(ALL_CATEGORIES)):
+        if sum(counts) != draws:
+            continue
+        weight = Fraction(factorial(draws), 1)
+        for count in counts:
+            weight /= factorial(count)
+        for cat, count in zip(ALL_CATEGORIES, counts):
+            weight *= weights[cat] ** count
+        patterns.append(("".join(str(count) for count in counts), counts, weight))
+    return patterns
+
+
+def category_count_table(tier, counts):
+    pools = []
+    for cat, count in zip(ALL_CATEGORIES, counts):
+        if count == 0:
+            continue
+        route = "pubb:roll/" + tier + "/" + cat if tier in ("rare", "epic") \
+            else "pubb:offer/" + tier + "/" + cat
+        pools.append({"rolls": count, "entries": [as_ref(route, 1)]})
+    return {"type": "minecraft:generic", "pools": pools}
+
+
 def build_tier(tier):
-    entries = [as_ref("pubb:offer/" + tier + "/" + cat, OUTER[tier][cat]) for cat in ALL_CATEGORIES]
-    return {"type": "minecraft:generic", "pools": [{"rolls": ROLLS[tier], "entries": normalize_entries(entries)}]}
+    category_patterns = category_count_patterns(tier)
+    entries = [as_ref("pubb:offer/" + tier + "/category_counts/" + pattern_id, weight)
+               for pattern_id, _, weight in category_patterns]
+    return {"type": "minecraft:generic", "pools": [
+        {"rolls": 1, "entries": [as_ref("pubb:offer/" + tier + "/metal", 1)]},
+        {"rolls": 1, "entries": normalize_high_precision_entries(entries)},
+    ]}
 
 
-# A care-package category is rolled 4..7 times.  A 'bulk' table is deliberately
+# A care-package category is rolled 3..4 times.  A 'bulk' table is deliberately
 # made from single-stack entries: one roll is exactly one output stack.  Thus
-# the three selected categories produce 12..21 supply stacks in total, plus
-# the one or two physical stacks of the single artifact draw.  Every outcome
-# fits comfortably in a 27-slot shulker box without vanilla discarding a stack.
-CARE_BULK_ROLLS = (4, 7)
-CARE_TRIPLES = list(combinations(ALL_CATEGORIES, 3))
-CARE_TRIPLE_DIR = "pubb:offer/carepackage/triples/"
+# the five selected categories produce 15..20 supply stacks, plus one guaranteed
+# metal stack and up to two artifact stacks (23 total at the worst case).
+CARE_BULK_ROLLS = (3, 4)
+CARE_CATEGORY_SETS = list(combinations(ALL_CATEGORIES, 5))
+CARE_CATEGORY_SET_DIR = "pubb:offer/carepackage/category_sets/"
 CARE_BULK_DIR = "pubb:offer/carepackage/bulk/"
 
 
 def build_care_weapon():
-    # Care-package weapons keep the old independent rocket-launcher event at
-    # 20% overall, now inside the weapon category.  The outer 3:2 split makes
-    # rockets 60% conditional on weapon; a uniform triple includes weapon in
-    # 1/3 of choices, so 1/3 * 3/5 = 1/5 (8 equal rockets -> 2.5% each).
+    # Keep rockets at 60% conditional on selecting a weapon stack.
     return make_offer([
         as_ref("pubb:offer/carepackage/rockets", 3),
         as_ref("pubb:offer/carepackage/weapon_core", 2),
@@ -957,34 +1073,34 @@ def build_care_weapon():
 
 
 def build_care_supplies():
-    # Select one of the 84 unordered category triples uniformly.  A group only
+    # Select one of the 126 unordered category sets uniformly.  A group only
     # picks ONE child; it does not run its children in parallel.  The selected
-    # triple is therefore a real loot table with THREE separate pools, each
+    # set is therefore a real loot table with FIVE separate pools, each
     # pointing at one category's multi-roll bulk table.
-    entries = [as_ref(CARE_TRIPLE_DIR + "_".join(triple), 1) for triple in CARE_TRIPLES]
-    assert len(entries) == 84
+    entries = [as_ref(CARE_CATEGORY_SET_DIR + "_".join(category_set), 1)
+               for category_set in CARE_CATEGORY_SETS]
+    assert len(entries) == 126
     return make_offer(entries)
 
 
 def build_tier_carepackage():
-    # Native loot only: one roll from the 34-entry artifact offer, then the
-    # uniform triple selector.  The worst case is 2 artifact stacks + 3*7 = 23
-    # stacks, so LootTable.fill can never discard the artifact.  There is no
-    # placement-time item insertion or replacement.
+    # Native loot only: one artifact roll, one supply-set roll and one metal roll.
+    # The worst case is two artifact stacks + 5*4 supply stacks + one metal stack.
     return {"type": "minecraft:generic", "pools": [
         {"rolls": 1, "entries": normalize_entries([as_ref("pubb:offer/carepackage/artifact", 1)])},
         {"rolls": 1, "entries": normalize_entries([as_ref("pubb:offer/carepackage/supplies", 1)])},
+        {"rolls": 1, "entries": normalize_entries([as_ref("pubb:offer/carepackage/metal", 1)])},
     ]}
 
 
-def care_triple_path(triple):
-    return "pubb/loot_table/offer/carepackage/triples/" + "_".join(triple) + ".json"
+def care_category_set_path(category_set):
+    return "pubb/loot_table/offer/carepackage/category_sets/" + "_".join(category_set) + ".json"
 
 
-def build_care_triple(triple):
-    assert len(triple) == 3 and len(set(triple)) == 3 and all(c in ALL_CATEGORIES for c in triple)
+def build_care_category_set(category_set):
+    assert len(category_set) == 5 and len(set(category_set)) == 5 and all(c in ALL_CATEGORIES for c in category_set)
     return {"type": "minecraft:generic", "pools": [
-        {"rolls": 1, "entries": [as_ref(CARE_BULK_DIR + cat, 1)]} for cat in triple
+        {"rolls": 1, "entries": [as_ref(CARE_BULK_DIR + cat, 1)]} for cat in category_set
     ]}
 
 
@@ -1005,8 +1121,8 @@ def build_care_bulk(cat):
         entries = copy.deepcopy(build_ammo("legendary")["pools"][0]["entries"])
     elif cat == "material":
         raw = build_material("legendary", care=True)
-        entries = [copy.deepcopy(e) for e in raw["pools"][0]["entries"] if e["type"] == "minecraft:item"]
-        for outer in raw["pools"][1]["entries"]:
+        entries = []
+        for outer in raw["pools"][0]["entries"]:
             if outer["type"] != "minecraft:loot_table":
                 continue
             base = outer["value"].rsplit("/", 1)[-1]
@@ -1027,13 +1143,9 @@ def build_care_bulk(cat):
             assert parent["type"] == "minecraft:loot_table"
             base = parent["value"].rsplit("/", 1)[-1]
             inner_pool = build_tint_food("carepackage", base)["pools"][0]
-            inner = inner_pool["entries"]
-            rolls = inner_pool["rolls"]
-            kmax = rolls.get("max", 1) if isinstance(rolls, dict) else 1
-            for leaf in inner:
+            for leaf in inner_pool["entries"]:
                 q = copy.deepcopy(leaf)
                 q["weight"] = Fraction(q.get("weight", 1)) * Fraction(parent["weight"], 1)
-                with_count(q, (1, kmax))
                 entries.append(q)
         # Stews are generated as count-2 unstackable stacks; keep them in the
         # ordinary food offers, but do not let one bulk roll occupy two slots.
@@ -1071,14 +1183,9 @@ def build_roll(start, cat):
 
 
 def build_draw(tier):
-    if tier in ("rare", "epic"):
-        p1 = {"rolls": ROLLS[tier], "entries": normalize_entries([
-            as_ref("pubb:roll/" + tier + "/" + cat, OUTER[tier][cat]) for cat in ALL_CATEGORIES
-        ])}
-        pools = [p1, {"rolls": 1, "entries": build_legacy_pool()}]
-    elif tier == "legendary":
+    if tier in TIERS:
         pools = [
-            {"rolls": 1, "entries": [as_ref("pubb:tier/legendary", 1)]},
+            {"rolls": 1, "entries": [as_ref("pubb:tier/" + tier, 1)]},
             {"rolls": 1, "entries": build_legacy_pool()},
         ]
     elif tier == "carepackage":
@@ -1097,24 +1204,26 @@ def build_alias(target):
 def build_static_expected():
     out = {}
     for tier in TIERS:
-        out["pubb/loot_table/offer/" + tier + "/weapon.json"] = build_weapon(tier)
-        out["pubb/loot_table/offer/" + tier + "/armor.json"] = build_armor(tier)
-        out["pubb/loot_table/offer/" + tier + "/tool.json"] = build_tool(tier)
-        out["pubb/loot_table/offer/" + tier + "/tactic.json"] = build_tactic(tier)
-        out["pubb/loot_table/offer/" + tier + "/material.json"] = build_material(tier)
-        out["pubb/loot_table/offer/" + tier + "/block.json"] = build_block(tier)
-        out["pubb/loot_table/offer/" + tier + "/food.json"] = build_food(tier)
-        out["pubb/loot_table/offer/" + tier + "/ammo.json"] = build_ammo(tier)
-        out["pubb/loot_table/offer/" + tier + "/potion.json"] = build_potion(tier)
+        out["pubb/loot_table/offer/" + tier + "/metal.json"] = build_metal_offer(tier)
+        out["pubb/loot_table/offer/" + tier + "/weapon.json"] = add_empty_probability(build_weapon(tier))
+        out["pubb/loot_table/offer/" + tier + "/armor.json"] = add_empty_probability(build_armor(tier))
+        out["pubb/loot_table/offer/" + tier + "/tool.json"] = add_empty_probability(build_tool(tier))
+        out["pubb/loot_table/offer/" + tier + "/tactic.json"] = add_empty_probability(build_tactic(tier))
+        out["pubb/loot_table/offer/" + tier + "/material.json"] = add_empty_probability(build_material(tier))
+        out["pubb/loot_table/offer/" + tier + "/block.json"] = add_empty_probability(build_block(tier))
+        out["pubb/loot_table/offer/" + tier + "/food.json"] = add_empty_probability(build_food(tier))
+        out["pubb/loot_table/offer/" + tier + "/ammo.json"] = add_empty_probability(build_ammo(tier))
+        out["pubb/loot_table/offer/" + tier + "/potion.json"] = add_empty_probability(build_potion(tier))
     out["pubb/loot_table/offer/carepackage/weapon_core.json"] = build_weapon("legendary", care=True)
+    out["pubb/loot_table/offer/carepackage/metal.json"] = build_metal_offer("legendary")
     out["pubb/loot_table/offer/carepackage/artifact.json"] = build_care_artifact()
     out["pubb/loot_table/offer/carepackage/rockets.json"] = build_rockets_offer()
     out["pubb/loot_table/offer/carepackage/supplies.json"] = build_care_supplies()
-    # Real parallel pools: one uniform triple, then three single-stack bulk tables.
+    # Real parallel pools: one uniform five-category set, then one bulk table per category.
     for cat in ALL_CATEGORIES:
         out["pubb/loot_table/offer/carepackage/bulk/" + cat + ".json"] = build_care_bulk(cat)
-    for triple in CARE_TRIPLES:
-        out[care_triple_path(triple)] = build_care_triple(triple)
+    for category_set in CARE_CATEGORY_SETS:
+        out[care_category_set_path(category_set)] = build_care_category_set(category_set)
     for tier in TIERS:
         for base in MATERIAL_TINT_BASES:
             out["pubb/loot_table/tint/material/" + tier + "/" + base + ".json"] = build_tint_material(tier, base)
@@ -1124,6 +1233,9 @@ def build_static_expected():
         for base in FOOD_TINT_BASES:
             out["pubb/loot_table/tint/food/" + tkey + "/" + base + ".json"] = build_tint_food(tkey, base)
     for tier in TIERS:
+        for pattern_id, counts, _ in category_count_patterns(tier):
+            out["pubb/loot_table/offer/" + tier + "/category_counts/" + pattern_id + ".json"] = \
+                category_count_table(tier, counts)
         out["pubb/loot_table/tier/" + tier + ".json"] = build_tier(tier)
     out["pubb/loot_table/tier/carepackage.json"] = build_tier_carepackage()
     for start in ("rare", "epic"):
@@ -1152,7 +1264,8 @@ COMPAT_PATHS = [LT / "artifact.json", LT / "artifact/lamp.json"]
 def build_runtime_files():
     """Deterministic runtime: mixed potions and the lamp.
 
-    Mixed-potion markers are consumed after the loot table has filled its container.
+    Mixed-potion markers are consumed from carried slots; opened containers are
+    not scanned or modified by the runtime.
     """
     FN = "pubb:loot/runtime"
     FDIR = "pubb/function/loot/runtime/"
@@ -1167,7 +1280,6 @@ def build_runtime_files():
     direct = ([f"hotbar.{i}" for i in range(9)] + [f"inventory.{i}" for i in range(27)]
               + ["armor.head", "armor.chest", "armor.legs", "armor.feet", "weapon.offhand"])
     entity_target = 'data modify storage pubb:loot_rt item_target set value "entity @s"'
-    block_target = 'data modify storage pubb:loot_rt item_target set value "block ~ ~ ~"'
 
     # ------------------------------------------------------------------ lifecycle
     put("load.mcfunction", "scoreboard objectives add rims_loot_rt dummy")
@@ -1176,49 +1288,7 @@ def build_runtime_files():
     for source in ("container.*", "armor.*", "weapon.offhand"):
         tick.append("execute as @a if items entity @s " + source + " " + pattern +
                     " run function " + FN + "/mix/scan")
-    tick.append("execute as @a[tag=rims_loot_open_scan] at @s run function " + FN + "/container/flush")
     put("tick.mcfunction", "\n".join(tick))
-
-    # ------------------------------------------- loot-container (shulker) open
-    # Vanilla fires player_generates_container_loot synchronously just before
-    # filling the opened container.  Its reward adds a plain entity tag.  The
-    # next regular tick scans nearby supported containers after native
-    # LootTable.fill has finished.  This reads/processes containers only after
-    # a matching PUBB/SWON loot table is opened: no placement-time
-    # insertion, replacement, marker entities, entity-ray targeting or scheduled
-    # callbacks are involved.  Only mixed-potion post-processing happens here.
-    loot_box_tables = [
-        "pubb:draw/rare", "pubb:draw/epic", "pubb:draw/legendary", "pubb:draw/carepackage",
-        "pubb:tier/rare", "pubb:tier/epic", "pubb:tier/legendary", "pubb:tier/carepackage",
-        "pubb:poor", "pubb:medium", "pubb:rich", "pubb:care_package",
-        "opencase:poor", "opencase:medium", "opencase:rich",
-    ]
-    out[rel(RUNTIME_ADV / "container_open.json")] = dump({
-        "criteria": {"opened_loot_box": {
-            "trigger": "minecraft:player_generates_container_loot",
-            "conditions": {"loot_tables": loot_box_tables},
-        }},
-        "rewards": {"function": FN + "/container/open"},
-    })
-    opened = ["advancement revoke @s only pubb:loot_runtime/container_open",
-              "tag @s add rims_loot_open_scan"]
-    put("container/open.mcfunction", "\n".join(opened))
-    flush = ["tag @s remove rims_loot_open_scan"]
-    # The opened container can be offset from the player's feet.  Cover a local
-    # volume (x/z +-6, y -3..+6) and let the block tag select supported blocks.
-    # Commands are emitted in a fixed deterministic order.
-    for dx in range(-6, 7):
-        for dy in range(-3, 7):
-            for dz in range(-6, 7):
-                flush.append("execute positioned ~" + str(dx) + " ~" + str(dy) + " ~" + str(dz) +
-                             " if block ~ ~ ~ #pubb:loot_runtime/container run function " + FN + "/container/scan")
-    assert len(flush) == 1 + 13 * 10 * 13
-    put("container/flush.mcfunction", "\n".join(flush))
-    block_scan = ["execute unless block ~ ~ ~ #pubb:loot_runtime/container run return 0", block_target]
-    for i in range(27):
-        block_scan.append('data modify storage pubb:loot_rt slot set value "container.' + str(i) + '"')
-        block_scan.append("function " + FN + "/mix/slot with storage pubb:loot_rt")
-    put("container/scan.mcfunction", "\n".join(block_scan))
 
     # -------------------------------------------------------------- mixed potions
     effects = "speed slowness haste mining_fatigue strength instant_health instant_damage jump_boost nausea regeneration resistance fire_resistance water_breathing invisibility blindness night_vision hunger weakness poison wither health_boost absorption saturation glowing levitation luck unluck slow_falling conduit_power dolphins_grace darkness trial_omen weaving breath_of_the_nautilus".split()
@@ -1322,11 +1392,6 @@ def build_runtime_files():
     wnames.add("minecraft:golden_axe")  # Kill At Once / K1ll At Once are custom weapons.
     wnames.add("#minecraft:axes")  # Any material of vanilla axe counts, not only the special axe drops.
     out[rel(RUNTIME_TAGS / "weapon.json")] = dump({"replace": False, "values": sorted(wnames)})
-    out[rel(RUNTIME_BLOCK_TAGS / "container.json")] = dump({
-        "replace": False,
-        "values": ["#minecraft:shulker_boxes", "minecraft:barrel"],
-    })
-
     # Idempotently install the single tick/load hooks.  Their complete new text is
     # part of expected state, so build_loot --check catches edits to either file.
     for hook_path, hook_line in HOOK_FILES.items():
@@ -1365,7 +1430,7 @@ def expand_integer_uniform_counts(entries):
                     next_variants.append(choice)
             variants = next_variants
         expanded.extend(variants)
-    return normalize_entries(expanded)
+    return normalize_high_precision_entries(expanded)
 
 
 def expand_nested_integer_counts(entry, rel, path, helpers):
@@ -1415,12 +1480,13 @@ def expand_integer_uniforms(expected):
             out[rel] = dump(obj)
             continue
         nested_helpers = {}
+        preserve_food_uniforms = rel.startswith("pubb/loot_table/tint/food/")
         for pool_index, pool in enumerate(obj["pools"]):
             entries = [
                 expand_nested_integer_counts(entry, rel, "pool." + str(pool_index) + ".entry." + str(entry_index), nested_helpers)
                 for entry_index, entry in enumerate(pool.get("entries", []))
             ]
-            pool["entries"] = expand_integer_uniform_counts(entries)
+            pool["entries"] = entries if preserve_food_uniforms else expand_integer_uniform_counts(entries)
             rolls = pool.get("rolls")
             if not (isinstance(rolls, dict)
                     and rolls.get("type") == "minecraft:uniform"

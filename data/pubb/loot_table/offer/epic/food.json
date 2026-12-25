@@ -7,62 +7,62 @@
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/epic/dried_kelp",
-          "weight": 77
+          "weight": 429293
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/epic/cookie",
-          "weight": 77
+          "weight": 429293
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/epic/cod",
-          "weight": 77
+          "weight": 429293
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/epic/salmon",
-          "weight": 77
+          "weight": 429293
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/epic/chicken",
-          "weight": 77
+          "weight": 429293
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/epic/mutton",
-          "weight": 77
+          "weight": 429293
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/epic/beef",
-          "weight": 198
+          "weight": 1103896
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/epic/porkchop",
-          "weight": 198
+          "weight": 1103896
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/epic/rabbit",
-          "weight": 198
+          "weight": 1103896
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/epic/apple",
-          "weight": 198
+          "weight": 1103896
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/epic/chorus_fruit",
-          "weight": 198
+          "weight": 1103896
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/epic/honey_bottle",
-          "weight": 198
+          "weight": 1103896
         },
         {
           "type": "minecraft:item",
@@ -82,92 +82,96 @@
               }
             }
           ],
-          "weight": 198
+          "weight": 1103896
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/epic/bread",
-          "weight": 210
+          "weight": 1170799
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/epic/baked_potato",
-          "weight": 210
+          "weight": 1170799
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/epic/cooked_cod",
-          "weight": 210
+          "weight": 1170799
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/epic/cooked_rabbit",
-          "weight": 210
+          "weight": 1170799
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/epic/pumpkin_pie",
-          "weight": 210
+          "weight": 1170799
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/epic/cooked_chicken",
-          "weight": 210
+          "weight": 1170799
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/epic/beetroot_soup",
-          "weight": 210
+          "weight": 1170799
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/epic/mushroom_stew",
-          "weight": 210
+          "weight": 1170799
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/epic/suspicious_stew",
-          "weight": 210
+          "weight": 1170799
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/epic/cooked_salmon",
-          "weight": 210
+          "weight": 1170799
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/epic/cooked_mutton",
-          "weight": 210
+          "weight": 1170799
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/epic/golden_apple",
-          "weight": 154
+          "weight": 858586
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/epic/enchanted_golden_apple",
-          "weight": 154
+          "weight": 858586
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/epic/golden_carrot",
-          "weight": 154
+          "weight": 858586
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/epic/cooked_beef",
-          "weight": 154
+          "weight": 858586
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/epic/cooked_porkchop",
-          "weight": 154
+          "weight": 858586
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/epic/rabbit_stew",
-          "weight": 154
+          "weight": 858586
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 5000000
         }
       ]
     }

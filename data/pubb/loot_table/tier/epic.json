@@ -2,52 +2,2087 @@
   "type": "minecraft:generic",
   "pools": [
     {
-      "rolls": 29,
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:offer/epic/weapon",
-          "weight": 6
+          "value": "pubb:offer/epic/metal",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/002222222",
+          "weight": 785521
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:offer/epic/armor",
-          "weight": 13
+          "value": "pubb:offer/epic/category_counts/011222222",
+          "weight": 1571041
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:offer/epic/tool",
-          "weight": 13
+          "value": "pubb:offer/epic/category_counts/012122222",
+          "weight": 638235
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:offer/epic/tactic",
-          "weight": 16
+          "value": "pubb:offer/epic/category_counts/012212222",
+          "weight": 1021177
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:offer/epic/material",
-          "weight": 10
+          "value": "pubb:offer/epic/category_counts/012221222",
+          "weight": 1021177
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:offer/epic/block",
-          "weight": 10
+          "value": "pubb:offer/epic/category_counts/012222122",
+          "weight": 1134641
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:offer/epic/food",
-          "weight": 9
+          "value": "pubb:offer/epic/category_counts/012222212",
+          "weight": 1458824
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:offer/epic/ammo",
-          "weight": 7
+          "value": "pubb:offer/epic/category_counts/012222221",
+          "weight": 638235
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:offer/epic/potion",
-          "weight": 16
+          "value": "pubb:offer/epic/category_counts/020222222",
+          "weight": 785521
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/021122222",
+          "weight": 638235
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/021212222",
+          "weight": 1021177
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/021221222",
+          "weight": 1021177
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/021222122",
+          "weight": 1134641
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/021222212",
+          "weight": 1458824
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/021222221",
+          "weight": 638235
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/022022222",
+          "weight": 129642
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/022112222",
+          "weight": 414853
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/022121222",
+          "weight": 414853
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/022122122",
+          "weight": 460948
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/022122212",
+          "weight": 592647
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/022122221",
+          "weight": 259283
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/022202222",
+          "weight": 331882
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/022211222",
+          "weight": 663765
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/022212122",
+          "weight": 737516
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/022212212",
+          "weight": 948235
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/022212221",
+          "weight": 414853
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/022220222",
+          "weight": 331882
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/022221122",
+          "weight": 737516
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/022221212",
+          "weight": 948235
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/022221221",
+          "weight": 414853
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/022222022",
+          "weight": 409731
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/022222112",
+          "weight": 1053595
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/022222121",
+          "weight": 460948
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/022222202",
+          "weight": 677311
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/022222211",
+          "weight": 592647
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/022222220",
+          "weight": 129642
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/101222222",
+          "weight": 725096
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/102122222",
+          "weight": 294570
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/102212222",
+          "weight": 471312
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/102221222",
+          "weight": 471312
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/102222122",
+          "weight": 523680
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/102222212",
+          "weight": 673303
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/102222221",
+          "weight": 294570
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/110222222",
+          "weight": 725096
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/111122222",
+          "weight": 589140
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/111212222",
+          "weight": 942625
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/111221222",
+          "weight": 942625
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/111222122",
+          "weight": 1047361
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/111222212",
+          "weight": 1346607
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/111222221",
+          "weight": 589140
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/112022222",
+          "weight": 119669
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/112112222",
+          "weight": 382941
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/112121222",
+          "weight": 382941
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/112122122",
+          "weight": 425490
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/112122212",
+          "weight": 547059
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/112122221",
+          "weight": 239338
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/112202222",
+          "weight": 306353
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/112211222",
+          "weight": 612706
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/112212122",
+          "weight": 680784
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/112212212",
+          "weight": 875294
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/112212221",
+          "weight": 382941
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/112220222",
+          "weight": 306353
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/112221122",
+          "weight": 680784
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/112221212",
+          "weight": 875294
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/112221221",
+          "weight": 382941
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/112222022",
+          "weight": 378214
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/112222112",
+          "weight": 972549
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/112222121",
+          "weight": 425490
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/112222202",
+          "weight": 625210
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/112222211",
+          "weight": 547059
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/112222220",
+          "weight": 119669
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/120122222",
+          "weight": 294570
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/120212222",
+          "weight": 471312
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/120221222",
+          "weight": 471312
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/120222122",
+          "weight": 523680
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/120222212",
+          "weight": 673303
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/120222221",
+          "weight": 294570
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/121022222",
+          "weight": 119669
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/121112222",
+          "weight": 382941
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/121121222",
+          "weight": 382941
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/121122122",
+          "weight": 425490
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/121122212",
+          "weight": 547059
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/121122221",
+          "weight": 239338
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/121202222",
+          "weight": 306353
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/121211222",
+          "weight": 612706
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/121212122",
+          "weight": 680784
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/121212212",
+          "weight": 875294
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/121212221",
+          "weight": 382941
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/121220222",
+          "weight": 306353
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/121221122",
+          "weight": 680784
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/121221212",
+          "weight": 875294
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/121221221",
+          "weight": 382941
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/121222022",
+          "weight": 378214
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/121222112",
+          "weight": 972549
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/121222121",
+          "weight": 425490
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/121222202",
+          "weight": 625210
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/121222211",
+          "weight": 547059
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/121222220",
+          "weight": 119669
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122012222",
+          "weight": 77785
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122021222",
+          "weight": 77785
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122022122",
+          "weight": 86428
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122022212",
+          "weight": 111121
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122022221",
+          "weight": 48616
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122102222",
+          "weight": 124456
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122111222",
+          "weight": 248912
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122112122",
+          "weight": 276569
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122112212",
+          "weight": 355588
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122112221",
+          "weight": 155570
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122120222",
+          "weight": 124456
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122121122",
+          "weight": 276569
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122121212",
+          "weight": 355588
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122121221",
+          "weight": 155570
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122122022",
+          "weight": 153649
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122122112",
+          "weight": 395098
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122122121",
+          "weight": 172855
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122122202",
+          "weight": 253992
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122122211",
+          "weight": 222243
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122122220",
+          "weight": 48616
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122201222",
+          "weight": 199129
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122202122",
+          "weight": 221255
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122202212",
+          "weight": 284471
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122202221",
+          "weight": 124456
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122210222",
+          "weight": 199129
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122211122",
+          "weight": 442510
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122211212",
+          "weight": 568941
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122211221",
+          "weight": 248912
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122212022",
+          "weight": 245839
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122212112",
+          "weight": 632157
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122212121",
+          "weight": 276569
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122212202",
+          "weight": 406387
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122212211",
+          "weight": 355588
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122212220",
+          "weight": 77785
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122220122",
+          "weight": 221255
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122220212",
+          "weight": 284471
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122220221",
+          "weight": 124456
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122221022",
+          "weight": 245839
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122221112",
+          "weight": 632157
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122221121",
+          "weight": 276569
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122221202",
+          "weight": 406387
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122221211",
+          "weight": 355588
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122221220",
+          "weight": 77785
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122222012",
+          "weight": 351198
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122222021",
+          "weight": 153649
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122222102",
+          "weight": 451541
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122222111",
+          "weight": 395098
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122222120",
+          "weight": 86428
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122222201",
+          "weight": 253992
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/122222210",
+          "weight": 111121
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/200222222",
+          "weight": 167330
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/201122222",
+          "weight": 135955
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/201212222",
+          "weight": 217529
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/201221222",
+          "weight": 217529
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/201222122",
+          "weight": 241699
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/201222212",
+          "weight": 310755
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/201222221",
+          "weight": 135955
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/202022222",
+          "weight": 27616
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/202112222",
+          "weight": 88371
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/202121222",
+          "weight": 88371
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/202122122",
+          "weight": 98190
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/202122212",
+          "weight": 126244
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/202122221",
+          "weight": 55232
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/202202222",
+          "weight": 70697
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/202211222",
+          "weight": 141394
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/202212122",
+          "weight": 157104
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/202212212",
+          "weight": 201991
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/202212221",
+          "weight": 88371
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/202220222",
+          "weight": 70697
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/202221122",
+          "weight": 157104
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/202221212",
+          "weight": 201991
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/202221221",
+          "weight": 88371
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/202222022",
+          "weight": 87280
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/202222112",
+          "weight": 224434
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/202222121",
+          "weight": 98190
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/202222202",
+          "weight": 144279
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/202222211",
+          "weight": 126244
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/202222220",
+          "weight": 27616
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/210122222",
+          "weight": 135955
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/210212222",
+          "weight": 217529
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/210221222",
+          "weight": 217529
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/210222122",
+          "weight": 241699
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/210222212",
+          "weight": 310755
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/210222221",
+          "weight": 135955
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/211022222",
+          "weight": 55232
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/211112222",
+          "weight": 176742
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/211121222",
+          "weight": 176742
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/211122122",
+          "weight": 196380
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/211122212",
+          "weight": 252489
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/211122221",
+          "weight": 110464
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/211202222",
+          "weight": 141394
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/211211222",
+          "weight": 282787
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/211212122",
+          "weight": 314208
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/211212212",
+          "weight": 403982
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/211212221",
+          "weight": 176742
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/211220222",
+          "weight": 141394
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/211221122",
+          "weight": 314208
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/211221212",
+          "weight": 403982
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/211221221",
+          "weight": 176742
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/211222022",
+          "weight": 174560
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/211222112",
+          "weight": 448869
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/211222121",
+          "weight": 196380
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/211222202",
+          "weight": 288559
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/211222211",
+          "weight": 252489
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/211222220",
+          "weight": 55232
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212012222",
+          "weight": 35901
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212021222",
+          "weight": 35901
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212022122",
+          "weight": 39890
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212022212",
+          "weight": 51287
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212022221",
+          "weight": 22438
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212102222",
+          "weight": 57441
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212111222",
+          "weight": 114882
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212112122",
+          "weight": 127647
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212112212",
+          "weight": 164118
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212112221",
+          "weight": 71801
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212120222",
+          "weight": 57441
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212121122",
+          "weight": 127647
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212121212",
+          "weight": 164118
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212121221",
+          "weight": 71801
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212122022",
+          "weight": 70915
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212122112",
+          "weight": 182353
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212122121",
+          "weight": 79779
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212122202",
+          "weight": 117227
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212122211",
+          "weight": 102574
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212122220",
+          "weight": 22438
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212201222",
+          "weight": 91906
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212202122",
+          "weight": 102118
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212202212",
+          "weight": 131294
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212202221",
+          "weight": 57441
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212210222",
+          "weight": 91906
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212211122",
+          "weight": 204235
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212211212",
+          "weight": 262588
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212211221",
+          "weight": 114882
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212212022",
+          "weight": 113464
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212212112",
+          "weight": 291765
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212212121",
+          "weight": 127647
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212212202",
+          "weight": 187563
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212212211",
+          "weight": 164118
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212212220",
+          "weight": 35901
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212220122",
+          "weight": 102118
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212220212",
+          "weight": 131294
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212220221",
+          "weight": 57441
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212221022",
+          "weight": 113464
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212221112",
+          "weight": 291765
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212221121",
+          "weight": 127647
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212221202",
+          "weight": 187563
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212221211",
+          "weight": 164118
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212221220",
+          "weight": 35901
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212222012",
+          "weight": 162092
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212222021",
+          "weight": 70915
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212222102",
+          "weight": 208403
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212222111",
+          "weight": 182353
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212222120",
+          "weight": 39890
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212222201",
+          "weight": 117227
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/212222210",
+          "weight": 51287
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/220022222",
+          "weight": 27616
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/220112222",
+          "weight": 88371
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/220121222",
+          "weight": 88371
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/220122122",
+          "weight": 98190
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/220122212",
+          "weight": 126244
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/220122221",
+          "weight": 55232
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/220202222",
+          "weight": 70697
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/220211222",
+          "weight": 141394
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/220212122",
+          "weight": 157104
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/220212212",
+          "weight": 201991
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/220212221",
+          "weight": 88371
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/220220222",
+          "weight": 70697
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/220221122",
+          "weight": 157104
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/220221212",
+          "weight": 201991
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/220221221",
+          "weight": 88371
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/220222022",
+          "weight": 87280
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/220222112",
+          "weight": 224434
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/220222121",
+          "weight": 98190
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/220222202",
+          "weight": 144279
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/220222211",
+          "weight": 126244
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/220222220",
+          "weight": 27616
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221012222",
+          "weight": 35901
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221021222",
+          "weight": 35901
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221022122",
+          "weight": 39890
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221022212",
+          "weight": 51287
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221022221",
+          "weight": 22438
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221102222",
+          "weight": 57441
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221111222",
+          "weight": 114882
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221112122",
+          "weight": 127647
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221112212",
+          "weight": 164118
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221112221",
+          "weight": 71801
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221120222",
+          "weight": 57441
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221121122",
+          "weight": 127647
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221121212",
+          "weight": 164118
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221121221",
+          "weight": 71801
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221122022",
+          "weight": 70915
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221122112",
+          "weight": 182353
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221122121",
+          "weight": 79779
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221122202",
+          "weight": 117227
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221122211",
+          "weight": 102574
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221122220",
+          "weight": 22438
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221201222",
+          "weight": 91906
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221202122",
+          "weight": 102118
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221202212",
+          "weight": 131294
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221202221",
+          "weight": 57441
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221210222",
+          "weight": 91906
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221211122",
+          "weight": 204235
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221211212",
+          "weight": 262588
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221211221",
+          "weight": 114882
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221212022",
+          "weight": 113464
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221212112",
+          "weight": 291765
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221212121",
+          "weight": 127647
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221212202",
+          "weight": 187563
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221212211",
+          "weight": 164118
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221212220",
+          "weight": 35901
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221220122",
+          "weight": 102118
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221220212",
+          "weight": 131294
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221220221",
+          "weight": 57441
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221221022",
+          "weight": 113464
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221221112",
+          "weight": 291765
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221221121",
+          "weight": 127647
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221221202",
+          "weight": 187563
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221221211",
+          "weight": 164118
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221221220",
+          "weight": 35901
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221222012",
+          "weight": 162092
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221222021",
+          "weight": 70915
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221222102",
+          "weight": 208403
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221222111",
+          "weight": 182353
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221222120",
+          "weight": 39890
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221222201",
+          "weight": 117227
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/221222210",
+          "weight": 51287
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222002222",
+          "weight": 11668
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222011222",
+          "weight": 23335
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222012122",
+          "weight": 25928
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222012212",
+          "weight": 33336
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222012221",
+          "weight": 14585
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222020222",
+          "weight": 11668
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222021122",
+          "weight": 25928
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222021212",
+          "weight": 33336
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222021221",
+          "weight": 14585
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222022022",
+          "weight": 14405
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222022112",
+          "weight": 37040
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222022121",
+          "weight": 16205
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222022202",
+          "weight": 23812
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222022211",
+          "weight": 20835
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222022220",
+          "weight": 4558
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222101222",
+          "weight": 37337
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222102122",
+          "weight": 41485
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222102212",
+          "weight": 53338
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222102221",
+          "weight": 23335
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222110222",
+          "weight": 37337
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222111122",
+          "weight": 82971
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222111212",
+          "weight": 106676
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222111221",
+          "weight": 46671
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222112022",
+          "weight": 46095
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222112112",
+          "weight": 118529
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222112121",
+          "weight": 51857
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222112202",
+          "weight": 76197
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222112211",
+          "weight": 66673
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222112220",
+          "weight": 14585
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222120122",
+          "weight": 41485
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222120212",
+          "weight": 53338
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222120221",
+          "weight": 23335
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222121022",
+          "weight": 46095
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222121112",
+          "weight": 118529
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222121121",
+          "weight": 51857
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222121202",
+          "weight": 76197
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222121211",
+          "weight": 66673
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222121220",
+          "weight": 14585
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222122012",
+          "weight": 65850
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222122021",
+          "weight": 28809
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222122102",
+          "weight": 84664
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222122111",
+          "weight": 74081
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222122120",
+          "weight": 16205
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222122201",
+          "weight": 47623
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222122210",
+          "weight": 20835
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222200222",
+          "weight": 29869
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222201122",
+          "weight": 66376
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222201212",
+          "weight": 85341
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222201221",
+          "weight": 37337
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222202022",
+          "weight": 36876
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222202112",
+          "weight": 94824
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222202121",
+          "weight": 41485
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222202202",
+          "weight": 60958
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222202211",
+          "weight": 53338
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222202220",
+          "weight": 11668
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222210122",
+          "weight": 66376
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222210212",
+          "weight": 85341
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222210221",
+          "weight": 37337
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222211022",
+          "weight": 73752
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222211112",
+          "weight": 189647
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222211121",
+          "weight": 82971
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222211202",
+          "weight": 121916
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222211211",
+          "weight": 106676
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222211220",
+          "weight": 23335
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222212012",
+          "weight": 105359
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222212021",
+          "weight": 46095
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222212102",
+          "weight": 135462
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222212111",
+          "weight": 118529
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222212120",
+          "weight": 25928
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222212201",
+          "weight": 76197
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222212210",
+          "weight": 33336
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222220022",
+          "weight": 36876
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222220112",
+          "weight": 94824
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222220121",
+          "weight": 41485
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222220202",
+          "weight": 60958
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222220211",
+          "weight": 53338
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222220220",
+          "weight": 11668
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222221012",
+          "weight": 105359
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222221021",
+          "weight": 46095
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222221102",
+          "weight": 135462
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222221111",
+          "weight": 118529
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222221120",
+          "weight": 25928
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222221201",
+          "weight": 76197
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222221210",
+          "weight": 33336
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222222002",
+          "weight": 75257
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222222011",
+          "weight": 65850
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222222020",
+          "weight": 14405
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222222101",
+          "weight": 84664
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222222110",
+          "weight": 37040
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/epic/category_counts/222222200",
+          "weight": 23812
         }
       ]
     }

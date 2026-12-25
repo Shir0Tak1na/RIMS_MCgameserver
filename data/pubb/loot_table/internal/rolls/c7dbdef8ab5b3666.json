@@ -51,7 +51,7 @@
               "add": true
             }
           ],
-          "weight": 720
+          "weight": 2181818
         },
         {
           "type": "minecraft:item",
@@ -108,72 +108,7 @@
               "add": true
             }
           ],
-          "weight": 720
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:shield",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Armor | 盔甲",
-                    "color": "#C6D8FF",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 480
+          "weight": 2181818
         },
         {
           "type": "minecraft:item",
@@ -231,14 +166,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -246,7 +173,7 @@
               "add": true
             }
           ],
-          "weight": 480
+          "weight": 1454545
         },
         {
           "type": "minecraft:item",
@@ -312,6 +239,79 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 1454545
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:shield",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:unbreaking",
@@ -327,7 +327,7 @@
               "add": true
             }
           ],
-          "weight": 240
+          "weight": 727273
         },
         {
           "type": "minecraft:item",
@@ -384,169 +384,7 @@
               "add": true
             }
           ],
-          "weight": 414
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:iron_helmet",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Armor | 盔甲",
-                    "color": "#C6D8FF",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:aqua_affinity",
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:respiration",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:aqua_affinity",
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:respiration",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 414
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:iron_helmet",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Armor | 盔甲",
-                    "color": "#C6D8FF",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:aqua_affinity",
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:respiration",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:aqua_affinity",
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:respiration",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:aqua_affinity",
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:respiration",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 276
+          "weight": 1254545
         },
         {
           "type": "minecraft:item",
@@ -612,38 +450,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:aqua_affinity",
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:respiration",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:aqua_affinity",
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:respiration",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -651,7 +457,7 @@
               "add": true
             }
           ],
-          "weight": 276
+          "weight": 1254545
         },
         {
           "type": "minecraft:item",
@@ -733,6 +539,79 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 836364
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_helmet",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:aqua_affinity",
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:respiration",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:aqua_affinity",
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:respiration",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:aqua_affinity",
@@ -772,7 +651,128 @@
               "add": true
             }
           ],
-          "weight": 138
+          "weight": 836364
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_helmet",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:aqua_affinity",
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:respiration",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:aqua_affinity",
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:respiration",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:aqua_affinity",
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:respiration",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:aqua_affinity",
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:respiration",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:aqua_affinity",
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:respiration",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 418182
         },
         {
           "type": "minecraft:item",
@@ -827,7 +827,7 @@
               "add": true
             }
           ],
-          "weight": 414
+          "weight": 1254545
         },
         {
           "type": "minecraft:item",
@@ -896,187 +896,7 @@
               "add": true
             }
           ],
-          "weight": 414
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:iron_chestplate",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Armor | 盔甲",
-                    "color": "#C6D8FF",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 276
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:iron_chestplate",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Armor | 盔甲",
-                    "color": "#C6D8FF",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 276
+          "weight": 1254545
         },
         {
           "type": "minecraft:item",
@@ -1152,6 +972,75 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 836364
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_chestplate",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:binding_curse",
@@ -1187,7 +1076,118 @@
               "add": true
             }
           ],
-          "weight": 138
+          "weight": 836364
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_chestplate",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 418182
         },
         {
           "type": "minecraft:item",
@@ -1243,7 +1243,7 @@
               "add": true
             }
           ],
-          "weight": 414
+          "weight": 1254545
         },
         {
           "type": "minecraft:item",
@@ -1314,194 +1314,7 @@
               "add": true
             }
           ],
-          "weight": 414
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:iron_leggings",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Armor | 盔甲",
-                    "color": "#C6D8FF",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:swift_sneak",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:swift_sneak",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:swift_sneak",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 276
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:iron_leggings",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Armor | 盔甲",
-                    "color": "#C6D8FF",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:swift_sneak",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:swift_sneak",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:swift_sneak",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:swift_sneak",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 276
+          "weight": 1254545
         },
         {
           "type": "minecraft:item",
@@ -1580,6 +1393,77 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 836364
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_leggings",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:swift_sneak",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:swift_sneak",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:binding_curse",
@@ -1617,7 +1501,123 @@
               "add": true
             }
           ],
-          "weight": 138
+          "weight": 836364
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_leggings",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:swift_sneak",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:swift_sneak",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:swift_sneak",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:swift_sneak",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:swift_sneak",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 418182
         },
         {
           "type": "minecraft:item",
@@ -1676,179 +1676,7 @@
               "add": true
             }
           ],
-          "weight": 414
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:iron_boots",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Armor | 盔甲",
-                    "color": "#C6D8FF",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:depth_strider",
-                "minecraft:feather_falling",
-                "minecraft:fire_protection",
-                "minecraft:frost_walker",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:soul_speed",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:depth_strider",
-                "minecraft:feather_falling",
-                "minecraft:fire_protection",
-                "minecraft:frost_walker",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:soul_speed",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 414
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:iron_boots",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Armor | 盔甲",
-                    "color": "#C6D8FF",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:depth_strider",
-                "minecraft:feather_falling",
-                "minecraft:fire_protection",
-                "minecraft:frost_walker",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:soul_speed",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:depth_strider",
-                "minecraft:feather_falling",
-                "minecraft:fire_protection",
-                "minecraft:frost_walker",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:soul_speed",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:depth_strider",
-                "minecraft:feather_falling",
-                "minecraft:fire_protection",
-                "minecraft:frost_walker",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:soul_speed",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 276
+          "weight": 1254545
         },
         {
           "type": "minecraft:item",
@@ -1918,42 +1746,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:depth_strider",
-                "minecraft:feather_falling",
-                "minecraft:fire_protection",
-                "minecraft:frost_walker",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:soul_speed",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:depth_strider",
-                "minecraft:feather_falling",
-                "minecraft:fire_protection",
-                "minecraft:frost_walker",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:soul_speed",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -1961,7 +1753,7 @@
               "add": true
             }
           ],
-          "weight": 276
+          "weight": 1254545
         },
         {
           "type": "minecraft:item",
@@ -2049,6 +1841,83 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 836364
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_boots",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:binding_curse",
@@ -2092,7 +1961,138 @@
               "add": true
             }
           ],
-          "weight": 138
+          "weight": 836364
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_boots",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 418182
         },
         {
           "type": "minecraft:item",
@@ -2149,7 +2149,7 @@
               "add": true
             }
           ],
-          "weight": 1035
+          "weight": 3136364
         },
         {
           "type": "minecraft:item",
@@ -2222,201 +2222,7 @@
               "add": true
             }
           ],
-          "weight": 1035
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:chainmail_helmet",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Armor | 盔甲",
-                    "color": "#C6D8FF",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:aqua_affinity",
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:respiration",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:aqua_affinity",
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:respiration",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:aqua_affinity",
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:respiration",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 690
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:chainmail_helmet",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Armor | 盔甲",
-                    "color": "#C6D8FF",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:aqua_affinity",
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:respiration",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:aqua_affinity",
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:respiration",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:aqua_affinity",
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:respiration",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:aqua_affinity",
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:respiration",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 690
+          "weight": 3136364
         },
         {
           "type": "minecraft:item",
@@ -2498,6 +2304,79 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 2090909
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:chainmail_helmet",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:aqua_affinity",
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:respiration",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:aqua_affinity",
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:respiration",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:aqua_affinity",
@@ -2537,7 +2416,128 @@
               "add": true
             }
           ],
-          "weight": 345
+          "weight": 2090909
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:chainmail_helmet",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:aqua_affinity",
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:respiration",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:aqua_affinity",
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:respiration",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:aqua_affinity",
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:respiration",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:aqua_affinity",
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:respiration",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:aqua_affinity",
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:respiration",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 1045455
         },
         {
           "type": "minecraft:item",
@@ -2592,7 +2592,7 @@
               "add": true
             }
           ],
-          "weight": 1035
+          "weight": 3136364
         },
         {
           "type": "minecraft:item",
@@ -2661,187 +2661,7 @@
               "add": true
             }
           ],
-          "weight": 1035
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:chainmail_chestplate",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Armor | 盔甲",
-                    "color": "#C6D8FF",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 690
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:chainmail_chestplate",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Armor | 盔甲",
-                    "color": "#C6D8FF",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 690
+          "weight": 3136364
         },
         {
           "type": "minecraft:item",
@@ -2917,6 +2737,75 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 2090909
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:chainmail_chestplate",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:binding_curse",
@@ -2952,7 +2841,118 @@
               "add": true
             }
           ],
-          "weight": 345
+          "weight": 2090909
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:chainmail_chestplate",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 1045455
         },
         {
           "type": "minecraft:item",
@@ -3008,7 +3008,7 @@
               "add": true
             }
           ],
-          "weight": 1035
+          "weight": 3136364
         },
         {
           "type": "minecraft:item",
@@ -3079,194 +3079,7 @@
               "add": true
             }
           ],
-          "weight": 1035
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:chainmail_leggings",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Armor | 盔甲",
-                    "color": "#C6D8FF",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:swift_sneak",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:swift_sneak",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:swift_sneak",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 690
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:chainmail_leggings",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Armor | 盔甲",
-                    "color": "#C6D8FF",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:swift_sneak",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:swift_sneak",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:swift_sneak",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:swift_sneak",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 690
+          "weight": 3136364
         },
         {
           "type": "minecraft:item",
@@ -3345,6 +3158,77 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 2090909
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:chainmail_leggings",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:swift_sneak",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:swift_sneak",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:binding_curse",
@@ -3382,7 +3266,123 @@
               "add": true
             }
           ],
-          "weight": 345
+          "weight": 2090909
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:chainmail_leggings",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:swift_sneak",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:swift_sneak",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:swift_sneak",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:swift_sneak",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:swift_sneak",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 1045455
         },
         {
           "type": "minecraft:item",
@@ -3441,292 +3441,7 @@
               "add": true
             }
           ],
-          "weight": 1035
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:chainmail_boots",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Armor | 盔甲",
-                    "color": "#C6D8FF",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:depth_strider",
-                "minecraft:feather_falling",
-                "minecraft:fire_protection",
-                "minecraft:frost_walker",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:soul_speed",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:depth_strider",
-                "minecraft:feather_falling",
-                "minecraft:fire_protection",
-                "minecraft:frost_walker",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:soul_speed",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 1035
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:chainmail_boots",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Armor | 盔甲",
-                    "color": "#C6D8FF",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:depth_strider",
-                "minecraft:feather_falling",
-                "minecraft:fire_protection",
-                "minecraft:frost_walker",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:soul_speed",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:depth_strider",
-                "minecraft:feather_falling",
-                "minecraft:fire_protection",
-                "minecraft:frost_walker",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:soul_speed",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:depth_strider",
-                "minecraft:feather_falling",
-                "minecraft:fire_protection",
-                "minecraft:frost_walker",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:soul_speed",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 690
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:chainmail_boots",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Armor | 盔甲",
-                    "color": "#C6D8FF",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:depth_strider",
-                "minecraft:feather_falling",
-                "minecraft:fire_protection",
-                "minecraft:frost_walker",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:soul_speed",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:depth_strider",
-                "minecraft:feather_falling",
-                "minecraft:fire_protection",
-                "minecraft:frost_walker",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:soul_speed",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:depth_strider",
-                "minecraft:feather_falling",
-                "minecraft:fire_protection",
-                "minecraft:frost_walker",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:soul_speed",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:depth_strider",
-                "minecraft:feather_falling",
-                "minecraft:fire_protection",
-                "minecraft:frost_walker",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:soul_speed",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 690
+          "weight": 3136364
         },
         {
           "type": "minecraft:item",
@@ -3796,6 +3511,47 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 3136364
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:chainmail_boots",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:binding_curse",
@@ -3857,7 +3613,251 @@
               "add": true
             }
           ],
-          "weight": 345
+          "weight": 2090909
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:chainmail_boots",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 2090909
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:chainmail_boots",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 1045455
         },
         {
           "type": "minecraft:item",
@@ -3914,7 +3914,7 @@
               "add": true
             }
           ],
-          "weight": 552
+          "weight": 1672727
         },
         {
           "type": "minecraft:item",
@@ -3987,96 +3987,7 @@
               "add": true
             }
           ],
-          "weight": 552
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:diamond_helmet",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Armor | 盔甲",
-                    "color": "#C6D8FF",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:aqua_affinity",
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:respiration",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:aqua_affinity",
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:respiration",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:aqua_affinity",
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:respiration",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 368
+          "weight": 1672727
         },
         {
           "type": "minecraft:item",
@@ -4158,22 +4069,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:aqua_affinity",
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:respiration",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -4181,7 +4076,7 @@
               "add": true
             }
           ],
-          "weight": 368
+          "weight": 1115152
         },
         {
           "type": "minecraft:item",
@@ -4279,6 +4174,111 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 1115152
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond_helmet",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:aqua_affinity",
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:respiration",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:aqua_affinity",
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:respiration",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:aqua_affinity",
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:respiration",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:aqua_affinity",
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:respiration",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:aqua_affinity",
@@ -4302,7 +4302,7 @@
               "add": true
             }
           ],
-          "weight": 184
+          "weight": 557576
         },
         {
           "type": "minecraft:item",
@@ -4357,76 +4357,7 @@
               "add": true
             }
           ],
-          "weight": 552
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:diamond_chestplate",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Armor | 盔甲",
-                    "color": "#C6D8FF",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 552
+          "weight": 1672727
         },
         {
           "type": "minecraft:item",
@@ -4488,20 +4419,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -4509,7 +4426,7 @@
               "add": true
             }
           ],
-          "weight": 368
+          "weight": 1672727
         },
         {
           "type": "minecraft:item",
@@ -4585,20 +4502,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -4606,7 +4509,7 @@
               "add": true
             }
           ],
-          "weight": 368
+          "weight": 1115152
         },
         {
           "type": "minecraft:item",
@@ -4696,6 +4599,103 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 1115152
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond_chestplate",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:binding_curse",
@@ -4717,7 +4717,7 @@
               "add": true
             }
           ],
-          "weight": 184
+          "weight": 557576
         },
         {
           "type": "minecraft:item",
@@ -4773,78 +4773,7 @@
               "add": true
             }
           ],
-          "weight": 552
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:diamond_leggings",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Armor | 盔甲",
-                    "color": "#C6D8FF",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:swift_sneak",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:swift_sneak",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 552
+          "weight": 1672727
         },
         {
           "type": "minecraft:item",
@@ -4908,21 +4837,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:swift_sneak",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -4930,7 +4844,7 @@
               "add": true
             }
           ],
-          "weight": 368
+          "weight": 1672727
         },
         {
           "type": "minecraft:item",
@@ -5009,21 +4923,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:swift_sneak",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -5031,7 +4930,7 @@
               "add": true
             }
           ],
-          "weight": 368
+          "weight": 1115152
         },
         {
           "type": "minecraft:item",
@@ -5125,6 +5024,107 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 1115152
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond_leggings",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:swift_sneak",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:swift_sneak",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:swift_sneak",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:swift_sneak",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:binding_curse",
@@ -5147,7 +5147,7 @@
               "add": true
             }
           ],
-          "weight": 184
+          "weight": 557576
         },
         {
           "type": "minecraft:item",
@@ -5206,7 +5206,7 @@
               "add": true
             }
           ],
-          "weight": 552
+          "weight": 1672727
         },
         {
           "type": "minecraft:item",
@@ -5283,102 +5283,7 @@
               "add": true
             }
           ],
-          "weight": 552
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:diamond_boots",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Armor | 盔甲",
-                    "color": "#C6D8FF",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:depth_strider",
-                "minecraft:feather_falling",
-                "minecraft:fire_protection",
-                "minecraft:frost_walker",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:soul_speed",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:depth_strider",
-                "minecraft:feather_falling",
-                "minecraft:fire_protection",
-                "minecraft:frost_walker",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:soul_speed",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:depth_strider",
-                "minecraft:feather_falling",
-                "minecraft:fire_protection",
-                "minecraft:frost_walker",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:soul_speed",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 368
+          "weight": 1672727
         },
         {
           "type": "minecraft:item",
@@ -5466,24 +5371,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:depth_strider",
-                "minecraft:feather_falling",
-                "minecraft:fire_protection",
-                "minecraft:frost_walker",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:soul_speed",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -5491,7 +5378,7 @@
               "add": true
             }
           ],
-          "weight": 368
+          "weight": 1115152
         },
         {
           "type": "minecraft:item",
@@ -5597,6 +5484,119 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 1115152
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond_boots",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:binding_curse",
@@ -5622,7 +5622,7 @@
               "add": true
             }
           ],
-          "weight": 184
+          "weight": 557576
         },
         {
           "type": "minecraft:item",
@@ -5679,80 +5679,7 @@
               "add": true
             }
           ],
-          "weight": 69
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:netherite_helmet",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Armor | 盔甲",
-                    "color": "#C6D8FF",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:aqua_affinity",
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:respiration",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:aqua_affinity",
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:respiration",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 69
+          "weight": 209091
         },
         {
           "type": "minecraft:item",
@@ -5818,22 +5745,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:aqua_affinity",
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:respiration",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -5841,7 +5752,7 @@
               "add": true
             }
           ],
-          "weight": 46
+          "weight": 209091
         },
         {
           "type": "minecraft:item",
@@ -5923,22 +5834,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:aqua_affinity",
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:respiration",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -5946,7 +5841,7 @@
               "add": true
             }
           ],
-          "weight": 46
+          "weight": 139394
         },
         {
           "type": "minecraft:item",
@@ -6044,6 +5939,111 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 139394
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_helmet",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:aqua_affinity",
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:respiration",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:aqua_affinity",
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:respiration",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:aqua_affinity",
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:respiration",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:aqua_affinity",
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:respiration",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:aqua_affinity",
@@ -6067,7 +6067,7 @@
               "add": true
             }
           ],
-          "weight": 23
+          "weight": 69697
         },
         {
           "type": "minecraft:item",
@@ -6122,76 +6122,7 @@
               "add": true
             }
           ],
-          "weight": 69
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:netherite_chestplate",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Armor | 盔甲",
-                    "color": "#C6D8FF",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 69
+          "weight": 209091
         },
         {
           "type": "minecraft:item",
@@ -6253,20 +6184,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -6274,7 +6191,7 @@
               "add": true
             }
           ],
-          "weight": 46
+          "weight": 209091
         },
         {
           "type": "minecraft:item",
@@ -6350,20 +6267,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -6371,7 +6274,7 @@
               "add": true
             }
           ],
-          "weight": 46
+          "weight": 139394
         },
         {
           "type": "minecraft:item",
@@ -6461,6 +6364,103 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 139394
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_chestplate",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:binding_curse",
@@ -6482,7 +6482,7 @@
               "add": true
             }
           ],
-          "weight": 23
+          "weight": 69697
         },
         {
           "type": "minecraft:item",
@@ -6538,78 +6538,7 @@
               "add": true
             }
           ],
-          "weight": 69
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:netherite_leggings",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Armor | 盔甲",
-                    "color": "#C6D8FF",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:swift_sneak",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:swift_sneak",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 69
+          "weight": 209091
         },
         {
           "type": "minecraft:item",
@@ -6673,21 +6602,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:swift_sneak",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -6695,7 +6609,7 @@
               "add": true
             }
           ],
-          "weight": 46
+          "weight": 209091
         },
         {
           "type": "minecraft:item",
@@ -6774,21 +6688,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:swift_sneak",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -6796,7 +6695,7 @@
               "add": true
             }
           ],
-          "weight": 46
+          "weight": 139394
         },
         {
           "type": "minecraft:item",
@@ -6890,6 +6789,107 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 139394
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_leggings",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:swift_sneak",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:swift_sneak",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:swift_sneak",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:swift_sneak",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:binding_curse",
@@ -6912,7 +6912,7 @@
               "add": true
             }
           ],
-          "weight": 23
+          "weight": 69697
         },
         {
           "type": "minecraft:item",
@@ -6971,179 +6971,7 @@
               "add": true
             }
           ],
-          "weight": 69
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:netherite_boots",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Armor | 盔甲",
-                    "color": "#C6D8FF",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:depth_strider",
-                "minecraft:feather_falling",
-                "minecraft:fire_protection",
-                "minecraft:frost_walker",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:soul_speed",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:depth_strider",
-                "minecraft:feather_falling",
-                "minecraft:fire_protection",
-                "minecraft:frost_walker",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:soul_speed",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 69
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:netherite_boots",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Armor | 盔甲",
-                    "color": "#C6D8FF",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:depth_strider",
-                "minecraft:feather_falling",
-                "minecraft:fire_protection",
-                "minecraft:frost_walker",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:soul_speed",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:depth_strider",
-                "minecraft:feather_falling",
-                "minecraft:fire_protection",
-                "minecraft:frost_walker",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:soul_speed",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:depth_strider",
-                "minecraft:feather_falling",
-                "minecraft:fire_protection",
-                "minecraft:frost_walker",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:soul_speed",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 46
+          "weight": 209091
         },
         {
           "type": "minecraft:item",
@@ -7213,42 +7041,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:depth_strider",
-                "minecraft:feather_falling",
-                "minecraft:fire_protection",
-                "minecraft:frost_walker",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:soul_speed",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:depth_strider",
-                "minecraft:feather_falling",
-                "minecraft:fire_protection",
-                "minecraft:frost_walker",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:soul_speed",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -7256,7 +7048,7 @@
               "add": true
             }
           ],
-          "weight": 46
+          "weight": 209091
         },
         {
           "type": "minecraft:item",
@@ -7344,6 +7136,83 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 139394
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_boots",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:binding_curse",
@@ -7387,7 +7256,138 @@
               "add": true
             }
           ],
-          "weight": 23
+          "weight": 139394
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_boots",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Armor | 盔甲",
+                    "color": "#C6D8FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:depth_strider",
+                "minecraft:feather_falling",
+                "minecraft:fire_protection",
+                "minecraft:frost_walker",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:soul_speed",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 69697
         }
       ]
     }

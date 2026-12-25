@@ -86,7 +86,7 @@
               }
             }
           ],
-          "weight": 165
+          "weight": 531250
         },
         {
           "type": "minecraft:item",
@@ -188,7 +188,7 @@
               }
             }
           ],
-          "weight": 165
+          "weight": 531250
         },
         {
           "type": "minecraft:item",
@@ -302,7 +302,7 @@
               }
             }
           ],
-          "weight": 165
+          "weight": 531250
         },
         {
           "type": "minecraft:item",
@@ -416,7 +416,7 @@
               }
             }
           ],
-          "weight": 165
+          "weight": 531250
         },
         {
           "type": "minecraft:item",
@@ -518,7 +518,7 @@
               }
             }
           ],
-          "weight": 165
+          "weight": 531250
         },
         {
           "type": "minecraft:item",
@@ -632,7 +632,7 @@
               }
             }
           ],
-          "weight": 165
+          "weight": 531250
         },
         {
           "type": "minecraft:item",
@@ -746,7 +746,7 @@
               }
             }
           ],
-          "weight": 165
+          "weight": 531250
         },
         {
           "type": "minecraft:item",
@@ -848,7 +848,7 @@
               }
             }
           ],
-          "weight": 165
+          "weight": 531250
         },
         {
           "type": "minecraft:item",
@@ -901,72 +901,7 @@
               "add": true
             }
           ],
-          "weight": 336
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:bow",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Weapon | 武器",
-                    "color": "#FF7A7A",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:flame",
-                "minecraft:infinity",
-                "minecraft:power",
-                "minecraft:punch",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:flame",
-                "minecraft:infinity",
-                "minecraft:power",
-                "minecraft:punch",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 336
+          "weight": 1081818
         },
         {
           "type": "minecraft:item",
@@ -1024,18 +959,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:flame",
-                "minecraft:infinity",
-                "minecraft:power",
-                "minecraft:punch",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -1043,7 +966,7 @@
               "add": true
             }
           ],
-          "weight": 224
+          "weight": 1081818
         },
         {
           "type": "minecraft:item",
@@ -1113,18 +1036,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:flame",
-                "minecraft:infinity",
-                "minecraft:power",
-                "minecraft:punch",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -1132,7 +1043,7 @@
               "add": true
             }
           ],
-          "weight": 224
+          "weight": 721212
         },
         {
           "type": "minecraft:item",
@@ -1214,6 +1125,95 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 721212
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:flame",
+                "minecraft:infinity",
+                "minecraft:power",
+                "minecraft:punch",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:flame",
+                "minecraft:infinity",
+                "minecraft:power",
+                "minecraft:punch",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:flame",
+                "minecraft:infinity",
+                "minecraft:power",
+                "minecraft:punch",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:flame",
+                "minecraft:infinity",
+                "minecraft:power",
+                "minecraft:punch",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:flame",
@@ -1233,7 +1233,7 @@
               "add": true
             }
           ],
-          "weight": 112
+          "weight": 360606
         },
         {
           "type": "minecraft:item",
@@ -1285,70 +1285,7 @@
               "add": true
             }
           ],
-          "weight": 168
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:crossbow",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Weapon | 武器",
-                    "color": "#FF7A7A",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:multishot",
-                "minecraft:piercing",
-                "minecraft:quick_charge",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:multishot",
-                "minecraft:piercing",
-                "minecraft:quick_charge",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 168
+          "weight": 540909
         },
         {
           "type": "minecraft:item",
@@ -1404,17 +1341,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:multishot",
-                "minecraft:piercing",
-                "minecraft:quick_charge",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -1422,7 +1348,7 @@
               "add": true
             }
           ],
-          "weight": 112
+          "weight": 540909
         },
         {
           "type": "minecraft:item",
@@ -1489,17 +1415,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:multishot",
-                "minecraft:piercing",
-                "minecraft:quick_charge",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -1507,7 +1422,7 @@
               "add": true
             }
           ],
-          "weight": 112
+          "weight": 360606
         },
         {
           "type": "minecraft:item",
@@ -1585,6 +1500,91 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 360606
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:crossbow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:multishot",
+                "minecraft:piercing",
+                "minecraft:quick_charge",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:multishot",
+                "minecraft:piercing",
+                "minecraft:quick_charge",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:multishot",
+                "minecraft:piercing",
+                "minecraft:quick_charge",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:multishot",
+                "minecraft:piercing",
+                "minecraft:quick_charge",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:multishot",
@@ -1603,7 +1603,7 @@
               "add": true
             }
           ],
-          "weight": 56
+          "weight": 180303
         },
         {
           "type": "minecraft:item",
@@ -1655,70 +1655,7 @@
               "add": true
             }
           ],
-          "weight": 1152
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:wooden_sword",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Weapon | 武器",
-                    "color": "#FF7A7A",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 1152
+          "weight": 3709091
         },
         {
           "type": "minecraft:item",
@@ -1774,17 +1711,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -1792,7 +1718,7 @@
               "add": true
             }
           ],
-          "weight": 768
+          "weight": 3709091
         },
         {
           "type": "minecraft:item",
@@ -1859,17 +1785,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -1877,7 +1792,7 @@
               "add": true
             }
           ],
-          "weight": 768
+          "weight": 2472727
         },
         {
           "type": "minecraft:item",
@@ -1955,6 +1870,91 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 2472727
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:wooden_sword",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:fire_aspect",
@@ -1973,7 +1973,7 @@
               "add": true
             }
           ],
-          "weight": 384
+          "weight": 1236364
         },
         {
           "type": "minecraft:item",
@@ -2026,72 +2026,7 @@
               "add": true
             }
           ],
-          "weight": 576
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:wooden_spear",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Weapon | 武器",
-                    "color": "#FF7A7A",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 576
+          "weight": 1854545
         },
         {
           "type": "minecraft:item",
@@ -2149,18 +2084,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -2168,7 +2091,7 @@
               "add": true
             }
           ],
-          "weight": 384
+          "weight": 1854545
         },
         {
           "type": "minecraft:item",
@@ -2238,18 +2161,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -2257,7 +2168,7 @@
               "add": true
             }
           ],
-          "weight": 384
+          "weight": 1236364
         },
         {
           "type": "minecraft:item",
@@ -2339,6 +2250,95 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 1236364
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:wooden_spear",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:fire_aspect",
@@ -2358,7 +2358,7 @@
               "add": true
             }
           ],
-          "weight": 192
+          "weight": 618182
         },
         {
           "type": "minecraft:item",
@@ -2410,70 +2410,7 @@
               "add": true
             }
           ],
-          "weight": 1152
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:golden_sword",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Weapon | 武器",
-                    "color": "#FF7A7A",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 1152
+          "weight": 3709091
         },
         {
           "type": "minecraft:item",
@@ -2529,17 +2466,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -2547,7 +2473,7 @@
               "add": true
             }
           ],
-          "weight": 768
+          "weight": 3709091
         },
         {
           "type": "minecraft:item",
@@ -2614,17 +2540,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -2632,7 +2547,7 @@
               "add": true
             }
           ],
-          "weight": 768
+          "weight": 2472727
         },
         {
           "type": "minecraft:item",
@@ -2710,6 +2625,91 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 2472727
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_sword",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:fire_aspect",
@@ -2728,7 +2728,7 @@
               "add": true
             }
           ],
-          "weight": 384
+          "weight": 1236364
         },
         {
           "type": "minecraft:item",
@@ -2781,149 +2781,7 @@
               "add": true
             }
           ],
-          "weight": 576
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:golden_spear",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Weapon | 武器",
-                    "color": "#FF7A7A",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 576
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:golden_spear",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Weapon | 武器",
-                    "color": "#FF7A7A",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 384
+          "weight": 1854545
         },
         {
           "type": "minecraft:item",
@@ -2981,30 +2839,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -3012,7 +2846,7 @@
               "add": true
             }
           ],
-          "weight": 384
+          "weight": 1854545
         },
         {
           "type": "minecraft:item",
@@ -3082,6 +2916,71 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 1236364
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_spear",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:fire_aspect",
@@ -3113,7 +3012,108 @@
               "add": true
             }
           ],
-          "weight": 192
+          "weight": 1236364
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_spear",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 618182
         },
         {
           "type": "minecraft:item",
@@ -3165,7 +3165,7 @@
               "add": true
             }
           ],
-          "weight": 768
+          "weight": 2472727
         },
         {
           "type": "minecraft:item",
@@ -3228,166 +3228,7 @@
               "add": true
             }
           ],
-          "weight": 768
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stone_sword",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Weapon | 武器",
-                    "color": "#FF7A7A",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 512
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stone_sword",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Weapon | 武器",
-                    "color": "#FF7A7A",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 512
+          "weight": 2472727
         },
         {
           "type": "minecraft:item",
@@ -3454,6 +3295,69 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 1648485
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stone_sword",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:fire_aspect",
@@ -3483,7 +3387,103 @@
               "add": true
             }
           ],
-          "weight": 256
+          "weight": 1648485
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stone_sword",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 824242
         },
         {
           "type": "minecraft:item",
@@ -3536,238 +3536,7 @@
               "add": true
             }
           ],
-          "weight": 384
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stone_spear",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Weapon | 武器",
-                    "color": "#FF7A7A",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 384
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stone_spear",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Weapon | 武器",
-                    "color": "#FF7A7A",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 256
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stone_spear",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Weapon | 武器",
-                    "color": "#FF7A7A",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 256
+          "weight": 1236364
         },
         {
           "type": "minecraft:item",
@@ -3825,6 +3594,47 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 1236364
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stone_spear",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:fire_aspect",
@@ -3868,7 +3678,197 @@
               "add": true
             }
           ],
-          "weight": 128
+          "weight": 824242
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stone_spear",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 824242
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stone_spear",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 412121
         },
         {
           "type": "minecraft:item",
@@ -3920,7 +3920,7 @@
               "add": true
             }
           ],
-          "weight": 768
+          "weight": 2472727
         },
         {
           "type": "minecraft:item",
@@ -3983,81 +3983,7 @@
               "add": true
             }
           ],
-          "weight": 768
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:copper_sword",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Weapon | 武器",
-                    "color": "#FF7A7A",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 512
+          "weight": 2472727
         },
         {
           "type": "minecraft:item",
@@ -4124,17 +4050,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -4142,7 +4057,7 @@
               "add": true
             }
           ],
-          "weight": 512
+          "weight": 1648485
         },
         {
           "type": "minecraft:item",
@@ -4220,6 +4135,91 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 1648485
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:copper_sword",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:fire_aspect",
@@ -4238,7 +4238,7 @@
               "add": true
             }
           ],
-          "weight": 256
+          "weight": 824242
         },
         {
           "type": "minecraft:item",
@@ -4291,7 +4291,7 @@
               "add": true
             }
           ],
-          "weight": 384
+          "weight": 1236364
         },
         {
           "type": "minecraft:item",
@@ -4356,84 +4356,7 @@
               "add": true
             }
           ],
-          "weight": 384
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:copper_spear",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Weapon | 武器",
-                    "color": "#FF7A7A",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 256
+          "weight": 1236364
         },
         {
           "type": "minecraft:item",
@@ -4503,18 +4426,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -4522,7 +4433,7 @@
               "add": true
             }
           ],
-          "weight": 256
+          "weight": 824242
         },
         {
           "type": "minecraft:item",
@@ -4604,6 +4515,95 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 824242
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:copper_spear",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:fire_aspect",
@@ -4623,7 +4623,7 @@
               "add": true
             }
           ],
-          "weight": 128
+          "weight": 412121
         },
         {
           "type": "minecraft:item",
@@ -4675,70 +4675,7 @@
               "add": true
             }
           ],
-          "weight": 384
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:iron_sword",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Weapon | 武器",
-                    "color": "#FF7A7A",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 384
+          "weight": 1236364
         },
         {
           "type": "minecraft:item",
@@ -4794,17 +4731,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -4812,7 +4738,7 @@
               "add": true
             }
           ],
-          "weight": 256
+          "weight": 1236364
         },
         {
           "type": "minecraft:item",
@@ -4879,17 +4805,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -4897,7 +4812,7 @@
               "add": true
             }
           ],
-          "weight": 256
+          "weight": 824242
         },
         {
           "type": "minecraft:item",
@@ -4975,6 +4890,91 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 824242
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_sword",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:fire_aspect",
@@ -4993,7 +4993,7 @@
               "add": true
             }
           ],
-          "weight": 128
+          "weight": 412121
         },
         {
           "type": "minecraft:item",
@@ -5046,149 +5046,7 @@
               "add": true
             }
           ],
-          "weight": 192
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:iron_spear",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Weapon | 武器",
-                    "color": "#FF7A7A",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 192
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:iron_spear",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Weapon | 武器",
-                    "color": "#FF7A7A",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 128
+          "weight": 618182
         },
         {
           "type": "minecraft:item",
@@ -5246,30 +5104,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -5277,7 +5111,7 @@
               "add": true
             }
           ],
-          "weight": 128
+          "weight": 618182
         },
         {
           "type": "minecraft:item",
@@ -5347,6 +5181,71 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 412121
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_spear",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:fire_aspect",
@@ -5378,7 +5277,112 @@
               "add": true
             }
           ],
-          "weight": 64
+          "weight": 412121
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_spear",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 206061
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 15000000
         }
       ]
     }

@@ -5,577 +5,92 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "minecraft:copper_ingot",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 1
-            }
-          ],
-          "weight": 9
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:copper_ingot",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 2
-            }
-          ],
-          "weight": 9
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:copper_ingot",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 3
-            }
-          ],
-          "weight": 9
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:copper_ingot",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 4
-            }
-          ],
-          "weight": 9
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:iron_ingot",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 1
-            }
-          ],
-          "weight": 18
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:iron_ingot",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 2
-            }
-          ],
-          "weight": 18
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:iron_ingot",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 3
-            }
-          ],
-          "weight": 18
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:iron_ingot",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 4
-            }
-          ],
-          "weight": 18
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:gold_ingot",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 1
-            }
-          ],
-          "weight": 18
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:gold_ingot",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 2
-            }
-          ],
-          "weight": 18
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:gold_ingot",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 3
-            }
-          ],
-          "weight": 18
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:gold_ingot",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 4
-            }
-          ],
-          "weight": 18
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:diamond",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 1
-            }
-          ],
-          "weight": 27
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:diamond",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 2
-            }
-          ],
-          "weight": 27
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:diamond",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 3
-            }
-          ],
-          "weight": 27
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:diamond",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 4
-            }
-          ],
-          "weight": 27
-        },
-        {
-          "type": "minecraft:empty",
-          "weight": 32
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/material/legendary/feather",
-          "weight": 9
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/material/legendary/stick",
-          "weight": 9
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/material/legendary/string",
-          "weight": 9
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/material/legendary/flint",
-          "weight": 9
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/material/legendary/leather",
-          "weight": 9
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/material/legendary/coal",
-          "weight": 9
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/material/legendary/paper",
-          "weight": 9
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/material/legendary/charcoal",
-          "weight": 9
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/material/legendary/clay_ball",
-          "weight": 9
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/material/legendary/brick",
-          "weight": 9
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/material/legendary/gunpowder",
-          "weight": 9
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/material/legendary/redstone",
-          "weight": 9
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/material/legendary/book",
-          "weight": 9
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/material/legendary/quartz",
-          "weight": 9
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/material/legendary/slime_ball",
-          "weight": 9
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/material/legendary/amethyst_shard",
-          "weight": 9
+          "weight": 153
         },
         {
           "type": "minecraft:empty",
-          "weight": 16
+          "weight": 272
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 480
         }
       ]
     }

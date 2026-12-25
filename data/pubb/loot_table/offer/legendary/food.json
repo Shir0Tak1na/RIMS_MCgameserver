@@ -7,32 +7,32 @@
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/legendary/beef",
-          "weight": 33
+          "weight": 1011905
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/legendary/porkchop",
-          "weight": 33
+          "weight": 1011905
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/legendary/rabbit",
-          "weight": 33
+          "weight": 1011905
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/legendary/apple",
-          "weight": 33
+          "weight": 1011905
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/legendary/chorus_fruit",
-          "weight": 33
+          "weight": 1011905
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/legendary/honey_bottle",
-          "weight": 33
+          "weight": 1011905
         },
         {
           "type": "minecraft:item",
@@ -52,92 +52,96 @@
               }
             }
           ],
-          "weight": 33
+          "weight": 1011905
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/legendary/bread",
-          "weight": 63
+          "weight": 1931818
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/legendary/baked_potato",
-          "weight": 63
+          "weight": 1931818
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/legendary/cooked_cod",
-          "weight": 63
+          "weight": 1931818
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/legendary/cooked_rabbit",
-          "weight": 63
+          "weight": 1931818
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/legendary/pumpkin_pie",
-          "weight": 63
+          "weight": 1931818
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/legendary/cooked_chicken",
-          "weight": 63
+          "weight": 1931818
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/legendary/beetroot_soup",
-          "weight": 63
+          "weight": 1931818
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/legendary/mushroom_stew",
-          "weight": 63
+          "weight": 1931818
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/legendary/suspicious_stew",
-          "weight": 63
+          "weight": 1931818
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/legendary/cooked_salmon",
-          "weight": 63
+          "weight": 1931818
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/legendary/cooked_mutton",
-          "weight": 63
+          "weight": 1931818
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/legendary/golden_apple",
-          "weight": 77
+          "weight": 2361111
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/legendary/enchanted_golden_apple",
-          "weight": 77
+          "weight": 2361111
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/legendary/golden_carrot",
-          "weight": 77
+          "weight": 2361111
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/legendary/cooked_beef",
-          "weight": 77
+          "weight": 2361111
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/legendary/cooked_porkchop",
-          "weight": 77
+          "weight": 2361111
         },
         {
           "type": "minecraft:loot_table",
           "value": "pubb:tint/food/legendary/rabbit_stew",
-          "weight": 77
+          "weight": 2361111
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 7500000
         }
       ]
     }

@@ -2,52 +2,12 @@
   "type": "minecraft:generic",
   "pools": [
     {
-      "rolls": 25,
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:roll/rare/weapon",
-          "weight": 9
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:roll/rare/armor",
-          "weight": 10
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:roll/rare/tool",
-          "weight": 16
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:roll/rare/tactic",
-          "weight": 11
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:roll/rare/material",
-          "weight": 7
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:roll/rare/block",
-          "weight": 12
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:roll/rare/food",
-          "weight": 15
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:roll/rare/ammo",
-          "weight": 12
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:roll/rare/potion",
-          "weight": 8
+          "value": "pubb:tier/rare",
+          "weight": 1
         }
       ]
     },
@@ -137,7 +97,7 @@
               }
             }
           ],
-          "weight": 1
+          "weight": 12987
         },
         {
           "type": "minecraft:item",
@@ -222,7 +182,7 @@
               }
             }
           ],
-          "weight": 1
+          "weight": 12987
         },
         {
           "type": "minecraft:item",
@@ -307,7 +267,7 @@
               }
             }
           ],
-          "weight": 1
+          "weight": 12987
         },
         {
           "type": "minecraft:item",
@@ -392,7 +352,7 @@
               }
             }
           ],
-          "weight": 1
+          "weight": 12987
         },
         {
           "type": "minecraft:item",
@@ -470,7 +430,7 @@
               }
             }
           ],
-          "weight": 1
+          "weight": 12987
         },
         {
           "type": "minecraft:item",
@@ -545,7 +505,7 @@
               }
             }
           ],
-          "weight": 1
+          "weight": 12987
         },
         {
           "type": "minecraft:item",
@@ -623,7 +583,7 @@
               }
             }
           ],
-          "weight": 1
+          "weight": 12987
         },
         {
           "type": "minecraft:item",
@@ -701,7 +661,7 @@
               }
             }
           ],
-          "weight": 1
+          "weight": 12987
         },
         {
           "type": "minecraft:item",
@@ -776,7 +736,7 @@
               }
             }
           ],
-          "weight": 1
+          "weight": 12987
         },
         {
           "type": "minecraft:item",
@@ -854,7 +814,7 @@
               }
             }
           ],
-          "weight": 1
+          "weight": 12987
         },
         {
           "type": "minecraft:item",
@@ -912,11 +872,11 @@
               }
             }
           ],
-          "weight": 1
+          "weight": 12987
         },
         {
           "type": "minecraft:empty",
-          "weight": 539
+          "weight": 7000000
         }
       ]
     }
