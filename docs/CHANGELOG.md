@@ -2,9 +2,9 @@
 
 > 记录约定：每次上传 GitHub 的变更在顶部登记；上传时间取实际推送时刻，精确到秒，时区为 UTC+08:00。
 
-## 未上传（工作区）— 合并最新 dac6339 并保留本地修复
+## 未上传（工作区）— 天坑修复并与 main `7f84df5` 对齐（2026-12-25）
 
-**状态：工作区已包含 `origin/feature/fbo` 最新提交 `dac6339`（分 tick 清场、建图结果校验、计划互斥与侧栏所有权），并保留此前的本地审查修复、FBO 功能与文档；尚未提交或推送。**
+**状态：已提交本地天坑功能与审查修复，并合并 `origin/main` 最新提交 `7f84df5`；尚未推送。**
 
 - **已合入的上游改动**：以 `dac6339` 为准。FBO 报名、备场清场和 ministerstart 通过 `fbo:plan/*` 接入 `rims:plan`；清场改为 `arena/wipe_start|wipe_step|wipe_step_one|wipe_cancel` 每 tick 推进 28 层；建图要求 `#build_ok=1`；新增 `fbo:on_reload` 和侧栏所有权辅助函数。具体实现与接口见最新 FBO 文档。
 - **保留的本地修复**：`rims:plan/open` 先做互斥检查再写入计划槽；`fbo:stop` 先取消自己的在途计划，对局中不再无条件按 `plan_game` 释放槽位；`probe:anomaly` 补齐 FBO 检查并对齐 SWON 范围 1..6；音乐与 SWON 收尾修复仍保留。FBO 旧报名函数仅保留为兼容入口，不再驱动最新 `rims:plan` 流程。
@@ -12,8 +12,10 @@
 - **天坑单人退出（2026-12-25）**：新增 `/function pit:leave`，只对带 `pit_player` 标签的参赛玩家生效，复用 `pit:player/exit` 清理个人会话状态并回主世界；不结束天坑会话、不释放计划槽、不影响其他玩家，持久战绩保留。未参赛玩家只收到提示；`pit:help` 与天坑/命令文档已同步。**仅静态检查通过，尚未在 Minecraft 实机验证。**
 - **天坑初始装备说明文档（2026-12-25）**：新增 [天坑初始装备说明](天坑初始装备说明.md)，列明铁剑、弓、整套铁甲、32 支箭及逐项附魔，说明入场/重发/清空时机、基础效果、修改入口和实机检查要点；不改玩法代码，并在天坑模式与文档索引中添加入口。
 - **天坑空场自动结束（2026-12-25，主动退出即时检查）**：新增 `pit:session/check_empty` 统一检查 `pit:arena` 维度内是否还有在线 `pit_player`，用 `distance` 限定维度；空场复用统一 `pit:stop` 收尾。玩家主动 `pit:leave` 清完自身后立即调用检查，最后一人退出当次即结束；原版数据包不能直接监听断线，断线由 `pit:tick` 通过独立的 `#scan_t pit_tmp` 每 100 tick（5 秒）调用同一检查兜底（不再每 tick 扫描玩家），最迟约 5 秒收尾。仍有人在场时单人退出不影响对局；离线玩家的遗留标签与位置仍受原有 `pit:stop` 只处理在线玩家的边界限制。天坑模式、初始装备说明、README 与 `pit:help` 已同步；`python tools/check_pack.py .` 通过（1974 个函数、6996 条引用、505 条 macro、1272 条 JSON 命令行），`git diff --check` 通过。**仅静态检查通过，尚未在 Minecraft 实机验证。**
+- **天坑审查修复（2026-12-25）**：`pit:session/begin`、`pit:session/stop`、`pit:session/tick` 中清理实体/掉落物/经验球的 `@e` 选择器补 `distance=0..`，与 `pit:arena` 执行维度绑定，避免开局、结束及每 10 tick 清理时误伤其他维度。`pit:reward/kill` 开头 `advancement revoke @s only pit:on_kill`，确保每次击杀都会重新触发奖励；并限定击杀者在 `pit:arena` 内。`tools/check_dimension_scope.py` 加入 `pit:arena` 和天坑回归断言，CI 继续覆盖此类问题。**仍仅静态检查，未实机验证。**
+- **并入 main 跨维度修复（2026-12-25）**：合并 `7f84df5`（收紧跨维度选择器作用域并补回归检查），带入 PUBB/SWON/Bridge/Colorparty 的选择器修复、`tools/check_dimension_scope.py`、CI 与 `docs/issues`。仅 `docs/CHANGELOG.md` 顶部登记发生冲突，按两侧条目并存解决。
 - **仍保留的本地功能**：FBO 三模式报名、分模式计分/复活、地图接口与 MapGen、装备/回城/侧栏及截图中的既有修复；本地文档已按 `dac6339` 的实际接口修订。
-- 离线检查（2026-12-25 合并工作区、接入天坑并新增单人退出与空场自动结束后）：`python tools/check_pack.py` 通过（1974 个函数、6996 条引用、505 条 macro、1272 条 JSON 命令行）；`git diff --check` 通过。**未在 Minecraft 实机验证合并后的完整流程，也未同步到存档。**
+- 离线检查（2026-12-25 修复天坑并合并 `7f84df5` 后）：`python tools/check_pack.py .` 通过（1974 个函数、6984 条引用、505 条 macro、1272 条 JSON 命令行）；`python tools/check_dimension_scope.py .` 通过（保留上游 10 条既有 WARN，天坑清理与击杀奖励断言通过）；`git diff --check` 通过。**未在 Minecraft 实机验证合并后的完整流程，也未同步到存档。**
 
 ## 2026-12-24 23:08:37（UTC+08:00）— 合并 main 战利品表重构与文档更新
 
@@ -27,6 +29,15 @@
 **上传时间：2026-12-24 21:33:57（UTC+08:00）**
 
 - 修复 `rims:plan/open` 的受理钩子拒绝后仍继续备场的问题：`rims:plan/free` 会同时清零 `plan_reject`，旧代码随后再用 `plan_reject == 1` 决定是否 `return` 永远为假，导致人数不足的请求也落入 `rims:plan/hook/build` 并把 `plan_phase` 设为 2，占住本玩法计划槽直到备场超时。现在释放后改为检查 `plan_phase` 是否仍为 1，拒绝或钩子自行释放都会立即结束受理。26.3 隔离服实测：`bridge:start` 与 `colorparty:start` 人数不足后 `plan_phase` 立即回 0，连续重试不再出现“已有一场开场计划”；`pubb:start` 仍正常进入阶段 3（倒计时）。
+### 2026-12-24 · 跨维度选择器安全修复（版本不变，未升版）
+
+- **根因实证**：隔离 26.3 服务端 marker 计分探针确认，裸 `@a/@e` 即使位于 `execute in <维度>` / `execute in … run execute as @e` 内仍跨所有已加载维度；选择器加 `distance=0..` 才锁定执行维度。此前 `rims:tick` 的“选择器是维度作用域”注释不成立，已修正。
+- **PUBB**：`ext/tick` 由每种实体四条维度分支收敛为一条，修复弹道/陷阱每 tick 跑四次的 4 倍速（20t 布防恢复正常）；`death/tick` 只处理 arena 内 `alive`；`death/drop` 28 处最近尸体物品查找、`killfeed/attack` 两处最近受伤者、`itemkiller` 清掉落物全部加 `distance=0..`。
+- **战桥**：`tick` 的 `br_spec` 发放与 `game/late_join` 加 `distance=0..`，不再自动拉场外玩家观战/补队（主世界新进服者保持原状）；原因适配 `cause_*` 限定 `bridge:arena`，`attack` 候选加距离。
+- **天弃之子**：`game/start`、`arena/done` 清掉落物，`carnival/end` 清滞留云雾，`lava/rise` 既有物品标记/转换物清理，`hot_potato/end` 山芋星清理，以及灾害收尾按 `swon_participant` 清效果/属性/队伍均加 `distance=0..`，不再误删其他维度掉落物或动到场外报名失败者。
+- **探针/派对**：`probe:pubb` / `probe:anomaly` 圈心检查真正限定 arena；色盲派对五处固定场地音效听众限定 arena。
+- **仍需决策**：PUBB/战桥/色盲派对无显式报名、自动把全服生存/冒险者当参赛者（含 PUBB 大厅清末影箱，原审计 P0#1）属产品/架构问题，未在本轮硬改，见 `docs/issues/ISSUE-001…`；另立 gamerule 原值恢复与战利品容量两 issue。
+- **检查**：新增 `tools/check_dimension_scope.py` 与 GitHub Actions；`check_pack.py` exit 0（函数 1810，引用 6607，宏 491，JSON 1037），`check_dimension_scope.py` exit 0（保留 ISSUE-001 的 10 条 WARN），`check_loot.py` exit 0（原容量 WARN）。详见 `docs/修复报告_跨维度选择器_2026-12-24.md`；尚未做真人整局回归。
 
 ## 0.9.1 — 2026-12-23 · PUBB 修复、异色食物直取与扩展物品
 

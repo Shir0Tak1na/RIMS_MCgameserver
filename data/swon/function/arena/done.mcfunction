@@ -1,6 +1,6 @@
 # 建图完成：清掉落物 → 标记就绪 → 若有人在等发车则立刻发车
 execute unless score mg_gen_pending swon_map = mg_gen swon_map run return 0
-execute in swon:arena run kill @e[type=minecraft:item]
+execute in swon:arena run kill @e[type=minecraft:item,distance=0..]
 scoreboard players set #map_ready swon_map 1
 scoreboard players set #map_ver swon_map 3
 scoreboard players set #map_dirty swon_map 0

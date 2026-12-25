@@ -5,3 +5,7 @@ Thumbs.db
 
 # 游戏运行时导出
 *.mca.bak
+
+# Python 工具缓存
+__pycache__/
+*.py[cod]

@@ -10,6 +10,6 @@ tellraw @s {"text":"分队：已选队的人保留；没队标的人随机补进
 tellraw @s {"text":"配置：target_goals 5 / time_limit 600秒 / respawn_delay 60t / restore_goal 1 / dc_grace 200t","color":"gray"}
 tellraw @s {"text":"补充：箭 目标 arrow_max 3 支，满额 15 秒（arrow_base 300t），每离目标差 1 支 -2 秒（arrow_step 40t）","color":"gray"}
 
-tellraw @s {"text":"       min_players 2（1=允许单人开局） / auto_balance 1（0=允许两队人数不等） / late_join 0（1=中途加入自动补队）","color":"gray"}
+tellraw @s {"text":"       min_players 2（1=允许单人开局） / auto_balance 1（0=允许两队人数不等） / late_join 0（1=场内的未编队玩家自动补队）","color":"gray"}
 tellraw @s {"text":"伤害追溯 → /trigger trace_panel set 1（自己的加成）/ set 2（最近一次伤害）；细节见 /function trace:help","color":"aqua"}
 tellraw @s {"text":"用 /scoreboard players set <项> br_cfg <值> 修改","color":"dark_gray"}

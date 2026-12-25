@@ -1,0 +1,24 @@
+name: check-datapack
+
+on:
+  push:
+    branches: [main]
+    paths: ['data/**', 'loot_source/**', 'tools/**', '.github/workflows/check.yml']
+  pull_request:
+    paths: ['data/**', 'loot_source/**', 'tools/**', '.github/workflows/check.yml']
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Function references, macro rules and inline JSON
+        run: python tools/check_pack.py .
+      - name: Dimension-scope regressions
+        run: python tools/check_dimension_scope.py .
+      - name: Loot table generator consistency and capacity warnings
+        run: python tools/check_loot.py .
