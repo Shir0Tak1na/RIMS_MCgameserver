@@ -2536,7 +2536,7 @@
               "count": 1
             }
           ],
-          "weight": 9659110
+          "weight": 4829555
         },
         {
           "type": "minecraft:item",
@@ -2569,7 +2569,73 @@
               "count": 2
             }
           ],
-          "weight": 9659110
+          "weight": 4829555
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:ender_pearl",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Tactic | 战术物品",
+                    "color": "#FFD166",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "pubb_tactic": 1
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 4829555
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:ender_pearl",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Tactic | 战术物品",
+                    "color": "#FFD166",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "pubb_tactic": 1
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 4829555
         },
         {
           "type": "minecraft:item",

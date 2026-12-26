@@ -67,6 +67,134 @@
               "value": "pubb:internal/rolls/5af5ac6bb2057bef"
             }
           ]
+        },
+        {
+          "type": "minecraft:group",
+          "weight": 1,
+          "children": [
+            {
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/rolls/5af5ac6bb2057bef"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/rolls/5af5ac6bb2057bef"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/rolls/5af5ac6bb2057bef"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/rolls/5af5ac6bb2057bef"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/rolls/5af5ac6bb2057bef"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:group",
+          "weight": 1,
+          "children": [
+            {
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/rolls/5af5ac6bb2057bef"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/rolls/5af5ac6bb2057bef"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/rolls/5af5ac6bb2057bef"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/rolls/5af5ac6bb2057bef"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/rolls/5af5ac6bb2057bef"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/rolls/5af5ac6bb2057bef"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:group",
+          "weight": 1,
+          "children": [
+            {
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/rolls/5af5ac6bb2057bef"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/rolls/5af5ac6bb2057bef"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/rolls/5af5ac6bb2057bef"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/rolls/5af5ac6bb2057bef"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/rolls/5af5ac6bb2057bef"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/rolls/5af5ac6bb2057bef"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/rolls/5af5ac6bb2057bef"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:group",
+          "weight": 1,
+          "children": [
+            {
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/rolls/5af5ac6bb2057bef"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/rolls/5af5ac6bb2057bef"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/rolls/5af5ac6bb2057bef"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/rolls/5af5ac6bb2057bef"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/rolls/5af5ac6bb2057bef"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/rolls/5af5ac6bb2057bef"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/rolls/5af5ac6bb2057bef"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/rolls/5af5ac6bb2057bef"
+            }
+          ]
         }
       ]
     }

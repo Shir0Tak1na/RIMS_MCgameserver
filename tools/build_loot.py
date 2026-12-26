@@ -412,7 +412,7 @@ ENCHANT_CANDIDATES = {
     "hoe": "efficiency fortune silk_touch unbreaking vanishing_curse sharpness knockback fire_aspect".split(),
     "shears": "efficiency unbreaking vanishing_curse sharpness knockback fire_aspect".split(),
 }
-ENCHANT_COUNT_WEIGHTS = (3, 3, 2, 2, 1)
+ENCHANT_COUNT_WEIGHTS = (5, 4, 3, 2, 1)
 
 
 def enchantment_variants(entry, cls, weight):
@@ -528,8 +528,8 @@ def tactic_variants(tier, name):
         return [(1, Fraction(1, 2)), ((1, 8), Fraction(1, 2))] if tier != "legendary" else [(1, 1)]
     if name == "ender_pearl":
         if tier == "rare":
-            return [(1, Fraction(1, 3)), ((1, 2), Fraction(2, 3))]
-        return [(1, Fraction(1, 2)), ((1, 2), Fraction(1, 2))] if tier == "epic" else [((1, 2), 1)]
+            return [(1, Fraction(1, 3)), ((1, 4), Fraction(2, 3))]
+        return [(1, Fraction(1, 2)), ((1, 4), Fraction(1, 2))] if tier == "epic" else [((1, 4), 1)]
     if name == "ladder":
         return [((1, 16), 1)]
     return [(1, 1)]
@@ -634,7 +634,7 @@ def build_tint_material(tier, base, care=False):
         t = stamp(template, "iridescent", "material", RARE, CATS)
         t["weight"] = variant_weight
         entries.append(t)
-    kmax = CARE_MATERIAL_TINT_KMAX if care else {"rare": 4, "epic": 8, "legendary": 12}[tier]
+    kmax = CARE_MATERIAL_TINT_KMAX if care else {"rare": 8, "epic": 12, "legendary": 16}[tier]
     return rawwith(entries, (1, kmax))
 
 
@@ -832,16 +832,16 @@ FIREWORK_COMPONENT = {
 
 
 def build_ammo(tier):
-    arrows = [fresh_item("arrow", tier, "ammo", count=n) for n in ARROW_COUNTS[tier]]
-    arrows.append(fresh_item("spectral_arrow", tier, "ammo", count=8))
+    arrows = [fresh_item("arrow", tier, "ammo", count=(1, n)) for n in ARROW_COUNTS[tier]]
+    arrows.append(fresh_item("spectral_arrow", tier, "ammo", count=(1, 8)))
     for effect, count in TIPPED_ARROWS[tier]:
-        arrows.append(fresh_item("tipped_arrow", tier, "ammo", count=count,
+        arrows.append(fresh_item("tipped_arrow", tier, "ammo", count=(1, count),
                                  components={"minecraft:potion_contents": {"potion": "minecraft:" + effect}}))
     aw = Fraction(1, 3) / len(arrows)
     for e in arrows:
         e["weight"] = aw
     entries = list(arrows)
-    e = fresh_item("firework_rocket", tier, "ammo", count=8, components=FIREWORK_COMPONENT)
+    e = fresh_item("firework_rocket", tier, "ammo", count=(1, 8), components=FIREWORK_COMPONENT)
     e["weight"] = Fraction(1, 3)
     entries.append(e)
     e = fresh_item("wind_charge", tier, "ammo", count=(1, 4))
@@ -1020,6 +1020,9 @@ def category_count_patterns(tier):
         cat: OUTER[tier][cat] * (1 if cat in ("weapon", "armor", "tool") else 2)
         for cat in ALL_CATEGORIES
     }
+    if tier == "rare":
+        weights["food"] *= Fraction(2, 5)
+        weights["tactic"] *= Fraction(2, 5)
     patterns = []
     for counts in product(range(3), repeat=len(ALL_CATEGORIES)):
         if sum(counts) != draws:

@@ -440,7 +440,7 @@ def item_base_name(e):
 # ---------------------------------------------------------------------------
 # Independent builders for generated loot tables.
 # ---------------------------------------------------------------------------
-ENCHANT_COUNT_WEIGHTS = (3, 3, 2, 2, 1)
+ENCHANT_COUNT_WEIGHTS = (5, 4, 3, 2, 1)
 
 
 def enchantment_variants(entry, cls, weight):
@@ -555,8 +555,8 @@ def tactic_variants(tier, name):
         return [(1, Fraction(1, 2)), ((1, 8), Fraction(1, 2))] if tier != "legendary" else [(1, 1)]
     if name == "ender_pearl":
         if tier == "rare":
-            return [(1, Fraction(1, 3)), ((1, 2), Fraction(2, 3))]
-        return [(1, Fraction(1, 2)), ((1, 2), Fraction(1, 2))] if tier == "epic" else [((1, 2), 1)]
+            return [(1, Fraction(1, 3)), ((1, 4), Fraction(2, 3))]
+        return [(1, Fraction(1, 2)), ((1, 4), Fraction(1, 2))] if tier == "epic" else [((1, 4), 1)]
     if name == "ladder":
         return [((1, 16), 1)]
     return [(1, 1)]
@@ -634,7 +634,7 @@ def build_tint_material(tier, base, care=False):
         t = stamp(template, "iridescent", "material", RARE, CATS)
         t["weight"] = variant_weight
         entries.append(t)
-    kmax = CARE_MATERIAL_TINT_KMAX if care else {"rare": 4, "epic": 8, "legendary": 12}[tier]
+    kmax = CARE_MATERIAL_TINT_KMAX if care else {"rare": 8, "epic": 12, "legendary": 16}[tier]
     return rawwith(entries, (1, kmax))
 
 
@@ -821,16 +821,16 @@ FIREWORK_COMPONENT = {
 
 
 def build_ammo(tier):
-    arrows = [fresh_item("arrow", tier, "ammo", count=n) for n in ARROW_COUNTS[tier]]
-    arrows.append(fresh_item("spectral_arrow", tier, "ammo", count=8))
+    arrows = [fresh_item("arrow", tier, "ammo", count=(1, n)) for n in ARROW_COUNTS[tier]]
+    arrows.append(fresh_item("spectral_arrow", tier, "ammo", count=(1, 8)))
     for effect, count in TIPPED_ARROWS[tier]:
-        arrows.append(fresh_item("tipped_arrow", tier, "ammo", count=count,
+        arrows.append(fresh_item("tipped_arrow", tier, "ammo", count=(1, count),
                                  components={"minecraft:potion_contents": {"potion": "minecraft:" + effect}}))
     aw = Fraction(1, 3) / len(arrows)
     for e in arrows:
         e["weight"] = aw
     entries = list(arrows)
-    e = fresh_item("firework_rocket", tier, "ammo", count=8, components=FIREWORK_COMPONENT)
+    e = fresh_item("firework_rocket", tier, "ammo", count=(1, 8), components=FIREWORK_COMPONENT)
     e["weight"] = Fraction(1, 3)
     entries.append(e)
     e = fresh_item("wind_charge", tier, "ammo", count=(1, 4))
@@ -994,6 +994,9 @@ def category_count_patterns(tier):
         cat: OUTER[tier][cat] * (1 if cat in ("weapon", "armor", "tool") else 2)
         for cat in ALL_CATEGORIES
     }
+    if tier == "rare":
+        weights["food"] *= Fraction(2, 5)
+        weights["tactic"] *= Fraction(2, 5)
     patterns = []
     for counts in product(range(3), repeat=len(ALL_CATEGORIES)):
         if sum(counts) != draws:
@@ -1779,9 +1782,9 @@ def check_durability_rules(docs):
             got[count] += weight / total
         max_error = max(abs(got[count] - wanted[count]) for count in wanted)
         # Nested integer-weight pools can compound their bounded rounding.
-        if max_error > Fraction(2, WEIGHT_QUANTIZE_TOTAL):
+        if max_error > Fraction(3, WEIGHT_QUANTIZE_TOTAL):
             fail(key + ": enchantment-count weights for " + name
-                 + " exceed the quantization tolerance for 3:3:2:2:1: "
+                 + " exceed the quantization tolerance for 5:4:3:2:1: "
                  + str(max_error))
     STATS["native_enchanted_item_families"] = len(enchanted_families)
 
@@ -1915,32 +1918,41 @@ def check_integer_uniform_pmfs(design_docs, actual_docs):
         setmods(normalized, modifiers)
         return json.dumps(normalized, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
 
-    def verify_count_family(source_entry, target_entries, where):
+    def verify_count_families(source_entries, target_entries, where):
         nonlocal count_audits
-        specs = integer_count_specs(source_entry)
-        if not specs:
-            return
-        count_audits += 1
-        indexes = [index for index, _, _ in specs]
-        want = set(product(*(range(low, high + 1) for _, low, high in specs)))
-        source_sig = signature(source_entry, indexes)
-        weights = defaultdict(Fraction)
-        for candidate in target_entries:
-            if not isinstance(candidate, dict) or candidate.get("type") != "minecraft:item":
+        groups = defaultdict(list)
+        for source_entry in source_entries:
+            specs = integer_count_specs(source_entry)
+            if specs:
+                indexes = [index for index, _, _ in specs]
+                groups[(tuple(indexes), signature(source_entry, indexes))].append((source_entry, specs))
+        for (indexes, source_sig), sources in groups.items():
+            count_audits += 1
+            want = defaultdict(Fraction)
+            for source_entry, specs in sources:
+                choices = list(product(*(range(low, high + 1) for _, low, high in specs)))
+                source_weight = Fraction(source_entry.get("weight", 1))
+                for values in choices:
+                    want[values] += source_weight / len(choices)
+            got = defaultdict(Fraction)
+            for candidate in target_entries:
+                if not isinstance(candidate, dict) or candidate.get("type") != "minecraft:item":
+                    continue
+                if signature(candidate, indexes) != source_sig:
+                    continue
+                modifiers = mods(candidate)
+                values = tuple(modifiers[index].get("count") for index in indexes)
+                if all(isinstance(value, int) for value in values):
+                    got[values] += Fraction(candidate.get("weight", 1))
+            if set(got) != set(want):
+                fail(where + ": expanded count outcomes differ from integer-uniform support; expected "
+                     + repr(sorted(want)) + ", got " + repr(sorted(got)))
                 continue
-            if signature(candidate, indexes) != source_sig:
-                continue
-            modifiers = mods(candidate)
-            values = tuple(modifiers[index].get("count") for index in indexes)
-            if all(isinstance(value, int) for value in values):
-                weights[values] += Fraction(candidate.get("weight", 1))
-        if set(weights) != want:
-            fail(where + ": expanded count outcomes differ from integer-uniform support; expected "
-                 + repr(sorted(want)) + ", got " + repr(sorted(weights)))
-            return
-        if len(set(weights.values())) != 1:
-            fail(where + ": expanded integer outcomes do not have equal probability mass: "
-                 + repr(dict(weights)))
+            want_total = sum(want.values())
+            got_total = sum(got.values())
+            if any(abs(want[value] / want_total - got[value] / got_total) > Fraction(1, WEIGHT_QUANTIZE_TOTAL)
+                   for value in want):
+                fail(where + ": expanded integer outcomes differ from their designed probability mass")
 
     def walk_nested_counts(entry, data_rel, path, where, actual_docs):
         if not isinstance(entry, dict):
@@ -1959,9 +1971,9 @@ def check_integer_uniform_pmfs(design_docs, actual_docs):
                     helper_source = copy.deepcopy(child)
                     for field in ("weight", "quality", "conditions"):
                         helper_source.pop(field, None)
-                    verify_count_family(helper_source,
-                                        pools[0].get("entries", []) if len(pools) == 1 else [],
-                                        child_where)
+                    verify_count_families([helper_source],
+                                          pools[0].get("entries", []) if len(pools) == 1 else [],
+                                          child_where)
             walk_nested_counts(child, data_rel, child_path, child_where, actual_docs)
 
     for key, design_obj in design_docs.items():
@@ -2013,10 +2025,10 @@ def check_integer_uniform_pmfs(design_docs, actual_docs):
                                 fail(key + ": roll helper must make exactly one original pool draw")
                             else:
                                 target_entries = helper_obj["pools"][0].get("entries", [])
+            if not data_rel.startswith("pubb/loot_table/tint/food/"):
+                verify_count_families(source_pool.get("entries", []), target_entries,
+                                      key + ".pools[" + str(pool_index) + "]")
             for entry_index, source_entry in enumerate(source_pool.get("entries", [])):
-                if not data_rel.startswith("pubb/loot_table/tint/food/"):
-                    verify_count_family(source_entry, target_entries,
-                                        key + ".pools[" + str(pool_index) + "].entries[" + str(entry_index) + "]")
                 walk_nested_counts(source_entry, data_rel,
                                    "pool." + str(pool_index) + ".entry." + str(entry_index),
                                    key + ".pools[" + str(pool_index) + "].entries[" + str(entry_index) + "]",
@@ -2819,29 +2831,32 @@ def check_ammo(docs):
             if name in ("arrow", "spectral_arrow", "tipped_arrow"):
                 arrow_count += 1
                 c = count_of(e)
-                if not isinstance(c, int):
-                    fail(key + ": arrow counts must be fixed integers")
+                if not (isinstance(c, dict) and c.get("type") == "minecraft:uniform"
+                        and c.get("min") == 1 and isinstance(c.get("max"), int)
+                        and c["max"] % 4 == 0):
+                    fail(key + ": arrow stack count must be uniform 1..a multiple of 4")
+                    continue
                 if name == "arrow":
-                    plain.append(c)
+                    plain.append(c["max"])
                     pc = None
                 elif name == "spectral_arrow":
                     spectral += 1
-                    if c != 8:
-                        fail(key + ": spectral_arrow count must be 8")
+                    if c["max"] != 8:
+                        fail(key + ": spectral_arrow count must be uniform 1..8")
                     pc = None
                 else:
                     pc = comps_of(e).get("minecraft:potion_contents")
                     if not isinstance(pc, dict) or not pc.get("potion", "").startswith("minecraft:"):
                         fail(key + ": tipped arrow lacks its potion_contents effect")
                         continue
-                    tipped.append((short(pc["potion"]), c))
+                    tipped.append((short(pc["potion"]), c["max"]))
                 if p != Fraction(85, 100) / 3 / n_arrows_expected:
                     fail(key + ": arrow entry " + name + " has wrong conditional probability " + str(p))
             elif name == "firework_rocket":
                 fire.append(e)
                 c = comps_of(e)
-                if not count_equal(e, 8):
-                    fail(key + ": firework_rocket count must be 8")
+                if count_of(e) != {"type": "minecraft:uniform", "min": 1, "max": 8}:
+                    fail(key + ": firework_rocket count must be uniform 1..8")
                 if c.get("minecraft:fireworks") != FIREWORK_COMPONENT["minecraft:fireworks"]:
                     fail(key + ": firework_rocket lost its locked fireworks component")
                 if p != Fraction(85, 100) / 3:
@@ -3399,7 +3414,7 @@ def rt_expected_files(docs):
         out["pubb/loot_table/loot_runtime/lamp/iron_" + table + ".json"] = {
             "type": "minecraft:generic", "pools": [{
                 "rolls": 1,
-                "entries": normalize_entries(enchantment_variants(base, cls, 1)),
+                "entries": normalize_high_precision_entries(enchantment_variants(base, cls, 1)),
             }],
         }
 

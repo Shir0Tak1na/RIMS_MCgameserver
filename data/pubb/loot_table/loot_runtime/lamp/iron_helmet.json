@@ -40,7 +40,7 @@
               "add": true
             }
           ],
-          "weight": 3
+          "weight": 33333333
         },
         {
           "type": "minecraft:item",
@@ -94,77 +94,7 @@
               "add": true
             }
           ],
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:iron_helmet",
-          "modifier": [
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:aqua_affinity",
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:respiration",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:aqua_affinity",
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:respiration",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:aqua_affinity",
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:respiration",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 2
+          "weight": 26666667
         },
         {
           "type": "minecraft:item",
@@ -227,22 +157,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:aqua_affinity",
-                "minecraft:binding_curse",
-                "minecraft:blast_protection",
-                "minecraft:fire_protection",
-                "minecraft:projectile_protection",
-                "minecraft:protection",
-                "minecraft:respiration",
-                "minecraft:thorns",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -250,7 +164,7 @@
               "add": true
             }
           ],
-          "weight": 2
+          "weight": 20000000
         },
         {
           "type": "minecraft:item",
@@ -329,6 +243,92 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 13333333
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_helmet",
+          "modifier": [
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:aqua_affinity",
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:respiration",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:aqua_affinity",
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:respiration",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:aqua_affinity",
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:respiration",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:aqua_affinity",
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:respiration",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:aqua_affinity",
@@ -352,7 +352,7 @@
               "add": true
             }
           ],
-          "weight": 1
+          "weight": 6666667
         }
       ]
     }

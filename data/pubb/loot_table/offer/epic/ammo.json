@@ -29,10 +29,670 @@
             },
             {
               "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
               "count": 8
             }
           ],
-          "weight": 1349206
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 84325
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 84325
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 84325
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 84325
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 84325
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 84325
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 84325
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 84325
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 9
+            }
+          ],
+          "weight": 84325
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 10
+            }
+          ],
+          "weight": 84325
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 11
+            }
+          ],
+          "weight": 84325
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 12
+            }
+          ],
+          "weight": 84325
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 13
+            }
+          ],
+          "weight": 84325
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 14
+            }
+          ],
+          "weight": 84325
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 15
+            }
+          ],
+          "weight": 84325
         },
         {
           "type": "minecraft:item",
@@ -62,7 +722,217 @@
               "count": 16
             }
           ],
-          "weight": 1349206
+          "weight": 84325
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spectral_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spectral_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spectral_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spectral_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spectral_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spectral_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spectral_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 168651
         },
         {
           "type": "minecraft:item",
@@ -92,7 +962,106 @@
               "count": 8
             }
           ],
-          "weight": 1349206
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:weakness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 337302
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:weakness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 337302
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:weakness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 337302
         },
         {
           "type": "minecraft:item",
@@ -125,7 +1094,106 @@
               "count": 4
             }
           ],
-          "weight": 1349206
+          "weight": 337302
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:leaping"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 337302
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:leaping"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 337302
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:leaping"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 337302
         },
         {
           "type": "minecraft:item",
@@ -158,7 +1226,106 @@
               "count": 4
             }
           ],
-          "weight": 1349206
+          "weight": 337302
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:night_vision"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 337302
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:night_vision"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 337302
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:night_vision"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 337302
         },
         {
           "type": "minecraft:item",
@@ -191,7 +1358,106 @@
               "count": 4
             }
           ],
-          "weight": 1349206
+          "weight": 337302
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:poison"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 337302
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:poison"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 337302
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:poison"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 337302
         },
         {
           "type": "minecraft:item",
@@ -224,7 +1490,106 @@
               "count": 4
             }
           ],
-          "weight": 1349206
+          "weight": 337302
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:regeneration"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 337302
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:regeneration"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 337302
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:regeneration"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 337302
         },
         {
           "type": "minecraft:item",
@@ -257,7 +1622,106 @@
               "count": 4
             }
           ],
-          "weight": 1349206
+          "weight": 337302
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slowness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 337302
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slowness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 337302
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slowness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 337302
         },
         {
           "type": "minecraft:item",
@@ -290,7 +1754,238 @@
               "count": 4
             }
           ],
-          "weight": 1349206
+          "weight": 337302
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:harming"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:harming"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:harming"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:harming"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:harming"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:harming"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:harming"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 168651
         },
         {
           "type": "minecraft:item",
@@ -323,7 +2018,238 @@
               "count": 8
             }
           ],
-          "weight": 1349206
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slow_falling"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slow_falling"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slow_falling"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slow_falling"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slow_falling"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slow_falling"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slow_falling"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 168651
         },
         {
           "type": "minecraft:item",
@@ -356,7 +2282,238 @@
               "count": 8
             }
           ],
-          "weight": 1349206
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slowness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slowness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slowness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slowness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slowness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slowness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slowness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 168651
         },
         {
           "type": "minecraft:item",
@@ -389,7 +2546,238 @@
               "count": 8
             }
           ],
-          "weight": 1349206
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:swiftness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:swiftness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:swiftness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:swiftness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:swiftness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:swiftness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:swiftness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 168651
         },
         {
           "type": "minecraft:item",
@@ -422,7 +2810,238 @@
               "count": 8
             }
           ],
-          "weight": 1349206
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:invisibility"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:invisibility"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:invisibility"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:invisibility"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:invisibility"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:invisibility"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:invisibility"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 168651
         },
         {
           "type": "minecraft:item",
@@ -455,7 +3074,238 @@
               "count": 8
             }
           ],
-          "weight": 1349206
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:strength"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:strength"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:strength"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:strength"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:strength"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:strength"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:strength"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 168651
         },
         {
           "type": "minecraft:item",
@@ -488,7 +3338,238 @@
               "count": 8
             }
           ],
-          "weight": 1349206
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:turtle_master"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:turtle_master"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:turtle_master"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:turtle_master"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:turtle_master"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:turtle_master"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:turtle_master"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 168651
         },
         {
           "type": "minecraft:item",
@@ -521,7 +3602,238 @@
               "count": 8
             }
           ],
-          "weight": 1349206
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:water_breathing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:water_breathing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:water_breathing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:water_breathing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:water_breathing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:water_breathing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:water_breathing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 168651
         },
         {
           "type": "minecraft:item",
@@ -554,7 +3866,238 @@
               "count": 8
             }
           ],
-          "weight": 1349206
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:weaving"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:weaving"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:weaving"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:weaving"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:weaving"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:weaving"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:weaving"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 168651
         },
         {
           "type": "minecraft:item",
@@ -587,7 +4130,238 @@
               "count": 8
             }
           ],
-          "weight": 1349206
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:wind_charged"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:wind_charged"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:wind_charged"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:wind_charged"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:wind_charged"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:wind_charged"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:wind_charged"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 168651
         },
         {
           "type": "minecraft:item",
@@ -620,7 +4394,238 @@
               "count": 8
             }
           ],
-          "weight": 1349206
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:infested"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:infested"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:infested"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:infested"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:infested"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:infested"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:infested"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 168651
         },
         {
           "type": "minecraft:item",
@@ -653,7 +4658,238 @@
               "count": 8
             }
           ],
-          "weight": 1349206
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:oozing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:oozing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:oozing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:oozing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:oozing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:oozing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:oozing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 168651
         },
         {
           "type": "minecraft:item",
@@ -686,7 +4922,315 @@
               "count": 8
             }
           ],
-          "weight": 1349206
+          "weight": 168651
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:firework_rocket",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:fireworks": {
+                  "flight_duration": 1,
+                  "explosions": [
+                    {
+                      "shape": "small_ball",
+                      "colors": [
+                        16777215
+                      ],
+                      "fade_colors": [],
+                      "has_trail": false,
+                      "has_twinkle": false
+                    }
+                  ]
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 3541667
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:firework_rocket",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:fireworks": {
+                  "flight_duration": 1,
+                  "explosions": [
+                    {
+                      "shape": "small_ball",
+                      "colors": [
+                        16777215
+                      ],
+                      "fade_colors": [],
+                      "has_trail": false,
+                      "has_twinkle": false
+                    }
+                  ]
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 3541667
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:firework_rocket",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:fireworks": {
+                  "flight_duration": 1,
+                  "explosions": [
+                    {
+                      "shape": "small_ball",
+                      "colors": [
+                        16777215
+                      ],
+                      "fade_colors": [],
+                      "has_trail": false,
+                      "has_twinkle": false
+                    }
+                  ]
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 3541667
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:firework_rocket",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:fireworks": {
+                  "flight_duration": 1,
+                  "explosions": [
+                    {
+                      "shape": "small_ball",
+                      "colors": [
+                        16777215
+                      ],
+                      "fade_colors": [],
+                      "has_trail": false,
+                      "has_twinkle": false
+                    }
+                  ]
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 3541667
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:firework_rocket",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:fireworks": {
+                  "flight_duration": 1,
+                  "explosions": [
+                    {
+                      "shape": "small_ball",
+                      "colors": [
+                        16777215
+                      ],
+                      "fade_colors": [],
+                      "has_trail": false,
+                      "has_twinkle": false
+                    }
+                  ]
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 3541667
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:firework_rocket",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:fireworks": {
+                  "flight_duration": 1,
+                  "explosions": [
+                    {
+                      "shape": "small_ball",
+                      "colors": [
+                        16777215
+                      ],
+                      "fade_colors": [],
+                      "has_trail": false,
+                      "has_twinkle": false
+                    }
+                  ]
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 3541667
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:firework_rocket",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:fireworks": {
+                  "flight_duration": 1,
+                  "explosions": [
+                    {
+                      "shape": "small_ball",
+                      "colors": [
+                        16777215
+                      ],
+                      "fade_colors": [],
+                      "has_trail": false,
+                      "has_twinkle": false
+                    }
+                  ]
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 3541667
         },
         {
           "type": "minecraft:item",
@@ -730,7 +5274,7 @@
               "count": 8
             }
           ],
-          "weight": 28333333
+          "weight": 3541667
         },
         {
           "type": "minecraft:item",

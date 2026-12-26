@@ -901,7 +901,7 @@
               "add": true
             }
           ],
-          "weight": 1081818
+          "weight": 1322222
         },
         {
           "type": "minecraft:item",
@@ -966,84 +966,7 @@
               "add": true
             }
           ],
-          "weight": 1081818
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:bow",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Weapon | 武器",
-                    "color": "#FF7A7A",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:flame",
-                "minecraft:infinity",
-                "minecraft:power",
-                "minecraft:punch",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:flame",
-                "minecraft:infinity",
-                "minecraft:power",
-                "minecraft:punch",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:flame",
-                "minecraft:infinity",
-                "minecraft:power",
-                "minecraft:punch",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 721212
+          "weight": 1057778
         },
         {
           "type": "minecraft:item",
@@ -1113,18 +1036,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:flame",
-                "minecraft:infinity",
-                "minecraft:power",
-                "minecraft:punch",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -1132,7 +1043,7 @@
               "add": true
             }
           ],
-          "weight": 721212
+          "weight": 793333
         },
         {
           "type": "minecraft:item",
@@ -1214,6 +1125,95 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 528889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:flame",
+                "minecraft:infinity",
+                "minecraft:power",
+                "minecraft:punch",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:flame",
+                "minecraft:infinity",
+                "minecraft:power",
+                "minecraft:punch",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:flame",
+                "minecraft:infinity",
+                "minecraft:power",
+                "minecraft:punch",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:flame",
+                "minecraft:infinity",
+                "minecraft:power",
+                "minecraft:punch",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:flame",
@@ -1233,7 +1233,7 @@
               "add": true
             }
           ],
-          "weight": 360606
+          "weight": 264444
         },
         {
           "type": "minecraft:item",
@@ -1285,70 +1285,7 @@
               "add": true
             }
           ],
-          "weight": 540909
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:crossbow",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Weapon | 武器",
-                    "color": "#FF7A7A",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:multishot",
-                "minecraft:piercing",
-                "minecraft:quick_charge",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:multishot",
-                "minecraft:piercing",
-                "minecraft:quick_charge",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 540909
+          "weight": 661111
         },
         {
           "type": "minecraft:item",
@@ -1404,17 +1341,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:multishot",
-                "minecraft:piercing",
-                "minecraft:quick_charge",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -1422,7 +1348,7 @@
               "add": true
             }
           ],
-          "weight": 360606
+          "weight": 528889
         },
         {
           "type": "minecraft:item",
@@ -1489,17 +1415,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:multishot",
-                "minecraft:piercing",
-                "minecraft:quick_charge",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -1507,7 +1422,7 @@
               "add": true
             }
           ],
-          "weight": 360606
+          "weight": 396667
         },
         {
           "type": "minecraft:item",
@@ -1585,6 +1500,91 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 264444
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:crossbow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:multishot",
+                "minecraft:piercing",
+                "minecraft:quick_charge",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:multishot",
+                "minecraft:piercing",
+                "minecraft:quick_charge",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:multishot",
+                "minecraft:piercing",
+                "minecraft:quick_charge",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:multishot",
+                "minecraft:piercing",
+                "minecraft:quick_charge",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:multishot",
@@ -1603,7 +1603,7 @@
               "add": true
             }
           ],
-          "weight": 180303
+          "weight": 132222
         },
         {
           "type": "minecraft:item",
@@ -1655,70 +1655,7 @@
               "add": true
             }
           ],
-          "weight": 8654545
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:iron_sword",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Weapon | 武器",
-                    "color": "#FF7A7A",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 8654545
+          "weight": 10577778
         },
         {
           "type": "minecraft:item",
@@ -1774,17 +1711,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -1792,7 +1718,7 @@
               "add": true
             }
           ],
-          "weight": 5769697
+          "weight": 8462222
         },
         {
           "type": "minecraft:item",
@@ -1859,17 +1785,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -1877,7 +1792,7 @@
               "add": true
             }
           ],
-          "weight": 5769697
+          "weight": 6346667
         },
         {
           "type": "minecraft:item",
@@ -1955,6 +1870,91 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 4231111
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_sword",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:fire_aspect",
@@ -1973,7 +1973,7 @@
               "add": true
             }
           ],
-          "weight": 2884848
+          "weight": 2115556
         },
         {
           "type": "minecraft:item",
@@ -2026,72 +2026,7 @@
               "add": true
             }
           ],
-          "weight": 4327273
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:iron_spear",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Weapon | 武器",
-                    "color": "#FF7A7A",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 4327273
+          "weight": 5288889
         },
         {
           "type": "minecraft:item",
@@ -2149,18 +2084,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -2168,7 +2091,7 @@
               "add": true
             }
           ],
-          "weight": 2884848
+          "weight": 4231111
         },
         {
           "type": "minecraft:item",
@@ -2238,18 +2161,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -2257,7 +2168,7 @@
               "add": true
             }
           ],
-          "weight": 2884848
+          "weight": 3173333
         },
         {
           "type": "minecraft:item",
@@ -2339,6 +2250,95 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 2115556
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_spear",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:fire_aspect",
@@ -2358,7 +2358,7 @@
               "add": true
             }
           ],
-          "weight": 1442424
+          "weight": 1057778
         },
         {
           "type": "minecraft:item",
@@ -2410,70 +2410,7 @@
               "add": true
             }
           ],
-          "weight": 2596364
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:diamond_sword",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Weapon | 武器",
-                    "color": "#FF7A7A",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 2596364
+          "weight": 3173333
         },
         {
           "type": "minecraft:item",
@@ -2529,17 +2466,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -2547,7 +2473,7 @@
               "add": true
             }
           ],
-          "weight": 1730909
+          "weight": 2538667
         },
         {
           "type": "minecraft:item",
@@ -2614,17 +2540,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -2632,7 +2547,7 @@
               "add": true
             }
           ],
-          "weight": 1730909
+          "weight": 1904000
         },
         {
           "type": "minecraft:item",
@@ -2710,6 +2625,91 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 1269333
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond_sword",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:fire_aspect",
@@ -2728,7 +2728,7 @@
               "add": true
             }
           ],
-          "weight": 865455
+          "weight": 634667
         },
         {
           "type": "minecraft:item",
@@ -2781,149 +2781,7 @@
               "add": true
             }
           ],
-          "weight": 1298182
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:diamond_spear",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Weapon | 武器",
-                    "color": "#FF7A7A",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 1298182
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:diamond_spear",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Weapon | 武器",
-                    "color": "#FF7A7A",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 865455
+          "weight": 1586667
         },
         {
           "type": "minecraft:item",
@@ -2981,30 +2839,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -3012,7 +2846,7 @@
               "add": true
             }
           ],
-          "weight": 865455
+          "weight": 1269333
         },
         {
           "type": "minecraft:item",
@@ -3082,6 +2916,71 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 952000
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond_spear",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:fire_aspect",
@@ -3113,7 +3012,108 @@
               "add": true
             }
           ],
-          "weight": 432727
+          "weight": 634667
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond_spear",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 317333
         },
         {
           "type": "minecraft:item",
@@ -3166,238 +3166,7 @@
               "add": true
             }
           ],
-          "weight": 1298182
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:trident",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Weapon | 武器",
-                    "color": "#FF7A7A",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:channeling",
-                "minecraft:impaling",
-                "minecraft:loyalty",
-                "minecraft:riptide",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:channeling",
-                "minecraft:impaling",
-                "minecraft:loyalty",
-                "minecraft:riptide",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 1298182
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:trident",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Weapon | 武器",
-                    "color": "#FF7A7A",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:channeling",
-                "minecraft:impaling",
-                "minecraft:loyalty",
-                "minecraft:riptide",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:channeling",
-                "minecraft:impaling",
-                "minecraft:loyalty",
-                "minecraft:riptide",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:channeling",
-                "minecraft:impaling",
-                "minecraft:loyalty",
-                "minecraft:riptide",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 865455
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:trident",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Weapon | 武器",
-                    "color": "#FF7A7A",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:channeling",
-                "minecraft:impaling",
-                "minecraft:loyalty",
-                "minecraft:riptide",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:channeling",
-                "minecraft:impaling",
-                "minecraft:loyalty",
-                "minecraft:riptide",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:channeling",
-                "minecraft:impaling",
-                "minecraft:loyalty",
-                "minecraft:riptide",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:channeling",
-                "minecraft:impaling",
-                "minecraft:loyalty",
-                "minecraft:riptide",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 865455
+          "weight": 1586667
         },
         {
           "type": "minecraft:item",
@@ -3455,6 +3224,47 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 1269333
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:trident",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:channeling",
@@ -3498,7 +3308,197 @@
               "add": true
             }
           ],
-          "weight": 432727
+          "weight": 952000
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:trident",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:channeling",
+                "minecraft:impaling",
+                "minecraft:loyalty",
+                "minecraft:riptide",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:channeling",
+                "minecraft:impaling",
+                "minecraft:loyalty",
+                "minecraft:riptide",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:channeling",
+                "minecraft:impaling",
+                "minecraft:loyalty",
+                "minecraft:riptide",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:channeling",
+                "minecraft:impaling",
+                "minecraft:loyalty",
+                "minecraft:riptide",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 634667
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:trident",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:channeling",
+                "minecraft:impaling",
+                "minecraft:loyalty",
+                "minecraft:riptide",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:channeling",
+                "minecraft:impaling",
+                "minecraft:loyalty",
+                "minecraft:riptide",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:channeling",
+                "minecraft:impaling",
+                "minecraft:loyalty",
+                "minecraft:riptide",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:channeling",
+                "minecraft:impaling",
+                "minecraft:loyalty",
+                "minecraft:riptide",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:channeling",
+                "minecraft:impaling",
+                "minecraft:loyalty",
+                "minecraft:riptide",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 317333
         },
         {
           "type": "minecraft:item",
@@ -3551,7 +3551,7 @@
               "add": true
             }
           ],
-          "weight": 1298182
+          "weight": 1586667
         },
         {
           "type": "minecraft:item",
@@ -3616,84 +3616,7 @@
               "add": true
             }
           ],
-          "weight": 1298182
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:mace",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Weapon | 武器",
-                    "color": "#FF7A7A",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:breach",
-                "minecraft:density",
-                "minecraft:fire_aspect",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse",
-                "minecraft:wind_burst"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:breach",
-                "minecraft:density",
-                "minecraft:fire_aspect",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse",
-                "minecraft:wind_burst"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:breach",
-                "minecraft:density",
-                "minecraft:fire_aspect",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse",
-                "minecraft:wind_burst"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 865455
+          "weight": 1269333
         },
         {
           "type": "minecraft:item",
@@ -3763,18 +3686,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:breach",
-                "minecraft:density",
-                "minecraft:fire_aspect",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse",
-                "minecraft:wind_burst"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -3782,7 +3693,7 @@
               "add": true
             }
           ],
-          "weight": 865455
+          "weight": 952000
         },
         {
           "type": "minecraft:item",
@@ -3864,6 +3775,95 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 634667
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:mace",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:breach",
+                "minecraft:density",
+                "minecraft:fire_aspect",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse",
+                "minecraft:wind_burst"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:breach",
+                "minecraft:density",
+                "minecraft:fire_aspect",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse",
+                "minecraft:wind_burst"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:breach",
+                "minecraft:density",
+                "minecraft:fire_aspect",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse",
+                "minecraft:wind_burst"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:breach",
+                "minecraft:density",
+                "minecraft:fire_aspect",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse",
+                "minecraft:wind_burst"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:breach",
@@ -3883,7 +3883,7 @@
               "add": true
             }
           ],
-          "weight": 432727
+          "weight": 317333
         },
         {
           "type": "minecraft:item",
@@ -3935,70 +3935,7 @@
               "add": true
             }
           ],
-          "weight": 618182
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:netherite_sword",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Weapon | 武器",
-                    "color": "#FF7A7A",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 618182
+          "weight": 755556
         },
         {
           "type": "minecraft:item",
@@ -4054,17 +3991,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -4072,7 +3998,7 @@
               "add": true
             }
           ],
-          "weight": 412121
+          "weight": 604444
         },
         {
           "type": "minecraft:item",
@@ -4139,17 +4065,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -4157,7 +4072,7 @@
               "add": true
             }
           ],
-          "weight": 412121
+          "weight": 453333
         },
         {
           "type": "minecraft:item",
@@ -4235,6 +4150,91 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 302222
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_sword",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:fire_aspect",
@@ -4253,7 +4253,7 @@
               "add": true
             }
           ],
-          "weight": 206061
+          "weight": 151111
         },
         {
           "type": "minecraft:item",
@@ -4306,72 +4306,7 @@
               "add": true
             }
           ],
-          "weight": 309091
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:netherite_spear",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Weapon | 武器",
-                    "color": "#FF7A7A",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.95
-              }
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ],
-          "weight": 309091
+          "weight": 377778
         },
         {
           "type": "minecraft:item",
@@ -4429,18 +4364,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -4448,7 +4371,7 @@
               "add": true
             }
           ],
-          "weight": 206061
+          "weight": 302222
         },
         {
           "type": "minecraft:item",
@@ -4518,18 +4441,6 @@
               "only_compatible": false
             },
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:lunge",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
               "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:mending": 1
@@ -4537,7 +4448,7 @@
               "add": true
             }
           ],
-          "weight": 206061
+          "weight": 226667
         },
         {
           "type": "minecraft:item",
@@ -4619,6 +4530,95 @@
               "only_compatible": false
             },
             {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 151111
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_spear",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Weapon | 武器",
+                    "color": "#FF7A7A",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:fire_aspect",
+                "minecraft:knockback",
+                "minecraft:lunge",
+                "minecraft:sharpness",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
               "type": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:fire_aspect",
@@ -4638,7 +4638,7 @@
               "add": true
             }
           ],
-          "weight": 103030
+          "weight": 75556
         },
         {
           "type": "minecraft:empty",
