@@ -646,6 +646,13 @@ def build_tint_material_helpers(tier, base):
             with_count(e, count)
             rel = f"internal/material/{tier}/{base}/{kind}_{count}"
             out[rel] = {"type": "minecraft:generic", "pools": [{"rolls": 1, "entries": [e]}]}
+    # Mixed outcome: one weighted reference to a tiny table with TWO real pools,
+    # so vanilla emits the normal stack and the iridescent stack together.
+    for k in range(2, kmax + 1):
+        for t in range(1, k):
+            normal_ref = as_ref(f"pubb:internal/material/{tier}/{base}/normal_{k - t}")
+            tainted_ref = as_ref(f"pubb:internal/material/{tier}/{base}/tainted_{t}")
+            out[f"internal/material/{tier}/{base}/mixed_{k}_{t}"] = {"type": "minecraft:generic", "pools": [{"rolls": 1, "entries": [normal_ref]}, {"rolls": 1, "entries": [tainted_ref]}]}
     return out
 
 
@@ -664,21 +671,17 @@ def build_tint_material(tier, base, care=False):
     # Choose material + piece count K first, then each piece is independently
     # iridescent with p=1/10: T ~ Binomial(K, 0.1).  The outcome table only
     # references shared deterministic templates from build_tint_material_helpers.
-    def helper(kind, count):
-        return as_ref(f"pubb:internal/material/{tier}/{base}/{kind}_{count}")
+    prefix = f"pubb:internal/material/{tier}/{base}/"
     entries = []
     for k in range(1, kmax + 1):
         for t in range(0, k + 1):
             normal_count = k - t
-            children = []
-            if normal_count:
-                children.append(helper("normal", normal_count))
-            if t:
-                children.append(helper("tainted", t))
-            if len(children) == 1:
-                entry = children[0]
+            if normal_count and t:
+                entry = as_ref(prefix + f"mixed_{k}_{t}")
+            elif normal_count:
+                entry = as_ref(prefix + f"normal_{normal_count}")
             else:
-                entry = {"type": "minecraft:group", "children": children}
+                entry = as_ref(prefix + f"tainted_{t}")
             entry["weight"] = (Fraction(factorial(k), factorial(t) * factorial(k - t))
                                * Fraction(9 ** normal_count, 10 ** k * kmax))
             entries.append(entry)
@@ -1538,7 +1541,7 @@ def check_owned_and_snapshot(expected, docs):
     STATS["owned"] = counts
     pattern_count = sum(len(category_count_patterns(tier)) for tier in TIERS)
     want = {"offer": 170 + pattern_count, "tint": 180, "tier": 4, "roll": 18, "draw": 4,
-            "alias": 7, "compat": 2, "internal": 1193}
+            "alias": 7, "compat": 2, "internal": 4617}
     for k, n in want.items():
         if counts[k] != n:
             fail("generated " + k + " count is " + str(counts[k]) + ", expected " + str(n))
@@ -1898,11 +1901,11 @@ def check_static_integer_pmfs():
             fail(str(path.relative_to(ROOT)) + ": tainted stack counts must be equal-weight outcomes 1 through 6")
         checked += 1
 
-    # Ordinary non-metal materials: draw the material and its piece count K first,
-    # then each of the K pieces independently turns iridescent with probability
-    # 1/10.  With T iridescent pieces, P(T | K) = C(K,T) 9^(K-T) / 10^K.  The
-    # weighted outcome table must reference shared deterministic stack templates
-    # (one per kind and count) instead of duplicating item components per outcome.
+    # Ordinary non-metal materials: first choose material and piece count K
+    # uniform 1..kmax, then EACH of the K pieces independently becomes iridescent
+    # with p=1/10, so T ~ Binomial(K, 0.1).  A mixed outcome must deliver BOTH
+    # stacks. Vanilla group/sequence entries pick one child, so a mixed weighted
+    # outcome must reference a helper table with two real pools (one per stack).
     material_binomial_error = Fraction(0)
     material_marginal_error = Fraction(0)
     material_mean_error = Fraction(0)
@@ -1912,84 +1915,104 @@ def check_static_integer_pmfs():
             helpers = build_tint_material_helpers(tier, base)
             prefix = f"pubb:internal/material/{tier}/{base}/"
             where = f"{tier}/material/{base}"
-            want_helpers = {f"internal/material/{tier}/{base}/{kind}_{n}" for kind in ("normal", "tainted") for n in range(1, kmax + 1)}
+            want_helpers = ({f"internal/material/{tier}/{base}/{kind}_{n}" for kind in ("normal", "tainted") for n in range(1, kmax + 1)}
+                            | {f"internal/material/{tier}/{base}/mixed_{k}_{t}" for k in range(2, kmax + 1) for t in range(1, k)})
             if set(helpers) != want_helpers:
-                fail(where + ": shared material stack templates are missing or extra")
+                fail(where + ": shared material templates are missing or extra")
             if len(table.get("pools", [])) != 1:
-                fail(where + ": ordinary material must contain exactly one pool")
+                fail(where + ": ordinary material must contain exactly one weighted pool")
                 continue
             pool = table["pools"][0]
             entries = pool.get("entries", [])
             if pool.get("rolls") != 1:
-                fail(where + ": ordinary material must be exactly one roll, not a group of separate draws")
+                fail(where + ": ordinary material must be exactly one roll")
             want_pairs = {(k, t) for k in range(1, kmax + 1) for t in range(0, k + 1)}
-            if len(entries) != len(want_pairs):
-                fail(where + f": expected {len(want_pairs)} (K,T) outcomes, got {len(entries)}")
             total = sum(Fraction(entry.get("weight", 0)) for entry in entries)
             if total <= 0 or total > WEIGHT_SUM_LIMIT:
                 fail(where + ": invalid total weight " + str(total))
                 continue
+            def template_stack(ref):
+                key = ref.split(":", 1)[1] if isinstance(ref, str) and ref.startswith(prefix) else None
+                helper = helpers.get(key)
+                if not isinstance(helper, dict) or len(helper.get("pools", [])) != 1:
+                    return None, None
+                hp = helper["pools"][0]
+                he = hp.get("entries", [])
+                if hp.get("rolls") != 1 or len(he) != 1 or he[0].get("type") != "minecraft:item" or he[0].get("name") != "minecraft:" + base:
+                    return None, None
+                item = he[0]
+                counts = [m.get("count") for m in mods(item) if mtype(m) == "set_count"]
+                if len(counts) > 1 or any(type(value) is not int or value < 1 for value in counts):
+                    return None, None
+                count = counts[0] if counts else 1
+                comps = item_components(item)
+                if "custom_data" in comps:
+                    if comps.get("custom_data") != {"rims_tint": base} or key != f"internal/material/{tier}/{base}/tainted_{count}":
+                        return None, None
+                    return 0, count
+                if key != f"internal/material/{tier}/{base}/normal_{count}":
+                    return None, None
+                return count, 0
             got = {}
             valid = True
+            if len(entries) != len(want_pairs):
+                fail(where + f": expected {len(want_pairs)} (K,T) outcomes, got {len(entries)}")
+                valid = False
             for index, entry in enumerate(entries):
-                kind = entry.get("type")
-                children = ([entry] if kind == "minecraft:loot_table" else
-                            entry.get("children", []) if kind == "minecraft:group" else [])
-                if kind not in ("minecraft:loot_table", "minecraft:group") or not 1 <= len(children) <= 2:
-                    fail(where + f": outcome {index} must be one or two weighted template references")
+                if entry.get("type") != "minecraft:loot_table" or not str(entry.get("value", "")).startswith(prefix):
+                    fail(where + f": outcome {index} must be one weighted material-table reference")
                     valid = False
                     continue
-                normal = tinted = 0
-                for child in children:
-                    ref = child.get("value") if isinstance(child, dict) and child.get("type") == "minecraft:loot_table" else None
-                    helper = helpers.get(ref.split(":", 1)[1]) if isinstance(ref, str) and ref.startswith(prefix) else None
-                    if not isinstance(helper, dict) or len(helper.get("pools", [])) != 1:
-                        fail(where + f": outcome {index} does not reference one shared stack template")
+                ref = entry["value"]
+                key = ref.split(":", 1)[1]
+                if key.rsplit("/", 1)[-1].startswith("mixed_"):
+                    helper = helpers.get(key, {})
+                    pools = helper.get("pools", [])
+                    if len(pools) != 2:
+                        fail(where + f": mixed outcome {key} must have exactly two real pools")
                         valid = False
                         continue
-                    helper_pool = helper["pools"][0]
-                    helper_entries = helper_pool.get("entries", [])
-                    if helper_pool.get("rolls") != 1 or len(helper_entries) != 1 or helper_entries[0].get("type") != "minecraft:item" or helper_entries[0].get("name") != "minecraft:" + base:
-                        fail(where + f": outcome {index} template must be one deterministic {base} stack")
-                        valid = False
-                        continue
-                    child = helper_entries[0]
-                    counts = [m.get("count") for m in mods(child) if mtype(m) == "set_count"]
-                    if len(counts) > 1 or any(type(value) is not int or value < 1 for value in counts):
-                        fail(where + f": outcome {index} template must carry a fixed positive integer stack count")
-                        valid = False
-                        continue
-                    count = counts[0] if counts else 1
-                    components = item_components(child)
-                    if "custom_data" in components:
-                        expected_ref = prefix + f"tainted_{count}"
-                        if components.get("custom_data") != {"rims_tint": base}:
-                            fail(where + f": outcome {index} has an unexpected iridescent marker")
+                    normal = tinted = 0
+                    for p in pools:
+                        pe = p.get("entries", [])
+                        if p.get("rolls") != 1 or len(pe) != 1 or pe[0].get("type") != "minecraft:loot_table":
+                            fail(where + f": mixed outcome {key} pools must each emit one referenced stack")
                             valid = False
-                        tinted += count
-                    else:
-                        expected_ref = prefix + f"normal_{count}"
-                        normal += count
-                    if ref != expected_ref:
-                        fail(where + f": outcome {index} referenced the wrong stack template for its kind/count")
+                            continue
+                        n, t = template_stack(pe[0].get("value"))
+                        if n is None:
+                            fail(where + f": mixed outcome {key} references an invalid stack template")
+                            valid = False
+                            continue
+                        normal += n
+                        tinted += t
+                    k = normal + tinted
+                    if k < 2 or not (normal > 0 and tinted > 0) or key != f"internal/material/{tier}/{base}/mixed_{k}_{tinted}":
+                        fail(where + f": mixed outcome {key} does not encode its own (K,T)")
                         valid = False
-                    if "weight" in child or "quality" in child:
-                        fail(where + f": shared stack template {ref} must not carry its own weight")
+                        continue
+                else:
+                    normal, tinted = template_stack(ref)
+                    if normal is None:
+                        fail(where + f": outcome {index} references an invalid stack template")
                         valid = False
-                if len(children) == 2 and not (normal > 0 and tinted > 0):
-                    fail(where + f": outcome {index} group must hold one normal and one iridescent stack")
-                    valid = False
-                key = (normal + tinted, tinted)
+                        continue
+                    k = normal + tinted
+                    if not ((tinted == 0 and key == f"internal/material/{tier}/{base}/normal_{k}") or (normal == 0 and key == f"internal/material/{tier}/{base}/tainted_{tinted}")):
+                        fail(where + f": single-stack outcome {key} has inconsistent kind/count")
+                        valid = False
+                        continue
+                pair = (k, tinted)
                 weight = entry.get("weight")
-                if key not in want_pairs or key in got or type(weight) is not int or weight <= 0:
-                    fail(where + f": outcome {index} is not a unique valid (K,T) with integer weight: {key}")
+                if pair not in want_pairs or pair in got or type(weight) is not int or weight <= 0:
+                    fail(where + f": outcome {index} is not a unique valid (K,T) with integer weight: {pair}")
                     valid = False
                     continue
-                got[key] = Fraction(weight)
+                got[pair] = Fraction(weight)
             if not valid:
                 continue
             if set(got) != want_pairs:
-                fail(where + ": binomial outcome support does not cover every K=1..kmax and T=0..K")
+                fail(where + ": binomial outcome support does not cover every K and T")
                 continue
             for (k, t), weight in got.items():
                 designed = Fraction(math.comb(k, t) * 9 ** (k - t), 10 ** k * kmax)

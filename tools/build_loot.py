@@ -650,6 +650,15 @@ def build_tint_material_helpers(tier, base):
             with_count(e, count)
             rel = f"internal/material/{tier}/{base}/{kind}_{count}"
             out[rel] = {"type": "minecraft:generic", "pools": [{"rolls": 1, "entries": [e]}]}
+    # A mixed normal+iridescent outcome is ONE weighted choice at the top level.
+    # Vanilla group/sequence entries do NOT emit every child in a roll; they pick
+    # one. A referenced table with two real independent pools DOES emit both
+    # stacks, so each mixed (K,T) gets its own tiny two-pool table.
+    for k in range(2, kmax + 1):
+        for t in range(1, k):
+            normal_ref = as_ref(f"pubb:internal/material/{tier}/{base}/normal_{k - t}")
+            tainted_ref = as_ref(f"pubb:internal/material/{tier}/{base}/tainted_{t}")
+            out[f"internal/material/{tier}/{base}/mixed_{k}_{t}"] = {"type": "minecraft:generic", "pools": [{"rolls": 1, "entries": [normal_ref]}, {"rolls": 1, "entries": [tainted_ref]}]}
     return out
 
 
@@ -673,21 +682,18 @@ def build_tint_material(tier, base, care=False):
     # stack of K-T pieces plus one iridescent stack of T pieces (absent when 0).
     # The stacks reference shared deterministic templates from
     # build_tint_material_helpers; only tiny weighted references live here.
-    def helper(kind, count):
-        return as_ref(f"pubb:internal/material/{tier}/{base}/{kind}_{count}")
+    prefix = f"pubb:internal/material/{tier}/{base}/"
     entries = []
     for k in range(1, kmax + 1):
         for t in range(0, k + 1):
             normal_count = k - t
-            children = []
-            if normal_count:
-                children.append(helper("normal", normal_count))
-            if t:
-                children.append(helper("tainted", t))
-            if len(children) == 1:
-                entry = children[0]
+            if normal_count and t:
+                # One weighted choice; the referenced two-pool table emits both stacks.
+                entry = as_ref(prefix + f"mixed_{k}_{t}")
+            elif normal_count:
+                entry = as_ref(prefix + f"normal_{normal_count}")
             else:
-                entry = {"type": "minecraft:group", "children": children}
+                entry = as_ref(prefix + f"tainted_{t}")
             entry["weight"] = (Fraction(factorial(k), factorial(t) * factorial(k - t))
                                * Fraction(9 ** normal_count, 10 ** k * kmax))
             entries.append(entry)

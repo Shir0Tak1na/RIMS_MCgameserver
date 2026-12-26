@@ -20,17 +20,8 @@
           "weight": 5062498
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_1"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_1"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_2_1",
           "weight": 1125000
         },
         {
@@ -44,31 +35,13 @@
           "weight": 4556248
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_2"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_1"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_3_1",
           "weight": 1518749
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_1"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_2"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_3_2",
           "weight": 168750
         },
         {
@@ -82,45 +55,18 @@
           "weight": 4100624
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_3"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_1"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_4_1",
           "weight": 1822499
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_2"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_2"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_4_2",
           "weight": 303750
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_1"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_3"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_4_3",
           "weight": 22500
         },
         {
@@ -134,59 +80,23 @@
           "weight": 3690562
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_4"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_1"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_5_1",
           "weight": 2050312
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_3"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_2"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_5_2",
           "weight": 455625
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_2"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_3"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_5_3",
           "weight": 50625
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_1"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_4"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_5_4",
           "weight": 2813
         },
         {
@@ -200,73 +110,28 @@
           "weight": 3321505
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_5"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_1"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_6_1",
           "weight": 2214337
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_4"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_2"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_6_2",
           "weight": 615094
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_3"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_3"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_6_3",
           "weight": 91125
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_2"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_4"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_6_4",
           "weight": 7594
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_1"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_5"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_6_5",
           "weight": 338
         },
         {
@@ -280,87 +145,33 @@
           "weight": 2989355
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_6"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_1"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_7_1",
           "weight": 2325053
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_5"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_2"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_7_2",
           "weight": 775018
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_4"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_3"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_7_3",
           "weight": 143522
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_3"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_4"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_7_4",
           "weight": 15947
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_2"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_5"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_7_5",
           "weight": 1063
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_1"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_6"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_7_6",
           "weight": 39
         },
         {
@@ -374,101 +185,38 @@
           "weight": 2690419
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_7"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_1"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_8_1",
           "weight": 2391484
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_6"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_2"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_8_2",
           "weight": 930022
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_5"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_3"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_8_3",
           "weight": 206672
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_4"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_4"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_8_4",
           "weight": 28704
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_3"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_5"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_8_5",
           "weight": 2552
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_2"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_6"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_8_6",
           "weight": 142
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_1"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_7"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_8_7",
           "weight": 5
         },
         {
@@ -482,115 +230,43 @@
           "weight": 2421377
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_8"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_1"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_9_1",
           "weight": 2421377
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_7"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_2"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_9_2",
           "weight": 1076168
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_6"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_3"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_9_3",
           "weight": 279007
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_5"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_4"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_9_4",
           "weight": 46501
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_4"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_5"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_9_5",
           "weight": 5167
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_3"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_6"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_9_6",
           "weight": 383
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_2"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_7"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_9_7",
           "weight": 18
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_1"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_8"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_9_8",
           "weight": 1
         },
         {
@@ -604,129 +280,48 @@
           "weight": 2179239
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_9"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_1"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_10_1",
           "weight": 2421377
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_8"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_2"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_10_2",
           "weight": 1210689
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_7"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_3"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_10_3",
           "weight": 358723
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_6"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_4"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_10_4",
           "weight": 69752
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_5"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_5"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_10_5",
           "weight": 9300
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_4"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_6"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_10_6",
           "weight": 861
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_3"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_7"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_10_7",
           "weight": 55
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_2"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_8"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_10_8",
           "weight": 2
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_1"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_9"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_10_9",
           "weight": 1
         },
         {
@@ -740,143 +335,53 @@
           "weight": 1961315
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_10"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_1"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_11_1",
           "weight": 2397163
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_9"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_2"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_11_2",
           "weight": 1331758
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_8"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_3"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_11_3",
           "weight": 443919
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_7"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_4"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_11_4",
           "weight": 98649
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_6"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_5"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_11_5",
           "weight": 15345
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_5"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_6"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_11_6",
           "weight": 1705
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_4"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_7"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_11_7",
           "weight": 135
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_3"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_8"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_11_8",
           "weight": 8
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_2"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_9"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_11_9",
           "weight": 1
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_1"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_10"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_11_10",
           "weight": 1
         },
         {
@@ -890,157 +395,58 @@
           "weight": 1765184
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_11"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_1"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_12_1",
           "weight": 2353578
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_10"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_2"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_12_2",
           "weight": 1438298
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_9"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_3"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_12_3",
           "weight": 532703
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_8"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_4"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_12_4",
           "weight": 133176
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_7"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_5"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_12_5",
           "weight": 23676
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_6"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_6"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_12_6",
           "weight": 3069
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_5"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_7"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_12_7",
           "weight": 292
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_4"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_8"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_12_8",
           "weight": 20
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_3"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_9"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_12_9",
           "weight": 1
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_2"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_10"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_12_10",
           "weight": 1
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_1"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_11"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_12_11",
           "weight": 1
         },
         {
@@ -1054,171 +460,63 @@
           "weight": 1588665
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_12"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_1"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_13_1",
           "weight": 2294739
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_11"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_2"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_13_2",
           "weight": 1529826
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_10"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_3"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_13_3",
           "weight": 623263
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_9"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_4"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_13_4",
           "weight": 173129
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_8"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_5"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_13_5",
           "weight": 34626
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_7"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_6"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_13_6",
           "weight": 5130
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_6"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_7"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_13_7",
           "weight": 570
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_5"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_8"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_13_8",
           "weight": 47
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_4"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_9"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_13_9",
           "weight": 3
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_3"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_10"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_13_10",
           "weight": 1
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_2"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_11"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_13_11",
           "weight": 1
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_1"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_12"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_13_12",
           "weight": 1
         },
         {
@@ -1232,185 +530,68 @@
           "weight": 1429799
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_13"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_1"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_14_1",
           "weight": 2224132
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_12"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_2"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_14_2",
           "weight": 1606317
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_11"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_3"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_14_3",
           "weight": 713919
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_10"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_4"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_14_4",
           "weight": 218142
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_9"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_5"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_14_5",
           "weight": 48476
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_8"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_6"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_14_6",
           "weight": 8079
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_7"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_7"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_14_7",
           "weight": 1026
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_6"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_8"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_14_8",
           "weight": 100
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_5"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_9"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_14_9",
           "weight": 7
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_4"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_10"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_14_10",
           "weight": 1
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_3"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_11"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_14_11",
           "weight": 1
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_2"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_12"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_14_12",
           "weight": 1
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_1"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_13"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_14_13",
           "weight": 1
         },
         {
@@ -1424,199 +605,73 @@
           "weight": 1286820
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_14"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_1"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_15_1",
           "weight": 2144698
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_13"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_2"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_15_2",
           "weight": 1668098
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_12"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_3"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_15_3",
           "weight": 803159
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_11"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_4"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_15_4",
           "weight": 267720
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_10"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_5"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_15_5",
           "weight": 65443
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_9"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_6"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_15_6",
           "weight": 12119
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_8"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_7"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_15_7",
           "weight": 1731
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_7"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_8"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_15_8",
           "weight": 192
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_6"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_9"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_15_9",
           "weight": 17
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_5"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_10"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_15_10",
           "weight": 1
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_4"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_11"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_15_11",
           "weight": 1
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_3"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_12"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_15_12",
           "weight": 1
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_2"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_13"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_15_13",
           "weight": 1
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_1"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_14"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_15_14",
           "weight": 1
         },
         {
@@ -1630,213 +685,78 @@
           "weight": 1158138
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_15"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_1"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_16_1",
           "weight": 2058910
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_14"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_2"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_16_2",
           "weight": 1715758
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_13"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_3"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_16_3",
           "weight": 889653
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_12"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_4"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_16_4",
           "weight": 321264
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_11"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_5"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_16_5",
           "weight": 85670
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_10"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_6"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_16_6",
           "weight": 17451
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_9"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_7"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_16_7",
           "weight": 2770
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_8"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_8"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_16_8",
           "weight": 346
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_7"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_9"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_16_9",
           "weight": 34
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_6"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_10"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_16_10",
           "weight": 3
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_5"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_11"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_16_11",
           "weight": 1
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_4"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_12"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_16_12",
           "weight": 1
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_3"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_13"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_16_13",
           "weight": 1
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_2"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_14"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_16_14",
           "weight": 1
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/normal_1"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/legendary/redstone/tainted_15"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/legendary/redstone/mixed_16_15",
           "weight": 1
         },
         {

@@ -20,17 +20,8 @@
           "weight": 6749999
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_1"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_1"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_2_1",
           "weight": 1500000
         },
         {
@@ -44,31 +35,13 @@
           "weight": 6074999
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_2"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_1"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_3_1",
           "weight": 2025000
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_1"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_2"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_3_2",
           "weight": 225000
         },
         {
@@ -82,45 +55,18 @@
           "weight": 5467500
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_3"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_1"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_4_1",
           "weight": 2430000
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_2"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_2"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_4_2",
           "weight": 405000
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_1"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_3"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_4_3",
           "weight": 30000
         },
         {
@@ -134,59 +80,23 @@
           "weight": 4920750
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_4"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_1"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_5_1",
           "weight": 2733750
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_3"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_2"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_5_2",
           "weight": 607500
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_2"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_3"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_5_3",
           "weight": 67500
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_1"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_4"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_5_4",
           "weight": 3750
         },
         {
@@ -200,73 +110,28 @@
           "weight": 4428675
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_5"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_1"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_6_1",
           "weight": 2952450
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_4"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_2"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_6_2",
           "weight": 820125
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_3"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_3"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_6_3",
           "weight": 121500
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_2"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_4"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_6_4",
           "weight": 10125
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_1"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_5"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_6_5",
           "weight": 450
         },
         {
@@ -280,87 +145,33 @@
           "weight": 3985808
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_6"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_1"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_7_1",
           "weight": 3100073
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_5"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_2"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_7_2",
           "weight": 1033358
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_4"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_3"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_7_3",
           "weight": 191363
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_3"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_4"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_7_4",
           "weight": 21263
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_2"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_5"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_7_5",
           "weight": 1418
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_1"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_6"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_7_6",
           "weight": 53
         },
         {
@@ -374,101 +185,38 @@
           "weight": 3587227
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_7"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_1"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_8_1",
           "weight": 3188646
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_6"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_2"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_8_2",
           "weight": 1240029
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_5"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_3"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_8_3",
           "weight": 275562
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_4"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_4"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_8_4",
           "weight": 38273
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_3"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_5"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_8_5",
           "weight": 3402
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_2"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_6"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_8_6",
           "weight": 189
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_1"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_7"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_8_7",
           "weight": 6
         },
         {
@@ -482,115 +230,43 @@
           "weight": 3228504
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_8"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_1"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_9_1",
           "weight": 3228504
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_7"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_2"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_9_2",
           "weight": 1434891
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_6"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_3"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_9_3",
           "weight": 372009
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_5"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_4"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_9_4",
           "weight": 62001
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_4"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_5"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_9_5",
           "weight": 6889
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_3"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_6"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_9_6",
           "weight": 510
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_2"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_7"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_9_7",
           "weight": 24
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_1"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_8"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_9_8",
           "weight": 1
         },
         {
@@ -604,129 +280,48 @@
           "weight": 2905654
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_9"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_1"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_10_1",
           "weight": 3228504
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_8"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_2"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_10_2",
           "weight": 1614252
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_7"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_3"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_10_3",
           "weight": 478297
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_6"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_4"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_10_4",
           "weight": 93002
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_5"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_5"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_10_5",
           "weight": 12400
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_4"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_6"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_10_6",
           "weight": 1148
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_3"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_7"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_10_7",
           "weight": 73
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_2"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_8"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_10_8",
           "weight": 3
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_1"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_9"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_10_9",
           "weight": 1
         },
         {
@@ -740,143 +335,53 @@
           "weight": 2615088
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_10"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_1"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_11_1",
           "weight": 3196219
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_9"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_2"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_11_2",
           "weight": 1775677
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_8"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_3"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_11_3",
           "weight": 591892
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_7"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_4"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_11_4",
           "weight": 131532
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_6"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_5"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_11_5",
           "weight": 20460
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_5"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_6"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_11_6",
           "weight": 2273
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_4"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_7"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_11_7",
           "weight": 180
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_3"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_8"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_11_8",
           "weight": 10
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_2"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_9"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_11_9",
           "weight": 1
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_1"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_10"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_11_10",
           "weight": 1
         },
         {
@@ -890,157 +395,58 @@
           "weight": 2353579
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_11"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_1"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_12_1",
           "weight": 3138106
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_10"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_2"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_12_2",
           "weight": 1917731
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_9"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_3"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_12_3",
           "weight": 710271
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_8"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_4"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_12_4",
           "weight": 177568
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_7"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_5"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_12_5",
           "weight": 31568
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_6"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_6"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_12_6",
           "weight": 4092
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_5"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_7"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_12_7",
           "weight": 390
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_4"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_8"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_12_8",
           "weight": 27
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_3"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_9"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_12_9",
           "weight": 1
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_2"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_10"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_12_10",
           "weight": 1
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/normal_1"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/epic/flint/tainted_11"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/flint/mixed_12_11",
           "weight": 1
         },
         {

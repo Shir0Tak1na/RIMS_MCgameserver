@@ -20,17 +20,8 @@
           "weight": 10125000
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/normal_1"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/tainted_1"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/paper/mixed_2_1",
           "weight": 2250000
         },
         {
@@ -44,31 +35,13 @@
           "weight": 9112500
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/normal_2"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/tainted_1"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/paper/mixed_3_1",
           "weight": 3037500
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/normal_1"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/tainted_2"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/paper/mixed_3_2",
           "weight": 337500
         },
         {
@@ -82,45 +55,18 @@
           "weight": 8201250
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/normal_3"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/tainted_1"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/paper/mixed_4_1",
           "weight": 3645000
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/normal_2"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/tainted_2"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/paper/mixed_4_2",
           "weight": 607500
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/normal_1"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/tainted_3"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/paper/mixed_4_3",
           "weight": 45000
         },
         {
@@ -134,59 +80,23 @@
           "weight": 7381125
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/normal_4"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/tainted_1"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/paper/mixed_5_1",
           "weight": 4100625
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/normal_3"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/tainted_2"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/paper/mixed_5_2",
           "weight": 911250
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/normal_2"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/tainted_3"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/paper/mixed_5_3",
           "weight": 101250
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/normal_1"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/tainted_4"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/paper/mixed_5_4",
           "weight": 5625
         },
         {
@@ -200,73 +110,28 @@
           "weight": 6643013
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/normal_5"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/tainted_1"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/paper/mixed_6_1",
           "weight": 4428675
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/normal_4"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/tainted_2"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/paper/mixed_6_2",
           "weight": 1230188
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/normal_3"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/tainted_3"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/paper/mixed_6_3",
           "weight": 182250
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/normal_2"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/tainted_4"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/paper/mixed_6_4",
           "weight": 15188
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/normal_1"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/tainted_5"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/paper/mixed_6_5",
           "weight": 675
         },
         {
@@ -280,87 +145,33 @@
           "weight": 5978711
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/normal_6"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/tainted_1"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/paper/mixed_7_1",
           "weight": 4650109
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/normal_5"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/tainted_2"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/paper/mixed_7_2",
           "weight": 1550036
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/normal_4"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/tainted_3"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/paper/mixed_7_3",
           "weight": 287044
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/normal_3"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/tainted_4"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/paper/mixed_7_4",
           "weight": 31894
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/normal_2"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/tainted_5"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/paper/mixed_7_5",
           "weight": 2126
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/normal_1"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/tainted_6"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/paper/mixed_7_6",
           "weight": 79
         },
         {
@@ -374,101 +185,38 @@
           "weight": 5380840
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/normal_7"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/tainted_1"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/paper/mixed_8_1",
           "weight": 4782969
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/normal_6"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/tainted_2"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/paper/mixed_8_2",
           "weight": 1860044
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/normal_5"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/tainted_3"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/paper/mixed_8_3",
           "weight": 413343
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/normal_4"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/tainted_4"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/paper/mixed_8_4",
           "weight": 57409
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/normal_3"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/tainted_5"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/paper/mixed_8_5",
           "weight": 5103
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/normal_2"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/tainted_6"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/paper/mixed_8_6",
           "weight": 284
         },
         {
-          "type": "minecraft:group",
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/normal_1"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/material/rare/paper/tainted_7"
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/paper/mixed_8_7",
           "weight": 9
         },
         {
