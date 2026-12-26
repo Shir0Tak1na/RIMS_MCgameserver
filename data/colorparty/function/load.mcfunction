@@ -10,4 +10,5 @@ scoreboard objectives add cp_death deathCount
 scoreboard objectives add cp_hud dummy "色盲派对"
 function colorparty:config/init
 execute unless score state cp_state matches 1.. run scoreboard players set state cp_state 0
-execute if score state cp_state matches 1.. run scoreboard objectives setdisplay sidebar cp_hud
+execute if score state cp_state matches 1.. run function colorparty:ui/acquire_sidebar
+execute unless score state cp_state matches 1.. run function colorparty:ui/release_sidebar

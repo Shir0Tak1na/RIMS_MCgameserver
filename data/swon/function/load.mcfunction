@@ -69,3 +69,5 @@ execute unless score #lava_clock swon_tmp matches 0.. run scoreboard players set
 execute unless score #state swon_state matches 0.. run scoreboard players set #state swon_state 0
 execute unless score #phase swon_phase matches 0.. run scoreboard players set #phase swon_phase 0
 execute unless score #timer swon_timer matches 0.. run scoreboard players set #timer swon_timer 0
+execute if score #state swon_state matches 1..6 run function swon:ui/acquire_sidebar
+execute unless score #state swon_state matches 1..6 run function swon:ui/release_sidebar

@@ -56,7 +56,7 @@ function bridge:trace_adapt/load
 # 分发：大逃杀（PUBB）
 function pubb:load
 
-# FBO /reload 状态恢复与孤立备场/报名清理（需在 pubb:hud/setup 注册 default_sidebar 之后执行）
+# FBO /reload 状态恢复与孤立备场/报名清理（需在 rims:ui/load 与 pubb:load 之后执行）
 function fbo:on_reload
 
 # trace:data cfg 全局共享；reload 时按仍在运行的玩法恢复最后配置

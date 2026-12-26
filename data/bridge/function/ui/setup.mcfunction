@@ -4,7 +4,7 @@ bossbar set bridge:match color white
 bossbar set bridge:match style progress
 bossbar set bridge:match players @a
 bossbar set bridge:match visible true
-scoreboard objectives setdisplay sidebar br_score
+function bridge:ui/acquire_sidebar
 scoreboard players set #20 br_tmp 20
 scoreboard players set 红队 br_score 0
 scoreboard players set 蓝队 br_score 0

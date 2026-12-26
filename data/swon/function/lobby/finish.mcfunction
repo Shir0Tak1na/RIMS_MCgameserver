@@ -9,3 +9,5 @@ execute if score plan_mode rims_plan matches 1 run tellraw @a [{"text":"[天弃�
 scoreboard players set #state swon_state 0
 function swon:dim/enter
 execute in swon:arena run function swon:game/start
+# 若 game/start 因人数/入场传送失败或互斥提前返回，确保释放已申请的 swon 侧栏与 bossbar，避免空闲霸屏。
+execute if score #state swon_state matches 0 run function swon:ui/cleanup

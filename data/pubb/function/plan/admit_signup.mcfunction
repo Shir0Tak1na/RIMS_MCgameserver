@@ -11,6 +11,7 @@ function trace:reset
 function pubb:trace_adapt/load
 setworldspawn -361 92 -307
 scoreboard players set state rims_game 1
+function pubb:hud/acquire
 scoreboard players set #map_ready rims_game 0
 scoreboard players set #wait_extra rims_game 0
 scoreboard players set lobby_time rims_game 0

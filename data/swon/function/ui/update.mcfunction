@@ -28,9 +28,8 @@ execute if score #state swon_state matches 1 unless score #prepare_wait swon_tmp
 execute if score #state swon_state matches 2 run bossbar set swon:phase name {"text":"第 ","color":"red","extra":[{"score":{"name":"#phase","objective":"swon_phase"}},{"text":" 阶段 · 灾害时段 剩余 ","color":"red"},{"score":{"name":"#sec","objective":"swon_tmp"}},{"text":" 秒 · 存活 ","color":"gray"},{"score":{"name":"#alive","objective":"swon_tmp"}},{"text":" 人","color":"gray"}]}
 execute if score #state swon_state matches 3 run bossbar set swon:phase name {"text":"终局等待 · 剩余 ","color":"gold","extra":[{"score":{"name":"#sec","objective":"swon_tmp"}},{"text":" 秒 · 存活 ","color":"gray"},{"score":{"name":"#alive","objective":"swon_tmp"}},{"text":" 人","color":"gray"}]}
 execute if score #state swon_state matches 4 run bossbar set swon:phase name {"text":"DEATHMATCH · 剩余 ","color":"dark_red","bold":true,"extra":[{"score":{"name":"#sec","objective":"swon_tmp"}},{"text":" 秒 · 存活 ","color":"gray"},{"score":{"name":"#alive","objective":"swon_tmp"}},{"text":" 人","color":"gray"}]}
-# 侧栏：先清上一轮条目，再按当前 active 列表重建
-# reload 后 pubb:hud/setup 可能把侧栏显示抢回 rims_hud，这里每次刷新都抢回来
-scoreboard objectives setdisplay sidebar swon_hud
+# 侧栏：先清上一轮条目，再按当前 active 列表重建（若所有权栈意外丢失则补申）
+execute if score #state swon_state matches 1..6 unless data storage rims:ui stack[{owner:"swon"}] run function swon:ui/acquire_sidebar
 function swon:ui/hud_reset
 function swon:ui/hud_fill
 scoreboard players reset 无灾害 swon_hud

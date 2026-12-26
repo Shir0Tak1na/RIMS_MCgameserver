@@ -86,6 +86,7 @@ execute if score was_running rims_game matches 1 unless score #abort_silent rims
 scoreboard players set was_running rims_game 0
 scoreboard players set #match_live rims_game 0
 scoreboard players set state rims_game 0
+function pubb:hud/release
 gamerule keep_inventory false
 scoreboard players set alive rims_game 0
 tag @a remove alive
