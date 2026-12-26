@@ -978,15 +978,40 @@ def stamp_artifact_tree(entry):
     raise AssertionError(("unexpected artifact node", t, sorted(q.keys())))
 
 
+def artifact_bundle_children(name):
+    if name == "c4":
+        raw = load(LT / "artifact/c4.json")
+        children = [stamp_artifact_tree(pool["entries"][0]) for pool in raw["pools"]]
+    elif name == "ssg_8000":
+        raw = load(LT / "artifact/showcase/ssg_8000.json")
+        tree = stamp_artifact_tree(raw["pools"][0]["entries"][0])
+        assert tree.get("type") == "minecraft:group" and len(tree.get("children", [])) == 2
+        children = tree["children"]
+    else:
+        raise AssertionError(name)
+    for q in children:
+        q.pop("weight", None)
+        q.pop("quality", None)
+    return children
+
+
+def artifact_bundle_tables():
+    out = {}
+    for name in ("c4", "ssg_8000"):
+        children = artifact_bundle_children(name)
+        assert len(children) == 2
+        out["pubb/loot_table/internal/bundle/" + name + "_artifact.json"] = {
+            "type": "minecraft:generic",
+            "pools": [{"rolls": 1, "entries": [copy.deepcopy(child)]} for child in children],
+        }
+    return out
+
+
 def artifact_core_entries():
     entries = []
     for name in ARTIFACT_SHOWCASE:
-        if name == "c4":
-            raw = load(LT / "artifact/c4.json")
-            children = [stamp_artifact_tree(pool["entries"][0]) for pool in raw["pools"]]
-            for q in children:
-                q.pop("weight", None)
-            e = {"type": "minecraft:group", "children": children}
+        if name in ("c4", "ssg_8000"):
+            e = as_ref("pubb:internal/bundle/" + name + "_artifact")
         else:
             raw = load(LT / "artifact/showcase" / (name + ".json"))
             assert len(raw["pools"]) == 1 and len(raw["pools"][0]["entries"]) == 1, name
@@ -1318,6 +1343,7 @@ def build_static_expected():
         out["opencase/loot_table/" + old + ".json"] = build_alias(target)
     # Compatibility helpers: the old random artifact helper and the old lamp helper now
     # use the redesigned, labelled tables instead of the retired loot pools.
+    out.update(artifact_bundle_tables())
     out["pubb/loot_table/artifact.json"] = make_offer(artifact_core_entries())
     lamp = lamp_entry()
     lamp["weight"] = 1

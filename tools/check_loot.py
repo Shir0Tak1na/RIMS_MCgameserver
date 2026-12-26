@@ -949,15 +949,40 @@ def stamp_artifact_tree(entry):
     raise AssertionError(("unexpected artifact node", t, sorted(q.keys())))
 
 
+def artifact_bundle_children(name):
+    if name == "c4":
+        raw = load(LT / "artifact/c4.json")
+        children = [stamp_artifact_tree(pool["entries"][0]) for pool in raw["pools"]]
+    elif name == "ssg_8000":
+        raw = load(LT / "artifact/showcase/ssg_8000.json")
+        tree = stamp_artifact_tree(raw["pools"][0]["entries"][0])
+        assert tree.get("type") == "minecraft:group" and len(tree.get("children", [])) == 2
+        children = tree["children"]
+    else:
+        raise AssertionError(name)
+    for q in children:
+        q.pop("weight", None)
+        q.pop("quality", None)
+    return children
+
+
+def artifact_bundle_tables():
+    out = {}
+    for name in ("c4", "ssg_8000"):
+        children = artifact_bundle_children(name)
+        assert len(children) == 2
+        out["internal/bundle/" + name + "_artifact"] = {
+            "type": "minecraft:generic",
+            "pools": [{"rolls": 1, "entries": [copy.deepcopy(child)]} for child in children],
+        }
+    return out
+
+
 def artifact_core_entries():
     entries = []
     for name in ARTIFACT_SHOWCASE:
-        if name == "c4":
-            raw = load(LT / "artifact/c4.json")
-            children = [stamp_artifact_tree(pool["entries"][0]) for pool in raw["pools"]]
-            for q in children:
-                q.pop("weight", None)
-            e = {"type": "minecraft:group", "children": children}
+        if name in ("c4", "ssg_8000"):
+            e = as_ref("pubb:internal/bundle/" + name + "_artifact")
         else:
             raw = load(LT / "artifact/showcase" / (name + ".json"))
             assert len(raw["pools"]) == 1 and len(raw["pools"][0]["entries"]) == 1, name
@@ -1398,6 +1423,7 @@ def build_design_expected():
     for old, target in zip(("poor", "medium", "rich"),
                            ("pubb:draw/rare", "pubb:draw/epic", "pubb:draw/legendary")):
         out["opencase/" + old] = build_alias(target)
+    out.update(artifact_bundle_tables())
     out["compat/artifact"] = make_offer(artifact_core_entries())
     lamp = lamp_entry()
     lamp["weight"] = 1
@@ -1541,7 +1567,7 @@ def check_owned_and_snapshot(expected, docs):
     STATS["owned"] = counts
     pattern_count = sum(len(category_count_patterns(tier)) for tier in TIERS)
     want = {"offer": 170 + pattern_count, "tint": 180, "tier": 4, "roll": 18, "draw": 4,
-            "alias": 7, "compat": 2, "internal": 4617}
+            "alias": 7, "compat": 2, "internal": 4619}
     for k, n in want.items():
         if counts[k] != n:
             fail("generated " + k + " count is " + str(counts[k]) + ", expected " + str(n))
@@ -2576,8 +2602,43 @@ def check_legacy_pool(key, pool):
 
 
 def check_artifacts_rockets(docs):
-    # Compatibility artifact helper: 24 equal direct entries = 22 items + two
-    # multi-item artifact groups (c4 = respawn anchor + glowstone dust, and bow + arrow) + repeater crossbow.
+    # Vanilla group/sequence entries emit only ONE child per roll, so multi-item
+    # artifact bundles are weighted refs to two-pool helper tables.
+    B = "pubb:internal/bundle/"
+    c4 = docs.get("internal/bundle/c4_artifact")
+    ssg = docs.get("internal/bundle/ssg_8000_artifact")
+    def helper_pools(name, helper):
+        if not isinstance(helper, dict):
+            fail(name + ": missing two-pool artifact bundle helper")
+            return None
+        ps = helper.get("pools", [])
+        if len(ps) != 2 or any(p.get("rolls") != 1 or len(p.get("entries", [])) != 1 for p in ps):
+            fail(name + ": bundle must be two independent rolls-1 pools with one entry each")
+            return None
+        return ps
+    ps = helper_pools("c4_artifact", c4)
+    if ps is not None:
+        a, g = ps[0]["entries"][0], ps[1]["entries"][0]
+        if a.get("type") != "minecraft:item" or item_base_name(a) != "respawn_anchor" or g.get("type") != "minecraft:item" or item_base_name(g) != "glowstone_dust":
+            fail("c4_artifact: must emit respawn_anchor and glowstone_dust together from two pools")
+        for where, leaf in iter_items(c4, "internal/bundle/c4_artifact"):
+            lore = lore_of(leaf)
+            if not lore or len(lore) < 2 or lore[-1].get("text") != CAT_LABEL["artifact"] or lore[-2].get("text") != RARE_LABEL["artifact"]:
+                fail("c4_artifact: wrong artifact stamp at " + where)
+    ps = helper_pools("ssg_8000_artifact", ssg)
+    if ps is not None:
+        bow, arrows = ps[0]["entries"][0], ps[1]["entries"][0]
+        if bow.get("type") != "minecraft:item" or item_base_name(bow) != "bow":
+            fail("ssg_8000_artifact: first pool must emit the bow")
+        if arrows.get("type") != "minecraft:loot_table" or arrows.get("value") != "pubb:artifact/showcase/ssg_8000_arrows_artifact":
+            fail("ssg_8000_artifact: second pool must emit the artifact arrow bundle")
+        arrow_doc = load(LT / "artifact/showcase/ssg_8000_arrows_artifact.json")
+        if not isinstance(arrow_doc, dict) or len(arrow_doc.get("pools", [])) != 1 or arrow_doc["pools"][0].get("rolls") != 1:
+            fail("ssg_8000_artifact: artifact arrow helper table missing or invalid")
+        lore = lore_of(bow)
+        if not lore or len(lore) < 2 or lore[-1].get("text") != CAT_LABEL["artifact"] or lore[-2].get("text") != RARE_LABEL["artifact"]:
+            fail("ssg_8000_artifact: bow is missing artifact stamp")
+    # Compatibility artifact helper: 24 equal entries = 22 direct items + 2 bundle refs.
     art = docs.get("compat/artifact")
     if art:
         pools = art.get("pools", [])
@@ -2587,23 +2648,21 @@ def check_artifacts_rockets(docs):
             es = pools[0].get("entries", [])
             if len(es) != 24 or any(e.get("weight") != 1 for e in es):
                 fail("compat artifact.json: expected 24 equal-weight artifact entries")
-            groups = [e for e in es if e.get("type") == "minecraft:group"]
-            if len(groups) != 2 or any(len(g.get("children", [])) != 2 for g in groups):
-                fail("compat artifact.json: expected two artifact groups, each with two children")
-            c4groups = [g for g in groups if any(item_base_name(ch) == "respawn_anchor" for ch in g.get("children", []) if ch.get("type") == "minecraft:item")]
-            if len(c4groups) != 1:
-                fail("compat artifact.json: c4 group/children missing")
+            refs = [e for e in es if e.get("type") == "minecraft:loot_table"]
+            if any(e.get("type") == "minecraft:group" for e in es):
+                fail("compat artifact.json: group bundles do not emit both stacks at runtime")
+            if len(refs) != 2 or {e.get("value") for e in refs} != {B + "c4_artifact", B + "ssg_8000_artifact"}:
+                fail("compat artifact.json: expected the two two-pool bundle references")
             if sum(1 for e in es if e.get("type") == "minecraft:item") != 22:
-                fail("compat artifact.json: expected 22 direct item entries plus two groups")
+                fail("compat artifact.json: expected 22 direct item entries plus two bundle refs")
             for e in es:
-                if e.get("type") not in ("minecraft:item", "minecraft:group"):
+                if e.get("type") not in ("minecraft:item", "minecraft:loot_table"):
                     fail("compat artifact.json: unexpected artifact entry type " + repr(e.get("type")))
-            # All direct artifact entries use the artifact rarity and artifact category stamps.
             for where, leaf in iter_items(pools[0], "compat/artifact"):
                 lore = lore_of(leaf)
                 if not lore or len(lore) < 2 or (lore[-1].get("text") != CAT_LABEL["artifact"] or lore[-2].get("text") != RARE_LABEL["artifact"]):
                     fail("compat artifact.json: wrong artifact stamp at " + where)
-    # Care package artifact: exactly 34 equal direct entries, no lamp.
+    # Care package artifact: 34 equal entries = 32 direct items + 2 bundle refs, no lamp.
     ca = docs.get("offer/carepackage/artifact")
     if ca:
         pools = ca.get("pools", [])
@@ -2612,14 +2671,16 @@ def check_artifacts_rockets(docs):
         else:
             es = pools[0].get("entries", [])
             if len(es) != 34 or any(e.get("weight") != 1 for e in es):
-                fail("offer/carepackage/artifact: expected 34 equal-weight direct entries")
+                fail("offer/carepackage/artifact: expected 34 equal-weight entries")
             if node_lamp_count(pools[0]) != 0:
                 fail("offer/carepackage/artifact: must not include the Aladdin lamp")
-            cgroups = [e for e in es if e.get("type") == "minecraft:group"]
-            if len(cgroups) != 2 or sum(1 for e in es if e.get("type") == "minecraft:item") != 32:
-                fail("offer/carepackage/artifact: expected 32 items and two multi-item artifact groups among 34 entries")
-            if sum(1 for g in cgroups if any(item_base_name(ch) == "respawn_anchor" for ch in g.get("children", []) if ch.get("type") == "minecraft:item")) != 1:
-                fail("offer/carepackage/artifact: c4 group missing")
+            refs = [e for e in es if e.get("type") == "minecraft:loot_table"]
+            if any(e.get("type") == "minecraft:group" for e in es):
+                fail("offer/carepackage/artifact: group bundles do not emit both stacks at runtime")
+            if len(refs) != 2 or {e.get("value") for e in refs} != {B + "c4_artifact", B + "ssg_8000_artifact"}:
+                fail("offer/carepackage/artifact: expected the two two-pool bundle references")
+            if sum(1 for e in es if e.get("type") == "minecraft:item") != 32:
+                fail("offer/carepackage/artifact: expected 32 direct items and two two-pool bundle refs among 34 entries")
             STATS["care_artifact_entries"] = len(es)
     # Lamp compatibility helper and the lamp's full new-consumable contract.
     lampdoc = docs.get("compat/lamp")
