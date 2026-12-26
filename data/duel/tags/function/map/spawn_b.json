@@ -2,6 +2,7 @@
   "values": [
     "duel:maps/arena_basic/spawn_b",
     "duel:maps/sumo_basic/spawn_b",
-    "duel:maps/river1/spawn_b"
+    "duel:maps/river1/spawn_b",
+    "duel:maps/cake/spawn_b"
   ]
 }
