@@ -635,7 +635,12 @@ def build_tint_material(tier, base, care=False):
         t["weight"] = variant_weight
         entries.append(t)
     kmax = CARE_MATERIAL_TINT_KMAX if care else {"rare": 8, "epic": 12, "legendary": 16}[tier]
-    return rawwith(entries, (1, kmax))
+    if care:
+        return rawwith(entries, (1, kmax))
+    for entry in entries:
+        setmods(entry, [m for m in mods(entry) if mtype(m) != "set_count"])
+        with_count(entry, (1, kmax))
+    return rawwith(entries, 1)
 
 
 BLOCK_GROUPS = {
@@ -1490,7 +1495,7 @@ def check_owned_and_snapshot(expected, docs):
     STATS["owned"] = counts
     pattern_count = sum(len(category_count_patterns(tier)) for tier in TIERS)
     want = {"offer": 170 + pattern_count, "tint": 180, "tier": 4, "roll": 18, "draw": 4,
-            "alias": 7, "compat": 2, "internal": 89}
+            "alias": 7, "compat": 2, "internal": 41}
     for k, n in want.items():
         if counts[k] != n:
             fail("generated " + k + " count is " + str(counts[k]) + ", expected " + str(n))
@@ -1833,6 +1838,7 @@ def check_integer_uniforms(docs):
 
 def check_static_integer_pmfs():
     checked = 0
+    material_count_families = 0
     for base in MATERIAL_TINT_BASES:
         path = LT / "tainted" / (base + ".json")
         try:
@@ -1848,6 +1854,19 @@ def check_static_integer_pmfs():
         if pool.get("rolls") != 1 or counts != list(range(1, 7)) or weights != [Fraction(1)] * 6:
             fail(str(path.relative_to(ROOT)) + ": tainted stack counts must be equal-weight outcomes 1 through 6")
         checked += 1
+
+    for tier, kmax in (("rare", 8), ("epic", 12), ("legendary", 16)):
+        for base in MATERIAL_TINT_BASES:
+            table = build_tint_material(tier, base)
+            pool = table["pools"][0]
+            want = {"type": "minecraft:uniform", "min": 1, "max": kmax}
+            if pool.get("rolls") != 1:
+                fail(f"{tier}/material/{base}: ordinary material stack size must be one item roll, not multiple pool rolls")
+            for entry in pool.get("entries", []):
+                counts = [m.get("count") for m in mods(entry) if mtype(m) == "set_count"]
+                if counts != [want]:
+                    fail(f"{tier}/material/{base}: every ordinary material outcome must carry count uniform 1..{kmax}")
+            material_count_families += 1
 
     c4_path = LT / "artifact" / "c4.json"
     try:
@@ -1890,6 +1909,7 @@ def check_static_integer_pmfs():
     except (OSError, KeyError, IndexError, StopIteration, TypeError, json.JSONDecodeError) as exc:
         fail(str(artifact_helper_path.relative_to(ROOT)) + ": cannot read stamped arrow quantity family: " + str(exc))
     STATS["static_integer_quantity_families"] = checked + 3
+    STATS["material_stack_count_families"] = material_count_families
 
 
 def check_integer_uniform_pmfs(design_docs, actual_docs):
@@ -3771,7 +3791,7 @@ def main(argv=None):
     print("root:", ROOT)
     if "owned" in STATS:
         print("owned generated files:", sum(STATS["owned"].values()), STATS["owned"])
-    for k in ("pools", "max_pool_weight_total", "quantized_design_pools", "max_weight_quantization_error", "item_leaves", "durable_offer_entries", "native_enchanted_item_families", "integer_uniform_providers", "native_food_count_uniforms", "static_integer_quantity_families", "uniform_count_pmfs", "uniform_roll_pmfs", "loot_table_refs", "roll_routes", "reachable_from_draw", "care_artifact_entries", "care_tier_artifact_refs", "care_tier_reachable_artifact_leaves", "care_supply_category_set_tables", "care_supply_category_inclusion_percent", "care_bulk_tables", "care_supply_min_stacks", "care_supply_max_stacks", "care_artifact_max_stacks", "care_total_min_stacks", "care_total_max_stacks", "care_capacity_headroom_slots", "care_place_native_setblock_only", "stack_limit_one_leaves", "legacy_hit_percent", "rocket_per_supply_roll_percent", "rocket_each_per_supply_roll_percent", "rocket_conditional_on_weapon_percent", "rocket_box_event_count_formula", "runtime_files", "runtime_mix_effects", "runtime_tactic_marked_entries", "runtime_tactic_marked_bases", "runtime_macro_functions", "runtime_macro_call_sites", "infinite_source_templates", "infinite_producer_function_refs", "infinite_producer_functions", "infinite_generated_entries"):
+    for k in ("pools", "max_pool_weight_total", "quantized_design_pools", "max_weight_quantization_error", "item_leaves", "durable_offer_entries", "native_enchanted_item_families", "integer_uniform_providers", "native_food_count_uniforms", "static_integer_quantity_families", "material_stack_count_families", "uniform_count_pmfs", "uniform_roll_pmfs", "loot_table_refs", "roll_routes", "reachable_from_draw", "care_artifact_entries", "care_tier_artifact_refs", "care_tier_reachable_artifact_leaves", "care_supply_category_set_tables", "care_supply_category_inclusion_percent", "care_bulk_tables", "care_supply_min_stacks", "care_supply_max_stacks", "care_artifact_max_stacks", "care_total_min_stacks", "care_total_max_stacks", "care_capacity_headroom_slots", "care_place_native_setblock_only", "stack_limit_one_leaves", "legacy_hit_percent", "rocket_per_supply_roll_percent", "rocket_each_per_supply_roll_percent", "rocket_conditional_on_weapon_percent", "rocket_box_event_count_formula", "runtime_files", "runtime_mix_effects", "runtime_tactic_marked_entries", "runtime_tactic_marked_bases", "runtime_macro_functions", "runtime_macro_call_sites", "infinite_source_templates", "infinite_producer_function_refs", "infinite_producer_functions", "infinite_generated_entries"):
         if k in STATS:
             print(k + ":", STATS[k])
     if "draw_worst_slot_upper_bound" in STATS:

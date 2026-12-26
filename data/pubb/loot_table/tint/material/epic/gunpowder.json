@@ -5,388 +5,4396 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:group",
-          "weight": 1,
-          "children": [
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
             {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
             }
-          ]
+          ],
+          "weight": 7500000
         },
         {
-          "type": "minecraft:group",
-          "weight": 1,
-          "children": [
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
             {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
             },
             {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
+              "type": "minecraft:set_count",
+              "count": 2
             }
-          ]
+          ],
+          "weight": 7500000
         },
         {
-          "type": "minecraft:group",
-          "weight": 1,
-          "children": [
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
             {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
             },
             {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
+              "type": "minecraft:set_count",
+              "count": 3
             }
-          ]
+          ],
+          "weight": 7500000
         },
         {
-          "type": "minecraft:group",
-          "weight": 1,
-          "children": [
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
             {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
             },
             {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
+              "type": "minecraft:set_count",
+              "count": 4
             }
-          ]
+          ],
+          "weight": 7500000
         },
         {
-          "type": "minecraft:group",
-          "weight": 1,
-          "children": [
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
             {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
             },
             {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
+              "type": "minecraft:set_count",
+              "count": 5
             }
-          ]
+          ],
+          "weight": 7500000
         },
         {
-          "type": "minecraft:group",
-          "weight": 1,
-          "children": [
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
             {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
             },
             {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
+              "type": "minecraft:set_count",
+              "count": 6
             }
-          ]
+          ],
+          "weight": 7500000
         },
         {
-          "type": "minecraft:group",
-          "weight": 1,
-          "children": [
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
             {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
             },
             {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
+              "type": "minecraft:set_count",
+              "count": 7
             }
-          ]
+          ],
+          "weight": 7500000
         },
         {
-          "type": "minecraft:group",
-          "weight": 1,
-          "children": [
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
             {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
             },
             {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
+              "type": "minecraft:set_count",
+              "count": 8
             }
-          ]
+          ],
+          "weight": 7500000
         },
         {
-          "type": "minecraft:group",
-          "weight": 1,
-          "children": [
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
             {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
             },
             {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
+              "type": "minecraft:set_count",
+              "count": 9
             }
-          ]
+          ],
+          "weight": 7500000
         },
         {
-          "type": "minecraft:group",
-          "weight": 1,
-          "children": [
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
             {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
             },
             {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
+              "type": "minecraft:set_count",
+              "count": 10
             }
-          ]
+          ],
+          "weight": 7500000
         },
         {
-          "type": "minecraft:group",
-          "weight": 1,
-          "children": [
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
             {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
             },
             {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
+              "type": "minecraft:set_count",
+              "count": 11
             }
-          ]
+          ],
+          "weight": 7500000
         },
         {
-          "type": "minecraft:group",
-          "weight": 1,
-          "children": [
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
             {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
             },
             {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/d41775f2f35a92dc"
+              "type": "minecraft:set_count",
+              "count": 12
             }
-          ]
+          ],
+          "weight": 7500000
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 9
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 10
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 11
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 12
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 9
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 10
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 11
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 12
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 9
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 10
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 11
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 12
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 9
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 10
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 11
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 12
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 9
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 10
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 11
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 12
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 9
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 10
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 11
+            }
+          ],
+          "weight": 138889
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "异色火药 | Tainted Gunpowder",
+                  "color": "#b48cff",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "每携带 1 个，爆炸击退抗性 +2.66%（最多计入 30 个）。",
+                    "color": "#b48cff",
+                    "italic": false,
+                    "bold": false
+                  },
+                  {
+                    "text": "Each carried item grants +2.66% explosion knockback resistance",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "(up to 30 items count toward the bonus).",
+                    "color": "dark_gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "IRIDESCENT | 异色",
+                    "color": "#ED4B86",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_tint": "gunpowder"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 12
+            }
+          ],
+          "weight": 138889
         }
       ]
     }

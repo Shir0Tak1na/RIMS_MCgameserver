@@ -635,7 +635,12 @@ def build_tint_material(tier, base, care=False):
         t["weight"] = variant_weight
         entries.append(t)
     kmax = CARE_MATERIAL_TINT_KMAX if care else {"rare": 8, "epic": 12, "legendary": 16}[tier]
-    return rawwith(entries, (1, kmax))
+    if care:
+        return rawwith(entries, (1, kmax))
+    for entry in entries:
+        setmods(entry, [m for m in mods(entry) if mtype(m) != "set_count"])
+        with_count(entry, (1, kmax))
+    return rawwith(entries, 1)
 
 
 BLOCK_GROUPS = {
