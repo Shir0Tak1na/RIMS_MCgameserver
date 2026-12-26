@@ -5,7 +5,7 @@
 execute unless entity @a[tag=pubb_roster] run function pubb:roster/all
 execute in pubb:arena run gamemode survival @a[tag=pubb_roster,tag=eliminated]
 execute in pubb:arena run gamemode survival @a[tag=pubb_roster,gamemode=adventure]
-gamerule keep_inventory true
+function pubb:gamerule/acquire
 # 先把参赛名单定下来：下面所有「清包 / 发装备 / 加血量」都只对这份名单生效
 tag @a remove alive
 execute in pubb:arena run tag @a[tag=pubb_roster,gamemode=survival] add alive

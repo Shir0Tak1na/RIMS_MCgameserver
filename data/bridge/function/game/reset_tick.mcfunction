@@ -1,4 +1,3 @@
-gamerule keep_inventory true
 execute as @a[tag=br_respawning] run function bridge:player/respawn_tick
 execute as @a[tag=br_alive] store result score @s br_y run data get entity @s Pos[1]
 execute as @a[tag=br_alive,scores={br_y=..63}] run function bridge:player/fall_out

@@ -55,7 +55,7 @@ execute as @a[tag=swon_alive] run function swon:player/assign_id
 execute as @a[tag=swon_alive] run function swon:player/reset_state
 # 与 PUBB 对齐：保物品、清背包/装备/末影箱/鞘翅、清旧 advancement、清场地掉落物
 # （大厅报名会清一次，但 swon:start 直开 / 手动进场没有大厅，必须在开局再兜一次）
-gamerule keep_inventory true
+function swon:gamerule/acquire
 execute in swon:arena run kill @e[type=minecraft:item,distance=0..]
 execute as @a[tag=swon_alive] run clear @s
 execute as @a[tag=swon_alive] run clear @s minecraft:elytra

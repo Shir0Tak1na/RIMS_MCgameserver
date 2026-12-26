@@ -11,7 +11,7 @@ tag @a remove cp_joined
 tag @a remove cp_alive
 tag @a remove cp_eliminated
 
-gamerule pvp true
+function colorparty:gamerule/release
 scoreboard players set state cp_state 0
 scoreboard players set round cp_round 0
 scoreboard players set timer cp_time 0

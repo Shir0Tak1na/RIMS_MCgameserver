@@ -1,4 +1,3 @@
-gamerule keep_inventory true
 # 复活倒计时
 execute as @a[tag=br_respawning] run function bridge:player/respawn_tick
 

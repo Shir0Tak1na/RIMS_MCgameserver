@@ -21,11 +21,9 @@ scoreboard objectives add rims_game dummy "RIMS Game"
 scoreboard objectives add mapgen dummy "MapGen"
 # 诸葛连弩弹匣
 scoreboard objectives add rims_ammo dummy "RIMS Ammo"
-# 尸体桶只在开局后生效：对局中保持背包，非对局正常掉落
-execute if score state rims_game matches 3..7 run gamerule keep_inventory true
-execute unless score state rims_game matches 3..7 run gamerule keep_inventory false
-# 生命值归零后不弹死亡界面：立刻原地复活，再由 eliminate 切成旁观
-gamerule immediate_respawn true
+# 尸体桶与即时复活仅在对局中接管（经 rims:gamerule 快照服主原值，空闲重载不覆盖）
+execute if score state rims_game matches 3..7 run function pubb:gamerule/acquire
+execute unless score state rims_game matches 3..7 run function pubb:gamerule/release
 # 清掉上一次 reload/中止时残留的发光标记
 execute in pubb:arena run kill @e[tag=lootglow]
 execute in pubb:arena run kill @e[tag=cp_glow]

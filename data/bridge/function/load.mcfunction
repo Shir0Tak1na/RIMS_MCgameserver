@@ -12,6 +12,9 @@ scoreboard objectives add br_arrows dummy
 scoreboard objectives add br_arrows_last dummy
 function bridge:config/init
 execute unless score state br_state matches 1.. run scoreboard players set state br_state 0
+# 重载时仅在正式入场/对局阶段（3..5）保持接管；空闲或报名/倒计时（0..2）则幂等释放。
+execute if score state br_state matches 3..5 run function bridge:gamerule/acquire
+execute unless score state br_state matches 3..5 run function bridge:gamerule/release
 # 兜底自愈：这两个只在特定流程里写的旗子一旦卡住，会静默废掉「至少 x 人」的守卫（#test）
 # 与单人判负（#n）。/reload 时压回初值，别让上一次调试的残留带进下一局。
 scoreboard players set #test br_tmp 0

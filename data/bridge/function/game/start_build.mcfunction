@@ -36,9 +36,6 @@ scoreboard players set 红队 br_score 0
 scoreboard players set 蓝队 br_score 0
 scoreboard players operation 目标分 br_score = target_goals br_cfg
 function bridge:ui/setup
-gamerule keep_inventory true
-gamerule pvp true
-gamerule immediate_respawn true
 scoreboard players set state br_state 2
 execute unless score plan_phase rims_plan matches 1..5 run title @a actionbar {"text":"3","color":"gold","bold":true,"extra":[{"text":" · ","color":"dark_gray"},{"text":"3 秒后开始","color":"gray"}]}
 tellraw @a {"text":"[战桥] 对局即将开始，目标分 ","color":"gold","extra":[{"score":{"name":"target_goals","objective":"br_cfg"}},{"text":"。"}]}

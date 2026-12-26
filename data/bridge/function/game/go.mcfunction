@@ -1,4 +1,6 @@
 scoreboard players set state br_state 3
+# 真正入场（倒计时结束）才接管全局 gamerule，避免报名大厅期间提前改写服主设置
+function bridge:gamerule/acquire
 # 一局一次：伤害追溯的本局累计从零开始（进球复位不清，那是同一局）
 function trace:reset
 # 文案来源重指回战桥（pubb:load 在 rims:load 末尾，会把 cfg 指回 pubb:kf）

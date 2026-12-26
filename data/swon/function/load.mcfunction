@@ -1,6 +1,5 @@
 # 天弃之子：公共状态初始化。比赛活动边界从地图直径 239 开始，空闲时使用 512 半径上限。
-# 与 PUBB 对齐：死亡立即复活，避免死亡界面卡住淘汰流程（necro_contract 会存/还原这个值）
-gamerule immediate_respawn true
+# keep_inventory / immediate_respawn 改由 rims:gamerule 在对局期间快照接管，加载时不再无条件改写服主设置。
 scoreboard objectives add swon_state dummy
 scoreboard objectives add swon_phase dummy
 scoreboard objectives add swon_timer dummy
@@ -69,3 +68,6 @@ execute unless score #lava_clock swon_tmp matches 0.. run scoreboard players set
 execute unless score #state swon_state matches 0.. run scoreboard players set #state swon_state 0
 execute unless score #phase swon_phase matches 0.. run scoreboard players set #phase swon_phase 0
 execute unless score #timer swon_timer matches 0.. run scoreboard players set #timer swon_timer 0
+# 重载时仅在对局中（1..5）保持接管；空闲或仅报名大厅（0/6）则幂等释放。
+execute if score #state swon_state matches 1..5 run function swon:gamerule/acquire
+execute unless score #state swon_state matches 1..5 run function swon:gamerule/release

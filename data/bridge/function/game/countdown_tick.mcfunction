@@ -1,6 +1,5 @@
 # 大厅倒计时：计划管理器接管时读 plan_timer（镜像到 #countdown）并显示剩余秒数
 # 没有计划在跑（手工调 start_build / 旧存档）时退回原来 3 秒自走逻辑，保持兼容
-gamerule keep_inventory true
 execute if score plan_phase rims_plan matches 3 if score plan_mode rims_plan matches 1 run function bridge:signup/limits
 execute if score plan_phase rims_plan matches 3 if score plan_mode rims_plan matches 1 run function rims:signup/prune_ineligible
 execute if score plan_phase rims_plan matches 3 if score plan_mode rims_plan matches 1 run function rims:signup/tick
