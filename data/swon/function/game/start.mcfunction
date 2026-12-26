@@ -1,4 +1,4 @@
-# 状态 0 可直接开局，状态 6 可从报名大厅立即发车；其余状态禁止重入
+# 仅供 swon:lobby/finish 在消费统一报名名单并传送参赛者之后调用；状态 6 可从报名大厅立即发车；其余状态禁止重入
 execute if score #state swon_state matches 1..5 run tellraw @a {"text":"[天弃之子] 当前已有一局正在运行。","color":"red"}
 execute if score #state swon_state matches 1..5 run return 0
 execute if score state rims_game matches 1..7 run tellraw @a {"text":"[天弃之子] PUBB 正在运行，请先结束该局。","color":"red"}
@@ -10,11 +10,12 @@ execute if score state cp_state matches 1..6 run return 0
 execute if data storage swon:runtime active[0] run function swon:disaster/cleanup_all
 # 26.3 的 @a 是全维度选的：判「人在场地里」必须 execute as … at @s if dimension swon:arena，
 # 只写 execute in swon:arena 是筛不掉主世界的人的（之前一开就出冠军就是这么来的）。
+# 只统计本轮由统一报名转成 swon_participant 且已成功传送进场内的玩家；未报名者即使人在场地维度也不计入
 scoreboard players set #alive swon_tmp 0
-execute as @a[gamemode=survival] at @s if dimension swon:arena run scoreboard players add #alive swon_tmp 1
-execute as @a[gamemode=adventure] at @s if dimension swon:arena run scoreboard players add #alive swon_tmp 1
-execute if score #alive swon_tmp matches ..0 run execute unless entity @a[tag=swon_participant] run tellraw @a {"text":"[天弃之子] 场地维度里没有生存/冒险模式玩家：先 /function swon:join 报名，再 /function swon:start 发车。","color":"red"}
-execute if score #alive swon_tmp matches ..0 if entity @a[tag=swon_participant] run tellraw @a {"text":"[天弃之子] 有人报名但没进到场里：入场传送失败（多半是落点区块没加载）。用 /function probe:swon 看场地那一行，或 /function swon:start 重试。","color":"red"}
+execute as @a[tag=swon_participant,gamemode=survival] at @s if dimension swon:arena run scoreboard players add #alive swon_tmp 1
+execute as @a[tag=swon_participant,gamemode=adventure] at @s if dimension swon:arena run scoreboard players add #alive swon_tmp 1
+execute if score #alive swon_tmp matches ..0 run execute unless entity @a[tag=swon_participant] run tellraw @a {"text":"[天弃之子] 没有已报名的可参战玩家：请先 /function swon:join 报名，再由房主 /function swon:lobby 开启报名大厅或 /function swon:start 立即发车。","color":"red"}
+execute if score #alive swon_tmp matches ..0 if entity @a[tag=swon_participant] run tellraw @a {"text":"[天弃之子] 有人报名但没进到场里：入场传送失败（多半是落点区块没加载）。用 /function probe:swon 看场地那一行，或重新报名后再发车。","color":"red"}
 execute if score #alive swon_tmp matches ..0 run return 0
 execute if score #alive swon_tmp matches 1.. run tellraw @a [{"text":"[天弃之子] 发车，参战 ","color":"green"},{"score":{"name":"#alive","objective":"swon_tmp"},"color":"aqua"},{"text":" 人。","color":"green"}]
 
@@ -28,8 +29,7 @@ scoreboard players set #world_saved swon_tmp 1
 
 function swon:trace_adapt/load
 function trace:reset
-execute as @a[gamemode=survival] at @s if dimension swon:arena run tag @s add swon_participant
-execute as @a[gamemode=adventure] at @s if dimension swon:arena run tag @s add swon_participant
+# 参赛身份只来自 finish 消费的通用报名名单（pending,game=4），不再自动吸纳场地维度里的路人
 tag @a remove swon_alive
 execute as @a[tag=swon_participant] at @s if dimension swon:arena run tag @s add swon_alive
 # 入场时 enter_one 的落脚判定失败会留在冒险模式：这里补切生存，避免「人进来了却打不了、挖不了」

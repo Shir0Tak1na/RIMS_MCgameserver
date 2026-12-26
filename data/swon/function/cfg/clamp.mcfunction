@@ -26,3 +26,7 @@ execute if score cfg_tier2 swon_cfg matches ..0 run scoreboard players set cfg_t
 execute if score cfg_tier2 swon_cfg matches 101.. run scoreboard players set cfg_tier2 swon_cfg 100
 execute if score cfg_tier3 swon_cfg matches ..0 run scoreboard players set cfg_tier3 swon_cfg 1
 execute if score cfg_tier3 swon_cfg matches 101.. run scoreboard players set cfg_tier3 swon_cfg 100
+# 报名人数（统一报名）：1..100；下限不得高于上限
+execute unless score cfg_min swon_cfg matches 1..100 run scoreboard players set cfg_min swon_cfg 1
+execute unless score cfg_max swon_cfg matches 1..100 run scoreboard players set cfg_max swon_cfg 100
+execute if score cfg_max swon_cfg < cfg_min swon_cfg run scoreboard players operation cfg_max swon_cfg = cfg_min swon_cfg

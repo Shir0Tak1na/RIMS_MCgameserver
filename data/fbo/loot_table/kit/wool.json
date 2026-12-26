@@ -10,11 +10,7 @@
           "modifier": [
             {
               "type": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 64,
-                "max": 64
-              }
+              "count": 64
             },
             {
               "type": "minecraft:set_components",

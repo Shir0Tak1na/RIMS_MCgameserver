@@ -106,8 +106,9 @@ for rel in ["colorparty/function/round/tick.mcfunction", "colorparty/function/ro
             require("master @a[distance=0..]" in l, f"{rel}:{n}: 固定场地音效不应把其他维度玩家当听众")
 
 # 6) Pit：天坑的场地清理只能在 pit:arena；击杀奖励进度必须每次回收并校验仍在场内。
+#    begin 只在 build 之前清一次非玩家实体（允许地图 build 自建实体，由 cleanup 或下一局建场清掉）。
 for rel, expected in [
-    ("pit/function/session/begin.mcfunction", 2),
+    ("pit/function/session/begin.mcfunction", 1),
     ("pit/function/session/stop.mcfunction", 1),
     ("pit/function/session/tick.mcfunction", 2),
 ]:

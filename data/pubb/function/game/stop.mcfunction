@@ -48,8 +48,6 @@ execute in pubb:arena run kill @e[type=minecraft:text_display,tag=rims_dmg]
 scoreboard players set #bomb_state safe_zone 0
 scoreboard players set mg_autostart mapgen 0
 scoreboard players set drop_wait rims_drop -1
-bossbar set phase_barwait visible false
-
 # 2) 清场：物资箱、空投、安全区与边界、区域内的实体
 function pubb:reset/area
 # 清场时地图必须还加载着，loot/clear 才能清掉室内点位；清完再卸 forceload

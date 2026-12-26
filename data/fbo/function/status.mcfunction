@@ -1,6 +1,8 @@
 # 查询 FBO 状态。只读，不改变比赛。
 function fbo:load
-execute store result score #pending fbo_tmp run execute if entity @a[tag=fbo_pending]
+function fbo:signup/limits
+function rims:signup/count
+scoreboard players operation #pending fbo_tmp = #pending rims_signup
 execute store result score #alive fbo_tmp run execute if entity @a[tag=fbo_alive]
 execute store result score #participants fbo_tmp run execute if entity @a[tag=fbo_participant]
 tellraw @s [{"text":"[FBO] ","color":"aqua","bold":true},{"text":"Force Back Others","color":"white"}]

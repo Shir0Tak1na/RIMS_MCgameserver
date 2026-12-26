@@ -14,3 +14,6 @@ execute if score #state fbo_state matches 0 in fbo:arena run function fbo:arena/
 # 空闲时确保不遗留空占的侧栏所有权；to_top 进行中时确保与侧栏所有权栈一致。
 execute if score #state fbo_state matches 0 run function fbo:ui/release_sidebar
 execute if score #state fbo_state matches 1 if score #mode fbo_tmp matches 1 run function fbo:ui/acquire_score
+
+# 旧版 FBO 私有候场标签已废弃；报名名单统一在 rims_signup_pending，这里仅迁移清理旧标签。
+tag @a remove fbo_pending

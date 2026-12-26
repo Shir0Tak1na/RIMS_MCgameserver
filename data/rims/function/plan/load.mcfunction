@@ -1,6 +1,6 @@
 # ============================================================
 # 通用开场计划管理器（rims:plan）—— 初始化
-#   六个玩法（pubb / bridge / colorparty / swon / fbo / pit）的开场都走同一条流水线：
+#   五个报名玩法（pubb / bridge / colorparty / swon / fbo）的开场走同一条流水线（天坑不在此列，随时直接进入）：
 #       受理 admit → 备场 build → 倒计时 countdown → 入场 enter
 #   互斥、时序、备场门禁、超时策略在这里统一管；玩法只实现自己那几段钩子。
 #   设计说明：docs/开场计划管理器.md
@@ -14,10 +14,11 @@ data modify storage rims:plan hooks.bridge set value {admit:"bridge:start_impl",
 data modify storage rims:plan hooks.colorparty set value {admit:"colorparty:start_impl",build:"rims:plan/nop",countdown_start:"colorparty:game/to_countdown",countdown_tick:"colorparty:game/countdown_tick",hold:"colorparty:plan/hold",enter:"colorparty:plan/enter",abort:"colorparty:plan/abort"}
 data modify storage rims:plan hooks.swon set value {admit:"swon:plan/admit",build:"swon:plan/build",countdown_start:"swon:plan/countdown_start",countdown_tick:"swon:lobby/tick",hold:"swon:plan/hold",enter:"swon:lobby/finish",abort:"swon:lobby/cancel"}
 data modify storage rims:plan hooks.fbo set value {admit:"fbo:plan/admit",build:"fbo:plan/build",countdown_start:"fbo:plan/countdown_start",countdown_tick:"fbo:plan/countdown_tick",hold:"fbo:plan/hold",enter:"fbo:plan/enter",abort:"fbo:plan/abort"}
-data modify storage rims:plan hooks.pit set value {admit:"rims:plan/nop",build:"pit:plan/build",countdown_start:"pit:plan/countdown_start",countdown_tick:"pit:plan/countdown_tick",hold:"rims:plan/nop",enter:"pit:plan/enter",abort:"pit:plan/abort"}
 
 # /reload 后计划槽一律归零：旧排程 / 旧回调不能把新会话拉回上一局的半截流程
 function rims:plan/free
+# 通用大厅倒数条不跨 /reload 残留（进行中的计划槽已归零）
+function rims:lobby/load
 scoreboard players set plan_last_game rims_plan 0
 scoreboard players set plan_last_result rims_plan 0
 scoreboard players set plan_game rims_plan 0

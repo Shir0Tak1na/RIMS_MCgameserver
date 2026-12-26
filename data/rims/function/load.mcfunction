@@ -23,10 +23,10 @@ tellraw @a {"text": "域栊™集成处理程式 已就绪.", "color": "#95ffe9"
 tellraw @a {"text": "R.I.M.S. 準備完了.", "color": "#95ffe9", "bold": true}
 tellraw @a {"text": "当前版本Latest,2026/12/23,ver0.9.1","color": "#1fffa5"}
 
-# 通用开场计划管理器：计分板 + 钩子表（六个玩法的开场都接入这里）
+# 通用开场计划管理器：计分板 + 钩子表（PUBB/战桥/色盲派对/天弃之子/FBO 五个玩法的报名开场接入这里；天坑独立随时进入）
 function rims:plan/load
 
-# 通用报名/候场服务（FBO 保留自己的报名实现，其余玩法复用这里）
+# 通用报名/候场服务（PUBB/战桥/色盲派对/天弃之子/FBO 全部复用这里；天坑不参与报名）
 function rims:signup/load
 
 # 通用 UI 侧栏所有权服务

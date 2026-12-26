@@ -9,7 +9,5 @@ execute unless score price_gapple pit_cfg matches 1..100000 run scoreboard playe
 execute unless score price_pearl pit_cfg matches 1..100000 run scoreboard players set price_pearl pit_cfg 30
 execute unless score price_steak pit_cfg matches 1..100000 run scoreboard players set price_steak pit_cfg 12
 execute unless score price_arrows pit_cfg matches 1..100000 run scoreboard players set price_arrows pit_cfg 10
-# 报名配置：启动报名后的时长（秒）；普通报名人数范围（默认允许单人，保留原单人生存玩法）
-execute unless score signup_time pit_cfg matches 1..3600 run scoreboard players set signup_time pit_cfg 60
-execute unless score min_players pit_cfg matches 1..100 run scoreboard players set min_players pit_cfg 1
-execute unless score max_players pit_cfg matches 1..100 run scoreboard players set max_players pit_cfg 100
+# 地图接口：默认 1=经典天坑（maps/arena）；合法编号 1..999，未注册编号在建场时回退到 1。
+execute unless score map pit_cfg matches 1..999 run scoreboard players set map pit_cfg 1

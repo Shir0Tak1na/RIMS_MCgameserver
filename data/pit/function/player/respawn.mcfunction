@@ -3,9 +3,8 @@ tag @s remove pit_dead
 gamemode adventure @s
 clear @s
 effect clear @s
-execute in pit:arena run tp @s 0 -9 0
-execute in pit:arena run spreadplayers 0 0 4 18 false @s
-execute in pit:arena run spawnpoint @s 0 -9 0
+# 重生落点与出生点由当前地图的 spawn 钩子决定。
+execute in pit:arena run function #pit:map/spawn
 function pit:player/equip
 function pit:player/effects
 function pit:player/hud

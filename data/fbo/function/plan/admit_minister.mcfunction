@@ -7,16 +7,22 @@ execute unless dimension minecraft:overworld run tellraw @s {"text":"[FBO] 开�
 execute unless dimension minecraft:overworld run scoreboard players set #req_mode fbo_tmp -1
 execute unless dimension minecraft:overworld run scoreboard players set plan_reject rims_plan 1
 execute unless dimension minecraft:overworld run return 0
-execute store result score #pending fbo_tmp run execute if entity @a[tag=fbo_pending]
-execute unless entity @s[tag=fbo_pending] if score #pending fbo_tmp >= max_players fbo_cfg run tellraw @s {"text":"[FBO] 候场人数已满。","color":"red"}
-execute unless entity @s[tag=fbo_pending] if score #pending fbo_tmp >= max_players fbo_cfg run scoreboard players set #req_mode fbo_tmp -1
-execute unless entity @s[tag=fbo_pending] if score #pending fbo_tmp >= max_players fbo_cfg run scoreboard players set plan_reject rims_plan 1
-execute unless entity @s[tag=fbo_pending] if score #pending fbo_tmp >= max_players fbo_cfg run return 0
+# 统一报名身份：只能带 FBO 的报名标签，或完全未报名；已报名其他玩法时不抢占。
+execute if entity @s[tag=rims_signup_pending] unless score @s rims_signup_game = 5 run tellraw @s {"text":"[FBO] 你已报名其他玩法，请先退出后再使用调试发车。","color":"red"}
+execute if entity @s[tag=rims_signup_pending] unless score @s rims_signup_game = 5 run scoreboard players set #req_mode fbo_tmp -1
+execute if entity @s[tag=rims_signup_pending] unless score @s rims_signup_game = 5 run scoreboard players set plan_reject rims_plan 1
+execute if entity @s[tag=rims_signup_pending] unless score @s rims_signup_game = 5 run return 0
+execute store result score #pending fbo_tmp run execute if entity @a[tag=rims_signup_pending,scores={rims_signup_game=5}]
+execute unless entity @s[tag=rims_signup_pending] if score #pending fbo_tmp >= max_players fbo_cfg run tellraw @s {"text":"[FBO] 候场人数已满。","color":"red"}
+execute unless entity @s[tag=rims_signup_pending] if score #pending fbo_tmp >= max_players fbo_cfg run scoreboard players set #req_mode fbo_tmp -1
+execute unless entity @s[tag=rims_signup_pending] if score #pending fbo_tmp >= max_players fbo_cfg run scoreboard players set plan_reject rims_plan 1
+execute unless entity @s[tag=rims_signup_pending] if score #pending fbo_tmp >= max_players fbo_cfg run return 0
 execute if score #req_mode fbo_tmp matches 0..2 run scoreboard players operation mode fbo_cfg = #req_mode fbo_tmp
 scoreboard players set #req_mode fbo_tmp -1
 scoreboard players add @s fbo_wins 0
-execute unless entity @s[tag=fbo_pending] run tag @s add fbo_pending
-# 登记调试发起者（调用者）
+execute unless entity @s[tag=rims_signup_pending] run scoreboard players set @s rims_signup_game 5
+execute unless entity @s[tag=rims_signup_pending] run tag @s add rims_signup_pending
+# 登记调试发起者（调用者）。候场名单直接复用统一报名 pending 标签。
 tag @a remove fbo_debug_admin
 tag @s add fbo_debug_admin
 scoreboard players set #debug fbo_tmp 1
