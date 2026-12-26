@@ -31,9 +31,6 @@
                 ],
                 "minecraft:custom_data": {
                   "rims_food": "hearty"
-                },
-                "minecraft:enchantments": {
-                  "minecraft:fire_aspect": 1
                 }
               }
             }

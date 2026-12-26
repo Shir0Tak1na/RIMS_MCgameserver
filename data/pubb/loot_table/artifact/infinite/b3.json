@@ -40,6 +40,18 @@
                                     "bold": true,
                                     "italic": false,
                                     "color": "#cfefff"
+                                },
+                                {
+                                    "text": "IRIDESCENT | 异色",
+                                    "color": "#ED4B86",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                {
+                                    "text": "Infinite | 无限",
+                                    "color": "#E0FF63",
+                                    "bold": false,
+                                    "italic": false
                                 }
                             ],
                             "minecraft:custom_data": {

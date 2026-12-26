@@ -1,0 +1,22 @@
+{
+  "type": "pit:arena",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "minecraft:meadow",
+      "features": false,
+      "lakes": false,
+      "layers": [
+        {
+          "block": "minecraft:bedrock",
+          "height": 1
+        },
+        {
+          "block": "minecraft:stone",
+          "height": 64
+        }
+      ],
+      "structure_overrides": []
+    }
+  }
+}

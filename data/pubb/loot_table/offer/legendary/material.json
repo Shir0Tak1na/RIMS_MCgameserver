@@ -5,566 +5,92 @@
       "rolls": 1,
       "entries": [
         {
-          "modifier": [
-            {
-              "count": {
-                "max": 12,
-                "min": 3,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "enchantments": {
-                "minecraft:unbreaking": 3
-              },
-              "type": "minecraft:set_enchantments"
-            },
-            {
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:iron_ingot",
-          "type": "minecraft:item",
-          "weight": 16900998
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 6,
-                "min": 2,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "enchantments": {
-                "minecraft:fortune": 3
-              },
-              "type": "minecraft:set_enchantments"
-            },
-            {
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:diamond",
-          "type": "minecraft:item",
-          "weight": 9389443
+          "type": "minecraft:loot_table",
+          "value": "pubb:tint/material/legendary/feather",
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/material/feather/2_8_758222c4",
-          "weight": 6555790
+          "value": "pubb:tint/material/legendary/stick",
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/material/stick/4_12_aaaa8a1e",
-          "weight": 6555790
+          "value": "pubb:tint/material/legendary/string",
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/material/string/2_8_c54bdd2c",
-          "weight": 6555790
+          "value": "pubb:tint/material/legendary/flint",
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/material/flint/2_6_a7c55a5a",
-          "weight": 5244632
+          "value": "pubb:tint/material/legendary/leather",
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/material/coal/2_8_bdc1915d",
-          "weight": 3933474
+          "value": "pubb:tint/material/legendary/coal",
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/material/leather/2_6_b959e689",
-          "weight": 3933474
+          "value": "pubb:tint/material/legendary/paper",
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/material/paper/2_8_6ccfc408",
-          "weight": 3933474
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 8,
-                "min": 2,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "enchantments": {
-                "minecraft:unbreaking": 3
-              },
-              "type": "minecraft:set_enchantments"
-            },
-            {
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:gold_ingot",
-          "type": "minecraft:item",
-          "weight": 3755777
+          "value": "pubb:tint/material/legendary/charcoal",
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/material/charcoal/2_8_5a7d5c50",
-          "weight": 2622316
+          "value": "pubb:tint/material/legendary/clay_ball",
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/material/clay_ball/2_8_58cfd2de",
-          "weight": 2622316
+          "value": "pubb:tint/material/legendary/brick",
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/material/brick/2_6_860c134e",
-          "weight": 1966737
+          "value": "pubb:tint/material/legendary/gunpowder",
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/material/gunpowder/2_6_8f1580c6",
-          "weight": 1966737
+          "value": "pubb:tint/material/legendary/redstone",
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/material/redstone/2_8_ecbdc92d",
-          "weight": 1966737
+          "value": "pubb:tint/material/legendary/book",
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/material/feather/1_6_758222c4",
-          "weight": 1357797
+          "value": "pubb:tint/material/legendary/quartz",
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/material/stick/1_6_aaaa8a1e",
-          "weight": 1357797
+          "value": "pubb:tint/material/legendary/slime_ball",
+          "weight": 153
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/material/string/1_6_c54bdd2c",
-          "weight": 1357797
+          "value": "pubb:tint/material/legendary/amethyst_shard",
+          "weight": 153
         },
         {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/material/book/1_3_2ec6ac9b",
-          "weight": 1311158
+          "type": "minecraft:empty",
+          "weight": 272
         },
         {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/material/quartz/1_4_6fa5c71d",
-          "weight": 1311158
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/material/slime_ball/1_4_755ca496",
-          "weight": 1311158
-        },
-        {
-          "modifier": [
-            {
-              "components": {
-                "consumable": {
-                  "animation": "none",
-                  "consume_seconds": 0.05,
-                  "has_consume_particles": false,
-                  "sound": "minecraft:entity.generic.eat"
-                },
-                "minecraft:custom_data": {
-                  "rims_mushroom": "grow"
-                },
-                "minecraft:enchantment_glint_override": true,
-                "minecraft:item_name": {
-                  "bold": true,
-                  "color": "#d8a35a",
-                  "italic": false,
-                  "text": "膨大菇 | Growth Mushroom"
-                },
-                "minecraft:lore": [
-                  {
-                    "color": "#d8a35a",
-                    "italic": false,
-                    "text": "右键：对自己使用，放大 50%（30 秒）\n左键攻击玩家：对目标使用"
-                  },
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ],
-                "minecraft:max_stack_size": 1
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:brown_mushroom",
-          "type": "minecraft:item",
-          "weight": 1126733
-        },
-        {
-          "modifier": [
-            {
-              "components": {
-                "consumable": {
-                  "animation": "none",
-                  "consume_seconds": 0.05,
-                  "has_consume_particles": false,
-                  "sound": "minecraft:entity.generic.eat"
-                },
-                "minecraft:custom_data": {
-                  "rims_mushroom": "shrink"
-                },
-                "minecraft:enchantment_glint_override": true,
-                "minecraft:item_name": {
-                  "bold": true,
-                  "color": "#ff6b6b",
-                  "italic": false,
-                  "text": "缩小菇 | Shrinking Mushroom"
-                },
-                "minecraft:lore": [
-                  {
-                    "color": "#ff6b6b",
-                    "italic": false,
-                    "text": "右键：对自己使用，缩小 50%（30 秒）\n左键攻击玩家：对目标使用"
-                  },
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ],
-                "minecraft:max_stack_size": 1
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:red_mushroom",
-          "type": "minecraft:item",
-          "weight": 1126733
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 16,
-                "min": 16,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:iron_chain",
-          "type": "minecraft:item",
-          "weight": 930780
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/material/coal/1_6_bdc1915d",
-          "weight": 905198
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/material/flint/1_6_a7c55a5a",
-          "weight": 905198
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/material/leather/1_6_b959e689",
-          "weight": 905198
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/material/paper/1_6_6ccfc408",
-          "weight": 905198
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 10,
-                "min": 2,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "enchantments": {
-                "minecraft:unbreaking": 3
-              },
-              "type": "minecraft:set_enchantments"
-            },
-            {
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:copper_ingot",
-          "type": "minecraft:item",
-          "weight": 751155
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/material/amethyst_shard/1_3_fb3fca64",
-          "weight": 655579
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/material/book/1_3_433d09bc",
-          "weight": 655579
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/material/paper/1_1_55098a9b",
-          "weight": 653677
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 16,
-                "min": 4,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:ancient_debris",
-          "type": "minecraft:item",
-          "weight": 620520
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 16,
-                "min": 4,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:sculk",
-          "type": "minecraft:item",
-          "weight": 620520
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/material/charcoal/1_6_5a7d5c50",
-          "weight": 452599
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/material/clay_ball/1_6_58cfd2de",
-          "weight": 452599
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 16,
-                "min": 16,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:copper_chain",
-          "type": "minecraft:item",
-          "weight": 310260
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/material/amethyst_shard/1_6_fb3fca64",
-          "weight": 301733
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/material/book/1_6_433d09bc",
-          "weight": 301733
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/material/brick/1_6_860c134e",
-          "weight": 301733
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/material/gunpowder/1_6_8f1580c6",
-          "weight": 301733
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/material/quartz/1_6_6fa5c71d",
-          "weight": 301733
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/material/redstone/1_6_ecbdc92d",
-          "weight": 301733
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/material/slime_ball/1_6_755ca496",
-          "weight": 301733
+          "type": "minecraft:empty",
+          "weight": 480
         }
       ]
     }

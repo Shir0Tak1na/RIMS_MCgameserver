@@ -1,0 +1,330 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_chestplate",
+          "modifier": [
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 33333333
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_chestplate",
+          "modifier": [
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 26666667
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_chestplate",
+          "modifier": [
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 20000000
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_chestplate",
+          "modifier": [
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 13333333
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_chestplate",
+          "modifier": [
+            {
+              "type": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.05,
+                "max": 0.95
+              }
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:enchant_randomly",
+              "options": [
+                "minecraft:binding_curse",
+                "minecraft:blast_protection",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:protection",
+                "minecraft:thorns",
+                "minecraft:unbreaking",
+                "minecraft:vanishing_curse"
+              ],
+              "only_compatible": false
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ],
+          "weight": 6666667
+        }
+      ]
+    }
+  ]
+}

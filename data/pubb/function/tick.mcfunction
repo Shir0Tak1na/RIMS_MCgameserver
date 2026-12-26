@@ -11,3 +11,4 @@ function pubb:stats/tick
 function pubb:tracker/tick
 function pubb:mushroom/tick
 function pubb:ext/tick
+function pubb:loot/runtime/tick

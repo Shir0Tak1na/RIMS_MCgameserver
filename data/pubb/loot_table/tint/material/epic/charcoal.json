@@ -1,0 +1,460 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/normal_1",
+          "weight": 7499999
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/tainted_1",
+          "weight": 833333
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/normal_2",
+          "weight": 6749999
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_2_1",
+          "weight": 1500000
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/tainted_2",
+          "weight": 83333
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/normal_3",
+          "weight": 6074999
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_3_1",
+          "weight": 2025000
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_3_2",
+          "weight": 225000
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/tainted_3",
+          "weight": 8333
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/normal_4",
+          "weight": 5467500
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_4_1",
+          "weight": 2430000
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_4_2",
+          "weight": 405000
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_4_3",
+          "weight": 30000
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/tainted_4",
+          "weight": 833
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/normal_5",
+          "weight": 4920750
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_5_1",
+          "weight": 2733750
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_5_2",
+          "weight": 607500
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_5_3",
+          "weight": 67500
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_5_4",
+          "weight": 3750
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/tainted_5",
+          "weight": 83
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/normal_6",
+          "weight": 4428675
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_6_1",
+          "weight": 2952450
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_6_2",
+          "weight": 820125
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_6_3",
+          "weight": 121500
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_6_4",
+          "weight": 10125
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_6_5",
+          "weight": 450
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/tainted_6",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/normal_7",
+          "weight": 3985808
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_7_1",
+          "weight": 3100073
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_7_2",
+          "weight": 1033358
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_7_3",
+          "weight": 191363
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_7_4",
+          "weight": 21263
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_7_5",
+          "weight": 1418
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_7_6",
+          "weight": 53
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/tainted_7",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/normal_8",
+          "weight": 3587227
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_8_1",
+          "weight": 3188646
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_8_2",
+          "weight": 1240029
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_8_3",
+          "weight": 275562
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_8_4",
+          "weight": 38273
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_8_5",
+          "weight": 3402
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_8_6",
+          "weight": 189
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_8_7",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/tainted_8",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/normal_9",
+          "weight": 3228504
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_9_1",
+          "weight": 3228504
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_9_2",
+          "weight": 1434891
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_9_3",
+          "weight": 372009
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_9_4",
+          "weight": 62001
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_9_5",
+          "weight": 6889
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_9_6",
+          "weight": 510
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_9_7",
+          "weight": 24
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_9_8",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/tainted_9",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/normal_10",
+          "weight": 2905654
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_10_1",
+          "weight": 3228504
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_10_2",
+          "weight": 1614252
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_10_3",
+          "weight": 478297
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_10_4",
+          "weight": 93002
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_10_5",
+          "weight": 12400
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_10_6",
+          "weight": 1148
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_10_7",
+          "weight": 73
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_10_8",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_10_9",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/tainted_10",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/normal_11",
+          "weight": 2615088
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_11_1",
+          "weight": 3196219
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_11_2",
+          "weight": 1775677
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_11_3",
+          "weight": 591892
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_11_4",
+          "weight": 131532
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_11_5",
+          "weight": 20460
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_11_6",
+          "weight": 2273
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_11_7",
+          "weight": 180
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_11_8",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_11_9",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_11_10",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/tainted_11",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/normal_12",
+          "weight": 2353579
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_12_1",
+          "weight": 3138106
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_12_2",
+          "weight": 1917731
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_12_3",
+          "weight": 710271
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_12_4",
+          "weight": 177568
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_12_5",
+          "weight": 31568
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_12_6",
+          "weight": 4092
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_12_7",
+          "weight": 390
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_12_8",
+          "weight": 27
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_12_9",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_12_10",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/mixed_12_11",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/epic/charcoal/tainted_12",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

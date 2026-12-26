@@ -1,0 +1,2200 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:fire_resistance"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:harming"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:healing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:invisibility"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:leaping"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:long_fire_resistance"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:long_invisibility"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:long_night_vision"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:long_poison"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:long_regeneration"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:long_slow_falling"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:long_slowness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:long_strength"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:long_turtle_master"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:long_water_breathing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:night_vision"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:oozing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:poison"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:regeneration"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slow_falling"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slowness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:strength"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:strong_harming"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:strong_healing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:strong_poison"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:strong_regeneration"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:strong_slowness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:strong_strength"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:strong_swiftness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:strong_turtle_master"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:swiftness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:turtle_master"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:water_breathing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:weakness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:lingering_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:harming"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:lingering_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:infested"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:lingering_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:oozing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:lingering_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:poison"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:lingering_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slowness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:lingering_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:weaving"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:lingering_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:wind_charged"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "混合药水 | Mixed Potion",
+                  "italic": false
+                },
+                "minecraft:tooltip_display": {
+                  "hidden_components": [
+                    "minecraft:potion_contents"
+                  ]
+                },
+                "minecraft:custom_data": {
+                  "rims_mix": 1
+                },
+                "minecraft:potion_contents": {
+                  "custom_effects": []
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 440917
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 462963
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 462963
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 462963
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 462963
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 462963
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 462963
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 462963
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 462963
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 9
+            }
+          ],
+          "weight": 462963
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 10
+            }
+          ],
+          "weight": 462963
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 11
+            }
+          ],
+          "weight": 462963
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 12
+            }
+          ],
+          "weight": 462963
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 13
+            }
+          ],
+          "weight": 462963
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 14
+            }
+          ],
+          "weight": 462963
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 15
+            }
+          ],
+          "weight": 462963
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 16
+            }
+          ],
+          "weight": 462963
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 17
+            }
+          ],
+          "weight": 462963
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 18
+            }
+          ],
+          "weight": 462963
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 19
+            }
+          ],
+          "weight": 462963
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 20
+            }
+          ],
+          "weight": 462963
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 21
+            }
+          ],
+          "weight": 462963
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 22
+            }
+          ],
+          "weight": 462963
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 23
+            }
+          ],
+          "weight": 462963
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 24
+            }
+          ],
+          "weight": 462963
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 25
+            }
+          ],
+          "weight": 462963
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 26
+            }
+          ],
+          "weight": 462963
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 27
+            }
+          ],
+          "weight": 462963
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 28
+            }
+          ],
+          "weight": 462963
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 29
+            }
+          ],
+          "weight": 462963
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 30
+            }
+          ],
+          "weight": 462963
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 31
+            }
+          ],
+          "weight": 462963
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Potion | 药水",
+                    "color": "#D8A2FF",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 32
+            }
+          ],
+          "weight": 462963
+        }
+      ]
+    }
+  ]
+}

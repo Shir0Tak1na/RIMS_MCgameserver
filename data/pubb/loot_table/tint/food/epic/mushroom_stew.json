@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:group",
+          "weight": 1,
+          "children": [
+            {
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/rolls/5a178a684517aa7b"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:group",
+          "weight": 1,
+          "children": [
+            {
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/rolls/5a178a684517aa7b"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/rolls/5a178a684517aa7b"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

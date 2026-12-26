@@ -104,3 +104,4 @@ advancement revoke @a only pubb:player/use_shrink_mushroom
 advancement revoke @a only pubb:player/mushroom_hurt_player
 advancement revoke @a only pubb:player/mushroom_attack
 function pubb:ext/load
+function pubb:loot/runtime/load

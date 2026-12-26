@@ -12,6 +12,6 @@ scoreboard players set #wipe_active duel_tmp 0
 scoreboard players operation #cb duel_tmp = #wipe_cb duel_tmp
 scoreboard players set #wipe_cb duel_tmp 0
 # 回调 1：rims:plan 备场清场完成 → 选图、建图并回调 rims:plan/ready
-execute if score #cb duel_tmp matches 1 if score plan_game rims_plan matches 6 if score plan_phase rims_plan matches 1..5 run function duel:plan/build_after_wipe
+execute if score #cb duel_tmp matches 1 if score plan_game rims_plan matches 7 if score plan_phase rims_plan matches 1..5 run function duel:plan/build_after_wipe
 # 回调 2：终局/中止清理完成 → 仅在空闲态释放区块
 execute if score #cb duel_tmp matches 2 if score #state duel_state matches 0 in duel:arena run function duel:arena/release_chunks

@@ -5,84 +5,11 @@
       "rolls": 1,
       "entries": [
         {
-          "modifier": [
-            {
-              "count": {
-                "max": 4,
-                "min": 4,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Ammo | 弹药",
-                    "color": "#E3C56B",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:wind_charge",
           "type": "minecraft:item",
-          "weight": 9302326
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 8,
-                "min": 8,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Ammo | 弹药",
-                    "color": "#E3C56B",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
           "name": "minecraft:arrow",
-          "type": "minecraft:item",
-          "weight": 9302326
-        },
-        {
           "modifier": [
             {
-              "count": {
-                "max": 8,
-                "min": 8,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
+              "type": "minecraft:set_components",
               "components": {
                 "minecraft:lore": [
                   {
@@ -97,30 +24,476 @@
                     "bold": false,
                     "italic": false
                   }
-                ],
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spectral_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spectral_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spectral_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spectral_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spectral_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spectral_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spectral_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spectral_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
                 "minecraft:potion_contents": {
                   "potion": "minecraft:harming"
-                }
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:tipped_arrow",
-          "type": "minecraft:item",
-          "weight": 6976744
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 8,
-                "min": 8,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "components": {
+                },
                 "minecraft:lore": [
                   {
                     "text": "LEGENDARY | 传说",
@@ -134,30 +507,257 @@
                     "bold": false,
                     "italic": false
                   }
-                ],
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:harming"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:harming"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:harming"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:harming"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:harming"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:harming"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:harming"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
                 "minecraft:potion_contents": {
                   "potion": "minecraft:slow_falling"
-                }
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:tipped_arrow",
-          "type": "minecraft:item",
-          "weight": 6976744
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 8,
-                "min": 8,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "components": {
+                },
                 "minecraft:lore": [
                   {
                     "text": "LEGENDARY | 传说",
@@ -171,30 +771,257 @@
                     "bold": false,
                     "italic": false
                   }
-                ],
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slow_falling"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slow_falling"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slow_falling"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slow_falling"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slow_falling"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slow_falling"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slow_falling"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
                 "minecraft:potion_contents": {
                   "potion": "minecraft:slowness"
-                }
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:tipped_arrow",
-          "type": "minecraft:item",
-          "weight": 6976744
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 8,
-                "min": 8,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "components": {
+                },
                 "minecraft:lore": [
                   {
                     "text": "LEGENDARY | 传说",
@@ -208,30 +1035,290 @@
                     "bold": false,
                     "italic": false
                   }
-                ],
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slowness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slowness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slowness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slowness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slowness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slowness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slowness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
                 "minecraft:potion_contents": {
                   "potion": "minecraft:swiftness"
-                }
-              },
-              "type": "minecraft:set_components"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
             }
           ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
           "name": "minecraft:tipped_arrow",
-          "type": "minecraft:item",
-          "weight": 6976744
-        },
-        {
           "modifier": [
             {
-              "count": {
-                "max": 8,
-                "min": 8,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
+              "type": "minecraft:set_components",
               "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:swiftness"
+                },
                 "minecraft:lore": [
                   {
                     "text": "LEGENDARY | 传说",
@@ -246,26 +1333,25 @@
                     "italic": false
                   }
                 ]
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:firework_rocket",
-          "type": "minecraft:item",
-          "weight": 6976744
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 8,
-                "min": 8,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
+              }
             },
             {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
               "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:swiftness"
+                },
                 "minecraft:lore": [
                   {
                     "text": "LEGENDARY | 传说",
@@ -280,26 +1366,25 @@
                     "italic": false
                   }
                 ]
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:spectral_arrow",
-          "type": "minecraft:item",
-          "weight": 6976744
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 8,
-                "min": 8,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
+              }
             },
             {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
               "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:swiftness"
+                },
                 "minecraft:lore": [
                   {
                     "text": "LEGENDARY | 传说",
@@ -313,30 +1398,158 @@
                     "bold": false,
                     "italic": false
                   }
-                ],
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:swiftness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:swiftness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:swiftness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:swiftness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
                 "minecraft:potion_contents": {
                   "potion": "minecraft:invisibility"
-                }
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:tipped_arrow",
-          "type": "minecraft:item",
-          "weight": 4651163
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 8,
-                "min": 8,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "components": {
+                },
                 "minecraft:lore": [
                   {
                     "text": "LEGENDARY | 传说",
@@ -350,30 +1563,257 @@
                     "bold": false,
                     "italic": false
                   }
-                ],
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:invisibility"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:invisibility"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:invisibility"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:invisibility"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:invisibility"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:invisibility"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:invisibility"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
                 "minecraft:potion_contents": {
                   "potion": "minecraft:strength"
-                }
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:tipped_arrow",
-          "type": "minecraft:item",
-          "weight": 4651163
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 8,
-                "min": 8,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "components": {
+                },
                 "minecraft:lore": [
                   {
                     "text": "LEGENDARY | 传说",
@@ -387,30 +1827,257 @@
                     "bold": false,
                     "italic": false
                   }
-                ],
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:strength"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:strength"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:strength"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:strength"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:strength"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:strength"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:strength"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
                 "minecraft:potion_contents": {
                   "potion": "minecraft:turtle_master"
-                }
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:tipped_arrow",
-          "type": "minecraft:item",
-          "weight": 4651163
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 8,
-                "min": 8,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "components": {
+                },
                 "minecraft:lore": [
                   {
                     "text": "LEGENDARY | 传说",
@@ -424,30 +2091,257 @@
                     "bold": false,
                     "italic": false
                   }
-                ],
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:turtle_master"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:turtle_master"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:turtle_master"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:turtle_master"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:turtle_master"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:turtle_master"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:turtle_master"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
                 "minecraft:potion_contents": {
                   "potion": "minecraft:water_breathing"
-                }
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:tipped_arrow",
-          "type": "minecraft:item",
-          "weight": 4651163
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 8,
-                "min": 8,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "components": {
+                },
                 "minecraft:lore": [
                   {
                     "text": "LEGENDARY | 传说",
@@ -461,30 +2355,257 @@
                     "bold": false,
                     "italic": false
                   }
-                ],
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:water_breathing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:water_breathing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:water_breathing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:water_breathing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:water_breathing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:water_breathing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:water_breathing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
                 "minecraft:potion_contents": {
                   "potion": "minecraft:weaving"
-                }
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:tipped_arrow",
-          "type": "minecraft:item",
-          "weight": 4651163
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 8,
-                "min": 8,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "components": {
+                },
                 "minecraft:lore": [
                   {
                     "text": "LEGENDARY | 传说",
@@ -498,30 +2619,290 @@
                     "bold": false,
                     "italic": false
                   }
-                ],
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:weaving"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:weaving"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:weaving"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:weaving"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:weaving"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:weaving"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:weaving"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
                 "minecraft:potion_contents": {
                   "potion": "minecraft:wind_charged"
-                }
-              },
-              "type": "minecraft:set_components"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
             }
           ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
           "name": "minecraft:tipped_arrow",
-          "type": "minecraft:item",
-          "weight": 4651163
-        },
-        {
           "modifier": [
             {
-              "count": {
-                "max": 8,
-                "min": 8,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
+              "type": "minecraft:set_components",
               "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:wind_charged"
+                },
                 "minecraft:lore": [
                   {
                     "text": "LEGENDARY | 传说",
@@ -536,26 +2917,25 @@
                     "italic": false
                   }
                 ]
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:snowball",
-          "type": "minecraft:item",
-          "weight": 4651163
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 4,
-                "min": 4,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
+              }
             },
             {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
               "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:wind_charged"
+                },
                 "minecraft:lore": [
                   {
                     "text": "LEGENDARY | 传说",
@@ -570,26 +2950,25 @@
                     "italic": false
                   }
                 ]
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:egg",
-          "type": "minecraft:item",
-          "weight": 2325581
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 8,
-                "min": 8,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
+              }
             },
             {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
               "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:wind_charged"
+                },
                 "minecraft:lore": [
                   {
                     "text": "LEGENDARY | 传说",
@@ -603,29 +2982,1034 @@
                     "bold": false,
                     "italic": false
                   }
-                ],
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:wind_charged"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:wind_charged"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:wind_charged"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:wind_charged"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
                 "minecraft:potion_contents": {
                   "potion": "minecraft:infested"
-                }
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:tipped_arrow",
-          "type": "minecraft:item",
-          "weight": 2325581
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 8,
-                "min": 8,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
             },
             {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:infested"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:infested"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:infested"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:infested"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:infested"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:infested"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:infested"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:oozing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:oozing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:oozing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:oozing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:oozing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:oozing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:oozing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:oozing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 252976
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:firework_rocket",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:fireworks": {
+                  "flight_duration": 1,
+                  "explosions": [
+                    {
+                      "shape": "small_ball",
+                      "colors": [
+                        16777215
+                      ],
+                      "fade_colors": [],
+                      "has_trail": false,
+                      "has_twinkle": false
+                    }
+                  ]
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 3541667
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:firework_rocket",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:fireworks": {
+                  "flight_duration": 1,
+                  "explosions": [
+                    {
+                      "shape": "small_ball",
+                      "colors": [
+                        16777215
+                      ],
+                      "fade_colors": [],
+                      "has_trail": false,
+                      "has_twinkle": false
+                    }
+                  ]
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 3541667
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:firework_rocket",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:fireworks": {
+                  "flight_duration": 1,
+                  "explosions": [
+                    {
+                      "shape": "small_ball",
+                      "colors": [
+                        16777215
+                      ],
+                      "fade_colors": [],
+                      "has_trail": false,
+                      "has_twinkle": false
+                    }
+                  ]
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 3541667
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:firework_rocket",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:fireworks": {
+                  "flight_duration": 1,
+                  "explosions": [
+                    {
+                      "shape": "small_ball",
+                      "colors": [
+                        16777215
+                      ],
+                      "fade_colors": [],
+                      "has_trail": false,
+                      "has_twinkle": false
+                    }
+                  ]
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 3541667
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:firework_rocket",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:fireworks": {
+                  "flight_duration": 1,
+                  "explosions": [
+                    {
+                      "shape": "small_ball",
+                      "colors": [
+                        16777215
+                      ],
+                      "fade_colors": [],
+                      "has_trail": false,
+                      "has_twinkle": false
+                    }
+                  ]
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 3541667
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:firework_rocket",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:fireworks": {
+                  "flight_duration": 1,
+                  "explosions": [
+                    {
+                      "shape": "small_ball",
+                      "colors": [
+                        16777215
+                      ],
+                      "fade_colors": [],
+                      "has_trail": false,
+                      "has_twinkle": false
+                    }
+                  ]
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 3541667
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:firework_rocket",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:fireworks": {
+                  "flight_duration": 1,
+                  "explosions": [
+                    {
+                      "shape": "small_ball",
+                      "colors": [
+                        16777215
+                      ],
+                      "fade_colors": [],
+                      "has_trail": false,
+                      "has_twinkle": false
+                    }
+                  ]
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 3541667
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:firework_rocket",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:fireworks": {
+                  "flight_duration": 1,
+                  "explosions": [
+                    {
+                      "shape": "small_ball",
+                      "colors": [
+                        16777215
+                      ],
+                      "fade_colors": [],
+                      "has_trail": false,
+                      "has_twinkle": false
+                    }
+                  ]
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 3541667
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:wind_charge",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
               "components": {
                 "minecraft:lore": [
                   {
@@ -640,17 +4024,109 @@
                     "bold": false,
                     "italic": false
                   }
-                ],
-                "minecraft:potion_contents": {
-                  "potion": "minecraft:oozing"
-                }
-              },
-              "type": "minecraft:set_components"
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
             }
           ],
-          "name": "minecraft:tipped_arrow",
+          "weight": 7083333
+        },
+        {
           "type": "minecraft:item",
-          "weight": 2325581
+          "name": "minecraft:wind_charge",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 7083333
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:wind_charge",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 7083333
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:wind_charge",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "LEGENDARY | 传说",
+                    "color": "#FFAA00",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 7083333
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 15000000
         }
       ]
     }

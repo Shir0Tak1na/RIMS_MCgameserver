@@ -5,50 +5,11 @@
       "rolls": 1,
       "entries": [
         {
-          "modifier": [
-            {
-              "count": {
-                "max": 4,
-                "min": 4,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Ammo | 弹药",
-                    "color": "#E3C56B",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
+          "type": "minecraft:item",
           "name": "minecraft:arrow",
-          "type": "minecraft:item",
-          "weight": 30026909
-        },
-        {
           "modifier": [
             {
-              "count": {
-                "max": 8,
-                "min": 8,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
+              "type": "minecraft:set_components",
               "components": {
                 "minecraft:lore": [
                   {
@@ -64,25 +25,21 @@
                     "italic": false
                   }
                 ]
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:snowball",
-          "type": "minecraft:item",
-          "weight": 22654579
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 4,
-                "min": 4,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
+              }
             },
             {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 321970
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
               "components": {
                 "minecraft:lore": [
                   {
@@ -97,30 +54,1079 @@
                     "bold": false,
                     "italic": false
                   }
-                ],
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 321970
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 321970
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 321970
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 80492
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 80492
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 80492
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 80492
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 80492
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 80492
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 80492
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 80492
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 9
+            }
+          ],
+          "weight": 80492
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 10
+            }
+          ],
+          "weight": 80492
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 11
+            }
+          ],
+          "weight": 80492
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 12
+            }
+          ],
+          "weight": 80492
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 13
+            }
+          ],
+          "weight": 80492
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 14
+            }
+          ],
+          "weight": 80492
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 15
+            }
+          ],
+          "weight": 80492
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 16
+            }
+          ],
+          "weight": 80492
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spectral_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spectral_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spectral_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spectral_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spectral_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spectral_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spectral_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spectral_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
                 "minecraft:potion_contents": {
                   "potion": "minecraft:weakness"
-                }
-              },
-              "type": "minecraft:set_components"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
             }
           ],
+          "weight": 321970
+        },
+        {
+          "type": "minecraft:item",
           "name": "minecraft:tipped_arrow",
-          "type": "minecraft:item",
-          "weight": 15179258
-        },
-        {
           "modifier": [
             {
-              "count": {
-                "max": 8,
-                "min": 4,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
+              "type": "minecraft:set_components",
               "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:weakness"
+                },
                 "minecraft:lore": [
                   {
                     "text": "RARE | 稀有",
@@ -135,26 +1141,25 @@
                     "italic": false
                   }
                 ]
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:egg",
-          "type": "minecraft:item",
-          "weight": 15013455
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 8,
-                "min": 8,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
+              }
             },
             {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 321970
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
               "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:weakness"
+                },
                 "minecraft:lore": [
                   {
                     "text": "RARE | 稀有",
@@ -169,26 +1174,25 @@
                     "italic": false
                   }
                 ]
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:firework_rocket",
-          "type": "minecraft:item",
-          "weight": 7653055
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 4,
-                "min": 2,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
+              }
             },
             {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 321970
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
               "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:weakness"
+                },
                 "minecraft:lore": [
                   {
                     "text": "RARE | 稀有",
@@ -203,165 +1207,25 @@
                     "italic": false
                   }
                 ]
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:wind_charge",
-          "type": "minecraft:item",
-          "weight": 7506727
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 8,
-                "min": 8,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
+              }
             },
             {
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Ammo | 弹药",
-                    "color": "#E3C56B",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              },
-              "type": "minecraft:set_components"
+              "type": "minecraft:set_count",
+              "count": 4
             }
           ],
-          "name": "minecraft:arrow",
-          "type": "minecraft:item",
-          "weight": 268794
+          "weight": 321970
         },
         {
-          "modifier": [
-            {
-              "count": {
-                "max": 8,
-                "min": 8,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Ammo | 弹药",
-                    "color": "#E3C56B",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:spectral_arrow",
           "type": "minecraft:item",
-          "weight": 201595
-        },
-        {
+          "name": "minecraft:tipped_arrow",
           "modifier": [
             {
-              "count": {
-                "max": 3,
-                "min": 2,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
+              "type": "minecraft:set_components",
               "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Ammo | 弹药",
-                    "color": "#E3C56B",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:wind_charge",
-          "type": "minecraft:item",
-          "weight": 165803
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 4,
-                "min": 4,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Ammo | 弹药",
-                    "color": "#E3C56B",
-                    "bold": false,
-                    "italic": false
-                  }
-                ],
                 "minecraft:potion_contents": {
                   "potion": "minecraft:leaping"
-                }
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:tipped_arrow",
-          "type": "minecraft:item",
-          "weight": 165803
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 4,
-                "min": 4,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "components": {
+                },
                 "minecraft:lore": [
                   {
                     "text": "RARE | 稀有",
@@ -375,30 +1239,125 @@
                     "bold": false,
                     "italic": false
                   }
-                ],
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 321970
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:leaping"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 321970
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:leaping"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 321970
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:leaping"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 321970
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
                 "minecraft:potion_contents": {
                   "potion": "minecraft:night_vision"
-                }
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:tipped_arrow",
-          "type": "minecraft:item",
-          "weight": 165803
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 4,
-                "min": 4,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "components": {
+                },
                 "minecraft:lore": [
                   {
                     "text": "RARE | 稀有",
@@ -412,30 +1371,125 @@
                     "bold": false,
                     "italic": false
                   }
-                ],
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 321970
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:night_vision"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 321970
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:night_vision"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 321970
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:night_vision"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 321970
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
                 "minecraft:potion_contents": {
                   "potion": "minecraft:poison"
-                }
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:tipped_arrow",
-          "type": "minecraft:item",
-          "weight": 165803
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 4,
-                "min": 4,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "components": {
+                },
                 "minecraft:lore": [
                   {
                     "text": "RARE | 稀有",
@@ -449,30 +1503,125 @@
                     "bold": false,
                     "italic": false
                   }
-                ],
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 321970
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:poison"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 321970
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:poison"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 321970
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:poison"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 321970
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
                 "minecraft:potion_contents": {
                   "potion": "minecraft:regeneration"
-                }
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:tipped_arrow",
-          "type": "minecraft:item",
-          "weight": 165803
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 4,
-                "min": 4,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "components": {
+                },
                 "minecraft:lore": [
                   {
                     "text": "RARE | 稀有",
@@ -486,30 +1635,158 @@
                     "bold": false,
                     "italic": false
                   }
-                ],
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 321970
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:regeneration"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 321970
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:regeneration"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 321970
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:regeneration"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 321970
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
                 "minecraft:potion_contents": {
                   "potion": "minecraft:slowness"
-                }
-              },
-              "type": "minecraft:set_components"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
             }
           ],
+          "weight": 321970
+        },
+        {
+          "type": "minecraft:item",
           "name": "minecraft:tipped_arrow",
-          "type": "minecraft:item",
-          "weight": 165803
-        },
-        {
           "modifier": [
             {
-              "count": {
-                "max": 4,
-                "min": 4,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
+              "type": "minecraft:set_components",
               "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slowness"
+                },
                 "minecraft:lore": [
                   {
                     "text": "RARE | 稀有",
@@ -524,26 +1801,25 @@
                     "italic": false
                   }
                 ]
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:egg",
-          "type": "minecraft:item",
-          "weight": 122466
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 4,
-                "min": 4,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
+              }
             },
             {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 321970
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
               "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slowness"
+                },
                 "minecraft:lore": [
                   {
                     "text": "RARE | 稀有",
@@ -558,26 +1834,25 @@
                     "italic": false
                   }
                 ]
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:wind_charge",
-          "type": "minecraft:item",
-          "weight": 47723
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 8,
-                "min": 8,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
+              }
             },
             {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 321970
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
               "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slowness"
+                },
                 "minecraft:lore": [
                   {
                     "text": "RARE | 稀有",
@@ -591,30 +1866,26 @@
                     "bold": false,
                     "italic": false
                   }
-                ],
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 321970
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
                 "minecraft:potion_contents": {
                   "potion": "minecraft:harming"
-                }
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:tipped_arrow",
-          "type": "minecraft:item",
-          "weight": 35792
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 8,
-                "min": 8,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "components": {
+                },
                 "minecraft:lore": [
                   {
                     "text": "RARE | 稀有",
@@ -628,30 +1899,257 @@
                     "bold": false,
                     "italic": false
                   }
-                ],
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:harming"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:harming"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:harming"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:harming"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:harming"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:harming"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:harming"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
                 "minecraft:potion_contents": {
                   "potion": "minecraft:slow_falling"
-                }
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:tipped_arrow",
-          "type": "minecraft:item",
-          "weight": 35792
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 8,
-                "min": 8,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "components": {
+                },
                 "minecraft:lore": [
                   {
                     "text": "RARE | 稀有",
@@ -665,30 +2163,257 @@
                     "bold": false,
                     "italic": false
                   }
-                ],
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slow_falling"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slow_falling"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slow_falling"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slow_falling"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slow_falling"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slow_falling"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slow_falling"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
                 "minecraft:potion_contents": {
                   "potion": "minecraft:slowness"
-                }
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:tipped_arrow",
-          "type": "minecraft:item",
-          "weight": 35792
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 8,
-                "min": 8,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "components": {
+                },
                 "minecraft:lore": [
                   {
                     "text": "RARE | 稀有",
@@ -702,30 +2427,257 @@
                     "bold": false,
                     "italic": false
                   }
-                ],
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slowness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slowness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slowness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slowness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slowness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slowness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slowness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
                 "minecraft:potion_contents": {
                   "potion": "minecraft:swiftness"
-                }
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:tipped_arrow",
-          "type": "minecraft:item",
-          "weight": 35792
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 8,
-                "min": 8,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "components": {
+                },
                 "minecraft:lore": [
                   {
                     "text": "RARE | 稀有",
@@ -739,30 +2691,257 @@
                     "bold": false,
                     "italic": false
                   }
-                ],
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:swiftness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:swiftness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:swiftness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:swiftness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:swiftness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:swiftness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:swiftness"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
                 "minecraft:potion_contents": {
                   "potion": "minecraft:invisibility"
-                }
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:tipped_arrow",
-          "type": "minecraft:item",
-          "weight": 23862
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 8,
-                "min": 8,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "components": {
+                },
                 "minecraft:lore": [
                   {
                     "text": "RARE | 稀有",
@@ -776,30 +2955,257 @@
                     "bold": false,
                     "italic": false
                   }
-                ],
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:invisibility"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:invisibility"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:invisibility"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:invisibility"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:invisibility"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:invisibility"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:invisibility"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
                 "minecraft:potion_contents": {
                   "potion": "minecraft:strength"
-                }
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:tipped_arrow",
-          "type": "minecraft:item",
-          "weight": 23862
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 8,
-                "min": 8,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "components": {
+                },
                 "minecraft:lore": [
                   {
                     "text": "RARE | 稀有",
@@ -813,30 +3219,257 @@
                     "bold": false,
                     "italic": false
                   }
-                ],
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:strength"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:strength"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:strength"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:strength"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:strength"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:strength"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:strength"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
                 "minecraft:potion_contents": {
                   "potion": "minecraft:turtle_master"
-                }
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:tipped_arrow",
-          "type": "minecraft:item",
-          "weight": 23862
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 8,
-                "min": 8,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "components": {
+                },
                 "minecraft:lore": [
                   {
                     "text": "RARE | 稀有",
@@ -850,30 +3483,257 @@
                     "bold": false,
                     "italic": false
                   }
-                ],
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:turtle_master"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:turtle_master"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:turtle_master"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:turtle_master"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:turtle_master"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:turtle_master"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:turtle_master"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
                 "minecraft:potion_contents": {
                   "potion": "minecraft:water_breathing"
-                }
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:tipped_arrow",
-          "type": "minecraft:item",
-          "weight": 23862
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 8,
-                "min": 8,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "components": {
+                },
                 "minecraft:lore": [
                   {
                     "text": "RARE | 稀有",
@@ -887,30 +3747,257 @@
                     "bold": false,
                     "italic": false
                   }
-                ],
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:water_breathing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:water_breathing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:water_breathing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:water_breathing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:water_breathing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:water_breathing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:water_breathing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
                 "minecraft:potion_contents": {
                   "potion": "minecraft:weaving"
-                }
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:tipped_arrow",
-          "type": "minecraft:item",
-          "weight": 23862
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 8,
-                "min": 8,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "components": {
+                },
                 "minecraft:lore": [
                   {
                     "text": "RARE | 稀有",
@@ -924,29 +4011,1397 @@
                     "bold": false,
                     "italic": false
                   }
-                ],
-                "minecraft:potion_contents": {
-                  "potion": "minecraft:wind_charged"
-                }
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:tipped_arrow",
-          "type": "minecraft:item",
-          "weight": 23862
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 16,
-                "min": 8,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
+                ]
+              }
             },
             {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:weaving"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:weaving"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:weaving"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:weaving"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:weaving"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:weaving"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:weaving"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:wind_charged"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:wind_charged"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:wind_charged"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:wind_charged"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:wind_charged"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:wind_charged"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:wind_charged"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:wind_charged"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:infested"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:infested"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:infested"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:infested"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:infested"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:infested"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:infested"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:infested"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:oozing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:oozing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:oozing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:oozing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:oozing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:oozing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:oozing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:oozing"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 160985
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:firework_rocket",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:fireworks": {
+                  "flight_duration": 1,
+                  "explosions": [
+                    {
+                      "shape": "small_ball",
+                      "colors": [
+                        16777215
+                      ],
+                      "fade_colors": [],
+                      "has_trail": false,
+                      "has_twinkle": false
+                    }
+                  ]
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 3541667
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:firework_rocket",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:fireworks": {
+                  "flight_duration": 1,
+                  "explosions": [
+                    {
+                      "shape": "small_ball",
+                      "colors": [
+                        16777215
+                      ],
+                      "fade_colors": [],
+                      "has_trail": false,
+                      "has_twinkle": false
+                    }
+                  ]
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 3541667
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:firework_rocket",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:fireworks": {
+                  "flight_duration": 1,
+                  "explosions": [
+                    {
+                      "shape": "small_ball",
+                      "colors": [
+                        16777215
+                      ],
+                      "fade_colors": [],
+                      "has_trail": false,
+                      "has_twinkle": false
+                    }
+                  ]
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
+            }
+          ],
+          "weight": 3541667
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:firework_rocket",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:fireworks": {
+                  "flight_duration": 1,
+                  "explosions": [
+                    {
+                      "shape": "small_ball",
+                      "colors": [
+                        16777215
+                      ],
+                      "fade_colors": [],
+                      "has_trail": false,
+                      "has_twinkle": false
+                    }
+                  ]
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 3541667
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:firework_rocket",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:fireworks": {
+                  "flight_duration": 1,
+                  "explosions": [
+                    {
+                      "shape": "small_ball",
+                      "colors": [
+                        16777215
+                      ],
+                      "fade_colors": [],
+                      "has_trail": false,
+                      "has_twinkle": false
+                    }
+                  ]
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 5
+            }
+          ],
+          "weight": 3541667
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:firework_rocket",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:fireworks": {
+                  "flight_duration": 1,
+                  "explosions": [
+                    {
+                      "shape": "small_ball",
+                      "colors": [
+                        16777215
+                      ],
+                      "fade_colors": [],
+                      "has_trail": false,
+                      "has_twinkle": false
+                    }
+                  ]
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 6
+            }
+          ],
+          "weight": 3541667
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:firework_rocket",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:fireworks": {
+                  "flight_duration": 1,
+                  "explosions": [
+                    {
+                      "shape": "small_ball",
+                      "colors": [
+                        16777215
+                      ],
+                      "fade_colors": [],
+                      "has_trail": false,
+                      "has_twinkle": false
+                    }
+                  ]
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 3541667
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:firework_rocket",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:fireworks": {
+                  "flight_duration": 1,
+                  "explosions": [
+                    {
+                      "shape": "small_ball",
+                      "colors": [
+                        16777215
+                      ],
+                      "fade_colors": [],
+                      "has_trail": false,
+                      "has_twinkle": false
+                    }
+                  ]
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 3541667
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:wind_charge",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
               "components": {
                 "minecraft:lore": [
                   {
@@ -962,25 +5417,21 @@
                     "italic": false
                   }
                 ]
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:arrow",
-          "type": "minecraft:item",
-          "weight": 20420
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 8,
-                "min": 8,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
+              }
             },
             {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "weight": 7083333
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:wind_charge",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
               "components": {
                 "minecraft:lore": [
                   {
@@ -995,29 +5446,22 @@
                     "bold": false,
                     "italic": false
                   }
-                ],
-                "minecraft:potion_contents": {
-                  "potion": "minecraft:infested"
-                }
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:tipped_arrow",
-          "type": "minecraft:item",
-          "weight": 11931
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 8,
-                "min": 8,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
+                ]
+              }
             },
             {
+              "type": "minecraft:set_count",
+              "count": 2
+            }
+          ],
+          "weight": 7083333
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:wind_charge",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
               "components": {
                 "minecraft:lore": [
                   {
@@ -1032,17 +5476,49 @@
                     "bold": false,
                     "italic": false
                   }
-                ],
-                "minecraft:potion_contents": {
-                  "potion": "minecraft:oozing"
-                }
-              },
-              "type": "minecraft:set_components"
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 3
             }
           ],
-          "name": "minecraft:tipped_arrow",
+          "weight": 7083333
+        },
+        {
           "type": "minecraft:item",
-          "weight": 11931
+          "name": "minecraft:wind_charge",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Ammo | 弹药",
+                    "color": "#E3C56B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 4
+            }
+          ],
+          "weight": 7083333
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 15000000
         }
       ]
     }

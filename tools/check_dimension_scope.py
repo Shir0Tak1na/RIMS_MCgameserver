@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent)
 DATA = ROOT / "data"
 POSITIONAL = ("distance=", "x=", "y=", "z=", "dx=", "dy=", "dz=")
-DIMENSIONS = r"(?:pubb:arena|bridge:arena|colorparty:arena|swon:arena|minecraft:(?:overworld|the_nether|the_end))"
+DIMENSIONS = r"(?:pubb:arena|bridge:arena|colorparty:arena|swon:arena|pit:arena|minecraft:(?:overworld|the_nether|the_end))"
 KILL_SELECTOR = re.compile(r"\bkill\s+@e\[([^\[\]]+)\]")
 OWN_TAG = re.compile(r"(?:^|,)tag=(?!\!)[a-zA-Z_][a-zA-Z0-9_]*")
 KNOWN_SELECTOR_CONTEXTS = ("@a[", "@e[")
@@ -105,7 +105,22 @@ for rel in ["colorparty/function/round/tick.mcfunction", "colorparty/function/ro
         if "playsound " in l and " 0 201 0 " in l or ("playsound " in l and "~ ~ ~" in l):
             require("master @a[distance=0..]" in l, f"{rel}:{n}: 固定场地音效不应把其他维度玩家当听众")
 
-# 6) 通用静态护栏：execute in 场内的 kill @e 不得裸选普通实体。
+# 6) Pit：天坑的场地清理只能在 pit:arena；击杀奖励进度必须每次回收并校验仍在场内。
+for rel, expected in [
+    ("pit/function/session/begin.mcfunction", 2),
+    ("pit/function/session/stop.mcfunction", 1),
+    ("pit/function/session/tick.mcfunction", 2),
+]:
+    hits = [(n, l) for n, l in lines(rel) if "kill @e[" in l]
+    require(len(hits) == expected, f"{rel}: 预期 {expected} 条实体清理，实际 {len(hits)} 条")
+    for n, l in hits:
+        require("distance=0.." in l, f"{rel}:{n}: 天坑实体清理缺少 distance=0..，会波及其他维度")
+rel = "pit/function/reward/kill.mcfunction"
+body = lines(rel)
+require(bool(body) and body[0][1] == "advancement revoke @s only pit:on_kill", f"{rel}: 击杀奖励必须先重新解锁 pit:on_kill，否则只有首次击杀生效")
+require(any("execute in pit:arena positioned 0 -60 0 unless entity @s[type=minecraft:player,tag=pit_player,distance=0..100000000] run return 0" in l for _, l in body), f"{rel}: 击杀奖励必须确认击杀者在 pit:arena 内")
+
+# 7) 通用静态护栏：execute in 场内的 kill @e 不得裸选普通实体。
 #    专属 tag（本包生成物）允许全局兜底清残留。
 for p in sorted(DATA.rglob("*.mcfunction")):
     rel = p.relative_to(DATA).as_posix()
@@ -128,7 +143,7 @@ if errors:
     for e in errors:
         print("  ERROR " + e)
 else:
-    print("维度作用域回归检查 OK：PUBB ext/tick 单次驱动、SWON/PUBB 实体清理、Bridge 招募、圈心探针与场地音效均符合预期。")
+    print("维度作用域回归检查 OK：PUBB ext/tick 单次驱动、SWON/PUBB/Pit 实体清理、Bridge 招募、圈心探针与场地音效均符合预期。")
 if warnings:
     print(f"\n告警 {len(warnings)} 条（不阻止通过；多为待办的显式报名/全服清理架构）：")
     for w in warnings:

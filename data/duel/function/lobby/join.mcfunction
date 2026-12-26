@@ -11,4 +11,4 @@ tag @s add duel_pending
 execute store result score #pending duel_tmp run execute if entity @a[tag=duel_pending]
 tellraw @a [{"text":"[Duel] ","color":"gold","bold":true},{"selector":"@s","color":"yellow"},{"text":" 已报名（","color":"green"},{"score":{"name":"#pending","objective":"duel_tmp"},"color":"gold"},{"text":"/2）。","color":"green"}]
 # 凑齐 2 人后立即将 plan_timer 拨到 1，下一 tick 由 rims:plan/tick 立刻触发入场开打
-execute if score #pending duel_tmp matches 2 if score plan_game rims_plan matches 6 if score plan_phase rims_plan matches 3 run scoreboard players set plan_timer rims_plan 1
+execute if score #pending duel_tmp matches 2 if score plan_game rims_plan matches 7 if score plan_phase rims_plan matches 3 run scoreboard players set plan_timer rims_plan 1

@@ -6,7 +6,7 @@ execute if score #state duel_state matches 2..4 run tellraw @s {"text":"[Duel] �
 execute if score #state duel_state matches 2..4 run return 0
 execute if score plan_phase rims_plan matches 1..5 run tellraw @s [{"text":"[RIMS] 已有一场开场计划在进行（玩法 ","color":"red"},{"score":{"name":"plan_game","objective":"rims_plan"}},{"text":"）。先等它结束，或用占用中那个玩法的 stop 命令中止。","color":"red"}]
 execute if score plan_phase rims_plan matches 1..5 run return 0
-scoreboard players set req_game rims_plan 6
+scoreboard players set req_game rims_plan 7
 scoreboard players set req_force rims_plan 0
 function rims:plan/taken
 execute if score #busy rims_plan matches 1 run tellraw @s [{"text":"[RIMS] 已有对局或开场在进行（玩法 ","color":"red"},{"score":{"name":"#busy_id","objective":"rims_plan"}},{"text":"）。先结束它（用那个玩法的 stop 命令），再开这一局。","color":"red"}]

@@ -1,8 +1,12 @@
+# 注册默认侧栏（即使小游戏进行中提前 return，reload 后也能保持默认项可回退）
+data modify storage rims:ui default_sidebar set value "rims_hud"
 # 小游戏进行中不要抢侧边栏（reload 时也不要把 rims_hud 顶回去）
 execute if score state br_state matches 1.. run return 0
 execute if score state cp_state matches 1.. run return 0
 # 天弃之子用自己的 swon_hud 侧栏：对局/报名中 reload 也不能把它顶掉
 execute if score #state swon_state matches 1.. run return 0
+# FBO to_top 模式用自己的 fbo_score 侧栏：对局中 reload 也不能把它顶掉
+execute if score #state fbo_state matches 1 if score #mode fbo_tmp matches 1 run return 0
 # 侧边栏状态面板
 # 名字不带引号：带引号会把引号本身存进名字里（实测）
 scoreboard objectives remove rims_hud
@@ -34,4 +38,3 @@ team join hud_phase 阶段
 team join hud_time 剩余
 team join hud_alive 存活
 team join hud_border 边界
-

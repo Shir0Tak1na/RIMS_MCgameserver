@@ -79,7 +79,10 @@ effect clear @a minecraft:saturation
 scoreboard players set drop_grace rims_drop 0
 
 # 4) 状态归零
-execute if score was_running rims_game matches 1 run tellraw @a {"text":"[Game] 对局已中止，已回准备区。","color":"red"}
+# 报名/备场阶段的计划取消：说清楚“未发车、名单保留”；普通对局中止沿用原文案
+execute if score was_running rims_game matches 1 unless score #abort_silent rims_signup matches 1 if score plan_phase rims_plan matches 1..5 if score plan_game rims_plan matches 1 if score plan_mode rims_plan matches 1 run tellraw @a [{"text":"[RIMS] ","color":"gold","bold":true},{"text":"报名/备场已取消，未发车；候场名单保留。","color":"red"}]
+execute if score was_running rims_game matches 1 unless score #abort_silent rims_signup matches 1 unless score plan_phase rims_plan matches 1..5 run tellraw @a {"text":"[Game] 对局已中止，已回准备区。","color":"red"}
+execute if score was_running rims_game matches 1 unless score #abort_silent rims_signup matches 1 if score plan_phase rims_plan matches 1..5 if score plan_game rims_plan matches 1 if score plan_mode rims_plan matches 2 run tellraw @a {"text":"[Game] 对局已中止，已回准备区。","color":"red"}
 scoreboard players set was_running rims_game 0
 scoreboard players set #match_live rims_game 0
 scoreboard players set state rims_game 0

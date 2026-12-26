@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:white_wool",
+          "modifier": [
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 64,
+                "max": 64
+              }
+            },
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:can_place_on": {},
+                "minecraft:custom_data": {
+                  "fbo_kit": "wool"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

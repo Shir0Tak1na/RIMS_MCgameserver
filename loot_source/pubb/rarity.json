@@ -23,5 +23,10 @@
     "english": "LEGACY",
     "chinese": "遗物",
     "color": "#00E5C7"
+  },
+  "iridescent": {
+    "english": "IRIDESCENT",
+    "chinese": "异色",
+    "color": "#ED4B86"
   }
 }

@@ -2,7 +2,7 @@
 # R.I.M.S. 框架层 —— /reload 入口
 #   rims:load   公共环境初始化 + 分发到各玩法命名空间
 #   rims:tick   每 tick 分发
-# 玩法本体：pubb:（大逃杀） / bridge:（战桥） / colorparty:（色盲派对）
+# 玩法本体：pubb:（大逃杀） / bridge:（战桥） / colorparty:（色盲派对） / swon:（天弃之子） / fbo:（Force Back Others） / pit:（天坑） / duel:（单挑）
 # 通用层：trace:（伤害追溯，跨玩法复用）
 # 通用工具：rims:util/*
 # ============================================================
@@ -23,8 +23,14 @@ tellraw @a {"text": "域栊™集成处理程式 已就绪.", "color": "#95ffe9"
 tellraw @a {"text": "R.I.M.S. 準備完了.", "color": "#95ffe9", "bold": true}
 tellraw @a {"text": "当前版本Latest,2026/12/23,ver0.9.1","color": "#1fffa5"}
 
-# 通用开场计划管理器：计分板 + 钩子表（四个玩法的开场都接入这里）
+# 通用开场计划管理器：计分板 + 钩子表（七个玩法的开场都接入这里）
 function rims:plan/load
+
+# 通用报名/候场服务（FBO 保留自己的报名实现，其余玩法复用这里）
+function rims:signup/load
+
+# 通用 UI 侧栏所有权服务
+function rims:ui/load
 
 # 音乐播放：计分板 + 先停一遍上一轮残留
 function rims:music/load
@@ -40,6 +46,9 @@ function trace:cfg
 function swon:load
 function swon:dim/init
 
+# Force Back Others：初始化计分板与默认配置
+function fbo:load
+
 # Duel 单挑：初始化计分板、配置与 duel:arena 边界
 function duel:load
 function duel:dim/init
@@ -50,6 +59,9 @@ function bridge:trace_adapt/load
 
 # 分发：大逃杀（PUBB）
 function pubb:load
+
+# FBO /reload 状态恢复与孤立备场/报名清理（需在 pubb:hud/setup 注册 default_sidebar 之后执行）
+function fbo:on_reload
 
 # Duel /reload 恢复与孤立报名清理
 function duel:on_reload

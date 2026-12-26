@@ -6,5 +6,7 @@ execute unless score plan_phase rims_plan matches 1..5 run scoreboard players se
 execute unless score plan_phase rims_plan matches 1..5 run title @a title {"text":"3","color":"aqua","bold":true}
 scoreboard players set round cp_round 0
 function colorparty:ui/setup
-tellraw @a {"text":"[色盲派对] 场地已就绪，大厅等待开始，倒计时结束后入场。","color":"aqua"}
+execute if score plan_mode rims_plan matches 1 run function colorparty:signup/limits
+execute if score plan_mode rims_plan matches 1 run function rims:signup/announce
+execute unless score plan_mode rims_plan matches 1 run tellraw @a {"text":"[色盲派对] 场地已就绪，大厅等待开始，倒计时结束后入场。","color":"aqua"}
 function rims:music/lobby

@@ -2,61 +2,242 @@
   "type": "minecraft:generic",
   "pools": [
     {
-      "rolls": 30,
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:offer/legendary/weapon",
-          "weight": 741291
+          "value": "pubb:offer/legendary/metal",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/category_counts/022222222",
+          "weight": 6049659
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:offer/legendary/armor",
-          "weight": 761874
+          "value": "pubb:offer/legendary/category_counts/112222222",
+          "weight": 6599628
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:offer/legendary/tool",
-          "weight": 1196712
+          "value": "pubb:offer/legendary/category_counts/121222222",
+          "weight": 8066212
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:offer/legendary/tactic",
-          "weight": 352312
+          "value": "pubb:offer/legendary/category_counts/122122222",
+          "weight": 2268622
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:offer/legendary/material",
-          "weight": 7006749
+          "value": "pubb:offer/legendary/category_counts/122212222",
+          "weight": 1814898
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:offer/legendary/block",
-          "weight": 1473780
+          "value": "pubb:offer/legendary/category_counts/122221222",
+          "weight": 2268622
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:offer/legendary/food",
-          "weight": 2281579
+          "value": "pubb:offer/legendary/category_counts/122222122",
+          "weight": 3629796
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:offer/legendary/ammo",
-          "weight": 492366
+          "value": "pubb:offer/legendary/category_counts/122222212",
+          "weight": 7259591
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:offer/legendary/potion",
-          "weight": 2566667
+          "value": "pubb:offer/legendary/category_counts/122222221",
+          "weight": 5185422
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:offer/legendary/artifact",
-          "weight": 242615
+          "value": "pubb:offer/legendary/category_counts/202222222",
+          "weight": 1799899
         },
         {
-          "type": "minecraft:empty",
-          "weight": 12884053
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/category_counts/211222222",
+          "weight": 4399752
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/category_counts/212122222",
+          "weight": 1237430
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/category_counts/212212222",
+          "weight": 989944
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/category_counts/212221222",
+          "weight": 1237430
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/category_counts/212222122",
+          "weight": 1979888
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/category_counts/212222212",
+          "weight": 3959777
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/category_counts/212222221",
+          "weight": 2828412
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/category_counts/220222222",
+          "weight": 2688737
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/category_counts/221122222",
+          "weight": 1512415
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/category_counts/221212222",
+          "weight": 1209932
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/category_counts/221221222",
+          "weight": 1512415
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/category_counts/221222122",
+          "weight": 2419864
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/category_counts/221222212",
+          "weight": 4839727
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/category_counts/221222221",
+          "weight": 3456948
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/category_counts/222022222",
+          "weight": 212683
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/category_counts/222112222",
+          "weight": 340293
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/category_counts/222121222",
+          "weight": 425367
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/category_counts/222122122",
+          "weight": 680587
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/category_counts/222122212",
+          "weight": 1361173
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/category_counts/222122221",
+          "weight": 972267
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/category_counts/222202222",
+          "weight": 136117
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/category_counts/222211222",
+          "weight": 340293
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/category_counts/222212122",
+          "weight": 544469
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/category_counts/222212212",
+          "weight": 1088939
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/category_counts/222212221",
+          "weight": 777813
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/category_counts/222220222",
+          "weight": 212683
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/category_counts/222221122",
+          "weight": 680587
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/category_counts/222221212",
+          "weight": 1361173
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/category_counts/222221221",
+          "weight": 972267
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/category_counts/222222022",
+          "weight": 544469
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/category_counts/222222112",
+          "weight": 2177877
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/category_counts/222222121",
+          "weight": 1555627
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/category_counts/222222202",
+          "weight": 2177877
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/category_counts/222222211",
+          "weight": 3111253
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/legendary/category_counts/222222220",
+          "weight": 1111162
         }
       ]
     }

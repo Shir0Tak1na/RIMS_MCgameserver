@@ -2,7 +2,7 @@
 scoreboard players set #20 duel_tmp 20
 scoreboard players operation req_ticks rims_plan = signup_sec duel_cfg
 scoreboard players operation req_ticks rims_plan *= #20 duel_tmp
-scoreboard players set req_game rims_plan 6
+scoreboard players set req_game rims_plan 7
 scoreboard players set req_mode rims_plan 1
 scoreboard players set req_parallel rims_plan 1
 scoreboard players set req_hold_max rims_plan 0
