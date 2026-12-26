@@ -1,6 +1,9 @@
-# 建造地图（在 duel:arena 执行，位于 x/z=-24..24, y=54..96 内；支持 place template 或 fill）
-# 若用结构方块保存为 data/duel/structure/<名字>.nbt，直接一行：
-#   place template duel:<名字> -16 63 -16
+# 建造 6×6 区块地图（位于 duel:arena，范围 x/z=-48..47, y=48..128）
+# 原版结构方块单块上限 48×48×48，因此 96×96（6×6 区块）按 2×2 四象限各存一个 48×48 结构最稳妥：
+#   place template duel:<名>_nw -48 60 -48
+#   place template duel:<名>_ne 0 60 -48
+#   place template duel:<名>_sw -48 60 0
+#   place template duel:<名>_se 0 60 0
 execute unless score #map duel_tmp matches 999 run return 0
 fill -12 63 -12 12 63 12 minecraft:bedrock
 fill -12 64 -12 12 64 12 minecraft:stone

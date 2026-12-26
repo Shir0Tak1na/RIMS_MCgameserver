@@ -1,2 +1,2 @@
-# 预留 duel:arena 4×4 区块（x/z=-32..31）
-forceload add -32 -32 16 16
+# 预留 duel:arena 6×6 区块（区块 -3..2，覆盖方块 x/z = -48..47）
+forceload add -48 -48 32 32

@@ -20,6 +20,8 @@ execute unless score #elapsed duel_tmp matches 0.. run scoreboard players set #e
 execute unless score #req_kit duel_tmp matches -2147483648.. run scoreboard players set #req_kit duel_tmp -1
 execute unless score #abort_silent duel_tmp matches 0.. run scoreboard players set #abort_silent duel_tmp 0
 execute unless score #regen_saved duel_tmp matches 0.. run scoreboard players set #regen_saved duel_tmp 0
+execute unless score #wipe_active duel_tmp matches 0.. run scoreboard players set #wipe_active duel_tmp 0
+execute unless score #wipe_cb duel_tmp matches 0.. run scoreboard players set #wipe_cb duel_tmp 0
 # 默认配置（仅在首次缺失时写入）
 execute unless score kit duel_cfg matches 1.. run scoreboard players set kit duel_cfg 1
 # 地图选择：0=按 Kit 对应地图池自动轮换；>=1=强制指定地图编号（便于单图测试）

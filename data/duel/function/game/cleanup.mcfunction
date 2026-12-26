@@ -9,7 +9,7 @@ execute as @a[tag=duel_spec] run function duel:game/release_spec
 tag @a[tag=duel_pending] remove duel_pending
 function #duel:kit/cleanup
 execute in duel:arena run function #duel:map/cleanup
-# 清掉 BuildUHC 残留的方块、水、岩浆、黑曜石与箭矢掉落物
-execute in duel:arena run function duel:arena/wipe
-execute in duel:arena run function duel:arena/release_chunks
+# 分 tick 清掉 6×6 区块内 BuildUHC 残留的方块、水、岩浆、黑曜石与箭矢，清完后自动释放区块
+scoreboard players set #wipe_cb duel_tmp 2
+function duel:arena/wipe_start
 execute if score plan_game rims_plan matches 6 if score plan_phase rims_plan matches 1..5 run function rims:plan/release
