@@ -32,7 +32,7 @@ and the independent expected tables.
 from pathlib import Path
 from collections import defaultdict
 from fractions import Fraction
-from math import gcd, lcm
+from math import factorial, gcd, lcm
 import copy, hashlib, json, math, re, sys
 from itertools import combinations, product
 
@@ -625,22 +625,51 @@ CARE_MATERIAL_TINT_KMAX = 12
 
 
 def build_tint_material(tier, base, care=False):
-    entries = []
-    e = fresh_item(base, tier, "material", weight=9)
-    entries.append(e)
-    tainted = read_stock_variants("pubb:tainted/" + base)
-    variant_weight = Fraction(1, len(tainted))
-    for template in tainted:
-        t = stamp(template, "iridescent", "material", RARE, CATS)
-        t["weight"] = variant_weight
-        entries.append(t)
     kmax = CARE_MATERIAL_TINT_KMAX if care else {"rare": 8, "epic": 12, "legendary": 16}[tier]
+    tainted_stock = read_stock_variants("pubb:tainted/" + base)
     if care:
+        # Legacy carepackage tint copy: not reachable from any draw entry point.
+        # Keep its original weighted rolls and 1..6 stock counts byte-identical.
+        entries = [fresh_item(base, tier, "material", weight=9)]
+        variant_weight = Fraction(1, len(tainted_stock))
+        for template in tainted_stock:
+            t = stamp(template, "iridescent", "material", RARE, CATS)
+            t["weight"] = variant_weight
+            entries.append(t)
         return rawwith(entries, (1, kmax))
-    for entry in entries:
-        setmods(entry, [m for m in mods(entry) if mtype(m) != "set_count"])
-        with_count(entry, (1, kmax))
-    return rawwith(entries, 1)
+    # The iridescent stock lists six count variants of ONE item.  Strip those
+    # stock counts so the item template can be used per-piece below.
+    tainted_templates = []
+    for template in tainted_stock:
+        t = stamp(template, "iridescent", "material", RARE, CATS)
+        setmods(t, [m for m in mods(t) if mtype(m) != "set_count"])
+        tainted_templates.append(t)
+    assert len({json.dumps(t, sort_keys=True, ensure_ascii=False) for t in tainted_templates}) == 1, base
+    tainted_item = tainted_templates[0]
+    # Correct order: choose the material and its piece count K first (K uniform
+    # over 1..kmax).  Then EACH of the K pieces independently becomes iridescent
+    # with probability 1/10.  For a given K, exactly T pieces are iridescent with
+    # binomial probability C(K,T) * 9^(K-T) / 10^K.  A roll returns one normal
+    # stack of K-T pieces plus one iridescent stack of T pieces (absent when 0).
+    entries = []
+    for k in range(1, kmax + 1):
+        for t in range(0, k + 1):
+            normal_count = k - t
+            children = []
+            if normal_count:
+                children.append(fresh_item(base, tier, "material", count=normal_count))
+            if t:
+                tainted = copy.deepcopy(tainted_item)
+                with_count(tainted, t)
+                children.append(tainted)
+            if len(children) == 1:
+                entry = children[0]
+            else:
+                entry = {"type": "minecraft:group", "children": children}
+            entry["weight"] = (Fraction(factorial(k), factorial(t) * factorial(k - t))
+                               * Fraction(9 ** normal_count, 10 ** k * kmax))
+            entries.append(entry)
+    return {"type": "minecraft:generic", "pools": [{"rolls": 1, "entries": normalize_high_precision_entries(entries)}]}
 
 
 BLOCK_GROUPS = {
@@ -1855,18 +1884,99 @@ def check_static_integer_pmfs():
             fail(str(path.relative_to(ROOT)) + ": tainted stack counts must be equal-weight outcomes 1 through 6")
         checked += 1
 
+    # Ordinary non-metal materials: draw the material and its piece count K first,
+    # then each of the K pieces independently turns iridescent with probability
+    # 1/10.  With T iridescent pieces, P(T | K) = C(K,T) 9^(K-T) / 10^K, and the
+    # single roll returns a normal stack of K-T plus an iridescent stack of T.
+    material_binomial_error = Fraction(0)
+    material_marginal_error = Fraction(0)
+    material_mean_error = Fraction(0)
     for tier, kmax in (("rare", 8), ("epic", 12), ("legendary", 16)):
         for base in MATERIAL_TINT_BASES:
             table = build_tint_material(tier, base)
+            where = f"{tier}/material/{base}"
+            if len(table.get("pools", [])) != 1:
+                fail(where + ": ordinary material must contain exactly one pool")
+                continue
             pool = table["pools"][0]
-            want = {"type": "minecraft:uniform", "min": 1, "max": kmax}
+            entries = pool.get("entries", [])
             if pool.get("rolls") != 1:
-                fail(f"{tier}/material/{base}: ordinary material stack size must be one item roll, not multiple pool rolls")
-            for entry in pool.get("entries", []):
-                counts = [m.get("count") for m in mods(entry) if mtype(m) == "set_count"]
-                if counts != [want]:
-                    fail(f"{tier}/material/{base}: every ordinary material outcome must carry count uniform 1..{kmax}")
+                fail(where + ": ordinary material must be exactly one roll, not a group of separate draws")
+            want_pairs = {(k, t) for k in range(1, kmax + 1) for t in range(0, k + 1)}
+            if len(entries) != len(want_pairs):
+                fail(where + f": expected {len(want_pairs)} (K,T) outcomes, got {len(entries)}")
+            total = sum(Fraction(entry.get("weight", 0)) for entry in entries)
+            if total <= 0 or total > WEIGHT_SUM_LIMIT:
+                fail(where + ": invalid total weight " + str(total))
+                continue
+            got = {}
+            valid = True
+            for index, entry in enumerate(entries):
+                kind = entry.get("type")
+                children = ([entry] if kind == "minecraft:item" else
+                            entry.get("children", []) if kind == "minecraft:group" else [])
+                if kind not in ("minecraft:item", "minecraft:group") or not 1 <= len(children) <= 2:
+                    fail(where + f": outcome {index} must be one normal stack, one iridescent stack, or a two-child group")
+                    valid = False
+                    continue
+                normal = tinted = 0
+                for child in children:
+                    if not isinstance(child, dict) or child.get("type") != "minecraft:item" or child.get("name") != "minecraft:" + base:
+                        fail(where + f": outcome {index} contains a non-{base} child")
+                        valid = False
+                        continue
+                    counts = [m.get("count") for m in mods(child) if mtype(m) == "set_count"]
+                    if len(counts) > 1 or any(type(value) is not int or value < 1 for value in counts):
+                        fail(where + f": outcome {index} must carry a fixed positive integer stack count")
+                        valid = False
+                        continue
+                    count = counts[0] if counts else 1
+                    components = item_components(child)
+                    if "custom_data" in components:
+                        if components.get("custom_data") != {"rims_tint": base}:
+                            fail(where + f": outcome {index} has an unexpected iridescent marker")
+                            valid = False
+                        tinted += count
+                    else:
+                        normal += count
+                if len(children) == 2 and not (normal > 0 and tinted > 0):
+                    fail(where + f": outcome {index} group must hold one normal and one iridescent stack")
+                    valid = False
+                key = (normal + tinted, tinted)
+                weight = entry.get("weight")
+                if key not in want_pairs or key in got or type(weight) is not int or weight <= 0:
+                    fail(where + f": outcome {index} is not a unique valid (K,T) with integer weight: {key}")
+                    valid = False
+                    continue
+                got[key] = Fraction(weight)
+            if not valid:
+                continue
+            if set(got) != want_pairs:
+                fail(where + ": binomial outcome support does not cover every K=1..kmax and T=0..K")
+                continue
+            for (k, t), weight in got.items():
+                designed = Fraction(math.comb(k, t) * 9 ** (k - t), 10 ** k * kmax)
+                error = abs(weight / total - designed)
+                material_binomial_error = max(material_binomial_error, error)
+                if error > Fraction(1, WEIGHT_QUANTIZE_TOTAL):
+                    fail(where + f": (K={k}, T={t}) probability deviates from independent per-piece binomial by {float(error):.3g}")
+            for k in range(1, kmax + 1):
+                k_mass = sum(got[(k, t)] for t in range(0, k + 1)) / total
+                material_marginal_error = max(material_marginal_error, abs(k_mass - Fraction(1, kmax)))
+                if abs(k_mass - Fraction(1, kmax)) > Fraction(2, WEIGHT_QUANTIZE_TOTAL):
+                    fail(where + f": piece count K={k} is not uniform over 1..{kmax}")
+                expected_tinted = k_mass * Fraction(k, 10)
+                expected_normal = k_mass * Fraction(9 * k, 10)
+                got_tinted = sum(t * got[(k, t)] for t in range(0, k + 1)) / total
+                got_normal = sum((k - t) * got[(k, t)] for t in range(0, k + 1)) / total
+                error = max(abs(got_tinted - expected_tinted), abs(got_normal - expected_normal))
+                material_mean_error = max(material_mean_error, error)
+                if error > Fraction(1, 100000):
+                    fail(where + f": E[normal], E[iridescent] for K={k} do not equal 0.9K, 0.1K")
             material_count_families += 1
+    STATS["material_binomial_max_probability_error"] = float(material_binomial_error)
+    STATS["material_binomial_max_marginal_error"] = float(material_marginal_error)
+    STATS["material_binomial_max_mean_error"] = float(material_mean_error)
 
     c4_path = LT / "artifact" / "c4.json"
     try:
@@ -3791,7 +3901,7 @@ def main(argv=None):
     print("root:", ROOT)
     if "owned" in STATS:
         print("owned generated files:", sum(STATS["owned"].values()), STATS["owned"])
-    for k in ("pools", "max_pool_weight_total", "quantized_design_pools", "max_weight_quantization_error", "item_leaves", "durable_offer_entries", "native_enchanted_item_families", "integer_uniform_providers", "native_food_count_uniforms", "static_integer_quantity_families", "material_stack_count_families", "uniform_count_pmfs", "uniform_roll_pmfs", "loot_table_refs", "roll_routes", "reachable_from_draw", "care_artifact_entries", "care_tier_artifact_refs", "care_tier_reachable_artifact_leaves", "care_supply_category_set_tables", "care_supply_category_inclusion_percent", "care_bulk_tables", "care_supply_min_stacks", "care_supply_max_stacks", "care_artifact_max_stacks", "care_total_min_stacks", "care_total_max_stacks", "care_capacity_headroom_slots", "care_place_native_setblock_only", "stack_limit_one_leaves", "legacy_hit_percent", "rocket_per_supply_roll_percent", "rocket_each_per_supply_roll_percent", "rocket_conditional_on_weapon_percent", "rocket_box_event_count_formula", "runtime_files", "runtime_mix_effects", "runtime_tactic_marked_entries", "runtime_tactic_marked_bases", "runtime_macro_functions", "runtime_macro_call_sites", "infinite_source_templates", "infinite_producer_function_refs", "infinite_producer_functions", "infinite_generated_entries"):
+    for k in ("pools", "max_pool_weight_total", "quantized_design_pools", "max_weight_quantization_error", "item_leaves", "durable_offer_entries", "native_enchanted_item_families", "integer_uniform_providers", "native_food_count_uniforms", "static_integer_quantity_families", "material_stack_count_families", "material_binomial_max_probability_error", "material_binomial_max_marginal_error", "material_binomial_max_mean_error", "uniform_count_pmfs", "uniform_roll_pmfs", "loot_table_refs", "roll_routes", "reachable_from_draw", "care_artifact_entries", "care_tier_artifact_refs", "care_tier_reachable_artifact_leaves", "care_supply_category_set_tables", "care_supply_category_inclusion_percent", "care_bulk_tables", "care_supply_min_stacks", "care_supply_max_stacks", "care_artifact_max_stacks", "care_total_min_stacks", "care_total_max_stacks", "care_capacity_headroom_slots", "care_place_native_setblock_only", "stack_limit_one_leaves", "legacy_hit_percent", "rocket_per_supply_roll_percent", "rocket_each_per_supply_roll_percent", "rocket_conditional_on_weapon_percent", "rocket_box_event_count_formula", "runtime_files", "runtime_mix_effects", "runtime_tactic_marked_entries", "runtime_tactic_marked_bases", "runtime_macro_functions", "runtime_macro_call_sites", "infinite_source_templates", "infinite_producer_function_refs", "infinite_producer_functions", "infinite_generated_entries"):
         if k in STATS:
             print(k + ":", STATS[k])
     if "draw_worst_slot_upper_bound" in STATS:
