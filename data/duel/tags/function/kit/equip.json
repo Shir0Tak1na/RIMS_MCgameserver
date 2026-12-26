@@ -3,6 +3,7 @@
     "duel:kits/classic/equip",
     "duel:kits/sumo/equip",
     "duel:kits/builduhc/equip",
-    "duel:kits/archer/equip"
+    "duel:kits/archer/equip",
+    "duel:kits/crossbow/equip"
   ]
 }

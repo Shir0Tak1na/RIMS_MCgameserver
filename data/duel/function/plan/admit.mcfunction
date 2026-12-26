@@ -4,6 +4,8 @@ scoreboard players set #req_kit duel_tmp -1
 scoreboard players operation #kit duel_tmp = kit duel_cfg
 scoreboard players set #kit_ok duel_tmp 0
 scoreboard players set #map_pool duel_tmp 1
+scoreboard players set #kit_fight_sec duel_tmp 0
+scoreboard players set #kit_force_draw duel_tmp 0
 data modify storage duel:data kit_name set value "Classic"
 function #duel:kit/meta
 execute unless score #kit_ok duel_tmp matches 1 run tellraw @a {"text":"[Duel] 未知的 Kit 编号，开局已取消。","color":"red"}

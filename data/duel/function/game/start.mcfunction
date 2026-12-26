@@ -23,5 +23,6 @@ scoreboard players set #countdown duel_tmp 60
 scoreboard players set #elapsed duel_tmp 0
 scoreboard players set #20 duel_tmp 20
 scoreboard players operation #fight_limit duel_tmp = fight_sec duel_cfg
+execute if score #kit_fight_sec duel_tmp matches 1.. run scoreboard players operation #fight_limit duel_tmp = #kit_fight_sec duel_tmp
 scoreboard players operation #fight_limit duel_tmp *= #20 duel_tmp
 scoreboard players set #state duel_state 2
