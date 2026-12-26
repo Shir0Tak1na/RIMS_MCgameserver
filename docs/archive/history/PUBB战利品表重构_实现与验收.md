@@ -174,4 +174,4 @@
 
 - 设计讨论稿 [评审讨论稿_PUBB战利品表重构.md](评审讨论稿_PUBB战利品表重构.md) 是历史材料，其中的旧假设（整箱只定一档等）不再代表现行。规则以本文与 `loot_source/pubb/` 为准。
 - 实现入口：`loot_source/pubb/`（50 个 JSON）、`tools/build_loot.py`、`tools/check_loot.py`、`data/pubb/function/loot/{place,fallback,test}.mcfunction`、`data/pubb/function/cfg/{loot_menu,menu_info}.mcfunction`、`data/pubb/function/help/opencase.mcfunction`。旧 promote 函数已删除。
-- 历史首次重构记录：[变更记录](CHANGELOG.md) 中 2026-12-24 的 PUBB 战利品表结构重构条目。旧权重池路径与旧验证数字不作现行口径。
+- 历史首次重构记录：[变更记录](../../CHANGELOG.md) 中 2026-12-24 的 PUBB 战利品表结构重构条目。旧权重池路径与旧验证数字不作现行口径。
