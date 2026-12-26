@@ -5,363 +5,54 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "minecraft:book",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/book/normal_1",
           "weight": 11250000
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:book",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:item_name": {
-                  "text": "异色书 | Tainted Book",
-                  "color": "#d4af37",
-                  "bold": true,
-                  "italic": false
-                },
-                "minecraft:lore": [
-                  {
-                    "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
-                    "color": "#d4af37",
-                    "italic": false,
-                    "bold": false
-                  },
-                  {
-                    "text": "Each carried item grants +2.67% block and entity interaction range",
-                    "color": "dark_gray",
-                    "italic": true
-                  },
-                  {
-                    "text": "(up to 30 items count toward the bonus).",
-                    "color": "dark_gray",
-                    "italic": true
-                  },
-                  {
-                    "text": "IRIDESCENT | 异色",
-                    "color": "#ED4B86",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ],
-                "minecraft:custom_data": {
-                  "rims_tint": "book"
-                },
-                "minecraft:enchantment_glint_override": true
-              }
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/book/tainted_1",
           "weight": 1250000
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:book",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 2
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/book/normal_2",
           "weight": 10125000
         },
         {
           "type": "minecraft:group",
           "children": [
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:lore": [
-                      {
-                        "text": "RARE | 稀有",
-                        "color": "#55FFFF",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ]
-                  }
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/normal_1"
             },
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:item_name": {
-                      "text": "异色书 | Tainted Book",
-                      "color": "#d4af37",
-                      "bold": true,
-                      "italic": false
-                    },
-                    "minecraft:lore": [
-                      {
-                        "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
-                        "color": "#d4af37",
-                        "italic": false,
-                        "bold": false
-                      },
-                      {
-                        "text": "Each carried item grants +2.67% block and entity interaction range",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "(up to 30 items count toward the bonus).",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "IRIDESCENT | 异色",
-                        "color": "#ED4B86",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ],
-                    "minecraft:custom_data": {
-                      "rims_tint": "book"
-                    },
-                    "minecraft:enchantment_glint_override": true
-                  }
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/tainted_1"
             }
           ],
           "weight": 2250000
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:book",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:item_name": {
-                  "text": "异色书 | Tainted Book",
-                  "color": "#d4af37",
-                  "bold": true,
-                  "italic": false
-                },
-                "minecraft:lore": [
-                  {
-                    "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
-                    "color": "#d4af37",
-                    "italic": false,
-                    "bold": false
-                  },
-                  {
-                    "text": "Each carried item grants +2.67% block and entity interaction range",
-                    "color": "dark_gray",
-                    "italic": true
-                  },
-                  {
-                    "text": "(up to 30 items count toward the bonus).",
-                    "color": "dark_gray",
-                    "italic": true
-                  },
-                  {
-                    "text": "IRIDESCENT | 异色",
-                    "color": "#ED4B86",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ],
-                "minecraft:custom_data": {
-                  "rims_tint": "book"
-                },
-                "minecraft:enchantment_glint_override": true
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 2
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/book/tainted_2",
           "weight": 125000
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:book",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 3
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/book/normal_3",
           "weight": 9112500
         },
         {
           "type": "minecraft:group",
           "children": [
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:lore": [
-                      {
-                        "text": "RARE | 稀有",
-                        "color": "#55FFFF",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ]
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 2
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/normal_2"
             },
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:item_name": {
-                      "text": "异色书 | Tainted Book",
-                      "color": "#d4af37",
-                      "bold": true,
-                      "italic": false
-                    },
-                    "minecraft:lore": [
-                      {
-                        "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
-                        "color": "#d4af37",
-                        "italic": false,
-                        "bold": false
-                      },
-                      {
-                        "text": "Each carried item grants +2.67% block and entity interaction range",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "(up to 30 items count toward the bonus).",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "IRIDESCENT | 异色",
-                        "color": "#ED4B86",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ],
-                    "minecraft:custom_data": {
-                      "rims_tint": "book"
-                    },
-                    "minecraft:enchantment_glint_override": true
-                  }
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/tainted_1"
             }
           ],
           "weight": 3037500
@@ -370,256 +61,36 @@
           "type": "minecraft:group",
           "children": [
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:lore": [
-                      {
-                        "text": "RARE | 稀有",
-                        "color": "#55FFFF",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ]
-                  }
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/normal_1"
             },
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:item_name": {
-                      "text": "异色书 | Tainted Book",
-                      "color": "#d4af37",
-                      "bold": true,
-                      "italic": false
-                    },
-                    "minecraft:lore": [
-                      {
-                        "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
-                        "color": "#d4af37",
-                        "italic": false,
-                        "bold": false
-                      },
-                      {
-                        "text": "Each carried item grants +2.67% block and entity interaction range",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "(up to 30 items count toward the bonus).",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "IRIDESCENT | 异色",
-                        "color": "#ED4B86",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ],
-                    "minecraft:custom_data": {
-                      "rims_tint": "book"
-                    },
-                    "minecraft:enchantment_glint_override": true
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 2
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/tainted_2"
             }
           ],
           "weight": 337500
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:book",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:item_name": {
-                  "text": "异色书 | Tainted Book",
-                  "color": "#d4af37",
-                  "bold": true,
-                  "italic": false
-                },
-                "minecraft:lore": [
-                  {
-                    "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
-                    "color": "#d4af37",
-                    "italic": false,
-                    "bold": false
-                  },
-                  {
-                    "text": "Each carried item grants +2.67% block and entity interaction range",
-                    "color": "dark_gray",
-                    "italic": true
-                  },
-                  {
-                    "text": "(up to 30 items count toward the bonus).",
-                    "color": "dark_gray",
-                    "italic": true
-                  },
-                  {
-                    "text": "IRIDESCENT | 异色",
-                    "color": "#ED4B86",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ],
-                "minecraft:custom_data": {
-                  "rims_tint": "book"
-                },
-                "minecraft:enchantment_glint_override": true
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 3
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/book/tainted_3",
           "weight": 12500
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:book",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 4
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/book/normal_4",
           "weight": 8201250
         },
         {
           "type": "minecraft:group",
           "children": [
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:lore": [
-                      {
-                        "text": "RARE | 稀有",
-                        "color": "#55FFFF",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ]
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 3
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/normal_3"
             },
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:item_name": {
-                      "text": "异色书 | Tainted Book",
-                      "color": "#d4af37",
-                      "bold": true,
-                      "italic": false
-                    },
-                    "minecraft:lore": [
-                      {
-                        "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
-                        "color": "#d4af37",
-                        "italic": false,
-                        "bold": false
-                      },
-                      {
-                        "text": "Each carried item grants +2.67% block and entity interaction range",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "(up to 30 items count toward the bonus).",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "IRIDESCENT | 异色",
-                        "color": "#ED4B86",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ],
-                    "minecraft:custom_data": {
-                      "rims_tint": "book"
-                    },
-                    "minecraft:enchantment_glint_override": true
-                  }
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/tainted_1"
             }
           ],
           "weight": 3645000
@@ -628,88 +99,12 @@
           "type": "minecraft:group",
           "children": [
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:lore": [
-                      {
-                        "text": "RARE | 稀有",
-                        "color": "#55FFFF",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ]
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 2
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/normal_2"
             },
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:item_name": {
-                      "text": "异色书 | Tainted Book",
-                      "color": "#d4af37",
-                      "bold": true,
-                      "italic": false
-                    },
-                    "minecraft:lore": [
-                      {
-                        "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
-                        "color": "#d4af37",
-                        "italic": false,
-                        "bold": false
-                      },
-                      {
-                        "text": "Each carried item grants +2.67% block and entity interaction range",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "(up to 30 items count toward the bonus).",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "IRIDESCENT | 异色",
-                        "color": "#ED4B86",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ],
-                    "minecraft:custom_data": {
-                      "rims_tint": "book"
-                    },
-                    "minecraft:enchantment_glint_override": true
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 2
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/tainted_2"
             }
           ],
           "weight": 607500
@@ -718,256 +113,36 @@
           "type": "minecraft:group",
           "children": [
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:lore": [
-                      {
-                        "text": "RARE | 稀有",
-                        "color": "#55FFFF",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ]
-                  }
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/normal_1"
             },
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:item_name": {
-                      "text": "异色书 | Tainted Book",
-                      "color": "#d4af37",
-                      "bold": true,
-                      "italic": false
-                    },
-                    "minecraft:lore": [
-                      {
-                        "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
-                        "color": "#d4af37",
-                        "italic": false,
-                        "bold": false
-                      },
-                      {
-                        "text": "Each carried item grants +2.67% block and entity interaction range",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "(up to 30 items count toward the bonus).",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "IRIDESCENT | 异色",
-                        "color": "#ED4B86",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ],
-                    "minecraft:custom_data": {
-                      "rims_tint": "book"
-                    },
-                    "minecraft:enchantment_glint_override": true
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 3
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/tainted_3"
             }
           ],
           "weight": 45000
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:book",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:item_name": {
-                  "text": "异色书 | Tainted Book",
-                  "color": "#d4af37",
-                  "bold": true,
-                  "italic": false
-                },
-                "minecraft:lore": [
-                  {
-                    "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
-                    "color": "#d4af37",
-                    "italic": false,
-                    "bold": false
-                  },
-                  {
-                    "text": "Each carried item grants +2.67% block and entity interaction range",
-                    "color": "dark_gray",
-                    "italic": true
-                  },
-                  {
-                    "text": "(up to 30 items count toward the bonus).",
-                    "color": "dark_gray",
-                    "italic": true
-                  },
-                  {
-                    "text": "IRIDESCENT | 异色",
-                    "color": "#ED4B86",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ],
-                "minecraft:custom_data": {
-                  "rims_tint": "book"
-                },
-                "minecraft:enchantment_glint_override": true
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 4
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/book/tainted_4",
           "weight": 1250
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:book",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 5
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/book/normal_5",
           "weight": 7381125
         },
         {
           "type": "minecraft:group",
           "children": [
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:lore": [
-                      {
-                        "text": "RARE | 稀有",
-                        "color": "#55FFFF",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ]
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 4
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/normal_4"
             },
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:item_name": {
-                      "text": "异色书 | Tainted Book",
-                      "color": "#d4af37",
-                      "bold": true,
-                      "italic": false
-                    },
-                    "minecraft:lore": [
-                      {
-                        "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
-                        "color": "#d4af37",
-                        "italic": false,
-                        "bold": false
-                      },
-                      {
-                        "text": "Each carried item grants +2.67% block and entity interaction range",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "(up to 30 items count toward the bonus).",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "IRIDESCENT | 异色",
-                        "color": "#ED4B86",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ],
-                    "minecraft:custom_data": {
-                      "rims_tint": "book"
-                    },
-                    "minecraft:enchantment_glint_override": true
-                  }
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/tainted_1"
             }
           ],
           "weight": 4100625
@@ -976,88 +151,12 @@
           "type": "minecraft:group",
           "children": [
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:lore": [
-                      {
-                        "text": "RARE | 稀有",
-                        "color": "#55FFFF",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ]
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 3
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/normal_3"
             },
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:item_name": {
-                      "text": "异色书 | Tainted Book",
-                      "color": "#d4af37",
-                      "bold": true,
-                      "italic": false
-                    },
-                    "minecraft:lore": [
-                      {
-                        "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
-                        "color": "#d4af37",
-                        "italic": false,
-                        "bold": false
-                      },
-                      {
-                        "text": "Each carried item grants +2.67% block and entity interaction range",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "(up to 30 items count toward the bonus).",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "IRIDESCENT | 异色",
-                        "color": "#ED4B86",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ],
-                    "minecraft:custom_data": {
-                      "rims_tint": "book"
-                    },
-                    "minecraft:enchantment_glint_override": true
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 2
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/tainted_2"
             }
           ],
           "weight": 911250
@@ -1066,88 +165,12 @@
           "type": "minecraft:group",
           "children": [
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:lore": [
-                      {
-                        "text": "RARE | 稀有",
-                        "color": "#55FFFF",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ]
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 2
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/normal_2"
             },
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:item_name": {
-                      "text": "异色书 | Tainted Book",
-                      "color": "#d4af37",
-                      "bold": true,
-                      "italic": false
-                    },
-                    "minecraft:lore": [
-                      {
-                        "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
-                        "color": "#d4af37",
-                        "italic": false,
-                        "bold": false
-                      },
-                      {
-                        "text": "Each carried item grants +2.67% block and entity interaction range",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "(up to 30 items count toward the bonus).",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "IRIDESCENT | 异色",
-                        "color": "#ED4B86",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ],
-                    "minecraft:custom_data": {
-                      "rims_tint": "book"
-                    },
-                    "minecraft:enchantment_glint_override": true
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 3
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/tainted_3"
             }
           ],
           "weight": 101250
@@ -1156,256 +179,36 @@
           "type": "minecraft:group",
           "children": [
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:lore": [
-                      {
-                        "text": "RARE | 稀有",
-                        "color": "#55FFFF",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ]
-                  }
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/normal_1"
             },
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:item_name": {
-                      "text": "异色书 | Tainted Book",
-                      "color": "#d4af37",
-                      "bold": true,
-                      "italic": false
-                    },
-                    "minecraft:lore": [
-                      {
-                        "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
-                        "color": "#d4af37",
-                        "italic": false,
-                        "bold": false
-                      },
-                      {
-                        "text": "Each carried item grants +2.67% block and entity interaction range",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "(up to 30 items count toward the bonus).",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "IRIDESCENT | 异色",
-                        "color": "#ED4B86",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ],
-                    "minecraft:custom_data": {
-                      "rims_tint": "book"
-                    },
-                    "minecraft:enchantment_glint_override": true
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 4
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/tainted_4"
             }
           ],
           "weight": 5625
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:book",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:item_name": {
-                  "text": "异色书 | Tainted Book",
-                  "color": "#d4af37",
-                  "bold": true,
-                  "italic": false
-                },
-                "minecraft:lore": [
-                  {
-                    "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
-                    "color": "#d4af37",
-                    "italic": false,
-                    "bold": false
-                  },
-                  {
-                    "text": "Each carried item grants +2.67% block and entity interaction range",
-                    "color": "dark_gray",
-                    "italic": true
-                  },
-                  {
-                    "text": "(up to 30 items count toward the bonus).",
-                    "color": "dark_gray",
-                    "italic": true
-                  },
-                  {
-                    "text": "IRIDESCENT | 异色",
-                    "color": "#ED4B86",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ],
-                "minecraft:custom_data": {
-                  "rims_tint": "book"
-                },
-                "minecraft:enchantment_glint_override": true
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 5
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/book/tainted_5",
           "weight": 125
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:book",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 6
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/book/normal_6",
           "weight": 6643013
         },
         {
           "type": "minecraft:group",
           "children": [
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:lore": [
-                      {
-                        "text": "RARE | 稀有",
-                        "color": "#55FFFF",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ]
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 5
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/normal_5"
             },
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:item_name": {
-                      "text": "异色书 | Tainted Book",
-                      "color": "#d4af37",
-                      "bold": true,
-                      "italic": false
-                    },
-                    "minecraft:lore": [
-                      {
-                        "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
-                        "color": "#d4af37",
-                        "italic": false,
-                        "bold": false
-                      },
-                      {
-                        "text": "Each carried item grants +2.67% block and entity interaction range",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "(up to 30 items count toward the bonus).",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "IRIDESCENT | 异色",
-                        "color": "#ED4B86",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ],
-                    "minecraft:custom_data": {
-                      "rims_tint": "book"
-                    },
-                    "minecraft:enchantment_glint_override": true
-                  }
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/tainted_1"
             }
           ],
           "weight": 4428675
@@ -1414,88 +217,12 @@
           "type": "minecraft:group",
           "children": [
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:lore": [
-                      {
-                        "text": "RARE | 稀有",
-                        "color": "#55FFFF",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ]
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 4
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/normal_4"
             },
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:item_name": {
-                      "text": "异色书 | Tainted Book",
-                      "color": "#d4af37",
-                      "bold": true,
-                      "italic": false
-                    },
-                    "minecraft:lore": [
-                      {
-                        "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
-                        "color": "#d4af37",
-                        "italic": false,
-                        "bold": false
-                      },
-                      {
-                        "text": "Each carried item grants +2.67% block and entity interaction range",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "(up to 30 items count toward the bonus).",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "IRIDESCENT | 异色",
-                        "color": "#ED4B86",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ],
-                    "minecraft:custom_data": {
-                      "rims_tint": "book"
-                    },
-                    "minecraft:enchantment_glint_override": true
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 2
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/tainted_2"
             }
           ],
           "weight": 1230188
@@ -1504,88 +231,12 @@
           "type": "minecraft:group",
           "children": [
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:lore": [
-                      {
-                        "text": "RARE | 稀有",
-                        "color": "#55FFFF",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ]
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 3
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/normal_3"
             },
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:item_name": {
-                      "text": "异色书 | Tainted Book",
-                      "color": "#d4af37",
-                      "bold": true,
-                      "italic": false
-                    },
-                    "minecraft:lore": [
-                      {
-                        "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
-                        "color": "#d4af37",
-                        "italic": false,
-                        "bold": false
-                      },
-                      {
-                        "text": "Each carried item grants +2.67% block and entity interaction range",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "(up to 30 items count toward the bonus).",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "IRIDESCENT | 异色",
-                        "color": "#ED4B86",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ],
-                    "minecraft:custom_data": {
-                      "rims_tint": "book"
-                    },
-                    "minecraft:enchantment_glint_override": true
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 3
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/tainted_3"
             }
           ],
           "weight": 182250
@@ -1594,88 +245,12 @@
           "type": "minecraft:group",
           "children": [
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:lore": [
-                      {
-                        "text": "RARE | 稀有",
-                        "color": "#55FFFF",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ]
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 2
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/normal_2"
             },
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:item_name": {
-                      "text": "异色书 | Tainted Book",
-                      "color": "#d4af37",
-                      "bold": true,
-                      "italic": false
-                    },
-                    "minecraft:lore": [
-                      {
-                        "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
-                        "color": "#d4af37",
-                        "italic": false,
-                        "bold": false
-                      },
-                      {
-                        "text": "Each carried item grants +2.67% block and entity interaction range",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "(up to 30 items count toward the bonus).",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "IRIDESCENT | 异色",
-                        "color": "#ED4B86",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ],
-                    "minecraft:custom_data": {
-                      "rims_tint": "book"
-                    },
-                    "minecraft:enchantment_glint_override": true
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 4
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/tainted_4"
             }
           ],
           "weight": 15188
@@ -1684,256 +259,36 @@
           "type": "minecraft:group",
           "children": [
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:lore": [
-                      {
-                        "text": "RARE | 稀有",
-                        "color": "#55FFFF",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ]
-                  }
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/normal_1"
             },
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:item_name": {
-                      "text": "异色书 | Tainted Book",
-                      "color": "#d4af37",
-                      "bold": true,
-                      "italic": false
-                    },
-                    "minecraft:lore": [
-                      {
-                        "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
-                        "color": "#d4af37",
-                        "italic": false,
-                        "bold": false
-                      },
-                      {
-                        "text": "Each carried item grants +2.67% block and entity interaction range",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "(up to 30 items count toward the bonus).",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "IRIDESCENT | 异色",
-                        "color": "#ED4B86",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ],
-                    "minecraft:custom_data": {
-                      "rims_tint": "book"
-                    },
-                    "minecraft:enchantment_glint_override": true
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 5
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/tainted_5"
             }
           ],
           "weight": 675
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:book",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:item_name": {
-                  "text": "异色书 | Tainted Book",
-                  "color": "#d4af37",
-                  "bold": true,
-                  "italic": false
-                },
-                "minecraft:lore": [
-                  {
-                    "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
-                    "color": "#d4af37",
-                    "italic": false,
-                    "bold": false
-                  },
-                  {
-                    "text": "Each carried item grants +2.67% block and entity interaction range",
-                    "color": "dark_gray",
-                    "italic": true
-                  },
-                  {
-                    "text": "(up to 30 items count toward the bonus).",
-                    "color": "dark_gray",
-                    "italic": true
-                  },
-                  {
-                    "text": "IRIDESCENT | 异色",
-                    "color": "#ED4B86",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ],
-                "minecraft:custom_data": {
-                  "rims_tint": "book"
-                },
-                "minecraft:enchantment_glint_override": true
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 6
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/book/tainted_6",
           "weight": 13
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:book",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 7
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/book/normal_7",
           "weight": 5978711
         },
         {
           "type": "minecraft:group",
           "children": [
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:lore": [
-                      {
-                        "text": "RARE | 稀有",
-                        "color": "#55FFFF",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ]
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 6
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/normal_6"
             },
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:item_name": {
-                      "text": "异色书 | Tainted Book",
-                      "color": "#d4af37",
-                      "bold": true,
-                      "italic": false
-                    },
-                    "minecraft:lore": [
-                      {
-                        "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
-                        "color": "#d4af37",
-                        "italic": false,
-                        "bold": false
-                      },
-                      {
-                        "text": "Each carried item grants +2.67% block and entity interaction range",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "(up to 30 items count toward the bonus).",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "IRIDESCENT | 异色",
-                        "color": "#ED4B86",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ],
-                    "minecraft:custom_data": {
-                      "rims_tint": "book"
-                    },
-                    "minecraft:enchantment_glint_override": true
-                  }
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/tainted_1"
             }
           ],
           "weight": 4650109
@@ -1942,88 +297,12 @@
           "type": "minecraft:group",
           "children": [
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:lore": [
-                      {
-                        "text": "RARE | 稀有",
-                        "color": "#55FFFF",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ]
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 5
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/normal_5"
             },
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:item_name": {
-                      "text": "异色书 | Tainted Book",
-                      "color": "#d4af37",
-                      "bold": true,
-                      "italic": false
-                    },
-                    "minecraft:lore": [
-                      {
-                        "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
-                        "color": "#d4af37",
-                        "italic": false,
-                        "bold": false
-                      },
-                      {
-                        "text": "Each carried item grants +2.67% block and entity interaction range",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "(up to 30 items count toward the bonus).",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "IRIDESCENT | 异色",
-                        "color": "#ED4B86",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ],
-                    "minecraft:custom_data": {
-                      "rims_tint": "book"
-                    },
-                    "minecraft:enchantment_glint_override": true
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 2
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/tainted_2"
             }
           ],
           "weight": 1550036
@@ -2032,88 +311,12 @@
           "type": "minecraft:group",
           "children": [
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:lore": [
-                      {
-                        "text": "RARE | 稀有",
-                        "color": "#55FFFF",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ]
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 4
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/normal_4"
             },
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:item_name": {
-                      "text": "异色书 | Tainted Book",
-                      "color": "#d4af37",
-                      "bold": true,
-                      "italic": false
-                    },
-                    "minecraft:lore": [
-                      {
-                        "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
-                        "color": "#d4af37",
-                        "italic": false,
-                        "bold": false
-                      },
-                      {
-                        "text": "Each carried item grants +2.67% block and entity interaction range",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "(up to 30 items count toward the bonus).",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "IRIDESCENT | 异色",
-                        "color": "#ED4B86",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ],
-                    "minecraft:custom_data": {
-                      "rims_tint": "book"
-                    },
-                    "minecraft:enchantment_glint_override": true
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 3
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/tainted_3"
             }
           ],
           "weight": 287044
@@ -2122,88 +325,12 @@
           "type": "minecraft:group",
           "children": [
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:lore": [
-                      {
-                        "text": "RARE | 稀有",
-                        "color": "#55FFFF",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ]
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 3
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/normal_3"
             },
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:item_name": {
-                      "text": "异色书 | Tainted Book",
-                      "color": "#d4af37",
-                      "bold": true,
-                      "italic": false
-                    },
-                    "minecraft:lore": [
-                      {
-                        "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
-                        "color": "#d4af37",
-                        "italic": false,
-                        "bold": false
-                      },
-                      {
-                        "text": "Each carried item grants +2.67% block and entity interaction range",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "(up to 30 items count toward the bonus).",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "IRIDESCENT | 异色",
-                        "color": "#ED4B86",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ],
-                    "minecraft:custom_data": {
-                      "rims_tint": "book"
-                    },
-                    "minecraft:enchantment_glint_override": true
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 4
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/tainted_4"
             }
           ],
           "weight": 31894
@@ -2212,88 +339,12 @@
           "type": "minecraft:group",
           "children": [
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:lore": [
-                      {
-                        "text": "RARE | 稀有",
-                        "color": "#55FFFF",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ]
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 2
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/normal_2"
             },
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:item_name": {
-                      "text": "异色书 | Tainted Book",
-                      "color": "#d4af37",
-                      "bold": true,
-                      "italic": false
-                    },
-                    "minecraft:lore": [
-                      {
-                        "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
-                        "color": "#d4af37",
-                        "italic": false,
-                        "bold": false
-                      },
-                      {
-                        "text": "Each carried item grants +2.67% block and entity interaction range",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "(up to 30 items count toward the bonus).",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "IRIDESCENT | 异色",
-                        "color": "#ED4B86",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ],
-                    "minecraft:custom_data": {
-                      "rims_tint": "book"
-                    },
-                    "minecraft:enchantment_glint_override": true
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 5
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/tainted_5"
             }
           ],
           "weight": 2126
@@ -2302,256 +353,36 @@
           "type": "minecraft:group",
           "children": [
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:lore": [
-                      {
-                        "text": "RARE | 稀有",
-                        "color": "#55FFFF",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ]
-                  }
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/normal_1"
             },
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:item_name": {
-                      "text": "异色书 | Tainted Book",
-                      "color": "#d4af37",
-                      "bold": true,
-                      "italic": false
-                    },
-                    "minecraft:lore": [
-                      {
-                        "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
-                        "color": "#d4af37",
-                        "italic": false,
-                        "bold": false
-                      },
-                      {
-                        "text": "Each carried item grants +2.67% block and entity interaction range",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "(up to 30 items count toward the bonus).",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "IRIDESCENT | 异色",
-                        "color": "#ED4B86",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ],
-                    "minecraft:custom_data": {
-                      "rims_tint": "book"
-                    },
-                    "minecraft:enchantment_glint_override": true
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 6
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/tainted_6"
             }
           ],
           "weight": 79
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:book",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:item_name": {
-                  "text": "异色书 | Tainted Book",
-                  "color": "#d4af37",
-                  "bold": true,
-                  "italic": false
-                },
-                "minecraft:lore": [
-                  {
-                    "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
-                    "color": "#d4af37",
-                    "italic": false,
-                    "bold": false
-                  },
-                  {
-                    "text": "Each carried item grants +2.67% block and entity interaction range",
-                    "color": "dark_gray",
-                    "italic": true
-                  },
-                  {
-                    "text": "(up to 30 items count toward the bonus).",
-                    "color": "dark_gray",
-                    "italic": true
-                  },
-                  {
-                    "text": "IRIDESCENT | 异色",
-                    "color": "#ED4B86",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ],
-                "minecraft:custom_data": {
-                  "rims_tint": "book"
-                },
-                "minecraft:enchantment_glint_override": true
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 7
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/book/tainted_7",
           "weight": 1
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:book",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 8
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/book/normal_8",
           "weight": 5380840
         },
         {
           "type": "minecraft:group",
           "children": [
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:lore": [
-                      {
-                        "text": "RARE | 稀有",
-                        "color": "#55FFFF",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ]
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 7
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/normal_7"
             },
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:item_name": {
-                      "text": "异色书 | Tainted Book",
-                      "color": "#d4af37",
-                      "bold": true,
-                      "italic": false
-                    },
-                    "minecraft:lore": [
-                      {
-                        "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
-                        "color": "#d4af37",
-                        "italic": false,
-                        "bold": false
-                      },
-                      {
-                        "text": "Each carried item grants +2.67% block and entity interaction range",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "(up to 30 items count toward the bonus).",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "IRIDESCENT | 异色",
-                        "color": "#ED4B86",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ],
-                    "minecraft:custom_data": {
-                      "rims_tint": "book"
-                    },
-                    "minecraft:enchantment_glint_override": true
-                  }
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/tainted_1"
             }
           ],
           "weight": 4782969
@@ -2560,88 +391,12 @@
           "type": "minecraft:group",
           "children": [
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:lore": [
-                      {
-                        "text": "RARE | 稀有",
-                        "color": "#55FFFF",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ]
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 6
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/normal_6"
             },
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:item_name": {
-                      "text": "异色书 | Tainted Book",
-                      "color": "#d4af37",
-                      "bold": true,
-                      "italic": false
-                    },
-                    "minecraft:lore": [
-                      {
-                        "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
-                        "color": "#d4af37",
-                        "italic": false,
-                        "bold": false
-                      },
-                      {
-                        "text": "Each carried item grants +2.67% block and entity interaction range",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "(up to 30 items count toward the bonus).",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "IRIDESCENT | 异色",
-                        "color": "#ED4B86",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ],
-                    "minecraft:custom_data": {
-                      "rims_tint": "book"
-                    },
-                    "minecraft:enchantment_glint_override": true
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 2
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/tainted_2"
             }
           ],
           "weight": 1860044
@@ -2650,88 +405,12 @@
           "type": "minecraft:group",
           "children": [
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:lore": [
-                      {
-                        "text": "RARE | 稀有",
-                        "color": "#55FFFF",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ]
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 5
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/normal_5"
             },
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:item_name": {
-                      "text": "异色书 | Tainted Book",
-                      "color": "#d4af37",
-                      "bold": true,
-                      "italic": false
-                    },
-                    "minecraft:lore": [
-                      {
-                        "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
-                        "color": "#d4af37",
-                        "italic": false,
-                        "bold": false
-                      },
-                      {
-                        "text": "Each carried item grants +2.67% block and entity interaction range",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "(up to 30 items count toward the bonus).",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "IRIDESCENT | 异色",
-                        "color": "#ED4B86",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ],
-                    "minecraft:custom_data": {
-                      "rims_tint": "book"
-                    },
-                    "minecraft:enchantment_glint_override": true
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 3
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/tainted_3"
             }
           ],
           "weight": 413343
@@ -2740,88 +419,12 @@
           "type": "minecraft:group",
           "children": [
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:lore": [
-                      {
-                        "text": "RARE | 稀有",
-                        "color": "#55FFFF",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ]
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 4
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/normal_4"
             },
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:item_name": {
-                      "text": "异色书 | Tainted Book",
-                      "color": "#d4af37",
-                      "bold": true,
-                      "italic": false
-                    },
-                    "minecraft:lore": [
-                      {
-                        "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
-                        "color": "#d4af37",
-                        "italic": false,
-                        "bold": false
-                      },
-                      {
-                        "text": "Each carried item grants +2.67% block and entity interaction range",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "(up to 30 items count toward the bonus).",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "IRIDESCENT | 异色",
-                        "color": "#ED4B86",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ],
-                    "minecraft:custom_data": {
-                      "rims_tint": "book"
-                    },
-                    "minecraft:enchantment_glint_override": true
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 4
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/tainted_4"
             }
           ],
           "weight": 57409
@@ -2830,88 +433,12 @@
           "type": "minecraft:group",
           "children": [
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:lore": [
-                      {
-                        "text": "RARE | 稀有",
-                        "color": "#55FFFF",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ]
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 3
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/normal_3"
             },
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:item_name": {
-                      "text": "异色书 | Tainted Book",
-                      "color": "#d4af37",
-                      "bold": true,
-                      "italic": false
-                    },
-                    "minecraft:lore": [
-                      {
-                        "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
-                        "color": "#d4af37",
-                        "italic": false,
-                        "bold": false
-                      },
-                      {
-                        "text": "Each carried item grants +2.67% block and entity interaction range",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "(up to 30 items count toward the bonus).",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "IRIDESCENT | 异色",
-                        "color": "#ED4B86",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ],
-                    "minecraft:custom_data": {
-                      "rims_tint": "book"
-                    },
-                    "minecraft:enchantment_glint_override": true
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 5
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/tainted_5"
             }
           ],
           "weight": 5103
@@ -2920,88 +447,12 @@
           "type": "minecraft:group",
           "children": [
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:lore": [
-                      {
-                        "text": "RARE | 稀有",
-                        "color": "#55FFFF",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ]
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 2
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/normal_2"
             },
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:item_name": {
-                      "text": "异色书 | Tainted Book",
-                      "color": "#d4af37",
-                      "bold": true,
-                      "italic": false
-                    },
-                    "minecraft:lore": [
-                      {
-                        "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
-                        "color": "#d4af37",
-                        "italic": false,
-                        "bold": false
-                      },
-                      {
-                        "text": "Each carried item grants +2.67% block and entity interaction range",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "(up to 30 items count toward the bonus).",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "IRIDESCENT | 异色",
-                        "color": "#ED4B86",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ],
-                    "minecraft:custom_data": {
-                      "rims_tint": "book"
-                    },
-                    "minecraft:enchantment_glint_override": true
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 6
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/tainted_6"
             }
           ],
           "weight": 284
@@ -3010,142 +461,19 @@
           "type": "minecraft:group",
           "children": [
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:lore": [
-                      {
-                        "text": "RARE | 稀有",
-                        "color": "#55FFFF",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ]
-                  }
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/normal_1"
             },
             {
-              "type": "minecraft:item",
-              "name": "minecraft:book",
-              "modifier": [
-                {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:item_name": {
-                      "text": "异色书 | Tainted Book",
-                      "color": "#d4af37",
-                      "bold": true,
-                      "italic": false
-                    },
-                    "minecraft:lore": [
-                      {
-                        "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
-                        "color": "#d4af37",
-                        "italic": false,
-                        "bold": false
-                      },
-                      {
-                        "text": "Each carried item grants +2.67% block and entity interaction range",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "(up to 30 items count toward the bonus).",
-                        "color": "dark_gray",
-                        "italic": true
-                      },
-                      {
-                        "text": "IRIDESCENT | 异色",
-                        "color": "#ED4B86",
-                        "bold": true,
-                        "italic": false
-                      },
-                      {
-                        "text": "Material | 原材料",
-                        "color": "#D4D4D4",
-                        "bold": false,
-                        "italic": false
-                      }
-                    ],
-                    "minecraft:custom_data": {
-                      "rims_tint": "book"
-                    },
-                    "minecraft:enchantment_glint_override": true
-                  }
-                },
-                {
-                  "type": "minecraft:set_count",
-                  "count": 7
-                }
-              ]
+              "type": "minecraft:loot_table",
+              "value": "pubb:internal/material/rare/book/tainted_7"
             }
           ],
           "weight": 9
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:book",
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:item_name": {
-                  "text": "异色书 | Tainted Book",
-                  "color": "#d4af37",
-                  "bold": true,
-                  "italic": false
-                },
-                "minecraft:lore": [
-                  {
-                    "text": "每携带 1 个，方块与实体互动距离 +2.67%（最多计入 30 个）。",
-                    "color": "#d4af37",
-                    "italic": false,
-                    "bold": false
-                  },
-                  {
-                    "text": "Each carried item grants +2.67% block and entity interaction range",
-                    "color": "dark_gray",
-                    "italic": true
-                  },
-                  {
-                    "text": "(up to 30 items count toward the bonus).",
-                    "color": "dark_gray",
-                    "italic": true
-                  },
-                  {
-                    "text": "IRIDESCENT | 异色",
-                    "color": "#ED4B86",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Material | 原材料",
-                    "color": "#D4D4D4",
-                    "bold": false,
-                    "italic": false
-                  }
-                ],
-                "minecraft:custom_data": {
-                  "rims_tint": "book"
-                },
-                "minecraft:enchantment_glint_override": true
-              }
-            },
-            {
-              "type": "minecraft:set_count",
-              "count": 8
-            }
-          ],
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/book/tainted_8",
           "weight": 1
         }
       ]

@@ -624,12 +624,41 @@ def build_material(tier, care=False):
 CARE_MATERIAL_TINT_KMAX = 12
 
 
+def build_tint_material_helpers(tier, base):
+    """One shared deterministic item template per kind and fixed stack count.
+    The binomial outcome table only references these templates, so the long
+    name/lore/components are serialized once per (tier, base, kind, count)
+    instead of once per outcome (which repeated each template up to 8.5 times).
+    """
+    kmax = {"rare": 8, "epic": 12, "legendary": 16}[tier]
+    normal_item = fresh_item(base, tier, "material")
+    tainted_templates = []
+    for template in read_stock_variants("pubb:tainted/" + base):
+        t = stamp(template, "iridescent", "material", RARE, CATS)
+        setmods(t, [m for m in mods(t) if mtype(m) != "set_count"])
+        t.pop("weight", None)
+        tainted_templates.append(t)
+    assert len({json.dumps(t, sort_keys=True, ensure_ascii=False) for t in tainted_templates}) == 1, base
+    tainted_item = tainted_templates[0]
+    out = {}
+    for kind, item in (("normal", normal_item), ("tainted", tainted_item)):
+        for count in range(1, kmax + 1):
+            e = copy.deepcopy(item)
+            setmods(e, [m for m in mods(e) if mtype(m) != "set_count"])
+            e.pop("weight", None)
+            e.pop("quality", None)
+            with_count(e, count)
+            rel = f"internal/material/{tier}/{base}/{kind}_{count}"
+            out[rel] = {"type": "minecraft:generic", "pools": [{"rolls": 1, "entries": [e]}]}
+    return out
+
+
 def build_tint_material(tier, base, care=False):
     kmax = CARE_MATERIAL_TINT_KMAX if care else {"rare": 8, "epic": 12, "legendary": 16}[tier]
-    tainted_stock = read_stock_variants("pubb:tainted/" + base)
     if care:
         # Legacy carepackage tint copy: not reachable from any draw entry point.
         # Keep its original weighted rolls and 1..6 stock counts byte-identical.
+        tainted_stock = read_stock_variants("pubb:tainted/" + base)
         entries = [fresh_item(base, tier, "material", weight=9)]
         variant_weight = Fraction(1, len(tainted_stock))
         for template in tainted_stock:
@@ -637,31 +666,24 @@ def build_tint_material(tier, base, care=False):
             t["weight"] = variant_weight
             entries.append(t)
         return rawwith(entries, (1, kmax))
-    # The iridescent stock lists six count variants of ONE item.  Strip those
-    # stock counts so the item template can be used per-piece below.
-    tainted_templates = []
-    for template in tainted_stock:
-        t = stamp(template, "iridescent", "material", RARE, CATS)
-        setmods(t, [m for m in mods(t) if mtype(m) != "set_count"])
-        tainted_templates.append(t)
-    assert len({json.dumps(t, sort_keys=True, ensure_ascii=False) for t in tainted_templates}) == 1, base
-    tainted_item = tainted_templates[0]
     # Correct order: choose the material and its piece count K first (K uniform
     # over 1..kmax).  Then EACH of the K pieces independently becomes iridescent
     # with probability 1/10.  For a given K, exactly T pieces are iridescent with
     # binomial probability C(K,T) * 9^(K-T) / 10^K.  A roll returns one normal
     # stack of K-T pieces plus one iridescent stack of T pieces (absent when 0).
+    # The stacks reference shared deterministic templates from
+    # build_tint_material_helpers; only tiny weighted references live here.
+    def helper(kind, count):
+        return as_ref(f"pubb:internal/material/{tier}/{base}/{kind}_{count}")
     entries = []
     for k in range(1, kmax + 1):
         for t in range(0, k + 1):
             normal_count = k - t
             children = []
             if normal_count:
-                children.append(fresh_item(base, tier, "material", count=normal_count))
+                children.append(helper("normal", normal_count))
             if t:
-                tainted = copy.deepcopy(tainted_item)
-                with_count(tainted, t)
-                children.append(tainted)
+                children.append(helper("tainted", t))
             if len(children) == 1:
                 entry = children[0]
             else:
@@ -1264,6 +1286,8 @@ def build_static_expected():
     for tier in TIERS:
         for base in MATERIAL_TINT_BASES:
             out["pubb/loot_table/tint/material/" + tier + "/" + base + ".json"] = build_tint_material(tier, base)
+            for rel, obj in build_tint_material_helpers(tier, base).items():
+                out["pubb/loot_table/" + rel + ".json"] = obj
     for base in MATERIAL_TINT_BASES:
         out["pubb/loot_table/tint/material/carepackage/" + base + ".json"] = build_tint_material("legendary", base, care=True)
     for tkey in list(TIERS) + ["carepackage"]:
