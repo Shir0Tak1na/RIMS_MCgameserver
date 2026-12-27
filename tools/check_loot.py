@@ -616,6 +616,8 @@ def build_tactic(tier):
 
 
 # Non-metal raw material pools: one plain weighted pool per tier.
+# Airdrop material keeps legendary weights but is capped at 8 rolls.
+CARE_MATERIAL_ROLLS = 8
 MATERIAL_POOLS = {
     "rare": {"rolls": 4, "normal": 9, "iridescent": 1, "empty": 96},
     "epic": {"rolls": 8, "normal": 81, "iridescent": 9, "empty": 1120},
@@ -639,6 +641,7 @@ def build_material(tier, care=False):
     if care:
         tier = "legendary"
     profile = MATERIAL_POOLS[tier]
+    rolls = CARE_MATERIAL_ROLLS if care else profile["rolls"]
     entries = []
     for base in MATERIAL_TINT_BASES:
         entries.append(fresh_item(base, tier, "material", weight=profile["normal"]))
@@ -646,7 +649,7 @@ def build_material(tier, care=False):
         tainted["weight"] = profile["iridescent"]
         entries.append(tainted)
     entries.append({"type": "minecraft:empty", "weight": profile["empty"]})
-    return {"type": "minecraft:generic", "pools": [{"rolls": profile["rolls"], "entries": normalize_entries(entries)}]}
+    return {"type": "minecraft:generic", "pools": [{"rolls": rolls, "entries": normalize_entries(entries)}]}
 
 
 BLOCK_GROUPS = {
@@ -773,6 +776,7 @@ def build_tint_food(tkey, base):
     for state in FOOD_STATES:
         variant = stamp(read_stock("pubb:food/" + state + "_" + base), "iridescent", "food", RARE, CATS)
         setmods(variant, [m for m in mods(variant) if mtype(m) != "set_count"])
+        set_component(variant, "minecraft:enchantment_glint_override", True)
         with_count(variant, stack_count)
         variant["weight"] = 1
         if base == "suspicious_stew":
@@ -1061,7 +1065,7 @@ def build_tier(tier):
 
 
 # Mirrored independent carepackage policy: 5 real pools; non-material bulk rolls are fixed at 3 one-stack rolls, material uses the 12-roll pool.
-CARE_BULK_ROLLS = (3, 3)
+CARE_BULK_ROLLS = (2, 2)
 CARE_CATEGORY_SETS = list(combinations(ALL_CATEGORIES, 5))
 CARE_CATEGORY_SET_DIR = "pubb:offer/carepackage/category_sets/"
 CARE_BULK_DIR = "pubb:offer/carepackage/bulk/"
@@ -1964,8 +1968,19 @@ def check_static_integer_pmfs():
         material_rolls[tier] = kmax
         material_expected[tier] = float(mean)
         material_count_families += 1
-    if build_material("legendary", care=True) != build_material("legendary"):
-        fail("carepackage material pool must equal the legendary 12-roll pool")
+    care_pool = build_material("legendary", care=True)["pools"][0]
+    legend_pool = build_material("legendary")["pools"][0]
+    if care_pool.get("rolls") != CARE_MATERIAL_ROLLS or CARE_MATERIAL_ROLLS != 8:
+        fail("carepackage material pool must roll exactly 8 times")
+    if care_pool.get("entries") != legend_pool.get("entries"):
+        fail("carepackage material pool must keep the legendary weights/entries")
+    care_total = sum(Fraction(e.get("weight", 0)) for e in care_pool.get("entries", []))
+    care_items = sum(Fraction(e.get("weight", 0)) for e in care_pool.get("entries", []) if e.get("type") == "minecraft:item")
+    care_mean = Fraction(CARE_MATERIAL_ROLLS * care_items, care_total)
+    if abs(care_mean - Fraction(13, 3)) > Fraction(1, 100000):
+        fail("carepackage material expected pieces must equal 8*13/24 = 13/3")
+    material_rolls["carepackage"] = CARE_MATERIAL_ROLLS
+    material_expected["carepackage"] = float(care_mean)
     STATS["material_pool_rolls"] = material_rolls
     STATS["material_pool_expected_pieces"] = material_expected
     STATS["material_pool_max_mean_error"] = float(material_mean_error)
@@ -2730,9 +2745,8 @@ def check_artifacts_rockets(docs):
                             fail(bkey + ": bulk entries must be nonempty")
                             ok = False
                         if cat == "material":
-                            prof = MATERIAL_POOLS["legendary"]
-                            if bp[0].get("rolls") != prof["rolls"]:
-                                fail(bkey + ": material bulk must use the legendary 12-roll material pool")
+                            if bp[0].get("rolls") != CARE_MATERIAL_ROLLS:
+                                fail(bkey + ": material bulk must use 8 rolls (legendary weights, airdrop roll cap)")
                                 ok = False
                             if len(bes) != 33 or sum(1 for e in bes if e.get("type") == "minecraft:empty") != 1:
                                 fail(bkey + ": material bulk must be 16 normal + 16 iridescent direct items + one empty")
@@ -2747,8 +2761,8 @@ def check_artifacts_rockets(docs):
                             if ok:
                                 bulk_valid += 1
                             continue
-                        if bp[0].get("rolls") != {"type": "minecraft:uniform", "min": 3, "max": 3}:
-                            fail(bkey + ": bulk rolls must be uniform 3..3; got " + repr(bp[0].get("rolls")))
+                        if bp[0].get("rolls") != {"type": "minecraft:uniform", "min": 2, "max": 2}:
+                            fail(bkey + ": bulk rolls must be uniform 2..2; got " + repr(bp[0].get("rolls")))
                             ok = False
                         for e in bes:
                             if Fraction(e.get("weight", 1)) <= 0:
@@ -2773,7 +2787,7 @@ def check_artifacts_rockets(docs):
                         # categories are capped at 3 stacks per bulk roll. Take
                         # the max/min over all real five-category sets.
                         cat_max = {c: CARE_BULK_ROLLS[1] for c in ALL_CATEGORIES}
-                        cat_max["material"] = MATERIAL_POOLS["legendary"]["rolls"]
+                        cat_max["material"] = CARE_MATERIAL_ROLLS
                         cat_min = {c: CARE_BULK_ROLLS[0] for c in ALL_CATEGORIES}
                         cat_min["material"] = 0
                         STATS["care_supply_min_stacks"] = min(sum(cat_min[c] for c in cs) for cs in CARE_CATEGORY_SETS)
@@ -2793,8 +2807,8 @@ def check_artifacts_rockets(docs):
     if weapon_bulk:
         wbpools = weapon_bulk.get("pools", [])
         if (len(wbpools) != 1 or
-                wbpools[0].get("rolls") != {"type": "minecraft:uniform", "min": 3, "max": 3}):
-            fail("offer/carepackage/bulk/weapon: must be one uniform 3..3 bulk pool")
+                wbpools[0].get("rolls") != {"type": "minecraft:uniform", "min": 2, "max": 2}):
+            fail("offer/carepackage/bulk/weapon: must be one uniform 2..2 bulk pool")
         else:
             wes = wbpools[0].get("entries", [])
             want_w = [
@@ -2963,6 +2977,10 @@ def check_food(docs):
                     if (e.get("weight") == 1 and not flame_kelp
                             and (len(lore) < 2 or lore[-2].get("text") != RARE_LABEL["iridescent"])):
                         fail(key + ": weight-1 tint entry is not iridescent-stamped")
+                    if e.get("weight") == 1 and not flame_kelp and components.get("minecraft:enchantment_glint_override") is not True:
+                        fail(key + ": iridescent food is missing enchantment_glint_override=true")
+                    if e.get("weight") != 1 and components.get("minecraft:enchantment_glint_override") is True:
+                        fail(key + ": ordinary food must stay visually plain (unexpected glint override)")
                     if e.get("weight") != 1:
                         if care:
                             if len(lore) < 2 or lore[-2].get("text") != RARE_LABEL["legendary"]:

@@ -622,8 +622,10 @@ def build_metal_offer(tier):
 # Each roll is independent. Within every non-empty roll the 16 base materials
 # are equiprobable and iridescent:normal = 1:9, so each piece is iridescent
 # with probability 1/10. Empty is just another weighted outcome.
-# rolls R: rare 4, epic 8, legendary/carepackage 12. Empty weights match
-# E[pieces per material hit] to (R+1)/2 = 2.5 / 4.5 / 6.5.
+# rolls R: rare 4, epic 8, legendary 12. Empty weights match E[pieces per
+# material hit] to (R+1)/2 = 2.5 / 4.5 / 6.5. The airdrop reuses the legendary
+# weights (13:1 with the same empty) but rolls only 8 times to curb supply rate.
+CARE_MATERIAL_ROLLS = 8
 MATERIAL_POOLS = {
     "rare": {"rolls": 4, "normal": 9, "iridescent": 1, "empty": 96},
     "epic": {"rolls": 8, "normal": 81, "iridescent": 9, "empty": 1120},
@@ -647,6 +649,7 @@ def build_material(tier, care=False):
     if care:
         tier = "legendary"
     profile = MATERIAL_POOLS[tier]
+    rolls = CARE_MATERIAL_ROLLS if care else profile["rolls"]
     entries = []
     for base in MATERIAL_TINT_BASES:
         entries.append(fresh_item(base, tier, "material", weight=profile["normal"]))
@@ -654,7 +657,7 @@ def build_material(tier, care=False):
         tainted["weight"] = profile["iridescent"]
         entries.append(tainted)
     entries.append({"type": "minecraft:empty", "weight": profile["empty"]})
-    return {"type": "minecraft:generic", "pools": [{"rolls": profile["rolls"], "entries": normalize_entries(entries)}]}
+    return {"type": "minecraft:generic", "pools": [{"rolls": rolls, "entries": normalize_entries(entries)}]}
 
 
 BLOCK_GROUPS = {
@@ -789,6 +792,9 @@ def build_tint_food(tkey, base):
     for state in FOOD_STATES:
         variant = stamp(read_stock("pubb:food/" + state + "_" + base), "iridescent", "food", RARE, CATS)
         setmods(variant, [m for m in mods(variant) if mtype(m) != "set_count"])
+        # Iridescent food must visibly glint like other iridescent gear; the
+        # ordinary entries deliberately do not receive this override.
+        set_component(variant, "minecraft:enchantment_glint_override", True)
         with_count(variant, stack_count)
         variant["weight"] = 1
         if base == "suspicious_stew":
@@ -1098,7 +1104,7 @@ def build_tier(tier):
 # made from single-stack entries: one roll is exactly one output stack.  Thus
 # the five selected categories produce 15..20 supply stacks, plus one guaranteed
 # metal stack and up to two artifact stacks (23 total at the worst case).
-CARE_BULK_ROLLS = (3, 3)
+CARE_BULK_ROLLS = (2, 2)
 CARE_CATEGORY_SETS = list(combinations(ALL_CATEGORIES, 5))
 CARE_CATEGORY_SET_DIR = "pubb:offer/carepackage/category_sets/"
 CARE_BULK_DIR = "pubb:offer/carepackage/bulk/"
