@@ -85,5 +85,6 @@ scoreboard players set was_running rims_game 0
 scoreboard players set #match_live rims_game 0
 scoreboard players set state rims_game 0
 function pubb:gamerule/release
+function pubb:hud/release
 scoreboard players set alive rims_game 0
 tag @a remove alive

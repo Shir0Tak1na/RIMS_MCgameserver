@@ -3,5 +3,6 @@
 function rims:plan/release
 tellraw @a {"text":"[Game] 手动强制入场。","color":"gold"}
 scoreboard players set state rims_game 2
+function pubb:hud/acquire
 scoreboard players set #map_ready rims_game 1
 function pubb:game/lobby_go

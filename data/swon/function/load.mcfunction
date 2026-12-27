@@ -71,3 +71,5 @@ execute unless score #timer swon_timer matches 0.. run scoreboard players set #t
 # 重载时仅在对局中（1..5）保持接管；空闲或仅报名大厅（0/6）则幂等释放。
 execute if score #state swon_state matches 1..5 run function swon:gamerule/acquire
 execute unless score #state swon_state matches 1..5 run function swon:gamerule/release
+execute if score #state swon_state matches 1..6 run function swon:ui/acquire_sidebar
+execute unless score #state swon_state matches 1..6 run function swon:ui/release_sidebar

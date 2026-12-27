@@ -19,7 +19,8 @@ execute unless score state br_state matches 3..5 run function bridge:gamerule/re
 # 与单人判负（#n）。/reload 时压回初值，别让上一次调试的残留带进下一局。
 scoreboard players set #test br_tmp 0
 execute unless score state br_state matches 1.. run scoreboard players set #n br_tmp 0
-execute if score state br_state matches 1.. run scoreboard objectives setdisplay sidebar br_score
+execute if score state br_state matches 1.. run function bridge:ui/acquire_sidebar
+execute unless score state br_state matches 1.. run function bridge:ui/release_sidebar
 scoreboard players set #20 br_tmp 20
 
 # 场地就绪标记每次 /reload 强制作废：

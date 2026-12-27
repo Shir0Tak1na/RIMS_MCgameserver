@@ -15,4 +15,5 @@ execute unless score state cp_state matches 1.. run scoreboard players set state
 execute if score state cp_state matches 0 run function colorparty:gamerule/release
 execute if score state cp_state matches 3..6 run function colorparty:gamerule/acquire
 execute if score state cp_state matches 1..2 if data storage rims:gr owners.pvp[{owner:"colorparty"}] run function colorparty:gamerule/acquire
-execute if score state cp_state matches 1.. run scoreboard objectives setdisplay sidebar cp_hud
+execute if score state cp_state matches 1.. run function colorparty:ui/acquire_sidebar
+execute unless score state cp_state matches 1.. run function colorparty:ui/release_sidebar

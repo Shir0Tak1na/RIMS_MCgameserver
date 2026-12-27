@@ -24,6 +24,7 @@ effect give @a minecraft:instant_health 1 20 true
 scoreboard players set #match_live rims_game 0
 scoreboard players set state rims_game 0
 function pubb:gamerule/release
+function pubb:hud/release
 scoreboard players set alive rims_game 0
 # 回准备区之前先出本局排行榜（分数还在）
 function pubb:rank/settle
