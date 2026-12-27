@@ -10,6 +10,7 @@ function pubb:hud/acquire
 # 先把参赛名单定下来：下面所有「清包 / 发装备 / 加血量」都只对这份名单生效
 tag @a remove alive
 execute in pubb:arena run tag @a[tag=pubb_roster,gamemode=survival] add alive
+tag @a[tag=alive] add pubb_participant
 # 从其他小游戏（尤其是天坑）被拉进 PUBB 的参赛者：先按天坑正常离场规则退出天坑、回主世界等待区，再清包/发装备/空投
 # 这里已确定 alive 名单，且退出天坑不会改动 pubb_roster/alive；随后 drop/launch 或地面模式会把 alive 送进 pubb:arena
 execute as @a[tag=alive,tag=pit_player] run function rims:transfer/leave_pit

@@ -21,8 +21,12 @@ execute in pubb:arena run kill @e[type=minecraft:wither_skull,tag=rims_final_bla
 scoreboard players set #bomb_state safe_zone 0
 # 比赛已经结束，先关掉边界伤害，避免结算画面里还一直掉血
 execute in pubb:arena run worldborder damage amount 0
-execute as @a run attribute @s minecraft:scale modifier remove rims:mushroom_scale
-scoreboard players set @a mushroom_expire 0
+# 兼容旧存档中途升级：先把仍在对局标签里的玩家纳入 pubb_participant，避免清到未参赛路人
+tag @a[tag=alive] add pubb_participant
+tag @a[tag=eliminated] add pubb_participant
+tag @a[tag=skydiving] add pubb_participant
+execute as @a[tag=pubb_participant] run attribute @s minecraft:scale modifier remove rims:mushroom_scale
+scoreboard players set @a[tag=pubb_participant] mushroom_expire 0
 bossbar set phase_barpre visible false
 bossbar set phase_bar0 visible false
 bossbar set phase_bar1 visible false
