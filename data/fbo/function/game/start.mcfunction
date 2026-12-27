@@ -23,7 +23,10 @@ execute if score #in_fbo_enter fbo_tmp matches 0 if score #busy rims_plan matche
 execute if score #in_fbo_enter fbo_tmp matches 0 if score #busy rims_plan matches 1 if score #wipe_done fbo_tmp matches 1 run scoreboard players set #wipe_done fbo_tmp 0
 execute if score #in_fbo_enter fbo_tmp matches 0 if score #busy rims_plan matches 1 run return 0
 
-execute store result score #pending fbo_tmp run execute if entity @a[tag=fbo_pending]
+# 人数校验统一读取 rims_signup 的在线报名人数（调试直开时 min_players 临时为 1，仍只统计 FBO 报名者）。
+function fbo:signup/limits
+function rims:signup/count
+scoreboard players operation #pending fbo_tmp = #pending rims_signup
 execute if score #pending fbo_tmp < min_players fbo_cfg run tellraw @a [{"text":"[FBO] 人数不足：至少需要 ","color":"red"},{"score":{"name":"min_players","objective":"fbo_cfg"},"color":"yellow"},{"text":" 名候场玩家，当前 ","color":"red"},{"score":{"name":"#pending","objective":"fbo_tmp"},"color":"yellow"},{"text":" 人。","color":"red"}]
 execute if score #pending fbo_tmp < min_players fbo_cfg if score #in_fbo_enter fbo_tmp matches 1 run function fbo:game/abort_start
 execute if score #pending fbo_tmp < min_players fbo_cfg if score #wipe_done fbo_tmp matches 1 run function fbo:game/abort_start
@@ -71,8 +74,9 @@ scoreboard players set #alive fbo_tmp 0
 scoreboard players operation #mode fbo_tmp = mode fbo_cfg
 # mode=2（random）在本局发车时随机抽取 to_death(0) 或 to_top(1)；后续只读取已确定的 #mode。
 execute if score #mode fbo_tmp matches 2 store result score #mode fbo_tmp run random value 0..1
-tag @a[tag=fbo_pending] add fbo_participant
-tag @a[tag=fbo_pending] remove fbo_pending
+# 参赛身份只来自统一报名名单：发车瞬间仍是 FBO 报名者的在线玩家转为参赛者，其他玩法/未报名者不参赛。
+tag @a[tag=rims_signup_pending,scores={rims_signup_game=5}] add fbo_participant
+execute as @a[tag=rims_signup_pending,scores={rims_signup_game=5}] run function rims:signup/consume
 tag @a[tag=fbo_participant] add fbo_alive
 execute as @a[tag=fbo_participant,sort=random] run function fbo:lobby/assign_slot
 execute as @a[tag=fbo_participant] run function fbo:player/prepare

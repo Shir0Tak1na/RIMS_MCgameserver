@@ -3,6 +3,8 @@ scoreboard players set cfg_mode swon_cfg 1
 scoreboard players set cfg_stage swon_cfg 60
 scoreboard players set cfg_transition swon_cfg 10
 scoreboard players set cfg_lobby swon_cfg 60
+scoreboard players set cfg_min swon_cfg 1
+scoreboard players set cfg_max swon_cfg 100
 scoreboard players set cfg_x swon_cfg 2
 scoreboard players set cfg_extra swon_cfg 1
 scoreboard players set cfg_small swon_cfg 20

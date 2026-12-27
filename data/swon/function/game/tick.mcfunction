@@ -17,7 +17,7 @@ execute if score #state swon_state matches 2 run function swon:phase/active_tick
 execute if score #state swon_state matches 3 run function swon:final/wait_tick
 execute if score #state swon_state matches 4 run function swon:final/tick
 execute if score #state swon_state matches 1..4 run function swon:ui/tick
-# 报名 BossBar 由 lobby/tick → lobby_bar 独占刷新，不能再走通用 ui/update 覆盖标题和数值
+# 大厅倒计时期间顶部只显示统一条 rims:lobby（由 rims:plan 驱动）；进入对局（state 1..4）后由 ui/tick → ui/update 接管本玩法对局条 swon:phase
 # 归因窗口：swon_hit 倒数到 0 就撤掉「刚挨打」标记与最近攻击者，
 # 免得之后摔落 / 虚空 / 岩浆仍然记到上一个攻击者头上（与 PUBB killfeed/tick 同一套节奏）
 execute as @a[scores={swon_hit=1..}] run scoreboard players remove @s swon_hit 1

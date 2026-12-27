@@ -9,6 +9,5 @@ execute if score #map_dirty swon_map matches 1 run scoreboard players set #need_
 execute unless score #map_ver swon_map matches 3 run scoreboard players set #need_build swon_tmp 1
 # 场地现成：直接告诉计划管理器可以入场（不浪费 20 秒重铺）
 execute if score #need_build swon_tmp matches 0 run function rims:plan/ready
-execute if score #need_build swon_tmp matches 1 run function swon:ui/setup
-execute if score #need_build swon_tmp matches 1 run function swon:ui/build_bar
+# 需要重建时不再另起 swon:phase 建图黄条：顶部只由 rims:lobby 显示“场地准备中”，建好后入场由 game/start 重建本玩法对局条
 execute if score #need_build swon_tmp matches 1 run tellraw @a {"text":"[天弃之子] 正在生成场地图（约 20 秒），建好后自动发车。","color":"yellow"}

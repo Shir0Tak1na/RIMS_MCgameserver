@@ -19,11 +19,11 @@
 
 新增的 8 人击退小游戏，使用独立的 `fbo` 命名空间与 `fbo:arena` 维度：`to_death` 最后存活者获胜，`to_top` 限时击落得分，`random` 发车时随机二选一。聊天栏可点击报名；管理员用 `/function fbo:start` 选择模式并经通用开场计划开启 60 秒报名，也可用 `/function fbo:status`、`/function fbo:stop` 查看或中止。地图支持固定模板注册与 `mapgen` 加权随机模块，详见 [FBO 使用说明](docs/FBO_使用说明.md)、[地图接口](docs/FBO_地图接口.md) 和 [FBO_mapgen](docs/FBO_mapgen.md)。该玩法尚未并入 `v0.9.1` 发布版。
 
-### 开场计划管理器（六个玩法共用）
+### 开场计划管理器（五个报名玩法共用）
 
-四个主线玩法、FBO 与天坑的开场现在走同一条流水线 `rims:plan`：**受理 → 备场 → 倒计时 → 入场**。
+PUBB、战桥、色盲派对、天弃之子与 FBO 的开场走同一条流水线 `rims:plan`：**受理 → 备场 → 倒计时 → 入场**。天坑是随时可进的独立小游戏，不经过开场计划，也不占用计划槽。
 
-**报名流程（2026-12-25）**：PUBB、战桥、色盲派对、天坑的正常开局已接入与 FBO 一致的聊天栏报名：管理员 `<玩法>:start` 开启报名 → 玩家 `<玩法>:join` / `<玩法>:leave` 加入或退出候场 → 倒计时结束按 `min_players..max_players` 校验，达标才发车；人数不足或中途取消时**候场名单保留**。核心统一复用 `data/rims/function/signup/`，不新增 tick；SWON 与 FBO 原有报名流程不改，`pubb:game/run`、`bridge:start/test`、`colorparty:start/test` 等调试/旧直开入口保留。天坑运行中保留 `pit:join` 中途加入，但仅主世界可发起，并会先恢复会话计时/侧栏；战桥与色盲派对只收生存/冒险报名，战桥预选只在空闲或本局 mode1 报名/备场开放。细节见 [报名流程](docs/报名流程.md)。
+**报名流程（2026-12-26；晚补充）**：全部报名玩法统一为同一套聊天栏报名：管理员 `<玩法>:start`（天弃之子为 `swon:lobby`）开启报名 → 玩家 `<玩法>:join` / `<玩法>:leave` 加入或退出 → 倒计时结束按各玩法 `min_players..max_players` 校验，达标才发车，只把报名者转入对局；人数不足或中途取消时**报名名单保留**。PUBB、战桥、色盲派对、天弃之子与 FBO 共用 `data/rims/function/signup/` 的 `rims_signup_pending` / `rims_signup_game`（1..5）与 `rims_plan`，不再各记一份候场名单。**天坑不再在内**：它是随时可进入的独立小游戏，`pit:start`/`pit:join` 空闲时立即开局并入场，对局中仍可从主世界中途加入并恢复计时/侧栏；不设报名时间、人数门槛与开场倒计时，也不占用 `rims_plan`。`pubb:game/run`、`bridge:start/test`、`colorparty:start/test` 等调试/旧直开入口保留；战桥与色盲派对只收生存/冒险报名。细节见 [报名流程](docs/报名流程.md)。 五个报名玩法大厅倒计时统一使用顶部 `rims:lobby` BossBar 与 cue 0 随机大厅曲（`rims:plan` 统一启动/停止）；报名不限维度，天坑对局中也可报名其他玩法，真正发车入场前会自动退出天坑再传送（`rims:transfer/leave_pit`）。
 
 - 互斥从 12 条散落的 `if score … run return 0` 收成一张表（`rims:plan/taken`）；
 - 「等建图」「倒计时」「超时强推 / 建图失败不强推」只在一个地方实现；
@@ -74,7 +74,8 @@ rims:dim/evacuate 送回主世界（位置 + 个人重生点一起复位）
 | `/function bridge:start` / `/function bridge:join` / `/function bridge:leave` | 战桥开启报名 / 玩家报名、退出候场（预选队仍用 `bridge:join/red`、`blue`、`leave`） |
 | `/function colorparty:start` / `/function colorparty:join` / `/function colorparty:leave` | 色盲派对开启报名 / 玩家报名、退出候场 |
 | `/function bridge:status` | 战桥比分与就绪状态 |
-| `/function pit:start` / `/function pit:join` / `/function pit:leave` | 天坑：管理员开启报名 / 玩家报名候场（主世界对局中可直接加入，并恢复计时/侧栏）/ 退出候场或对局 |
+| `/function pit:start` / `/function pit:join` / `/function pit:leave` | 天坑：立即开局 / 进入天坑（空闲直接开局并入场；对局中可从主世界中途加入并恢复计时/侧栏；不设报名）/ 离开对局 |
+| `/function pit:map/list` | 天坑：列出所有已注册地图的编号、模板、名称与当前配置编号 |
 | `/function bridge:debug/build` | 按模板重建战桥场地 |
 | `/function colorparty:debug/build` | 重建派对棋盘 |
 | `/function rims:dim/back` | 把自己送回主世界等待区 |
@@ -167,6 +168,9 @@ pack.mcmeta       数据包元信息
 | [FBO 地图接口](docs/FBO_地图接口.md) | 新增固定地图的钩子、模板、注册与验收 |
 | [FBO_mapgen](docs/FBO_mapgen.md) | 随机地图模块注册、权重抽取与扩展方式 |
 | [FBO 实现说明](docs/FBO_Force_Back_Others.md) | FBO 内部函数索引、状态与开发记录 |
+| [天坑模式](docs/天坑模式.md) | 天坑 The Pit：规则、命令、配置、地图接口摘要与验收步骤 |
+| [天坑初始装备说明](docs/天坑初始装备说明.md) | 9 项起始装备（8 件不可破坏物品 + 32 支箭）、附魔、发放/重发时机与验收 |
+| [天坑地图接口](docs/天坑地图接口.md) | 单维度地图模板、清场/建场/钩子契约、注册新图、换图与排查 |
 | [游戏流程与状态机](docs/游戏流程与状态机.md) | 一局的完整链路、状态表、守卫 |
 | [伤害追溯](docs/伤害追溯.md) | 掉血结算：双方加成拆解、双向伤害、推演公式与已知边界 |
 | [回归测试清单](docs/回归测试清单.md) | 开服前／改包后按表验证 |

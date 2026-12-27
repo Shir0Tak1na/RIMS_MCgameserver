@@ -3,6 +3,7 @@
 > 适用版本：FBO 开发版（基线 `v0.9.1`，分支 `feature/fbo`）  
 > 更新日期：2026-12-24  
 > 状态：代码与数据包静态检查通过；原有玩法、点击报名、三模式菜单与临时羊毛/末影珍珠已实机验证。2026-12-24 后续调整把 MapGen 设为默认地图、把弓的冲击附魔提高到 II，并新增开局持续饱和、开局 2 秒缓慢 IV/失明及末影螨即时清理；这些新增调整尚未实机复测，建议按第 6 节检查。
+> **2026-12-26 统一报名更新**：FBO 报名/候场已并入通用 `rims:signup`（`rims_signup_pending` + `rims_signup_game=5`），旧 `fbo_pending` 标签废弃并由 `/reload` 迁移清理；`join`/`leave`/人数校验/倒计时播报/候场保留规则统一见 [报名流程](报名流程.md)。下文玩法与操作流程不变；文末文件索引及 2026-12-25 历史条目中关于 `fbo_pending`、旧 `lobby/signup_*` 直接驱动计时/发车的描述仅作历史参考，以当前代码与 [报名流程](报名流程.md) 为准。 **2026-12-26 晚补充**：`fbo:join`/`fbo:leave` 放开了主世界限制，任意维度（含天坑对局中）都可报名候场；五玩法大厅统一使用顶部 `rims:lobby` 倒数条和 cue 0 随机大厅曲；入场清包前若仍在天坑对局，会先自动退出天坑回主世界再继续传送（管理员 `fbo:ministerstart` 仍要求主世界调用）。
 
 Force Back Others 是一个最多 8 人参加的击退小游戏：用击退木棍、冲击弓和临时羊毛把对手打下擂台；天空会周期掉落箭和末影珍珠。可玩 **to_death（最后存活者获胜）** 或 **to_top（限时最高分获胜，击落对手 +1 分，掉台立即满状态复活）**，发车时也可选择 **random** 随机抽取这两种模式之一。整套玩法使用独立的 `fbo` 命名空间和 `fbo:arena` 维度，不改原有的计分板、标签、维度、游戏规则或其他小游戏。
 
@@ -11,7 +12,7 @@ Force Back Others 是一个最多 8 人参加的击退小游戏：用击退木�
 ## 1. 快速开始
 
 1. 将数据包放入世界的 `datapacks` 目录；第一次加载或更新维度 JSON 后，**退出重进世界或重启服务器**，让游戏注册 `fbo:arena`。
-2. 玩家可先在主世界点击 `/function fbo:help` 中的 `[点击加入候场]` 或执行 `/function fbo:join` 加入候场；之后管理员执行 `/function fbo:start` 打开模式选择菜单，点击 `[随机模式]`、`[to_death]` 或 `[to_top]`（也可直接执行 `/function fbo:start/random`、`/function fbo:start/to_death`、`/function fbo:start/to_top`），会经通用开场计划在聊天栏公告并开启 **60 秒报名倒计时**。报名广播内可直接点击 `[点击报名]`、`[退出报名]`；已在候场名单里的玩家自动计入报名人数。
+2. 玩家可在任意维度点击 `/function fbo:help` 中的 `[点击加入候场]` 或执行 `/function fbo:join` 加入候场；之后管理员执行 `/function fbo:start` 打开模式选择菜单，点击 `[随机模式]`、`[to_death]` 或 `[to_top]`（也可直接执行 `/function fbo:start/random`、`/function fbo:start/to_death`、`/function fbo:start/to_top`），会经通用开场计划在聊天栏公告并开启 **60 秒报名倒计时**。报名广播内可直接点击 `[点击报名]`、`[退出报名]`；已在候场名单里的玩家自动计入报名人数。
 3. 模式在点击 `start` 的模式选项时确定，本次报名期间锁定。默认仍是 to_death；空闲时可用 `/function fbo:mode/to_death`、`/function fbo:mode/to_top` 或 `/function fbo:mode/random` 预选，对局或报名进行中拒绝切换。若选 random，`game/start` 在真正发车时随机抽取 to_death 或 to_top，并在开局广播实际模式。
 4. 60 秒倒计时归零后，服务器自动统计报名人数：达到 `min_players` 且不超过 `max_players` 才自动发车；人数不足或超上限时会广播原因，本次不发车，候场名单保留，同时释放本次开场计划槽位。管理员在倒计时期间再次执行 `/function fbo:start` 或其三个子命令，只会提示报名仍在进行，不会重置或延长倒计时。
 5. 对局或报名中输入 `/function fbo:status` 查看状态；`/function fbo:stop` 在报名阶段会取消本次报名及对应的开场计划（不发车、保留候场名单、释放计划槽位），在对局阶段会中止本局并送回玩家。
@@ -114,8 +115,8 @@ Force Back Others 是一个最多 8 人参加的击退小游戏：用击退木�
 
 | 命令 | 谁能用 | 作用 |
 | --- | --- | --- |
-| `/function fbo:join` | 主世界玩家 | 加入候场/报名；报名阶段会向全服广播当前报名人数；对局中、满员或重复加入会拒绝 |
-| `/function fbo:leave` | 候场玩家 | 空闲或报名阶段退出候场（报名阶段会广播最新人数）；对局中不可退出 |
+| `/function fbo:join` | 任意维度玩家 | 加入统一报名候场（不限维度）（`rims_signup_pending` + `rims_signup_game=5`）；空闲可预报名，报名阶段人数由 `rims:signup` 统一广播；对局中、清场备场中、满员或重复加入会拒绝 |
+| `/function fbo:leave` | 已报名候场的玩家 | 空闲或 FBO 报名/备场阶段退出统一候场（只摘 FBO 的 pending）；对局中不可退出 |
 | `/function fbo:mode/to_death` | 管理员/命令方块 | 空闲时选择 to_death（最后存活者获胜）；报名或对局中拒绝 |
 | `/function fbo:mode/to_top` | 管理员/命令方块 | 空闲时选择 to_top（限时、立即复活、击落得分）；报名或对局中拒绝 |
 | `/function fbo:mode/random` | 管理员/命令方块 | 空闲时选择 random（下一次正式发车时随机抽取 to_death / to_top）；报名或对局中拒绝 |
@@ -192,7 +193,7 @@ scoreboard players set top_score_window fbo_cfg 200
 ## 5. 注意事项
 
 - **不保存原背包**：入场会清空背包、效果和原有模式；离场统一恢复为生存模式。需要保留玩家原物品时，要另外扩展存档与归还逻辑。
-- **只支持主世界候场**：不支持跨维度报名、中途加入、队伍、断线重连恢复或服务器重启后自动恢复；卡住时用 `/function fbo:stop`。
+- **报名/候场不限维度**：任意维度（含天坑对局中）都可 `/function fbo:join`/`fbo:leave`；入场清包/传送前若仍在天坑对局会先自动退出天坑回主世界；仍不支持中途加入、队伍、断线重连恢复或服务器重启后自动恢复，卡住时用 `/function fbo:stop`。
 - **管理员开启报名，满 60 秒且人数达标才发车**：先由玩家点击 `[点击报名]` 或 `join`（报名期间也可点广播按钮），管理员用 `fbo:start` 的菜单或三个子命令选择模式并开启聊天广播报名；60 秒归零后按当时的 `min_players` / `max_players` 自动决定是否发车。人数不足/超上限不发车且保留候场；`stop` 可取消报名，`ministerstart` 仍用于开发者单人测试。
 - **报名阶段可进出，不能直接发车，也不能换模式**：报名广播每次带 `[点击报名]`、`[退出报名]`，`join`/`leave` 会更新并广播已报名人数；`game/start` 与 `ministerstart` 拒绝，防止绕过 60 秒；`mode/*` 在报名中拒绝。报名不修改玩家的模式、背包或位置；已存在的候场玩家也会计入报名人数。
 - **管理员调试局是加速验收模式**：仅 `ministerstart` / `ministerstart/to_death` / `ministerstart/to_top` 使用 10 秒自动判胜或 20 秒+调用者自动 1 分的规则；正式 `start/*` 的两种实际玩法规则不受影响。调试局也会给调用者计入 1 胜场，介意战绩时不要用调试入口。

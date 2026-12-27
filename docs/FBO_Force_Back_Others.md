@@ -3,6 +3,7 @@
 > 状态：双模式开发版（2026-12-24，含天空周期掉落的箭与末影珍珠、效率 V 剪刀、约 5 秒自动消失的临时羊毛、60 秒聊天报名自动发车、可点击报名与三模式菜单、可按编号注册/选择新地图的地图接口、仿 PUBB 的 MapGen、开局持续饱和与 2 秒缓慢 IV/失明及末影螨即时清理）。新命名空间 `fbo`、新维度 `fbo:arena`，数据包静态检查与地图接口契约检查通过。原有玩法、点击报名、三模式菜单与临时羊毛/末影珍珠已由用户实机验证；**MapGen、地图接口与最新状态效果/清理调整仍以实机复测为准**。
 >
 > 基线：`main` v0.9.1（`c700240`）；开发分支 `feature/fbo`。本功能只新增/修改 `data/fbo/**`、`tools/check_pack.py` 中 FBO 静态检查兼容改动和 `docs/FBO_*.md`，不修改原有函数、标签、维度、计分板、规则或资源。新增地图请从 [FBO 地图接口与新增地图指南](FBO_地图接口.md) 开始。
+> **2026-12-26 统一报名更新**：FBO 的候场/报名名单已并入 `rims:signup`（`rims_signup_pending` + `rims_signup_game=5`）；`fbo:signup/limits` 把 FBO 的 `min_players..max_players` 交给统一校验，`rims:plan` 倒计时期间由 `rims:signup/announce|tick` 统一播报，归零走 `rims:signup/admit_check`，仅在线 `pending(5)` 转为 `fbo_participant` 并消费；`fbo:plan/admit_minister` 自动把调用者登记为统一 pending5（若已报名其他玩法则拒绝），取消/人数不足保留统一名单。旧 `fbo_pending` 仅由 `fbo:on_reload` 清理，不再参与任何流程。下文第 2、3、4 节及文末 `lobby/signup_*`、`fbo_pending` 等涉及旧实现的历史描述以本段和 [报名流程](报名流程.md) 为准。 **2026-12-26 晚补充**：`fbo:join`/`fbo:leave` 不再要求主世界维度（天坑对局中也可报名候场）；大厅倒计时统一使用顶部 `rims:lobby` BossBar 与随机 cue 0 音乐（由 `rims:plan/begin_countdown` 启动、`rims:plan/enter|cancel|release` 停止）；入场 `fbo:player/prepare` 保存回城点前若报名者仍在天坑对局，会先经 `rims:transfer/leave_pit` 退出天坑回主世界再继续清包/传送。
 
 ## 1. 隔离方式
 
@@ -17,8 +18,8 @@
 
 新增自定义维度通常需要让世界重新加载注册表，因此第一次装入（或更新维度 JSON）后请**退出重进世界 / 重启服务器**；只执行 `/reload` 不一定能注册新维度。之后可用 `/reload` 重载函数。
 
-1. 玩家在主世界执行 `/function fbo:join`（或点击 `help`/广播里的 `[点击加入候场]`）加入候场；`help` 和 `join` 成功提示也提供可点击的 `[退出候场]`。
-2. 管理员执行 `/function fbo:start` 打开可点击的模式菜单（`[随机模式]`、`[to_death]`、`[to_top]`），也可直接执行 `/function fbo:start/random`、`/function fbo:start/to_death`、`/function fbo:start/to_top`。选中/直达后经通用开场计划 `rims:plan` 开启 60 秒聊天报名并全服广播；广播里的 `[点击报名]`/`[退出报名]` 可直接执行 `join`/`leave`，报名期间其他主世界玩家可继续使用聊天按钮或命令，已候场者自动计入人数。
+1. 玩家在任意维度执行 `/function fbo:join`（或点击 `help`/广播里的 `[点击加入候场]`）加入候场；`help` 和 `join` 成功提示也提供可点击的 `[退出候场]`。
+2. 管理员执行 `/function fbo:start` 打开可点击的模式菜单（`[随机模式]`、`[to_death]`、`[to_top]`），也可直接执行 `/function fbo:start/random`、`/function fbo:start/to_death`、`/function fbo:start/to_top`。选中/直达后经通用开场计划 `rims:plan` 开启 60 秒聊天报名并全服广播；广播里的 `[点击报名]`/`[退出报名]` 可直接执行 `join`/`leave`，报名期间其他在线玩家（不限维度）可继续使用聊天按钮或命令，已候场者自动计入人数。
 3. 倒计时归零后自动统计报名人数：`min_players ≤ 人数 ≤ max_players` 才调用 `game/start` 自动建台并发车；random 在本局发车时随机解析为 to_death 或 to_top 并广播实际规则；人数不足或超上限时广播原因，不发车并保留候场名单。倒计时期间重复 `start` 或任一 `start/*` 不会重置或延长，也不会改变已锁定模式。
 4. 报名或对局中执行 `/function fbo:status` 查看状态；`/function fbo:stop` 在报名阶段取消本次报名并发通知，在对局阶段中止并送回所有参赛者。
 5. 空闲时 `/function fbo:leave` 退出候场；`/function fbo:help` 查看游戏内命令索引（含点击加入/退出、`start` 菜单、三个 `start/*` 直达入口）。
@@ -89,8 +90,8 @@ scoreboard players set map fbo_cfg 1
 
 | 函数 | 作用 |
 | --- | --- |
-| `fbo:join` | 主世界玩家加入候场/报名；报名中广播最新报名人数；对局中、满员或重复加入会拒绝 |
-| `fbo:leave` | 空闲或报名阶段退出候场（报名中广播人数变化）；对局中不可退出 |
+| `fbo:join` | 任意维度玩家（包括天坑对局中的玩家）加入统一报名候场（`rims_signup_pending` + `rims_signup_game=5`）；报名中由 `rims:signup` 统一播报人数；对局中、清场中、满员或重复报名会拒绝。正式入场时若仍在天坑对局中，会先退出天坑再继续 FBO 候场转场 |
+| `fbo:leave` | 空闲或 FBO 报名/备场阶段退出统一候场（只退 FBO 的 pending5）；对局中不可退出 |
 | `fbo:start` | 管理员空闲时在聊天栏显示模式菜单：`[随机模式]`、`[to_death]`、`[to_top]` 三个可点击按钮；报名中重复调用只提示，不重置；对局中拒绝 |
 | `fbo:start/random` | 管理员空闲时设 `mode=2`（发车时随机解析 to_death/to_top）并开启 60 秒报名（state 2、#signup=60）；报名中拒绝且不重置 |
 | `fbo:start/to_death` | 管理员空闲时设 `mode=0` 并开启 60 秒报名；报名中拒绝且不重置 |
@@ -251,7 +252,7 @@ data/fbo/
 - 静态检查通过不等同于实机通过：`advancement` 的触发器条件、`@s`/`execute on attacker` 的上下文、`loot give`/`effect`/title 等命令的实际运行结果，以及 to_top 伤害归因和紧邻边界 tick，都需要在 Minecraft 26.3 中验证；本开发环境未启动游戏/服务器。
 - 新维度第一次注册可能需要重启世界；`start` 先由 `arena/reserve_chunks` 对 `forceload` 4×4 区块（x/z=-32..31），`arena/wipe` 再分 55 段清空 x/z=-32..31、y=-64..319（每段最多 28672 格，低于原版 `max_block_modifications` 默认上限 32768）并清非玩家实体，然后 `#fbo:map/build` 建当前图；不依赖其他数据包调高该规则。
 - 回城依赖把入场前坐标写入玩家实体 `Pos` 再传送到主世界；若实机发现坐标同步/精度问题，优先改为宏传送或固定安全回城点，不要改主世界规则。
-- 当前只接受主世界候场，不支持跨维度报名、队伍、对局中途加入、断线重连恢复或服务器重启后的对局/报名自动恢复；管理员 `stop` 可清理卡住的对局或报名。`fbo:on_reload` 会在 `/reload` 时清理孤立的 state2/3（报名或清场）并释放票据，但正在运行的对局 tick 仍可能被 reload 打断，建议只在对局空闲时 reload；异常时用 `fbo:stop` 收尾。
+- 当前报名/候场不限维度（`fbo:join`/`fbo:leave` 不再检查主世界；管理员 `fbo:ministerstart` 仍要求主世界，天坑对局中报名的玩家会在 FBO 入场清包/传送前自动退出天坑）；不支持队伍、对局中途加入、断线重连恢复或服务器重启后的对局/报名自动恢复；管理员 `stop` 可清理卡住的对局或报名。`fbo:on_reload` 会在 `/reload` 时清理孤立的 state2/3（报名或清场）并释放票据，但正在运行的对局 tick 仍可能被 reload 打断，建议只在对局空闲时 reload；异常时用 `fbo:stop` 收尾。
 - 报名/清场/对局中执行 `/reload` 仍可能清掉已调度的函数；`fbo:on_reload` 负责回收孤立的报名/清场状态，进行中的对局异常时用 `fbo:stop` 收尾。最新 `dac6339` 改用 `arena/wipe_step` 每 tick 清 28 层，不再依赖单条巨大 fill 链。
 - **2026-12-24 擂台扩大（尚未实机验证）**：默认地图 `classic49` 由旧 27×27 扩为 49×49，加载/清理区为 4×4 区块；四角缺口由 3×3 扩为 5×5，四根掩体柱由 2×2×2 改为 3×3×2，中心标点改为 5×5，出生点外扩至半径约 21 格（8 个槽位坐标现已位于 `maps/classic49/spawn.mcfunction`，`lobby/enter` 与 `mode/fall_top` 不再内嵌坐标）。`blocks/clear_all` 仍扫描 x/z=-32..31 全高度（55 段、每段 64×64×7=28672<32768）。实机需复测新尺寸、出生点是否卡方块及大范围填充表现；旧存档需在非报名/对局时 `/reload` 后重新发车以重建擂台。
 - **2026-12-24 地图接口（尚未实机验证，静态检查/契约检查通过）**：`map fbo_cfg` 默认0、合法0..999；新增 `map/resolve`、`map/list`、`arena/wipe`、`maps/classic49/*`、`maps/_template/*`（未登记）及 `tags/function/map/*`。`game/start` 现按序 reserve→wipe→`#fbo:map/build`；`lobby/enter` 调 `#fbo:map/spawn`；`tick_in_arena` 用 `#fall_y`；`fall_top` 调 `#fbo:map/spawn` 后 `probe_height`；`eliminate` 调 `#fbo:map/spectate`；`event/tick` 调 `#fbo:map/tick`；`cleanup`/`stop` 调 `#fbo:map/cleanup`。需要实机重点验证：函数标签在 26.3 中加载/调用、模板新图（示例 9×9 石台）完整可发车、非 default 图 `#fall_y` 淘汰/复活、切成新图时旧图清理与 `arena/wipe` 清空无残留、未注册/越界回退、`map/list` 输出，以及 `/reload` 后标签更新。验收清单见接口指南第 6 节和使用说明第 6 节第 14–15 条。

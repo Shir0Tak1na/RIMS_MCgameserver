@@ -6,7 +6,7 @@ bossbar set swon:phase style progress
 bossbar set swon:phase players @a
 bossbar set swon:phase visible true
 scoreboard objectives add swon_hud dummy "天弃之子"
-scoreboard objectives setdisplay sidebar swon_hud
+function swon:ui/acquire_sidebar
 data modify storage swon:ui titles set value []
 data modify storage swon:ui shown set value []
 scoreboard players set #title_on swon_tmp 0

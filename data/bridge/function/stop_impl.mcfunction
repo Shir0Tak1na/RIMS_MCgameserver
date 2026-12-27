@@ -33,9 +33,7 @@ tag @a remove br_scored
 tag @a remove br_spec
 tag @a remove br_need
 
-gamerule keep_inventory false
-gamerule pvp true
-gamerule immediate_respawn true
+function bridge:gamerule/release
 
 scoreboard players set state br_state 0
 # 把分队/守卫用的旗子全部压回初值：残留的 #test / #n / #r / #b 会让下一局的分队与判负判断错位

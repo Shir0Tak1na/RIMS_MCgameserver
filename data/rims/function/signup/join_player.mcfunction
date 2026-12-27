@@ -1,7 +1,8 @@
 # 报名/候场核心（调用方先写好 limits，并已检查本玩法自己的运行状态）
 execute unless entity @s[type=minecraft:player] run return 0
-execute unless dimension minecraft:overworld run tellraw @s {"text":"[RIMS] 请在主世界报名/候场。","color":"red"}
-execute unless dimension minecraft:overworld run return 0
+# 只接受五个统一报名玩法（1..5）；天坑独立直入，不使用这里的报名名单。
+# 不限维度：正在天坑对局中的玩家也可以报名/候场；被征召入场时由目标玩法先调用正常的天坑离场再传送。
+execute unless score #game rims_signup matches 1..5 run return 0
 # 有开场计划正在进行时：只能报当前玩法的名；直开模式（mode 2）不开放报名
 execute if score plan_phase rims_plan matches 1..5 unless score #game rims_signup = plan_game rims_plan run tellraw @s {"text":"[RIMS] 另一场对局正在备场或报名，请稍后再试。","color":"red"}
 execute if score plan_phase rims_plan matches 1..5 unless score #game rims_signup = plan_game rims_plan run return 0

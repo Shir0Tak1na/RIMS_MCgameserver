@@ -4,7 +4,7 @@ execute as @a[tag=swon_participant] in minecraft:overworld run function swon:pla
 # 兜底：观众 / 没报名的也送出场地，重建前场地必须是空的
 function rims:dim/evacuate
 # 下一局要重铺地图
-gamerule keep_inventory false
+function swon:gamerule/release
 scoreboard players set #map_dirty swon_map 1
 scoreboard players set #state swon_state 0
 scoreboard players set #phase swon_phase 0

@@ -23,14 +23,17 @@ tellraw @a {"text": "域栊™集成处理程式 已就绪.", "color": "#95ffe9"
 tellraw @a {"text": "R.I.M.S. 準備完了.", "color": "#95ffe9", "bold": true}
 tellraw @a {"text": "当前版本Latest,2026/12/23,ver0.9.1","color": "#1fffa5"}
 
-# 通用开场计划管理器：计分板 + 钩子表（七个玩法的开场都接入这里）
+# 通用开场计划管理器：计分板 + 钩子表（PUBB/战桥/色盲派对/天弃之子/FBO/单挑 的报名开场接入这里；天坑独立随时进入）
 function rims:plan/load
 
-# 通用报名/候场服务（FBO 保留自己的报名实现，其余玩法复用这里）
+# 通用报名/候场服务（PUBB/战桥/色盲派对/天弃之子/FBO 全部复用这里；天坑不参与报名）
 function rims:signup/load
 
 # 通用 UI 侧栏所有权服务
 function rims:ui/load
+
+# 通用 gamerule 原值快照与所有权服务
+function rims:gamerule/load
 
 # 音乐播放：计分板 + 先停一遍上一轮残留
 function rims:music/load
@@ -60,7 +63,7 @@ function bridge:trace_adapt/load
 # 分发：大逃杀（PUBB）
 function pubb:load
 
-# FBO /reload 状态恢复与孤立备场/报名清理（需在 pubb:hud/setup 注册 default_sidebar 之后执行）
+# FBO /reload 状态恢复与孤立备场/报名清理（需在 rims:ui/load 与 pubb:load 之后执行）
 function fbo:on_reload
 
 # Duel /reload 恢复与孤立报名清理

@@ -81,7 +81,7 @@ execute unless score #map fbo_tmp matches <你的编号> run return 0
 - `map fbo_cfg`：地图编号配置；当前只启用 `1=mapgen`，`0=classic49` 已停用，加载时 `0` 或越界值会改为 `1`。
 - `#map fbo_tmp`：本次发车解析后的活动地图编号；所有运行时钩子只用它。
 - `#map_ok fbo_tmp`：`resolve` 每次调用前清零；被匹配图的 `meta` 设 `1` 表示注册成功。
-- `#build_ok fbo_tmp`：`game/start` 调用 `#fbo:map/build` 前清零；活动图的 `build` 建造成功时设 `1`，否则发车中止且保留 `fbo_pending` 在主世界。
+- `#build_ok fbo_tmp`：`game/start` 调用 `#fbo:map/build` 前清零；活动图的 `build` 建造成功时设 `1`，否则发车中止并保留统一报名名单（`rims_signup_pending` / `rims_signup_game=5`；旧 `fbo_pending` 已废弃）在主世界。
 - `#fall_y fbo_tmp`：淘汰线。每 tick 玩家 `fbo_py`（整数 Y）`<= #fall_y` 时：
   - `to_death` → `player/eliminate` → `spectate`；
   - `to_top` → `mode/fall_top` 计分、临时随机选 1..8 槽位并调用 `spawn` 立即复活，随后恢复本局固定槽位。

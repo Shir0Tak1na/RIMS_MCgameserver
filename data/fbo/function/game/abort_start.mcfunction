@@ -1,5 +1,5 @@
 # 发车中止统一清理：用于地图解析失败、建图失败或人数异常。
-# 绝不触碰 fbo_pending：候场玩家留在主世界，不加 fbo_participant/fbo_alive，不传送，不发装备，不启 game/tick。
+# 绝不触碰统一报名名单 rims_signup_pending：报名玩家留在主世界，不加 fbo_participant/fbo_alive，不传送，不发装备，不启 game/tick。
 schedule clear fbo:game/tick
 schedule clear fbo:lobby/signup_tick
 function fbo:arena/wipe_cancel
@@ -23,7 +23,7 @@ function fbo:ui/release_sidebar
 # 仅在 FBO 自己持有 rims:plan 槽位时处理（Issue #9 防误伤其他玩法）。
 # phase 4（正处于 rims:plan/enter 内）置 plan_reject 交由 rims:plan/enter 走 cancel 记录结果 2 并释放；
 # 其他阶段直接 release。
-execute if score plan_game rims_plan matches 5 if score plan_phase rims_plan matches 4 run scoreboard players set #abort_silent fbo_tmp 1
+execute if score plan_game rims_plan matches 5 if score plan_phase rims_plan matches 4 run scoreboard players set #abort_silent rims_signup 1
 execute if score plan_game rims_plan matches 5 if score plan_phase rims_plan matches 4 run scoreboard players set plan_reject rims_plan 1
 execute if score plan_game rims_plan matches 5 if score plan_phase rims_plan matches 1..3 run function rims:plan/release
 execute if score plan_game rims_plan matches 5 if score plan_phase rims_plan matches 5 run function rims:plan/release

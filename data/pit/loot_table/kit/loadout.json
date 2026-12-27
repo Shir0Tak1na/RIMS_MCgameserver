@@ -7,13 +7,45 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:iron_sword",
-          "modifier": {
-            "type": "minecraft:set_enchantments",
-            "enchantments": {
-              "minecraft:sharpness": 1,
-              "minecraft:unbreaking": 2
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:unbreakable": {}
+              }
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:sharpness": 1,
+                "minecraft:unbreaking": 2
+              }
             }
-          }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_axe",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:unbreakable": {}
+              }
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:sharpness": 1,
+                "minecraft:unbreaking": 2
+              }
+            }
+          ]
         }
       ]
     },
@@ -23,13 +55,38 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:bow",
-          "modifier": {
-            "type": "minecraft:set_enchantments",
-            "enchantments": {
-              "minecraft:power": 1,
-              "minecraft:unbreaking": 2
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:unbreakable": {}
+              }
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:power": 1,
+                "minecraft:unbreaking": 2
+              }
             }
-          }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:shield",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:unbreakable": {}
+              }
+            }
+          ]
         }
       ]
     },
@@ -39,13 +96,21 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:iron_helmet",
-          "modifier": {
-            "type": "minecraft:set_enchantments",
-            "enchantments": {
-              "minecraft:protection": 1,
-              "minecraft:unbreaking": 2
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:unbreakable": {}
+              }
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:protection": 1,
+                "minecraft:unbreaking": 2
+              }
             }
-          }
+          ]
         }
       ]
     },
@@ -55,13 +120,21 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:iron_chestplate",
-          "modifier": {
-            "type": "minecraft:set_enchantments",
-            "enchantments": {
-              "minecraft:protection": 1,
-              "minecraft:unbreaking": 2
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:unbreakable": {}
+              }
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:protection": 1,
+                "minecraft:unbreaking": 2
+              }
             }
-          }
+          ]
         }
       ]
     },
@@ -71,13 +144,21 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:iron_leggings",
-          "modifier": {
-            "type": "minecraft:set_enchantments",
-            "enchantments": {
-              "minecraft:protection": 1,
-              "minecraft:unbreaking": 2
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:unbreakable": {}
+              }
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:protection": 1,
+                "minecraft:unbreaking": 2
+              }
             }
-          }
+          ]
         }
       ]
     },
@@ -87,13 +168,21 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:iron_boots",
-          "modifier": {
-            "type": "minecraft:set_enchantments",
-            "enchantments": {
-              "minecraft:protection": 1,
-              "minecraft:unbreaking": 2
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:unbreakable": {}
+              }
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:protection": 1,
+                "minecraft:unbreaking": 2
+              }
             }
-          }
+          ]
         }
       ]
     }

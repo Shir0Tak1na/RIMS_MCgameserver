@@ -27,6 +27,5 @@ execute unless score #wipe_done fbo_tmp matches 0.. run scoreboard players set #
 execute unless score #wipe_mode fbo_tmp matches 0.. run scoreboard players set #wipe_mode fbo_tmp 0
 execute unless score #dev_cfg_saved fbo_tmp matches 0.. run scoreboard players set #dev_cfg_saved fbo_tmp 0
 execute unless score #wool_has_bounds fbo_tmp matches 0.. run scoreboard players set #wool_has_bounds fbo_tmp 0
-execute unless score #abort_silent fbo_tmp matches 0.. run scoreboard players set #abort_silent fbo_tmp 0
 execute unless score #req_mode fbo_tmp matches -2147483648.. run scoreboard players set #req_mode fbo_tmp -1
 function fbo:config/defaults
