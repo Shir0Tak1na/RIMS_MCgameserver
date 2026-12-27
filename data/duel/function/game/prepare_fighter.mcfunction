@@ -11,7 +11,8 @@ scoreboard players set @s duel_death 0
 scoreboard players add @s duel_wins 0
 # 接入 RIMS 通用伤害追溯层 trace:
 tag @s add trace_on
-scoreboard players operation @s trace_id = @s duel_slot
+scoreboard players add #pid rims_kf 1
+scoreboard players operation @s trace_id = #pid rims_kf
 function trace:reset_one
 scoreboard players set @s trace_out 0
 scoreboard players set @s trace_in 0

@@ -12,5 +12,7 @@ fill 4 63 4 5 64 5 minecraft:air
 # A / B 出生标点
 setblock 0 64 -4 minecraft:light_blue_concrete
 setblock 0 64 4 minecraft:red_concrete
+execute unless block 0 64 -4 minecraft:light_blue_concrete run return 0
+execute unless block 0 64 4 minecraft:red_concrete run return 0
 scoreboard players set #build_ok duel_tmp 1
 return 1

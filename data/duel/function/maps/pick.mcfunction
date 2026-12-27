@@ -2,15 +2,20 @@
 # 池内地图 >= 2 张时，若随机命中上一局地图则自动顺移一位，避免连续重复。
 function duel:maps/pools
 data modify storage duel:data map_name set value "自定义地图"
-# 若管理员通过 scoreboard players set map duel_cfg <编号> 指定了固定地图，直接使用
-execute if score map duel_cfg matches 1.. run scoreboard players operation #map duel_tmp = map duel_cfg
-execute if score map duel_cfg matches 1.. run return 1
-
-# 复制对应地图池到 active_pool，并读取上一次该池抽到的地图编号
+# 先加载本局 Kit 对应的地图池，再校验管理员固定地图是否属于该池。
 data modify storage duel:maps active_pool set from storage duel:maps pool_arena
 scoreboard players operation #prev_map duel_tmp = #last_map_p1 duel_tmp
 execute if score #map_pool duel_tmp matches 2 run data modify storage duel:maps active_pool set from storage duel:maps pool_sumo
 execute if score #map_pool duel_tmp matches 2 run scoreboard players operation #prev_map duel_tmp = #last_map_p2 duel_tmp
+
+# 管理员固定地图仍可用于单图测试，但不能跨越 Kit 的地图池。
+execute if score map duel_cfg matches 1.. store result storage duel:maps args.id int 1 run scoreboard players get map duel_cfg
+scoreboard players set #map_valid duel_tmp 0
+execute if score map duel_cfg matches 1.. run function duel:maps/validate_override with storage duel:maps args
+execute if score #map_valid duel_tmp matches 1 run scoreboard players operation #map duel_tmp = map duel_cfg
+execute if score #map_valid duel_tmp matches 1 run function duel:maps/get_by_id with storage duel:maps args
+execute if score #map_valid duel_tmp matches 1 run data modify storage duel:data map_name set from storage duel:maps picked.name
+execute if score #map_valid duel_tmp matches 1 run return 1
 
 execute store result score #pool_len duel_tmp run data get storage duel:maps active_pool
 # 兜底：若池为空，回退默认基础图

@@ -1,5 +1,8 @@
 # 分 tick 清场推进器：每 tick 清 4 段（12 层，峰值 110,592 格），7 tick 完成全 6×6 区块清场
 execute unless score #wipe_active duel_tmp matches 1 run return 0
+execute store result score #chunks_loaded duel_tmp run function duel:arena/chunks_loaded
+execute unless score #chunks_loaded duel_tmp matches 1 run schedule function duel:arena/wipe_step 1t
+execute unless score #chunks_loaded duel_tmp matches 1 run return 0
 function duel:arena/wipe_step_one
 function duel:arena/wipe_step_one
 function duel:arena/wipe_step_one

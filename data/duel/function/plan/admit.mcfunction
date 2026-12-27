@@ -14,4 +14,5 @@ execute unless score #kit_ok duel_tmp matches 1 run return 0
 tag @a[tag=duel_pending] remove duel_pending
 scoreboard players operation #signup duel_tmp = signup_sec duel_cfg
 scoreboard players set #abort_silent duel_tmp 0
+scoreboard players set #build_ok duel_tmp 0
 scoreboard players set #state duel_state 1

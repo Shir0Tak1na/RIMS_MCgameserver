@@ -17,5 +17,7 @@ fill 17 73 -16 17 82 16 minecraft:barrier
 # 出生点标记
 setblock 0 64 -13 minecraft:light_blue_concrete
 setblock 0 64 13 minecraft:red_concrete
+execute unless block 0 64 -13 minecraft:light_blue_concrete run return 0
+execute unless block 0 64 13 minecraft:red_concrete run return 0
 scoreboard players set #build_ok duel_tmp 1
 return 1

@@ -1,5 +1,6 @@
 # Duel 单挑：初始化计分板与默认配置（可重复调用，绝不重置运行中的状态）。
 scoreboard objectives add duel_state dummy
+scoreboard objectives add rims_kf dummy "RIMS Killfeed"
 scoreboard objectives add duel_cfg dummy
 scoreboard objectives add duel_tmp dummy
 scoreboard objectives add duel_slot dummy
