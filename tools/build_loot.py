@@ -613,90 +613,45 @@ def build_metal_offer(tier):
     return make_offer(entries)
 
 
-def build_material(tier, care=False):
-    tint_tier = "carepackage" if care else tier
-    oent = [as_ref(f"pubb:tint/material/{tint_tier}/{base}", 45) for base in MATERIAL_TINT_BASES]
-    oent.append({"type": "minecraft:empty", "weight": 80})
-    return {"type": "minecraft:generic", "pools": [{"rolls": 1, "entries": normalize_entries(oent)}]}
+# ---------------------------------------------------------------------------
+# Non-metal raw materials (one plain weighted pool per tier)
+# ---------------------------------------------------------------------------
+# Each roll is independent. Within every non-empty roll the 16 base materials
+# are equiprobable and iridescent:normal = 1:9, so each piece is iridescent
+# with probability 1/10. Empty is just another weighted outcome.
+# rolls R: rare 4, epic 8, legendary/carepackage 12. Empty weights match
+# E[pieces per material hit] to (R+1)/2 = 2.5 / 4.5 / 6.5.
+MATERIAL_POOLS = {
+    "rare": {"rolls": 4, "normal": 9, "iridescent": 1, "empty": 96},
+    "epic": {"rolls": 8, "normal": 81, "iridescent": 9, "empty": 1120},
+    "legendary": {"rolls": 12, "normal": 117, "iridescent": 13, "empty": 1760},
+}
 
 
-CARE_MATERIAL_TINT_KMAX = 12
-
-
-def build_tint_material_helpers(tier, base):
-    """One shared deterministic item template per kind and fixed stack count.
-    The binomial outcome table only references these templates, so the long
-    name/lore/components are serialized once per (tier, base, kind, count)
-    instead of once per outcome (which repeated each template up to 8.5 times).
-    """
-    kmax = {"rare": 8, "epic": 12, "legendary": 16}[tier]
-    normal_item = fresh_item(base, tier, "material")
-    tainted_templates = []
+def material_iridescent_item(base):
+    templates = []
     for template in read_stock_variants("pubb:tainted/" + base):
         t = stamp(template, "iridescent", "material", RARE, CATS)
         setmods(t, [m for m in mods(t) if mtype(m) != "set_count"])
         t.pop("weight", None)
-        tainted_templates.append(t)
-    assert len({json.dumps(t, sort_keys=True, ensure_ascii=False) for t in tainted_templates}) == 1, base
-    tainted_item = tainted_templates[0]
-    out = {}
-    for kind, item in (("normal", normal_item), ("tainted", tainted_item)):
-        for count in range(1, kmax + 1):
-            e = copy.deepcopy(item)
-            setmods(e, [m for m in mods(e) if mtype(m) != "set_count"])
-            e.pop("weight", None)
-            e.pop("quality", None)
-            with_count(e, count)
-            rel = f"internal/material/{tier}/{base}/{kind}_{count}"
-            out[rel] = {"type": "minecraft:generic", "pools": [{"rolls": 1, "entries": [e]}]}
-    # A mixed normal+iridescent outcome is ONE weighted choice at the top level.
-    # Vanilla group/sequence entries do NOT emit every child in a roll; they pick
-    # one. A referenced table with two real independent pools DOES emit both
-    # stacks, so each mixed (K,T) gets its own tiny two-pool table.
-    for k in range(2, kmax + 1):
-        for t in range(1, k):
-            normal_ref = as_ref(f"pubb:internal/material/{tier}/{base}/normal_{k - t}")
-            tainted_ref = as_ref(f"pubb:internal/material/{tier}/{base}/tainted_{t}")
-            out[f"internal/material/{tier}/{base}/mixed_{k}_{t}"] = {"type": "minecraft:generic", "pools": [{"rolls": 1, "entries": [normal_ref]}, {"rolls": 1, "entries": [tainted_ref]}]}
-    return out
+        t.pop("quality", None)
+        templates.append(t)
+    assert len({json.dumps(t, sort_keys=True, ensure_ascii=False) for t in templates}) == 1, base
+    return templates[0]
 
 
-def build_tint_material(tier, base, care=False):
-    kmax = CARE_MATERIAL_TINT_KMAX if care else {"rare": 8, "epic": 12, "legendary": 16}[tier]
+def build_material(tier, care=False):
     if care:
-        # Legacy carepackage tint copy: not reachable from any draw entry point.
-        # Keep its original weighted rolls and 1..6 stock counts byte-identical.
-        tainted_stock = read_stock_variants("pubb:tainted/" + base)
-        entries = [fresh_item(base, tier, "material", weight=9)]
-        variant_weight = Fraction(1, len(tainted_stock))
-        for template in tainted_stock:
-            t = stamp(template, "iridescent", "material", RARE, CATS)
-            t["weight"] = variant_weight
-            entries.append(t)
-        return rawwith(entries, (1, kmax))
-    # Correct order: choose the material and its piece count K first (K uniform
-    # over 1..kmax).  Then EACH of the K pieces independently becomes iridescent
-    # with probability 1/10.  For a given K, exactly T pieces are iridescent with
-    # binomial probability C(K,T) * 9^(K-T) / 10^K.  A roll returns one normal
-    # stack of K-T pieces plus one iridescent stack of T pieces (absent when 0).
-    # The stacks reference shared deterministic templates from
-    # build_tint_material_helpers; only tiny weighted references live here.
-    prefix = f"pubb:internal/material/{tier}/{base}/"
+        tier = "legendary"
+    profile = MATERIAL_POOLS[tier]
     entries = []
-    for k in range(1, kmax + 1):
-        for t in range(0, k + 1):
-            normal_count = k - t
-            if normal_count and t:
-                # One weighted choice; the referenced two-pool table emits both stacks.
-                entry = as_ref(prefix + f"mixed_{k}_{t}")
-            elif normal_count:
-                entry = as_ref(prefix + f"normal_{normal_count}")
-            else:
-                entry = as_ref(prefix + f"tainted_{t}")
-            entry["weight"] = (Fraction(factorial(k), factorial(t) * factorial(k - t))
-                               * Fraction(9 ** normal_count, 10 ** k * kmax))
-            entries.append(entry)
-    return {"type": "minecraft:generic", "pools": [{"rolls": 1, "entries": normalize_high_precision_entries(entries)}]}
+    for base in MATERIAL_TINT_BASES:
+        entries.append(fresh_item(base, tier, "material", weight=profile["normal"]))
+        tainted = material_iridescent_item(base)
+        tainted["weight"] = profile["iridescent"]
+        entries.append(tainted)
+    entries.append({"type": "minecraft:empty", "weight": profile["empty"]})
+    return {"type": "minecraft:generic", "pools": [{"rolls": profile["rolls"], "entries": normalize_entries(entries)}]}
 
 
 BLOCK_GROUPS = {
@@ -1140,7 +1095,7 @@ def build_tier(tier):
 # made from single-stack entries: one roll is exactly one output stack.  Thus
 # the five selected categories produce 15..20 supply stacks, plus one guaranteed
 # metal stack and up to two artifact stacks (23 total at the worst case).
-CARE_BULK_ROLLS = (3, 4)
+CARE_BULK_ROLLS = (3, 3)
 CARE_CATEGORY_SETS = list(combinations(ALL_CATEGORIES, 5))
 CARE_CATEGORY_SET_DIR = "pubb:offer/carepackage/category_sets/"
 CARE_BULK_DIR = "pubb:offer/carepackage/bulk/"
@@ -1202,19 +1157,8 @@ def build_care_bulk(cat):
     elif cat == "ammo":
         entries = copy.deepcopy(build_ammo("legendary")["pools"][0]["entries"])
     elif cat == "material":
-        raw = build_material("legendary", care=True)
-        entries = []
-        for outer in raw["pools"][0]["entries"]:
-            if outer["type"] != "minecraft:loot_table":
-                continue
-            base = outer["value"].rsplit("/", 1)[-1]
-            inner = build_tint_material("legendary", base, care=True)["pools"][0]["entries"]
-            for leaf in inner:
-                q = copy.deepcopy(leaf)
-                q["weight"] = Fraction(q.get("weight", 1)) * Fraction(outer["weight"], 1)
-                with_count(q, (1, CARE_MATERIAL_TINT_KMAX))
-                entries.append(q)
-        entries = normalize_entries(entries)
+        # Carepackage uses the same clean legendary material pool as ground boxes.
+        return build_material("legendary", care=True)
     elif cat == "food":
         outer = build_food("legendary", care=True)["pools"][0]["entries"]
         entries = []
@@ -1291,7 +1235,7 @@ def build_static_expected():
         out["pubb/loot_table/offer/" + tier + "/armor.json"] = add_empty_probability(build_armor(tier))
         out["pubb/loot_table/offer/" + tier + "/tool.json"] = add_empty_probability(build_tool(tier))
         out["pubb/loot_table/offer/" + tier + "/tactic.json"] = add_empty_probability(build_tactic(tier))
-        out["pubb/loot_table/offer/" + tier + "/material.json"] = add_empty_probability(build_material(tier))
+        out["pubb/loot_table/offer/" + tier + "/material.json"] = build_material(tier)
         out["pubb/loot_table/offer/" + tier + "/block.json"] = add_empty_probability(build_block(tier))
         out["pubb/loot_table/offer/" + tier + "/food.json"] = add_empty_probability(build_food(tier))
         out["pubb/loot_table/offer/" + tier + "/ammo.json"] = add_empty_probability(build_ammo(tier))
@@ -1306,13 +1250,6 @@ def build_static_expected():
         out["pubb/loot_table/offer/carepackage/bulk/" + cat + ".json"] = build_care_bulk(cat)
     for category_set in CARE_CATEGORY_SETS:
         out[care_category_set_path(category_set)] = build_care_category_set(category_set)
-    for tier in TIERS:
-        for base in MATERIAL_TINT_BASES:
-            out["pubb/loot_table/tint/material/" + tier + "/" + base + ".json"] = build_tint_material(tier, base)
-            for rel, obj in build_tint_material_helpers(tier, base).items():
-                out["pubb/loot_table/" + rel + ".json"] = obj
-    for base in MATERIAL_TINT_BASES:
-        out["pubb/loot_table/tint/material/carepackage/" + base + ".json"] = build_tint_material("legendary", base, care=True)
     for tkey in list(TIERS) + ["carepackage"]:
         for base in FOOD_TINT_BASES:
             out["pubb/loot_table/tint/food/" + tkey + "/" + base + ".json"] = build_tint_food(tkey, base)

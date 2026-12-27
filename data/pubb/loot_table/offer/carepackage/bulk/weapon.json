@@ -2,47 +2,17 @@
   "type": "minecraft:generic",
   "pools": [
     {
-      "rolls": 1,
+      "rolls": 3,
       "entries": [
         {
-          "type": "minecraft:group",
-          "weight": 1,
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/125e531782703a50"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/125e531782703a50"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/125e531782703a50"
-            }
-          ]
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/rockets",
+          "weight": 3
         },
         {
-          "type": "minecraft:group",
-          "weight": 1,
-          "children": [
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/125e531782703a50"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/125e531782703a50"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/125e531782703a50"
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "pubb:internal/rolls/125e531782703a50"
-            }
-          ]
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/weapon_core",
+          "weight": 2
         }
       ]
     }
