@@ -15,9 +15,9 @@ Checks cover all data-pack integer random providers, the static quantity
 families, and the generated static files: all offer/tint/tier/roll/draw
 tables, the four pubb compatibility roots, the three opencase roots, artifact.json
 and artifact/lamp.json.  It also rebuilds, without importing the generator, the
-deterministic mixed-potion runtime files and lamp tables. Native loot functions
-apply equipment enchantments before items enter containers; runtime processing
-is retained only for mixed potions.
+deterministic lamp runtime files and tables. Native loot functions apply
+equipment enchantments before items enter containers; runtime processing is
+retained only for the lamp.
 
 Capacity: the 27-slot shulker box remains a SOFT observation for ordinary bulk
 gifts and vanilla may discard stacks beyond its slots. The airdrop guarantee is
@@ -909,14 +909,7 @@ def build_potion(tier):
     for potion in LINGERING_POTIONS:
         first.append(fresh_item("lingering_potion", tier, "potion", weight=1,
                                 components={"minecraft:potion_contents": {"potion": "minecraft:" + potion}}))
-    mixed_components = {
-        "minecraft:item_name": {"text": "混合药水 | Mixed Potion", "italic": False},
-        "minecraft:tooltip_display": {"hidden_components": ["minecraft:potion_contents"]},
-        "minecraft:custom_data": {"rims_mix": 1},
-        "minecraft:potion_contents": {"custom_effects": []},
-    }
-    first.append(fresh_item("splash_potion", tier, "potion", weight=1, components=mixed_components))
-    assert len(first) == 42
+    assert len(first) == 41
     second = [{"type": "minecraft:empty", "weight": 20},
               fresh_item("experience_bottle", tier, "potion", count=(1, XP_POTION_COUNTS[tier]), weight=80)]
     return {"type": "minecraft:generic", "pools": [
@@ -3146,17 +3139,16 @@ def check_potions(docs):
         if p1.get("rolls") != 1 or p2.get("rolls") != 1:
             fail(key + ": both potion pools must roll exactly once")
         es = p1.get("entries", [])
-        if len(es) != 43:
-            fail(key + ": first potion pool must have 42 potion entries plus one empty, got " + str(len(es)))
+        if len(es) != 42:
+            fail(key + ": first potion pool must have 41 potion entries plus one empty, got " + str(len(es)))
         probs = condition_probs(es) if es else []
         if (sum(p for e, p in zip(es, probs) if e.get("type") == "minecraft:empty") != Fraction(15, 100)
-                or any(p != Fraction(85, 100) / 42 for e, p in zip(es, probs)
+                or any(p != Fraction(85, 100) / 41 for e, p in zip(es, probs)
                        if e.get("type") != "minecraft:empty")
                 or sum(probs) != 1):
-            fail(key + ": first potion pool must allocate 15% to empty and 85% evenly across 42 potions")
+            fail(key + ": first potion pool must allocate 15% to empty and 85% evenly across 41 potions")
         splash_seen = []
         lingering_seen = []
-        mixed_count = 0
         for e in es:
             if e.get("type") == "minecraft:empty":
                 continue
@@ -3172,29 +3164,16 @@ def check_potions(docs):
                     continue
                 lingering_seen.append(short(pc["potion"]))
             elif name == "splash_potion":
-                if isinstance(pc, dict) and "custom_effects" in pc and pc["custom_effects"] == []:
-                    mixed_count += 1
-                    mixed = {
-                        "minecraft:item_name": {"text": "混合药水 | Mixed Potion", "italic": False},
-                        "minecraft:tooltip_display": {"hidden_components": ["minecraft:potion_contents"]},
-                        "minecraft:custom_data": {"rims_mix": 1},
-                        "minecraft:potion_contents": {"custom_effects": []},
-                    }
-                    for k, v in mixed.items():
-                        if c.get(k) != v:
-                            fail(key + ": mixed potion component " + k + " differs: " + repr(c.get(k)))
-                elif isinstance(pc, dict) and pc.get("potion", "").startswith("minecraft:"):
+                if isinstance(pc, dict) and pc.get("potion", "").startswith("minecraft:") and set(pc) == {"potion"}:
                     splash_seen.append(short(pc["potion"]))
                 else:
-                    fail(key + ": splash potion lacks expected potion_contents")
+                    fail(key + ": splash potion must be a plain vanilla potion without custom effects")
             else:
                 fail(key + ": unexpected potion item " + repr(name))
         if sorted(splash_seen) != sorted(SPLASH_POTIONS):
             fail(key + ": splash potion effect list differs from locked 34")
         if sorted(lingering_seen) != sorted(LINGERING_POTIONS):
             fail(key + ": lingering potion effect list differs from locked 7")
-        if mixed_count != 1:
-            fail(key + ": expected exactly one mixed potion, got " + str(mixed_count))
         # Second pool: 20% empty / 80% experience bottle, XP count scales by rarity.
         es2 = p2.get("entries", [])
         if len(es2) != 3:
@@ -3564,7 +3543,6 @@ RT_ENCHANT_CLASSES = {
     "hoe": "efficiency fortune silk_touch unbreaking vanishing_curse sharpness knockback fire_aspect".split(),
     "shears": "efficiency unbreaking vanishing_curse sharpness knockback fire_aspect".split(),
 }
-RT_MIX_EFFECTS = "speed slowness haste mining_fatigue strength instant_health instant_damage jump_boost nausea regeneration resistance fire_resistance water_breathing invisibility blindness night_vision hunger weakness poison wither health_boost absorption saturation glowing levitation luck unluck slow_falling conduit_power dolphins_grace darkness trial_omen weaving breath_of_the_nautilus".split()
 RT_LAMP_GRANTS = [
     ("helmet", "iron_helmet", "#minecraft:head_armor", "helmet"),
     ("chestplate", "iron_chestplate", "#minecraft:chest_armor", "chestplate"),
@@ -3582,63 +3560,14 @@ RT_NON_TACTIC_BASES = ("minecraft:shears", "minecraft:apple", "minecraft:cobbles
 def rt_expected_files(docs):
     """Rebuild the deterministic runtime as {repo data-relative path: str or JSON obj}."""
     out = {}
-    assert len(RT_MIX_EFFECTS) == 34
 
     def put_fn(rel, text):
         out["pubb/function/loot/runtime/" + rel] = text if text.endswith("\n") else text + "\n"
 
     entity_target = 'data modify storage pubb:loot_rt item_target set value "entity @s"'
 
-    # --- load/tick entry points, including the direct-slot coverage predicate ---
+    # --- load entry point; no per-tick runtime exists ---
     put_fn("load.mcfunction", "scoreboard objectives add rims_loot_rt dummy")
-    tick = []
-    pattern = "*[minecraft:custom_data~{rims_mix:1}]"
-    for src in ("container.*", "armor.*", "weapon.offhand"):
-        tick.append("execute as @a if items entity @s " + src + " " + pattern
-                    + " run function " + RT_FN + "/mix/scan")
-    put_fn("tick.mcfunction", "\n".join(tick))
-
-    # --- random mixed potions ---
-    scan = [entity_target]
-    for slot in RT_DIRECT_SLOTS:
-        scan.append('data modify storage pubb:loot_rt slot set value "' + slot + '"')
-        scan.append("function " + RT_FN + "/mix/slot with storage pubb:loot_rt")
-    put_fn("mix/scan.mcfunction", "\n".join(scan))
-    put_fn("mix/slot.mcfunction", "\n".join([
-        '$execute if items $(item_target) $(slot) *[minecraft:custom_data~{rims_mix:1}] run function ' + RT_FN + '/mix/begin',
-        '$execute if items $(item_target) $(slot) *[minecraft:custom_data~{rims_mix:1}] run item modify $(item_target) $(slot) {"type":"minecraft:set_components","components":{"minecraft:custom_data":{}}}',
-    ]))
-
-    begin = ["data modify storage pubb:loot_rt effects set value []",
-             "execute store result score #mix_k rims_loot_rt run random value 1..4",
-             "scoreboard players set #mix_done rims_loot_rt 0",
-             "scoreboard players set #mix_avail rims_loot_rt 34"]
-    begin += [f"scoreboard players set #mix_c{i} rims_loot_rt 0" for i in range(34)]
-    begin += ["function " + RT_FN + "/mix/pick",
-              'data modify storage pubb:loot_rt modifier set value {"type":"minecraft:set_components","components":{"minecraft:potion_contents":{"custom_effects":[]}}}',
-              'data modify storage pubb:loot_rt modifier.components."minecraft:potion_contents".custom_effects set from storage pubb:loot_rt effects',
-              "function " + RT_FN + "/mix/apply with storage pubb:loot_rt"]
-    put_fn("mix/begin.mcfunction", "\n".join(begin))
-
-    mp = ["execute if score #mix_done rims_loot_rt >= #mix_k rims_loot_rt run return 0",
-          "execute if score #mix_avail rims_loot_rt matches ..0 run return 0",
-          "execute store result score #mix_r rims_loot_rt run random value 0..33"]
-    mp += [f"execute if score #mix_r rims_loot_rt matches {i} run scoreboard players operation #mix_chosen rims_loot_rt = #mix_c{i} rims_loot_rt" for i in range(34)]
-    mp += ["execute if score #mix_chosen rims_loot_rt matches 1 run return run function " + RT_FN + "/mix/pick",
-           "function " + RT_FN + "/mix/select"]
-    put_fn("mix/pick.mcfunction", "\n".join(mp))
-
-    ms = [f"execute if score #mix_r rims_loot_rt matches {i} run scoreboard players set #mix_c{i} rims_loot_rt 1" for i in range(34)]
-    ms += ["scoreboard players add #mix_done rims_loot_rt 1",
-           "scoreboard players remove #mix_avail rims_loot_rt 1"]
-    ms += [f'execute if score #mix_r rims_loot_rt matches {i} run data modify storage pubb:loot_rt effect set value "{effect}"' for i, effect in enumerate(RT_MIX_EFFECTS)]
-    ms += ["execute store result storage pubb:loot_rt amp int 1 run random value 0..4",
-           "execute store result storage pubb:loot_rt dur int 1 run random value 600..3600",
-           "function " + RT_FN + "/mix/append with storage pubb:loot_rt",
-           "return run function " + RT_FN + "/mix/pick"]
-    put_fn("mix/select.mcfunction", "\n".join(ms))
-    put_fn("mix/append.mcfunction", '$data modify storage pubb:loot_rt effects append value {id:"minecraft:$(effect)",amplifier:$(amp),duration:$(dur)}')
-    put_fn("mix/apply.mcfunction", "$item modify $(item_target) $(slot) $(modifier)")
 
     # --- the lamp: an event-driven advancement + positive held-item tests ---
     out["pubb/advancement/loot_runtime/consumed_lamp.json"] = {
@@ -3812,7 +3741,6 @@ def check_runtime(docs):
         "advancements": sum(1 for r in actual if "/advancement/loot_runtime/" in r),
     }
     STATS["runtime_files"] = counts
-    STATS["runtime_mix_effects"] = len(RT_MIX_EFFECTS)
     expected_function_count = sum(1 for rel in expected if rel.endswith(".mcfunction"))
     for key, want_n in (("functions", expected_function_count), ("lamp_tables", 8),
                         ("item_tags", 1), ("block_tags", 0), ("advancements", 1)):
@@ -3843,10 +3771,9 @@ def check_runtime(docs):
                              + key + ".mcfunction:" + str(n) + " (tail: " + repr(rest) + ")")
     STATS["runtime_macro_functions"] = len(macro_ids)
     STATS["runtime_macro_call_sites"] = macro_call_sites
-    # 3 mix macro functions are invoked by 41 carried slots and the
-    # begin/apply applicators; opened-container block scans are retired.
-    if macro_call_sites != 43:
-        fail("expected 43 mixed-potion macro call sites (41 carried slots and 2 applicators); got " + str(macro_call_sites))
+    # Only the lamp runtime remains and it uses no macro functions.
+    if macro_ids or macro_call_sites:
+        fail("unexpected runtime macro functions after mixed-potion removal: " + repr(sorted(macro_ids)))
     retired_files = {
         "pubb/advancement/loot_runtime/container_open.json",
         "pubb/function/loot/runtime/container/open.mcfunction",
@@ -3858,24 +3785,11 @@ def check_runtime(docs):
         fail("opened-container scanning files must be removed: " + repr(sorted(retired_files & actual)))
     if any("rims_loot_open_scan" in text for text in fn_texts.values()):
         fail("runtime functions must not tag players for nearby loot-container scans")
-    tick_text = fn_texts.get("loot/runtime/tick", "").splitlines()
-    if len(tick_text) != 3 or any("/container/" in line for line in tick_text):
-        fail("runtime/tick must only scan carried-item slots and must not invoke opened-container scans")
-    entity_target = 'data modify storage pubb:loot_rt item_target set value "entity @s"'
-    for kind in ("mix",):
-        key = "loot/runtime/" + kind + "/scan"
-        lines = fn_texts.get(key, "").splitlines()
-        if not lines or lines[0] != entity_target:
-            fail(key + ": first line must reset item_target to 'entity @s' for the carried-item path")
-        slot_calls = 0
-        for i, line in enumerate(lines):
-            if "function " + RT_FN + "/" + kind + "/slot with storage pubb:loot_rt" not in line:
-                continue
-            slot_calls += 1
-            if i == 0 or not lines[i - 1].startswith("data modify storage pubb:loot_rt slot set value "):
-                fail(key + ": slot macro call at line " + str(i + 1) + " is not immediately preceded by its slot assignment")
-        if slot_calls != 41:
-            fail(key + ": carried-slot path must invoke its slot macro 41 times; got " + str(slot_calls))
+    if "loot/runtime/tick" in fn_texts:
+        fail("runtime/tick must be removed; the lamp is event-driven and needs no tick scan")
+    root_tick = (DATA / "pubb/function/tick.mcfunction").read_text(encoding="utf-8")
+    if "pubb:loot/runtime/tick" in root_tick:
+        fail("root tick.mcfunction still invokes removed loot runtime tick")
     for key, txt in fn_texts.items():
         for retired in ("#loot_ray", "rims_loot_open_anchor", RT_FN + "/container/mark",
                         "schedule function " + RT_FN, "rims_pending", "rims_ench", RT_FN + "/enchant/"):
@@ -3925,7 +3839,6 @@ def check_runtime(docs):
     # Hooks and the full load/tick chain must actually reach the runtime.
     hooks = (
         ("pubb/function/load.mcfunction", "function pubb:loot/runtime/load"),
-        ("pubb/function/tick.mcfunction", "function pubb:loot/runtime/tick"),
     )
     for rel, call in hooks:
         p = DATA / rel
@@ -4022,7 +3935,7 @@ def main(argv=None):
     print("root:", ROOT)
     if "owned" in STATS:
         print("owned generated files:", sum(STATS["owned"].values()), STATS["owned"])
-    for k in ("pools", "max_pool_weight_total", "quantized_design_pools", "max_weight_quantization_error", "item_leaves", "durable_offer_entries", "native_enchanted_item_families", "integer_uniform_providers", "native_food_count_uniforms", "static_integer_quantity_families", "material_stack_count_families", "material_binomial_max_probability_error", "material_binomial_max_marginal_error", "material_binomial_max_mean_error", "uniform_count_pmfs", "uniform_roll_pmfs", "loot_table_refs", "roll_routes", "reachable_from_draw", "care_artifact_entries", "care_tier_artifact_refs", "care_tier_reachable_artifact_leaves", "care_supply_category_set_tables", "care_supply_category_inclusion_percent", "care_bulk_tables", "care_supply_min_stacks", "care_supply_max_stacks", "care_artifact_max_stacks", "care_total_min_stacks", "care_total_max_stacks", "care_capacity_headroom_slots", "care_place_native_setblock_only", "stack_limit_one_leaves", "legacy_hit_percent", "rocket_per_supply_roll_percent", "rocket_each_per_supply_roll_percent", "rocket_conditional_on_weapon_percent", "rocket_box_event_count_formula", "runtime_files", "runtime_mix_effects", "runtime_tactic_marked_entries", "runtime_tactic_marked_bases", "runtime_macro_functions", "runtime_macro_call_sites", "infinite_source_templates", "infinite_producer_function_refs", "infinite_producer_functions", "infinite_generated_entries"):
+    for k in ("pools", "max_pool_weight_total", "quantized_design_pools", "max_weight_quantization_error", "item_leaves", "durable_offer_entries", "native_enchanted_item_families", "integer_uniform_providers", "native_food_count_uniforms", "static_integer_quantity_families", "material_stack_count_families", "material_binomial_max_probability_error", "material_binomial_max_marginal_error", "material_binomial_max_mean_error", "uniform_count_pmfs", "uniform_roll_pmfs", "loot_table_refs", "roll_routes", "reachable_from_draw", "care_artifact_entries", "care_tier_artifact_refs", "care_tier_reachable_artifact_leaves", "care_supply_category_set_tables", "care_supply_category_inclusion_percent", "care_bulk_tables", "care_supply_min_stacks", "care_supply_max_stacks", "care_artifact_max_stacks", "care_total_min_stacks", "care_total_max_stacks", "care_capacity_headroom_slots", "care_place_native_setblock_only", "stack_limit_one_leaves", "legacy_hit_percent", "rocket_per_supply_roll_percent", "rocket_each_per_supply_roll_percent", "rocket_conditional_on_weapon_percent", "rocket_box_event_count_formula", "runtime_files", "runtime_tactic_marked_entries", "runtime_tactic_marked_bases", "runtime_macro_functions", "runtime_macro_call_sites", "infinite_source_templates", "infinite_producer_function_refs", "infinite_producer_functions", "infinite_generated_entries"):
         if k in STATS:
             print(k + ":", STATS[k])
     if "draw_worst_slot_upper_bound" in STATS:
@@ -4038,7 +3951,7 @@ def main(argv=None):
         if len(ERRS) > 60:
             print(" ... and", len(ERRS) - 60, "more")
         return 1
-    print("OK: generated loot tables and mixed-potion runtime match independent rebuilds; semantic, reference, quantity and wiring checks passed")
+    print("OK: generated loot tables and lamp runtime match independent rebuilds; semantic, reference, quantity and wiring checks passed")
     return 0
 
 

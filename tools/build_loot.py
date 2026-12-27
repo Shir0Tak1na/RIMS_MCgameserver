@@ -22,7 +22,6 @@ RUNTIME_BLOCK_TAGS = DATA / "pubb/tags/block/loot_runtime"
 RUNTIME_ADV = DATA / "pubb/advancement/loot_runtime"
 HOOK_FILES = {
     DATA / "pubb/function/load.mcfunction": "function pubb:loot/runtime/load",
-    DATA / "pubb/function/tick.mcfunction": "function pubb:loot/runtime/tick",
 }
 ALIASES = [LT / n for n in ("poor.json", "medium.json", "rich.json", "care_package.json")] + [DATA / "opencase/loot_table" / n for n in ("poor.json", "medium.json", "rich.json")]
 OWNED_DIRS = [LT / "tier", LT / "offer", LT / "draw", LT / "roll", LT / "tint", LT / "internal", RUNTIME,
@@ -913,7 +912,7 @@ def build_ammo(tier):
 
 
 # ---------------------------------------------------------------------------
-# Potions: splash/lingering/one mixed plus the independent experience pool.
+# Potions: splash/lingering plus the independent experience pool.
 # ---------------------------------------------------------------------------
 SPLASH_POTIONS = [
     "fire_resistance", "harming", "healing", "invisibility", "leaping", "long_fire_resistance",
@@ -935,14 +934,7 @@ def build_potion(tier):
     for potion in LINGERING_POTIONS:
         first.append(fresh_item("lingering_potion", tier, "potion", weight=1,
                                 components={"minecraft:potion_contents": {"potion": "minecraft:" + potion}}))
-    mixed_components = {
-        "minecraft:item_name": {"text": "混合药水 | Mixed Potion", "italic": False},
-        "minecraft:tooltip_display": {"hidden_components": ["minecraft:potion_contents"]},
-        "minecraft:custom_data": {"rims_mix": 1},
-        "minecraft:potion_contents": {"custom_effects": []},
-    }
-    first.append(fresh_item("splash_potion", tier, "potion", weight=1, components=mixed_components))
-    assert len(first) == 42
+    assert len(first) == 41
     second = [{"type": "minecraft:empty", "weight": 20},
               fresh_item("experience_bottle", tier, "potion", count=(1, XP_POTION_COUNTS[tier]), weight=80)]
     return {"type": "minecraft:generic", "pools": [
@@ -1355,11 +1347,7 @@ COMPAT_PATHS = [LT / "artifact.json", LT / "artifact/lamp.json"]
 
 
 def build_runtime_files():
-    """Deterministic runtime: mixed potions and the lamp.
-
-    Mixed-potion markers are consumed from carried slots; opened containers are
-    not scanned or modified by the runtime.
-    """
+    """Deterministic runtime for the lamp only."""
     FN = "pubb:loot/runtime"
     FDIR = "pubb/function/loot/runtime/"
     out = {}
@@ -1372,62 +1360,9 @@ def build_runtime_files():
 
     direct = ([f"hotbar.{i}" for i in range(9)] + [f"inventory.{i}" for i in range(27)]
               + ["armor.head", "armor.chest", "armor.legs", "armor.feet", "weapon.offhand"])
-    entity_target = 'data modify storage pubb:loot_rt item_target set value "entity @s"'
-
     # ------------------------------------------------------------------ lifecycle
+    # Only the lamp still uses the rims_loot_rt scoreboard; there is no tick runtime.
     put("load.mcfunction", "scoreboard objectives add rims_loot_rt dummy")
-    tick = []
-    pattern = "*[minecraft:custom_data~{rims_mix:1}]"
-    for source in ("container.*", "armor.*", "weapon.offhand"):
-        tick.append("execute as @a if items entity @s " + source + " " + pattern +
-                    " run function " + FN + "/mix/scan")
-    put("tick.mcfunction", "\n".join(tick))
-
-    # -------------------------------------------------------------- mixed potions
-    effects = "speed slowness haste mining_fatigue strength instant_health instant_damage jump_boost nausea regeneration resistance fire_resistance water_breathing invisibility blindness night_vision hunger weakness poison wither health_boost absorption saturation glowing levitation luck unluck slow_falling conduit_power dolphins_grace darkness trial_omen weaving breath_of_the_nautilus".split()
-    assert len(effects) == 34
-
-    scan = [entity_target]
-    for slotname in direct:
-        scan.append('data modify storage pubb:loot_rt slot set value "' + slotname + '"')
-        # Both mix/slot and its applicator are macro functions; pass storage arguments.
-        scan.append("function " + FN + "/mix/slot with storage pubb:loot_rt")
-    put("mix/scan.mcfunction", "\n".join(scan))
-    put("mix/slot.mcfunction", "\n".join([
-        '$execute if items $(item_target) $(slot) *[minecraft:custom_data~{rims_mix:1}] run function ' + FN + '/mix/begin',
-        '$execute if items $(item_target) $(slot) *[minecraft:custom_data~{rims_mix:1}] run item modify $(item_target) $(slot) {"type":"minecraft:set_components","components":{"minecraft:custom_data":{}}}',
-    ]))
-
-    begin = ["data modify storage pubb:loot_rt effects set value []",
-             "execute store result score #mix_k rims_loot_rt run random value 1..4",
-             "scoreboard players set #mix_done rims_loot_rt 0",
-             "scoreboard players set #mix_avail rims_loot_rt 34"]
-    begin += [f"scoreboard players set #mix_c{i} rims_loot_rt 0" for i in range(34)]
-    begin += ["function " + FN + "/mix/pick",
-              'data modify storage pubb:loot_rt modifier set value {"type":"minecraft:set_components","components":{"minecraft:potion_contents":{"custom_effects":[]}}}',
-              'data modify storage pubb:loot_rt modifier.components."minecraft:potion_contents".custom_effects set from storage pubb:loot_rt effects',
-              "function " + FN + "/mix/apply with storage pubb:loot_rt"]
-    put("mix/begin.mcfunction", "\n".join(begin))
-
-    mp = ["execute if score #mix_done rims_loot_rt >= #mix_k rims_loot_rt run return 0",
-          "execute if score #mix_avail rims_loot_rt matches ..0 run return 0",
-          "execute store result score #mix_r rims_loot_rt run random value 0..33"]
-    mp += [f"execute if score #mix_r rims_loot_rt matches {i} run scoreboard players operation #mix_chosen rims_loot_rt = #mix_c{i} rims_loot_rt" for i in range(34)]
-    mp += ["execute if score #mix_chosen rims_loot_rt matches 1 run return run function " + FN + "/mix/pick",
-           "function " + FN + "/mix/select"]
-    put("mix/pick.mcfunction", "\n".join(mp))
-
-    ms = [f"execute if score #mix_r rims_loot_rt matches {i} run scoreboard players set #mix_c{i} rims_loot_rt 1" for i in range(34)]
-    ms += ["scoreboard players add #mix_done rims_loot_rt 1",
-           "scoreboard players remove #mix_avail rims_loot_rt 1"]
-    ms += [f'execute if score #mix_r rims_loot_rt matches {i} run data modify storage pubb:loot_rt effect set value "{effect}"' for i, effect in enumerate(effects)]
-    ms += ["execute store result storage pubb:loot_rt amp int 1 run random value 0..4",
-           "execute store result storage pubb:loot_rt dur int 1 run random value 600..3600",
-           "function " + FN + "/mix/append with storage pubb:loot_rt",
-           "return run function " + FN + "/mix/pick"]
-    put("mix/select.mcfunction", "\n".join(ms))
-    put("mix/append.mcfunction", '$data modify storage pubb:loot_rt effects append value {id:"minecraft:$(effect)",amplifier:$(amp),duration:$(dur)}')
-    put("mix/apply.mcfunction", "$item modify $(item_target) $(slot) $(modifier)")
 
     # ------------------------------------------------------------------- the lamp
     adv = {"criteria": {"consumed_item": {"trigger": "minecraft:consume_item",

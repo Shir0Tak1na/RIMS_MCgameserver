@@ -1,5 +1,14 @@
 # 变更记录
 
+## 2026-12-27 · 彻底移除混合药水（未升版，0.9.1）
+
+- 混合药水功能整体下线并删除，不保留兼容入口、残留物品或降级路径。
+- 战利品表：rare/epic/legendary 的 `offer/<档>/potion.json` 第一池只保留原版喷溅药水 34 种、滞留药水 7 种，共 41 种等权普通药水（85% 总权），另有 15% 空位；经验瓶第二池不变。投掷类空投补给 `offer/carepackage/bulk/potion.json` 同步按剩余普通药水重生成。`loot_source/pubb/offers/<档>/potion.json` 中全部 167×3 条旧混合药水记录已清除。
+- 生成器/校验器：`tools/build_loot.py` 不再生成混合药水条目、配方和运行时代码；`tools/check_loot.py` 反向校验只能出现普通原版 splash/lingering（无 custom_effects）与经验瓶。
+- 运行时：删除 `data/pubb/function/loot/runtime/mix/` 全部 7 个函数及 `loot/runtime/tick.mcfunction`；根 `pubb:function/tick.mcfunction` 不再调用 loot runtime tick。仅保留神灯事件驱动的 `runtime/load`、`runtime/lamp/*`。混合药水相关计分板临时量、存储、宏调用随函数一起消失；不再扫描或修改玩家背包/容器内的药水。
+- 校验：生成 7031 个文件；构建一致性、check_pack、维度检查通过；check_loot 除既有无关的 `data/fbo/loot_table/kit/wool.json` 项外通过，runtime functions 3 / lamp_tables 8 / item_tags1 / advancements1 / macro functions0。
+- 历史归档中的旧药水设计稿仅作史料，描述的功能已不存在。
+
 ## 2026-12-26 · PUBB 战利品表综合更新（未升版，0.9.1）
 
 - PUBB 战利品六类/十类重设计、逐抽升档与范围扩充、运行时开箱附魔与混药、空投结构等综合修改已汇入 main。
