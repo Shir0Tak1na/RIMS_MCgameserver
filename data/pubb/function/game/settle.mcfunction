@@ -23,7 +23,7 @@ execute as @a run attribute @s minecraft:max_health base set 20
 effect give @a minecraft:instant_health 1 20 true
 scoreboard players set #match_live rims_game 0
 scoreboard players set state rims_game 0
-gamerule keep_inventory false
+function pubb:gamerule/release
 scoreboard players set alive rims_game 0
 # 回准备区之前先出本局排行榜（分数还在）
 function pubb:rank/settle

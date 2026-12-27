@@ -32,6 +32,9 @@ function rims:signup/load
 # 通用 UI 侧栏所有权服务
 function rims:ui/load
 
+# 通用 gamerule 原值快照与所有权服务
+function rims:gamerule/load
+
 # 音乐播放：计分板 + 先停一遍上一轮残留
 function rims:music/load
 

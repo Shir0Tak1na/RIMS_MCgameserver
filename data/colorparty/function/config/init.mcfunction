@@ -6,7 +6,7 @@ execute unless score fall_delay cp_cfg matches 1.. run scoreboard players set fa
 # 掉落缓冲：塌下去之后要再掉这么多格才判淘汰（0 会让「地板一消失就出局」，看不到下落过程）
 execute unless score fall_buffer cp_cfg matches 0.. run scoreboard players set fall_buffer cp_cfg 3
 execute unless score round_gap cp_cfg matches 0.. run scoreboard players set round_gap cp_cfg 20
-execute unless score pvp cp_cfg matches 0.. run scoreboard players set pvp cp_cfg 0
+execute unless score pvp cp_cfg matches 0..1 run scoreboard players set pvp cp_cfg 0
 execute unless score regen_floor cp_cfg matches 0.. run scoreboard players set regen_floor cp_cfg 1
 scoreboard players set #20 cp_tmp 20
 scoreboard players set #3 cp_tmp 3
