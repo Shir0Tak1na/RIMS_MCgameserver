@@ -104,7 +104,8 @@ def load(p):
 
 
 def dump(o):
-    return json.dumps(o, ensure_ascii=False, indent=2) + "\n"
+    # Mirror the generator compact machine-output format.
+    return json.dumps(o, ensure_ascii=False, separators=(",", ":")) + "\n"
 
 
 def fail(msg):

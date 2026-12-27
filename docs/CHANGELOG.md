@@ -7,6 +7,7 @@
 - 删除普通三档全部 tint/material 结果表、固定模板、混合结果辅助表，以及空投专用 tint/material 副本；`offer/carepackage/bulk/material.json` 直接使用同一张 legendary 12-roll 权重池。材料相关从数千张互相引用的文件收敛为 4 张自包含表。生成文件 7031→2366，data 总计约 24.85 MiB。
 - 容量口径：普通三档新最坏栈数上界 rare40/epic42/legendary44，接受原生随机溢出作为软上限。为继续硬保证空投每次一个神器或遗器（纯表无动态优先级），非材料空投 bulk 的 rolls 由 uniform3..4 固定为3；空投补给最坏=材料12＋其余四类4×3=24栈，加神器结果最坏2栈与金属1栈共27≤27格，checker 硬断言通过、余量0。
 - 校验：build_loot --check 2366 文件一致；check_pack、check_dimension_scope 通过；check_loot 除既有无关 FBO kit/wool 项外通过，material_pool_rolls={rare4,epic8,legendary12}、期望件数误差0、原始权重9:1误差0。详见 [原材料单一权重池架构](战利品表原材料单一权重池_2026-12-27.md)。
+- 体积优化：工具链生成的 JSON 改为紧凑机器输出（无缩进空格），静态校验器镜像同一格式；2366 个生成文件的解析语义、权重、条目和运行行为不变。仓库 data 由约24.87 MiB/4914文件降至17.73 MiB/4914文件，其中 loot_table 由14.02 MiB降至6.88 MiB（约-51%）；人工维护的生成器源码、loot_source 与设计文档仍保持可读排版。
 
 
 ## 2026-12-27 · 彻底移除混合药水（未升版，0.9.1）
