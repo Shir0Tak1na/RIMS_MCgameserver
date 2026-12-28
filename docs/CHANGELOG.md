@@ -1,10 +1,11 @@
 # 变更记录
 
-## 2026-12-28 · PUBB 方块池收敛、护甲附魔无放回采样与空投火箭筒上限（未升版，0.9.1）
+## 2026-12-28 · PUBB 方块池收敛、护甲附魔无放回采样、空投火箭筒上限与自定义物品标识统一（未升版，0.9.1）
 
 - Blocks：`BLOCK_GROUPS` 由旧名改为按工具分类的 `shovel/axe/pickaxe/misc`，显式维护 160 普通 + 27 无限（修复遗漏的白色混凝土粉末、橡木栅栏、橡木门、橡木活板门、圆石墙、TNT）；普通每件权 1、无限每件权 0.1，三档组权保持 `3:2:1:1 / 2:3:2:1 / 1:3:3:2`。普通方块数量统一为原生 `set_count` uniform 1..32 不再展开；三档改为引用四张共享组表（并保留 15% 空结果），普通方块去掉逐档稀有度章，空投方块仍为 legendary 普通-only 两 roll。羊毛保持锁定的 15 色。
 - Armors：材质权重、四部位均衡与盾牌占非空结果的 8%（整体空 15%/盾 6.8%/其他护甲 78.2%）不变；随机附魔最终口径保持 1–5 条、权重 5:4:3:2:1，Mending I 另附，耐久仍有 5%–95% 区间；允许功能性互斥附魔共存，仅三叉戟 `channeling/loyalty/riptide` 三选一互斥。
 - 空投火箭筒上限：`offer/carepackage/bulk/weapon` 由单池 `rolls` uniform 2..2 改为两池各 `rolls=1`：第一池 `rockets:weapon_core=3:2`，第二池固定 `weapon_core`；武器类别仍产出 2 栈，但每箱至多 1 件火箭筒族。每箱选到 weapon 概率 5/9、条件火箭 60%，故每箱出现/期望 1/3（33.33%）、8 种火箭各 1/24（4.17%）。生成器与独立 checker 同步校验两池结构、权重与 `rocket_max_per_box=1`；其他 bulk 和 material 规则不变，空投最坏栈数仍为 19。
+- 自定义物品标识统一：`rims:rocket_{blast,purge,pearl}`→`rims:rocket_{shockwave,purifier,warp}`、`rims:trap_{pit,status}`→`rims:trap_{pitfall,dread}`、`rims:interfere_{pollute,erode,shuffle,corrupt}`→`rims:interfere_{pollution,erosion,shuffler,corruption}`；相应 loot table／give 入口、数据包函数、`loot_source`、`tools/build_loot.py`、`tools/check_loot.py`、`tools/build_enchant_probe.py` 与活动探针同步改名。直接切换，不保留旧 id 兼容；内部 storage `pubb:ext shuffle` 不是物品 id，保持不变；旧设计归档、退役原型和历史快照不改写。详见 [PUBB 扩展物品实现与验收](PUBB扩展物品_实现与验收.md#自定义物品标识统一2026-12-28)。
 - 护甲/武器/工具附魔改用 76 个共享原生 item modifier（`pubb:enchant/<class>/<k>`），以临时 `minecraft:lure` 计数和 `filtered`+`random_chance` 实现无放回等概率槽位采样；三叉戟独占组为一个槽位，不预枚举附魔组合。请求条数超过槽位数时截断（三叉戟 5 条请求最多产出 4 条，盾牌实际最多 2 条）。
 - 校验：重生成 2446 文件；`build_loot --check` 通过；独立 `check_loot` 通过（仅既有容量与历史源 WARN；输出 `rocket_max_per_box=1`、`rocket_per_box_percent≈33.33`、`rocket_each_per_box_percent≈4.17`）；隔离原版 26.3 探针直接调用与 k=2 共 120/120 次通过、无 `lure` 残留。旧 `build_enchant_probe.py` 与三张 probe 表同步。用户已实测上一版并反馈火箭筒抽取需收紧；本次两池调整后由静态生成、独立校验与隔离探针复核，未由 agent 重新做完整数据包实机开箱或 `/reload` 验收，也未同步 live。详见 [PUBB 战利品收敛（2026-12-28）](PUBB战利品收敛_2026-12-28.md)。
 

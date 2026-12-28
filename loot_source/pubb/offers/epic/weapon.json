@@ -598,7 +598,7 @@
             "components": {
               "custom_data": {
                 "custom_item": true,
-                "id": "rims:firework_crossbow",
+                "id": "rims:panzerfaust",
                 "state": 1
               },
               "enchantment_glint_override": true,
@@ -684,7 +684,7 @@
             "components": {
               "custom_data": {
                 "custom_item": true,
-                "id": "rims:rocket_blast",
+                "id": "rims:rocket_shockwave",
                 "state": 1
               },
               "enchantment_glint_override": true,
@@ -1240,7 +1240,7 @@
             "components": {
               "custom_data": {
                 "custom_item": true,
-                "id": "rims:rocket_pearl",
+                "id": "rims:rocket_warp",
                 "state": 1
               },
               "enchantment_glint_override": true,
@@ -1356,7 +1356,7 @@
             "components": {
               "custom_data": {
                 "custom_item": true,
-                "id": "rims:rocket_purge",
+                "id": "rims:rocket_purifier",
                 "state": 1
               },
               "enchantment_glint_override": true,
@@ -1460,7 +1460,7 @@
             "components": {
               "minecraft:custom_data": {
                 "custom_item": true,
-                "id": "rims:interfere_corrupt"
+                "id": "rims:interfere_corruption"
               },
               "minecraft:enchantment_glint_override": true,
               "minecraft:enchantments": {
@@ -1617,7 +1617,7 @@
             "components": {
               "minecraft:custom_data": {
                 "custom_item": true,
-                "id": "rims:interfere_erode"
+                "id": "rims:interfere_erosion"
               },
               "minecraft:enchantment_glint_override": true,
               "minecraft:enchantments": {
@@ -1697,7 +1697,7 @@
             "components": {
               "minecraft:custom_data": {
                 "custom_item": true,
-                "id": "rims:interfere_pollute"
+                "id": "rims:interfere_pollution"
               },
               "minecraft:enchantment_glint_override": true,
               "minecraft:enchantments": {
@@ -1854,7 +1854,7 @@
             "components": {
               "minecraft:custom_data": {
                 "custom_item": true,
-                "id": "rims:interfere_shuffle"
+                "id": "rims:interfere_shuffler"
               },
               "minecraft:enchantment_glint_override": true,
               "minecraft:enchantments": {

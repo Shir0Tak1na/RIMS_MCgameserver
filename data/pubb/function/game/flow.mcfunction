@@ -52,8 +52,8 @@ execute if score state rims_game matches 7 run function pubb:game/check
 # mode2 直开保留旧行为：只把「生存」转成冒险；创造 / 旁观是观众，不被拉过来
 execute unless score plan_mode rims_plan matches 1 in pubb:arena run execute if score state rims_game matches 1..2 as @a[gamemode=survival] run gamemode adventure @s
 # 一次性 RPG：打空后发射火球并消耗本体（同时兜底 shot 成就未触发）
-execute as @a if items entity @s weapon.mainhand minecraft:crossbow[minecraft:custom_data~{id:"rims:firework_crossbow",state:1}] unless data entity @s SelectedItem.components."minecraft:charged_projectiles"[0] run function pubb:item/firework_crossbow/rpg_fire_main
-execute as @a if items entity @s weapon.offhand minecraft:crossbow[minecraft:custom_data~{id:"rims:firework_crossbow",state:1}] unless items entity @s weapon.mainhand minecraft:crossbow[minecraft:custom_data~{id:"rims:firework_crossbow"}] unless data entity @s Inventory[{Slot:-106b}].components."minecraft:charged_projectiles"[0] run function pubb:item/firework_crossbow/rpg_fire_off
+execute as @a if items entity @s weapon.mainhand minecraft:crossbow[minecraft:custom_data~{id:"rims:panzerfaust",state:1}] unless data entity @s SelectedItem.components."minecraft:charged_projectiles"[0] run function pubb:item/panzerfaust/rpg_fire_main
+execute as @a if items entity @s weapon.offhand minecraft:crossbow[minecraft:custom_data~{id:"rims:panzerfaust",state:1}] unless items entity @s weapon.mainhand minecraft:crossbow[minecraft:custom_data~{id:"rims:panzerfaust"}] unless data entity @s Inventory[{Slot:-106b}].components."minecraft:charged_projectiles"[0] run function pubb:item/panzerfaust/rpg_fire_off
 # 击杀信息：血量/伤害追踪
 execute as @a run function pubb:killfeed/tick
 # 记录存活玩家上一 tick 的坐标：尸体箱用它定位死亡点（doImmediateRespawn 会立刻把玩家送回重生点）

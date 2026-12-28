@@ -583,7 +583,7 @@
             "components": {
               "minecraft:custom_data": {
                 "custom_item": true,
-                "id": "rims:trap_pit"
+                "id": "rims:trap_pitfall"
               },
               "minecraft:enchantment_glint_override": true,
               "minecraft:item_name": {
@@ -771,7 +771,7 @@
             "components": {
               "minecraft:custom_data": {
                 "custom_item": true,
-                "id": "rims:trap_status"
+                "id": "rims:trap_dread"
               },
               "minecraft:enchantment_glint_override": true,
               "minecraft:item_name": {

@@ -6,9 +6,9 @@
 
 - 管理员获取：`/function pubb:give/ext_menu`，也可从 `/function pubb:give/list` 的「PUBB扩展物品」进入。
 - 生命周期：`pubb:load` 末尾调用 `pubb:ext/load`；`pubb:tick` 末尾调用 `pubb:ext/tick`，不要另建全局 tick。
-- 七火箭：`pubb:give/ext_rocket_{emt,blast,purge,cobweb,impact,pearl,cluster}`。沿用铁拳同款装填态弩，由 `minecraft:shot_crossbow` 事件与每 tick 空装填兜底启动。
-- 四陷阱：`pubb:give/ext_trap_{mine,pit,status,reveal}`：`mine`（红染料）、`pit`（绿染料）、`status`（黑染料，暂名「迟滞陷阱」）、`reveal`（白染料）。作为掉落实体落地后自动部署，消耗该掉落实体。
-- 六工具：`pubb:give/ext_tool_{pollute,erode,shuffle,disarm,qilin,corrupt}`。
+- 七火箭：`pubb:give/ext_rocket_{emt,shockwave,purifier,cobweb,impact,warp,cluster}`。沿用铁拳同款装填态弩，由 `minecraft:shot_crossbow` 事件与每 tick 空装填兜底启动。
+- 四陷阱：`pubb:give/ext_trap_{mine,pitfall,dread,reveal}`：`mine`（红染料，地雷）、`pitfall`（绿染料，陷坑）、`dread`（黑染料，迟滞陷阱）、`reveal`（白染料，显形陷阱）。作为掉落实体落地后自动部署，消耗该掉落实体。
+- 六工具：`pubb:give/ext_tool_{pollution,erosion,shuffler,disarm,qilin,corruption}`。
 - 开发期生成器是工作区 `_m0_probe/gen_ext.py`、`gen_ext2.py`、`finalize_loot.py`，不在数据包内；日常只部署数据包即可。生成器模板已同步到本轮弹头速度、共用命中反馈、集束散开、36 格背包干扰与物品描述；不要整跑生成器，以免覆盖后续手改。
 
 ## 当前行为速查
@@ -78,7 +78,7 @@
 
 ### 陷阱
 
-- 掉落物 `OnGround` 后由 `pubb:trap/tick/scan_item` 识别 `custom_data.id=rims:trap_*`，部署 marker（种类、半径、owner tag、年龄），1 秒后 ARMED；对半径内最近的非旁观、非设置者玩家触发一次并清理。设置者按丢出者 `execute on origin` 的 UUID tag 豁免。部署时为设置者 `@s` 注册该陷阱正式名称的独立 bossbar `pubb:trap_label_<id>`（`players @s`，无进度条）；颜色为地雷 red、陷坑 green、迟滞陷阱 white（名称文字仍为灰）、显形陷阱 white。
+- 掉落物 `OnGround` 后由 `pubb:trap/tick/scan_item` 识别 `custom_data.id` 为 `rims:trap_mine`、`rims:trap_pitfall`、`rims:trap_dread` 或 `rims:trap_reveal`，部署 marker（种类、半径、owner tag、年龄），1 秒后 ARMED；对半径内最近的非旁观、非设置者玩家触发一次并清理。设置者按丢出者 `execute on origin` 的 UUID tag 豁免。部署时为设置者 `@s` 注册该陷阱正式名称的独立 bossbar `pubb:trap_label_<id>`（`players @s`，无进度条）；颜色为地雷 red、陷坑 green、迟滞陷阱 white（名称文字仍为灰）、显形陷阱 white。
 - 地雷：召唤 `end_crystal`（ShowBottom=0），`damage 1` 引爆。陷坑：以部署方块为顶层的 XZ±3、向下 6 层共 7×6×7，逐格跳过保护标签的容器／功能方块／基岩等，底部空气格铺朝上尖头滴水石锥。迟滞陷阱：42 秒 I 级黑暗、失明、挖掘疲劳、反胃。显形陷阱：14 格只选带隐身效果的玩家，40 秒发光和缓慢 I。
 - 时间是 `effect give` 的秒参数，未用真实玩家实跑完整时长。首次触发后立即清 marker；`cleanup/owner` 同时移除该陷阱的 bossbar 与 owner tag。每陷阱各有一个 bossbar；若 marker 被外部清除或跨局重置，孤儿 bossbar 的兜底清理仍待补。区块卸载计时与完整跨局清理仍未定。
 
@@ -157,7 +157,7 @@
 - **玩家反馈**：EMT 只清理装备栏，侵蚀与腐化没有反应。此前对槽位结构的测试不足以证明真实玩家的物品栏可被这些命令读取。
 - **根因与修复**：
   - 26.3 的 `ServerPlayer` 实体 NBT 不暴露 `Inventory`；背包处理必须使用真实物品槽。`inventory/drop_all` 还错把四件护甲的读取路径写成 `equipment.armor.*`，现已改为 `equipment.head`、`equipment.chest`、`equipment.legs`、`equipment.feet`。其余 37 槽沿用副手、快捷栏与主背包的读取。整条缴械流程仍先把每件完整的 Item Stack 复制到临时 `chest_minecart`，调用 `drop_stack` 生成带 `rims_drop_ready` 的掉落实体后才清原槽；不把箱子放到世界里，41 格逐槽独立处理。
-  - 侵蚀／腐化不再读取不存在的实体 NBT `Inventory` 路径。36 个 `erode_slot_N`、36 个 `corrupt_sand_N`、36 个 `corrupt_soil_N` 改为对实际槽执行 26.3 接受的 `item modify entity @s where {"type":"minecraft:set_count","count":-1,"add":true}`：每次只减一件，余下堆叠与该余量原有组件保留；腐化仍为每件等概率生成灵魂沙或灵魂土。主背包与快捷栏分别使用对应的真实槽位。
+  - 侵蚀／腐化不再读取不存在的实体 NBT `Inventory` 路径。36 个 `erosion_slot_N`、36 个 `corruption_sand_N`、36 个 `corruption_soil_N` 改为对实际槽执行 26.3 接受的 `item modify entity @s where {"type":"minecraft:set_count","count":-1,"add":true}`：每次只减一件，余下堆叠与该余量原有组件保留；腐化仍为每件等概率生成灵魂沙或灵魂土。主背包与快捷栏分别使用对应的真实槽位。
   - 顺带修复整理大师的清理阶段：临时箱上方槽先清空，再用普通 `setblock ... minecraft:air` 移除，不再用 `setblock ... destroy`，避免把清空后的箱子本体也作为掉落实体留下。
 - **真实 26.3 在线玩家回归**：在隔离 `_m0_server` 中由 RCON 驱动实际在线玩家 Probe，重载仓库镜像后运行 `_m0_probe/verify_inv_fix_263.py`，全部通过（无客户端画面）。
   - 36／36 个主背包与快捷栏槽逐一验证：2 件堆叠调用一次侵蚀后剩 1 件且自定义组件仍保留，再调用一次后清空；随机非空槽入口用钻石 3 件与绿宝石 2 件两个非空槽连续调用 5 次，两个槽的件数依次为 (2,2)、(2,1)、(1,1)、(1,0)、(0,0)，总计每次只减 1 件。
@@ -174,3 +174,24 @@
 - **外部 issue 复核**：v0.8.0 说明中的 carve 右边界缺陷已在复核前的工作树里等效修好，本轮未重复改；仅消耗伤害吸收层时 `trace:flush` 漏结算仍存在，已补「`trace_pendab >= 1` 且 `trace_pend < 1` 才调用 `trace:hit`」的互斥分支，并同步 live。完整证据、240 个坐标位置与 4 组调用次数模拟见 [外部 issue 复核](archive/history/外部issue复核_2026-12-24.md)。
 - **验证边界**：用户的全部测试通过早于本节的 `trace:flush` 补修，因此不把它算入那次用户验收。补修有静态校验与 `_m0_probe/verify_issue_review_263.py` 的条件模拟覆盖，未另做在线玩家实战；后续若改该分支，应重跑「仅伤害吸收」和「生命＋吸收同时损失」两种场景。
 - **版本状态**：以上改动归入 0.9.1 的最终提交；此前各节的「未提交、未推送」是当时记录，最终以 git 历史和远端 `origin/main` 为准。
+
+## 自定义物品标识统一（2026-12-28）
+
+- **统一规则**：自定义物品的 `custom_data.id` 跟随显示英文名；`rims:` 命名空间前缀保持不变，不再用与显示名不符的历史缩写。此次直接切换为正确 id，不保留旧 id 兼容或迁移分支；旧设计归档保留历史写法。
+- **改名映射**：
+
+  | 类别 | 旧 id | 新 id | 对应物品表／获取入口 |
+  |---|---|---|---|
+  | 火箭 | `rims:rocket_blast` | `rims:rocket_shockwave` | `pubb:item/ext_rocket_shockwave`、`pubb:give/ext_rocket_shockwave` |
+  | 火箭 | `rims:rocket_purge` | `rims:rocket_purifier` | `pubb:item/ext_rocket_purifier`、`pubb:give/ext_rocket_purifier` |
+  | 火箭 | `rims:rocket_pearl` | `rims:rocket_warp` | `pubb:item/ext_rocket_warp`、`pubb:give/ext_rocket_warp` |
+  | 陷阱 | `rims:trap_pit` | `rims:trap_pitfall` | `pubb:item/trap_pitfall`、`pubb:give/ext_trap_pitfall` |
+  | 陷阱 | `rims:trap_status` | `rims:trap_dread` | `pubb:item/trap_dread`、`pubb:give/ext_trap_dread` |
+  | 工具 | `rims:interfere_pollute` | `rims:interfere_pollution` | `pubb:item/interfere_pollution`、`pubb:give/ext_tool_pollution` |
+  | 工具 | `rims:interfere_erode` | `rims:interfere_erosion` | `pubb:item/interfere_erosion`、`pubb:give/ext_tool_erosion` |
+  | 工具 | `rims:interfere_shuffle` | `rims:interfere_shuffler` | `pubb:item/interfere_shuffler`、`pubb:give/ext_tool_shuffler` |
+  | 工具 | `rims:interfere_corrupt` | `rims:interfere_corruption` | `pubb:item/interfere_corruption`、`pubb:give/ext_tool_corruption` |
+
+- 其余扩展物品 id 已与显示英文名一致，未改：`rims:rocket_{emt,cobweb,impact,cluster}`、`rims:trap_{mine,reveal}`、`rims:interfere_{disarm,qilin}`；`pubb:ext shuffle` 是内部 storage 键，不是物品 `custom_data.id`，保持不变。
+- 已同步所有引用：数据包函数、物品表与生成器／独立校验器和活动探针；`tools/build_loot.py` 重新生成数据包（2446 个生成文件），旧名在活动数据与源数据中不再出现。退役原型脚本和 dated 设计归档不作为现行入口，不改写历史。
+- **校验与边界**：`build_loot.py --check`、`check_loot.py .`、`check_pack.py .` 与相关脚本 `py_compile` 均通过；本次仅做静态与生成一致性校验，未实机 `/reload` 或客户端验证，未同步 live，未提交、未推送。

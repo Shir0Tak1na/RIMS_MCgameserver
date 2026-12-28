@@ -21,7 +21,7 @@ execute in pubb:arena run clear @a[tag=alive]
 execute in pubb:arena run clear @a[tag=alive] minecraft:elytra
 execute in pubb:arena run execute as @a[tag=alive] run data modify entity @s EnderItems set value []
 # 跨局隔离：重置诸葛连弩弹匣，并确保两个弩的 shot 成就可以再次触发
-execute in pubb:arena run advancement revoke @a[tag=alive] only pubb:player/shot_firework_crossbow
+execute in pubb:arena run advancement revoke @a[tag=alive] only pubb:player/shot_panzerfaust
 execute in pubb:arena run advancement revoke @a[tag=alive] only pubb:player/shot_repeater_crossbow
 execute in pubb:arena run advancement revoke @a[tag=alive] only pubb:player/use_tracker
 execute in pubb:arena run scoreboard players set @a[tag=alive] rims_ammo 32

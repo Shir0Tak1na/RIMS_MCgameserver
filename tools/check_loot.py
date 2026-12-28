@@ -60,8 +60,8 @@ CATEGORY_DRAWS = {"rare": 12, "epic": 14, "legendary": 16}
 TIERS = ("rare", "epic", "legendary")
 ALL_CATEGORIES = list(OUTER["rare"].keys())
 GENERATED_TIERS = TIERS + ("carepackage",)
-ROCKETS = ["firework_crossbow", "ext_rocket_blast", "ext_rocket_cluster", "ext_rocket_cobweb",
-           "ext_rocket_emt", "ext_rocket_impact", "ext_rocket_pearl", "ext_rocket_purge"]
+ROCKETS = ["panzerfaust", "ext_rocket_shockwave", "ext_rocket_cluster", "ext_rocket_cobweb",
+           "ext_rocket_emt", "ext_rocket_impact", "ext_rocket_warp", "ext_rocket_purifier"]
 MATS_PREFIX = {"wood": "wooden", "stone": "stone", "copper": "copper", "iron": "iron", "gold": "golden",
                "diamond": "diamond", "netherite": "netherite", "leather": "leather", "chainmail": "chainmail"}
 MATERIAL_TINT_BASES = ["feather", "stick", "string", "flint", "leather", "coal", "paper", "charcoal",
@@ -637,7 +637,7 @@ def tactic_groups():
         {"key": "utility", "items": ["paving_egg", "oak_boat", "birch_boat", "ladder", "fishing_rod", "flint_and_steel", "grow_mushroom", "shrink_mushroom"], "inf": ["boat", "ladder", "wind_charge"], "weights": {"rare": 3, "epic": 5, "legendary": 3}},
         {"key": "offense", "items": ["tnt", "throwable_tnt", "throwable_fire_charge", "pufferfish_bucket", "lava_bucket", "fishing_rod", "flint_and_steel", "wanted_poster"], "inf": ["lava"], "weights": {"rare": 3, "epic": 3, "legendary": 5}},
         {"key": "rare", "items": ["ender_pearl", "tracking_pointer"], "inf": [], "weights": {"rare": 2, "epic": 2, "legendary": 4}},
-        {"key": "traps", "items": ["trap_mine", "trap_pit", "trap_reveal", "trap_status"], "inf": ["web"], "weights": {"rare": 2, "epic": 2, "legendary": 2}},
+        {"key": "traps", "items": ["trap_mine", "trap_pitfall", "trap_reveal", "trap_dread"], "inf": ["web"], "weights": {"rare": 2, "epic": 2, "legendary": 2}},
     ]
 
 
@@ -970,7 +970,7 @@ ARTIFACT_SHOWCASE = [
     "kill_at_once", "not_today", "owl", "piercer", "protector", "reach", "shadowstep", "shell", "skyfall",
     "ssg_8000", "thorns", "titan", "waterstrider", "windcloak",
 ]
-LEGACY_INTERFERE = ["corrupt", "disarm", "erode", "pollute", "qilin", "shuffle"]
+LEGACY_INTERFERE = ["corruption", "disarm", "erosion", "pollution", "qilin", "shuffler"]
 
 
 def stamp_artifact_tree(entry):
@@ -3248,7 +3248,7 @@ def check_artifacts_rockets(docs):
                 fail("offer/carepackage/rockets: all eight custom rocket launchers must use the crossbow base item: " + repr(names))
             # Rocket identity lives in custom_data.id; the visible base item is crossbow
             # for every one of the eight (names are not unique).  Lock the ids/order hard.
-            want_ids = ["rims:firework_crossbow"] + ["rims:rocket_" + n.split("ext_rocket_", 1)[1] for n in ROCKETS[1:]]
+            want_ids = ["rims:" + (n[4:] if n.startswith("ext_") else n) for n in ROCKETS]
             ids = []
             for e in res:
                 cd = comps_of(e).get("minecraft:custom_data", comps_of(e).get("custom_data", {}))
