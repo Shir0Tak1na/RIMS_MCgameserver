@@ -3,6 +3,9 @@ scoreboard objectives add rims_cfg dummy "RIMS Config"
 scoreboard players set #20 rims_cfg 20
 execute unless score cfg_lobby rims_cfg matches 1.. run scoreboard players set cfg_lobby rims_cfg 60
 execute if score cfg_lobby rims_cfg matches 181.. run scoreboard players set cfg_lobby rims_cfg 60
+# 报名/候场人数门槛：默认至少 2 人、最多 100 人（单人调试仍可用 pubb:game/run 直开）
+execute unless score min_players rims_cfg matches 1.. run scoreboard players set min_players rims_cfg 2
+execute unless score max_players rims_cfg matches 1.. run scoreboard players set max_players rims_cfg 100
 execute unless score cfg_prep rims_cfg matches 1.. run scoreboard players set cfg_prep rims_cfg 60
 execute if score cfg_prep rims_cfg matches 181.. run scoreboard players set cfg_prep rims_cfg 60
 execute unless score cfg_p1 rims_cfg matches 1.. run scoreboard players set cfg_p1 rims_cfg 120

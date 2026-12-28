@@ -33,4 +33,3 @@ schedule clear pubb:zone/deathmatch/shrink
 schedule clear pubb:bomb/drop
 schedule clear pubb:final/drop
 execute in pubb:arena run kill @e[type=armor_stand,tag=zonez_centre,limit=100,sort=nearest]
-bossbar remove phase_barwait

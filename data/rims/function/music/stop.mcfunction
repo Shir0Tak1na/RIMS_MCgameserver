@@ -10,3 +10,6 @@ stopsound @a music extrarims:music.aiobahn_81_reckoning
 stopsound @a music extrarims:music.aiobahn_81_omen
 stopsound @a music extrarims:music.aiobahn_81_black_mass_1
 scoreboard players set music_playing rims_music 0
+# 停歌同时撤销尚未到点的延迟播放，避免 stop 后 4t 又被 pending 重新起歌。
+schedule clear rims:music/play_pending
+data remove storage rims:music pending.id

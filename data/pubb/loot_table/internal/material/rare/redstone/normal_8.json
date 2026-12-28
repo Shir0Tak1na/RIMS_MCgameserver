@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:redstone",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "RARE | 稀有",
+                    "color": "#55FFFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 8
+            }
+          ],
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,640 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_armor_tool_tactic_material",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_armor_tool_tactic_block",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_armor_tool_tactic_food",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_armor_tool_tactic_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_armor_tool_tactic_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_armor_tool_material_block",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_armor_tool_material_food",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_armor_tool_material_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_armor_tool_material_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_armor_tool_block_food",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_armor_tool_block_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_armor_tool_block_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_armor_tool_food_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_armor_tool_food_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_armor_tool_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_armor_tactic_material_block",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_armor_tactic_material_food",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_armor_tactic_material_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_armor_tactic_material_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_armor_tactic_block_food",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_armor_tactic_block_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_armor_tactic_block_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_armor_tactic_food_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_armor_tactic_food_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_armor_tactic_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_armor_material_block_food",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_armor_material_block_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_armor_material_block_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_armor_material_food_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_armor_material_food_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_armor_material_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_armor_block_food_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_armor_block_food_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_armor_block_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_armor_food_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_tool_tactic_material_block",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_tool_tactic_material_food",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_tool_tactic_material_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_tool_tactic_material_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_tool_tactic_block_food",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_tool_tactic_block_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_tool_tactic_block_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_tool_tactic_food_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_tool_tactic_food_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_tool_tactic_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_tool_material_block_food",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_tool_material_block_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_tool_material_block_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_tool_material_food_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_tool_material_food_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_tool_material_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_tool_block_food_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_tool_block_food_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_tool_block_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_tool_food_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_tactic_material_block_food",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_tactic_material_block_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_tactic_material_block_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_tactic_material_food_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_tactic_material_food_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_tactic_material_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_tactic_block_food_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_tactic_block_food_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_tactic_block_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_tactic_food_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_material_block_food_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_material_block_food_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_material_block_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_material_food_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/weapon_block_food_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/armor_tool_tactic_material_block",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/armor_tool_tactic_material_food",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/armor_tool_tactic_material_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/armor_tool_tactic_material_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/armor_tool_tactic_block_food",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/armor_tool_tactic_block_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/armor_tool_tactic_block_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/armor_tool_tactic_food_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/armor_tool_tactic_food_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/armor_tool_tactic_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/armor_tool_material_block_food",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/armor_tool_material_block_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/armor_tool_material_block_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/armor_tool_material_food_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/armor_tool_material_food_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/armor_tool_material_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/armor_tool_block_food_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/armor_tool_block_food_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/armor_tool_block_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/armor_tool_food_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/armor_tactic_material_block_food",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/armor_tactic_material_block_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/armor_tactic_material_block_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/armor_tactic_material_food_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/armor_tactic_material_food_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/armor_tactic_material_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/armor_tactic_block_food_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/armor_tactic_block_food_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/armor_tactic_block_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/armor_tactic_food_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/armor_material_block_food_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/armor_material_block_food_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/armor_material_block_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/armor_material_food_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/armor_block_food_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/tool_tactic_material_block_food",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/tool_tactic_material_block_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/tool_tactic_material_block_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/tool_tactic_material_food_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/tool_tactic_material_food_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/tool_tactic_material_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/tool_tactic_block_food_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/tool_tactic_block_food_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/tool_tactic_block_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/tool_tactic_food_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/tool_material_block_food_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/tool_material_block_food_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/tool_material_block_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/tool_material_food_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/tool_block_food_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/tactic_material_block_food_ammo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/tactic_material_block_food_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/tactic_material_block_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/tactic_material_food_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/tactic_block_food_ammo_potion",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:offer/carepackage/category_sets/material_block_food_ammo_potion",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

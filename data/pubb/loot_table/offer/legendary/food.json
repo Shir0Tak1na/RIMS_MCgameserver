@@ -6,73 +6,42 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/food/cooked_mutton/2_8_e58f4fbd",
-          "weight": 10380623
+          "value": "pubb:tint/food/legendary/beef",
+          "weight": 1011905
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/food/apple/4_16_8314fa4e",
-          "weight": 6920415
+          "value": "pubb:tint/food/legendary/porkchop",
+          "weight": 1011905
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/food/beetroot_soup/1_1_30c1a9f8",
-          "weight": 6920415
+          "value": "pubb:tint/food/legendary/rabbit",
+          "weight": 1011905
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/food/cooked_beef/2_8_8e7040f1",
-          "weight": 6920415
+          "value": "pubb:tint/food/legendary/apple",
+          "weight": 1011905
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/food/cooked_cod/2_8_5af22307",
-          "weight": 6920415
+          "value": "pubb:tint/food/legendary/chorus_fruit",
+          "weight": 1011905
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/food/cooked_salmon/2_8_4b76660b",
-          "weight": 6920415
+          "value": "pubb:tint/food/legendary/honey_bottle",
+          "weight": 1011905
         },
         {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/food/honey_bottle/2_8_1dbb4241",
-          "weight": 6920415
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/food/mushroom_stew/1_2_b00176be",
-          "weight": 6920415
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/food/rabbit_stew/1_2_4f905aba",
-          "weight": 6920415
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/food/suspicious_stew/1_2_aebd2cb9",
-          "weight": 6920415
-        },
-        {
+          "type": "minecraft:item",
+          "name": "minecraft:cake",
           "modifier": [
             {
-              "count": {
-                "max": 1,
-                "min": 1,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
+              "type": "minecraft:set_components",
               "components": {
                 "minecraft:lore": [
-                  {
-                    "text": "LEGENDARY | 传说",
-                    "color": "#FFAA00",
-                    "bold": true,
-                    "italic": false
-                  },
                   {
                     "text": "Food | 食物",
                     "color": "#FFB86B",
@@ -80,113 +49,99 @@
                     "italic": false
                   }
                 ]
-              },
-              "type": "minecraft:set_components"
+              }
             }
           ],
-          "name": "minecraft:cake",
-          "type": "minecraft:item",
-          "weight": 3460208
+          "weight": 1011905
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/food/chorus_fruit/4_16_5578fea7",
-          "weight": 3460208
+          "value": "pubb:tint/food/legendary/bread",
+          "weight": 1931818
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/food/cooked_chicken/2_8_ece6288b",
-          "weight": 3460208
+          "value": "pubb:tint/food/legendary/baked_potato",
+          "weight": 1931818
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/food/golden_apple/1_6_76db4e91",
-          "weight": 3460208
+          "value": "pubb:tint/food/legendary/cooked_cod",
+          "weight": 1931818
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/food/golden_carrot/2_8_d1d5a5f7",
-          "weight": 3460208
+          "value": "pubb:tint/food/legendary/cooked_rabbit",
+          "weight": 1931818
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/food/pumpkin_pie/2_8_e0d9e46d",
-          "weight": 3460208
+          "value": "pubb:tint/food/legendary/pumpkin_pie",
+          "weight": 1931818
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/food/apple/2_4_8314fa4e",
-          "weight": 438293
+          "value": "pubb:tint/food/legendary/cooked_chicken",
+          "weight": 1931818
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/food/beetroot_soup/2_4_30c1a9f8",
-          "weight": 438293
+          "value": "pubb:tint/food/legendary/beetroot_soup",
+          "weight": 1931818
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/food/chorus_fruit/2_4_5578fea7",
-          "weight": 438293
+          "value": "pubb:tint/food/legendary/mushroom_stew",
+          "weight": 1931818
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/food/cooked_beef/2_4_8e7040f1",
-          "weight": 438293
+          "value": "pubb:tint/food/legendary/suspicious_stew",
+          "weight": 1931818
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/food/cooked_chicken/2_4_ece6288b",
-          "weight": 438293
+          "value": "pubb:tint/food/legendary/cooked_salmon",
+          "weight": 1931818
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/food/cooked_cod/2_4_5af22307",
-          "weight": 438293
+          "value": "pubb:tint/food/legendary/cooked_mutton",
+          "weight": 1931818
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/food/cooked_mutton/2_4_e58f4fbd",
-          "weight": 438293
+          "value": "pubb:tint/food/legendary/golden_apple",
+          "weight": 2361111
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/food/cooked_salmon/2_4_4b76660b",
-          "weight": 438293
+          "value": "pubb:tint/food/legendary/enchanted_golden_apple",
+          "weight": 2361111
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/food/golden_apple/2_4_76db4e91",
-          "weight": 438293
+          "value": "pubb:tint/food/legendary/golden_carrot",
+          "weight": 2361111
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/food/golden_carrot/2_4_d1d5a5f7",
-          "weight": 438293
+          "value": "pubb:tint/food/legendary/cooked_beef",
+          "weight": 2361111
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/food/honey_bottle/2_4_1dbb4241",
-          "weight": 438293
+          "value": "pubb:tint/food/legendary/cooked_porkchop",
+          "weight": 2361111
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/food/mushroom_stew/2_4_b00176be",
-          "weight": 438293
+          "value": "pubb:tint/food/legendary/rabbit_stew",
+          "weight": 2361111
         },
         {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/food/pumpkin_pie/2_4_e0d9e46d",
-          "weight": 438293
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/food/rabbit_stew/2_4_4f905aba",
-          "weight": 438293
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/legendary/food/suspicious_stew/2_4_aebd2cb9",
-          "weight": 438293
+          "type": "minecraft:empty",
+          "weight": 7500000
         }
       ]
     }

@@ -1,5 +1,7 @@
 # 自动归队（手动执行 /function bridge:join/auto 用）：补进「人数较少的那队」，人数相同优先红队
 # 与开局分队（game/split → split_one）用同一套判定；#r / #b 实时重算，所以连点也总能补到人少的一边
+function bridge:join/check_select
+execute unless score #pick_ok br_tmp matches 1 run return 0
 scoreboard players set #r br_tmp 0
 scoreboard players set #b br_tmp 0
 execute as @a[tag=br_red] run scoreboard players add #r br_tmp 1

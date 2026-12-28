@@ -1,0 +1,8 @@
+{
+  "values": [
+    "duel:maps/arena_basic/build",
+    "duel:maps/sumo_basic/build",
+    "duel:maps/river1/build",
+    "duel:maps/cake/build"
+  ]
+}

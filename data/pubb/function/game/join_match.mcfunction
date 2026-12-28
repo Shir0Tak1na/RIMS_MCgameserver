@@ -6,3 +6,4 @@ function trace:reset_one
 scoreboard players add #match_players rims_game 1
 tellraw @s {"text":"[Game] 已把你这局补登记为参赛者。","color":"aqua"}
 tag @s add alive
+tag @s add pubb_participant

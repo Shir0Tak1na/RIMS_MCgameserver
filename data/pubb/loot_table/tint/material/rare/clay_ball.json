@@ -1,0 +1,230 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/normal_1",
+          "weight": 11250000
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/tainted_1",
+          "weight": 1250000
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/normal_2",
+          "weight": 10125000
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/mixed_2_1",
+          "weight": 2250000
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/tainted_2",
+          "weight": 125000
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/normal_3",
+          "weight": 9112500
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/mixed_3_1",
+          "weight": 3037500
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/mixed_3_2",
+          "weight": 337500
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/tainted_3",
+          "weight": 12500
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/normal_4",
+          "weight": 8201250
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/mixed_4_1",
+          "weight": 3645000
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/mixed_4_2",
+          "weight": 607500
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/mixed_4_3",
+          "weight": 45000
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/tainted_4",
+          "weight": 1250
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/normal_5",
+          "weight": 7381125
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/mixed_5_1",
+          "weight": 4100625
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/mixed_5_2",
+          "weight": 911250
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/mixed_5_3",
+          "weight": 101250
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/mixed_5_4",
+          "weight": 5625
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/tainted_5",
+          "weight": 125
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/normal_6",
+          "weight": 6643013
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/mixed_6_1",
+          "weight": 4428675
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/mixed_6_2",
+          "weight": 1230188
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/mixed_6_3",
+          "weight": 182250
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/mixed_6_4",
+          "weight": 15188
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/mixed_6_5",
+          "weight": 675
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/tainted_6",
+          "weight": 13
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/normal_7",
+          "weight": 5978711
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/mixed_7_1",
+          "weight": 4650109
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/mixed_7_2",
+          "weight": 1550036
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/mixed_7_3",
+          "weight": 287044
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/mixed_7_4",
+          "weight": 31894
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/mixed_7_5",
+          "weight": 2126
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/mixed_7_6",
+          "weight": 79
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/tainted_7",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/normal_8",
+          "weight": 5380840
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/mixed_8_1",
+          "weight": 4782969
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/mixed_8_2",
+          "weight": 1860044
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/mixed_8_3",
+          "weight": 413343
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/mixed_8_4",
+          "weight": 57409
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/mixed_8_5",
+          "weight": 5103
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/mixed_8_6",
+          "weight": 284
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/mixed_8_7",
+          "weight": 9
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:internal/material/rare/clay_ball/tainted_8",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

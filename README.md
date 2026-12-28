@@ -1,10 +1,10 @@
 # R.I.M.S. · 域栊集成处理程式
 
-> Minecraft **26.3** 的小游戏服务端数据包组。四个小游戏各占一个**自定义维度**，互不干扰，也不再动主世界。
+> Minecraft **26.3** 的小游戏服务端数据包组。四个主线玩法与 FBO 各占一个**自定义维度**，互不干扰，也不再动主世界。
 
 ![version](https://img.shields.io/badge/version-0.9.1-6efff5) ![mc](https://img.shields.io/badge/Minecraft-26.3-95ffe9) ![license](https://img.shields.io/badge/license-RSR--1.0-ffd36e)
 
-## 四个玩法
+## 主线玩法
 
 | 玩法 | 开始 | 中止 | 场地维度 | 一句话 |
 |---|---|---|---|---|
@@ -15,9 +15,15 @@
 
 四个玩法都跑过完整一局验收（见 [接受记录](docs/维度设计_2026-12-14.md) 与 [变更记录](docs/CHANGELOG.md) 0.9.0）。
 
-### 开场计划管理器（四个玩法共用）
+### FBO · Force Back Others（`feature/fbo` 开发分支）
 
-四个玩法（含天弃之子 `swon`）的开场现在走同一条流水线 `rims:plan`：**受理 → 备场 → 倒计时 → 入场**。
+新增的 8 人击退小游戏，使用独立的 `fbo` 命名空间与 `fbo:arena` 维度：`to_death` 最后存活者获胜，`to_top` 限时击落得分，`random` 发车时随机二选一。聊天栏可点击报名；管理员用 `/function fbo:start` 选择模式并经通用开场计划开启 60 秒报名，也可用 `/function fbo:status`、`/function fbo:stop` 查看或中止。地图支持固定模板注册与 `mapgen` 加权随机模块，详见 [FBO 使用说明](docs/FBO_使用说明.md)、[地图接口](docs/FBO_地图接口.md) 和 [FBO_mapgen](docs/FBO_mapgen.md)。该玩法尚未并入 `v0.9.1` 发布版。
+
+### 开场计划管理器（五个报名玩法共用）
+
+PUBB、战桥、色盲派对、天弃之子与 FBO 的开场走同一条流水线 `rims:plan`：**受理 → 备场 → 倒计时 → 入场**。天坑是随时可进的独立小游戏，不经过开场计划，也不占用计划槽。
+
+**报名流程（2026-12-26；晚补充）**：全部报名玩法统一为同一套聊天栏报名：管理员 `<玩法>:start`（天弃之子为 `swon:lobby`）开启报名 → 玩家 `<玩法>:join` / `<玩法>:leave` 加入或退出 → 倒计时结束按各玩法 `min_players..max_players` 校验，达标才发车，只把报名者转入对局；人数不足或中途取消时**报名名单保留**。PUBB、战桥、色盲派对、天弃之子与 FBO 共用 `data/rims/function/signup/` 的 `rims_signup_pending` / `rims_signup_game`（1..5）与 `rims_plan`，不再各记一份候场名单。**天坑不再在内**：它是随时可进入的独立小游戏，`pit:start`/`pit:join` 空闲时立即开局并入场，对局中仍可从主世界中途加入并恢复计时/侧栏；不设报名时间、人数门槛与开场倒计时，也不占用 `rims_plan`。`pubb:game/run`、`bridge:start/test`、`colorparty:start/test` 等调试/旧直开入口保留；战桥与色盲派对只收生存/冒险报名。细节见 [报名流程](docs/报名流程.md)。 五个报名玩法大厅倒计时统一使用顶部 `rims:lobby` BossBar 与 cue 0 随机大厅曲（`rims:plan` 统一启动/停止）；报名不限维度，天坑对局中也可报名其他玩法，真正发车入场前会自动退出天坑再传送（`rims:transfer/leave_pit`）。
 
 - 互斥从 12 条散落的 `if score … run return 0` 收成一张表（`rims:plan/taken`）；
 - 「等建图」「倒计时」「超时强推 / 建图失败不强推」只在一个地方实现；
@@ -33,7 +39,7 @@
 主世界 -361 92 -307 等待
         │  报名的人被拉进对应维度（没报名的原地不动）
         ▼
-  pubb:arena / bridge:arena / colorparty:arena / swon:arena
+  pubb:arena / bridge:arena / colorparty:arena / swon:arena / fbo:arena
         │  一局结束
         ▼
 rims:dim/evacuate 送回主世界（位置 + 个人重生点一起复位）
@@ -60,10 +66,16 @@ rims:dim/evacuate 送回主世界（位置 + 个人重生点一起复位）
 |---|---|
 | `/function rims:load` | `/reload` 后入口（由 `minecraft:tags/function/load.json` 调用） |
 | `/function rims:dim/where` | 告诉你现在在哪个维度 |
-| `/function pubb:start` / `pubb:game/run` | 大厅开局（60 秒倒计时）/ 跳过大厅直接开 |
+| `/function pubb:start` | 开启 PUBB 报名（默认 60 秒，报名与建图并行；人数达标自动发车） |
+| `/function pubb:join` / `pubb:leave` | 玩家加入 / 退出 PUBB 报名候场（可提前预报名） |
+| `/function pubb:game/run` | 训练/调试直开：跳过报名与倒计时，建好即入场 |
 | `/function pubb:cfg` | PUBB 配置菜单（阶段时长、圈速、物资数量……） |
 | `/function pubb:diag` | 建图/失败诊断 |
+| `/function bridge:start` / `/function bridge:join` / `/function bridge:leave` | 战桥开启报名 / 玩家报名、退出候场（预选队仍用 `bridge:join/red`、`blue`、`leave`） |
+| `/function colorparty:start` / `/function colorparty:join` / `/function colorparty:leave` | 色盲派对开启报名 / 玩家报名、退出候场 |
 | `/function bridge:status` | 战桥比分与就绪状态 |
+| `/function pit:start` / `/function pit:join` / `/function pit:leave` | 天坑：立即开局 / 进入天坑（空闲直接开局并入场；对局中可从主世界中途加入并恢复计时/侧栏；不设报名）/ 离开对局 |
+| `/function pit:map/list` | 天坑：列出所有已注册地图的编号、模板、名称与当前配置编号 |
 | `/function bridge:debug/build` | 按模板重建战桥场地 |
 | `/function colorparty:debug/build` | 重建派对棋盘 |
 | `/function rims:dim/back` | 把自己送回主世界等待区 |
@@ -75,7 +87,7 @@ rims:dim/evacuate 送回主世界（位置 + 个人重生点一起复位）
 | 命令 | 看什么 |
 |---|---|
 | `/function probe:help` | 可点击的探针索引 |
-| `/function probe:all` | 环境 + 四个玩法 + 开场计划 + 异常自检一次跑完 |
+| `/function probe:all` | 环境 + 现有玩法探针（PUBB、战桥、派对、天弃之子；暂不含 FBO）+ 开场计划 + 音乐 + 异常自检一次跑完 |
 | `/function probe:env` | 四个维度是否在位、边界、你在哪个维度 |
 | `/function probe:pubb` | 状态机、建图计数、阶段计时、空投、物资、圈心 |
 | `/function probe:bridge` | 状态、就绪标记、比分、场地与备份完整性 |
@@ -148,10 +160,17 @@ pack.mcmeta       数据包元信息
 
 | 文档 | 内容 |
 |---|---|
-| [名称空间结构](docs/名称空间结构.md) | 四个命名空间各管什么、命名规则、哪些 id 冻结不能改 |
+| [名称空间结构](docs/名称空间结构.md) | 各命名空间各管什么、命名规则、哪些 id 冻结不能改 |
 | [维度设计](docs/维度设计_2026-12-14.md) | 各维度的地形/边界/入场时机、战桥五段基线、验收记录 |
-| [开场计划管理器](docs/开场计划管理器.md) | 四个玩法共用的开场流水线：钩子、分数、互斥、加新玩法 |
+| [开场计划管理器](docs/开场计划管理器.md) | 五个玩法共用的开场流水线：钩子、分数、互斥、加新玩法 |
 | [音乐播放](docs/音乐播放.md) | 大厅 / 开场 / 缩圈 / 终局 / 死斗的音乐 cue 与停止策略 |
+| [FBO 使用说明](docs/FBO_使用说明.md) | Force Back Others：装备、两种模式、报名发车、管理员调试与实机验收清单 |
+| [FBO 地图接口](docs/FBO_地图接口.md) | 新增固定地图的钩子、模板、注册与验收 |
+| [FBO_mapgen](docs/FBO_mapgen.md) | 随机地图模块注册、权重抽取与扩展方式 |
+| [FBO 实现说明](docs/FBO_Force_Back_Others.md) | FBO 内部函数索引、状态与开发记录 |
+| [天坑模式](docs/天坑模式.md) | 天坑 The Pit：规则、命令、配置、地图接口摘要与验收步骤 |
+| [天坑初始装备说明](docs/天坑初始装备说明.md) | 9 项起始装备（8 件不可破坏物品 + 32 支箭）、附魔、发放/重发时机与验收 |
+| [天坑地图接口](docs/天坑地图接口.md) | 单维度地图模板、清场/建场/钩子契约、注册新图、换图与排查 |
 | [游戏流程与状态机](docs/游戏流程与状态机.md) | 一局的完整链路、状态表、守卫 |
 | [伤害追溯](docs/伤害追溯.md) | 掉血结算：双方加成拆解、双向伤害、推演公式与已知边界 |
 | [回归测试清单](docs/回归测试清单.md) | 开服前／改包后按表验证 |

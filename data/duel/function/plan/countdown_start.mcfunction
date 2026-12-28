@@ -1,0 +1,5 @@
+# rims:plan countdown_start 钩子（非宏）：广播 60 秒 1v1 报名公告并开启非 OP trigger。
+scoreboard players enable @a duel_join
+scoreboard players set @a duel_join 0
+tellraw @a [{"text":"[Duel] ","color":"gold","bold":true},{"text":"开启 ","color":"green"},{"nbt":"kit_name","storage":"duel:data","color":"aqua","bold":true},{"text":" 1v1 单挑报名！","color":"green","bold":true},{"text":"（限 ","color":"gray"},{"score":{"name":"signup_sec","objective":"duel_cfg"},"color":"yellow"},{"text":" 秒，满 2 人即开打）","color":"gray"}]
+tellraw @a [{"text":"[Duel] ","color":"gold","bold":true},{"text":"[点击报名]","color":"green","bold":true,"click_event":{"action":"run_command","command":"/trigger duel_join set 1"},"hover_event":{"action":"show_text","value":"点击加入本次 1v1 单挑报名"}},{"text":"  ","color":"gray"},{"text":"[退出报名]","color":"red","bold":true,"click_event":{"action":"run_command","command":"/trigger duel_join set 2"},"hover_event":{"action":"show_text","value":"点击退出本次报名"}},{"text":"  （管理员可用 /function duel:stop 取消）","color":"dark_gray"}]

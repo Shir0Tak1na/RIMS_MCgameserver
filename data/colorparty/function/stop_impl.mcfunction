@@ -11,7 +11,7 @@ tag @a remove cp_joined
 tag @a remove cp_alive
 tag @a remove cp_eliminated
 
-gamerule pvp true
+function colorparty:gamerule/release
 scoreboard players set state cp_state 0
 scoreboard players set round cp_round 0
 scoreboard players set timer cp_time 0
@@ -22,4 +22,4 @@ scoreboard players set #gap cp_tmp 0
 scoreboard players set #over cp_tmp 0
 scoreboard players set #ti cp_tmp 0
 function colorparty:ui/cleanup
-tellraw @a {"text":"[色盲派对] 已停止并返回准备区。","color":"yellow"}
+execute unless score #abort_silent rims_signup matches 1 run tellraw @a {"text":"[色盲派对] 已停止并返回准备区。","color":"yellow"}

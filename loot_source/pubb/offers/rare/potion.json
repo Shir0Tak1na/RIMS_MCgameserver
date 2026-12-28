@@ -1776,12 +1776,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -1846,12 +1840,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -1916,12 +1904,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -1986,12 +1968,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -2056,12 +2032,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -2126,12 +2096,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -2196,12 +2160,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -2266,12 +2224,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -2336,12 +2288,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -2406,12 +2352,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -2476,12 +2416,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -2546,12 +2480,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -2616,12 +2544,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -2686,12 +2608,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -2756,12 +2672,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -2826,12 +2736,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -2896,12 +2800,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -2966,12 +2864,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -3036,12 +2928,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -3106,12 +2992,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -3176,12 +3056,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -3246,12 +3120,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -3316,12 +3184,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -3386,12 +3248,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -3456,12 +3312,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -3526,12 +3376,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -3596,12 +3440,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -3666,12 +3504,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -3980,12 +3812,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -4060,12 +3886,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -4140,12 +3960,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -4220,12 +4034,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -4300,12 +4108,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -4380,12 +4182,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -4460,12 +4256,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -4540,12 +4330,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -4620,12 +4404,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -4700,12 +4478,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -4780,12 +4552,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -4860,12 +4626,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -4940,12 +4700,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -5020,12 +4774,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -5100,12 +4848,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -5180,12 +4922,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -5260,12 +4996,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -5340,12 +5070,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -5420,12 +5144,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -5500,12 +5218,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -5580,12 +5292,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -5660,12 +5366,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -5740,12 +5440,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -5820,12 +5514,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -5900,12 +5588,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -5980,12 +5662,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -6060,12 +5736,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -6140,12 +5810,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -6220,12 +5884,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -6300,12 +5958,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -6380,12 +6032,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -6460,12 +6106,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -6540,12 +6180,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -6620,12 +6254,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -6700,12 +6328,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -6780,12 +6402,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -6860,12 +6476,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -6940,12 +6550,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -7020,12 +6624,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -7100,12 +6698,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -7165,12 +6757,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -7230,12 +6816,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -7295,12 +6875,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -7360,12 +6934,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -7425,12 +6993,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -7490,12 +7052,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -7555,12 +7111,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -7620,12 +7170,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -7685,12 +7229,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -7750,12 +7288,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -7815,12 +7347,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -7880,12 +7406,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -7945,12 +7465,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -8010,12 +7524,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -8075,12 +7583,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -8140,12 +7642,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -8205,12 +7701,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -8270,12 +7760,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -8335,12 +7819,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -8400,12 +7878,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -8465,12 +7937,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -8530,12 +7996,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -8595,12 +8055,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -8660,12 +8114,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -8725,12 +8173,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -8790,12 +8232,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -8855,12 +8291,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -8920,12 +8350,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -8985,12 +8409,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -9050,12 +8468,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -9115,12 +8527,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -9180,12 +8586,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -9245,12 +8645,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -9310,12 +8704,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -9375,12 +8763,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -9440,12 +8822,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -9505,12 +8881,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -9570,12 +8940,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -9635,12 +8999,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -9700,12 +9058,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -9765,12 +9117,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -9830,12 +9176,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -9895,12 +9235,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -9970,12 +9304,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -10045,12 +9373,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -10120,12 +9442,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -10195,12 +9511,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -10270,12 +9580,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -10345,12 +9649,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -10420,12 +9718,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -10495,12 +9787,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -10570,12 +9856,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -10645,12 +9925,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -10720,12 +9994,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -10795,12 +10063,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -10870,12 +10132,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -10945,12 +10201,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -11020,12 +10270,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -11095,12 +10339,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -11170,12 +10408,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -11245,12 +10477,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -11320,12 +10546,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -11395,12 +10615,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -11470,12 +10684,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -11545,12 +10753,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -11620,12 +10822,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -11695,12 +10891,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -11770,12 +10960,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -11845,12 +11029,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -11920,12 +11098,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -11995,12 +11167,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -12070,12 +11236,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -12145,12 +11305,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -12220,12 +11374,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -12295,12 +11443,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -12370,12 +11512,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -12445,12 +11581,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -12520,12 +11650,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -12595,12 +11719,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -12670,12 +11788,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -12745,12 +11857,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -12820,12 +11926,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -12895,12 +11995,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -12970,12 +12064,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -13045,12 +12133,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -13120,12 +12202,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -13195,12 +12271,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -13270,12 +12340,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -13345,12 +12409,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -13420,12 +12478,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -13495,12 +12547,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -13570,12 +12616,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -13645,12 +12685,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -13720,12 +12754,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -13795,12 +12823,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -13870,12 +12892,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -13945,12 +12961,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -14020,12 +13030,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",
@@ -14095,12 +13099,6 @@
               }
             },
             "type": "minecraft:set_components"
-          },
-          {
-            "enchantments": {
-              "minecraft:looting": 1
-            },
-            "type": "minecraft:set_enchantments"
           }
         ],
         "name": "minecraft:splash_potion",

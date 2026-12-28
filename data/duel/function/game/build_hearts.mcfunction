@@ -1,0 +1,12 @@
+# 按 #w_hearts duel_tmp (0..10) 写入胜者红心条文本到 storage duel:data win_hearts
+data modify storage duel:data win_hearts set value "0❤"
+execute if score #w_hearts duel_tmp matches 1 run data modify storage duel:data win_hearts set value "❤"
+execute if score #w_hearts duel_tmp matches 2 run data modify storage duel:data win_hearts set value "❤❤"
+execute if score #w_hearts duel_tmp matches 3 run data modify storage duel:data win_hearts set value "❤❤❤"
+execute if score #w_hearts duel_tmp matches 4 run data modify storage duel:data win_hearts set value "❤❤❤❤"
+execute if score #w_hearts duel_tmp matches 5 run data modify storage duel:data win_hearts set value "❤❤❤❤❤"
+execute if score #w_hearts duel_tmp matches 6 run data modify storage duel:data win_hearts set value "❤❤❤❤❤❤"
+execute if score #w_hearts duel_tmp matches 7 run data modify storage duel:data win_hearts set value "❤❤❤❤❤❤❤"
+execute if score #w_hearts duel_tmp matches 8 run data modify storage duel:data win_hearts set value "❤❤❤❤❤❤❤❤"
+execute if score #w_hearts duel_tmp matches 9 run data modify storage duel:data win_hearts set value "❤❤❤❤❤❤❤❤❤"
+execute if score #w_hearts duel_tmp matches 10.. run data modify storage duel:data win_hearts set value "❤❤❤❤❤❤❤❤❤❤"

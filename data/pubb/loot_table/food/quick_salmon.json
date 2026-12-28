@@ -1,0 +1,48 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:salmon",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "迅食·生鲑鱼 | Quick Raw Salmon",
+                  "color": "#ffd166",
+                  "bold": true,
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "食用所需时间大幅缩短。",
+                    "color": "#ffd166",
+                    "italic": false
+                  },
+                  {
+                    "text": "Eating time is greatly reduced.",
+                    "color": "dark_gray",
+                    "italic": true
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "rims_food": "fast"
+                },
+                "minecraft:consumable": {
+                  "consume_seconds": 0.4,
+                  "animation": "eat",
+                  "has_consume_particles": false,
+                  "sound": "minecraft:entity.generic.eat"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

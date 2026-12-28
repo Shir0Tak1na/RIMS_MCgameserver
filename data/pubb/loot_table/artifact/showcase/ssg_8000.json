@@ -116,16 +116,8 @@
                             ]
                         },
                         {
-                            "type": "minecraft:item",
-                            "name": "minecraft:arrow",
-                            "modifier": {
-                                "type": "minecraft:set_count",
-                                "count": {
-                                    "type": "minecraft:uniform",
-                                    "min": 8,
-                                    "max": 16
-                                }
-                            }
+                            "type": "minecraft:loot_table",
+                            "value": "pubb:artifact/showcase/ssg_8000_arrows"
                         }
                     ]
                 }

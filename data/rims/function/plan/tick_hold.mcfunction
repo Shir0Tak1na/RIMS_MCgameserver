@@ -8,6 +8,7 @@ execute if score plan_age rims_plan matches 2400.. if score plan_ready rims_plan
 # hold 钩子可以拒绝（没人报名）或置 plan_hold_stop（建图失败，永不强推）
 execute if score plan_reject rims_plan matches 1 run function rims:plan/cancel
 execute unless score plan_phase rims_plan matches 5 run return 0
+execute if score plan_phase rims_plan matches 5 run function rims:lobby/tick
 execute if score plan_ready rims_plan matches 1 run function rims:plan/enter
 execute unless score plan_phase rims_plan matches 5 run return 0
 # 超时强推：配了上限、且玩法没有喊停（建图失败）时才强推

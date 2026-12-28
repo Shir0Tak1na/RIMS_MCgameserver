@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:quartz",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "EPIC | 史诗",
+                    "color": "#C86BFF",
+                    "bold": true,
+                    "italic": false
+                  },
+                  {
+                    "text": "Material | 原材料",
+                    "color": "#D4D4D4",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 7
+            }
+          ],
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

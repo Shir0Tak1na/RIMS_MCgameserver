@@ -2,6 +2,7 @@
     "values": [
         "bridge:load",
         "colorparty:load",
-        "rims:load"
+        "rims:load",
+        "pit:load"
     ]
 }

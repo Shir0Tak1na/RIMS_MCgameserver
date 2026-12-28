@@ -6,260 +6,172 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/rare/food/apple/4_16_8314fa4e",
-          "weight": 14405751
+          "value": "pubb:tint/food/rare/dried_kelp",
+          "weight": 2179487
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/rare/food/baked_potato/4_16_42555ccf",
-          "weight": 14370662
+          "value": "pubb:tint/food/rare/cookie",
+          "weight": 2179487
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/rare/food/bread/4_16_99bb3982",
-          "weight": 14370662
+          "value": "pubb:tint/food/rare/cod",
+          "weight": 2179487
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/rare/food/cooked_cod/4_16_5af22307",
-          "weight": 14370662
+          "value": "pubb:tint/food/rare/salmon",
+          "weight": 2179487
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/rare/food/cookie/4_16_bac45097",
-          "weight": 14370662
+          "value": "pubb:tint/food/rare/chicken",
+          "weight": 2179487
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/rare/food/dried_kelp/4_16_e882693d",
-          "weight": 14370662
+          "value": "pubb:tint/food/rare/mutton",
+          "weight": 2179487
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/rare/food/apple/2_4_8314fa4e",
-          "weight": 1937617
+          "value": "pubb:tint/food/rare/beef",
+          "weight": 5604396
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/rare/food/baked_potato/2_4_42555ccf",
-          "weight": 1937617
+          "value": "pubb:tint/food/rare/porkchop",
+          "weight": 5604396
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/rare/food/bread/2_4_99bb3982",
-          "weight": 1937617
+          "value": "pubb:tint/food/rare/rabbit",
+          "weight": 5604396
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/rare/food/cooked_cod/2_4_5af22307",
-          "weight": 1937617
+          "value": "pubb:tint/food/rare/apple",
+          "weight": 5604396
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/rare/food/cookie/2_4_bac45097",
-          "weight": 1937617
+          "value": "pubb:tint/food/rare/chorus_fruit",
+          "weight": 5604396
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/rare/food/dried_kelp/2_4_ea5d6220",
-          "weight": 1937617
+          "value": "pubb:tint/food/rare/honey_bottle",
+          "weight": 5604396
         },
         {
-          "modifier": [
-            {
-              "count": {
-                "max": 16,
-                "min": 4,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Food | 食物",
-                    "color": "#FFB86B",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:melon",
           "type": "minecraft:item",
-          "weight": 265203
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 16,
-                "min": 4,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Food | 食物",
-                    "color": "#FFB86B",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
-          "name": "minecraft:pumpkin",
-          "type": "minecraft:item",
-          "weight": 265203
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/rare/food/cooked_mutton/2_8_e58f4fbd",
-          "weight": 134506
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/rare/food/bread/2_8_99bb3982",
-          "weight": 122810
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/rare/food/beetroot_soup/1_1_30c1a9f8",
-          "weight": 116961
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/rare/food/cooked_cod/2_8_5af22307",
-          "weight": 116961
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/rare/food/suspicious_stew/1_2_aebd2cb9",
-          "weight": 116961
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/rare/food/cooked_chicken/2_8_ece6288b",
-          "weight": 99417
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/rare/food/pumpkin_pie/2_8_e0d9e46d",
-          "weight": 99417
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/rare/food/baked_potato/2_8_42555ccf",
-          "weight": 81873
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/rare/food/cooked_porkchop/2_8_7908518e",
-          "weight": 81873
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/rare/food/cooked_rabbit/2_8_f7c732f8",
-          "weight": 81873
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/rare/food/cooked_salmon/2_8_4b76660b",
-          "weight": 76025
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/rare/food/honey_bottle/2_8_1dbb4241",
-          "weight": 76025
-        },
-        {
-          "type": "minecraft:loot_table",
-          "value": "pubb:tint/rare/food/mushroom_stew/1_2_b00176be",
-          "weight": 76025
-        },
-        {
-          "modifier": [
-            {
-              "count": {
-                "max": 1,
-                "min": 1,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
-            },
-            {
-              "components": {
-                "minecraft:lore": [
-                  {
-                    "text": "RARE | 稀有",
-                    "color": "#55FFFF",
-                    "bold": true,
-                    "italic": false
-                  },
-                  {
-                    "text": "Food | 食物",
-                    "color": "#FFB86B",
-                    "bold": false,
-                    "italic": false
-                  }
-                ]
-              },
-              "type": "minecraft:set_components"
-            }
-          ],
           "name": "minecraft:cake",
-          "type": "minecraft:item",
-          "weight": 58481
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": "Food | 食物",
+                    "color": "#FFB86B",
+                    "bold": false,
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ],
+          "weight": 5604396
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/rare/food/chorus_fruit/4_16_5578fea7",
-          "weight": 58481
+          "value": "pubb:tint/food/rare/bread",
+          "weight": 2377622
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/rare/food/golden_carrot/2_8_d1d5a5f7",
-          "weight": 58481
+          "value": "pubb:tint/food/rare/baked_potato",
+          "weight": 2377622
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/rare/food/golden_apple/2_8_76db4e91",
-          "weight": 40937
+          "value": "pubb:tint/food/rare/cooked_cod",
+          "weight": 2377622
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/rare/food/cooked_beef/2_8_8e7040f1",
-          "weight": 35088
+          "value": "pubb:tint/food/rare/cooked_rabbit",
+          "weight": 2377622
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/rare/food/rabbit_stew/1_2_4f905aba",
-          "weight": 35088
+          "value": "pubb:tint/food/rare/pumpkin_pie",
+          "weight": 2377622
         },
         {
           "type": "minecraft:loot_table",
-          "value": "pubb:tint/rare/food/golden_apple/1_6_76db4e91",
-          "weight": 17544
+          "value": "pubb:tint/food/rare/cooked_chicken",
+          "weight": 2377622
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:tint/food/rare/beetroot_soup",
+          "weight": 2377622
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:tint/food/rare/mushroom_stew",
+          "weight": 2377622
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:tint/food/rare/suspicious_stew",
+          "weight": 2377622
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:tint/food/rare/cooked_salmon",
+          "weight": 2377622
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:tint/food/rare/cooked_mutton",
+          "weight": 2377622
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:tint/food/rare/golden_apple",
+          "weight": 1089744
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:tint/food/rare/enchanted_golden_apple",
+          "weight": 1089744
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:tint/food/rare/golden_carrot",
+          "weight": 1089744
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:tint/food/rare/cooked_beef",
+          "weight": 1089744
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:tint/food/rare/cooked_porkchop",
+          "weight": 1089744
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pubb:tint/food/rare/rabbit_stew",
+          "weight": 1089744
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 15000000
         }
       ]
     }

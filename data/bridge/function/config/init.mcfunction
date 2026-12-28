@@ -12,6 +12,8 @@ execute unless score dc_grace br_cfg matches 1.. run scoreboard players set dc_g
 execute if score target_goals br_cfg matches 0 if score time_limit br_cfg matches 0 run scoreboard players set target_goals br_cfg 5
 # 开局人数门槛：默认 2；调成 1 就允许单人开局（单人练习不必再用 start/test）
 execute unless score min_players br_cfg matches 1.. run scoreboard players set min_players br_cfg 2
+# 报名人数上限（默认 100，名单满后 join 会拒绝）
+execute unless score max_players br_cfg matches 1.. run scoreboard players set max_players br_cfg 100
 # 1 = 分队后再拉平到 |红-蓝| <= 1；0 = 允许两队人数不等（手动 3v2 也原样保留）
 execute unless score auto_balance br_cfg matches 0.. run scoreboard players set auto_balance br_cfg 1
 # 1 = 中途加入自动补进人少的一队；0 = 中途加入进观战（旧行为）

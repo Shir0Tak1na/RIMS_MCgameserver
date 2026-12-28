@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "consumed_item": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "predicates": {
+            "minecraft:custom_data": {
+              "rims_lamp": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "pubb:loot/runtime/lamp/use"
+  }
+}

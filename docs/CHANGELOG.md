@@ -1,5 +1,126 @@
 # 变更记录
 
+## 2026-12-26 · PUBB 战利品表综合更新（未升版，0.9.1）
+
+- PUBB 战利品六类/十类重设计、逐抽升档与范围扩充、运行时开箱附魔与混药、空投结构等综合修改已汇入 main。
+- 非金属原材料（16 种 tint 底材）最终口径：先抽底材与件数 K（rare 1..8 / epic 1..12 / legendary 1..16），每件独立 10% 异色（T ~ Binomial(K, 0.1)）；混合结果用双 pool 辅助表同时产出普通 K-T 个与异色 T 个，总件数恒为 K。
+- 共享确定性模板 + 双池辅助：48 张结果表、1,152 张模板、3,424 张混合辅助；普通三档材料占用由自包含展开版 11.52 MiB 降至约 3.15 MiB。
+- 运行时核验（原版 26.3 无头服务端）：rare/epic/legendary 各抽样 60/35/25 次，含异色掉落 15/16/14 次；混合结果均实际产出两叠。修复详情与边界见 [最终修复记录](修复记录_战利品原材料逐件异色_2026-12-26.md)。
+- 文档整理：全部 dated 设计分析、纪要、旧验收、审计与历史修复说明归档至 docs/archive/，总索引见 [文档索引](README.md)。
+
+
+> 上传记录约定：每次上传 GitHub 的变更在顶部登记；上传时间取实际推送时刻，精确到秒（UTC+08:00）。条目名只用于标记这次上传，不代表版本号；版本仍以 `pack.mcmeta` 和各处版本串为准。
+
+## 2026-12-26 20:54:00（UTC+08:00）— 统一大厅 BossBar/音乐、跨维度报名与天坑内报名转场
+
+**上传时间：2026-12-26 20:54:00（UTC+08:00）**
+**状态：已推送至 GitHub 的 `origin/main`；版本号未变。本条目是同日 13:43:43“五玩法统一报名、天坑随时独立直入”批次的晚补充，并汇总下面两条本地记录。**
+
+- **统一大厅 BossBar `rims:lobby`**：新增 `rims:lobby/load|start|tick|stop`。`rims:plan/begin_countdown` 在 `plan_ticks>=1` 时统一启动 `rims:lobby/start` 并播 cue 0 随机大厅曲（`rims:music/lobby`）；`rims:plan/tick_countdown|tick_hold` 调 `rims:lobby/tick`（phase3 显示倒计时秒数，mode1 额外显示在线且属于当前 `plan_game` 的已报名人数；phase5 固定 `场地准备中 · 请稍候…`、value 0 不越界）；`rims:plan/enter|cancel|release` 统一 `rims:lobby/stop`（`bossbar remove rims:lobby`）。`rims:lobby/load`（由 `rims:plan/load` 调用）负责初始化并兼容移除旧版残留条 `rims:lobby` 与 `phase_barwait`。
+- **旧大厅条/独立音乐退役**：PUBB 的 `plan/countdown_start|tick|hold` 不再创建/更新/移除 `phase_barwait`，`pubb:game/stop` 去掉旧条残留清理；SWON 删除 `swon:ui/lobby_bar` 与 `swon:ui/build_bar`（`swon:phase` 只在入场后显示转场/灾害/终局），`swon:lobby/tick` 不再自行播报报名秒数/人数，统一走 `rims:signup/count|admit_check|tick`、`swon:lobby/finish` 播报改为通用条；`swon:lobby/cancel`、`swon:game/finish` 等停止音乐并尊重 `#abort_silent`；FBO `plan/countdown_start|tick` 也改走统一音乐/条与 `rims:signup/tick`。色盲派对 `game/to_countdown` 隐藏自己的 `colorparty:round` 生成进度条（mode1 建图备场阶段仍可显示生成进度），`round/start` 后恢复为回合条；统一倒计时/等场地期间顶部只有 `rims:lobby`。战桥 `ui/setup|update` 移除旧大厅条改写；`rims:plan` 各玩法入场/取消/结算兜底均停曲（大厅曲经 `rims:music/play` 先 stop 再放，不会与入场 cue 叠音）。
+- **报名不再限制维度**：`rims:signup/join_player` 去掉主世界检查；`swon:join`、`fbo:join` 去掉主世界守卫，只保留角色/对局中/清场中/满员等业务限制。玩家在下界、末地、其他自定义维度或天坑对局中都可以报名任一玩法并候场；遇战桥/色盲派对模式门槛、跨玩法计划冲突、重复/满员仍按原规则拒绝。`fbo:ministerstart` 仍只允许主世界管理员调用（调试发车本身仍要求主世界），其自动登记调用者改走通用 pending(game5) 并保留冲突/满员/状态守卫。
+- **入场前统一退出天坑**：新增 `rims:transfer/leave_pit`（若有 `pit_player` 标签则调 `pit:leave` 并提示已为其他玩法入场退出天坑；随后不 return，交回调用方继续入场）。接入点：PUBB `pubb:zone/start/begin`（报名者清包前）、战桥 `bridge:plan/lobby`（每个选中候选者传送/分队前）、色盲派对 `colorparty:round/first`（`cp_joined` 成员加入 `cp_alive`/传送前）、SWON `swon:lobby/finish`（pending→`swon_participant` 后、`swon:dim/enter` 前）、FBO `fbo:player/prepare`（保存回城点/清包前，回城点落在主世界）。未报名者、非天坑玩家不受影响；仍留在天坑对局的已报名者不会被提前拉走。
+- **文档**：更新 `docs/报名流程.md`（晚补充说明、统一大厅血条与音乐、跨维度与天坑转场、入口/状态口径、验证小节）、`docs/游戏流程与状态机.md`（晚补充、入场前退坑步骤）、`docs/音乐播放.md`（cue 0 触发点、统一大厅 BossBar、停止策略）、`docs/开场计划管理器.md`（begin_countdown/enter/cancel/release 契约与统一界面/音乐/退坑）、`docs/天弃之子实现状态.md`、`docs/FBO_Force_Back_Others.md`、`docs/FBO_使用说明.md`、`docs/回归测试清单.md`（新增 G1-G8 晚批专项并修订 P2/M1/R3/R4/R7）、`README.md`。
+- **静态验证（本地，合并远程后）**：已 rebase 到远程最新 `6e6ef30`（保留 PUBB 战利品/附魔与文档整理的新提交），并保留 `docs/回归测试清单.md` 两侧历史用例。`check_pack.py .` 通过（2040 个函数、7172 条引用、510 条宏、1292 条 JSON 命令行）；`check_dimension_scope.py .` 通过（仅 9 条既有 PUBB WARN）；`check_loot.py .` 通过（仅既有 3 条 PUBB 源目录 WARN）；`git diff --check` 通过；定向 grep 确认业务函数不再创建/查询 `phase_barwait`/`lobby_bar`/`build_bar`（`phase_barwait` 仅剩 `rims:lobby/load` 兼容移除），`rims:transfer/leave_pit` 已接入五个玩法入场链。改动文档统一转为 LF 行尾。
+- **推送前复核（2026-12-26）**：逐项复核统一大厅启动/停止与钩子时序、跨维度报名、`rims:transfer/leave_pit` 到各玩法入场链的上下文，以及天坑独立直入的退出流程；未发现需要新增代码修复的确定问题。修正 `docs/FBO_Force_Back_Others.md` 和 `docs/开场计划管理器.md` 中残留的“FBO/SWON 报名只能主世界”旧描述，与晚批实际行为及顶部说明统一。全部改动仅做了静态检查；Minecraft 实机回归仍以本条下的“未实机验证”及 `docs/回归测试清单.md` G1-G8 为准。
+- **合并后兼容修正**：远程最新 `check_loot.py` 拒绝 `data/fbo/loot_table/kit/wool.json` 的 `minecraft:uniform` 固定 64 数量 provider；改为原生常量 `"count": 64`（羊毛包仍发 64 个），全量检查通过。
+- **未实机验证**：统一 `rims:lobby` 条在五玩法 mode1 / `bridge:start/test` / `colorparty:start/test` 的显示与进度、phase5 value0、旧条重载清理、统一大厅曲与入场曲切换、跨维度/天坑对局内报名、入场自动退坑与回城点、以及同一 tick 多钩子等均需按回归清单 G1-G8 在真实客户端/测试服验证；本批只改了函数/标签/文档，未改资源包、维度与地图结构。
+
+## 2026-12-26 13:43:43（UTC+08:00）— 五玩法统一报名、天坑改为随时独立直入
+
+**状态：已随顶部 2026-12-26 20:49:25 批次推送至 GitHub 的 `origin/main`；标题保留此前本地记录时间，版本号未变。**
+
+- **报名范围统一**：PUBB、战桥、色盲派对、天弃之子（SWON）、FBO 五个小游戏共用 `rims:plan` mode1 报名倒计时与 `rims:signup` 一套名单（`rims_signup_pending` + `@s rims_signup_game`，game 1..5），不再有 SWON/FBO 私有候场标签、私有报名入口、独立倒计时或绕过统一规则的特殊开报路径。`rims:signup/join` 点击分发补 `game=4 → swon:join`、`game=5 → fbo:join`；`rims:signup/join_player` 守卫 `#game` 只接受 1..5 并提示跨玩法/直开不可报名；`rims:signup/load` 清理旧存档残留的 `game=6`（天坑候选）pending；`rims:load`/注释同步五玩法口径。
+- **天弃之子（game=4）**：`swon:join` 改为 `swon:signup/limits` → `rims:signup/join_player`（主世界、空闲或本玩法报名中可报，对局中拒绝）；`swon:leave` 只退自己的统一 pending，不会误清其他玩法候场，进场后仍禁止中途退赛；新增 `swon:signup/limits` 从 `swon_cfg cfg_min/cfg_max` 下传上下限（默认 1..100，保留合法单人；`cfg/clamp`/default 补越界兜底与 `max≥min`）。`swon:plan/countdown_start` 调统一 `announce`，`swon:lobby/tick` 每 tick 同步统一人数与 `rims:signup/tick` 整秒播报，`plan/hold` 等场地时继续按统一名单计数；`swon:lobby/finish` 到点走 `rims:signup/admit_check`，mode2 `swon:start` 也要求至少一名已报名者（无人报名提示并取消、不再自动拉全服），随后清掉旧参赛身份、仅把在线 `pending(4)` 通过 `swon:plan/admit_player` 转 `swon_participant` 并 consume，再进场；`swon:game/start` 只统计带 `swon_participant` 且已在 `swon:arena` 的报名者，不再自动吸纳场地内路人；`swon:lobby/cancel` 保留统一名单、尊重 `#abort_silent rims_signup` 并复位；`swon:lobby`/`swon:start`/`status`/`help` 等文案、状态与超时取消同步；`swon:load`/game/stop 等复用 `rims_plan`/`rims_signup`。
+- **FBO（game=5）**：新增 `fbo:signup/limits` 下传 `fbo_cfg` 的 `min_players..max_players`（默认 2..8）；`fbo:join`/`fbo:leave` 统一走 `rims:signup/join_player`/`leave_game`（主世界；对局中与清场备场中拒绝；空闲与报名中可进退）；`fbo:plan/countdown_start` 调 limits → 统一 announce，`countdown_tick` 每 tick 仅更新 `#signup` 快照再调统一 tick（整秒公告不再重复、旧 `lobby/signup_announce|tick|finish` 改为兼容转调）；`fbo:plan/enter_signup` 置状态 0 → limits → `rims:signup/admit_check` → `fbo:game/start`；`fbo:game/start` 人数校验改读 `rims:signup/count`，发车只把在线 `pending(5)` 转 `fbo_participant` 并 consume，不再认同旧 `fbo_pending`；人数不足/超限/建图失败的 `fbo:game/abort_start` 与 `fbo:plan/abort` 统一使用 `#abort_silent rims_signup` 并清理复位，取消/失败保留统一报名名单、不发车、不传送/清包；`fbo:plan/admit_minister` 自动把调用者写入统一 `pending(5)`（已报名其他玩法则拒绝且不抢占；满员/非主世界/非玩家同样拒绝，保留临时 `min_players=1` 调试能力），`ministerstart` 正常发车后恢复配置；`fbo:load`/`on_reload` 兜底并清理旧 `fbo_pending`；`fbo:status` 报名人数改读统一统计；`fbo:stop`/`lobby/signup_cancel` 保留统一名单并只释放自己的计划槽。
+- **天坑完全退出报名/开场计划**：删除 `data/pit/function/plan/*`（6 个钩子）与 `data/pit/function/signup/limits.mcfunction`；`pit:start` 改为与 `pit:join` 等价的随时直入入口（普通主世界玩家可用；空闲时 `pit:load` → 主世界/未在本局检查 → 立即 `pit:session/begin` 建场并 `pit:player/enter`，运行中先幂等 `session/activate` 再中途加入），不设报名/候场/倒计时/人数门槛；`pit:leave` 去掉候场分支，只处理局外提示或局内退出；`pit:stop` 只结束天坑会话；`pit:status` 空闲文案提示随时 `/function pit:join`；`pit:help`/`config/defaults` 移除报名相关命令与 `signup_time`/`min_players`/`max_players` 配置；`pit:session/begin` 不再读计划或 `req_*`；`pit:session/stop|tick`、`player/enter|hud|respawn|return` 清理旧“等待发车/候场”语义，天坑不再写任何 `rims_plan`/`rims_signup` 业务分数或调用 `rims:plan/*`（`player/enter` 仅保留清理旧版 game6 标签的迁移行）；`rims:plan` 的钩子表/`open`/`taken`/`status`/`load` 移除天坑（`plan_game`/`#game` 只认 1..5，互斥只覆盖五个报名玩法），`data/probe/function/anomaly.mcfunction` 删除天坑与各玩法的互斥误报（保留五个报名玩法间互斥与计划脱节检查）。
+- **文档**：新增 `docs/报名流程.md`（五玩法统一报名入口/名单/限制/时序/迁移/天坑独立口径）；重写 `docs/回归测试清单.md` 的报名专项为 R1-R18 五玩法 + T1-T6 天坑独立直入并更新 P6-P19；更新 `README.md`、`docs/README.md`、`docs/名称空间结构.md`、`docs/天坑模式.md`（命令/配置/文件树 50 函数/验收/验证）、`docs/天坑初始装备说明.md`、`docs/天坑地图接口.md`、`docs/开场计划管理器.md`、`docs/游戏流程与状态机.md`、`docs/FBO_使用说明.md`、`docs/FBO_Force_Back_Others.md`、`docs/FBO_地图接口.md`；`tools/check_dimension_scope.py` 更新天坑相关断言。本条目及上述文档中凡标注“未实机/待测”的流程均未在真实客户端逐项执行。
+- **静态验证（本地，改动后）**：`python tools/check_pack.py .` 通过（2026 个函数、7112 条引用、506 条宏、1308 条 JSON 命令行）；`python tools/check_dimension_scope.py .` 通过（仅 9 条既有 WARN，无新增）；`python tools/check_loot.py .` 通过（仅既有 3 条 PUBB 食物容量 WARN）；`git diff --check` 通过；定向 grep 确认 `data/fbo|swon|pit|probe` 无残留 `swon_pending`、`fbo_pending` 业务引用（仅显式迁移清理行）、`pit:plan`/`pit:signup` 引用、旧 `#abort_silent fbo_tmp` 及报名玩法 game6 判断；`data/pit/function` 共 50 个 mcfunction、无 `plan/`/`signup/` 目录，`pit` 不写 `rims_plan`/`rims_signup`。
+- **未实机验证**：SWON/FBO 新统一报名完整客户端流程（含按钮、倒计时公告、人数不足/超限/取消/重开）、FBO `ministerstart` 自动登记/冲突拒绝/名单消费、天坑与另一报名玩法并行运行及 `probe/anomaly`、旧存档 `game6`/`fbo_pending` 迁移、100 人上限等均需按回归清单测试；若测试服此前运行的是带旧天坑报名的版本，更新数据包后请 `/reload`（只改函数/标签/文档时）并清理/确认旧标签；旧 world 的 `fbo_pending`/`swon_pending` 会在加载/reload 迁移清理。
+
+
+## 2026-12-25 23:44:17（UTC+08:00）— 天坑地图接口、一键退出与不可破坏装备
+
+**状态：已随顶部 2026-12-26 20:49:25 批次推送至 GitHub 的 `origin/main`；标题保留原本地记录时间，版本号未变。**
+
+- **一键退出**：`pit:player/enter` 入场后额外发一条私聊提示；与 `pit:player/hud` 行动栏原有的常驻 `[一键退出]` 一致，点击执行 `/function pit:leave`（红字按钮，悬停说明“立即离场，保留战绩；最后一人退出自动结束对局”）。离场仍走既有 `pit:player/exit` / `pit:session/stop`：回主世界、恢复生存与出场状态、保留持久档案；只影响点击者，最后一名玩家退出即收尾。
+- **装备（9 项起始物品：8 件不可破坏装备 + 箭）**：`data/pit/loot_table/kit/loadout.json` 的 8 个物品池全部带 `minecraft:unbreakable: {}`：铁剑（锋利 I、耐久 II）、**新增铁斧（锋利 I、耐久 II，与剑附魔一致）**、弓（力量 I、耐久 II）、**新增盾牌（仅不可破坏，无附魔）**、铁头盔/胸甲/护腿/靴子（各保护 I、耐久 II）；箭仍为 32 支。`pit:player/enter`/`respawn`/`return` 继续统一调用 `pit:player/equip` 清包后按此表发放。
+- **地图接口**：新增 `pit:map/{resolve,wipe,build_failed,check_bounds,list}` 与 6 个函数标签 `#pit:map/{meta,build,spawn,info,tick,cleanup}`；`pit_cfg map`（1..999，默认 1）选择活动图，`#map pit_tmp` / `#map_ok` / `#min_y` / `#max_y` / `#dy` / `#build_ok` 记录解析结果，`storage pit:map active` 保存 `{min_y,dy}`。`session/begin` 先解析地图→占区块→清空气→调用 `#pit:map/build`，未回报成功则播报失败、清理并回退（不置运行态、不拉人、保留候场）；`player/enter|respawn|return` 的落点统一走 `#pit:map/spawn`，`session/tick` 调用 `#pit:map/tick` 并校验活动图高度/边界，`session/stop` 调用 `#pit:map/cleanup`；`#pit:map/info` 供 `pit:map/list` 列出已注册地图。经典图拆到 `pit:maps/arena/{meta,build,spawn,info}`；新增 `pit:maps/_template/`（10 个空壳/示例函数）与注册说明。`pit:help`/`pit:status` 增加地图信息。
+- **顺带修复旧 bug（本地测试发现）**：原 `session/begin` 与 `stop` 的 `forceload add/remove -4 -4 4 4` 在 Minecraft 中是**方块坐标**，只覆盖区块 -1..0 的 2×2=4 块，而天坑场地需区块 -4..3 共 64 块，导致清场/建图跨未加载区块失败、上一局方块残留。现统一改为 `forceload add/remove -64 -64 63 63`；管理区清空改为 `pit:map/wipe`（x/z -57..57、y -16..80，115×115×97 全空气，49 条 fill）。`tools/check_dimension_scope.py` 同步把 `pit:session/begin` 的音效/清理断言从 2 条调为 1 条（允许地图 `build` 自建实体，由 `cleanup` 或下次建场清掉）。
+- **文档**：新增 `docs/天坑地图接口.md`（配置、管理区、钩子契约、模板、排错、验证）；更新 `docs/天坑模式.md`（一键退出、命令、`map` 配置、文件树 69 文件/58 函数、验证记录与验收项）、`docs/天坑初始装备说明.md`（9 行清单/8 池、铁斧、盾、全部不可破坏与验收）、`README.md`、`docs/README.md`、`docs/名称空间结构.md`。
+- **验证（本地 Minecraft 26.3 专用服务器，测试世界非真实主机存档）**：拷贝改动后建场成功（`#state=1`、`#build_ok=1`、forceload query 64 区块、管理区测试石头清除、经典图地板/墙/徽记/边界就位）；`map=1` 解析与 `map=42/0` 回退 1 通过；`pit:stop` 后 forceload 清空；`loot insert` 抽样并用 `data get block` 核对 8 件物品 `minecraft:unbreakable: {}`、剑斧锋利 I + 耐久 II、弓力量 I + 耐久 II、甲保护 I + 耐久 II、箭 32 支。
+- **静态检查（改动后）**：`python tools/check_pack.py .` 通过（2031 个函数、7118 条引用、506 条宏、1335 条 JSON 命令行）；`python tools/check_dimension_scope.py .` 仅既有 WARN；`python tools/check_loot.py .` 通过（仅既有 3 条 PUBB 食物容量 WARN）；`git diff --check` 通过。
+- **未实机验证**：真实客户端点击行动栏/私聊 `[一键退出]`、玩家实际入场/重生/越界的 `spawn` 钩子、新增第二张图的注册与换图清理、手动触发 build 失败路径、8 件装备耐久实战。更新到主机/测试服后需先复制整包并重开世界或重启服务器（`/reload` 不会注册新维度）；只改函数/标签时 `/reload` 即可。
+
+## 2026-12-25 22:45:37（UTC+08:00）— 四玩法接入 FBO 式报名并修复评审问题
+
+**上传时间：2026-12-25 22:45:37（UTC+08:00）**
+**状态：已推送至 `origin/main`，并同步 `feature/fbo`。**
+
+- **评审适配修复（2026-12-25，随本次上传）**：逐文件复核报名流程后补上以下回归，不改变普通入口和 mode1/mode2 分工。PUBB：`game/flow` 的全服“生存转冒险”只保留给 mode2，mode1 开报/备场不再误切未报名者；显式报名的玩家仍由 `plan/admit_player` 转为冒险并入列（报名即参赛，不因报名前是创造而变观众）。战桥/色盲派对：恢复“仅生存/冒险参赛”，`join` 拒绝创造/旁观；新增 `rims:signup/prune_ineligible`，报名后切成创造/旁观的人自动退出本玩法候场，join、报名倒计时每 tick、入场校验前都会剔除，不再占名额或被拉入场。色盲派对：mode1 入场前按 `cp_cfg` 的 `pvp` 设置 gamerule，不再永远沿用旧局残留值。天坑：对局运行中的 `pit:join` 只准主世界发起，并先幂等调用 `pit:session/activate` 再入场，修复 `/reload` 后中途加入有玩家但没有计时/侧栏的问题。战桥：分队递归上限从固定 70 改为 `max(100, br_cfg max_players)`，修复 100 人上限时第 71 人起无队标；`join/red|blue|auto|leave` 改为空闲或战桥自己的 mode1 报名/备场期间可预选/换队，mode2 直开准备与对局中拒绝；新增 `bridge:join/check_select` 统一守卫。
+- **备份**：改动前已在同级目录建立完整备份 `F:\RIMSGameGit_backup_before_latest_20261225`（`git status` 当时干净，基于 `3c35cce` 前后工作区状态）；本批不使用破坏性操作改写备份。
+- **范围**：为 PUBB、战桥、色盲派对、天坑补上 FBO 同形的报名/候场流程。FBO 与 SWON 的既有报名、大厅、钩子逻辑保持不动；PUBB 的 `pubb:game/run`、战桥/派对的 `start/test` 作为 mode2 直开/快速测试兼容路径保留（不使用报名，不拉未报名者；战桥/派对旧全员流程仅此路径）。
+- **通用层**：新增 `rims:signup/*`（`load`、limits 计数、`join_player`、`join` 分发、`leave`/`leave_game`、`announce`、`tick`、`admit_check`、`consume`、`status`、`message`、`game_name`），仅一套候场标签 `rims_signup_pending` + `rims_signup_game` 归属分数；支持空闲预报名、统一主世界校验、重复/满员/跨玩法计划拒绝、点击报名/退出、倒计时整秒播报（`#last_sec` 去重）、到点人数校验不达标保留名单（`plan_reject` + `#abort_silent`），成功入场才消费本玩法 pending。保留名单不跨玩法混用；同一玩家共享候场同一时间保留一个当前归属。`rims:load`/`tick` 接入初始化和报名 tick 钩子调用（不新增常驻 tick 入口）。
+- **开场计划**：`rims:plan` 的 mode1 钩子支持四个玩法；战桥报名与建桥并行（`parallel=1`），色盲派对先生成棋盘、就绪后才开始报名倒计时（`parallel=0`；生成期间可先 join 候场），天坑开报即 ready（不建场）并在到点达标时建场入场，PUBB 沿用并行建图/清场（`parallel=1`）。战桥/派对/天坑新增 `plan/enter`、`plan/abort` 等薄接线，复用原 `stop_impl`、`bridge:game/split|go`、`colorparty:player/join|round/first`、`pit:session/*`、`pit:player/enter`、`rims:signup/*`。四个玩法 mode1 入场只处理报名名单，正常入场流程不会清包、切模式、传送或给未报名者发队标；PUBB 开报/取消复用 `pubb:game/stop` 做旧局全局恢复（所有在线玩家的血量/属性、鞘翅/效果清理、场地疏散等既有行为），不等同于对未报名者完全零影响。各玩法 abort/stop 静默标记复位并保留通用候场名单。`probe:anomaly` 调整允许天坑 mode1 phase2..5 且 `pit_state=0` 的报名/备场状态，避免误报。
+- **PUBB**：`pubb:start` 改为 mode1 60 秒报名（`cfg_lobby` 可配）；新增 `pubb:join`、`pubb:leave`，mode1 `admit_signup`、`build` 异步地图、`enter_signup` 到点按 `pubb_roster` 入场；保留 `pubb:game/run` mode2 直开与地图失败不强推；mode1 正常入场只处理报名者，未报名者不参与大厅清包/传送。`rims_cfg` 增补/复用 `min_players`（默认2）、`max_players`（默认100）、报名时长复用 `cfg_lobby`。开报/取消会执行 `pubb:game/stop` 的旧局全局恢复（回血、清鞘翅/效果、疏散等），测试时需把未报名者完全零影响与这一既有清理区分。
+- **战桥**：`bridge:start` 为 mode1 60 秒报名（`lobby_time`, parallel=1 与建桥并行）；新增 `bridge:join`/`bridge:leave`，`bridge:join/red|blue` 仍可预选（报名后生效）；`bridge:plan/enter_signup` 只在到点后把报名者作为 `br_candidate` 分队、清包/切冒险/回等待区并 `go`，`plan/abort` 保留候场；`start/test` 走 mode2 旧全员测试（`#test` 跳过最少人数）；`br_cfg` 增补 `max_players`（默认100），复用 `min_players`（默认2）与 `lobby_time`（默认60）。
+- **色盲派对**：`colorparty:start` 为 mode1 60 秒报名（`lobby_time`, `parallel=0`：先生成棋盘，就绪后再开始报名倒计时；生成期间可先 join 候场）；新增 `colorparty:join`/`colorparty:leave`；`plan/enter_signup` 到点按 `cp_joined` 名单准备/入场，`plan/abort|stop` 清理且保留候场；`start/test` 走 mode2 旧全员测试；`cp_cfg` 增补 `min_players`（默认2）、`max_players`（默认100），复用 `lobby_time`（默认60）。
+- **天坑**：`pit:start` 改为管理员 mode1 60 秒报名（`signup_time`, parallel=1，默认不自动报名）；空闲 `pit:join` 传通用 `rims:signup/join_player` 候场，运行中 `pit:join` 仅主世界可中途加入，并先幂等 `pit:session/activate` 恢复计时/侧栏再进入战斗；`pit:leave` 先判断是否为本玩法候场（只退候场），否则仍执行原退出对局；`plan/enter_signup` 人数达标才 `session/begin` 并 `pit:player/enter` 只让名单玩家入场（消费 pending），`plan/abort` 保留名单并复位 silent；mode2 旧同步 build/enter 钩子保留为兼容。`pit_cfg` 增补 `signup_time`（默认60秒）、`min_players`（默认1，保留单人）、`max_players`（默认100）。
+- **文档**：新增 `docs/报名流程.md`；更新 `README.md`、`docs/README.md`、`docs/玩法说明.md`、`docs/开场计划管理器.md`、`docs/天坑模式.md`、`docs/名称空间结构.md`、`docs/回归测试清单.md`。文档统一注明“静态检查通过，未实机验证”。
+- **静态检查（评审修复后的最终代码）**：`python tools/check_pack.py .` 通过（2016 个函数、7103 条引用、505 条宏、1322 条 JSON 命令行）；`python tools/check_dimension_scope.py .` 通过（仅 9 条既有 WARN，无新增）；`python tools/check_loot.py .` 通过（仅既有 3 条容量 WARN）；`git diff --check` 通过。**未在 Minecraft 中实机验证任何报名/入场流程；上述修复为代码审查结论，仍待实机回归。**
+
+## 2026-12-25 21:15:53（UTC+08:00）— FBO 并入 main
+
+**上传时间：2026-12-25 21:15:53（UTC+08:00）**
+**状态：已推送至 `origin/main`。**
+
+- **并入范围**：将 `feature/fbo` 的 `33a35e7` 合入 `main`，带入 FBO 三模式与点击报名/模式菜单、地图接口与 MapGen、随机复活、饱和与末影螨清理、预置 Pit，以及此前登记在 `feature/fbo` 的修复和文档。公共层修复保留自 `main` 的 `7e099cd`。
+- **分支同步**：`main` 快进到本次合并结果，`feature/fbo` 同步到同一提交。
+- **验证**：`check_pack.py` 通过（1974 个函数、6984 条引用、505 条宏、1272 条 JSON 命令行）；`check_dimension_scope.py` 通过（既有 10 条 WARN）；`check_loot.py` 通过（既有 3 条容量 WARN）。尚未做本轮合并后的 Minecraft 实机整局回归。
+
+## 2026-12-25 20:50:19（UTC+08:00）— 公共层修复
+
+**上传时间：2026-12-25 20:50:19（UTC+08:00）**
+**状态：已推送至 `origin/main`**
+
+- **开场计划互斥**：`rims:plan/open` 改为先调用 `rims:plan/taken` 判定互斥，再写入计划槽；被其他对局拒绝时不再覆盖原 `plan_game`。受理钩子清掉 `plan_reject` 后改为检查 `plan_phase`，钩子自行释放计分板后不会继续进入备场。
+- **天弃之子**：`final/tick` 只在计时从 1 归零时触发 `final/zone_lock`；平局与猎杀者结束的存活时间私信只发给参赛者本人，不再把 `@s` 计分板内容广播给所有人。
+- **音乐**：`rims:music/stop` 同时撤销尚未到点的 `play_pending` 延迟任务并移除 `pending.id`，避免停歌后 4 tick 又被旧回调重新起歌。
+- **公共 UI 侧栏**：新增 `rims:ui/load` 与 `rims:ui/sidebar/{acquire,apply,release,sync}` 所有权栈；`rims:load` 负责初始化，PUBB 的 `hud/setup` 注册默认侧栏，供各玩法接入时避免互相抢侧边栏。
+- **探针**：互斥探针覆盖天弃之子的 1..6 状态区间。
+- **静态检查工具**：`tools/check_pack.py` 支持校验函数标签引用及所有命名空间下的函数标签文件。
+- **验证**：`check_pack.py` 通过（函数 1815，引用 6614，宏 496，JSON 行 1037）；`check_dimension_scope.py` 通过（仅保留既有的 10 条 WARN）；`check_loot.py` 通过（仅保留既有的 3 条容量 WARN）。未运行游戏内回归。
+
+## 2026-12-25 20:44:23（UTC+08:00）— 预置Pit，FBO实机
+
+**上传时间：2026-12-25 20:44:23（UTC+08:00）**
+
+**状态：已推送至 `origin/feature/fbo`。**
+
+- **已合入的上游改动**：以 `dac6339` 为准。FBO 报名、备场清场和 ministerstart 通过 `fbo:plan/*` 接入 `rims:plan`；清场改为 `arena/wipe_start|wipe_step|wipe_step_one|wipe_cancel` 每 tick 推进 28 层；建图要求 `#build_ok=1`；新增 `fbo:on_reload` 和侧栏所有权辅助函数。具体实现与接口见最新 FBO 文档。
+- **保留的本地修复**：`rims:plan/open` 先做互斥检查再写入计划槽；`fbo:stop` 先取消自己的在途计划，对局中不再无条件按 `plan_game` 释放槽位；`probe:anomaly` 补齐 FBO 检查并对齐 SWON 范围 1..6；音乐与 SWON 收尾修复仍保留。FBO 旧报名函数仅保留为兼容入口，不再驱动最新 `rims:plan` 流程。
+- **天坑接入 `rims:plan`（2026-12-25）**：`pit:start` / `pit:join` 空闲时只写 `req_*` 并提交 `rims:plan/open`，经 `pit:plan/build` 同步建场并 `ready`，由 `pit:plan/enter` 入场；`admit`、倒计时与等场地复用 `rims:plan/nop`。计划互斥表、钩子表、状态文案与 `probe:anomaly` 增加天坑（game=6）；运行中的 `pit:start` 仍直接恢复服务/加入，不重复占计划。开局、加入、恢复共用 `pit:session/activate`，停止与计划取消共用 `pit:session/stop`。**仅静态检查通过，尚未在 Minecraft 实机验证。**
+- **天坑单人退出（2026-12-25）**：新增 `/function pit:leave`，只对带 `pit_player` 标签的参赛玩家生效，复用 `pit:player/exit` 清理个人会话状态并回主世界；不结束天坑会话、不释放计划槽、不影响其他玩家，持久战绩保留。未参赛玩家只收到提示；`pit:help` 与天坑/命令文档已同步。**仅静态检查通过，尚未在 Minecraft 实机验证。**
+- **天坑初始装备说明文档（2026-12-25）**：新增 [天坑初始装备说明](天坑初始装备说明.md)，列明铁剑、弓、整套铁甲、32 支箭及逐项附魔，说明入场/重发/清空时机、基础效果、修改入口和实机检查要点；不改玩法代码，并在天坑模式与文档索引中添加入口。
+- **天坑空场自动结束（2026-12-25，主动退出即时检查）**：新增 `pit:session/check_empty` 统一检查 `pit:arena` 维度内是否还有在线 `pit_player`，用 `distance` 限定维度；空场复用统一 `pit:stop` 收尾。玩家主动 `pit:leave` 清完自身后立即调用检查，最后一人退出当次即结束；原版数据包不能直接监听断线，断线由 `pit:tick` 通过独立的 `#scan_t pit_tmp` 每 100 tick（5 秒）调用同一检查兜底（不再每 tick 扫描玩家），最迟约 5 秒收尾。仍有人在场时单人退出不影响对局；离线玩家的遗留标签与位置仍受原有 `pit:stop` 只处理在线玩家的边界限制。天坑模式、初始装备说明、README 与 `pit:help` 已同步；`python tools/check_pack.py .` 通过（1974 个函数、6996 条引用、505 条 macro、1272 条 JSON 命令行），`git diff --check` 通过。**仅静态检查通过，尚未在 Minecraft 实机验证。**
+- **天坑审查修复（2026-12-25）**：`pit:session/begin`、`pit:session/stop`、`pit:session/tick` 中清理实体/掉落物/经验球的 `@e` 选择器补 `distance=0..`，与 `pit:arena` 执行维度绑定，避免开局、结束及每 10 tick 清理时误伤其他维度。`pit:reward/kill` 开头 `advancement revoke @s only pit:on_kill`，确保每次击杀都会重新触发奖励；并限定击杀者在 `pit:arena` 内。`tools/check_dimension_scope.py` 加入 `pit:arena` 和天坑回归断言，CI 继续覆盖此类问题。**仍仅静态检查，未实机验证。**
+- **并入 main 跨维度修复（2026-12-25）**：合并 `7f84df5`（收紧跨维度选择器作用域并补回归检查），带入 PUBB/SWON/Bridge/Colorparty 的选择器修复、`tools/check_dimension_scope.py`、CI 与 `docs/issues`。仅 `docs/CHANGELOG.md` 顶部登记发生冲突，按两侧条目并存解决。
+- **仍保留的本地功能**：FBO 三模式报名、分模式计分/复活、地图接口与 MapGen、装备/回城/侧栏及截图中的既有修复；本地文档已按 `dac6339` 的实际接口修订。
+- 离线检查（2026-12-25 修复天坑并合并 `7f84df5` 后）：`python tools/check_pack.py .` 通过（1974 个函数、6984 条引用、505 条 macro、1272 条 JSON 命令行）；`python tools/check_dimension_scope.py .` 通过（保留上游 10 条既有 WARN，天坑清理与击杀奖励断言通过）；`git diff --check` 通过。**未在 Minecraft 实机验证合并后的完整流程，也未同步到存档。**
+
+## 2026-12-24 23:08:37（UTC+08:00）— 合并 main 战利品表重构与文档更新
+
+**上传时间：2026-12-24 23:08:37（UTC+08:00）**
+
+- 将 `origin/main` 的 `350dc16`（同步 Vellow 修复后的文档）与 `8eccbdd`（PUBB 战利品表逐抽升档重构）合并进 `feature/fbo`；两个上游提交的内容见其原变更记录，FBO 文件没有随本次合并改动。
+- 合并提交 `d9686c3` 无冲突；`python tools/check_pack.py` 通过：1908 个函数、6851 条引用、1176 条 JSON 命令行。
+
+## 2026-12-24 21:33:57（UTC+08:00）— 开场计划拒绝后释放修复
+
+**上传时间：2026-12-24 21:33:57（UTC+08:00）**
+
+- 修复 `rims:plan/open` 的受理钩子拒绝后仍继续备场的问题：`rims:plan/free` 会同时清零 `plan_reject`，旧代码随后再用 `plan_reject == 1` 决定是否 `return` 永远为假，导致人数不足的请求也落入 `rims:plan/hook/build` 并把 `plan_phase` 设为 2，占住本玩法计划槽直到备场超时。现在释放后改为检查 `plan_phase` 是否仍为 1，拒绝或钩子自行释放都会立即结束受理。26.3 隔离服实测：`bridge:start` 与 `colorparty:start` 人数不足后 `plan_phase` 立即回 0，连续重试不再出现“已有一场开场计划”；`pubb:start` 仍正常进入阶段 3（倒计时）。
+
 ### 2026-12-24 · 跨维度选择器安全修复（版本不变，未升版）
 
 - **根因实证**：隔离 26.3 服务端 marker 计分探针确认，裸 `@a/@e` 即使位于 `execute in <维度>` / `execute in … run execute as @e` 内仍跨所有已加载维度；选择器加 `distance=0..` 才锁定执行维度。此前 `rims:tick` 的“选择器是维度作用域”注释不成立，已修正。
@@ -12,11 +133,11 @@
 
 ## 0.9.1 — 2026-12-23 · PUBB 修复、异色食物直取与扩展物品
 
-> 版本串已同步：`pack.mcmeta`、`rims:load` 聊天栏、`pubb:help`、`trace:probe` 均为 **0.9.1**。本版把 0.9.0 之后积累的 2026-12-18／12-19／12-23 各批改动一并定版归档；2026-12-24 用户确认当时全部测试通过，随后复核并补修外部 issue 的吸收伤害追溯。各行证据见 [回归测试清单](回归测试清单.md)、[实现与验收记录](PUBB扩展物品_实现与验收.md) 与 [外部 issue 复核](外部issue复核_2026-12-24.md)；用户确认是汇总，复核后补入的 trace 分支不在那次实机汇总内。
+> 版本串已同步：`pack.mcmeta`、`rims:load` 聊天栏、`pubb:help`、`trace:probe` 均为 **0.9.1**。本版把 0.9.0 之后积累的 2026-12-18／12-19／12-23 各批改动一并定版归档；2026-12-24 用户确认当时全部测试通过，随后复核并补修外部 issue 的吸收伤害追溯。各行证据见 [回归测试清单](回归测试清单.md)、[实现与验收记录](PUBB扩展物品_实现与验收.md) 与 [外部 issue 复核](archive/history/外部issue复核_2026-12-24.md)；用户确认是汇总，复核后补入的 trace 分支不在那次实机汇总内。
 
 ### 2026-12-24 · PUBB 战利品表结构重构（版本不变）
 
-- **最终状态与口径**：合并 Vellow 修复后的后续改动已提交并推送到 `origin/main`，**版本串仍是 0.9.1，未升版**；`data/` 已同步 Shrimp and Ryu 的 live，SHA-256 核对 repo／live 各 **2540** 文件全同。本节是用户最终澄清「逐池逐次抽取独立升档」后的最终实现，**不是整箱只定一个最终档**；早先 promote 函数、整箱 draw 表和旧验证快照均已被本轮取代、删除或停止作为现行证据。完整修改指南与边界见 [PUBB 战利品表重构：实现与验收](PUBB战利品表重构_实现与验收.md)。
+- **最终状态与口径**：合并 Vellow 修复后的后续改动已提交并推送到 `origin/main`，**版本串仍是 0.9.1，未升版**；`data/` 已同步 Shrimp and Ryu 的 live，SHA-256 核对 repo／live 各 **2540** 文件全同。本节是用户最终澄清「逐池逐次抽取独立升档」后的最终实现，**不是整箱只定一个最终档**；早先 promote 函数、整箱 draw 表和旧验证快照均已被本轮取代、删除或停止作为现行证据。完整修改指南与边界见 [PUBB 战利品表重构：实现与验收](archive/history/PUBB战利品表重构_实现与验收.md)。
 - **源数据与结构**：`loot_source/pubb/` 的 50 个 JSON 经 `tools/build_loot.py` 生成 **286** 张原生静态表（原 266 + 20 张逐抽路由），固定顺序和格式、可复现。四档 `rare`／`epic`／`legendary`／不升档的 `carepackage`，十个语义类别 `weapon`／`armor`／`tool`／`tactic`／`material`／`block`／`food`／`ammo`／`potion`／`artifact`；`legacy` 是空投外特殊神器的青色物品稀有度，不是抽取档。`bonus` 中继、数字 `pN` 池与旧独立异色食物随机旁路已退役；各类 rolls、权重、空权在 `tiers/<档>.json`，候选在 `offers/<档>/<类别>.json`，改动入口详见验收文档。物品本体仍保留在 `artifact`／`food`／`item`／`tainted`。
 - **逐抽升档规则**：`draw/rare` 与 `draw/epic` 沿用 `tier` 同档的 rolls（25／29）、十类别权重与 empty；类别选中后只通过 `pubb:roll/<起始档>/<同类别>` 的独立档位门，目标为该类别在本档或更高档的 offer。每个 rare 路由为 rare:epic:legendary 权重 **90／9／1**，每个 epic 路由为 **9／1**；只有 rare 起始的那一次 roll 可先 10% 升 epic 再 10% 升 legendary，个次独立。legendary 固定，carepackage 完全无升档。`loot_source/pubb/upgrade.json` 的 1/10 驱动生成与整数归一，20 张路由逐张静态核对。
 - **发箱与兼容**：默认起始阈值仍为可调 `cfg_tier1=60`、`cfg_tier2=90`（6:3:1），保留其它预设；`pubb:loot/place`／`fallback` 只判起始档，挂 `pubb:draw/*`，箱色、名字、`lt_*` 标签只标起始档，不预测或冒充整箱最终档。`loot/test` 同样用 draw；`promote_rare`／`promote_epic` 已从 repo 与 live 删除，不再有函数或菜单文案把整箱升档。四个旧 PUBB 根、三个 `opencase` 根一层转发 draw；原 163 张旧拷贝删去；7 个现用结构 NBT（endfield、iceground、kindom、mountain、pond、sand、snowdin）已迁至 `pubb:draw/*`，已生成存档区块的 `.mca` 未逐区块扫描。**SWON 保持原样**：`swon:arena/loot_loop` 按 10:5:2 直接挂不升档的 `pubb:tier/rare|epic|legendary`，不许改走 draw。
@@ -69,8 +190,8 @@
 
 - **用户验收**：用户回复「全部测试通过」，确认当时 0.9.1 的实机回归；这是汇总确认，未附逐项截图或日志。验收前已做的静态检查、隔离 26.3 服务端动态冒烟与真实在线玩家背包回归保留在 [实现与验收记录](PUBB扩展物品_实现与验收.md)。
 - **发布构建静态校验**：`python tools/check_pack.py .` **通过**（exit 0）：函数 1805、被检查引用 6611、宏行 452、JSON 命令行 1036，未发现函数引用／宏规则／JSON 解析问题；仓库与 live 的 data 文件逐个 SHA-256 一致。这是 `c700240` 发布构建／并入 Vellow 前的数字，当前 main 数字见上节。
-- **外部 issue 复核**：v0.8.0 说明的 carve 右边界与 trace 吸收-only 漏结算都属实；前者本轮之前已在工作树等效修好，后者在 `trace:flush` 补了安全分支。另有 240 个位置边界与 4 组合调用次数的条件模拟，详见 [外部 issue 复核](外部issue复核_2026-12-24.md)。补入时用户的全测汇总已发生，因此它不冒充那次实机验收。
-- 精确文件、日志与验证边界见 [PUBB 扩展物品·实现与验收](PUBB扩展物品_实现与验收.md) 和 [外部 issue 复核](外部issue复核_2026-12-24.md)。
+- **外部 issue 复核**：v0.8.0 说明的 carve 右边界与 trace 吸收-only 漏结算都属实；前者本轮之前已在工作树等效修好，后者在 `trace:flush` 补了安全分支。另有 240 个位置边界与 4 组合调用次数的条件模拟，详见 [外部 issue 复核](archive/history/外部issue复核_2026-12-24.md)。补入时用户的全测汇总已发生，因此它不冒充那次实机验收。
+- 精确文件、日志与验证边界见 [PUBB 扩展物品·实现与验收](PUBB扩展物品_实现与验收.md) 和 [外部 issue 复核](archive/history/外部issue复核_2026-12-24.md)。
 
 ### 2026-12-19 · 审计修复：SWON 灾害 / 开场计划器 / PUBB 死斗地板
 
@@ -784,7 +905,7 @@ scoreboard players operation #c1 cp_count += #area
 
 **归档**：`_legacy/` 下收 37 个旧结构副本、13 个 rims 结构、2 个孤儿 template_pool、存档里未注册的 `ryuyu.nbt`（等待处备份）。删除空命名空间 `opencase`/`zonez`/`shop`/`teamsystem`。
 
-**验证**：780 个函数 id、165 张战利品表、77 个 advancement、31 个结构的引用闭合检查 0 悬空；全部 json 可解析。详见 [名称空间重构](名称空间重构_2026-12-14.md)。
+**验证**：780 个函数 id、165 张战利品表、77 个 advancement、31 个结构的引用闭合检查 0 悬空；全部 json 可解析。详见 [名称空间重构](archive/history/名称空间重构_2026-12-14.md)。
 
 **破坏性**：`/function rims:game/run` 这类旧写法失效，入口换成 `pubb:`；对照表见 [名称空间结构](名称空间结构.md)。
 

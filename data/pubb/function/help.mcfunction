@@ -1,6 +1,8 @@
 # 主索引：三条常用命令 + 子页入口
 tellraw @s {"text":"══════════ R.I.M.S. 命令索引 ══════════","color":"#95ffe9","bold":true}
-tellraw @s {"text":"▸ /function pubb:start    一条指令打完一整局","color":"green","click_event":{"action":"copy_to_clipboard","value":"/function pubb:start"}}
+tellraw @s {"text":"▸ /function pubb:start    开启报名（默认60秒，人数达标自动发车）","color":"green","click_event":{"action":"copy_to_clipboard","value":"/function pubb:start"}}
+tellraw @s {"text":"▸ /function pubb:join     加入报名/候场（点击按钮也可报名）","color":"green","click_event":{"action":"run_command","command":"/function pubb:join"}}
+tellraw @s {"text":"▸ /function pubb:leave    退出报名/候场","color":"green","click_event":{"action":"run_command","command":"/function pubb:leave"}}
 tellraw @s {"text":"▸ /function pubb:status   看现在跑到哪一步","color":"green","click_event":{"action":"copy_to_clipboard","value":"/function pubb:status"}}
 tellraw @s {"text":"▸ /function pubb:stop     中途停掉并归位","color":"green","click_event":{"action":"copy_to_clipboard","value":"/function pubb:stop"}}
 tellraw @s {"text":"▸ /function pubb:diag     详细诊断","color":"green","click_event":{"action":"copy_to_clipboard","value":"/function pubb:diag"}}
