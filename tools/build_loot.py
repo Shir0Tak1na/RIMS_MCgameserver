@@ -20,12 +20,12 @@ RUNTIME_LT = LT / "loot_runtime"
 RUNTIME_TAGS = DATA / "pubb/tags/item/loot_runtime"
 RUNTIME_BLOCK_TAGS = DATA / "pubb/tags/block/loot_runtime"
 RUNTIME_ADV = DATA / "pubb/advancement/loot_runtime"
+ITEM_MODIFIER = DATA / "pubb/item_modifier"
 HOOK_FILES = {
     DATA / "pubb/function/load.mcfunction": "function pubb:loot/runtime/load",
-    DATA / "pubb/function/tick.mcfunction": "function pubb:loot/runtime/tick",
 }
 ALIASES = [LT / n for n in ("poor.json", "medium.json", "rich.json", "care_package.json")] + [DATA / "opencase/loot_table" / n for n in ("poor.json", "medium.json", "rich.json")]
-OWNED_DIRS = [LT / "tier", LT / "offer", LT / "draw", LT / "roll", LT / "tint", LT / "internal", RUNTIME,
+OWNED_DIRS = [LT / "tier", LT / "offer", LT / "draw", LT / "roll", LT / "tint", LT / "internal", ITEM_MODIFIER, RUNTIME,
               RUNTIME_LT, RUNTIME_TAGS, RUNTIME_BLOCK_TAGS, RUNTIME_ADV]
 LEGACY_PATHS = [LT / n for n in ("legacy.json", "bonus.json", "bonus", "poor", "medium", "rich", "materials", "cocktails.json", "cocktails", "artifact_reduced.json", "tactical.json", "not_today.json", "gift")] + [DATA / "opencase/loot_table"]
 TIERS = ("rare", "epic", "legendary")
@@ -37,7 +37,10 @@ def load(p):
 
 
 def dump(o):
-    return json.dumps(o, ensure_ascii=False, indent=2) + "\n"
+    # Generated data-pack JSON is machine output: compact serialization cuts
+    # whitespace bytes ~54% for faster reads without changing any parsed value.
+    # Human-readable source remains loot_source/ and the generator tables.
+    return json.dumps(o, ensure_ascii=False, separators=(",", ":")) + "\n"
 
 
 def short(s):
@@ -414,6 +417,116 @@ ENCHANT_CANDIDATES = {
 }
 ENCHANT_COUNT_WEIGHTS = (5, 4, 3, 2, 1)
 
+# One temporary enchantment carries the reservoir-sampling state through a
+# native item-modifier chain. It is never a final enchantment: candidates do
+# not include it and the chain clears it before returning the item.
+ENCHANT_MARKER = "minecraft:lure"
+ENCHANT_MUTUALLY_EXCLUSIVE = {
+    "trident": ("channeling", "loyalty", "riptide"),
+}
+
+
+def enchant_slots(cls):
+    """Ordered sampling slots; a slot's alternatives are mutually exclusive."""
+    names = ENCHANT_CANDIDATES[cls]
+    exclusive = ENCHANT_MUTUALLY_EXCLUSIVE.get(cls)
+    if exclusive:
+        return [exclusive] + [(name,) for name in names if name not in exclusive]
+    return [(name,) for name in names]
+
+
+def enchant_count(cls, requested):
+    """Requested 1..5 count, capped by the number of legal sampling slots."""
+    return min(requested, len(enchant_slots(cls)))
+
+
+def enchant_state_filter(count):
+    return {
+        "predicates": {
+            "minecraft:enchantments": [{
+                "enchantments": ENCHANT_MARKER,
+                # The marker stores selected + 1 so state zero is always explicit;
+                # an enchantment component predicate does not match an absent key.
+                "levels": {"min": count + 1, "max": count + 1},
+            }],
+        },
+    }
+
+
+def enchant_clear_marker():
+    return {
+        "type": "minecraft:set_enchantments",
+        "enchantments": {ENCHANT_MARKER: 0},
+        "add": False,
+    }
+
+
+def enchant_init_marker():
+    return {
+        "type": "minecraft:set_enchantments",
+        "enchantments": {ENCHANT_MARKER: 1},
+        "add": False,
+    }
+
+
+def enchant_sampler(cls, requested):
+    """Native uniform sampling without replacement, shared by every class user.
+
+    The filtered branches are a reservoir sampler over ordered slots.  At slot
+    i with c selected slots, including it with probability (k-c)/(n-i) makes
+    every k-slot subset equally likely.  The marker enchantment records c;
+    multiple alternatives in one slot (the trident exclusive trio) are chosen
+    uniformly by the single enchant_randomly call only when that slot is hit.
+    """
+    slots = enchant_slots(cls)
+    k = enchant_count(cls, requested)
+    total = len(slots)
+    modifiers = [enchant_init_marker()]
+    for index, slot in enumerate(slots):
+        remaining = total - index
+        low = max(0, k - remaining)
+        high = min(k - 1, index)
+        for selected in range(low, high + 1):
+            branch = {
+                "type": "minecraft:filtered",
+                "item_filter": enchant_state_filter(selected),
+                "on_pass": {
+                    "type": "minecraft:sequence",
+                    "conditions": [{
+                        "condition": "minecraft:random_chance",
+                        "chance": float(Fraction(k - selected, remaining)),
+                    }],
+                    "functions": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "options": ["minecraft:" + name for name in slot],
+                            "only_compatible": False,
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {ENCHANT_MARKER: 1},
+                            "add": True,
+                        },
+                    ],
+                },
+            }
+            modifiers.append(branch)
+    modifiers.append(enchant_clear_marker())
+    return {"type": "minecraft:sequence", "functions": modifiers}
+
+
+def enchant_modifier_id(cls, requested):
+    return "pubb:enchant/" + cls + "/" + str(enchant_count(cls, requested))
+
+
+def build_enchant_modifiers():
+    out = {}
+    for cls in ENCHANT_CANDIDATES:
+        for requested in range(1, len(ENCHANT_COUNT_WEIGHTS) + 1):
+            k = enchant_count(cls, requested)
+            out["pubb/item_modifier/enchant/" + cls + "/" + str(k) + ".json"] = enchant_sampler(cls, k)
+    return out
+
 
 def enchantment_variants(entry, cls, weight):
     base_modifiers = mods(entry)
@@ -425,16 +538,14 @@ def enchantment_variants(entry, cls, weight):
     ]
     assert len(mending) == 1, (cls, entry)
     retained = [modifier for modifier in base_modifiers if modifier not in mending]
-    options = ["minecraft:" + enchantment for enchantment in ENCHANT_CANDIDATES[cls]]
     entries = []
     for count, count_weight in enumerate(ENCHANT_COUNT_WEIGHTS, start=1):
         variant = copy.deepcopy(entry)
         modifiers = copy.deepcopy(retained)
-        modifiers.extend({
-            "type": "minecraft:enchant_randomly",
-            "options": options,
-            "only_compatible": False,
-        } for _ in range(count))
+        modifiers.append({
+            "type": "minecraft:sequence",
+            "functions": [enchant_modifier_id(cls, count)],
+        })
         modifiers.append(copy.deepcopy(mending[0]))
         setmods(variant, modifiers)
         variant["weight"] = Fraction(weight) * Fraction(count_weight, sum(ENCHANT_COUNT_WEIGHTS))
@@ -614,159 +725,109 @@ def build_metal_offer(tier):
     return make_offer(entries)
 
 
-def build_material(tier, care=False):
-    tint_tier = "carepackage" if care else tier
-    oent = [as_ref(f"pubb:tint/material/{tint_tier}/{base}", 45) for base in MATERIAL_TINT_BASES]
-    oent.append({"type": "minecraft:empty", "weight": 80})
-    return {"type": "minecraft:generic", "pools": [{"rolls": 1, "entries": normalize_entries(oent)}]}
+# ---------------------------------------------------------------------------
+# Non-metal raw materials (one plain weighted pool per tier)
+# ---------------------------------------------------------------------------
+# Each roll is independent. Within every non-empty roll the 16 base materials
+# are equiprobable and iridescent:normal = 1:9, so each piece is iridescent
+# with probability 1/10. Empty is just another weighted outcome.
+# rolls R: rare 4, epic 8, legendary 12. Empty weights match E[pieces per
+# material hit] to (R+1)/2 = 2.5 / 4.5 / 6.5. The airdrop reuses the legendary
+# weights (13:1 with the same empty) but rolls only 8 times to curb supply rate.
+CARE_MATERIAL_ROLLS = 8
+MATERIAL_POOLS = {
+    "rare": {"rolls": 4, "normal": 9, "iridescent": 1, "empty": 96},
+    "epic": {"rolls": 8, "normal": 81, "iridescent": 9, "empty": 1120},
+    "legendary": {"rolls": 12, "normal": 117, "iridescent": 13, "empty": 1760},
+}
 
 
-CARE_MATERIAL_TINT_KMAX = 12
-
-
-def build_tint_material_helpers(tier, base):
-    """One shared deterministic item template per kind and fixed stack count.
-    The binomial outcome table only references these templates, so the long
-    name/lore/components are serialized once per (tier, base, kind, count)
-    instead of once per outcome (which repeated each template up to 8.5 times).
-    """
-    kmax = {"rare": 8, "epic": 12, "legendary": 16}[tier]
-    normal_item = fresh_item(base, tier, "material")
-    tainted_templates = []
+def material_iridescent_item(base):
+    templates = []
     for template in read_stock_variants("pubb:tainted/" + base):
         t = stamp(template, "iridescent", "material", RARE, CATS)
         setmods(t, [m for m in mods(t) if mtype(m) != "set_count"])
         t.pop("weight", None)
-        tainted_templates.append(t)
-    assert len({json.dumps(t, sort_keys=True, ensure_ascii=False) for t in tainted_templates}) == 1, base
-    tainted_item = tainted_templates[0]
-    out = {}
-    for kind, item in (("normal", normal_item), ("tainted", tainted_item)):
-        for count in range(1, kmax + 1):
-            e = copy.deepcopy(item)
-            setmods(e, [m for m in mods(e) if mtype(m) != "set_count"])
-            e.pop("weight", None)
-            e.pop("quality", None)
-            with_count(e, count)
-            rel = f"internal/material/{tier}/{base}/{kind}_{count}"
-            out[rel] = {"type": "minecraft:generic", "pools": [{"rolls": 1, "entries": [e]}]}
-    # A mixed normal+iridescent outcome is ONE weighted choice at the top level.
-    # Vanilla group/sequence entries do NOT emit every child in a roll; they pick
-    # one. A referenced table with two real independent pools DOES emit both
-    # stacks, so each mixed (K,T) gets its own tiny two-pool table.
-    for k in range(2, kmax + 1):
-        for t in range(1, k):
-            normal_ref = as_ref(f"pubb:internal/material/{tier}/{base}/normal_{k - t}")
-            tainted_ref = as_ref(f"pubb:internal/material/{tier}/{base}/tainted_{t}")
-            out[f"internal/material/{tier}/{base}/mixed_{k}_{t}"] = {"type": "minecraft:generic", "pools": [{"rolls": 1, "entries": [normal_ref]}, {"rolls": 1, "entries": [tainted_ref]}]}
-    return out
+        t.pop("quality", None)
+        templates.append(t)
+    assert len({json.dumps(t, sort_keys=True, ensure_ascii=False) for t in templates}) == 1, base
+    return templates[0]
 
 
-def build_tint_material(tier, base, care=False):
-    kmax = CARE_MATERIAL_TINT_KMAX if care else {"rare": 8, "epic": 12, "legendary": 16}[tier]
+def build_material(tier, care=False):
     if care:
-        # Legacy carepackage tint copy: not reachable from any draw entry point.
-        # Keep its original weighted rolls and 1..6 stock counts byte-identical.
-        tainted_stock = read_stock_variants("pubb:tainted/" + base)
-        entries = [fresh_item(base, tier, "material", weight=9)]
-        variant_weight = Fraction(1, len(tainted_stock))
-        for template in tainted_stock:
-            t = stamp(template, "iridescent", "material", RARE, CATS)
-            t["weight"] = variant_weight
-            entries.append(t)
-        return rawwith(entries, (1, kmax))
-    # Correct order: choose the material and its piece count K first (K uniform
-    # over 1..kmax).  Then EACH of the K pieces independently becomes iridescent
-    # with probability 1/10.  For a given K, exactly T pieces are iridescent with
-    # binomial probability C(K,T) * 9^(K-T) / 10^K.  A roll returns one normal
-    # stack of K-T pieces plus one iridescent stack of T pieces (absent when 0).
-    # The stacks reference shared deterministic templates from
-    # build_tint_material_helpers; only tiny weighted references live here.
-    prefix = f"pubb:internal/material/{tier}/{base}/"
+        tier = "legendary"
+    profile = MATERIAL_POOLS[tier]
+    rolls = CARE_MATERIAL_ROLLS if care else profile["rolls"]
     entries = []
-    for k in range(1, kmax + 1):
-        for t in range(0, k + 1):
-            normal_count = k - t
-            if normal_count and t:
-                # One weighted choice; the referenced two-pool table emits both stacks.
-                entry = as_ref(prefix + f"mixed_{k}_{t}")
-            elif normal_count:
-                entry = as_ref(prefix + f"normal_{normal_count}")
-            else:
-                entry = as_ref(prefix + f"tainted_{t}")
-            entry["weight"] = (Fraction(factorial(k), factorial(t) * factorial(k - t))
-                               * Fraction(9 ** normal_count, 10 ** k * kmax))
-            entries.append(entry)
-    return {"type": "minecraft:generic", "pools": [{"rolls": 1, "entries": normalize_high_precision_entries(entries)}]}
+    for base in MATERIAL_TINT_BASES:
+        entries.append(fresh_item(base, tier, "material", weight=profile["normal"]))
+        tainted = material_iridescent_item(base)
+        tainted["weight"] = profile["iridescent"]
+        entries.append(tainted)
+    entries.append({"type": "minecraft:empty", "weight": profile["empty"]})
+    return {"type": "minecraft:generic", "pools": [{"rolls": rolls, "entries": normalize_entries(entries)}]}
 
 
 BLOCK_GROUPS = {
-    "soil": ["clay", "coarse_dirt", "dirt", "grass_block", "gravel", "mud", "mycelium", "podzol", "red_sand", "rooted_dirt", "sand", "snow_block", "soul_sand", "soul_soil"],
-    "decor": ["acacia_log", "acacia_planks", "bamboo_block", "bamboo_mosaic", "bamboo_planks", "barrel", "birch_log", "birch_planks", "bookshelf", "cartography_table", "cherry_log", "cherry_planks", "chest", "crafting_table", "crimson_planks", "crimson_stem", "dark_oak_log", "dark_oak_planks", "fletching_table", "jungle_log", "jungle_planks", "mangrove_log", "mangrove_planks", "oak_log", "oak_planks", "oak_slab", "oak_stairs", "pale_oak_log", "smithing_table", "spruce_log", "spruce_planks", "spruce_slab", "spruce_stairs", "warped_planks", "warped_stem"],
-    "rare": ["amethyst_block", "andesite", "anvil", "basalt", "blackstone", "blackstone_slab", "blackstone_stairs", "bricks", "calcite", "chiseled_deepslate", "chiseled_stone_bricks", "cobbled_deepslate", "cobblestone", "cobblestone_slab", "cobblestone_stairs", "conduit", "cracked_stone_bricks", "crying_obsidian", "cut_copper_slab", "cut_copper_stairs", "dark_prismarine", "deepslate", "deepslate_brick_slab", "deepslate_brick_stairs", "deepslate_bricks", "deepslate_tile_slab", "deepslate_tile_stairs", "deepslate_tiles", "diorite", "enchanting_table", "end_stone", "end_stone_bricks", "gilded_blackstone", "granite", "gray_terracotta", "lantern", "magma_block", "mossy_cobblestone", "mossy_stone_bricks", "mud_bricks", "nether_bricks", "netherrack", "obsidian", "orange_terracotta", "polished_blackstone_slab", "polished_blackstone_stairs", "polished_deepslate", "prismarine", "purpur_block", "purpur_pillar", "quartz_block", "quartz_bricks", "quartz_slab", "quartz_stairs", "red_sandstone", "redstone_block", "respawn_anchor", "sandstone", "sandstone_slab", "sandstone_stairs", "smooth_basalt", "smooth_sandstone", "stone", "stone_brick_slab", "stone_brick_stairs", "stone_bricks", "terracotta", "tuff", "white_terracotta", "yellow_terracotta", "ancient_debris"],
-    "high": ["hay_block", "moss_block", "sculk_catalyst", "shroomlight", "sponge", "wet_sponge", "sculk", "beacon", "glass", "tinted_glass", "glowstone", "sea_lantern", "honey_block", "slime_block", "redstone_torch", "reinforced_deepslate", "scaffolding", "torch", "cobweb"] + [c + "_wool" for c in ("black", "blue", "brown", "cyan", "gray", "green", "light_gray", "lime", "magenta", "orange", "pink", "purple", "red", "white", "yellow")] + [c + "_cushion" for c in ("white", "gray", "black", "red", "magenta", "blue")],
+    "shovel": {
+        "normal": ["clay", "coarse_dirt", "dirt", "grass_block", "gravel", "mud", "mycelium", "podzol", "red_sand", "rooted_dirt", "sand", "snow_block", "soul_sand", "soul_soil"],
+        "infinite": {"soul_sand": "b23", "gravel": "b25", "white_concrete_powder": "b26", "dirt": "b4", "sand": "b5"},
+    },
+    "axe": {
+        "normal": ["acacia_log", "acacia_planks", "bamboo_block", "bamboo_mosaic", "bamboo_planks", "barrel", "birch_log", "birch_planks", "bookshelf", "cartography_table", "cherry_log", "cherry_planks", "chest", "crafting_table", "crimson_planks", "crimson_stem", "dark_oak_log", "dark_oak_planks", "fletching_table", "jungle_log", "jungle_planks", "mangrove_log", "mangrove_planks", "oak_log", "oak_planks", "oak_slab", "oak_stairs", "pale_oak_log", "smithing_table", "spruce_log", "spruce_planks", "spruce_slab", "spruce_stairs", "warped_planks", "warped_stem"],
+        "infinite": {"oak_stairs": "b14", "oak_slab": "b16", "oak_fence": "b18", "oak_planks": "b2", "oak_door": "b20", "oak_trapdoor": "b21", "oak_log": "b6", "crafting_table": "b9"},
+    },
+    "pickaxe": {
+        "normal": ["amethyst_block", "andesite", "anvil", "basalt", "blackstone", "blackstone_slab", "blackstone_stairs", "bricks", "calcite", "chiseled_deepslate", "chiseled_stone_bricks", "cobbled_deepslate", "cobblestone", "cobblestone_slab", "cobblestone_stairs", "conduit", "cracked_stone_bricks", "crying_obsidian", "cut_copper_slab", "cut_copper_stairs", "dark_prismarine", "deepslate", "deepslate_brick_slab", "deepslate_brick_stairs", "deepslate_bricks", "deepslate_tile_slab", "deepslate_tile_stairs", "deepslate_tiles", "diorite", "enchanting_table", "end_stone", "end_stone_bricks", "gilded_blackstone", "granite", "gray_terracotta", "lantern", "magma_block", "mossy_cobblestone", "mossy_stone_bricks", "mud_bricks", "nether_bricks", "netherrack", "obsidian", "orange_terracotta", "polished_blackstone_slab", "polished_blackstone_stairs", "polished_deepslate", "prismarine", "purpur_block", "purpur_pillar", "quartz_block", "quartz_bricks", "quartz_slab", "quartz_stairs", "red_sandstone", "redstone_block", "respawn_anchor", "sandstone", "sandstone_slab", "sandstone_stairs", "smooth_basalt", "smooth_sandstone", "stone", "stone_brick_slab", "stone_brick_stairs", "stone_bricks", "terracotta", "tuff", "white_terracotta", "yellow_terracotta", "ancient_debris"],
+        "infinite": {"cobblestone": "b1", "end_stone": "b11", "cobblestone_stairs": "b15", "cobblestone_slab": "b17", "cobblestone_wall": "b19", "redstone_block": "b22", "magma_block": "b24", "anvil": "b10", "enchanting_table": "b12", "crying_obsidian": "b13"},
+    },
+    "misc": {
+        "normal": ["hay_block", "moss_block", "sculk_catalyst", "shroomlight", "sponge", "wet_sponge", "sculk", "beacon", "glass", "tinted_glass", "glowstone", "sea_lantern", "honey_block", "slime_block", "redstone_torch", "reinforced_deepslate", "scaffolding", "torch", "cobweb"] + [c + "_wool" for c in ("black", "blue", "brown", "cyan", "gray", "green", "light_gray", "lime", "magenta", "orange", "pink", "purple", "red", "white", "yellow")] + [c + "_cushion" for c in ("white", "gray", "black", "red", "magenta", "blue")],
+        "infinite": {"tnt": "b27", "glass": "b3", "white_wool": "b7", "torch": "b8"},
+    },
 }
-assert [len(BLOCK_GROUPS[k]) for k in ("soil", "decor", "rare", "high")] == [14, 35, 71, 40], [len(v) for v in BLOCK_GROUPS.values()]
+BLOCK_GROUP_ORDER = ("shovel", "axe", "pickaxe", "misc")
+assert list(BLOCK_GROUPS) == list(BLOCK_GROUP_ORDER)
+assert [len(BLOCK_GROUPS[k]["normal"]) for k in BLOCK_GROUP_ORDER] == [14, 35, 71, 40]
+assert [len(BLOCK_GROUPS[k]["infinite"]) for k in BLOCK_GROUP_ORDER] == [5, 8, 10, 4]
+assert {stem for group in BLOCK_GROUPS.values() for stem in group["infinite"].values()} == {f"b{i}" for i in range(1, 28)}
 BLOCK_SHARES = {
-    "rare": {"soil": 3, "decor": 2, "rare": 1, "high": 1},
-    "epic": {"soil": 2, "decor": 3, "rare": 2, "high": 1},
-    "legendary": {"soil": 1, "decor": 3, "rare": 3, "high": 2},
+    "rare": {"shovel": 3, "axe": 2, "pickaxe": 1, "misc": 1},
+    "epic": {"shovel": 2, "axe": 3, "pickaxe": 2, "misc": 1},
+    "legendary": {"shovel": 1, "axe": 3, "pickaxe": 3, "misc": 2},
 }
-BLOCK_MEDIUM = set(BLOCK_GROUPS["decor"]) | {
-    "amethyst_block", "andesite", "basalt", "blackstone", "blackstone_slab",
-    "blackstone_stairs", "bricks", "chiseled_stone_bricks", "cobblestone",
-    "cobblestone_slab", "cobblestone_stairs", "cracked_stone_bricks",
-    "dark_prismarine", "diorite", "granite", "gray_terracotta",
-    "mossy_cobblestone", "mossy_stone_bricks", "mud_bricks", "nether_bricks",
-    "orange_terracotta", "polished_blackstone_slab", "polished_blackstone_stairs",
-    "prismarine", "purpur_block", "purpur_pillar", "quartz_bricks",
-    "smooth_basalt", "smooth_sandstone", "stone", "stone_brick_slab",
-    "stone_brick_stairs", "stone_bricks", "terracotta", "tuff",
-    "white_terracotta", "yellow_terracotta", "shroomlight",
-}
-BLOCK_HARD = {
-    "anvil", "chiseled_deepslate", "cobbled_deepslate", "conduit",
-    "crying_obsidian", "cut_copper_slab", "cut_copper_stairs", "deepslate",
-    "deepslate_brick_slab", "deepslate_brick_stairs", "deepslate_bricks",
-    "deepslate_tile_slab", "deepslate_tile_stairs", "deepslate_tiles",
-    "enchanting_table", "end_stone", "end_stone_bricks", "gilded_blackstone",
-    "lantern", "obsidian", "polished_deepslate", "redstone_block",
-    "respawn_anchor", "ancient_debris", "sculk_catalyst", "beacon",
-    "reinforced_deepslate", "cobweb",
-}
-BLOCK_NAMES = set().union(*[set(names) for names in BLOCK_GROUPS.values()])
-assert not BLOCK_MEDIUM & BLOCK_HARD
-assert BLOCK_MEDIUM | BLOCK_HARD <= BLOCK_NAMES
-BLOCK_COUNT_RANGES = {
-    name: (1, 4) if name in BLOCK_HARD else (1, 8) if name in BLOCK_MEDIUM else (1, 16)
-    for name in BLOCK_NAMES
-}
-INFINITE_BY_BASE = {}
-
-
-def load_infinite_blocks():
-    for p in (LT / "artifact/infinite").glob("b*.json"):
-        if p.stem[1:].isdigit():
-            e = read_stock("pubb:artifact/infinite/" + p.stem)
-            INFINITE_BY_BASE[item_base_name(e)] = "pubb:artifact/infinite/" + p.stem
+BLOCK_NAMES = {name for group in BLOCK_GROUPS.values() for name in group["normal"]}
+BLOCK_COUNT_RANGE = (1, 32)
+def build_block_group(group):
+    """Shared tool-class table: ordinary weight 1, infinite weight 0.1."""
+    data = BLOCK_GROUPS[group]
+    entries = []
+    for name in data["normal"]:
+        entries.append(fresh_item(name, None, "block", count=BLOCK_COUNT_RANGE, weight=1))
+    for base, stem in data["infinite"].items():
+        # Infinite blocks are listed explicitly, never discovered by intersecting
+        # the ordinary names: six have no ordinary counterpart and must still be in the pool.
+        e = read_stock("pubb:artifact/infinite/" + stem)
+        assert item_base_name(e) == base, (group, stem, base, item_base_name(e))
+        e["weight"] = Fraction(1, 10)
+        entries.append(e)
+    return make_offer(entries)
 
 
 def build_block(tier, care=False):
-    load_infinite_blocks()
-    entries = []
-    rare = "legendary" if care else None
-    for g, share in BLOCK_SHARES[tier].items():
-        names = BLOCK_GROUPS[g]
-        inf = [INFINITE_BY_BASE[n] for n in names if n in INFINITE_BY_BASE] if not care else []
-        units = Fraction(len(names), 1) + Fraction(len(inf), 10)
-        gs = Fraction(share, sum(BLOCK_SHARES[tier].values()))
-        for n in names:
-            entries.append(fresh_item(n, rare, "block", count=BLOCK_COUNT_RANGES[n], weight=gs / units))
-        for sid in inf:
-            e = read_stock(sid)
-            e["weight"] = gs * Fraction(1, 10) / units
-            entries.append(e)
-    return make_offer(entries)
+    if care:
+        # The airdrop has an independent ordinary-only legendary block pool.
+        entries = []
+        shares = BLOCK_SHARES[tier]
+        total = sum(shares.values())
+        for group in BLOCK_GROUP_ORDER:
+            names = BLOCK_GROUPS[group]["normal"]
+            each = Fraction(shares[group], total * len(names))
+            for name in names:
+                entries.append(fresh_item(name, "legendary", "block", count=BLOCK_COUNT_RANGE, weight=each))
+        return make_offer(entries)
+    return make_offer([as_ref("pubb:offer/block/" + group, share) for group, share in BLOCK_SHARES[tier].items()])
 
 
 
@@ -832,6 +893,9 @@ def build_tint_food(tkey, base):
     for state in FOOD_STATES:
         variant = stamp(read_stock("pubb:food/" + state + "_" + base), "iridescent", "food", RARE, CATS)
         setmods(variant, [m for m in mods(variant) if mtype(m) != "set_count"])
+        # Iridescent food must visibly glint like other iridescent gear; the
+        # ordinary entries deliberately do not receive this override.
+        set_component(variant, "minecraft:enchantment_glint_override", True)
         with_count(variant, stack_count)
         variant["weight"] = 1
         if base == "suspicious_stew":
@@ -913,7 +977,7 @@ def build_ammo(tier):
 
 
 # ---------------------------------------------------------------------------
-# Potions: splash/lingering/one mixed plus the independent experience pool.
+# Potions: splash/lingering plus the independent experience pool.
 # ---------------------------------------------------------------------------
 SPLASH_POTIONS = [
     "fire_resistance", "harming", "healing", "invisibility", "leaping", "long_fire_resistance",
@@ -935,14 +999,7 @@ def build_potion(tier):
     for potion in LINGERING_POTIONS:
         first.append(fresh_item("lingering_potion", tier, "potion", weight=1,
                                 components={"minecraft:potion_contents": {"potion": "minecraft:" + potion}}))
-    mixed_components = {
-        "minecraft:item_name": {"text": "混合药水 | Mixed Potion", "italic": False},
-        "minecraft:tooltip_display": {"hidden_components": ["minecraft:potion_contents"]},
-        "minecraft:custom_data": {"rims_mix": 1},
-        "minecraft:potion_contents": {"custom_effects": []},
-    }
-    first.append(fresh_item("splash_potion", tier, "potion", weight=1, components=mixed_components))
-    assert len(first) == 42
+    assert len(first) == 41
     second = [{"type": "minecraft:empty", "weight": 20},
               fresh_item("experience_bottle", tier, "potion", count=(1, XP_POTION_COUNTS[tier]), weight=80)]
     return {"type": "minecraft:generic", "pools": [
@@ -1144,22 +1201,29 @@ def build_tier(tier):
     ]}
 
 
-# A care-package category is rolled 3..4 times.  A 'bulk' table is deliberately
-# made from single-stack entries: one roll is exactly one output stack.  Thus
-# the five selected categories produce 15..20 supply stacks, plus one guaranteed
-# metal stack and up to two artifact stacks (23 total at the worst case).
-CARE_BULK_ROLLS = (3, 4)
+# Care-package supplies select five distinct categories.  Most categories use
+# two single-stack slots; material uses up to eight rolls.  The worst case is
+# 16 supply stacks, plus one guaranteed metal stack and up to two artifact
+# stacks (19 total at the worst case).
+CARE_BULK_ROLLS = (2, 2)
 CARE_CATEGORY_SETS = list(combinations(ALL_CATEGORIES, 5))
 CARE_CATEGORY_SET_DIR = "pubb:offer/carepackage/category_sets/"
 CARE_BULK_DIR = "pubb:offer/carepackage/bulk/"
 
 
 def build_care_weapon():
-    # Keep rockets at 60% conditional on selecting a weapon stack.
-    return make_offer([
-        as_ref("pubb:offer/carepackage/rockets", 3),
-        as_ref("pubb:offer/carepackage/weapon_core", 2),
-    ])
+    # Only the first of the two weapon slots may draw from the rocket family.
+    # The second slot is core-only, keeping the weapon category at two stacks
+    # while making more than one rocket per airdrop impossible.
+    return {"type": "minecraft:generic", "pools": [
+        {"rolls": 1, "entries": normalize_entries([
+            as_ref("pubb:offer/carepackage/rockets", 3),
+            as_ref("pubb:offer/carepackage/weapon_core", 2),
+        ])},
+        {"rolls": 1, "entries": normalize_entries([
+            as_ref("pubb:offer/carepackage/weapon_core", 1),
+        ])},
+    ]}
 
 
 def build_care_supplies():
@@ -1175,7 +1239,7 @@ def build_care_supplies():
 
 def build_tier_carepackage():
     # Native loot only: one artifact roll, one supply-set roll and one metal roll.
-    # The worst case is two artifact stacks + 5*4 supply stacks + one metal stack.
+    # The worst case is two artifact stacks + 16 supply stacks + one metal stack.
     return {"type": "minecraft:generic", "pools": [
         {"rolls": 1, "entries": normalize_entries([as_ref("pubb:offer/carepackage/artifact", 1)])},
         {"rolls": 1, "entries": normalize_entries([as_ref("pubb:offer/carepackage/supplies", 1)])},
@@ -1197,8 +1261,9 @@ def build_care_category_set(category_set):
 def build_care_bulk(cat):
     """One roll produces exactly one physical output stack."""
     if cat == "weapon":
-        # Keep the 3:2 rocket arms: one roll is one launcher or one core weapon.
-        entries = copy.deepcopy(build_care_weapon()["pools"][0]["entries"])
+        # One rocket-capable 3:2 slot plus one core-only slot: two weapon
+        # stacks total, with at most one rocket-family stack per airdrop.
+        return build_care_weapon()
     elif cat == "armor":
         entries = copy.deepcopy(build_armor("legendary")["pools"][0]["entries"])
     elif cat == "tool":
@@ -1210,19 +1275,8 @@ def build_care_bulk(cat):
     elif cat == "ammo":
         entries = copy.deepcopy(build_ammo("legendary")["pools"][0]["entries"])
     elif cat == "material":
-        raw = build_material("legendary", care=True)
-        entries = []
-        for outer in raw["pools"][0]["entries"]:
-            if outer["type"] != "minecraft:loot_table":
-                continue
-            base = outer["value"].rsplit("/", 1)[-1]
-            inner = build_tint_material("legendary", base, care=True)["pools"][0]["entries"]
-            for leaf in inner:
-                q = copy.deepcopy(leaf)
-                q["weight"] = Fraction(q.get("weight", 1)) * Fraction(outer["weight"], 1)
-                with_count(q, (1, CARE_MATERIAL_TINT_KMAX))
-                entries.append(q)
-        entries = normalize_entries(entries)
+        # Carepackage uses the same clean legendary material pool as ground boxes.
+        return build_material("legendary", care=True)
     elif cat == "food":
         outer = build_food("legendary", care=True)["pools"][0]["entries"]
         entries = []
@@ -1256,8 +1310,7 @@ def build_care_bulk(cat):
     else:
         raise AssertionError(cat)
     assert all(e.get("weight", 1) > 0 for e in entries)
-    if cat != "weapon":
-        assert all(e.get("type") == "minecraft:item" for e in entries), cat
+    assert all(e.get("type") == "minecraft:item" for e in entries), cat
     return rawwith(entries, CARE_BULK_ROLLS)
 
 
@@ -1293,13 +1346,16 @@ def build_alias(target):
 
 def build_static_expected():
     out = {}
+    out.update(build_enchant_modifiers())
+    for group in BLOCK_GROUP_ORDER:
+        out["pubb/loot_table/offer/block/" + group + ".json"] = build_block_group(group)
     for tier in TIERS:
         out["pubb/loot_table/offer/" + tier + "/metal.json"] = build_metal_offer(tier)
         out["pubb/loot_table/offer/" + tier + "/weapon.json"] = add_empty_probability(build_weapon(tier))
         out["pubb/loot_table/offer/" + tier + "/armor.json"] = add_empty_probability(build_armor(tier))
         out["pubb/loot_table/offer/" + tier + "/tool.json"] = add_empty_probability(build_tool(tier))
         out["pubb/loot_table/offer/" + tier + "/tactic.json"] = add_empty_probability(build_tactic(tier))
-        out["pubb/loot_table/offer/" + tier + "/material.json"] = add_empty_probability(build_material(tier))
+        out["pubb/loot_table/offer/" + tier + "/material.json"] = build_material(tier)
         out["pubb/loot_table/offer/" + tier + "/block.json"] = add_empty_probability(build_block(tier))
         out["pubb/loot_table/offer/" + tier + "/food.json"] = add_empty_probability(build_food(tier))
         out["pubb/loot_table/offer/" + tier + "/ammo.json"] = add_empty_probability(build_ammo(tier))
@@ -1314,13 +1370,6 @@ def build_static_expected():
         out["pubb/loot_table/offer/carepackage/bulk/" + cat + ".json"] = build_care_bulk(cat)
     for category_set in CARE_CATEGORY_SETS:
         out[care_category_set_path(category_set)] = build_care_category_set(category_set)
-    for tier in TIERS:
-        for base in MATERIAL_TINT_BASES:
-            out["pubb/loot_table/tint/material/" + tier + "/" + base + ".json"] = build_tint_material(tier, base)
-            for rel, obj in build_tint_material_helpers(tier, base).items():
-                out["pubb/loot_table/" + rel + ".json"] = obj
-    for base in MATERIAL_TINT_BASES:
-        out["pubb/loot_table/tint/material/carepackage/" + base + ".json"] = build_tint_material("legendary", base, care=True)
     for tkey in list(TIERS) + ["carepackage"]:
         for base in FOOD_TINT_BASES:
             out["pubb/loot_table/tint/food/" + tkey + "/" + base + ".json"] = build_tint_food(tkey, base)
@@ -1355,11 +1404,7 @@ COMPAT_PATHS = [LT / "artifact.json", LT / "artifact/lamp.json"]
 
 
 def build_runtime_files():
-    """Deterministic runtime: mixed potions and the lamp.
-
-    Mixed-potion markers are consumed from carried slots; opened containers are
-    not scanned or modified by the runtime.
-    """
+    """Deterministic runtime for the lamp only."""
     FN = "pubb:loot/runtime"
     FDIR = "pubb/function/loot/runtime/"
     out = {}
@@ -1372,62 +1417,9 @@ def build_runtime_files():
 
     direct = ([f"hotbar.{i}" for i in range(9)] + [f"inventory.{i}" for i in range(27)]
               + ["armor.head", "armor.chest", "armor.legs", "armor.feet", "weapon.offhand"])
-    entity_target = 'data modify storage pubb:loot_rt item_target set value "entity @s"'
-
     # ------------------------------------------------------------------ lifecycle
+    # Only the lamp still uses the rims_loot_rt scoreboard; there is no tick runtime.
     put("load.mcfunction", "scoreboard objectives add rims_loot_rt dummy")
-    tick = []
-    pattern = "*[minecraft:custom_data~{rims_mix:1}]"
-    for source in ("container.*", "armor.*", "weapon.offhand"):
-        tick.append("execute as @a if items entity @s " + source + " " + pattern +
-                    " run function " + FN + "/mix/scan")
-    put("tick.mcfunction", "\n".join(tick))
-
-    # -------------------------------------------------------------- mixed potions
-    effects = "speed slowness haste mining_fatigue strength instant_health instant_damage jump_boost nausea regeneration resistance fire_resistance water_breathing invisibility blindness night_vision hunger weakness poison wither health_boost absorption saturation glowing levitation luck unluck slow_falling conduit_power dolphins_grace darkness trial_omen weaving breath_of_the_nautilus".split()
-    assert len(effects) == 34
-
-    scan = [entity_target]
-    for slotname in direct:
-        scan.append('data modify storage pubb:loot_rt slot set value "' + slotname + '"')
-        # Both mix/slot and its applicator are macro functions; pass storage arguments.
-        scan.append("function " + FN + "/mix/slot with storage pubb:loot_rt")
-    put("mix/scan.mcfunction", "\n".join(scan))
-    put("mix/slot.mcfunction", "\n".join([
-        '$execute if items $(item_target) $(slot) *[minecraft:custom_data~{rims_mix:1}] run function ' + FN + '/mix/begin',
-        '$execute if items $(item_target) $(slot) *[minecraft:custom_data~{rims_mix:1}] run item modify $(item_target) $(slot) {"type":"minecraft:set_components","components":{"minecraft:custom_data":{}}}',
-    ]))
-
-    begin = ["data modify storage pubb:loot_rt effects set value []",
-             "execute store result score #mix_k rims_loot_rt run random value 1..4",
-             "scoreboard players set #mix_done rims_loot_rt 0",
-             "scoreboard players set #mix_avail rims_loot_rt 34"]
-    begin += [f"scoreboard players set #mix_c{i} rims_loot_rt 0" for i in range(34)]
-    begin += ["function " + FN + "/mix/pick",
-              'data modify storage pubb:loot_rt modifier set value {"type":"minecraft:set_components","components":{"minecraft:potion_contents":{"custom_effects":[]}}}',
-              'data modify storage pubb:loot_rt modifier.components."minecraft:potion_contents".custom_effects set from storage pubb:loot_rt effects',
-              "function " + FN + "/mix/apply with storage pubb:loot_rt"]
-    put("mix/begin.mcfunction", "\n".join(begin))
-
-    mp = ["execute if score #mix_done rims_loot_rt >= #mix_k rims_loot_rt run return 0",
-          "execute if score #mix_avail rims_loot_rt matches ..0 run return 0",
-          "execute store result score #mix_r rims_loot_rt run random value 0..33"]
-    mp += [f"execute if score #mix_r rims_loot_rt matches {i} run scoreboard players operation #mix_chosen rims_loot_rt = #mix_c{i} rims_loot_rt" for i in range(34)]
-    mp += ["execute if score #mix_chosen rims_loot_rt matches 1 run return run function " + FN + "/mix/pick",
-           "function " + FN + "/mix/select"]
-    put("mix/pick.mcfunction", "\n".join(mp))
-
-    ms = [f"execute if score #mix_r rims_loot_rt matches {i} run scoreboard players set #mix_c{i} rims_loot_rt 1" for i in range(34)]
-    ms += ["scoreboard players add #mix_done rims_loot_rt 1",
-           "scoreboard players remove #mix_avail rims_loot_rt 1"]
-    ms += [f'execute if score #mix_r rims_loot_rt matches {i} run data modify storage pubb:loot_rt effect set value "{effect}"' for i, effect in enumerate(effects)]
-    ms += ["execute store result storage pubb:loot_rt amp int 1 run random value 0..4",
-           "execute store result storage pubb:loot_rt dur int 1 run random value 600..3600",
-           "function " + FN + "/mix/append with storage pubb:loot_rt",
-           "return run function " + FN + "/mix/pick"]
-    put("mix/select.mcfunction", "\n".join(ms))
-    put("mix/append.mcfunction", '$data modify storage pubb:loot_rt effects append value {id:"minecraft:$(effect)",amplifier:$(amp),duration:$(dur)}')
-    put("mix/apply.mcfunction", "$item modify $(item_target) $(slot) $(modifier)")
 
     # ------------------------------------------------------------------- the lamp
     adv = {"criteria": {"consumed_item": {"trigger": "minecraft:consume_item",
@@ -1573,13 +1565,20 @@ def expand_integer_uniforms(expected):
             out[rel] = dump(obj)
             continue
         nested_helpers = {}
-        preserve_food_uniforms = rel.startswith("pubb/loot_table/tint/food/")
+        # Food already uses native uniform set_count. Block stacks do too:
+        # a single uniform(1..32) is already the final equal-weight PMF and
+        # expanding it into 32 duplicate entries only bloats the pack.
+        preserve_native_counts = (
+            rel.startswith("pubb/loot_table/tint/food/")
+            or rel.startswith("pubb/loot_table/offer/block/")
+            or rel == "pubb/loot_table/offer/carepackage/bulk/block.json"
+        )
         for pool_index, pool in enumerate(obj["pools"]):
             entries = [
                 expand_nested_integer_counts(entry, rel, "pool." + str(pool_index) + ".entry." + str(entry_index), nested_helpers)
                 for entry_index, entry in enumerate(pool.get("entries", []))
             ]
-            pool["entries"] = entries if preserve_food_uniforms else expand_integer_uniform_counts(entries)
+            pool["entries"] = entries if preserve_native_counts else expand_integer_uniform_counts(entries)
             rolls = pool.get("rolls")
             if not (isinstance(rolls, dict)
                     and rolls.get("type") == "minecraft:uniform"

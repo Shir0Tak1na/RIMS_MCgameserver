@@ -1,5 +1,39 @@
 # 变更记录
 
+## 2026-12-28 · PUBB 方块池收敛、护甲附魔无放回采样与空投火箭筒上限（未升版，0.9.1）
+
+- Blocks：`BLOCK_GROUPS` 由旧名改为按工具分类的 `shovel/axe/pickaxe/misc`，显式维护 160 普通 + 27 无限（修复遗漏的白色混凝土粉末、橡木栅栏、橡木门、橡木活板门、圆石墙、TNT）；普通每件权 1、无限每件权 0.1，三档组权保持 `3:2:1:1 / 2:3:2:1 / 1:3:3:2`。普通方块数量统一为原生 `set_count` uniform 1..32 不再展开；三档改为引用四张共享组表（并保留 15% 空结果），普通方块去掉逐档稀有度章，空投方块仍为 legendary 普通-only 两 roll。羊毛保持锁定的 15 色。
+- Armors：材质权重、四部位均衡与盾牌占非空结果的 8%（整体空 15%/盾 6.8%/其他护甲 78.2%）不变；随机附魔最终口径保持 1–5 条、权重 5:4:3:2:1，Mending I 另附，耐久仍有 5%–95% 区间；允许功能性互斥附魔共存，仅三叉戟 `channeling/loyalty/riptide` 三选一互斥。
+- 空投火箭筒上限：`offer/carepackage/bulk/weapon` 由单池 `rolls` uniform 2..2 改为两池各 `rolls=1`：第一池 `rockets:weapon_core=3:2`，第二池固定 `weapon_core`；武器类别仍产出 2 栈，但每箱至多 1 件火箭筒族。每箱选到 weapon 概率 5/9、条件火箭 60%，故每箱出现/期望 1/3（33.33%）、8 种火箭各 1/24（4.17%）。生成器与独立 checker 同步校验两池结构、权重与 `rocket_max_per_box=1`；其他 bulk 和 material 规则不变，空投最坏栈数仍为 19。
+- 护甲/武器/工具附魔改用 76 个共享原生 item modifier（`pubb:enchant/<class>/<k>`），以临时 `minecraft:lure` 计数和 `filtered`+`random_chance` 实现无放回等概率槽位采样；三叉戟独占组为一个槽位，不预枚举附魔组合。请求条数超过槽位数时截断（三叉戟 5 条请求最多产出 4 条，盾牌实际最多 2 条）。
+- 校验：重生成 2446 文件；`build_loot --check` 通过；独立 `check_loot` 通过（仅既有容量与历史源 WARN；输出 `rocket_max_per_box=1`、`rocket_per_box_percent≈33.33`、`rocket_each_per_box_percent≈4.17`）；隔离原版 26.3 探针直接调用与 k=2 共 120/120 次通过、无 `lure` 残留。旧 `build_enchant_probe.py` 与三张 probe 表同步。用户已实测上一版并反馈火箭筒抽取需收紧；本次两池调整后由静态生成、独立校验与隔离探针复核，未由 agent 重新做完整数据包实机开箱或 `/reload` 验收，也未同步 live。详见 [PUBB 战利品收敛（2026-12-28）](PUBB战利品收敛_2026-12-28.md)。
+
+## 2026-12-27 · 空投roll收紧与异色食物附魔光效（未升版，0.9.1）
+
+- 空投材料沿用 legendary 的普通/异色/empty权重（117/13/1760），但独立限制 rolls=8，不再直接沿用传奇本体12次；期望产出由6.5栈降为13/3≈4.33栈（普通3.9、异色0.433）。
+- 其余8类空投 bulk 的 rolls 从固定3降为固定2；空投仍每次独立必抽神器/遗器池一次。平均总栈数从约19.0降为约13.36（约−30%）；空投最坏上界=神器2+金属1+(材料8+其余四类4×2=16)=19≤27，余量8，纯战利品表硬保证继续成立。
+- 所有异色食物的原版/空投扁平化条目补上 minecraft:enchantment_glint_override: true，获得附魔光泽以便与普通食物区分；普通食物与火焰附加干海带不添加该覆盖。生成器与独立校验器同步，check_loot新增异色食物必须有glint、普通食物不得有显式glint的断言。
+- 重生成2366文件；build_loot --check、check_pack、check_dimension_scope通过，check_loot除既有无关FBO kit/wool项外通过。
+
+## 2026-12-27 · 非金属原材料重构为单一权重池（未升版，0.9.1）
+
+- 以纯战利品表实现，不加入任何指令或运行时钩子。rare/epic/legendary 的 `offer/<档>/material.json` 各自改为一张直接权重池：16 种普通底材＋16 种对应异色变体＋1 个 empty；`rolls` 分别固定 4/8/12，每次 roll 独立，允许一次触发混出多种材料，每次产出 count=1 的独立栈。
+- 普通:异色原始设计权重恒 9:1（条件于非空时异色占 10%）；三档权重为 rare 9/1/empty96、epic 81/9/empty1120、legendary 117/13/empty1760。件数服从二项分布而非均匀分布，均值仍为 2.5/4.5/6.5 件，异色期望 0.25/0.45/0.65 件。
+- 删除普通三档全部 tint/material 结果表、固定模板、混合结果辅助表，以及空投专用 tint/material 副本；`offer/carepackage/bulk/material.json` 直接使用同一张 legendary 12-roll 权重池。材料相关从数千张互相引用的文件收敛为 4 张自包含表。生成文件 7031→2366，data 总计约 24.85 MiB。
+- 容量口径：普通三档新最坏栈数上界 rare40/epic42/legendary44，接受原生随机溢出作为软上限。为继续硬保证空投每次一个神器或遗器（纯表无动态优先级），非材料空投 bulk 的 rolls 由 uniform3..4 固定为3；空投补给最坏=材料12＋其余四类4×3=24栈，加神器结果最坏2栈与金属1栈共27≤27格，checker 硬断言通过、余量0。
+- 校验：build_loot --check 2366 文件一致；check_pack、check_dimension_scope 通过；check_loot 除既有无关 FBO kit/wool 项外通过，material_pool_rolls={rare4,epic8,legendary12}、期望件数误差0、原始权重9:1误差0。详见 [原材料单一权重池架构](战利品表原材料单一权重池_2026-12-27.md)。
+- 体积优化：工具链生成的 JSON 改为紧凑机器输出（无缩进空格），静态校验器镜像同一格式；2366 个生成文件的解析语义、权重、条目和运行行为不变。仓库 data 由约24.87 MiB/4914文件降至17.73 MiB/4914文件，其中 loot_table 由14.02 MiB降至6.88 MiB（约-51%）；人工维护的生成器源码、loot_source 与设计文档仍保持可读排版。
+
+
+## 2026-12-27 · 彻底移除混合药水（未升版，0.9.1）
+
+- 混合药水功能整体下线并删除，不保留兼容入口、残留物品或降级路径。
+- 战利品表：rare/epic/legendary 的 `offer/<档>/potion.json` 第一池只保留原版喷溅药水 34 种、滞留药水 7 种，共 41 种等权普通药水（85% 总权），另有 15% 空位；经验瓶第二池不变。投掷类空投补给 `offer/carepackage/bulk/potion.json` 同步按剩余普通药水重生成。`loot_source/pubb/offers/<档>/potion.json` 中全部 167×3 条旧混合药水记录已清除。
+- 生成器/校验器：`tools/build_loot.py` 不再生成混合药水条目、配方和运行时代码；`tools/check_loot.py` 反向校验只能出现普通原版 splash/lingering（无 custom_effects）与经验瓶。
+- 运行时：删除 `data/pubb/function/loot/runtime/mix/` 全部 7 个函数及 `loot/runtime/tick.mcfunction`；根 `pubb:function/tick.mcfunction` 不再调用 loot runtime tick。仅保留神灯事件驱动的 `runtime/load`、`runtime/lamp/*`。混合药水相关计分板临时量、存储、宏调用随函数一起消失；不再扫描或修改玩家背包/容器内的药水。
+- 校验：生成 7031 个文件；构建一致性、check_pack、维度检查通过；check_loot 除既有无关的 `data/fbo/loot_table/kit/wool.json` 项外通过，runtime functions 3 / lamp_tables 8 / item_tags1 / advancements1 / macro functions0。
+- 历史归档中的旧药水设计稿仅作史料，描述的功能已不存在。
+
 ## 2026-12-26 · PUBB 战利品表综合更新（未升版，0.9.1）
 
 - PUBB 战利品六类/十类重设计、逐抽升档与范围扩充、运行时开箱附魔与混药、空投结构等综合修改已汇入 main。

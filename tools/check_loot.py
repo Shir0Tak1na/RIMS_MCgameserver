@@ -15,14 +15,14 @@ Checks cover all data-pack integer random providers, the static quantity
 families, and the generated static files: all offer/tint/tier/roll/draw
 tables, the four pubb compatibility roots, the three opencase roots, artifact.json
 and artifact/lamp.json.  It also rebuilds, without importing the generator, the
-deterministic mixed-potion runtime files and lamp tables. Native loot functions
-apply equipment enchantments before items enter containers; runtime processing
-is retained only for mixed potions.
+deterministic lamp runtime files and tables. Native loot functions apply
+equipment enchantments before items enter containers; runtime processing is
+retained only for the lamp.
 
 Capacity: the 27-slot shulker box remains a SOFT observation for ordinary bulk
 gifts and vanilla may discard stacks beyond its slots. The airdrop guarantee is
 a HARD capacity proof over the native draw table: one artifact roll, one metal
-stack, and five distinct supply categories at 3..4 stacks each always fit.
+stack, and five distinct supply categories at 3 stacks each plus material up to 12 always fit.
 There is no placement-time insert/replacement; LootTable.fill can never lose
 the artifact because the complete worst-case stack bound is <= 27.  Warnings do
 not fail the checker.  Hard assertions also cover unstackable entry quantities
@@ -86,6 +86,7 @@ ALIASES = [("pubb", old, target) for old, target in
           [("opencase", old, target) for old, target in
            zip(("poor", "medium", "rich"), ("pubb:draw/rare", "pubb:draw/epic", "pubb:draw/legendary"))]
 OWNED_GENERATED_DIRS = ("tier", "offer", "draw", "roll", "tint", "internal")
+OWNED_ITEM_MODIFIER_DIR = "pubb/item_modifier"
 COMPAT_REL = ("pubb/loot_table/artifact.json", "pubb/loot_table/artifact/lamp.json")
 # Retired output locations (including the old gift tree and old flat tint filenames).
 STALE_PATHS = ["pubb/loot_table/legacy.json", "pubb/loot_table/bonus.json", "pubb/loot_table/bonus",
@@ -104,7 +105,8 @@ def load(p):
 
 
 def dump(o):
-    return json.dumps(o, ensure_ascii=False, indent=2) + "\n"
+    # Mirror the generator compact machine-output format.
+    return json.dumps(o, ensure_ascii=False, separators=(",", ":")) + "\n"
 
 
 def fail(msg):
@@ -441,6 +443,99 @@ def item_base_name(e):
 # Independent builders for generated loot tables.
 # ---------------------------------------------------------------------------
 ENCHANT_COUNT_WEIGHTS = (5, 4, 3, 2, 1)
+ENCHANT_MARKER = "minecraft:lure"
+ENCHANT_MUTUALLY_EXCLUSIVE = {
+    "trident": ("channeling", "loyalty", "riptide"),
+}
+
+
+def enchant_slots(cls):
+    names = RT_ENCHANT_CLASSES[cls]
+    exclusive = ENCHANT_MUTUALLY_EXCLUSIVE.get(cls)
+    if exclusive:
+        return [exclusive] + [(name,) for name in names if name not in exclusive]
+    return [(name,) for name in names]
+
+
+def enchant_count(cls, requested):
+    return min(requested, len(enchant_slots(cls)))
+
+
+def enchant_state_filter(count):
+    return {
+        "predicates": {
+            "minecraft:enchantments": [{
+                "enchantments": ENCHANT_MARKER,
+                "levels": {"min": count + 1, "max": count + 1},
+            }],
+        },
+    }
+
+
+def enchant_clear_marker():
+    return {
+        "type": "minecraft:set_enchantments",
+        "enchantments": {ENCHANT_MARKER: 0},
+        "add": False,
+    }
+
+
+def enchant_init_marker():
+    return {
+        "type": "minecraft:set_enchantments",
+        "enchantments": {ENCHANT_MARKER: 1},
+        "add": False,
+    }
+
+
+def enchant_sampler(cls, requested):
+    slots = enchant_slots(cls)
+    k = enchant_count(cls, requested)
+    total = len(slots)
+    modifiers = [enchant_init_marker()]
+    for index, slot in enumerate(slots):
+        remaining = total - index
+        low = max(0, k - remaining)
+        high = min(k - 1, index)
+        for selected in range(low, high + 1):
+            modifiers.append({
+                "type": "minecraft:filtered",
+                "item_filter": enchant_state_filter(selected),
+                "on_pass": {
+                    "type": "minecraft:sequence",
+                    "conditions": [{
+                        "condition": "minecraft:random_chance",
+                        "chance": float(Fraction(k - selected, remaining)),
+                    }],
+                    "functions": [
+                        {
+                            "type": "minecraft:enchant_randomly",
+                            "options": ["minecraft:" + name for name in slot],
+                            "only_compatible": False,
+                        },
+                        {
+                            "type": "minecraft:set_enchantments",
+                            "enchantments": {ENCHANT_MARKER: 1},
+                            "add": True,
+                        },
+                    ],
+                },
+            })
+    modifiers.append(enchant_clear_marker())
+    return {"type": "minecraft:sequence", "functions": modifiers}
+
+
+def enchant_modifier_id(cls, requested):
+    return "pubb:enchant/" + cls + "/" + str(enchant_count(cls, requested))
+
+
+def build_enchant_modifiers():
+    out = {}
+    for cls in RT_ENCHANT_CLASSES:
+        for requested in range(1, len(ENCHANT_COUNT_WEIGHTS) + 1):
+            k = enchant_count(cls, requested)
+            out["item_modifier/enchant/" + cls + "/" + str(k)] = enchant_sampler(cls, k)
+    return out
 
 
 def enchantment_variants(entry, cls, weight):
@@ -453,16 +548,14 @@ def enchantment_variants(entry, cls, weight):
     ]
     assert len(mending) == 1, (cls, entry)
     retained = [modifier for modifier in base_modifiers if modifier not in mending]
-    options = ["minecraft:" + enchantment for enchantment in RT_ENCHANT_CLASSES[cls]]
     variants = []
     for count, count_weight in enumerate(ENCHANT_COUNT_WEIGHTS, start=1):
         variant = copy.deepcopy(entry)
         modifiers = copy.deepcopy(retained)
-        modifiers.extend({
-            "type": "minecraft:enchant_randomly",
-            "options": options,
-            "only_compatible": False,
-        } for _ in range(count))
+        modifiers.append({
+            "type": "minecraft:sequence",
+            "functions": [enchant_modifier_id(cls, count)],
+        })
         modifiers.append(copy.deepcopy(mending[0]))
         setmods(variant, modifiers)
         variant["weight"] = Fraction(weight) * Fraction(count_weight, sum(ENCHANT_COUNT_WEIGHTS))
@@ -614,147 +707,100 @@ def build_tactic(tier):
     ]}
 
 
-def build_material(tier, care=False):
-    tint_tier = "carepackage" if care else tier
-    oent = [as_ref(f"pubb:tint/material/{tint_tier}/{base}", 45) for base in MATERIAL_TINT_BASES]
-    oent.append({"type": "minecraft:empty", "weight": 80})
-    return {"type": "minecraft:generic", "pools": [{"rolls": 1, "entries": normalize_entries(oent)}]}
+# Non-metal raw material pools: one plain weighted pool per tier.
+# Airdrop material keeps legendary weights but is capped at 8 rolls.
+CARE_MATERIAL_ROLLS = 8
+MATERIAL_POOLS = {
+    "rare": {"rolls": 4, "normal": 9, "iridescent": 1, "empty": 96},
+    "epic": {"rolls": 8, "normal": 81, "iridescent": 9, "empty": 1120},
+    "legendary": {"rolls": 12, "normal": 117, "iridescent": 13, "empty": 1760},
+}
 
 
-CARE_MATERIAL_TINT_KMAX = 12
-
-
-def build_tint_material_helpers(tier, base):
-    """One shared deterministic item template per kind and fixed stack count."""
-    kmax = {"rare": 8, "epic": 12, "legendary": 16}[tier]
-    normal_item = fresh_item(base, tier, "material")
-    tainted_templates = []
+def material_iridescent_item(base):
+    templates = []
     for template in read_stock_variants("pubb:tainted/" + base):
         t = stamp(template, "iridescent", "material", RARE, CATS)
         setmods(t, [m for m in mods(t) if mtype(m) != "set_count"])
         t.pop("weight", None)
-        tainted_templates.append(t)
-    assert len({json.dumps(t, sort_keys=True, ensure_ascii=False) for t in tainted_templates}) == 1, base
-    tainted_item = tainted_templates[0]
-    out = {}
-    for kind, item in (("normal", normal_item), ("tainted", tainted_item)):
-        for count in range(1, kmax + 1):
-            e = copy.deepcopy(item)
-            setmods(e, [m for m in mods(e) if mtype(m) != "set_count"])
-            e.pop("weight", None)
-            e.pop("quality", None)
-            with_count(e, count)
-            rel = f"internal/material/{tier}/{base}/{kind}_{count}"
-            out[rel] = {"type": "minecraft:generic", "pools": [{"rolls": 1, "entries": [e]}]}
-    # Mixed outcome: one weighted reference to a tiny table with TWO real pools,
-    # so vanilla emits the normal stack and the iridescent stack together.
-    for k in range(2, kmax + 1):
-        for t in range(1, k):
-            normal_ref = as_ref(f"pubb:internal/material/{tier}/{base}/normal_{k - t}")
-            tainted_ref = as_ref(f"pubb:internal/material/{tier}/{base}/tainted_{t}")
-            out[f"internal/material/{tier}/{base}/mixed_{k}_{t}"] = {"type": "minecraft:generic", "pools": [{"rolls": 1, "entries": [normal_ref]}, {"rolls": 1, "entries": [tainted_ref]}]}
-    return out
+        t.pop("quality", None)
+        templates.append(t)
+    assert len({json.dumps(t, sort_keys=True, ensure_ascii=False) for t in templates}) == 1, base
+    return templates[0]
 
 
-def build_tint_material(tier, base, care=False):
-    kmax = CARE_MATERIAL_TINT_KMAX if care else {"rare": 8, "epic": 12, "legendary": 16}[tier]
+def build_material(tier, care=False):
     if care:
-        # Legacy carepackage tint copy: not reachable from any draw entry point.
-        tainted_stock = read_stock_variants("pubb:tainted/" + base)
-        entries = [fresh_item(base, tier, "material", weight=9)]
-        variant_weight = Fraction(1, len(tainted_stock))
-        for template in tainted_stock:
-            t = stamp(template, "iridescent", "material", RARE, CATS)
-            t["weight"] = variant_weight
-            entries.append(t)
-        return rawwith(entries, (1, kmax))
-    # Choose material + piece count K first, then each piece is independently
-    # iridescent with p=1/10: T ~ Binomial(K, 0.1).  The outcome table only
-    # references shared deterministic templates from build_tint_material_helpers.
-    prefix = f"pubb:internal/material/{tier}/{base}/"
+        tier = "legendary"
+    profile = MATERIAL_POOLS[tier]
+    rolls = CARE_MATERIAL_ROLLS if care else profile["rolls"]
     entries = []
-    for k in range(1, kmax + 1):
-        for t in range(0, k + 1):
-            normal_count = k - t
-            if normal_count and t:
-                entry = as_ref(prefix + f"mixed_{k}_{t}")
-            elif normal_count:
-                entry = as_ref(prefix + f"normal_{normal_count}")
-            else:
-                entry = as_ref(prefix + f"tainted_{t}")
-            entry["weight"] = (Fraction(factorial(k), factorial(t) * factorial(k - t))
-                               * Fraction(9 ** normal_count, 10 ** k * kmax))
-            entries.append(entry)
-    return {"type": "minecraft:generic", "pools": [{"rolls": 1, "entries": normalize_high_precision_entries(entries)}]}
+    for base in MATERIAL_TINT_BASES:
+        entries.append(fresh_item(base, tier, "material", weight=profile["normal"]))
+        tainted = material_iridescent_item(base)
+        tainted["weight"] = profile["iridescent"]
+        entries.append(tainted)
+    entries.append({"type": "minecraft:empty", "weight": profile["empty"]})
+    return {"type": "minecraft:generic", "pools": [{"rolls": rolls, "entries": normalize_entries(entries)}]}
 
 
 BLOCK_GROUPS = {
-    "soil": ["clay", "coarse_dirt", "dirt", "grass_block", "gravel", "mud", "mycelium", "podzol", "red_sand", "rooted_dirt", "sand", "snow_block", "soul_sand", "soul_soil"],
-    "decor": ["acacia_log", "acacia_planks", "bamboo_block", "bamboo_mosaic", "bamboo_planks", "barrel", "birch_log", "birch_planks", "bookshelf", "cartography_table", "cherry_log", "cherry_planks", "chest", "crafting_table", "crimson_planks", "crimson_stem", "dark_oak_log", "dark_oak_planks", "fletching_table", "jungle_log", "jungle_planks", "mangrove_log", "mangrove_planks", "oak_log", "oak_planks", "oak_slab", "oak_stairs", "pale_oak_log", "smithing_table", "spruce_log", "spruce_planks", "spruce_slab", "spruce_stairs", "warped_planks", "warped_stem"],
-    "rare": ["amethyst_block", "andesite", "anvil", "basalt", "blackstone", "blackstone_slab", "blackstone_stairs", "bricks", "calcite", "chiseled_deepslate", "chiseled_stone_bricks", "cobbled_deepslate", "cobblestone", "cobblestone_slab", "cobblestone_stairs", "conduit", "cracked_stone_bricks", "crying_obsidian", "cut_copper_slab", "cut_copper_stairs", "dark_prismarine", "deepslate", "deepslate_brick_slab", "deepslate_brick_stairs", "deepslate_bricks", "deepslate_tile_slab", "deepslate_tile_stairs", "deepslate_tiles", "diorite", "enchanting_table", "end_stone", "end_stone_bricks", "gilded_blackstone", "granite", "gray_terracotta", "lantern", "magma_block", "mossy_cobblestone", "mossy_stone_bricks", "mud_bricks", "nether_bricks", "netherrack", "obsidian", "orange_terracotta", "polished_blackstone_slab", "polished_blackstone_stairs", "polished_deepslate", "prismarine", "purpur_block", "purpur_pillar", "quartz_block", "quartz_bricks", "quartz_slab", "quartz_stairs", "red_sandstone", "redstone_block", "respawn_anchor", "sandstone", "sandstone_slab", "sandstone_stairs", "smooth_basalt", "smooth_sandstone", "stone", "stone_brick_slab", "stone_brick_stairs", "stone_bricks", "terracotta", "tuff", "white_terracotta", "yellow_terracotta", "ancient_debris"],
-    "high": ["hay_block", "moss_block", "sculk_catalyst", "shroomlight", "sponge", "wet_sponge", "sculk", "beacon", "glass", "tinted_glass", "glowstone", "sea_lantern", "honey_block", "slime_block", "redstone_torch", "reinforced_deepslate", "scaffolding", "torch", "cobweb"] + [c + "_wool" for c in ("black", "blue", "brown", "cyan", "gray", "green", "light_gray", "lime", "magenta", "orange", "pink", "purple", "red", "white", "yellow")] + [c + "_cushion" for c in ("white", "gray", "black", "red", "magenta", "blue")],
+    "shovel": {
+        "normal": ["clay", "coarse_dirt", "dirt", "grass_block", "gravel", "mud", "mycelium", "podzol", "red_sand", "rooted_dirt", "sand", "snow_block", "soul_sand", "soul_soil"],
+        "infinite": {"soul_sand": "b23", "gravel": "b25", "white_concrete_powder": "b26", "dirt": "b4", "sand": "b5"},
+    },
+    "axe": {
+        "normal": ["acacia_log", "acacia_planks", "bamboo_block", "bamboo_mosaic", "bamboo_planks", "barrel", "birch_log", "birch_planks", "bookshelf", "cartography_table", "cherry_log", "cherry_planks", "chest", "crafting_table", "crimson_planks", "crimson_stem", "dark_oak_log", "dark_oak_planks", "fletching_table", "jungle_log", "jungle_planks", "mangrove_log", "mangrove_planks", "oak_log", "oak_planks", "oak_slab", "oak_stairs", "pale_oak_log", "smithing_table", "spruce_log", "spruce_planks", "spruce_slab", "spruce_stairs", "warped_planks", "warped_stem"],
+        "infinite": {"oak_stairs": "b14", "oak_slab": "b16", "oak_fence": "b18", "oak_planks": "b2", "oak_door": "b20", "oak_trapdoor": "b21", "oak_log": "b6", "crafting_table": "b9"},
+    },
+    "pickaxe": {
+        "normal": ["amethyst_block", "andesite", "anvil", "basalt", "blackstone", "blackstone_slab", "blackstone_stairs", "bricks", "calcite", "chiseled_deepslate", "chiseled_stone_bricks", "cobbled_deepslate", "cobblestone", "cobblestone_slab", "cobblestone_stairs", "conduit", "cracked_stone_bricks", "crying_obsidian", "cut_copper_slab", "cut_copper_stairs", "dark_prismarine", "deepslate", "deepslate_brick_slab", "deepslate_brick_stairs", "deepslate_bricks", "deepslate_tile_slab", "deepslate_tile_stairs", "deepslate_tiles", "diorite", "enchanting_table", "end_stone", "end_stone_bricks", "gilded_blackstone", "granite", "gray_terracotta", "lantern", "magma_block", "mossy_cobblestone", "mossy_stone_bricks", "mud_bricks", "nether_bricks", "netherrack", "obsidian", "orange_terracotta", "polished_blackstone_slab", "polished_blackstone_stairs", "polished_deepslate", "prismarine", "purpur_block", "purpur_pillar", "quartz_block", "quartz_bricks", "quartz_slab", "quartz_stairs", "red_sandstone", "redstone_block", "respawn_anchor", "sandstone", "sandstone_slab", "sandstone_stairs", "smooth_basalt", "smooth_sandstone", "stone", "stone_brick_slab", "stone_brick_stairs", "stone_bricks", "terracotta", "tuff", "white_terracotta", "yellow_terracotta", "ancient_debris"],
+        "infinite": {"cobblestone": "b1", "end_stone": "b11", "cobblestone_stairs": "b15", "cobblestone_slab": "b17", "cobblestone_wall": "b19", "redstone_block": "b22", "magma_block": "b24", "anvil": "b10", "enchanting_table": "b12", "crying_obsidian": "b13"},
+    },
+    "misc": {
+        "normal": ["hay_block", "moss_block", "sculk_catalyst", "shroomlight", "sponge", "wet_sponge", "sculk", "beacon", "glass", "tinted_glass", "glowstone", "sea_lantern", "honey_block", "slime_block", "redstone_torch", "reinforced_deepslate", "scaffolding", "torch", "cobweb"] + [c + "_wool" for c in ("black", "blue", "brown", "cyan", "gray", "green", "light_gray", "lime", "magenta", "orange", "pink", "purple", "red", "white", "yellow")] + [c + "_cushion" for c in ("white", "gray", "black", "red", "magenta", "blue")],
+        "infinite": {"tnt": "b27", "glass": "b3", "white_wool": "b7", "torch": "b8"},
+    },
 }
-assert [len(BLOCK_GROUPS[k]) for k in ("soil", "decor", "rare", "high")] == [14, 35, 71, 40], [len(v) for v in BLOCK_GROUPS.values()]
+BLOCK_GROUP_ORDER = ("shovel", "axe", "pickaxe", "misc")
+assert list(BLOCK_GROUPS) == list(BLOCK_GROUP_ORDER)
+assert [len(BLOCK_GROUPS[k]["normal"]) for k in BLOCK_GROUP_ORDER] == [14, 35, 71, 40]
+assert [len(BLOCK_GROUPS[k]["infinite"]) for k in BLOCK_GROUP_ORDER] == [5, 8, 10, 4]
+assert {stem for group in BLOCK_GROUPS.values() for stem in group["infinite"].values()} == {f"b{i}" for i in range(1, 28)}
 BLOCK_SHARES = {
-    "rare": {"soil": 3, "decor": 2, "rare": 1, "high": 1},
-    "epic": {"soil": 2, "decor": 3, "rare": 2, "high": 1},
-    "legendary": {"soil": 1, "decor": 3, "rare": 3, "high": 2},
+    "rare": {"shovel": 3, "axe": 2, "pickaxe": 1, "misc": 1},
+    "epic": {"shovel": 2, "axe": 3, "pickaxe": 2, "misc": 1},
+    "legendary": {"shovel": 1, "axe": 3, "pickaxe": 3, "misc": 2},
 }
-BLOCK_MEDIUM = set(BLOCK_GROUPS["decor"]) | {
-    "amethyst_block", "andesite", "basalt", "blackstone", "blackstone_slab",
-    "blackstone_stairs", "bricks", "chiseled_stone_bricks", "cobblestone",
-    "cobblestone_slab", "cobblestone_stairs", "cracked_stone_bricks",
-    "dark_prismarine", "diorite", "granite", "gray_terracotta",
-    "mossy_cobblestone", "mossy_stone_bricks", "mud_bricks", "nether_bricks",
-    "orange_terracotta", "polished_blackstone_slab", "polished_blackstone_stairs",
-    "prismarine", "purpur_block", "purpur_pillar", "quartz_bricks",
-    "smooth_basalt", "smooth_sandstone", "stone", "stone_brick_slab",
-    "stone_brick_stairs", "stone_bricks", "terracotta", "tuff",
-    "white_terracotta", "yellow_terracotta", "shroomlight",
-}
-BLOCK_HARD = {
-    "anvil", "chiseled_deepslate", "cobbled_deepslate", "conduit",
-    "crying_obsidian", "cut_copper_slab", "cut_copper_stairs", "deepslate",
-    "deepslate_brick_slab", "deepslate_brick_stairs", "deepslate_bricks",
-    "deepslate_tile_slab", "deepslate_tile_stairs", "deepslate_tiles",
-    "enchanting_table", "end_stone", "end_stone_bricks", "gilded_blackstone",
-    "lantern", "obsidian", "polished_deepslate", "redstone_block",
-    "respawn_anchor", "ancient_debris", "sculk_catalyst", "beacon",
-    "reinforced_deepslate", "cobweb",
-}
-BLOCK_NAMES = set().union(*[set(names) for names in BLOCK_GROUPS.values()])
-assert not BLOCK_MEDIUM & BLOCK_HARD
-assert BLOCK_MEDIUM | BLOCK_HARD <= BLOCK_NAMES
-BLOCK_COUNT_RANGES = {
-    name: (1, 4) if name in BLOCK_HARD else (1, 8) if name in BLOCK_MEDIUM else (1, 16)
-    for name in BLOCK_NAMES
-}
-INFINITE_BY_BASE = {}
+BLOCK_NAMES = {name for group in BLOCK_GROUPS.values() for name in group["normal"]}
+BLOCK_COUNT_RANGE = (1, 32)
 
 
-def load_infinite_blocks():
-    for p in (LT / "artifact/infinite").glob("b*.json"):
-        if p.stem[1:].isdigit():
-            e = read_stock("pubb:artifact/infinite/" + p.stem)
-            INFINITE_BY_BASE[item_base_name(e)] = "pubb:artifact/infinite/" + p.stem
+def build_block_group(group):
+    data = BLOCK_GROUPS[group]
+    entries = []
+    for name in data["normal"]:
+        entries.append(fresh_item(name, None, "block", count=BLOCK_COUNT_RANGE, weight=1))
+    for base, stem in data["infinite"].items():
+        e = read_stock("pubb:artifact/infinite/" + stem)
+        assert item_base_name(e) == base, (group, stem, base, item_base_name(e))
+        e["weight"] = Fraction(1, 10)
+        entries.append(e)
+    return make_offer(entries)
 
 
 def build_block(tier, care=False):
-    load_infinite_blocks()
-    entries = []
-    rare = "legendary" if care else None
-    for g, share in BLOCK_SHARES[tier].items():
-        names = BLOCK_GROUPS[g]
-        inf = [INFINITE_BY_BASE[n] for n in names if n in INFINITE_BY_BASE] if not care else []
-        units = Fraction(len(names), 1) + Fraction(len(inf), 10)
-        gs = Fraction(share, sum(BLOCK_SHARES[tier].values()))
-        for n in names:
-            entries.append(fresh_item(n, rare, "block", count=BLOCK_COUNT_RANGES[n], weight=gs / units))
-        for sid in inf:
-            e = read_stock(sid)
-            e["weight"] = gs * Fraction(1, 10) / units
-            entries.append(e)
-    return make_offer(entries)
+    if care:
+        entries = []
+        shares = BLOCK_SHARES[tier]
+        total = sum(shares.values())
+        for group in BLOCK_GROUP_ORDER:
+            names = BLOCK_GROUPS[group]["normal"]
+            each = Fraction(shares[group], total * len(names))
+            for name in names:
+                entries.append(fresh_item(name, "legendary", "block", count=BLOCK_COUNT_RANGE, weight=each))
+        return make_offer(entries)
+    return make_offer([as_ref("pubb:offer/block/" + group, share) for group, share in BLOCK_SHARES[tier].items()])
 
 
 FOOD_GROUPS = {
@@ -812,6 +858,7 @@ def build_tint_food(tkey, base):
     for state in FOOD_STATES:
         variant = stamp(read_stock("pubb:food/" + state + "_" + base), "iridescent", "food", RARE, CATS)
         setmods(variant, [m for m in mods(variant) if mtype(m) != "set_count"])
+        set_component(variant, "minecraft:enchantment_glint_override", True)
         with_count(variant, stack_count)
         variant["weight"] = 1
         if base == "suspicious_stew":
@@ -909,14 +956,7 @@ def build_potion(tier):
     for potion in LINGERING_POTIONS:
         first.append(fresh_item("lingering_potion", tier, "potion", weight=1,
                                 components={"minecraft:potion_contents": {"potion": "minecraft:" + potion}}))
-    mixed_components = {
-        "minecraft:item_name": {"text": "混合药水 | Mixed Potion", "italic": False},
-        "minecraft:tooltip_display": {"hidden_components": ["minecraft:potion_contents"]},
-        "minecraft:custom_data": {"rims_mix": 1},
-        "minecraft:potion_contents": {"custom_effects": []},
-    }
-    first.append(fresh_item("splash_potion", tier, "potion", weight=1, components=mixed_components))
-    assert len(first) == 42
+    assert len(first) == 41
     second = [{"type": "minecraft:empty", "weight": 20},
               fresh_item("experience_bottle", tier, "potion", count=(1, XP_POTION_COUNTS[tier]), weight=80)]
     return {"type": "minecraft:generic", "pools": [
@@ -1106,8 +1146,8 @@ def build_tier(tier):
     ]}
 
 
-# Mirrored independent carepackage policy: 5 real pools, each 3..4 one-stack rolls.
-CARE_BULK_ROLLS = (3, 4)
+# Mirrored independent carepackage policy: five real category pools; non-material bulk tables emit two one-stack rolls (weapon: one rocket-capable plus one core-only), material uses the 8-roll pool.
+CARE_BULK_ROLLS = (2, 2)
 CARE_CATEGORY_SETS = list(combinations(ALL_CATEGORIES, 5))
 CARE_CATEGORY_SET_DIR = "pubb:offer/carepackage/category_sets/"
 CARE_BULK_DIR = "pubb:offer/carepackage/bulk/"
@@ -1124,11 +1164,18 @@ def metal_count_max(tier, item):
 
 
 def build_care_weapon():
-    # 3:2 rockets:core = 60% conditional on a selected weapon category.
-    return make_offer([
-        as_ref("pubb:offer/carepackage/rockets", 3),
-        as_ref("pubb:offer/carepackage/weapon_core", 2),
-    ])
+    # Only the first of the two weapon slots may draw from the rocket family.
+    # The second slot is core-only, keeping the weapon category at two stacks
+    # while making more than one rocket per airdrop impossible.
+    return {"type": "minecraft:generic", "pools": [
+        {"rolls": 1, "entries": normalize_entries([
+            as_ref("pubb:offer/carepackage/rockets", 3),
+            as_ref("pubb:offer/carepackage/weapon_core", 2),
+        ])},
+        {"rolls": 1, "entries": normalize_entries([
+            as_ref("pubb:offer/carepackage/weapon_core", 1),
+        ])},
+    ]}
 
 
 def build_care_supplies():
@@ -1168,7 +1215,7 @@ def build_care_category_set(category_set):
 
 def build_care_bulk(cat):
     if cat == "weapon":
-        entries = copy.deepcopy(build_care_weapon()["pools"][0]["entries"])
+        return build_care_weapon()
     elif cat == "armor":
         entries = copy.deepcopy(build_armor("legendary")["pools"][0]["entries"])
     elif cat == "tool":
@@ -1180,19 +1227,7 @@ def build_care_bulk(cat):
     elif cat == "ammo":
         entries = copy.deepcopy(build_ammo("legendary")["pools"][0]["entries"])
     elif cat == "material":
-        raw = build_material("legendary", care=True)
-        entries = []
-        for outer in raw["pools"][0]["entries"]:
-            if outer["type"] != "minecraft:loot_table":
-                continue
-            base = outer["value"].rsplit("/", 1)[-1]
-            inner = build_tint_material("legendary", base, care=True)["pools"][0]["entries"]
-            for leaf in inner:
-                q = copy.deepcopy(leaf)
-                q["weight"] = Fraction(q.get("weight", 1)) * Fraction(outer["weight"], 1)
-                with_count(q, (1, CARE_MATERIAL_TINT_KMAX))
-                entries.append(q)
-        entries = normalize_entries(entries)
+        return build_material("legendary", care=True)
     elif cat == "food":
         outer = build_food("legendary", care=True)["pools"][0]["entries"]
         entries = []
@@ -1333,14 +1368,18 @@ def expand_integer_uniforms(expected):
             continue
         data_rel = expected_path(key).relative_to(DATA).as_posix()
         nested_helpers = {}
-        preserve_food_counts = data_rel.startswith("pubb/loot_table/tint/food/")
+        preserve_native_counts = (
+            data_rel.startswith("pubb/loot_table/tint/food/")
+            or data_rel.startswith("pubb/loot_table/offer/block/")
+            or data_rel == "pubb/loot_table/offer/carepackage/bulk/block.json"
+        )
         for pool_index, pool in enumerate(obj["pools"]):
             entries = [
                 expand_nested_integer_counts(entry, data_rel,
                     "pool." + str(pool_index) + ".entry." + str(entry_index), nested_helpers)
                 for entry_index, entry in enumerate(pool.get("entries", []))
             ]
-            pool["entries"] = entries if preserve_food_counts else expand_integer_uniform_counts(entries)
+            pool["entries"] = entries if preserve_native_counts else expand_integer_uniform_counts(entries)
             rolls = pool.get("rolls")
             if not (isinstance(rolls, dict)
                     and rolls.get("type") == "minecraft:uniform"
@@ -1377,13 +1416,16 @@ def expand_integer_uniforms(expected):
 
 def build_design_expected():
     out = {}
+    out.update(build_enchant_modifiers())
+    for group in BLOCK_GROUP_ORDER:
+        out["offer/block/" + group] = build_block_group(group)
     for tier in TIERS:
         out["offer/" + tier + "/metal"] = build_metal_offer(tier)
         out["offer/" + tier + "/weapon"] = add_empty_probability(build_weapon(tier))
         out["offer/" + tier + "/armor"] = add_empty_probability(build_armor(tier))
         out["offer/" + tier + "/tool"] = add_empty_probability(build_tool(tier))
         out["offer/" + tier + "/tactic"] = add_empty_probability(build_tactic(tier))
-        out["offer/" + tier + "/material"] = add_empty_probability(build_material(tier))
+        out["offer/" + tier + "/material"] = build_material(tier)
         out["offer/" + tier + "/block"] = add_empty_probability(build_block(tier))
         out["offer/" + tier + "/food"] = add_empty_probability(build_food(tier))
         out["offer/" + tier + "/ammo"] = add_empty_probability(build_ammo(tier))
@@ -1397,12 +1439,6 @@ def build_design_expected():
         out["offer/carepackage/bulk/" + cat] = build_care_bulk(cat)
     for category_set in CARE_CATEGORY_SETS:
         out["offer/carepackage/category_sets/" + "_".join(category_set)] = build_care_category_set(category_set)
-    for tier in TIERS:
-        for base in MATERIAL_TINT_BASES:
-            out["tint/material/" + tier + "/" + base] = build_tint_material(tier, base)
-            out.update(build_tint_material_helpers(tier, base))
-    for base in MATERIAL_TINT_BASES:
-        out["tint/material/carepackage/" + base] = build_tint_material("legendary", base, care=True)
     for tkey in list(TIERS) + ["carepackage"]:
         for base in FOOD_TINT_BASES:
             out["tint/food/" + tkey + "/" + base] = build_tint_food(tkey, base)
@@ -1451,6 +1487,8 @@ def expected_path(key):
         return DATA / "opencase/loot_table/medium.json"
     if key == "opencase/rich":
         return DATA / "opencase/loot_table/rich.json"
+    if key.startswith("item_modifier/"):
+        return DATA / "pubb/item_modifier" / (key.split("/", 1)[1] + ".json")
     if key.startswith("pubb/"):
         return LT / (key.split("/", 1)[1] + ".json")
     return LT / (key + ".json")
@@ -1460,6 +1498,7 @@ def actual_owned_paths():
     out = []
     for d in OWNED_GENERATED_DIRS:
         out.extend(p for p in (LT / d).rglob("*.json") if p.is_file())
+    out.extend(p for p in (DATA / OWNED_ITEM_MODIFIER_DIR).rglob("*.json") if p.is_file())
     for old in ("poor", "medium", "rich", "care_package"):
         out.append(LT / (old + ".json"))
     for old in ("poor", "medium", "rich"):
@@ -1546,7 +1585,7 @@ def check_owned_and_snapshot(expected, docs):
     if EXPECTED_GENERATED_COUNT is not None and len(actual) != EXPECTED_GENERATED_COUNT:
         fail("owned generated file count is " + str(len(actual)) + ", expected " + str(EXPECTED_GENERATED_COUNT))
     counts = {"offer": 0, "tint": 0, "tier": 0, "roll": 0, "draw": 0,
-              "alias": 0, "compat": 0, "internal": 0}
+              "alias": 0, "compat": 0, "internal": 0, "item_modifier": 0}
     for k in expected:
         if k.startswith("offer/"):
             counts["offer"] += 1
@@ -1562,12 +1601,14 @@ def check_owned_and_snapshot(expected, docs):
             counts["compat"] += 1
         elif k.startswith("internal/"):
             counts["internal"] += 1
+        elif k.startswith("item_modifier/"):
+            counts["item_modifier"] += 1
         else:
             counts["alias"] += 1
     STATS["owned"] = counts
     pattern_count = sum(len(category_count_patterns(tier)) for tier in TIERS)
-    want = {"offer": 170 + pattern_count, "tint": 180, "tier": 4, "roll": 18, "draw": 4,
-            "alias": 7, "compat": 2, "internal": 4619}
+    want = {"offer": 174 + pattern_count, "tint": 116, "tier": 4, "roll": 18, "draw": 4,
+            "alias": 7, "compat": 2, "internal": 18, "item_modifier": 76}
     for k, n in want.items():
         if counts[k] != n:
             fail("generated " + k + " count is " + str(counts[k]) + ", expected " + str(n))
@@ -1581,7 +1622,8 @@ def check_owned_and_snapshot(expected, docs):
         except Exception as exc:
             fail("invalid JSON " + str(p.relative_to(ROOT)) + ": " + str(exc))
             continue
-        docs[key] = actual_obj
+        if not key.startswith("item_modifier/"):
+            docs[key] = actual_obj
         if actual_obj != obj:
             mismatches += 1
             if mismatches <= 12:
@@ -1789,6 +1831,20 @@ def check_labels_and_stamps(docs):
     STATS["item_leaves"] = leaves
 
 
+def locked_enchant_class(name):
+    if name in RT_ENCHANT_CLASSES:
+        return name
+    if name.endswith("_spear"):
+        return "melee_spear"
+    return next((candidate for suffix, candidate in (
+        ("_sword", "sword"), ("_helmet", "helmet"),
+        ("_chestplate", "chestplate"), ("_leggings", "leggings"),
+        ("_boots", "boots"), ("_axe", "axe"),
+        ("_pickaxe", "pickaxe"), ("_shovel", "shovel"),
+        ("_hoe", "hoe"),
+    ) if name.endswith(suffix)), None)
+
+
 def check_durability_rules(docs):
     checked = 0
     enchanted_families = defaultdict(list)
@@ -1818,52 +1874,187 @@ def check_durability_rules(docs):
             ]
             if len(mending) != 1:
                 fail(where + ": durable drop must receive exactly one fixed Mending I modifier")
-            if not key.startswith("offer/"):
-                continue
+            if ENCHANT_MARKER in json.dumps(modifiers, ensure_ascii=False):
+                fail(where + ": durable entry directly references the temporary enchantment marker")
             category = key.rsplit("/", 1)[-1]
             if category not in ("weapon", "weapon_core", "armor", "tool"):
                 continue
             name = item_base_name(entry)
-            if name in RT_ENCHANT_CLASSES:
-                cls = name
-            elif name.endswith("_spear"):
-                cls = "melee_spear"
-            else:
-                cls = next((candidate for suffix, candidate in (
-                    ("_sword", "sword"), ("_helmet", "helmet"),
-                    ("_chestplate", "chestplate"), ("_leggings", "leggings"),
-                    ("_boots", "boots"), ("_axe", "axe"),
-                    ("_pickaxe", "pickaxe"), ("_shovel", "shovel"),
-                    ("_hoe", "hoe"),
-                ) if name.endswith(suffix)), None)
+            cls = locked_enchant_class(name)
             if cls is None:
                 fail(where + ": enchanted weapon/armor/tool has no locked candidate class")
                 continue
-            random_modifiers = [m for m in modifiers if mtype(m) == "enchant_randomly"]
-            count = len(random_modifiers)
-            if not 1 <= count <= 5:
-                fail(where + ": native enchantment count must be between 1 and 5, got " + str(count))
+            if any(mtype(m) == "enchant_randomly" for m in modifiers):
+                fail(where + ": direct enchant_randomly is retired; use the shared sampler modifier")
+            sampler_refs = []
+            for modifier in modifiers:
+                if not isinstance(modifier, dict) or mtype(modifier) != "sequence":
+                    continue
+                functions = modifier.get("functions")
+                if not isinstance(functions, list):
+                    fail(where + ": sequence modifier has no functions list")
+                    continue
+                for function in functions:
+                    if isinstance(function, str) and function.startswith("pubb:enchant/"):
+                        if modifier != {"type": "minecraft:sequence", "functions": [function]}:
+                            fail(where + ": shared enchantment sampler must be the only function in its sequence wrapper")
+                        sampler_refs.append(function)
+                    elif not isinstance(function, dict) and not isinstance(function, str):
+                        fail(where + ": invalid function in sequence modifier")
+            if len(sampler_refs) != 1:
+                fail(where + ": durable entry must reference exactly one shared enchantment sampler, got " + str(len(sampler_refs)))
                 continue
-            options = ["minecraft:" + enchantment for enchantment in RT_ENCHANT_CLASSES[cls]]
-            if any(m.get("options") != options or m.get("only_compatible") is not False
-                   for m in random_modifiers):
-                fail(where + ": native random enchantment options differ from the locked " + cls + " pool")
-            enchanted_families[(key, name)].append((count, Fraction(entry.get("weight", 1))))
+            ref = sampler_refs[0]
+            prefix = "pubb:enchant/" + cls + "/"
+            if not ref.startswith(prefix):
+                fail(where + ": enchantment sampler " + ref + " does not match locked class " + cls)
+                continue
+            tail = ref[len(prefix):]
+            max_effective = min(len(ENCHANT_COUNT_WEIGHTS), len(enchant_slots(cls)))
+            if not tail.isdigit() or not 1 <= int(tail) <= max_effective:
+                fail(where + ": enchantment sampler " + ref + " has an invalid effective count for " + cls)
+                continue
+            enchanted_families[(key, name)].append((Fraction(entry.get("weight", 1)), int(tail)))
     STATS["durable_offer_entries"] = checked
     wanted = {count: Fraction(weight, sum(ENCHANT_COUNT_WEIGHTS))
               for count, weight in enumerate(ENCHANT_COUNT_WEIGHTS, start=1)}
+    tolerance = Fraction(3, WEIGHT_QUANTIZE_TOTAL)
     for (key, name), variants in enchanted_families.items():
-        total = sum((weight for _, weight in variants), Fraction(0))
-        got = defaultdict(Fraction)
-        for count, weight in variants:
-            got[count] += weight / total
-        max_error = max(abs(got[count] - wanted[count]) for count in wanted)
-        # Nested integer-weight pools can compound their bounded rounding.
-        if max_error > Fraction(3, WEIGHT_QUANTIZE_TOTAL):
-            fail(key + ": enchantment-count weights for " + name
-                 + " exceed the quantization tolerance for 5:4:3:2:1: "
-                 + str(max_error))
+        if len(variants) != len(ENCHANT_COUNT_WEIGHTS):
+            fail(key + "/" + name + ": enchantment count variants must cover requested 1..5 exactly")
+            continue
+        total = sum((weight for weight, _ in variants), Fraction(0))
+        if total <= 0:
+            fail(key + "/" + name + ": non-positive enchantment variant weight")
+            continue
+        assigned = defaultdict(list)
+        cls = locked_enchant_class(name)
+        for weight, effective in variants:
+            share = weight / total
+            matches = [count for count in wanted
+                       if abs(share - wanted[count]) <= tolerance]
+            if len(matches) != 1:
+                fail(key + "/" + name + ": enchantment variant weight share "
+                     + str(share) + " does not identify one requested count in 5:4:3:2:1")
+                continue
+            count = matches[0]
+            assigned[count].append(effective)
+            expected_effective = enchant_count(cls, count)
+            if effective != expected_effective:
+                fail(key + "/" + name + ": requested count " + str(count)
+                     + " must use effective sampler " + str(expected_effective)
+                     + ", got " + str(effective))
+        if sorted(assigned) != list(range(1, len(ENCHANT_COUNT_WEIGHTS) + 1)) or any(len(v) != 1 for v in assigned.values()):
+            fail(key + "/" + name + ": enchantment variants do not map one-to-one onto 5:4:3:2:1")
+    STATS["durable_offer_entries"] = checked
     STATS["native_enchanted_item_families"] = len(enchanted_families)
+
+
+def check_enchantment_modifiers():
+    """Independently verify the native reservoir modifiers and their final outcomes."""
+    checked = 0
+    checked_keys = set()
+    slot_counts = {}
+    trident_trio = set(ENCHANT_MUTUALLY_EXCLUSIVE["trident"])
+    for cls in RT_ENCHANT_CLASSES:
+        slots = enchant_slots(cls)
+        slot_counts[cls] = len(slots)
+        options = ["minecraft:" + name for slot in slots for name in slot]
+        if len(options) != len(set(options)):
+            fail("enchantment sampler: duplicate enchantment across slots for " + cls)
+        if any(option in ("minecraft:" + ENCHANT_MARKER, "minecraft:mending") for option in options):
+            fail("enchantment sampler: marker or fixed Mending leaked into candidate slots for " + cls)
+        if cls == "trident" and {name for slot in slots for name in slot if name in trident_trio} != trident_trio:
+            fail("enchantment sampler: trident exclusive trio is not contained in one slot")
+        for requested in range(1, len(ENCHANT_COUNT_WEIGHTS) + 1):
+            k = enchant_count(cls, requested)
+            key = "item_modifier/enchant/" + cls + "/" + str(k)
+            checked_keys.add(key)
+            path = expected_path(key)
+            try:
+                obj = load(path)
+            except Exception as exc:
+                fail(key + ": cannot load generated shared enchantment modifier: " + str(exc))
+                continue
+            if obj != enchant_sampler(cls, k):
+                fail(key + ": shared enchantment modifier differs from the independent reservoir rebuild")
+            functions = obj.get("functions") if isinstance(obj, dict) else None
+            if obj.get("type") != "minecraft:sequence" or not isinstance(functions, list) or len(functions) < 2:
+                fail(key + ": shared enchantment modifier must be a sequence with init/branches/clear")
+                continue
+            if functions[0] != enchant_init_marker():
+                fail(key + ": shared enchantment modifier must initialize the marker to explicit state one")
+            if functions[-1] != enchant_clear_marker():
+                fail(key + ": shared enchantment modifier must clear the temporary marker")
+            n = len(slots)
+            remaining_branches = functions[1:-1]
+            cursor = 0
+            states = {(): Fraction(1)}
+            for index, slot in enumerate(slots):
+                remaining = n - index
+                low = max(0, k - remaining)
+                high = min(k - 1, index)
+                slot_states = states
+                next_states = defaultdict(Fraction)
+                for selected in range(low, high + 1):
+                    if cursor >= len(remaining_branches):
+                        fail(key + ": shared enchantment modifier is missing a reservoir branch")
+                        break
+                    branch = remaining_branches[cursor]
+                    cursor += 1
+                    if branch.get("type") != "minecraft:filtered":
+                        fail(key + ": reservoir branch must be a filtered modifier")
+                        continue
+                    filters = branch.get("item_filter", {}).get("predicates", {}).get("minecraft:enchantments", [])
+                    if (len(filters) != 1
+                            or filters[0].get("enchantments") != ENCHANT_MARKER
+                            or filters[0].get("levels") != {"min": selected + 1, "max": selected + 1}):
+                        fail(key + ": reservoir branch filter does not test marker state " + str(selected + 1))
+                    on_pass = branch.get("on_pass", {})
+                    conditions = on_pass.get("conditions", [])
+                    chance = Fraction(k - selected, remaining)
+                    if (on_pass.get("type") != "minecraft:sequence"
+                            or len(conditions) != 1
+                            or conditions[0].get("condition") != "minecraft:random_chance"
+                            or conditions[0].get("chance") != float(chance)):
+                        fail(key + ": reservoir branch chance must be (k-c)/(n-i) for slot "
+                             + str(index) + " state " + str(selected))
+                    pass_functions = on_pass.get("functions", [])
+                    expected_options = ["minecraft:" + name for name in slot]
+                    if (len(pass_functions) != 2
+                            or pass_functions[0] != {
+                                "type": "minecraft:enchant_randomly",
+                                "options": expected_options,
+                                "only_compatible": False,
+                            }
+                            or pass_functions[1] != {
+                                "type": "minecraft:set_enchantments",
+                                "enchantments": {ENCHANT_MARKER: 1},
+                                "add": True,
+                            }):
+                        fail(key + ": reservoir branch must draw one slot alternative and increment the marker")
+                    for chosen, probability in slot_states.items():
+                        if len(chosen) == selected:
+                            next_states[chosen] += probability * (1 - chance)
+                            next_states[chosen + (index,)] += probability * chance
+                for chosen, probability in slot_states.items():
+                    if not low <= len(chosen) <= high:
+                        next_states[chosen] += probability
+                states = {chosen: probability for chosen, probability in next_states.items() if probability}
+            if cursor != len(remaining_branches):
+                fail(key + ": shared enchantment modifier has unexpected extra branches")
+            if any(len(chosen) != k for chosen in states):
+                fail(key + ": reservoir can finish with a number of enchantments other than " + str(k))
+            import math
+            support = math.comb(n, k)
+            if len(states) != support:
+                fail(key + ": reservoir reaches " + str(len(states)) + " subsets, expected " + str(support))
+            if any(probability != Fraction(1, support) for probability in states.values()):
+                fail(key + ": reservoir does not assign equal probability to every " + str(k) + "-slot subset")
+            checked += 1
+    STATS["enchant_modifier_files"] = len(checked_keys)
+    STATS["enchant_sampler_slots"] = slot_counts
+    STATS["enchant_trident_exclusive_trio"] = True
 
 
 def condition_probs(entries):
@@ -1874,6 +2065,7 @@ def condition_probs(entries):
 def check_integer_uniforms(docs):
     found = []
     native_food_counts = []
+    native_block_counts = []
 
     def visit(node, where):
         if isinstance(node, dict):
@@ -1881,9 +2073,17 @@ def check_integer_uniforms(docs):
                     and isinstance(node.get("min"), int)
                     and isinstance(node.get("max"), int)):
                 normalized_where = where.replace("\\", "/")
-                if (normalized_where.startswith("data/pubb/loot_table/tint/food/")
-                        and ".count" in normalized_where):
+                is_food_count = (normalized_where.startswith("data/pubb/loot_table/tint/food/")
+                                 and ".count" in normalized_where)
+                is_block_count = (
+                    ".count" in normalized_where
+                    and (normalized_where.startswith("data/pubb/loot_table/offer/block/")
+                         or normalized_where.startswith("data/pubb/loot_table/offer/carepackage/bulk/block.json")),
+                )
+                if is_food_count:
                     native_food_counts.append(where)
+                elif is_block_count:
+                    native_block_counts.append(where)
                 else:
                     found.append(where)
             for key, value in node.items():
@@ -1906,6 +2106,7 @@ def check_integer_uniforms(docs):
             fail(str(len(found) - 12) + " additional integer uniform providers remain")
     STATS["integer_uniform_providers"] = len(found)
     STATS["native_food_count_uniforms"] = len(native_food_counts)
+    STATS["native_block_count_uniforms"] = len(native_block_counts)
 
 
 def check_static_integer_pmfs():
@@ -1927,142 +2128,125 @@ def check_static_integer_pmfs():
             fail(str(path.relative_to(ROOT)) + ": tainted stack counts must be equal-weight outcomes 1 through 6")
         checked += 1
 
-    # Ordinary non-metal materials: first choose material and piece count K
-    # uniform 1..kmax, then EACH of the K pieces independently becomes iridescent
-    # with p=1/10, so T ~ Binomial(K, 0.1).  A mixed outcome must deliver BOTH
-    # stacks. Vanilla group/sequence entries pick one child, so a mixed weighted
-    # outcome must reference a helper table with two real pools (one per stack).
-    material_binomial_error = Fraction(0)
-    material_marginal_error = Fraction(0)
+    # Non-metal raw materials: one plain weighted pool per tier.  Each roll is
+    # independent; normal:iridescent is always 9:1 and empty tunes E[pieces].
     material_mean_error = Fraction(0)
-    for tier, kmax in (("rare", 8), ("epic", 12), ("legendary", 16)):
-        for base in MATERIAL_TINT_BASES:
-            table = build_tint_material(tier, base)
-            helpers = build_tint_material_helpers(tier, base)
-            prefix = f"pubb:internal/material/{tier}/{base}/"
-            where = f"{tier}/material/{base}"
-            want_helpers = ({f"internal/material/{tier}/{base}/{kind}_{n}" for kind in ("normal", "tainted") for n in range(1, kmax + 1)}
-                            | {f"internal/material/{tier}/{base}/mixed_{k}_{t}" for k in range(2, kmax + 1) for t in range(1, k)})
-            if set(helpers) != want_helpers:
-                fail(where + ": shared material templates are missing or extra")
-            if len(table.get("pools", [])) != 1:
-                fail(where + ": ordinary material must contain exactly one weighted pool")
+    material_tint_error = Fraction(0)
+    material_ratio_error = Fraction(0)
+    material_rolls = {}
+    material_expected = {}
+    for tier, kmax in (("rare", 4), ("epic", 8), ("legendary", 12)):
+        where = "material/" + tier
+        table = build_material(tier)
+        profile = MATERIAL_POOLS[tier]
+        if len(table.get("pools", [])) != 1:
+            fail(where + ": material must be one plain weighted pool")
+            continue
+        pool = table["pools"][0]
+        entries = pool.get("entries", [])
+        if pool.get("rolls") != kmax or profile["rolls"] != kmax:
+            fail(where + f": material pool must roll exactly {kmax} independent times")
+        if len(entries) != 2 * len(MATERIAL_TINT_BASES) + 1:
+            fail(where + ": expected exactly 16 normal + 16 iridescent + 1 empty entries")
+            continue
+        normal = {}
+        tainted = {}
+        empty_w = []
+        valid = True
+        for e in entries:
+            if e.get("type") == "minecraft:empty":
+                empty_w.append(Fraction(e.get("weight", 0)))
                 continue
-            pool = table["pools"][0]
-            entries = pool.get("entries", [])
-            if pool.get("rolls") != 1:
-                fail(where + ": ordinary material must be exactly one roll")
-            want_pairs = {(k, t) for k in range(1, kmax + 1) for t in range(0, k + 1)}
-            total = sum(Fraction(entry.get("weight", 0)) for entry in entries)
-            if total <= 0 or total > WEIGHT_SUM_LIMIT:
-                fail(where + ": invalid total weight " + str(total))
-                continue
-            def template_stack(ref):
-                key = ref.split(":", 1)[1] if isinstance(ref, str) and ref.startswith(prefix) else None
-                helper = helpers.get(key)
-                if not isinstance(helper, dict) or len(helper.get("pools", [])) != 1:
-                    return None, None
-                hp = helper["pools"][0]
-                he = hp.get("entries", [])
-                if hp.get("rolls") != 1 or len(he) != 1 or he[0].get("type") != "minecraft:item" or he[0].get("name") != "minecraft:" + base:
-                    return None, None
-                item = he[0]
-                counts = [m.get("count") for m in mods(item) if mtype(m) == "set_count"]
-                if len(counts) > 1 or any(type(value) is not int or value < 1 for value in counts):
-                    return None, None
-                count = counts[0] if counts else 1
-                comps = item_components(item)
-                if "custom_data" in comps:
-                    if comps.get("custom_data") != {"rims_tint": base} or key != f"internal/material/{tier}/{base}/tainted_{count}":
-                        return None, None
-                    return 0, count
-                if key != f"internal/material/{tier}/{base}/normal_{count}":
-                    return None, None
-                return count, 0
-            got = {}
-            valid = True
-            if len(entries) != len(want_pairs):
-                fail(where + f": expected {len(want_pairs)} (K,T) outcomes, got {len(entries)}")
+            if e.get("type") != "minecraft:item":
+                fail(where + ": only direct native items and one empty placeholder are allowed, got " + repr(e.get("type")))
                 valid = False
-            for index, entry in enumerate(entries):
-                if entry.get("type") != "minecraft:loot_table" or not str(entry.get("value", "")).startswith(prefix):
-                    fail(where + f": outcome {index} must be one weighted material-table reference")
+                continue
+            base = item_base_name(e)
+            if base not in MATERIAL_TINT_BASES or e.get("name") != "minecraft:" + base:
+                fail(where + ": unexpected material item " + repr(e.get("name")))
+                valid = False
+                continue
+            c = item_components(e)
+            weight = Fraction(e.get("weight", 0))
+            if weight <= 0:
+                fail(where + ": material weight must be positive")
+                valid = False
+            counts = [m for m in mods(e) if mtype(m) == "set_count"]
+            if counts:
+                fail(where + ": each roll produces one count-1 item; set_count is forbidden on material entries")
+                valid = False
+            lore = c.get("lore", [])
+            if "custom_data" in c:
+                if c.get("custom_data") != {"rims_tint": base} or base in tainted:
+                    fail(where + ": invalid or duplicate iridescent entry for " + base)
                     valid = False
                     continue
-                ref = entry["value"]
-                key = ref.split(":", 1)[1]
-                if key.rsplit("/", 1)[-1].startswith("mixed_"):
-                    helper = helpers.get(key, {})
-                    pools = helper.get("pools", [])
-                    if len(pools) != 2:
-                        fail(where + f": mixed outcome {key} must have exactly two real pools")
-                        valid = False
-                        continue
-                    normal = tinted = 0
-                    for p in pools:
-                        pe = p.get("entries", [])
-                        if p.get("rolls") != 1 or len(pe) != 1 or pe[0].get("type") != "minecraft:loot_table":
-                            fail(where + f": mixed outcome {key} pools must each emit one referenced stack")
-                            valid = False
-                            continue
-                        n, t = template_stack(pe[0].get("value"))
-                        if n is None:
-                            fail(where + f": mixed outcome {key} references an invalid stack template")
-                            valid = False
-                            continue
-                        normal += n
-                        tinted += t
-                    k = normal + tinted
-                    if k < 2 or not (normal > 0 and tinted > 0) or key != f"internal/material/{tier}/{base}/mixed_{k}_{tinted}":
-                        fail(where + f": mixed outcome {key} does not encode its own (K,T)")
-                        valid = False
-                        continue
-                else:
-                    normal, tinted = template_stack(ref)
-                    if normal is None:
-                        fail(where + f": outcome {index} references an invalid stack template")
-                        valid = False
-                        continue
-                    k = normal + tinted
-                    if not ((tinted == 0 and key == f"internal/material/{tier}/{base}/normal_{k}") or (normal == 0 and key == f"internal/material/{tier}/{base}/tainted_{tinted}")):
-                        fail(where + f": single-stack outcome {key} has inconsistent kind/count")
-                        valid = False
-                        continue
-                pair = (k, tinted)
-                weight = entry.get("weight")
-                if pair not in want_pairs or pair in got or type(weight) is not int or weight <= 0:
-                    fail(where + f": outcome {index} is not a unique valid (K,T) with integer weight: {pair}")
+                if not lore or lore[-1].get("text") != CAT_LABEL["material"] or lore[-2].get("text") != RARE_LABEL["iridescent"]:
+                    fail(where + ": iridescent material missing IRIDESCENT/material stamps: " + base)
+                    valid = False
+                tainted[base] = weight
+            else:
+                if base in normal:
+                    fail(where + ": duplicate normal entry for " + base)
                     valid = False
                     continue
-                got[pair] = Fraction(weight)
-            if not valid:
-                continue
-            if set(got) != want_pairs:
-                fail(where + ": binomial outcome support does not cover every K and T")
-                continue
-            for (k, t), weight in got.items():
-                designed = Fraction(math.comb(k, t) * 9 ** (k - t), 10 ** k * kmax)
-                error = abs(weight / total - designed)
-                material_binomial_error = max(material_binomial_error, error)
-                if error > Fraction(1, WEIGHT_QUANTIZE_TOTAL):
-                    fail(where + f": (K={k}, T={t}) probability deviates from independent per-piece binomial by {float(error):.3g}")
-            for k in range(1, kmax + 1):
-                k_mass = sum(got[(k, t)] for t in range(0, k + 1)) / total
-                material_marginal_error = max(material_marginal_error, abs(k_mass - Fraction(1, kmax)))
-                if abs(k_mass - Fraction(1, kmax)) > Fraction(2, WEIGHT_QUANTIZE_TOTAL):
-                    fail(where + f": piece count K={k} is not uniform over 1..{kmax}")
-                expected_tinted = k_mass * Fraction(k, 10)
-                expected_normal = k_mass * Fraction(9 * k, 10)
-                got_tinted = sum(t * got[(k, t)] for t in range(0, k + 1)) / total
-                got_normal = sum((k - t) * got[(k, t)] for t in range(0, k + 1)) / total
-                error = max(abs(got_tinted - expected_tinted), abs(got_normal - expected_normal))
-                material_mean_error = max(material_mean_error, error)
-                if error > Fraction(1, 100000):
-                    fail(where + f": E[normal], E[iridescent] for K={k} do not equal 0.9K, 0.1K")
-            material_count_families += 1
-    STATS["material_binomial_max_probability_error"] = float(material_binomial_error)
-    STATS["material_binomial_max_marginal_error"] = float(material_marginal_error)
-    STATS["material_binomial_max_mean_error"] = float(material_mean_error)
+                if not lore or lore[-1].get("text") != CAT_LABEL["material"] or lore[-2].get("text") != RARE_LABEL[tier]:
+                    fail(where + ": normal material missing tier/material stamps: " + base)
+                    valid = False
+                normal[base] = weight
+        if not valid:
+            continue
+        if set(normal) != set(MATERIAL_TINT_BASES) or set(tainted) != set(MATERIAL_TINT_BASES):
+            fail(where + ": material pool must contain all 16 normal and all 16 iridescent bases exactly once")
+            continue
+        if len(empty_w) != 1 or empty_w[0] <= 0:
+            fail(where + ": material pool must contain exactly one positive empty placeholder")
+            continue
+        total = sum(normal.values()) + sum(tainted.values()) + empty_w[0]
+        if total > WEIGHT_SUM_LIMIT:
+            fail(where + ": material pool weight total exceeds safe integer range")
+        for base in MATERIAL_TINT_BASES:
+            if normal[base] * profile["iridescent"] != tainted[base] * profile["normal"]:
+                fail(where + ": normal:iridescent weight is not 9:1 for " + base)
+            err = abs(tainted[base] / (normal[base] + tainted[base]) - Fraction(1, 10))
+            material_ratio_error = max(material_ratio_error, err)
+        if len(set(normal.values())) != 1 or len(set(tainted.values())) != 1:
+            fail(where + ": all 16 bases must share one normal weight and one iridescent weight")
+        if empty_w[0] != profile["empty"] or next(iter(normal.values())) != profile["normal"]:
+            fail(where + ": material pool weights differ from the locked profile")
+        # Exact distribution of one material hit: X ~ Binomial(R, p_item).
+        p_item = Fraction(sum(normal.values()) + sum(tainted.values()), total)
+        p_tint = Fraction(sum(tainted.values()), total)
+        mean = kmax * p_item
+        tint_mean = kmax * p_tint
+        target_mean = Fraction(kmax + 1, 2)
+        material_mean_error = max(material_mean_error, abs(mean - target_mean))
+        material_tint_error = max(material_tint_error, abs(tint_mean - Fraction(target_mean, 10)))
+        if abs(mean - target_mean) > Fraction(1, 100000):
+            fail(where + f": expected pieces per material hit {float(mean):.6f} != {float(target_mean):.1f}")
+        if abs(tint_mean - Fraction(target_mean, 10)) > Fraction(1, 100000):
+            fail(where + f": expected iridescent pieces per hit {float(tint_mean):.6f} != {float(target_mean/10):.3f}")
+        material_rolls[tier] = kmax
+        material_expected[tier] = float(mean)
+        material_count_families += 1
+    care_pool = build_material("legendary", care=True)["pools"][0]
+    legend_pool = build_material("legendary")["pools"][0]
+    if care_pool.get("rolls") != CARE_MATERIAL_ROLLS or CARE_MATERIAL_ROLLS != 8:
+        fail("carepackage material pool must roll exactly 8 times")
+    if care_pool.get("entries") != legend_pool.get("entries"):
+        fail("carepackage material pool must keep the legendary weights/entries")
+    care_total = sum(Fraction(e.get("weight", 0)) for e in care_pool.get("entries", []))
+    care_items = sum(Fraction(e.get("weight", 0)) for e in care_pool.get("entries", []) if e.get("type") == "minecraft:item")
+    care_mean = Fraction(CARE_MATERIAL_ROLLS * care_items, care_total)
+    if abs(care_mean - Fraction(13, 3)) > Fraction(1, 100000):
+        fail("carepackage material expected pieces must equal 8*13/24 = 13/3")
+    material_rolls["carepackage"] = CARE_MATERIAL_ROLLS
+    material_expected["carepackage"] = float(care_mean)
+    STATS["material_pool_rolls"] = material_rolls
+    STATS["material_pool_expected_pieces"] = material_expected
+    STATS["material_pool_max_mean_error"] = float(material_mean_error)
+    STATS["material_pool_max_tint_mean_error"] = float(material_tint_error)
+    STATS["material_pool_max_ratio_error"] = float(material_ratio_error)
 
     c4_path = LT / "artifact" / "c4.json"
     try:
@@ -2241,7 +2425,11 @@ def check_integer_uniform_pmfs(design_docs, actual_docs):
                                 fail(key + ": roll helper must make exactly one original pool draw")
                             else:
                                 target_entries = helper_obj["pools"][0].get("entries", [])
-            if not data_rel.startswith("pubb/loot_table/tint/food/"):
+            is_native_block_count = (
+                data_rel.startswith("pubb/loot_table/offer/block/")
+                or data_rel == "pubb/loot_table/offer/carepackage/bulk/block.json"
+            )
+            if not data_rel.startswith("pubb/loot_table/tint/food/") and not is_native_block_count:
                 verify_count_families(source_pool.get("entries", []), target_entries,
                                       key + ".pools[" + str(pool_index) + "]")
             for entry_index, source_entry in enumerate(source_pool.get("entries", [])):
@@ -2323,9 +2511,151 @@ def check_weight_audits():
     STATS["max_weight_quantization_error"] = float(worst_error)
 
 
+def check_blocks(docs):
+    """Verify shared tool-class groups, complete 27 infinite blocks and 1..32 stacks."""
+    wanted_count = {"type": "minecraft:uniform", "min": 1, "max": 32}
+    for group in BLOCK_GROUP_ORDER:
+        key = "offer/block/" + group
+        obj = docs.get(key)
+        if not isinstance(obj, dict):
+            fail(key + ": missing shared block-group table")
+            continue
+        pools = obj.get("pools", [])
+        if len(pools) != 1 or pools[0].get("rolls") != 1:
+            fail(key + ": shared block group must be one rolls-1 pool")
+            continue
+        entries = pools[0].get("entries", [])
+        if any(e.get("type") != "minecraft:item" for e in entries):
+            fail(key + ": shared block group must contain only direct items")
+            continue
+        normal = {}
+        infinite = {}
+        for entry in entries:
+            base = item_base_name(entry)
+            custom_data = comps_of(entry).get("minecraft:custom_data", {})
+            is_infinite = (isinstance(custom_data, dict)
+                           and custom_data.get("rims_infinite") == "block")
+            if is_infinite:
+                if base in infinite:
+                    fail(key + ": duplicate infinite block candidate " + base)
+                    continue
+                infinite[base] = entry
+            else:
+                if base in normal:
+                    fail(key + ": duplicate ordinary block candidate " + base)
+                    continue
+                normal[base] = entry
+        wanted_normal = BLOCK_GROUPS[group]["normal"]
+        wanted_infinite = BLOCK_GROUPS[group]["infinite"]
+        if set(normal) != set(wanted_normal):
+            fail(key + ": ordinary candidates differ from locked " + group + " group")
+        if set(infinite) != set(wanted_infinite):
+            fail(key + ": infinite candidates differ from explicit " + group + " mapping; missing "
+                 + repr(sorted(set(wanted_infinite) - set(infinite))))
+        for base, entry in normal.items():
+            if count_of(entry) != wanted_count:
+                fail(key + ": " + base + " stack count must be native uniform 1..32, got " + repr(count_of(entry)))
+            lore = lore_of(entry)
+            if not lore or lore[-1].get("text") != CAT_LABEL["block"]:
+                fail(key + ": " + base + " is missing its Block category stamp")
+            if any(isinstance(line, dict) and line.get("text") in RARE_LABEL.values() for line in lore):
+                fail(key + ": ordinary block " + base + " must not carry a tier rarity stamp")
+        for base, entry in infinite.items():
+            stem = wanted_infinite.get(base)
+            if stem is None:
+                continue
+            source = read_stock("pubb:artifact/infinite/" + stem)
+            actual = copy.deepcopy(entry)
+            actual.pop("weight", None)
+            actual.pop("quality", None)
+            if actual != source:
+                fail(key + ": infinite block " + base + " lost its source components/identity")
+            if count_of(entry) != 1:
+                fail(key + ": infinite block " + base + " must remain a single item")
+        if normal and infinite:
+            nw = {Fraction(e.get("weight", 1)) for e in normal.values()}
+            iw = {Fraction(e.get("weight", 1)) for e in infinite.values()}
+            if len(nw) != 1 or len(iw) != 1:
+                fail(key + ": ordinary/infinite weights must each be uniform inside the group")
+            elif next(iter(nw)) != next(iter(iw)) * 10:
+                fail(key + ": infinite weight must stay exactly one tenth of an ordinary block")
+    for tier in TIERS:
+        key = "offer/" + tier + "/block"
+        obj = docs.get(key)
+        if not isinstance(obj, dict):
+            fail(key + ": missing tier block offer")
+            continue
+        pools = obj.get("pools", [])
+        if len(pools) != 1 or pools[0].get("rolls") != 1:
+            fail(key + ": tier block offer must be one rolls-1 pool")
+            continue
+        entries = pools[0].get("entries", [])
+        refs = [e for e in entries if e.get("type") == "minecraft:loot_table"]
+        empties = [e for e in entries if e.get("type") == "minecraft:empty"]
+        if len(refs) != len(BLOCK_GROUP_ORDER) or len(empties) != 1 or len(entries) != len(refs) + 1:
+            fail(key + ": must contain four shared group references plus one empty")
+            continue
+        if {e.get("value") for e in refs} != {"pubb:offer/block/" + g for g in BLOCK_GROUP_ORDER}:
+            fail(key + ": must reference exactly the four shared block groups")
+        total = sum(Fraction(e.get("weight", 1)) for e in entries)
+        if abs(Fraction(empties[0].get("weight", 1), total) - Fraction(15, 100)) > Fraction(1, WEIGHT_QUANTIZE_TOTAL):
+            fail(key + ": empty outcome must be 15% within weight-quantization tolerance")
+        nonempty = sum(Fraction(e.get("weight", 1)) for e in refs)
+        share_total = sum(BLOCK_SHARES[tier].values())
+        for ref in refs:
+            group = ref.get("value", "").rsplit("/", 1)[-1]
+            if abs(Fraction(ref.get("weight", 1), nonempty) - Fraction(BLOCK_SHARES[tier][group], share_total)) > Fraction(1, WEIGHT_QUANTIZE_TOTAL):
+                fail(key + ": group share changed for " + group)
+    care_key = "offer/carepackage/bulk/block"
+    care = docs.get(care_key)
+    if not isinstance(care, dict):
+        fail(care_key + ": missing airdrop ordinary block table")
+    else:
+        cpools = care.get("pools", [])
+        if len(cpools) != 1 or cpools[0].get("rolls") != CARE_BULK_ROLLS[0]:
+            fail(care_key + ": airdrop block must keep its two-roll single-stack pool")
+        else:
+            entries = cpools[0].get("entries", [])
+            if len(entries) != len(BLOCK_NAMES) or any(e.get("type") != "minecraft:item" for e in entries):
+                fail(care_key + ": airdrop block must contain exactly the 160 ordinary blocks once")
+            else:
+                probs = condition_probs(entries)
+                by_base = {}
+                for entry, prob in zip(entries, probs):
+                    base = item_base_name(entry)
+                    if base in by_base or base not in BLOCK_NAMES:
+                        fail(care_key + ": invalid or duplicate ordinary block " + base)
+                        continue
+                    by_base[base] = prob
+                    if comps_of(entry).get("minecraft:custom_data", {}).get("rims_infinite") == "block":
+                        fail(care_key + ": infinite block leaked into airdrop ordinary block pool: " + base)
+                    if count_of(entry) != wanted_count:
+                        fail(care_key + ": " + base + " stack count must be native uniform 1..32")
+                    lore = lore_of(entry)
+                    if not lore or lore[-1].get("text") != CAT_LABEL["block"]:
+                        fail(care_key + ": " + base + " is missing its Block category stamp")
+                    if len(lore) < 2 or lore[-2].get("text") != RARE_LABEL["legendary"]:
+                        fail(care_key + ": ordinary airdrop block must carry the legendary stamp")
+                if set(by_base) != BLOCK_NAMES:
+                    fail(care_key + ": ordinary block coverage differs from the 160-block set")
+                share_total = sum(BLOCK_SHARES["legendary"].values())
+                for group in BLOCK_GROUP_ORDER:
+                    names = BLOCK_GROUPS[group]["normal"]
+                    for base in names:
+                        if base in by_base and abs(by_base[base] - Fraction(BLOCK_SHARES["legendary"][group], share_total * len(names))) > Fraction(1, WEIGHT_QUANTIZE_TOTAL):
+                            fail(care_key + ": ordinary airdrop group/branch probability changed for " + base)
+    STATS["block_groups"] = {g: {"normal": len(BLOCK_GROUPS[g]["normal"]), "infinite": len(BLOCK_GROUPS[g]["infinite"])} for g in BLOCK_GROUP_ORDER}
+    STATS["block_ordinary_candidates"] = len(BLOCK_NAMES)
+    STATS["block_infinite_candidates"] = sum(len(BLOCK_GROUPS[g]["infinite"]) for g in BLOCK_GROUP_ORDER)
+
+
 def check_high_level_tables(docs):
     for tier in TIERS:
         for category in ALL_CATEGORIES:
+            if category == "material":
+                # Material is a self-contained repeated-roll pool whose empty
+                # weight is part of the distribution, not a separate 15% wrapper.
+                continue
             key = "offer/" + tier + "/" + category
             obj = docs.get(key)
             if not obj:
@@ -2364,28 +2694,8 @@ def check_high_level_tables(docs):
             if count_of(e) != {"type": "minecraft:uniform", "min": 1, "max": max_count}:
                 fail(key + ": " + name + " stack count must be uniform 1.." + str(max_count))
 
-    for tier in TIERS:
-        key = "offer/" + tier + "/block"
-        obj = docs.get(key)
-        if not obj:
-            continue
-        entries = obj.get("pools", [{}])[0].get("entries", [])
-        found = {}
-        for entry in entries:
-            if entry.get("type") != "minecraft:item":
-                continue
-            custom_data = comps_of(entry).get("minecraft:custom_data", {})
-            if isinstance(custom_data, dict) and custom_data.get("rims_infinite") == "block":
-                continue
-            base = item_base_name(entry)
-            if base not in BLOCK_COUNT_RANGES:
-                continue
-            found[base] = entry
-            want = {"type": "minecraft:uniform", "min": 1, "max": BLOCK_COUNT_RANGES[base][1]}
-            if count_of(entry) != want:
-                fail(key + ": " + base + " count does not match hardness range " + repr(want))
-        if set(found) != BLOCK_NAMES:
-            fail(key + ": ordinary block candidates differ from the hardness-count map")
+    # The shared ordinary/infinite block groups and tier references are
+    # checked by check_blocks() against the actual generated tables.
 
     # One guaranteed metal draw is followed by a weighted, capped category-count pattern.
     for tier in TIERS:
@@ -2797,28 +3107,68 @@ def check_artifacts_rockets(docs):
                         fail("offer/carepackage/supplies: every category must appear in 70/126 sets; got " + repr(dict(inclusion)))
                     STATS["care_supply_category_set_tables"] = len(es)
                     STATS["care_supply_category_inclusion_percent"] = {c: round(100.0 * inclusion[c] / 126.0, 6) for c in ALL_CATEGORIES}
-                    # Every bulk table must be a single rolls-uniform(3..4) pool.
-                    # One roll picks one entry.  Every permitted entry must occupy
-                    # exactly one output stack (not merely one item type/entry).
+                    # Every non-material bulk table emits two one-stack slots.
+                    # Weapon has one rocket-capable 3:2 slot and one core-only
+                    # slot, so a real airdrop can contain at most one rocket
+                    # launcher.  Material uses its separate 8-roll pool.
                     bulk_valid = 0
                     wb_want = [
                         {"type": "minecraft:loot_table", "value": "pubb:offer/carepackage/rockets", "weight": 3},
                         {"type": "minecraft:loot_table", "value": "pubb:offer/carepackage/weapon_core", "weight": 2},
                     ]
+                    wb_want_pools = [
+                        {"rolls": 1, "entries": wb_want},
+                        {"rolls": 1, "entries": [
+                            {"type": "minecraft:loot_table", "value": "pubb:offer/carepackage/weapon_core", "weight": 1},
+                        ]},
+                    ]
                     for cat in ALL_CATEGORIES:
                         bkey = "offer/carepackage/bulk/" + cat
                         bd = docs.get(bkey)
                         bp = bd.get("pools", []) if isinstance(bd, dict) else []
+                        if cat == "weapon":
+                            ok = isinstance(bd, dict) and bp == wb_want_pools
+                            if not ok:
+                                fail(bkey + ": must be two rolls-1 pools (rockets:core 3:2, then core-only); got " + repr(bp))
+                            else:
+                                for pool in bp:
+                                    for e in pool.get("entries", []):
+                                        if Fraction(e.get("weight", 1)) <= 0:
+                                            fail(bkey + ": weapon bulk entry has non-positive weight")
+                                            ok = False
+                                        if _entry_worst_slots(e, docs, {}, frozenset()) != 1:
+                                            fail(bkey + ": each weapon bulk slot must occupy exactly one stack; offender " + repr(item_base_name(e)))
+                                            ok = False
+                                if ok:
+                                    bulk_valid += 1
+                            continue
                         ok = isinstance(bd, dict) and len(bp) == 1
                         if not ok:
                             fail(bkey + ": must be a real table with one pool")
                             continue
-                        if bp[0].get("rolls") != {"type": "minecraft:uniform", "min": 3, "max": 4}:
-                            fail(bkey + ": bulk rolls must be uniform 3..4; got " + repr(bp[0].get("rolls")))
-                            ok = False
                         bes = bp[0].get("entries", [])
                         if not bes:
                             fail(bkey + ": bulk entries must be nonempty")
+                            ok = False
+                        if cat == "material":
+                            if bp[0].get("rolls") != CARE_MATERIAL_ROLLS:
+                                fail(bkey + ": material bulk must use 8 rolls (legendary weights, airdrop roll cap)")
+                                ok = False
+                            if len(bes) != 33 or sum(1 for e in bes if e.get("type") == "minecraft:empty") != 1:
+                                fail(bkey + ": material bulk must be 16 normal + 16 iridescent direct items + one empty")
+                                ok = False
+                            if any(e.get("type") not in ("minecraft:item", "minecraft:empty") for e in bes):
+                                fail(bkey + ": material bulk must not use nested references or groups")
+                                ok = False
+                            for e in bes:
+                                if Fraction(e.get("weight", 1)) <= 0:
+                                    fail(bkey + ": material bulk entry has non-positive weight")
+                                    ok = False
+                            if ok:
+                                bulk_valid += 1
+                            continue
+                        if bp[0].get("rolls") != {"type": "minecraft:uniform", "min": 2, "max": 2}:
+                            fail(bkey + ": bulk rolls must be uniform 2..2; got " + repr(bp[0].get("rolls")))
                             ok = False
                         for e in bes:
                             if Fraction(e.get("weight", 1)) <= 0:
@@ -2827,55 +3177,64 @@ def check_artifacts_rockets(docs):
                             if _entry_worst_slots(e, docs, {}, frozenset()) != 1:
                                 fail(bkey + ": every bulk roll must occupy exactly one stack; offender " + repr(item_base_name(e)))
                                 ok = False
-                        if cat == "weapon":
-                            if bes != wb_want:
-                                fail(bkey + ": must choose rockets:core at exactly 3:2, got " + repr(bes))
-                                ok = False
-                        elif any(e.get("type") != "minecraft:item" for e in bes):
-                            fail(bkey + ": every non-weapon bulk entry must be a direct stack-producing item")
+                        if any(e.get("type") != "minecraft:item" for e in bes):
+                            fail(bkey + ": every non-weapon, non-material bulk entry must be a direct stack-producing item")
                             ok = False
                         if ok:
                             bulk_valid += 1
                     STATS["care_bulk_tables"] = bulk_valid
                     if bulk_valid == len(ALL_CATEGORIES):
-                        STATS["care_supply_min_stacks"] = 5 * CARE_BULK_ROLLS[0]
-                        STATS["care_supply_max_stacks"] = 5 * CARE_BULK_ROLLS[1]
+                        # Supplies pick five distinct categories. Material emits
+                        # up to 8 stacks; every other category emits 2 stacks.
+                        # Take the max/min over all real five-category sets.
+                        cat_max = {c: CARE_BULK_ROLLS[1] for c in ALL_CATEGORIES}
+                        cat_max["material"] = CARE_MATERIAL_ROLLS
+                        cat_min = {c: CARE_BULK_ROLLS[0] for c in ALL_CATEGORIES}
+                        cat_min["material"] = 0
+                        STATS["care_supply_min_stacks"] = min(sum(cat_min[c] for c in cs) for cs in CARE_CATEGORY_SETS)
+                        STATS["care_supply_max_stacks"] = max(sum(cat_max[c] for c in cs) for cs in CARE_CATEGORY_SETS)
                         STATS["care_artifact_max_stacks"] = _file_worst_slots("offer/carepackage/artifact", docs, {})
-                        STATS["care_total_min_stacks"] = 1 + 1 + 5 * CARE_BULK_ROLLS[0]
-                        STATS["care_total_max_stacks"] = STATS["care_artifact_max_stacks"] + 1 + 5 * CARE_BULK_ROLLS[1]
+                        STATS["care_total_min_stacks"] = 1 + 1 + STATS["care_supply_min_stacks"]
+                        STATS["care_total_max_stacks"] = STATS["care_artifact_max_stacks"] + 1 + STATS["care_supply_max_stacks"]
                         if STATS["care_artifact_max_stacks"] != 2:
                             fail("carepackage: single artifact roll must physically occupy at most two stacks, got " + str(STATS["care_artifact_max_stacks"]))
-    # Rocket launchers are a 3:2 branch (60%) of each WEAPON bulk roll.
-    # Weapon appears in 5/9 of selected category sets, so each eligible supply
-    # roll yields a launcher with probability 1/3; each rocket is 1/24.
+    # Weapon has two rolls-1 slots: only the first can draw the rocket family
+    # at 3:2, and the second is core-only.  Weapon appears in 5/9 of selected
+    # category sets, so each airdrop has P=1/3 of one rocket, each rocket has
+    # P=1/24, and no airdrop can contain two rocket-family stacks.
     if "offer/carepackage/weapon" in docs:
         fail("offer/carepackage/weapon: retired single-child wrapper must not exist; use bulk/weapon")
     weapon_bulk = docs.get("offer/carepackage/bulk/weapon")
     weapon_bulk_probs = None
     if weapon_bulk:
         wbpools = weapon_bulk.get("pools", [])
-        if (len(wbpools) != 1 or
-                wbpools[0].get("rolls") != {"type": "minecraft:uniform", "min": 3, "max": 4}):
-            fail("offer/carepackage/bulk/weapon: must be one uniform 3..4 bulk pool")
+        want_w = [
+            {"type": "minecraft:loot_table", "value": "pubb:offer/carepackage/rockets", "weight": 3},
+            {"type": "minecraft:loot_table", "value": "pubb:offer/carepackage/weapon_core", "weight": 2},
+        ]
+        want_core = [
+            {"type": "minecraft:loot_table", "value": "pubb:offer/carepackage/weapon_core", "weight": 1},
+        ]
+        if (len(wbpools) != 2 or
+                wbpools[0].get("rolls") != 1 or
+                wbpools[1].get("rolls") != 1 or
+                wbpools[0].get("entries", []) != want_w or
+                wbpools[1].get("entries", []) != want_core):
+            fail("offer/carepackage/bulk/weapon: must be two rolls-1 pools (rockets:core 3:2, then core-only); got " + repr(wbpools))
         else:
-            wes = wbpools[0].get("entries", [])
-            want_w = [
-                {"type": "minecraft:loot_table", "value": "pubb:offer/carepackage/rockets", "weight": 3},
-                {"type": "minecraft:loot_table", "value": "pubb:offer/carepackage/weapon_core", "weight": 2},
-            ]
-            if wes != want_w:
-                fail("offer/carepackage/bulk/weapon: must choose rockets:core at exactly 3:2; got " + repr(wes))
-            else:
-                weapon_bulk_probs = condition_probs(wes)
-                if weapon_bulk_probs != [Fraction(3, 5), Fraction(2, 5)]:
-                    fail("offer/carepackage/bulk/weapon: conditional probabilities must be 60% rockets / 40% core")
+            weapon_bulk_probs = condition_probs(want_w)
+            if weapon_bulk_probs != [Fraction(3, 5), Fraction(2, 5)]:
+                fail("offer/carepackage/bulk/weapon: conditional probabilities must be 60% rockets / 40% core")
+            if _file_worst_slots("offer/carepackage/bulk/weapon", docs, {}) != 2:
+                fail("offer/carepackage/bulk/weapon: two rolls-1 slots must yield exactly two weapon stacks")
+            STATS["rocket_max_per_box"] = 1
     if weapon_bulk_probs is not None and supply_count == 126:
         weapon_p = Fraction(inclusion["weapon"], supply_count)
         if weapon_p != Fraction(5, 9):
             fail("carepackage: weapon category inclusion must be exactly 5/9")
         rocket_total_p = weapon_bulk_probs[0] * weapon_p
         if rocket_total_p != Fraction(1, 3):
-            fail("carepackage: per eligible supply-roll rocket probability must be exactly 1/3; got " + str(rocket_total_p))
+            fail("carepackage: per-box rocket probability must be exactly 1/3; got " + str(rocket_total_p))
     if rockets_doc:
         rpools = rockets_doc.get("pools", [])
         if len(rpools) != 1 or rpools[0].get("rolls") != 1:
@@ -2906,11 +3265,11 @@ def check_artifacts_rockets(docs):
     if rocket_total_p is not None and rocket_table_probs is not None:
         rocket_each_p = rocket_total_p * rocket_table_probs[0]
         if rocket_each_p != Fraction(1, 24):
-            fail("carepackage: each rocket must be 1/24 per eligible supply roll; got " + str(rocket_each_p))
-        STATS["rocket_per_supply_roll_percent"] = float(rocket_total_p * 100)
-        STATS["rocket_each_per_supply_roll_percent"] = float(rocket_each_p * 100)
+            fail("carepackage: each rocket must be 1/24 per box; got " + str(rocket_each_p))
+        STATS["rocket_per_box_percent"] = float(rocket_total_p * 100)
+        STATS["rocket_each_per_box_percent"] = float(rocket_each_p * 100)
         STATS["rocket_conditional_on_weapon_percent"] = 60.0
-        STATS["rocket_box_event_count_formula"] = "weapon selected with p=5/9; K in {3,4}; X|K~Binomial(K,3/5)"
+        STATS["rocket_box_event_count_formula"] = "weapon selected with p=5/9; one rocket-capable rolls-1 slot at 3/5; X in {0,1}; P(X=1)=E[X]=1/3"
 
 def check_food(docs):
     for tkey in GENERATED_TIERS:
@@ -3025,6 +3384,10 @@ def check_food(docs):
                     if (e.get("weight") == 1 and not flame_kelp
                             and (len(lore) < 2 or lore[-2].get("text") != RARE_LABEL["iridescent"])):
                         fail(key + ": weight-1 tint entry is not iridescent-stamped")
+                    if e.get("weight") == 1 and not flame_kelp and components.get("minecraft:enchantment_glint_override") is not True:
+                        fail(key + ": iridescent food is missing enchantment_glint_override=true")
+                    if e.get("weight") != 1 and components.get("minecraft:enchantment_glint_override") is True:
+                        fail(key + ": ordinary food must stay visually plain (unexpected glint override)")
                     if e.get("weight") != 1:
                         if care:
                             if len(lore) < 2 or lore[-2].get("text") != RARE_LABEL["legendary"]:
@@ -3146,17 +3509,16 @@ def check_potions(docs):
         if p1.get("rolls") != 1 or p2.get("rolls") != 1:
             fail(key + ": both potion pools must roll exactly once")
         es = p1.get("entries", [])
-        if len(es) != 43:
-            fail(key + ": first potion pool must have 42 potion entries plus one empty, got " + str(len(es)))
+        if len(es) != 42:
+            fail(key + ": first potion pool must have 41 potion entries plus one empty, got " + str(len(es)))
         probs = condition_probs(es) if es else []
         if (sum(p for e, p in zip(es, probs) if e.get("type") == "minecraft:empty") != Fraction(15, 100)
-                or any(p != Fraction(85, 100) / 42 for e, p in zip(es, probs)
+                or any(p != Fraction(85, 100) / 41 for e, p in zip(es, probs)
                        if e.get("type") != "minecraft:empty")
                 or sum(probs) != 1):
-            fail(key + ": first potion pool must allocate 15% to empty and 85% evenly across 42 potions")
+            fail(key + ": first potion pool must allocate 15% to empty and 85% evenly across 41 potions")
         splash_seen = []
         lingering_seen = []
-        mixed_count = 0
         for e in es:
             if e.get("type") == "minecraft:empty":
                 continue
@@ -3172,29 +3534,16 @@ def check_potions(docs):
                     continue
                 lingering_seen.append(short(pc["potion"]))
             elif name == "splash_potion":
-                if isinstance(pc, dict) and "custom_effects" in pc and pc["custom_effects"] == []:
-                    mixed_count += 1
-                    mixed = {
-                        "minecraft:item_name": {"text": "混合药水 | Mixed Potion", "italic": False},
-                        "minecraft:tooltip_display": {"hidden_components": ["minecraft:potion_contents"]},
-                        "minecraft:custom_data": {"rims_mix": 1},
-                        "minecraft:potion_contents": {"custom_effects": []},
-                    }
-                    for k, v in mixed.items():
-                        if c.get(k) != v:
-                            fail(key + ": mixed potion component " + k + " differs: " + repr(c.get(k)))
-                elif isinstance(pc, dict) and pc.get("potion", "").startswith("minecraft:"):
+                if isinstance(pc, dict) and pc.get("potion", "").startswith("minecraft:") and set(pc) == {"potion"}:
                     splash_seen.append(short(pc["potion"]))
                 else:
-                    fail(key + ": splash potion lacks expected potion_contents")
+                    fail(key + ": splash potion must be a plain vanilla potion without custom effects")
             else:
                 fail(key + ": unexpected potion item " + repr(name))
         if sorted(splash_seen) != sorted(SPLASH_POTIONS):
             fail(key + ": splash potion effect list differs from locked 34")
         if sorted(lingering_seen) != sorted(LINGERING_POTIONS):
             fail(key + ": lingering potion effect list differs from locked 7")
-        if mixed_count != 1:
-            fail(key + ": expected exactly one mixed potion, got " + str(mixed_count))
         # Second pool: 20% empty / 80% experience bottle, XP count scales by rarity.
         es2 = p2.get("entries", [])
         if len(es2) != 3:
@@ -3564,7 +3913,6 @@ RT_ENCHANT_CLASSES = {
     "hoe": "efficiency fortune silk_touch unbreaking vanishing_curse sharpness knockback fire_aspect".split(),
     "shears": "efficiency unbreaking vanishing_curse sharpness knockback fire_aspect".split(),
 }
-RT_MIX_EFFECTS = "speed slowness haste mining_fatigue strength instant_health instant_damage jump_boost nausea regeneration resistance fire_resistance water_breathing invisibility blindness night_vision hunger weakness poison wither health_boost absorption saturation glowing levitation luck unluck slow_falling conduit_power dolphins_grace darkness trial_omen weaving breath_of_the_nautilus".split()
 RT_LAMP_GRANTS = [
     ("helmet", "iron_helmet", "#minecraft:head_armor", "helmet"),
     ("chestplate", "iron_chestplate", "#minecraft:chest_armor", "chestplate"),
@@ -3582,63 +3930,14 @@ RT_NON_TACTIC_BASES = ("minecraft:shears", "minecraft:apple", "minecraft:cobbles
 def rt_expected_files(docs):
     """Rebuild the deterministic runtime as {repo data-relative path: str or JSON obj}."""
     out = {}
-    assert len(RT_MIX_EFFECTS) == 34
 
     def put_fn(rel, text):
         out["pubb/function/loot/runtime/" + rel] = text if text.endswith("\n") else text + "\n"
 
     entity_target = 'data modify storage pubb:loot_rt item_target set value "entity @s"'
 
-    # --- load/tick entry points, including the direct-slot coverage predicate ---
+    # --- load entry point; no per-tick runtime exists ---
     put_fn("load.mcfunction", "scoreboard objectives add rims_loot_rt dummy")
-    tick = []
-    pattern = "*[minecraft:custom_data~{rims_mix:1}]"
-    for src in ("container.*", "armor.*", "weapon.offhand"):
-        tick.append("execute as @a if items entity @s " + src + " " + pattern
-                    + " run function " + RT_FN + "/mix/scan")
-    put_fn("tick.mcfunction", "\n".join(tick))
-
-    # --- random mixed potions ---
-    scan = [entity_target]
-    for slot in RT_DIRECT_SLOTS:
-        scan.append('data modify storage pubb:loot_rt slot set value "' + slot + '"')
-        scan.append("function " + RT_FN + "/mix/slot with storage pubb:loot_rt")
-    put_fn("mix/scan.mcfunction", "\n".join(scan))
-    put_fn("mix/slot.mcfunction", "\n".join([
-        '$execute if items $(item_target) $(slot) *[minecraft:custom_data~{rims_mix:1}] run function ' + RT_FN + '/mix/begin',
-        '$execute if items $(item_target) $(slot) *[minecraft:custom_data~{rims_mix:1}] run item modify $(item_target) $(slot) {"type":"minecraft:set_components","components":{"minecraft:custom_data":{}}}',
-    ]))
-
-    begin = ["data modify storage pubb:loot_rt effects set value []",
-             "execute store result score #mix_k rims_loot_rt run random value 1..4",
-             "scoreboard players set #mix_done rims_loot_rt 0",
-             "scoreboard players set #mix_avail rims_loot_rt 34"]
-    begin += [f"scoreboard players set #mix_c{i} rims_loot_rt 0" for i in range(34)]
-    begin += ["function " + RT_FN + "/mix/pick",
-              'data modify storage pubb:loot_rt modifier set value {"type":"minecraft:set_components","components":{"minecraft:potion_contents":{"custom_effects":[]}}}',
-              'data modify storage pubb:loot_rt modifier.components."minecraft:potion_contents".custom_effects set from storage pubb:loot_rt effects',
-              "function " + RT_FN + "/mix/apply with storage pubb:loot_rt"]
-    put_fn("mix/begin.mcfunction", "\n".join(begin))
-
-    mp = ["execute if score #mix_done rims_loot_rt >= #mix_k rims_loot_rt run return 0",
-          "execute if score #mix_avail rims_loot_rt matches ..0 run return 0",
-          "execute store result score #mix_r rims_loot_rt run random value 0..33"]
-    mp += [f"execute if score #mix_r rims_loot_rt matches {i} run scoreboard players operation #mix_chosen rims_loot_rt = #mix_c{i} rims_loot_rt" for i in range(34)]
-    mp += ["execute if score #mix_chosen rims_loot_rt matches 1 run return run function " + RT_FN + "/mix/pick",
-           "function " + RT_FN + "/mix/select"]
-    put_fn("mix/pick.mcfunction", "\n".join(mp))
-
-    ms = [f"execute if score #mix_r rims_loot_rt matches {i} run scoreboard players set #mix_c{i} rims_loot_rt 1" for i in range(34)]
-    ms += ["scoreboard players add #mix_done rims_loot_rt 1",
-           "scoreboard players remove #mix_avail rims_loot_rt 1"]
-    ms += [f'execute if score #mix_r rims_loot_rt matches {i} run data modify storage pubb:loot_rt effect set value "{effect}"' for i, effect in enumerate(RT_MIX_EFFECTS)]
-    ms += ["execute store result storage pubb:loot_rt amp int 1 run random value 0..4",
-           "execute store result storage pubb:loot_rt dur int 1 run random value 600..3600",
-           "function " + RT_FN + "/mix/append with storage pubb:loot_rt",
-           "return run function " + RT_FN + "/mix/pick"]
-    put_fn("mix/select.mcfunction", "\n".join(ms))
-    put_fn("mix/append.mcfunction", '$data modify storage pubb:loot_rt effects append value {id:"minecraft:$(effect)",amplifier:$(amp),duration:$(dur)}')
-    put_fn("mix/apply.mcfunction", "$item modify $(item_target) $(slot) $(modifier)")
 
     # --- the lamp: an event-driven advancement + positive held-item tests ---
     out["pubb/advancement/loot_runtime/consumed_lamp.json"] = {
@@ -3812,7 +4111,6 @@ def check_runtime(docs):
         "advancements": sum(1 for r in actual if "/advancement/loot_runtime/" in r),
     }
     STATS["runtime_files"] = counts
-    STATS["runtime_mix_effects"] = len(RT_MIX_EFFECTS)
     expected_function_count = sum(1 for rel in expected if rel.endswith(".mcfunction"))
     for key, want_n in (("functions", expected_function_count), ("lamp_tables", 8),
                         ("item_tags", 1), ("block_tags", 0), ("advancements", 1)):
@@ -3843,10 +4141,9 @@ def check_runtime(docs):
                              + key + ".mcfunction:" + str(n) + " (tail: " + repr(rest) + ")")
     STATS["runtime_macro_functions"] = len(macro_ids)
     STATS["runtime_macro_call_sites"] = macro_call_sites
-    # 3 mix macro functions are invoked by 41 carried slots and the
-    # begin/apply applicators; opened-container block scans are retired.
-    if macro_call_sites != 43:
-        fail("expected 43 mixed-potion macro call sites (41 carried slots and 2 applicators); got " + str(macro_call_sites))
+    # Only the lamp runtime remains and it uses no macro functions.
+    if macro_ids or macro_call_sites:
+        fail("unexpected runtime macro functions after mixed-potion removal: " + repr(sorted(macro_ids)))
     retired_files = {
         "pubb/advancement/loot_runtime/container_open.json",
         "pubb/function/loot/runtime/container/open.mcfunction",
@@ -3858,24 +4155,11 @@ def check_runtime(docs):
         fail("opened-container scanning files must be removed: " + repr(sorted(retired_files & actual)))
     if any("rims_loot_open_scan" in text for text in fn_texts.values()):
         fail("runtime functions must not tag players for nearby loot-container scans")
-    tick_text = fn_texts.get("loot/runtime/tick", "").splitlines()
-    if len(tick_text) != 3 or any("/container/" in line for line in tick_text):
-        fail("runtime/tick must only scan carried-item slots and must not invoke opened-container scans")
-    entity_target = 'data modify storage pubb:loot_rt item_target set value "entity @s"'
-    for kind in ("mix",):
-        key = "loot/runtime/" + kind + "/scan"
-        lines = fn_texts.get(key, "").splitlines()
-        if not lines or lines[0] != entity_target:
-            fail(key + ": first line must reset item_target to 'entity @s' for the carried-item path")
-        slot_calls = 0
-        for i, line in enumerate(lines):
-            if "function " + RT_FN + "/" + kind + "/slot with storage pubb:loot_rt" not in line:
-                continue
-            slot_calls += 1
-            if i == 0 or not lines[i - 1].startswith("data modify storage pubb:loot_rt slot set value "):
-                fail(key + ": slot macro call at line " + str(i + 1) + " is not immediately preceded by its slot assignment")
-        if slot_calls != 41:
-            fail(key + ": carried-slot path must invoke its slot macro 41 times; got " + str(slot_calls))
+    if "loot/runtime/tick" in fn_texts:
+        fail("runtime/tick must be removed; the lamp is event-driven and needs no tick scan")
+    root_tick = (DATA / "pubb/function/tick.mcfunction").read_text(encoding="utf-8")
+    if "pubb:loot/runtime/tick" in root_tick:
+        fail("root tick.mcfunction still invokes removed loot runtime tick")
     for key, txt in fn_texts.items():
         for retired in ("#loot_ray", "rims_loot_open_anchor", RT_FN + "/container/mark",
                         "schedule function " + RT_FN, "rims_pending", "rims_ench", RT_FN + "/enchant/"):
@@ -3925,7 +4209,6 @@ def check_runtime(docs):
     # Hooks and the full load/tick chain must actually reach the runtime.
     hooks = (
         ("pubb/function/load.mcfunction", "function pubb:loot/runtime/load"),
-        ("pubb/function/tick.mcfunction", "function pubb:loot/runtime/tick"),
     )
     for rel, call in hooks:
         p = DATA / rel
@@ -4004,7 +4287,9 @@ def main(argv=None):
         check_reference_graph(docs)
         check_labels_and_stamps(docs)
         check_durability_rules(docs)
+        check_enchantment_modifiers()
         check_high_level_tables(design_expected)
+        check_blocks(docs)
         check_weapon_pool_weights(design_expected)
         check_food(design_expected)
         check_ammo(design_expected)
@@ -4022,7 +4307,7 @@ def main(argv=None):
     print("root:", ROOT)
     if "owned" in STATS:
         print("owned generated files:", sum(STATS["owned"].values()), STATS["owned"])
-    for k in ("pools", "max_pool_weight_total", "quantized_design_pools", "max_weight_quantization_error", "item_leaves", "durable_offer_entries", "native_enchanted_item_families", "integer_uniform_providers", "native_food_count_uniforms", "static_integer_quantity_families", "material_stack_count_families", "material_binomial_max_probability_error", "material_binomial_max_marginal_error", "material_binomial_max_mean_error", "uniform_count_pmfs", "uniform_roll_pmfs", "loot_table_refs", "roll_routes", "reachable_from_draw", "care_artifact_entries", "care_tier_artifact_refs", "care_tier_reachable_artifact_leaves", "care_supply_category_set_tables", "care_supply_category_inclusion_percent", "care_bulk_tables", "care_supply_min_stacks", "care_supply_max_stacks", "care_artifact_max_stacks", "care_total_min_stacks", "care_total_max_stacks", "care_capacity_headroom_slots", "care_place_native_setblock_only", "stack_limit_one_leaves", "legacy_hit_percent", "rocket_per_supply_roll_percent", "rocket_each_per_supply_roll_percent", "rocket_conditional_on_weapon_percent", "rocket_box_event_count_formula", "runtime_files", "runtime_mix_effects", "runtime_tactic_marked_entries", "runtime_tactic_marked_bases", "runtime_macro_functions", "runtime_macro_call_sites", "infinite_source_templates", "infinite_producer_function_refs", "infinite_producer_functions", "infinite_generated_entries"):
+    for k in ("pools", "max_pool_weight_total", "quantized_design_pools", "max_weight_quantization_error", "item_leaves", "durable_offer_entries", "native_enchanted_item_families", "enchant_modifier_files", "enchant_sampler_slots", "enchant_trident_exclusive_trio", "integer_uniform_providers", "native_food_count_uniforms", "native_block_count_uniforms", "block_groups", "block_ordinary_candidates", "block_infinite_candidates", "static_integer_quantity_families", "material_stack_count_families", "material_pool_rolls", "material_pool_expected_pieces", "material_pool_max_mean_error", "material_pool_max_tint_mean_error", "material_pool_max_ratio_error", "uniform_count_pmfs", "uniform_roll_pmfs", "loot_table_refs", "roll_routes", "reachable_from_draw", "care_artifact_entries", "care_tier_artifact_refs", "care_tier_reachable_artifact_leaves", "care_supply_category_set_tables", "care_supply_category_inclusion_percent", "care_bulk_tables", "care_supply_min_stacks", "care_supply_max_stacks", "care_artifact_max_stacks", "care_total_min_stacks", "care_total_max_stacks", "care_capacity_headroom_slots", "care_place_native_setblock_only", "stack_limit_one_leaves", "legacy_hit_percent", "rocket_max_per_box", "rocket_per_box_percent", "rocket_each_per_box_percent", "rocket_conditional_on_weapon_percent", "rocket_box_event_count_formula", "runtime_files", "runtime_tactic_marked_entries", "runtime_tactic_marked_bases", "runtime_macro_functions", "runtime_macro_call_sites", "infinite_source_templates", "infinite_producer_function_refs", "infinite_producer_functions", "infinite_generated_entries"):
         if k in STATS:
             print(k + ":", STATS[k])
     if "draw_worst_slot_upper_bound" in STATS:
@@ -4038,7 +4323,7 @@ def main(argv=None):
         if len(ERRS) > 60:
             print(" ... and", len(ERRS) - 60, "more")
         return 1
-    print("OK: generated loot tables and mixed-potion runtime match independent rebuilds; semantic, reference, quantity and wiring checks passed")
+    print("OK: generated loot tables and lamp runtime match independent rebuilds; semantic, reference, quantity and wiring checks passed")
     return 0
 
 

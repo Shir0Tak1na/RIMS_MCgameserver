@@ -7,21 +7,33 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:iron_pickaxe",
-          "weight": 3,
+          "weight": 5,
           "modifier": [
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:efficiency",
-                "minecraft:fortune",
-                "minecraft:silk_touch",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse",
-                "minecraft:sharpness",
-                "minecraft:knockback",
-                "minecraft:fire_aspect"
-              ],
-              "only_compatible": false
+              "type": "minecraft:sequence",
+              "functions": [
+                "pubb:enchant/pickaxe/1"
+              ]
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_pickaxe",
+          "weight": 4,
+          "modifier": [
+            {
+              "type": "minecraft:sequence",
+              "functions": [
+                "pubb:enchant/pickaxe/2"
+              ]
             },
             {
               "type": "minecraft:set_enchantments",
@@ -38,32 +50,10 @@
           "weight": 3,
           "modifier": [
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:efficiency",
-                "minecraft:fortune",
-                "minecraft:silk_touch",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse",
-                "minecraft:sharpness",
-                "minecraft:knockback",
-                "minecraft:fire_aspect"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:efficiency",
-                "minecraft:fortune",
-                "minecraft:silk_touch",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse",
-                "minecraft:sharpness",
-                "minecraft:knockback",
-                "minecraft:fire_aspect"
-              ],
-              "only_compatible": false
+              "type": "minecraft:sequence",
+              "functions": [
+                "pubb:enchant/pickaxe/3"
+              ]
             },
             {
               "type": "minecraft:set_enchantments",
@@ -80,116 +70,10 @@
           "weight": 2,
           "modifier": [
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:efficiency",
-                "minecraft:fortune",
-                "minecraft:silk_touch",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse",
-                "minecraft:sharpness",
-                "minecraft:knockback",
-                "minecraft:fire_aspect"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:efficiency",
-                "minecraft:fortune",
-                "minecraft:silk_touch",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse",
-                "minecraft:sharpness",
-                "minecraft:knockback",
-                "minecraft:fire_aspect"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:efficiency",
-                "minecraft:fortune",
-                "minecraft:silk_touch",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse",
-                "minecraft:sharpness",
-                "minecraft:knockback",
-                "minecraft:fire_aspect"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:iron_pickaxe",
-          "weight": 2,
-          "modifier": [
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:efficiency",
-                "minecraft:fortune",
-                "minecraft:silk_touch",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse",
-                "minecraft:sharpness",
-                "minecraft:knockback",
-                "minecraft:fire_aspect"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:efficiency",
-                "minecraft:fortune",
-                "minecraft:silk_touch",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse",
-                "minecraft:sharpness",
-                "minecraft:knockback",
-                "minecraft:fire_aspect"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:efficiency",
-                "minecraft:fortune",
-                "minecraft:silk_touch",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse",
-                "minecraft:sharpness",
-                "minecraft:knockback",
-                "minecraft:fire_aspect"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:efficiency",
-                "minecraft:fortune",
-                "minecraft:silk_touch",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse",
-                "minecraft:sharpness",
-                "minecraft:knockback",
-                "minecraft:fire_aspect"
-              ],
-              "only_compatible": false
+              "type": "minecraft:sequence",
+              "functions": [
+                "pubb:enchant/pickaxe/4"
+              ]
             },
             {
               "type": "minecraft:set_enchantments",
@@ -206,74 +90,10 @@
           "weight": 1,
           "modifier": [
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:efficiency",
-                "minecraft:fortune",
-                "minecraft:silk_touch",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse",
-                "minecraft:sharpness",
-                "minecraft:knockback",
-                "minecraft:fire_aspect"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:efficiency",
-                "minecraft:fortune",
-                "minecraft:silk_touch",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse",
-                "minecraft:sharpness",
-                "minecraft:knockback",
-                "minecraft:fire_aspect"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:efficiency",
-                "minecraft:fortune",
-                "minecraft:silk_touch",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse",
-                "minecraft:sharpness",
-                "minecraft:knockback",
-                "minecraft:fire_aspect"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:efficiency",
-                "minecraft:fortune",
-                "minecraft:silk_touch",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse",
-                "minecraft:sharpness",
-                "minecraft:knockback",
-                "minecraft:fire_aspect"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:efficiency",
-                "minecraft:fortune",
-                "minecraft:silk_touch",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse",
-                "minecraft:sharpness",
-                "minecraft:knockback",
-                "minecraft:fire_aspect"
-              ],
-              "only_compatible": false
+              "type": "minecraft:sequence",
+              "functions": [
+                "pubb:enchant/pickaxe/5"
+              ]
             },
             {
               "type": "minecraft:set_enchantments",
