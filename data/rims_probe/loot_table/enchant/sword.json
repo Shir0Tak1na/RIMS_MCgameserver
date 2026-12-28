@@ -7,18 +7,33 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:iron_sword",
-          "weight": 3,
+          "weight": 5,
           "modifier": [
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
+              "type": "minecraft:sequence",
+              "functions": [
+                "pubb:enchant/sword/1"
+              ]
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:mending": 1
+              },
+              "add": true
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_sword",
+          "weight": 4,
+          "modifier": [
+            {
+              "type": "minecraft:sequence",
+              "functions": [
+                "pubb:enchant/sword/2"
+              ]
             },
             {
               "type": "minecraft:set_enchantments",
@@ -35,26 +50,10 @@
           "weight": 3,
           "modifier": [
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
+              "type": "minecraft:sequence",
+              "functions": [
+                "pubb:enchant/sword/3"
+              ]
             },
             {
               "type": "minecraft:set_enchantments",
@@ -71,95 +70,10 @@
           "weight": 2,
           "modifier": [
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:mending": 1
-              },
-              "add": true
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:iron_sword",
-          "weight": 2,
-          "modifier": [
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
+              "type": "minecraft:sequence",
+              "functions": [
+                "pubb:enchant/sword/4"
+              ]
             },
             {
               "type": "minecraft:set_enchantments",
@@ -176,59 +90,10 @@
           "weight": 1,
           "modifier": [
             {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
-            },
-            {
-              "type": "minecraft:enchant_randomly",
-              "options": [
-                "minecraft:fire_aspect",
-                "minecraft:knockback",
-                "minecraft:sharpness",
-                "minecraft:unbreaking",
-                "minecraft:vanishing_curse"
-              ],
-              "only_compatible": false
+              "type": "minecraft:sequence",
+              "functions": [
+                "pubb:enchant/sword/5"
+              ]
             },
             {
               "type": "minecraft:set_enchantments",
