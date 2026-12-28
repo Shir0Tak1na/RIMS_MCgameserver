@@ -19,6 +19,24 @@
 
 新增的 8 人击退小游戏，使用独立的 `fbo` 命名空间与 `fbo:arena` 维度：`to_death` 最后存活者获胜，`to_top` 限时击落得分，`random` 发车时随机二选一。聊天栏可点击报名；管理员用 `/function fbo:start` 选择模式并经通用开场计划开启 60 秒报名，也可用 `/function fbo:status`、`/function fbo:stop` 查看或中止。地图支持固定模板注册与 `mapgen` 加权随机模块，详见 [FBO 使用说明](docs/FBO_使用说明.md)、[地图接口](docs/FBO_地图接口.md) 和 [FBO_mapgen](docs/FBO_mapgen.md)。该玩法尚未并入 `v0.9.1` 发布版。
 
+### Duel · 1v1 单挑
+
+Duel 已并入 `main`，使用 `duel` 命名空间与独立维度 `duel:arena`。管理员执行 `/function duel:start` 向全服广播模式选择面板，也可直接使用 `/function duel:start/classic`、`/function duel:start/sumo`、`/function duel:start/builduhc`、`/function duel:start/archer` 或 `/function duel:start/crossbow` 开启对应模式报名。执行 `/function duel:stop` 可取消报名或中止对局。
+
+- 玩家在主世界点击聊天按钮，或执行 `/trigger duel_join set 1` 报名、`/trigger duel_join set 2` 退出。默认报名时间为 60 秒，满 2 人提前开打，人数不足自动取消。
+- 入场后有 3 秒冻结倒计时，采用 BO1 赛制，支持击杀、掉落虚空、断线与超时结算。结束时全服播报胜者剩余血量、双方造成伤害及回复血量，伤害统计复用 `trace:`。
+- 对局开始公告附带观战按钮，也可使用 `/trigger duel_spec set 1` 观战、`/trigger duel_spec set 2` 退出。对局结束后选手和观战者统一返回主世界。
+
+| 模式 | 装备与规则 | 地图池 |
+|---|---|---|
+| **Classic** | 铁套、铁剑、斧、盾牌与牛排 | 竞技场池 |
+| **Sumo** | 空手互推，击落虚空获胜 | Sumo 专用池 |
+| **BuildUHC** | 钻套、剑弓、工具、方块、水岩浆与金苹果，禁自然回血 | 竞技场池 |
+| **Archer** | 铁套、力量 I / 无限弓与牛排 | 竞技场池 |
+| **Crossbow** | PUBB 诸葛连弩、红蓝皮套、石剑、工具、箭矢、筑墙砖、珍珠与金苹果；1 / 3 / 5 / 7 分钟升级石剑并补给，10 分钟强制平局 | 竞技场池 |
+
+竞技场池包含基础竞技场与 `river1`，Sumo 专用池包含八角悬浮台与 `cake`，池内随机轮换并避免连续重复。`/scoreboard players set map duel_cfg 0` 使用自动轮换，正数可指定当前模式地图池内的地图编号（1 基础竞技场、2 八角悬浮台、3 `river1`、4 `cake`）。Kit 与地图分别通过 `#duel:kit/*`、`#duel:map/*` 函数标签扩展，开场接入 `rims:plan`（玩法编号 7），报名使用 Duel 自己的触发器与名单。
+
 ### 开场计划管理器（五个报名玩法共用）
 
 PUBB、战桥、色盲派对、天弃之子与 FBO 的开场走同一条流水线 `rims:plan`：**受理 → 备场 → 倒计时 → 入场**。天坑是随时可进的独立小游戏，不经过开场计划，也不占用计划槽。
