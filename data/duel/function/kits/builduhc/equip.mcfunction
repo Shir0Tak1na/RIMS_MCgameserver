@@ -1,8 +1,7 @@
 # Kit 3：BuildUHC 装备发放（生存模式允许搭方块与倒水岩浆；关闭自然回血，仅靠金苹果回血）
 execute unless score #kit duel_tmp matches 3 run return 0
-execute unless score #regen_saved duel_tmp matches 1 store result score #old_regen duel_tmp run gamerule natural_health_regeneration
-scoreboard players set #regen_saved duel_tmp 1
-gamerule natural_health_regeneration false
+data modify storage rims:gr req set value {rule:"natural_health_regeneration",owner:"duel",val:"false"}
+function rims:gamerule/acquire with storage rims:gr req
 gamemode survival @s
 item replace entity @s armor.head with minecraft:diamond_helmet[minecraft:unbreakable={},minecraft:enchantments={"minecraft:protection":2}]
 item replace entity @s armor.chest with minecraft:diamond_chestplate[minecraft:unbreakable={},minecraft:enchantments={"minecraft:protection":2}]

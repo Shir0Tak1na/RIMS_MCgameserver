@@ -1,4 +1,5 @@
-# 选手入场前状态准备：保存主世界回传坐标、清背包/状态、满血满饱食、接入 trace: 伤害统计
+# 选手入场前状态准备：若仍在天坑对局中先退出天坑回主世界，再保存回传坐标、清背包/状态、满血满饱食、接入 trace: 伤害统计
+execute if entity @s[tag=pit_player] run function rims:transfer/leave_pit
 function duel:lobby/save_pos
 clear @s
 effect clear @s

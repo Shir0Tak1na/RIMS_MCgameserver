@@ -16,6 +16,7 @@ execute if score #map_valid duel_tmp matches 1 run scoreboard players operation 
 execute if score #map_valid duel_tmp matches 1 run function duel:maps/get_by_id with storage duel:maps args
 execute if score #map_valid duel_tmp matches 1 run data modify storage duel:data map_name set from storage duel:maps picked.name
 execute if score #map_valid duel_tmp matches 1 run return 1
+execute if score map duel_cfg matches 1.. if score #map_valid duel_tmp matches 0 run tellraw @a [{"text":"[Duel] ","color":"gold","bold":true},{"text":"指定的地图编号 ","color":"red"},{"score":{"name":"map","objective":"duel_cfg"},"color":"yellow"},{"text":" 无效或不属于当前 Kit 地图池，已改为随机抽图。","color":"red"}]
 
 execute store result score #pool_len duel_tmp run data get storage duel:maps active_pool
 # 兜底：若池为空，回退默认基础图

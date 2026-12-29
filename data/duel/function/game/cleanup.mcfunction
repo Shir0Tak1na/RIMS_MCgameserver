@@ -3,11 +3,12 @@ scoreboard players set #state duel_state 0
 scoreboard players set #signup duel_tmp 0
 scoreboard players set #countdown duel_tmp 0
 scoreboard players set #elapsed duel_tmp 0
-gamerule keep_inventory false
+function #duel:kit/cleanup
+function duel:gamerule/release
+function trace:cfg
 execute as @a[tag=duel_fighter] run function duel:game/release_fighter
 execute as @a[tag=duel_spec] run function duel:game/release_spec
 tag @a[tag=duel_pending] remove duel_pending
-function #duel:kit/cleanup
 execute in duel:arena run function #duel:map/cleanup
 # 分 tick 清掉 6×6 区块内 BuildUHC 残留的方块、水、岩浆、黑曜石与箭矢，清完后自动释放区块
 scoreboard players set #wipe_cb duel_tmp 2

@@ -1,7 +1,6 @@
 # 1v1 正式开局（由 duel:plan/enter 调用；此时已满 2 名 duel_pending 且场地已建好）
 function duel:trace_adapt/load
-gamerule keep_inventory true
-gamerule immediate_respawn true
+function duel:gamerule/acquire
 scoreboard players set #slot_idx duel_tmp 0
 tag @a[tag=duel_pending] add duel_fighter
 tag @a[tag=duel_pending] remove duel_pending

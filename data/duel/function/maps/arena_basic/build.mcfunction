@@ -14,6 +14,8 @@ fill -17 73 -17 17 82 -17 minecraft:barrier
 fill -17 73 17 17 82 17 minecraft:barrier
 fill -17 73 -16 -17 82 16 minecraft:barrier
 fill 17 73 -16 17 82 16 minecraft:barrier
+# 顶部空气屏障封顶，防止 BuildUHC/Crossbow 翻墙越界
+fill -16 82 -16 16 82 16 minecraft:barrier
 # 出生点标记
 setblock 0 64 -13 minecraft:light_blue_concrete
 setblock 0 64 13 minecraft:red_concrete

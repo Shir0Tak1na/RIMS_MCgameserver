@@ -1,5 +1,3 @@
-# Kit 3：BuildUHC 结束清理：恢复对局前的 natural_health_regeneration 规则
-execute unless score #regen_saved duel_tmp matches 1 run return 0
-execute if score #old_regen duel_tmp matches 1 run gamerule natural_health_regeneration true
-execute if score #old_regen duel_tmp matches 0 run gamerule natural_health_regeneration false
-scoreboard players set #regen_saved duel_tmp 0
+# Kit 3：BuildUHC 结束清理：经 rims:gamerule 释放 natural_health_regeneration 并按快照恢复服主原值
+data modify storage rims:gr req set value {rule:"natural_health_regeneration",owner:"duel"}
+function rims:gamerule/release with storage rims:gr req

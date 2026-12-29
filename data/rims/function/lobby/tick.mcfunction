@@ -18,7 +18,8 @@ scoreboard players operation #lobby_sec rims_signup = plan_timer rims_plan
 scoreboard players operation #lobby_sec rims_signup /= #20 rims_signup
 execute if score #lobby_sec rims_signup matches ..-1 run scoreboard players set #lobby_sec rims_signup 0
 execute if score plan_phase rims_plan matches 3 if score plan_mode rims_plan matches 1 run scoreboard players set #pending rims_signup 0
-execute if score plan_phase rims_plan matches 3 if score plan_mode rims_plan matches 1 as @a[tag=rims_signup_pending] if score @s rims_signup_game = plan_game rims_plan run scoreboard players add #pending rims_signup 1
+execute if score plan_phase rims_plan matches 3 if score plan_mode rims_plan matches 1 unless score plan_game rims_plan matches 7 as @a[tag=rims_signup_pending] if score @s rims_signup_game = plan_game rims_plan run scoreboard players add #pending rims_signup 1
+execute if score plan_phase rims_plan matches 3 if score plan_mode rims_plan matches 1 if score plan_game rims_plan matches 7 as @a[tag=duel_pending] run scoreboard players add #pending rims_signup 1
 execute if score plan_phase rims_plan matches 3 if score plan_mode rims_plan matches 1 run bossbar set rims:lobby name {"text":"报名中 · 剩余 ","color":"aqua","extra":[{"score":{"name":"#lobby_sec","objective":"rims_signup"},"color":"yellow"},{"text":" 秒 · 已报名 ","color":"aqua"},{"score":{"name":"#pending","objective":"rims_signup"},"color":"gold"},{"text":" 人","color":"aqua"}]}
 execute if score plan_phase rims_plan matches 3 unless score plan_mode rims_plan matches 1 run bossbar set rims:lobby name {"text":"大厅等待 · 剩余 ","color":"aqua","extra":[{"score":{"name":"#lobby_sec","objective":"rims_signup"},"color":"yellow"},{"text":" 秒","color":"aqua"}]}
 execute if score plan_phase rims_plan matches 5 run bossbar set rims:lobby name {"text":"场地准备中 · 请稍候…","color":"aqua","bold":true}
