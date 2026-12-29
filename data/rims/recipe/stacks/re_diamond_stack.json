@@ -1,0 +1,12 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "ingredients": [
+            "minecraft:dead_tube_coral"
+    ],
+    "result": {
+        "id": "minecraft:diamond",
+        "components": {
+        },
+        "count": 4
+    }
+}

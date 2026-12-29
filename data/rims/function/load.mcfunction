@@ -14,14 +14,14 @@ gamerule max_block_modifications 20000000
 # 载入播报
 tellraw @a {"text": "using /function pubb:en_intro or pubb:jp_intro to read different languages.","color": "#f1ff52"}
 
-tellraw @a {"text": "由凌泷泷和 dsh 提供技术支持和更新.", "color": "#f2a4e5","italic":false}
+tellraw @a {"text": "由RIMS Studios提供技术支持和更新.", "color": "#f2a4e5","italic":false}
 tellraw @a {"text": "主要用于实现Minecraft的小游戏系统即插即用.", "color": "#4f8277"}
 tellraw @a {"text": "反馈邮箱3090454831@qq.com", "color": "white"}
 
 tellraw @a {"text": "The R.I.M.S. has loaded.", "color": "#95ffe9","bold":true}
 tellraw @a {"text": "域栊™集成处理程式 已就绪.", "color": "#95ffe9","bold":false}
 tellraw @a {"text": "R.I.M.S. 準備完了.", "color": "#95ffe9", "bold": true}
-tellraw @a {"text": "当前版本Latest,ver0.9.1+20261224-221147","color": "#1fffa5"}
+tellraw @a {"text": "当前版本Latest,ver0.9.1+20261228-233318","color": "#1fffa5"}
 
 # 通用开场计划管理器：计分板 + 钩子表（PUBB/战桥/色盲派对/天弃之子/FBO/单挑 的报名开场接入这里；天坑独立随时进入）
 function rims:plan/load

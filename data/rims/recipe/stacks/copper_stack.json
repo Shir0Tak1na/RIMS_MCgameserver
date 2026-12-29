@@ -1,0 +1,36 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "XX",
+        "XX"
+    ],
+    "key": {
+        "X": "minecraft:copper_ingot"
+    },
+    "result": {
+        "id": "minecraft:dead_brain_coral",
+        "components": {
+                                "minecraft:custom_data": {
+                                    "custom_item": true,
+                                    "id": "rims:copper_stack",
+                                    "state": 1
+                                },
+                                "minecraft:item_name": {
+                                    "text": "铜碇堆 | Copper Stack",
+                                    "color": "#ce5f10",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "铜碇堆，方便携带。",
+                                        "color": "#ce5f10",
+                                        "italic": false,
+                                        "bold": false
+                                    }
+                                ],
+                                "minecraft:item_model": "minecraft:bundle"
+                            },
+        "count": 1
+    }
+}
