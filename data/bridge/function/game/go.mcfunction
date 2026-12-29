@@ -5,6 +5,8 @@ function bridge:gamerule/acquire
 function trace:reset
 # 文案来源重指回战桥（pubb:load 在 rims:load 末尾，会把 cfg 指回 pubb:kf）
 function bridge:trace_adapt/load
+# 兜底：直开模式入场前也先退出自定义物品栏编辑态并还原主世界背包
+execute as @a[tag=rims_layout_editing] at @s run function rims:layout/cancel_silent
 # 入场：倒计时结束这一 tick 才把人从主世界拉进场地维度（to_red/to_blue 里含传送与出生点）
 execute in minecraft:overworld as @a[tag=br_red,tag=!br_alive,gamemode=survival] run function bridge:player/to_red
 execute in minecraft:overworld as @a[tag=br_red,tag=!br_alive,gamemode=adventure] run function bridge:player/to_red

@@ -35,6 +35,9 @@ function rims:ui/load
 # 通用 gamerule 原值快照与所有权服务
 function rims:gamerule/load
 
+# 通用自定义物品栏布局服务（战桥 / Duel 等共用）
+function rims:layout/load
+
 # 音乐播放：计分板 + 先停一遍上一轮残留
 function rims:music/load
 

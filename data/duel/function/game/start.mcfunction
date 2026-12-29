@@ -1,6 +1,7 @@
 # 1v1 正式开局（由 duel:plan/enter 调用；此时已满 2 名 duel_pending 且场地已建好）
 function duel:trace_adapt/load
 function duel:gamerule/acquire
+execute as @a[tag=rims_layout_editing] at @s run function rims:layout/cancel_silent
 scoreboard players set #slot_idx duel_tmp 0
 tag @a[tag=duel_pending] add duel_fighter
 tag @a[tag=duel_pending] remove duel_pending
