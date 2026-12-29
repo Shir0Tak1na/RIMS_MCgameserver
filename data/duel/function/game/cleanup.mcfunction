@@ -8,6 +8,7 @@ function duel:gamerule/release
 function trace:cfg
 execute as @a[tag=duel_fighter] run function duel:game/release_fighter
 execute as @a[tag=duel_spec] run function duel:game/release_spec
+# 迁移清理：旧版 Duel 私有报名标记（统一报名候场名单不在这里清，由各自的报名/占用时机管理）
 tag @a[tag=duel_pending] remove duel_pending
 execute in duel:arena run function #duel:map/cleanup
 # 分 tick 清掉 6×6 区块内 BuildUHC 残留的方块、水、岩浆、黑曜石与箭矢，清完后自动释放区块

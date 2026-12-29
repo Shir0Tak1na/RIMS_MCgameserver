@@ -7,6 +7,7 @@
 # （历史注释曾误称选择器自动按 execute in 限域，已按 26.3 实测修正。）
 # ============================================================
 # 通用层：伤害追溯（靠 tag 取追踪名单，跨维度）
+function rims:signup/heartbeat
 function trace:tick
 
 # 通用层：主世界自定义物品栏编辑器（/trigger rims_layout_cmd 与防丢弃守卫）
