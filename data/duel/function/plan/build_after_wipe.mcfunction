@@ -7,6 +7,6 @@ scoreboard players set #build_ok duel_tmp 0
 execute in duel:arena run function #duel:map/build
 execute unless score #map_ok duel_tmp matches 1 run scoreboard players set #build_ok duel_tmp 0
 execute unless score #build_ok duel_tmp matches 1 run tellraw @a {"text":"[Duel] 地图构建失败，已取消本次报名，请检查结构文件及区块加载。","color":"red"}
-execute unless score #build_ok duel_tmp matches 1 run scoreboard players set #abort_silent duel_tmp 1
+execute unless score #build_ok duel_tmp matches 1 run scoreboard players set #abort_silent rims_signup 1
 execute unless score #build_ok duel_tmp matches 1 run function rims:plan/cancel
 execute if score #build_ok duel_tmp matches 1 run function rims:plan/ready

@@ -3,9 +3,10 @@ scoreboard players set #state duel_state 0
 scoreboard players set #signup duel_tmp 0
 scoreboard players set #countdown duel_tmp 0
 scoreboard players set #elapsed duel_tmp 0
-gamerule keep_inventory false
+function duel:gamerule/release
 execute as @a[tag=duel_fighter] run function duel:game/release_fighter
 execute as @a[tag=duel_spec] run function duel:game/release_spec
+# 迁移清理：旧版 Duel 私有报名标记（统一报名候场名单不在这里清，由各自的报名/占用时机管理）
 tag @a[tag=duel_pending] remove duel_pending
 function #duel:kit/cleanup
 execute in duel:arena run function #duel:map/cleanup

@@ -2,6 +2,8 @@
 execute if score #state duel_state matches 1 run scoreboard players set #state duel_state 0
 execute if score #state duel_state matches 0 run function duel:arena/wipe_cancel
 execute if score #state duel_state matches 0 run scoreboard players set #signup duel_tmp 0
+execute if score #state duel_state matches 0 run function duel:gamerule/release
+execute if score #state duel_state matches 0 run function duel:game/clear_identities
 execute if score #state duel_state matches 0 run tag @a[tag=duel_pending] remove duel_pending
 execute if score #state duel_state matches 0 in duel:arena run function duel:arena/release_chunks
 execute if score #state duel_state matches 0 if score #regen_saved duel_tmp matches 1 if score #old_regen duel_tmp matches 1 run gamerule natural_health_regeneration true

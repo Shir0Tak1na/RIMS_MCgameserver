@@ -1,20 +1,4 @@
-# 报名/候场核心（调用方先写好 limits，并已检查本玩法自己的运行状态）
-execute unless entity @s[type=minecraft:player] run return 0
-# 只接受五个统一报名玩法（1..5）；天坑独立直入，不使用这里的报名名单。
-# 不限维度：正在天坑对局中的玩家也可以报名/候场；被征召入场时由目标玩法先调用正常的天坑离场再传送。
-execute unless score #game rims_signup matches 1..5 run return 0
-# 有开场计划正在进行时：只能报当前玩法的名；直开模式（mode 2）不开放报名
-execute if score plan_phase rims_plan matches 1..5 unless score #game rims_signup = plan_game rims_plan run tellraw @s {"text":"[RIMS] 另一场对局正在备场或报名，请稍后再试。","color":"red"}
-execute if score plan_phase rims_plan matches 1..5 unless score #game rims_signup = plan_game rims_plan run return 0
-execute if score plan_phase rims_plan matches 1..5 if score plan_game rims_plan = #game rims_signup if score plan_mode rims_plan matches 2 run tellraw @s {"text":"[RIMS] 本局为直接开启，不开放报名；请等待下一次报名。","color":"red"}
-execute if score plan_phase rims_plan matches 1..5 if score plan_game rims_plan = #game rims_signup if score plan_mode rims_plan matches 2 run return 0
-execute if entity @s[tag=rims_signup_pending] if score @s rims_signup_game = #game rims_signup run tellraw @s {"text":"[RIMS] 你已经在报名名单里了。","color":"gray"}
-execute if entity @s[tag=rims_signup_pending] if score @s rims_signup_game = #game rims_signup run return 0
-function rims:signup/count
-execute if score #pending rims_signup >= #max rims_signup run tellraw @s {"text":"[RIMS] 报名人数已满。","color":"red"}
-execute if score #pending rims_signup >= #max rims_signup run return 0
-scoreboard players operation @s rims_signup_game = #game rims_signup
-tag @s add rims_signup_pending
-scoreboard players add #pending rims_signup 1
-execute if score plan_phase rims_plan matches 2..5 if score plan_game rims_plan = #game rims_signup run tellraw @a [{"text":"[RIMS] ","color":"gold","bold":true},{"selector":"@s","color":"yellow"},{"text":" 已报名，当前共 ","color":"green"},{"score":{"name":"#pending","objective":"rims_signup"},"color":"gold"},{"text":" 人。","color":"green"}]
-tellraw @s [{"text":"[RIMS] ","color":"gold","bold":true},{"text":"已加入报名候场，当前共 ","color":"green"},{"score":{"name":"#pending","objective":"rims_signup"},"color":"gold"},{"text":" 人。点击 ","color":"gray"},{"text":"[退出报名]","color":"red","bold":true,"click_event":{"action":"run_command","command":"/function rims:signup/leave"},"hover_event":{"action":"show_text","value":"点击退出报名/候场"}},{"text":" 可退出。","color":"gray"}]
+# 主报名位（正常参赛位）统一入口：等价于 #role=1。
+# 观战位等辅助报名位由玩法调用 rims:signup/join_aux（目前仅 Duel 观战位使用）。
+scoreboard players set #role rims_signup 1
+function rims:signup/join_player_core

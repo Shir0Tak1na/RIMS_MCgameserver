@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """RIMS 数据包静态检查：函数引用 / 宏规则 / 内联 JSON。
 
-对 data/ 下每个 .mcfunction 做四项检查：
+对 data/ 下每个 .mcfunction 做以下检查：
   1. 引用的函数或函数标签必须存在（function / schedule function / hooks 表里的字符串 / #tag）
   2. 含 $( 的行必须以 $ 开头；以 $ 开头的行必须含 $(（宏规则，违反会让整个函数作废）
   3. tellraw / title / bossbar 的内联 JSON 必须能解析
   4. 所有命名空间 tags/function/**/*.json 里引用的函数/标签必须存在
+  5. execute 的 score 条件不能把常量写成 `= 5` / `> 3`（应写 `matches 5` 或与另一个分数比较）
 用法：python tools/check_pack.py [仓库根目录]
 """
 import json
@@ -186,6 +187,13 @@ def main():
             for m in re.finditer(r"store (?:result|success) score \S+ \S+ (\S+)", line):
                 if m.group(1) != "run":
                     errors.append(f"{where}: store result/success score 目标+objective 之后应为 run，发现了 {m.group(1)!r}（疑似多写参数）")
+            # execute if/unless score <targets> <objective> <op> <常量> 不是合法语法；
+            # 常量必须用 matches <range>（或把常量放进另一个分数再比较）。
+            for m in re.finditer(
+                r"\bscore\s+\S+\s+\S+\s+(?:=|<=|>=|<|>)\s+-?\d+(?=\s+(?:run|if|unless|as|at|in|positioned|rotated|facing|align|anchored|summon|on|store)\b)",
+                line,
+            ):
+                errors.append(f"{where}: score 条件不能直接和常量比较 {m.group(0)!r}；请改用 matches <range> 或另一个分数")
             if any(cmd in line for cmd in JSON_CMDS):
                 check_json(line, where, errors)
                 json_lines += 1

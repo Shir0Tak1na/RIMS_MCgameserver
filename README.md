@@ -21,11 +21,11 @@
 
 ### Duel · 1v1 单挑
 
-Duel 已并入 `main`，使用 `duel` 命名空间与独立维度 `duel:arena`。管理员执行 `/function duel:start` 向全服广播模式选择面板，也可直接使用 `/function duel:start/classic`、`/function duel:start/sumo`、`/function duel:start/builduhc`、`/function duel:start/archer` 或 `/function duel:start/crossbow` 开启对应模式报名。执行 `/function duel:stop` 可取消报名或中止对局。
+Duel 已并入 `main`，使用 `duel` 命名空间与独立维度 `duel:arena`。管理员执行 `/function duel:start` 打开 Kit 选择面板，也可直接使用 `/function duel:start/classic`、`/function duel:start/sumo`、`/function duel:start/builduhc`、`/function duel:start/archer` 或 `/function duel:start/crossbow` 开启对应 Kit 的 60 秒报名；成功开启新计划时，选 Kit 的管理员会自动报入**正常单挑位**。执行 `/function duel:stop` 可取消报名或中止对局。
 
-- 玩家在主世界点击聊天按钮，或执行 `/trigger duel_join set 1` 报名、`/trigger duel_join set 2` 退出。默认报名时间为 60 秒，满 2 人提前开打，人数不足自动取消。
+- 报名已接入 `rims:signup` 统一名单（玩法编号 7）。玩家执行 `/function duel:join` 或点击统一播报的报名按钮后**先选模式，点击即自动报名**：`[正常单挑]` 占正常单挑位（`role=1`，最多 2 人，满 2 人提前开打，倒计时结束不足 2 人只取消本次发车并保留名单）；`[观战位]` 是辅助报名位（`role=2`，不计入单挑位人数、不设上限），入场时切**旁观模式**并与选手一同传送到 `duel:arena` 观战点。`/function duel:leave` 或 `/function rims:signup/leave` 可退出；旧 `duel:lobby/join|leave` 与报名阶段的 `/trigger duel_join set 1|2` 保留兼容。对局进行中不接受新报名。
 - 入场后有 3 秒冻结倒计时，采用 BO1 赛制，支持击杀、掉落虚空、断线与超时结算。结束时全服播报胜者剩余血量、双方造成伤害及回复血量，伤害统计复用 `trace:`。
-- 对局开始公告附带观战按钮，也可使用 `/trigger duel_spec set 1` 观战、`/trigger duel_spec set 2` 退出。对局结束后选手和观战者统一返回主世界。
+- 已报名观战位入场后可用入场提示的 `[退出观战]`（`/trigger duel_spec set 2`）或 `/function duel:leave` 退出回主世界；对局开始公告仍附带临时的 `[点击观战]` 按钮（`/trigger duel_spec set 1`，仅主世界可点），供未预报名观战位的玩家临时加入观战。对局结束后选手和观战者统一返回主世界。
 
 | 模式 | 装备与规则 | 地图池 |
 |---|---|---|
@@ -35,13 +35,13 @@ Duel 已并入 `main`，使用 `duel` 命名空间与独立维度 `duel:arena`�
 | **Archer** | 铁套、力量 I / 无限弓与牛排 | 竞技场池 |
 | **Crossbow** | PUBB 诸葛连弩、红蓝皮套、石剑、工具、箭矢、筑墙砖、珍珠与金苹果；1 / 3 / 5 / 7 分钟升级石剑并补给，10 分钟强制平局 | 竞技场池 |
 
-竞技场池包含基础竞技场与 `river1`，Sumo 专用池包含八角悬浮台与 `cake`，池内随机轮换并避免连续重复。`/scoreboard players set map duel_cfg 0` 使用自动轮换，正数可指定当前模式地图池内的地图编号（1 基础竞技场、2 八角悬浮台、3 `river1`、4 `cake`）。Kit 与地图分别通过 `#duel:kit/*`、`#duel:map/*` 函数标签扩展，开场接入 `rims:plan`（玩法编号 7），报名使用 Duel 自己的触发器与名单。
+竞技场池包含基础竞技场与 `river1`，Sumo 专用池包含八角悬浮台与 `cake`，池内随机轮换并避免连续重复。`/scoreboard players set map duel_cfg 0` 使用自动轮换，正数可指定当前模式地图池内的地图编号（1 基础竞技场、2 八角悬浮台、3 `river1`、4 `cake`）。Kit 与地图分别通过 `#duel:kit/*`、`#duel:map/*` 函数标签扩展，开场接入 `rims:plan`（玩法编号 7），报名已改用 `rims:signup` 统一名单与 `rims_signup_role` 类型（正常单挑位/观战位），旧的 `duel_join` 触发器与 `duel_pending` 仅保留兼容/迁移清理。
 
-### 开场计划管理器（五个报名玩法共用）
+### 开场计划管理器（六个报名玩法共用）
 
-PUBB、战桥、色盲派对、天弃之子与 FBO 的开场走同一条流水线 `rims:plan`：**受理 → 备场 → 倒计时 → 入场**。天坑是随时可进的独立小游戏，不经过开场计划，也不占用计划槽。
+PUBB、战桥、色盲派对、天弃之子、FBO 与 Duel 的开场走同一条流水线 `rims:plan`：**受理 → 备场 → 倒计时 → 入场**。天坑是随时可进的独立小游戏，不经过开场计划，也不占用计划槽。
 
-**报名流程（2026-12-26；晚补充）**：全部报名玩法统一为同一套聊天栏报名：管理员 `<玩法>:start`（天弃之子为 `swon:lobby`）开启报名 → 玩家 `<玩法>:join` / `<玩法>:leave` 加入或退出 → 倒计时结束按各玩法 `min_players..max_players` 校验，达标才发车，只把报名者转入对局；人数不足或中途取消时**报名名单保留**。PUBB、战桥、色盲派对、天弃之子与 FBO 共用 `data/rims/function/signup/` 的 `rims_signup_pending` / `rims_signup_game`（1..5）与 `rims_plan`，不再各记一份候场名单。**天坑不再在内**：它是随时可进入的独立小游戏，`pit:start`/`pit:join` 空闲时立即开局并入场，对局中仍可从主世界中途加入并恢复计时/侧栏；不设报名时间、人数门槛与开场倒计时，也不占用 `rims_plan`。`pubb:game/run`、`bridge:start/test`、`colorparty:start/test` 等调试/旧直开入口保留；战桥与色盲派对只收生存/冒险报名。细节见 [报名流程](docs/报名流程.md)。 五个报名玩法大厅倒计时统一使用顶部 `rims:lobby` BossBar 与 cue 0 随机大厅曲（`rims:plan` 统一启动/停止）；报名不限维度，天坑对局中也可报名其他玩法，真正发车入场前会自动退出天坑再传送（`rims:transfer/leave_pit`）。
+**报名流程（2026-12-28 Duel 接入统一报名）**：全部报名玩法统一为同一套聊天栏报名：管理员 `<玩法>:start`（天弃之子为 `swon:lobby`）开启报名 → 玩家 `<玩法>:join` / `<玩法>:leave` 加入或退出 → 倒计时结束按各玩法 `min_players..max_players` 校验，达标才发车，只把报名者转入对局；人数不足或中途取消时**报名名单保留**。PUBB、战桥、色盲派对、天弃之子、FBO 与 Duel 共用 `data/rims/function/signup/` 的 `rims_signup_pending` / `rims_signup_game`（1..5、7）+ `rims_signup_role`（1 主报名位/2 辅助观战位，目前仅 Duel 使用）与 `rims_plan`，不再各记一份候场名单。**Duel 先选模式再自动报名**：正常单挑位是主报名位（最多 2 人），观战位是辅助报名位（不计入主位人数与发车门槛），入场时旁观模式随选手一同传送到 `duel:arena`。**天坑不在内**：它是随时可进入的独立小游戏，`pit:start`/`pit:join` 空闲时立即开局并入场，对局中仍可从主世界中途加入并恢复计时/侧栏；不设报名时间、人数门槛与开场倒计时，也不占用 `rims_plan`。`pubb:game/run`、`bridge:start/test`、`colorparty:start/test` 等调试/旧直开入口保留；战桥与色盲派对只收生存/冒险报名。细节见 [报名流程](docs/报名流程.md)。 六个报名玩法大厅倒计时统一使用顶部 `rims:lobby` BossBar 与 cue 0 随机大厅曲（`rims:plan` 统一启动/停止）；报名不限维度，天坑对局中也可报名其他玩法，真正发车入场前会自动退出天坑再传送（`rims:transfer/leave_pit`）。
 
 - 互斥从 12 条散落的 `if score … run return 0` 收成一张表（`rims:plan/taken`）；
 - 「等建图」「倒计时」「超时强推 / 建图失败不强推」只在一个地方实现；
@@ -57,7 +57,7 @@ PUBB、战桥、色盲派对、天弃之子与 FBO 的开场走同一条流水�
 主世界 -361 92 -307 等待
         │  报名的人被拉进对应维度（没报名的原地不动）
         ▼
-  pubb:arena / bridge:arena / colorparty:arena / swon:arena / fbo:arena
+  pubb:arena / bridge:arena / colorparty:arena / swon:arena / fbo:arena / duel:arena
         │  一局结束
         ▼
 rims:dim/evacuate 送回主世界（位置 + 个人重生点一起复位）

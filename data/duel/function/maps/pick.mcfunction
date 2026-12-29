@@ -15,6 +15,9 @@ execute if score map duel_cfg matches 1.. run function duel:maps/validate_overri
 execute if score #map_valid duel_tmp matches 1 run scoreboard players operation #map duel_tmp = map duel_cfg
 execute if score #map_valid duel_tmp matches 1 run function duel:maps/get_by_id with storage duel:maps args
 execute if score #map_valid duel_tmp matches 1 run data modify storage duel:data map_name set from storage duel:maps picked.name
+# 管理员指定地图（固定图）也要写入上一局记录，否则下一局自动轮换仍可能连续命中同一张。
+execute if score #map_pool duel_tmp matches 1 run scoreboard players operation #last_map_p1 duel_tmp = #map duel_tmp
+execute if score #map_pool duel_tmp matches 2 run scoreboard players operation #last_map_p2 duel_tmp = #map duel_tmp
 execute if score #map_valid duel_tmp matches 1 run return 1
 
 execute store result score #pool_len duel_tmp run data get storage duel:maps active_pool
