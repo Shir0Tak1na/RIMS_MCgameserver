@@ -13,7 +13,9 @@ scoreboard players operation @s pit_gold += #gain pit_tmp
 scoreboard players operation #gain pit_tmp = kill_xp pit_cfg
 scoreboard players operation #gain pit_tmp += @s pit_streak
 execute if score @s pit_level < max_level pit_cfg run scoreboard players operation @s pit_xp += #gain pit_tmp
-tellraw @s [{"text":"[天坑] ","color":"gold","bold":true},{"text":"击杀奖励：金币 ","color":"yellow"},{"score":{"name":"@s","objective":"pit_gold"}},{"text":" · 经验 ","color":"aqua"},{"score":{"name":"@s","objective":"pit_xp"}},{"text":" · 连杀 ","color":"red"},{"score":{"name":"@s","objective":"pit_streak"}},{"text":"（最高 ","color":"gray"},{"score":{"name":"@s","objective":"pit_best"}},{"text":"）","color":"gray"}]
+# 每次有效击杀附带 1 个金苹果；由奖励函数直接发放到击杀者背包。
+give @s minecraft:golden_apple 1
+tellraw @s [{"text":"[天坑] ","color":"gold","bold":true},{"text":"击杀奖励：金币 ","color":"yellow"},{"score":{"name":"@s","objective":"pit_gold"}},{"text":" · 经验 ","color":"aqua"},{"score":{"name":"@s","objective":"pit_xp"}},{"text":" · 金苹果 ×1 ","color":"gold"},{"text":" · 连杀 ","color":"red"},{"score":{"name":"@s","objective":"pit_streak"}},{"text":"（最高 ","color":"gray"},{"score":{"name":"@s","objective":"pit_best"}},{"text":"）","color":"gray"}]
 execute if score @s pit_streak matches 3 run tellraw @a [{"text":"[天坑] ","color":"gold","bold":true},{"selector":"@s","color":"yellow"},{"text":" 达成 3 连杀！","color":"green"}]
 execute if score @s pit_streak matches 5 run tellraw @a [{"text":"[天坑] ","color":"gold","bold":true},{"selector":"@s","color":"yellow"},{"text":" 达成 5 连杀！","color":"aqua"}]
 execute if score @s pit_streak matches 10 run tellraw @a [{"text":"[天坑] ","color":"gold","bold":true},{"selector":"@s","color":"yellow"},{"text":" 达成 10 连杀，坑主降临！","color":"light_purple","bold":true}]

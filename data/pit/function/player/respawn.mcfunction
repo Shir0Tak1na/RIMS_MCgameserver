@@ -1,4 +1,4 @@
-# 以已经点击重生、pit_dead 且 pit_health>=1 的玩家为 @s。
+# 以已经点击重生、pit_dead 且生命值已恢复的玩家为 @s；死亡中的旧身体（Health:0.0f）不在这里处理。
 tag @s remove pit_dead
 gamemode adventure @s
 clear @s

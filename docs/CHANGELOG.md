@@ -35,6 +35,35 @@
 - 校验：生成 7031 个文件；构建一致性、check_pack、维度检查通过；check_loot 除既有无关的 `data/fbo/loot_table/kit/wool.json` 项外通过，runtime functions 3 / lamp_tables 8 / item_tags1 / advancements1 / macro functions0。
 - 历史归档中的旧药水设计稿仅作史料，描述的功能已不存在。
 
+## 2026-12-27 · 天坑新增无限迅捷 II、盾牌直接进入副手（未升版，0.9.1；本地改动，未上传 GitHub）
+
+- **起始装备**：`pit:player/equip` 在 `loot give @s loot pit:kit/loadout` 后新增 `loot replace entity @s weapon.offhand loot pit:kit/shield`，盾牌直接写入副手槽，不再占用背包。`pit:kit/loadout` 随之从 4 池改为只发剑、斧、弓的 3 个固定池；箭仍由 `give @s minecraft:arrow 32` 发放，四件铁甲仍直接写入各自盔甲槽。新增独立单池战利品表 `pit:kit/shield`，只发 1 面仅带 `minecraft:unbreakable: {}`、无附魔的盾牌；铁斧仍为锋利 I + 耐久 II，与铁剑一致。入场与每次重生共用同一个 `pit:player/equip`，因此起始发放和重生补发行为一致。
+- **效果**：`pit:player/effects` 在清除生命提升后新增 `effect give @s minecraft:speed infinite 1 true`，入场与重生获得无限时长的迅捷 II（`minecraft:speed`，amplifier 1，隐藏粒子和图标），同时保留跳跃提升 III、饱和与按转生档位的生命提升；转生刷新复用该函数，主动退场由 `pit:player/exit` 的 `effect clear @s` 一并清除。
+- **验证**：本地 Minecraft 26.3 专用服务器测试世界（非真实主机存档），原版 26.3 客户端 `TestBot` 经约 0.16 秒延迟代理并以 `immediate_respawn=true` 运行。`pit:join` 入场、连续 3 次控制台 `kill` 后的自动重生，以及主动 `pit:leave` 后再次 `pit:join`，逐次用 `data get entity` 核对：主背包恰为铁剑（Slot 0，锋利 I + 耐久 II）、铁斧（Slot 1，锋利 I + 耐久 II）、弓（Slot 2，力量 I + 耐久 II）、32 支箭（Slot 3）；盾牌不在背包和盔甲槽，而在 `equipment.offhand`，带 `minecraft:unbreakable: {}` 且无附魔；四件铁甲分别穿在 head/chest/legs/feet，均为保护 I + 耐久 II + 不可破坏；8 件装备均带不可破坏；`active_effects` 每次均含无限时长 `speed` amplifier 1b、`jump_boost` amplifier 2b 与 `saturation`，生命 20。`pit:leave` 后背包/装备/效果清空且 `#state=0`，再次 `pit:join` 恢复同套配置，未出现“省掉盾牌或只留盔甲”等情况。
+- **静态检查**：`tools/check_pack.py`（2057 个函数、7245 条引用、1290 个 JSON 有效）、`tools/check_loot.py` 与 `tools/check_dimension_scope.py` 均通过；仅余既有容量/历史 WARN。同步文档：`README.md`、`docs/README.md`、[天坑模式](天坑模式.md)、[天坑初始装备说明](天坑初始装备说明.md)、[天坑地图接口](天坑地图接口.md)、[回归测试清单](回归测试清单.md)、[名称空间结构](名称空间结构.md)。本轮只改函数/战利品表数据与文档，需要重载或重启服务器/重开世界使新战利品表与函数生效。
+
+## 2026-12-27 · 修复天坑重生后只有盔甲、背包为空（未升版，0.9.1；本地改动，未上传 GitHub）
+
+- **根因**：`pit:load` 把 `pit_health` 建成原版只读的 `health` 准则。`pit:player/on_death` 的 `scoreboard players set @s pit_health 0` 实际报 `Scoreboard objective 'pit_health' is read-only`，死亡玩家分数仍为 20；同一 tick 的 `pit:session/tick` 又用 `pit_health=1..` 判断复活，因此 `respawn` 抢先作用在生命值为 0 的旧身体上并清掉 `pit_dead`。原版随后把旧标签复制给新的空背包玩家，分数也仍为正，新玩家不会再触发补发，于是只穿走了盔甲而背包、快捷栏为空；网络延迟/即时重生会放大这个时序窗口。`pit:player/enter` 的 `scoreboard players add @s pit_health 0` 也是无效写入，一并删除。
+- **修复**：[pit:player/on_death](../data/pit/function/player/on_death.mcfunction) 只负责战绩结算并加 `pit_dead` 标记，不再写只读的 `pit_health`；[pit:player/enter](../data/pit/function/player/enter.mcfunction) 删除多余的 `pit_health` 写命令；[pit:session/tick](../data/pit/function/session/tick.mcfunction) 仅对 `pit_dead` 且 `unless data entity @s {Health:0.0f}`（生命值已真正恢复）的玩家调用 [pit:player/respawn](../data/pit/function/player/respawn.mcfunction)。`pit_health` 只留给计分板和 HUD 读取，不再充当可清空的复活门闩。
+- **验证**：本地 Minecraft 26.3 专用服务器测试世界用原版 26.3 客户端 `TestBot` 经 0.16 秒延迟代理、`immediate_respawn=true` 连续击杀 5 次：修复前稳定复现“旧尸被执行 respawn、新玩家空背包”；修复后每次测得的背包为铁剑/铁斧/弓/盾/32 支箭，四槽为四件铁头盔/胸甲/护腿/靴子，效果为饱和 + 跳跃提升 III，`Health 20.0f`、`pit_health 20`、`pit_deaths 0`，标签只剩 `pit_player`（无 `pit_dead`），每次重生分散到新落点。静态检查 `check_pack.py`、`check_loot.py` 通过，`git diff --check` 通过。修复已同步到真实主机存档的数据包目录并逐文件校验一致；主机已退出，下次进入世界即可生效。仅 `/reload` 在已有世界可重载函数，仍建议主机退出重开世界/重启服务器后再实机验收。
+- **同步文档**：[天坑模式](天坑模式.md)、[天坑初始装备说明](天坑初始装备说明.md)、[回归测试清单](回归测试清单.md)。本次不涉及新维度、新群系或战利品表结构。
+
+## 2026-12-27 · 天坑击杀赠金苹果、无自然刷怪与取消边界（未升版，0.9.1；本地改动，未上传 GitHub）
+
+- **有效击杀额外发金苹果**：[pit:reward/kill](../data/pit/function/reward/kill.mcfunction) 在原有金币/经验/连杀结算之后增加 `give @s minecraft:golden_apple 1`，并让击杀奖励提示显示“金苹果 ×1”。只有 `pit:on_kill` 触发且通过 `#state=1` 与在坑内存活 `pit_player` 守卫的有效击杀才执行到这里；满背包按原版 `give` 规则掉落在击杀者位置。商店 60 金币金苹果保留。
+- **天坑维度无自然刷怪**：新增 [pit:arena 群系](../data/pit/worldgen/biome/arena.json)，`natural_mob_spawns` 的怪物/生物/环境/水生/地下水生/地下水下等类别全部为空；[pit:arena 维度](../data/pit/dimension/arena.json) 的 `biome` 改为 `pit:arena`。`pit:session/begin` 在 `forceload` 之后、`map/wipe` 之前执行 `execute in pit:arena run fillbiome -64 -64 -64 63 319 63 pit:arena`，已生成区块与未生成区块都覆盖为目标群系，避免旧区块沿用原群系继续自然刷怪；只影响 `pit:arena`，不改 `gamerule doMobSpawning`/`spawn_monsters`，主世界与其他玩法照常刷怪。地图 `build` 内 `summon` 的自建实体仍可保留。
+- **取消对局边界与高度拦截**：[pit:session/begin](../data/pit/function/session/begin.mcfunction) 成功建场后改为 `execute in pit:arena run worldborder set 59999968` 恢复原版最大世界边界，不再收窄为 ±57/114，也不限制高度；删除 `data/pit/function/map/check_bounds.mcfunction` 与 `data/pit/function/player/return.mcfunction`，[pit:session/tick](../data/pit/function/session/tick.mcfunction) 删除对 `map/check_bounds` 的调用。地图 `meta` 的 `#min_y/#max_y` 与 `storage pit:map active` 仅保留作范围元数据，核心不据此拦人、拉回或重置；`spawn` 只在入场与死亡重生时调用，跑出管理区/超出记录高度不会被拉回。天坑地图接口、一键退出与装备逻辑不变。
+- **验证**：本地 Minecraft 26.3 专用服务器（测试世界，非真实主机存档）同步改动并重启后，备份并移走 `pit:arena` 已生成区块强制重生成：`if biome 0 0 0 pit:arena` 通过、`fillbiome` 报 `No biome entries were changed`；`gamerule spawn_monsters` 仍为 `true`；`worldborder get` 为 `59999968`；`pit:session/begin` 后 `#state=1`、边界仍 `59999968`，`pit:session/tick` 可执行，`pit:stop` 后 `forceload query` 无强制加载区块；服务端无函数/维度加载错误。静态检查 `check_pack.py`（2057 个函数、7245 条引用、521 条宏行、1290 条 JSON 命令行）、`check_dimension_scope.py`、`check_loot.py` 通过（仅既有 9 条 PUBB WARN）。真实客户端击杀发放金苹果、无自然刷怪体感与无边界行为尚未实机验证；击杀发放链由原版 `pit:on_kill` 触发与静态检查确认。仅 `/reload` 不会注册新增群系，旧包/改群系后会出现找不到 `pit:arena` 的报错，主机更新整包后必须退出重开世界或重启服务器。
+- **同步文档**：[天坑模式](天坑模式.md)、[天坑地图接口](天坑地图接口.md)、[回归测试清单](回归测试清单.md)（T1/T5/T6 更新，新增 T7）、[名称空间结构](名称空间结构.md)、[文档索引](README.md)、仓库根 [README](../README.md)。
+
+## 2026-12-27 · 天坑四件铁甲入场直接穿戴（未升版，0.9.1；本地改动，未上传 GitHub）
+
+- [pit:player/equip](../data/pit/function/player/equip.mcfunction) 保留 `loot give @s loot pit:kit/loadout` 发放铁剑/铁斧/弓/盾牌，并新增四条 `loot replace entity @s armor.head|chest|legs|feet loot pit:kit/armor/{helmet,chestplate,leggings,boots}`：入场与死亡重生补发时，四件铁甲直接写入对应盔甲槽，不再占用背包；属性与附魔不变。
+- [pit:kit/loadout](../data/pit/loot_table/kit/loadout.json) 从 8 个固定池拆为 4 个固定池（剑、斧、弓、盾）；四件护甲的不可破坏与保护 I + 耐久 II 拆到 `data/pit/loot_table/kit/armor/` 下 helmet/chestplate/leggings/boots 四张单池表。箭仍由 `give @s minecraft:arrow 32` 发放，发放入口仍只有 `pit:player/equip` 一处。
+- 验证：`tools/check_pack.py .` 通过、`tools/check_loot.py .` 通过；本地 Minecraft 26.3 专用服务器（测试世界）对测试僵尸执行四条 `loot replace entity ... armor.*`，`data get entity` 的 `equipment.head/chest/legs/feet` 四槽均为对应铁甲且带 `minecraft:unbreakable: {}`、`minecraft:enchantments {protection:1, unbreaking:2}`；`pit:kit/loadout` 抽检只产出剑/斧/弓/盾 4 件且附魔正确。真实玩家的 `@s` 入场/重生穿戴与客户端显示尚未实机验收。
+- 同步文档：[天坑初始装备说明](天坑初始装备说明.md)、[天坑模式](天坑模式.md)、[天坑地图接口](天坑地图接口.md)、[回归测试清单](回归测试清单.md)。主机更新整包后需重开世界/重启服务器使新战利品表与函数生效，仅 `/reload` 在已有世界可重载函数与数据包表，但本改动不涉及新维度。
+
 ## 2026-12-26 · PUBB 战利品表综合更新（未升版，0.9.1）
 
 - PUBB 战利品六类/十类重设计、逐抽升档与范围扩充、运行时开箱附魔与混药、空投结构等综合修改已汇入 main。

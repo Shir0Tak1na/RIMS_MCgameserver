@@ -18,7 +18,7 @@ execute unless score @s pit_best matches 0.. run scoreboard players set @s pit_b
 scoreboard players set @s pit_deaths 0
 scoreboard players set @s pit_streak 0
 scoreboard players operation @s pit_rank = @s pit_kills
-scoreboard players add @s pit_health 0
+# pit_health 由只读的 health 准则自动同步，不需要也不能手动写入。
 tag @s add pit_player
 tag @s remove pit_dead
 # 迁移兼容：清理旧版天坑报名残留（game=6）的通用候场标记；新流程不再产生天坑报名。
