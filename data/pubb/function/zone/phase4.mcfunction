@@ -32,6 +32,6 @@ execute unless score cfg_a4on rims_cfg matches 0 if score phase4_time safe_zone 
 execute if score phase4_time safe_zone matches 0 run tellraw @a {"text":"Restricting Game Area...","color":"gold","italic":true}
 execute if score phase4_time safe_zone matches 0 run function pubb:zone/restrict
 execute if score phase4_time safe_zone matches 0 run schedule function pubb:zone/phase_end 1t
-# 终局面板的 phase_bare 就是最后这次缩圈（→7x7）的进度条，不再走 phase_bar0
+# 终局面板的 phase_bare 就是第五次普通缩圈（→11x11）的进度条；然后才进入 DM 等待与→0×0
 
 execute if score phase4_time safe_zone matches 1.. run schedule function pubb:zone/phase4 1t

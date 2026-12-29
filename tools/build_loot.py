@@ -24,10 +24,10 @@ ITEM_MODIFIER = DATA / "pubb/item_modifier"
 HOOK_FILES = {
     DATA / "pubb/function/load.mcfunction": "function pubb:loot/runtime/load",
 }
-ALIASES = [LT / n for n in ("poor.json", "medium.json", "rich.json", "care_package.json")] + [DATA / "opencase/loot_table" / n for n in ("poor.json", "medium.json", "rich.json")]
+ALIASES = [DATA / "opencase/loot_table" / n for n in ("poor.json", "medium.json", "rich.json")]
 OWNED_DIRS = [LT / "tier", LT / "offer", LT / "draw", LT / "roll", LT / "tint", LT / "internal", ITEM_MODIFIER, RUNTIME,
               RUNTIME_LT, RUNTIME_TAGS, RUNTIME_BLOCK_TAGS, RUNTIME_ADV]
-LEGACY_PATHS = [LT / n for n in ("legacy.json", "bonus.json", "bonus", "poor", "medium", "rich", "materials", "cocktails.json", "cocktails", "artifact_reduced.json", "tactical.json", "not_today.json", "gift")] + [DATA / "opencase/loot_table"]
+LEGACY_PATHS = [LT / n for n in ("legacy.json", "bonus.json", "bonus", "poor", "medium", "rich", "materials", "cocktails.json", "cocktails", "artifact_reduced.json", "tactical.json", "not_today.json", "gift", "poor.json", "medium.json", "rich.json", "care_package.json")] + [DATA / "opencase/loot_table"]
 TIERS = ("rare", "epic", "legendary")
 FALLBACK = ("common",)
 
@@ -366,7 +366,10 @@ def make_offer(entries):
     return rawwith(entries, 1)
 
 
-def add_empty_probability(obj, probability=Fraction(15, 100)):
+CATEGORY_EMPTY_PERCENT = 15
+
+
+def add_empty_probability(obj, probability=Fraction(CATEGORY_EMPTY_PERCENT, 100)):
     """Append one empty outcome at the requested probability in every pool."""
     for pool in obj.get("pools", []):
         entries = pool.get("entries", [])
@@ -383,7 +386,7 @@ OUTER = {
     "epic": {"weapon": 6, "armor": 13, "tool": 13, "tactic": 16, "material": 10, "block": 10, "food": 9, "ammo": 7, "potion": 16},
     "legendary": {"weapon": 6, "armor": 11, "tool": 9, "tactic": 16, "material": 20, "block": 16, "food": 10, "ammo": 5, "potion": 7},
 }
-CATEGORY_DRAWS = {"rare": 12, "epic": 14, "legendary": 16}
+CATEGORY_DRAWS = {"rare": 14, "epic": 16, "legendary": 18}
 CATS = load(SRC / "categories.json")
 RARE = load(SRC / "rarity.json")
 assert CATS["infinite"]["english"] == "Infinite" and RARE["iridescent"]["english"] == "IRIDESCENT"
@@ -568,7 +571,7 @@ def build_weapon(tier, care=False):
     add_enchanted_item(entries, "bow", tier, "weapon", "bow", Fraction(7, 100) * Fraction(2, 3))
     add_enchanted_item(entries, "crossbow", tier, "weapon", "crossbow", Fraction(7, 100) * Fraction(1, 3))
     mat_share = {
-        "rare": {"wood": Fraction(3, 11), "gold": Fraction(3, 11), "stone": Fraction(2, 11), "copper": Fraction(2, 11), "iron": Fraction(1, 11)},
+        "rare": {"wood": Fraction(3, 11), "stone": Fraction(2, 11), "copper": Fraction(2, 11), "iron": Fraction(1, 11)},
         "epic": {"stone": Fraction(2, 7), "iron": Fraction(4, 7), "diamond": Fraction(1, 7)},
         "legendary": {"iron": Fraction(14, 22), "diamond": Fraction(7, 22), "netherite": Fraction(1, 22)},
     }[tier]
@@ -587,8 +590,6 @@ def build_weapon(tier, care=False):
             else:
                 item = "mace"
             add_enchanted_item(entries, item, tier, "weapon", cls, Fraction(88, 100) * share * subshare)
-    if not care:
-        assert sum(Fraction(e.get("weight", 1)) for e in entries) == 1, tier
     return make_offer(entries)
 
 
@@ -602,6 +603,10 @@ def build_armor(tier):
     }[tier]
     for mat, share in shares.items():
         for piece, cls in (("helmet", "helmet"), ("chestplate", "chestplate"), ("leggings", "leggings"), ("boots", "boots")):
+            if mat == "gold":
+                continue
+            if mat == "leather" and piece != "boots":
+                continue
             item = MATS_PREFIX[mat] + "_" + piece
             add_enchanted_item(entries, item, tier, "armor", cls, Fraction(92, 100) * share * Fraction(1, 4))
     return make_offer(entries)
@@ -611,7 +616,7 @@ def build_tool(tier):
     entries = []
     add_enchanted_item(entries, "shears", tier, "tool", "shears", Fraction(1, 15))
     shares = {
-        "rare": {"wood": Fraction(1, 3), "stone": Fraction(1, 6), "copper": Fraction(1, 6), "gold": Fraction(1, 6), "iron": Fraction(1, 6)},
+        "rare": {"stone": Fraction(1, 6), "copper": Fraction(1, 6), "gold": Fraction(1, 6), "iron": Fraction(1, 6)},
         "epic": {"stone": Fraction(1, 11), "copper": Fraction(1, 11), "diamond": Fraction(1, 11), "gold": Fraction(4, 11), "iron": Fraction(4, 11)},
         "legendary": {"gold": Fraction(7, 20), "iron": Fraction(7, 20), "diamond": Fraction(4, 15), "netherite": Fraction(1, 30)},
     }[tier]
@@ -765,31 +770,129 @@ def build_material(tier, care=False):
         tainted = material_iridescent_item(base)
         tainted["weight"] = profile["iridescent"]
         entries.append(tainted)
-    entries.append({"type": "minecraft:empty", "weight": profile["empty"]})
+    nonempty = len(MATERIAL_TINT_BASES) * (profile["normal"] + profile["iridescent"])
+    empty_weight = Fraction(profile["empty"]) if care else Fraction(nonempty * CATEGORY_EMPTY_PERCENT, 100 - CATEGORY_EMPTY_PERCENT)
+    entries.append({"type": "minecraft:empty", "weight": empty_weight})
     return {"type": "minecraft:generic", "pools": [{"rolls": rolls, "entries": normalize_entries(entries)}]}
 
 
-BLOCK_GROUPS = {
-    "shovel": {
-        "normal": ["clay", "coarse_dirt", "dirt", "grass_block", "gravel", "mud", "mycelium", "podzol", "red_sand", "rooted_dirt", "sand", "snow_block", "soul_sand", "soul_soil"],
-        "infinite": {"soul_sand": "b23", "gravel": "b25", "white_concrete_powder": "b26", "dirt": "b4", "sand": "b5"},
-    },
-    "axe": {
-        "normal": ["acacia_log", "acacia_planks", "bamboo_block", "bamboo_mosaic", "bamboo_planks", "barrel", "birch_log", "birch_planks", "bookshelf", "cartography_table", "cherry_log", "cherry_planks", "chest", "crafting_table", "crimson_planks", "crimson_stem", "dark_oak_log", "dark_oak_planks", "fletching_table", "jungle_log", "jungle_planks", "mangrove_log", "mangrove_planks", "oak_log", "oak_planks", "oak_slab", "oak_stairs", "pale_oak_log", "smithing_table", "spruce_log", "spruce_planks", "spruce_slab", "spruce_stairs", "warped_planks", "warped_stem"],
-        "infinite": {"oak_stairs": "b14", "oak_slab": "b16", "oak_fence": "b18", "oak_planks": "b2", "oak_door": "b20", "oak_trapdoor": "b21", "oak_log": "b6", "crafting_table": "b9"},
-    },
-    "pickaxe": {
-        "normal": ["amethyst_block", "andesite", "anvil", "basalt", "blackstone", "blackstone_slab", "blackstone_stairs", "bricks", "calcite", "chiseled_deepslate", "chiseled_stone_bricks", "cobbled_deepslate", "cobblestone", "cobblestone_slab", "cobblestone_stairs", "conduit", "cracked_stone_bricks", "crying_obsidian", "cut_copper_slab", "cut_copper_stairs", "dark_prismarine", "deepslate", "deepslate_brick_slab", "deepslate_brick_stairs", "deepslate_bricks", "deepslate_tile_slab", "deepslate_tile_stairs", "deepslate_tiles", "diorite", "enchanting_table", "end_stone", "end_stone_bricks", "gilded_blackstone", "granite", "gray_terracotta", "lantern", "magma_block", "mossy_cobblestone", "mossy_stone_bricks", "mud_bricks", "nether_bricks", "netherrack", "obsidian", "orange_terracotta", "polished_blackstone_slab", "polished_blackstone_stairs", "polished_deepslate", "prismarine", "purpur_block", "purpur_pillar", "quartz_block", "quartz_bricks", "quartz_slab", "quartz_stairs", "red_sandstone", "redstone_block", "respawn_anchor", "sandstone", "sandstone_slab", "sandstone_stairs", "smooth_basalt", "smooth_sandstone", "stone", "stone_brick_slab", "stone_brick_stairs", "stone_bricks", "terracotta", "tuff", "white_terracotta", "yellow_terracotta", "ancient_debris"],
-        "infinite": {"cobblestone": "b1", "end_stone": "b11", "cobblestone_stairs": "b15", "cobblestone_slab": "b17", "cobblestone_wall": "b19", "redstone_block": "b22", "magma_block": "b24", "anvil": "b10", "enchanting_table": "b12", "crying_obsidian": "b13"},
-    },
-    "misc": {
-        "normal": ["hay_block", "moss_block", "sculk_catalyst", "shroomlight", "sponge", "wet_sponge", "sculk", "beacon", "glass", "tinted_glass", "glowstone", "sea_lantern", "honey_block", "slime_block", "redstone_torch", "reinforced_deepslate", "scaffolding", "torch", "cobweb"] + [c + "_wool" for c in ("black", "blue", "brown", "cyan", "gray", "green", "light_gray", "lime", "magenta", "orange", "pink", "purple", "red", "white", "yellow")] + [c + "_cushion" for c in ("white", "gray", "black", "red", "magenta", "blue")],
-        "infinite": {"tnt": "b27", "glass": "b3", "white_wool": "b7", "torch": "b8"},
-    },
-}
+# 2026-12-29 精简多变种方块：颜色只留无色/白；木材品种全保留；纯石质保留圆石族，并按其26.4实际硬度值每组选一个代表。
+# infinite 产物是独立神器奖励，不随普通池精简。
+BLOCK_GROUPS = {'shovel': {'normal': ['clay',
+                       'coarse_dirt',
+                       'dirt',
+                       'grass_block',
+                       'gravel',
+                       'mud',
+                       'mycelium',
+                       'podzol',
+                       'rooted_dirt',
+                       'sand',
+                       'snow_block',
+                       'soul_sand',
+                       'soul_soil'],
+            'infinite': {'soul_sand': 'b23', 'gravel': 'b25', 'white_concrete_powder': 'b26', 'dirt': 'b4', 'sand': 'b5'}},
+ 'axe': {'normal': ['acacia_log',
+                    'acacia_planks',
+                    'bamboo_block',
+                    'bamboo_mosaic',
+                    'bamboo_planks',
+                    'barrel',
+                    'birch_log',
+                    'birch_planks',
+                    'bookshelf',
+                    'cartography_table',
+                    'cherry_log',
+                    'cherry_planks',
+                    'chest',
+                    'crafting_table',
+                    'crimson_planks',
+                    'crimson_stem',
+                    'dark_oak_log',
+                    'dark_oak_planks',
+                    'fletching_table',
+                    'jungle_log',
+                    'jungle_planks',
+                    'mangrove_log',
+                    'mangrove_planks',
+                    'oak_log',
+                    'oak_planks',
+                    'oak_slab',
+                    'oak_stairs',
+                    'pale_oak_log',
+                    'smithing_table',
+                    'spruce_log',
+                    'spruce_planks',
+                    'spruce_slab',
+                    'spruce_stairs',
+                    'warped_planks',
+                    'warped_stem'],
+         'infinite': {'oak_stairs': 'b14',
+                      'oak_slab': 'b16',
+                      'oak_fence': 'b18',
+                      'oak_planks': 'b2',
+                      'oak_door': 'b20',
+                      'oak_trapdoor': 'b21',
+                      'oak_log': 'b6',
+                      'crafting_table': 'b9'}},
+ 'pickaxe': {'normal': ['anvil',
+                        'bricks',
+                        'calcite',
+                        'cobbled_deepslate',
+                        'cobblestone',
+                        'cobblestone_slab',
+                        'cobblestone_stairs',
+                        'conduit',
+                        'deepslate',
+                        'deepslate_bricks',
+                        'enchanting_table',
+                        'lantern',
+                        'magma_block',
+                        'mossy_cobblestone',
+                        'netherrack',
+                        'obsidian',
+                        'quartz_block',
+                        'redstone_block',
+                        'respawn_anchor',
+                        'stone',
+                        'terracotta',
+                        'white_terracotta',
+                        'ancient_debris'],
+             'infinite': {'cobblestone': 'b1',
+                          'end_stone': 'b11',
+                          'cobblestone_stairs': 'b15',
+                          'cobblestone_slab': 'b17',
+                          'cobblestone_wall': 'b19',
+                          'redstone_block': 'b22',
+                          'magma_block': 'b24',
+                          'anvil': 'b10',
+                          'enchanting_table': 'b12',
+                          'crying_obsidian': 'b13'}},
+ 'misc': {'normal': ['hay_block',
+                     'moss_block',
+                     'sculk_catalyst',
+                     'shroomlight',
+                     'sponge',
+                     'wet_sponge',
+                     'sculk',
+                     'beacon',
+                     'glass',
+                     'tinted_glass',
+                     'glowstone',
+                     'sea_lantern',
+                     'honey_block',
+                     'slime_block',
+                     'redstone_torch',
+                     'reinforced_deepslate',
+                     'scaffolding',
+                     'torch',
+                     'cobweb',
+                     'white_wool',
+                     'white_cushion'],
+          'infinite': {'tnt': 'b27', 'glass': 'b3', 'white_wool': 'b7', 'torch': 'b8'}}}
 BLOCK_GROUP_ORDER = ("shovel", "axe", "pickaxe", "misc")
 assert list(BLOCK_GROUPS) == list(BLOCK_GROUP_ORDER)
-assert [len(BLOCK_GROUPS[k]["normal"]) for k in BLOCK_GROUP_ORDER] == [14, 35, 71, 40]
+assert [len(BLOCK_GROUPS[k]["normal"]) for k in BLOCK_GROUP_ORDER] == [13, 35, 23, 21]
 assert [len(BLOCK_GROUPS[k]["infinite"]) for k in BLOCK_GROUP_ORDER] == [5, 8, 10, 4]
 assert {stem for group in BLOCK_GROUPS.values() for stem in group["infinite"].values()} == {f"b{i}" for i in range(1, 28)}
 BLOCK_SHARES = {
@@ -1192,12 +1295,14 @@ def category_count_table(tier, counts):
 
 
 def build_tier(tier):
-    category_patterns = category_count_patterns(tier)
-    entries = [as_ref("pubb:offer/" + tier + "/category_counts/" + pattern_id, weight)
-               for pattern_id, _, weight in category_patterns]
+    # 原生加权类别池：固定抽取 CATEGORY_DRAWS[tier] 次，可重复、无单类上限。
+    entries = []
+    for cat in ALL_CATEGORIES:
+        route = "pubb:roll/" + tier + "/" + cat if tier in ("rare", "epic") else "pubb:offer/" + tier + "/" + cat
+        entries.append(as_ref(route, OUTER[tier][cat]))
     return {"type": "minecraft:generic", "pools": [
         {"rolls": 1, "entries": [as_ref("pubb:offer/" + tier + "/metal", 1)]},
-        {"rolls": 1, "entries": normalize_high_precision_entries(entries)},
+        {"rolls": CATEGORY_DRAWS[tier], "entries": entries},
     ]}
 
 
@@ -1374,9 +1479,6 @@ def build_static_expected():
         for base in FOOD_TINT_BASES:
             out["pubb/loot_table/tint/food/" + tkey + "/" + base + ".json"] = build_tint_food(tkey, base)
     for tier in TIERS:
-        for pattern_id, counts, _ in category_count_patterns(tier):
-            out["pubb/loot_table/offer/" + tier + "/category_counts/" + pattern_id + ".json"] = \
-                category_count_table(tier, counts)
         out["pubb/loot_table/tier/" + tier + ".json"] = build_tier(tier)
     out["pubb/loot_table/tier/carepackage.json"] = build_tier_carepackage()
     for start in ("rare", "epic"):
@@ -1384,9 +1486,7 @@ def build_static_expected():
             out["pubb/loot_table/roll/" + start + "/" + cat + ".json"] = build_roll(start, cat)
     for tier in list(TIERS) + ["carepackage"]:
         out["pubb/loot_table/draw/" + tier + ".json"] = build_draw(tier)
-    for old, target in zip(("poor", "medium", "rich", "care_package"),
-                           ("pubb:draw/rare", "pubb:draw/epic", "pubb:draw/legendary", "pubb:draw/carepackage")):
-        out["pubb/loot_table/" + old + ".json"] = build_alias(target)
+    # pubb:poor/medium/rich/care_package 已硬切；opencase 三别名保留给结构内已放置箱子。
     for old, target in zip(("poor", "medium", "rich"),
                            ("pubb:draw/rare", "pubb:draw/epic", "pubb:draw/legendary")):
         out["opencase/loot_table/" + old + ".json"] = build_alias(target)

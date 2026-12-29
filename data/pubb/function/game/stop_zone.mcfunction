@@ -10,6 +10,8 @@ schedule clear pubb:zone/phase_end
 schedule clear pubb:zone/phase_final
 schedule clear pubb:zone/deathmatch/wait
 schedule clear pubb:zone/deathmatch/shrink
+# 新毒圈引擎：停止缩圈/伤害/显示并清除本局玩家暴露数据
+function pubb:zone/stop
 # 比赛结束：停掉终局空投链与轰炸状态
 schedule clear pubb:final/drop
 schedule clear pubb:final/tick

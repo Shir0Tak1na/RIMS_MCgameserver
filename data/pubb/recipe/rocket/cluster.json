@@ -99,6 +99,12 @@
                     "bold": true,
                     "italic": false,
                     "color": "#ff5555"
+                  },
+                  {
+                    "text": "HANDMADE | 制作",
+                    "bold": true,
+                    "italic": false,
+                    "color": "#3B614D"
                   }
                 ],
                 "minecraft:enchantments": {

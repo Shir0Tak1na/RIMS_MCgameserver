@@ -1,10 +1,12 @@
 # 用法： /function pubb:diag
-execute in pubb:arena run execute store result score #bw rims_game run worldborder get
+scoreboard players set #bw rims_game 0
+execute if score #z_s zone_state matches 1.. run scoreboard players operation #bw rims_game = #z_s zone_state
+execute if score #z_s zone_state matches 1.. run scoreboard players operation #bw rims_game /= #c1000 zone_calc
 scoreboard players set #markers rims_game 0
-execute as @e[type=armor_stand,tag=zonez_centre] run scoreboard players add #markers rims_game 1
+scoreboard players operation #markers rims_game = #z_init zone_state
 
 tellraw @s {"text":"──── R.I.M.S. 状态 ────","color":"#95ffe9","bold":true}
-tellraw @s {"text":"世界边界直径：","color":"gray","extra":[{"score":{"name":"#bw","objective":"rims_game"}},{"text":"   圈心标记：","color":"gray"},{"score":{"name":"#markers","objective":"rims_game"}}]}
+tellraw @s {"text":"毒圈当前边长：","color":"gray","extra":[{"score":{"name":"#bw","objective":"rims_game"}},{"text":"   区域初始化：","color":"gray"},{"score":{"name":"#markers","objective":"rims_game"}}]}
 tellraw @s {"text":"状态机：","color":"gray","extra":[{"score":{"name":"state","objective":"rims_game"}},{"text":"（0空闲 1清场 2建图 3空投 4对局 5终局 6结算 7死斗）"}]}
 tellraw @s {"text":"存活人数：","color":"gray","extra":[{"score":{"name":"alive","objective":"rims_game"}}]}
 execute if score phasepre_time safe_zone matches -9999.. run tellraw @s {"text":"第0阶段剩余：","color":"gray","extra":[{"score":{"name":"phasepre_time","objective":"safe_zone"}}]}

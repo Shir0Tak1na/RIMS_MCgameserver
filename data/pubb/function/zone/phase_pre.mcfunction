@@ -3,8 +3,8 @@ scoreboard players set #hud_src rims_game 1
 execute unless score #border_on rims_game matches 1 run function pubb:zone/border_start
 execute unless score #border_on rims_game matches 1 run scoreboard players set #border_on rims_game 1
 
-# 第 0 阶段：开局准备 60 秒（1200 tick），边界 479，整张地图随便选点
-# 归零后把边界收到 239，然后进入第一阶段
+# 第 0 阶段：Prepare 等待（默认60秒），初始安全区 481 已覆盖整张地图
+# 归零后提交已规划计划，由新引擎从481线性缩向203，缩完再进第一阶段
 bossbar set phase_bar1 visible false
 bossbar set phase_bar2 visible false
 bossbar set phase_bar3 visible false
@@ -25,7 +25,6 @@ execute if score phasepre_time safe_zone matches 200 run title @a actionbar {"te
 # 归零：边界 479 → 239；等这次缩圈真正跑完（由 zphase0 显示进度条并接力）再进第一阶段
 execute if score phasepre_time safe_zone matches 0 run bossbar set phase_barpre visible false
 execute if score phasepre_time safe_zone matches 0 run function pubb:zone/shrink0
-execute if score phasepre_time safe_zone matches 0 run scoreboard players set size_r safe_zone 119
 execute if score phasepre_time safe_zone matches 0 run schedule function pubb:zone/phase0 1t
 
 execute if score phasepre_time safe_zone matches 1.. run schedule function pubb:zone/phase_pre 1t

@@ -3,3 +3,5 @@ data modify storage rims:gr req set value {rule:"keep_inventory",owner:"pubb",va
 function rims:gamerule/acquire with storage rims:gr req
 data modify storage rims:gr req set value {rule:"immediate_respawn",owner:"pubb",val:"true"}
 function rims:gamerule/acquire with storage rims:gr req
+data modify storage rims:gr req set value {rule:"locator_bar",owner:"pubb",val:"false"}
+function rims:gamerule/acquire with storage rims:gr req

@@ -2,9 +2,9 @@
 scoreboard objectives add probe dummy
 scoreboard players set #an probe 0
 tellraw @s [{"text":"── 异常自检 ──","color":"dark_red"}]
-# 1 PUBB 对局中但圈心缺失
-execute if score state rims_game matches 4..7 in pubb:arena unless entity @e[type=armor_stand,tag=zonez_centre,limit=1,distance=0..] run tellraw @s [{"text":"[PUBB] 对局进行中却没有圈心标记：进度条不走、缩圈中心不对","color":"red"}]
-execute if score state rims_game matches 4..7 in pubb:arena unless entity @e[type=armor_stand,tag=zonez_centre,limit=1,distance=0..] run scoreboard players add #an probe 1
+# 1 PUBB 对局中但新毒圈区域未初始化
+execute if score state rims_game matches 4..7 unless score #z_init zone_state matches 1 run tellraw @s [{"text":"[PUBB] 对局进行中但毒圈权威区域未初始化：zone/tick 或 setup 链可能断了","color":"red"}]
+execute if score state rims_game matches 4..7 unless score #z_init zone_state matches 1 run scoreboard players add #an probe 1
 # 2 PUBB 对局中但物资点数为 0
 execute if score state rims_game matches 4..7 if score #loot_pts rims_game matches 0 run tellraw @s [{"text":"[PUBB] 对局进行中但地面物资点为 0：撒点链路可能断了","color":"red"}]
 execute if score state rims_game matches 4..7 if score #loot_pts rims_game matches 0 run scoreboard players add #an probe 1

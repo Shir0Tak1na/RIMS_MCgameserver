@@ -29,6 +29,12 @@ execute in pubb:arena run kill @e[tag=lootglow]
 execute in pubb:arena run kill @e[tag=cp_glow]
 # safe_zone 统一在 load 创建；pubb:zone/reset 只清分不删目标，避免阶段函数 unknown objective
 scoreboard objectives add safe_zone dummy "Safe Zone"
+# 新毒圈权威区域与玩家暴露数据（zone_state 仅 zone 模块可写；zone_calc 为临时/常量）
+scoreboard objectives add zone_state dummy "PUBB Zone State"
+scoreboard objectives add zone_calc dummy "PUBB Zone Scratch"
+scoreboard objectives add zone_exposure dummy "PUBB Zone Exposure"
+scoreboard objectives add zone_join dummy "PUBB Zone Match"
+scoreboard objectives add zone_id dummy "PUBB Zone Match Counter"
 # 异色皮革 / 无限方块 / 无限桶用的辅助计分板
 scoreboard objectives add tint_hp dummy
 scoreboard objectives add inf_guard dummy
@@ -103,3 +109,9 @@ advancement revoke @a only pubb:player/mushroom_hurt_player
 advancement revoke @a only pubb:player/mushroom_attack
 function pubb:ext/load
 function pubb:loot/runtime/load
+# PUBB 不使用原版世界边界：启动/重载时把 arena 的边界固定到极远，清除可能残留的可见旧边界。
+execute in pubb:arena run worldborder set 10000000
+execute in pubb:arena run worldborder center 0 0
+execute in pubb:arena run worldborder damage amount 0
+# 旧版进行中对局（无新区域初始化标记）不做热迁移：直接停止并按流程重置
+function pubb:zone/legacy_stop

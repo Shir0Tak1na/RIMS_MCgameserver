@@ -95,11 +95,13 @@ require(any("@a[scores={trace_win=1..},limit=1,sort=nearest,distance=0..]" in l 
 
 # 5) Probe / Colorparty 低危串维。
 rel = "probe/function/pubb.mcfunction"
-hits = [(n, l) for n, l in lines(rel) if "zonez_centre" in l]
-require(len(hits) == 2 and all("distance=0.." in l for _, l in hits), f"{rel}: 圈心探针必须查 pubb:arena")
+body = [l for _, l in lines(rel)]
+hits = [(n, l) for n, l in lines(rel) if "#z_run zone_state" in l]
+require(len(hits) == 2 and not any("zonez_centre" in l for l in body), f"{rel}: 毒圈探针必须查新的权威 zone_state，而不是旧圈心标记")
 rel = "probe/function/anomaly.mcfunction"
-hits = [(n, l) for n, l in lines(rel) if "zonez_centre" in l]
-require(len(hits) == 2 and all("in pubb:arena" in l and "distance=0.." in l for _, l in hits), f"{rel}: 圈心异常检查必须在 pubb:arena 内并带 distance=0..")
+body = [l for _, l in lines(rel)]
+hits = [(n, l) for n, l in lines(rel) if "#z_init zone_state" in l]
+require(len(hits) == 2 and not any("zonez_centre" in l for l in body), f"{rel}: 毒圈异常检查必须查新的权威 zone_state，而不是旧圈心标记")
 for rel in ["colorparty/function/round/tick.mcfunction", "colorparty/function/round/collapse.mcfunction", "colorparty/function/player/eliminate.mcfunction", "colorparty/function/game/win.mcfunction"]:
     for n, l in lines(rel):
         if "playsound " in l and " 0 201 0 " in l or ("playsound " in l and "~ ~ ~" in l):
