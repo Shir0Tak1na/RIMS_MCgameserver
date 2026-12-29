@@ -1,4 +1,4 @@
-# Kit 5：Crossbow 初始装备发放
+# Kit 5：Crossbow 初始装备发放（支持 rims:layout 自定义物品栏）
 # 诸葛连弩(32发) + 蓝/红不可破坏皮套 + 效率V石镐 + 锋利I石剑 + 3组箭 + 5筑墙砖 + 3珍珠 + 3金苹果
 execute unless score #kit duel_tmp matches 5 run return 0
 gamemode survival @s
@@ -15,18 +15,55 @@ execute if entity @s[tag=duel_p2] run item replace entity @s armor.head with min
 execute if entity @s[tag=duel_p2] run item replace entity @s armor.chest with minecraft:leather_chestplate[minecraft:unbreakable={},minecraft:dyed_color=11546150]
 execute if entity @s[tag=duel_p2] run item replace entity @s armor.legs with minecraft:leather_leggings[minecraft:unbreakable={},minecraft:dyed_color=11546150]
 execute if entity @s[tag=duel_p2] run item replace entity @s armor.feet with minecraft:leather_boots[minecraft:unbreakable={},minecraft:dyed_color=11546150]
-# 主手槽 0：PUBB 诸葛连弩（已装填 32/32）
-loot replace entity @s hotbar.0 loot pubb:item/repeater_crossbow
-# 槽 1：不可破坏锋利 I 石剑；槽 2：不可破坏效率 V 石镐
-item replace entity @s hotbar.1 with minecraft:stone_sword[minecraft:unbreakable={},minecraft:enchantments={"minecraft:sharpness":1}]
-item replace entity @s hotbar.2 with minecraft:stone_pickaxe[minecraft:unbreakable={},minecraft:enchantments={"minecraft:efficiency":5}]
-# 槽 3：3 金苹果；槽 4：3 颗珍珠
-item replace entity @s hotbar.3 with minecraft:golden_apple 3
-item replace entity @s hotbar.4 with minecraft:ender_pearl 3
-# 5 个 PUBB 筑墙砖 + 3 组普通箭（192 支）
+# 按玩家 rims:layout 布局发放武器与补给
+function rims:layout/ensure_uid
+data modify storage rims:layout work.kit set value "duel_crossbow"
+data modify storage rims:layout work.key set value "crossbow"
+data modify storage rims:layout work.def set value "hotbar.0"
+data modify storage rims:layout work.loot set value "pubb:item/repeater_crossbow"
+function rims:layout/place_loot
+data modify storage rims:layout work.key set value "sword"
+data modify storage rims:layout work.def set value "hotbar.1"
+data modify storage rims:layout work.item set value 'minecraft:stone_sword[minecraft:unbreakable={},minecraft:enchantments={"minecraft:sharpness":1}]'
+data modify storage rims:layout work.count set value 1
+function rims:layout/place_item
+data modify storage rims:layout work.key set value "pickaxe"
+data modify storage rims:layout work.def set value "hotbar.2"
+data modify storage rims:layout work.item set value 'minecraft:stone_pickaxe[minecraft:unbreakable={},minecraft:enchantments={"minecraft:efficiency":5}]'
+data modify storage rims:layout work.count set value 1
+function rims:layout/place_item
+data modify storage rims:layout work.key set value "gap"
+data modify storage rims:layout work.def set value "hotbar.3"
+data modify storage rims:layout work.item set value "minecraft:golden_apple"
+data modify storage rims:layout work.count set value 3
+function rims:layout/place_item
+data modify storage rims:layout work.key set value "pearl"
+data modify storage rims:layout work.def set value "hotbar.4"
+data modify storage rims:layout work.item set value "minecraft:ender_pearl"
+data modify storage rims:layout work.count set value 3
+function rims:layout/place_item
+# 5 个 PUBB 筑墙砖：先放 1 个到自定义槽位，再 loot give 4 个自动堆叠到该槽
+data modify storage rims:layout work.key set value "wall_brick"
+data modify storage rims:layout work.def set value "hotbar.5"
+data modify storage rims:layout work.loot set value "pubb:item/wall_brick"
+function rims:layout/place_loot
 loot give @s loot pubb:item/wall_brick
 loot give @s loot pubb:item/wall_brick
 loot give @s loot pubb:item/wall_brick
 loot give @s loot pubb:item/wall_brick
-loot give @s loot pubb:item/wall_brick
-give @s minecraft:arrow 192
+# 3 组普通箭（192 支）
+data modify storage rims:layout work.key set value "arrow1"
+data modify storage rims:layout work.def set value "hotbar.6"
+data modify storage rims:layout work.item set value "minecraft:arrow"
+data modify storage rims:layout work.count set value 64
+function rims:layout/place_item
+data modify storage rims:layout work.key set value "arrow2"
+data modify storage rims:layout work.def set value "hotbar.7"
+data modify storage rims:layout work.item set value "minecraft:arrow"
+data modify storage rims:layout work.count set value 64
+function rims:layout/place_item
+data modify storage rims:layout work.key set value "arrow3"
+data modify storage rims:layout work.def set value "hotbar.8"
+data modify storage rims:layout work.item set value "minecraft:arrow"
+data modify storage rims:layout work.count set value 64
+function rims:layout/place_item

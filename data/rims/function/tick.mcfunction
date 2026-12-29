@@ -9,6 +9,9 @@
 # 通用层：伤害追溯（靠 tag 取追踪名单，跨维度）
 function trace:tick
 
+# 通用层：主世界自定义物品栏编辑器（/trigger rims_layout_cmd 与防丢弃守卫）
+execute in minecraft:overworld run function rims:layout/tick
+
 # PUBB
 execute in pubb:arena run function pubb:tick
 execute in pubb:arena run function pubb:zone/tick
