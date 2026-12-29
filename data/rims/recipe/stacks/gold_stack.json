@@ -1,0 +1,37 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "XX",
+        "XX"
+    ],
+    "key": {
+        "X": "minecraft:gold_ingot"
+    },
+    "result": {
+        "id": "minecraft:horn_coral",
+        "components": {
+                                "custom_data": {
+                                    "custom_item": true,
+                                    "id": "rims:gold_stack",
+                                    "state": 1
+                                },
+                                "minecraft:item_name": {
+                                    "text": "金碇堆 | Gold Stack",
+                                    "color": "#fadc2d",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "金碇堆，方便携带。",
+                                        "color": "#fadc2d",
+                                        "italic": false,
+                                        "bold": false
+                                    }
+                                ],
+                                "minecraft:item_model": "minecraft:yellow_bundle"
+                            },
+        "count": 1
+    }
+}
+                                

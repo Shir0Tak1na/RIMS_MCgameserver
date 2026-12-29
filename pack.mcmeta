@@ -6,15 +6,17 @@
         "color": "#6efff5"
       },
       {
-        "text": "v0.9.1+20261224-221147 · Minecraft 26.3\n",
+        "text": "v0.9.1+20261228-233318 · Minecraft 26.4\n",
         "color": "#95ffe9"
       },
       {
-        "text": "由凌泷泷和 dsh 提供技术支持和更新",
+        "text": "由RIMS Studios提供技术支持和更新",
         "color": "#f2a4e5"
       }
     ],
+    "pack_format": 129,
+    "supported_formats": [48,129],
     "min_format": [121, 0],
-    "max_format": [121, 0]
+    "max_format": [129, 0]
   }
 }

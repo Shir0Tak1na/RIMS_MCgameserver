@@ -1,0 +1,44 @@
+{
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:dead_tube_coral",
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": 1
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "custom_data": {
+                                    "custom_item": true,
+                                    "id": "rims:diamond_stack",
+                                    "state": 1
+                                },
+                                "minecraft:item_name": {
+                                    "text": "钻石堆 | Diamond Stack",
+                                    "color": "#b2fcff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "钻石堆，方便携带。",
+                                        "color": "#b2fcff",
+                                        "italic": false,
+                                        "bold": false
+                                    }
+                                ],
+                                "minecraft:item_model": "minecraft:light_blue_bundle"
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,37 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        " X ",
+        "X X",
+        " X "
+    ],
+    "key": {
+        "X": "minecraft:iron_ingot"
+    },
+    "result": {
+        "id": "minecraft:dead_fire_coral",
+        "components": {
+                                "minecraft:custom_data": {
+                                    "custom_item": true,
+                                    "id": "rims:iron_stack",
+                                    "state": 1
+                                },
+                                "minecraft:item_name": {
+                                    "text": "铁碇堆 | Iron Stack",
+                                    "color": "#FFFFFF",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "铁碇堆，方便携带。",
+                                        "color": "#FFFFFF",
+                                        "italic": false,
+                                        "bold": false
+                                    }
+                                ],
+                                "minecraft:item_model": "minecraft:gray_bundle"
+                            },
+        "count": 1
+    }
+}

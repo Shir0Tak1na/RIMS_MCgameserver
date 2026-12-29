@@ -1,0 +1,12 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "ingredients": [
+            "minecraft:dead_brain_coral"
+    ],
+    "result": {
+        "id": "minecraft:copper_ingot",
+        "components": {
+        },
+        "count": 4
+    }
+}

@@ -1,0 +1,12 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "ingredients": [
+            "minecraft:horn_coral"
+    ],
+    "result": {
+        "id": "minecraft:gold_ingot",
+        "components": {
+        },
+        "count": 4
+    }
+}

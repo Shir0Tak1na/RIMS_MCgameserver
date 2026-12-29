@@ -1,0 +1,44 @@
+{
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:dead_fire_coral",
+                    "modifier": [
+                        {
+                            "type": "minecraft:set_count",
+                            "count": 1
+                        },
+                        {
+                            "type": "minecraft:set_components",
+                            "components": {
+                                "custom_data": {
+                                    "custom_item": true,
+                                    "id": "rims:iron_stack",
+                                    "state": 1
+                                },
+                                "minecraft:item_name": {
+                                    "text": "铁碇堆 | Iron Stack",
+                                    "color": "#FFFFFF",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "铁碇堆，方便携带。",
+                                        "color": "#FFFFFF",
+                                        "italic": false,
+                                        "bold": false
+                                    }
+                                ],
+                                "minecraft:item_model": "minecraft:gray_bundle"
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

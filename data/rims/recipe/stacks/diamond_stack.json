@@ -1,0 +1,36 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "XX",
+        "XX"
+    ],
+    "key": {
+        "X": "minecraft:diamond"
+    },
+    "result": {
+        "id": "minecraft:dead_tube_coral",
+        "components": {
+                                "minecraft:custom_data": {
+                                    "custom_item": true,
+                                    "id": "rims:diamond_stack",
+                                    "state": 1
+                                },
+                                "minecraft:item_name": {
+                                    "text": "钻石堆 | Diamond Stack",
+                                    "color": "#b2fcff",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "text": "钻石堆，方便携带。",
+                                        "color": "#b2fcff",
+                                        "italic": false,
+                                        "bold": false
+                                    }
+                                ],
+                                "minecraft:item_model": "minecraft:light_blue_bundle"
+                            },
+        "count": 1
+    }
+}
