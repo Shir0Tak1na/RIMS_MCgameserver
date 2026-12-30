@@ -15,3 +15,6 @@ include 'modules:rims-services'
 include 'modules:rims-persistence'
 include 'modules:rims-data'
 include 'modules:rims-core'
+
+// RFM-007 experiment only; this branch is not merged into production.
+include 'spikes:rfm-007'

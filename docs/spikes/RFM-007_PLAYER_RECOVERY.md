@@ -1,0 +1,104 @@
+# RFM-007 — Player Recovery Snapshot Spike
+
+- 日期：2026-12-30（Asia/Shanghai）
+- 分支：`spike/rfm-007-player-recovery`，基于本地 `fabric/rewrite` 提交 `30e43c9a`（全部本地，不 push、不建远端 tag）。
+- 试验模块：`:spikes:rfm-007`，Fabric/Loom 仅服务端实验模组，**不依赖也不进入任何生产模块或正式 JAR**。
+- **结论：整个 RFM-007 门槛暂记 `Inconclusive`。核心恢复协议与真实崩溃后登录恢复已验证；目标维度不可用的安全返回点降级、真实网络断线 I/O 窗口、死亡/重生标记行为与生产性能预算仍未完成，因此不把 RFM-007 关闭、不开放 Phase 3。**
+
+## 1. 目标、边界与结果概览
+
+工程预案 v1.1 §5 RFM-007 要求验证：服务器线程采集；不可变 DTO 持久化；耐久记录成功后才修改玩家；I/O 期间断线；恢复标记与玩家数据保存一致；重复/部分恢复；目标维度不可用安全返回；强制崩溃后登录恢复。通过条件是快照不丢失、不因重复应用复制/丢失物品；不能保证的场景必须明确降级。
+
+本 Spike 完成一个可运行的纵向实验：纯 Java 恢复协议内核 + 实际 Fabric 持久化附件/玩家 NBT 适配器 + 隔离 Dedicated Server 真实客户端强制杀进程后的自动登录恢复。**不是生产 PlayerSession/GameInstance 实现。**
+
+| 验收项 | 证据强度 | 结论 |
+|---|---|---|
+| 玩家状态仅在服务器线程采集/应用 | 自动线程守卫测试 + 最终实机日志均为 `Server thread`；适配器 `server.isSameThread` fail-closed | 已验证（实验范围） |
+| 不可变快照/记录持久化 | `RecoveryRecord` 防御复制与载荷 SHA-256，22 项自动测试 + 实际 NBT 1748B | 已验证为不透明字节 DTO，非最终领域模型 |
+| 先耐久写记录再修改玩家 | `PERSISTED` 与 `ARMED` 两次 force+rename；测试在初始/武装写失败均无标记、无修改 | 已验证 |
+| 玩家在 I/O 期间断线 | 确定性故障注入在两次写入完成时模拟断线并重连；无标记无修改，孤儿记录归档 | 内核已验证；未做真实网络竞态 |
+| 标记与玩家保存一致性 | 实机 `save-all flush` 后磁盘玩家 NBT 同时有探针物品/经验改变与持久标记；异常分支归档/保留 | 主路径实机验证；见死亡缺口 |
+| 重复/部分恢复 | 保存失败后重登再恢复、部分 apply 异常保留标记后第二次恢复；全部幂等收敛 | 内核故障注入已验证 |
+| 强制崩溃后登录恢复 | `taskkill /F /T` 杀最终 JAR 服务端；重启后真实客户端登录自动还原并落盘 | **最终产物实机通过** |
+| 目标维度不可用安全返回/降级审计 | 仅有通用 apply 异常保留标记并阻止进入；无安全点降级实现 | **未验证，门禁缺口** |
+| 数据驱动 V2 范围 | 捕获整个原版玩家 NBT 并整体 load | 仅原型证明；生产须字段白名单/独立 schema |
+
+## 2. 实现结构（仅 `spikes/rfm-007`）
+
+包 `io.github.shir0tak1na.rims.spike.recovery`。
+
+| 组件 | 职责 |
+|---|---|
+| `PlayerRecoveryPort` | 服务器线程端口：会话 token、恢复标记、capture/apply、实验性 armMutation、saveNow、blockJoin |
+| `RecoveryRecord` | 不可变记录：record/player UUID、instanceId、时间、phase、尝试次数、错误、载荷副本与 SHA-256 |
+| `RecoveryCodec` | 魔数 `RIMS` + version 1 二进制；严格拒绝错版本、截断、尾随字节、非法 UUID/phase、载荷或哈希篡改 |
+| `FileRecoveryStore` | 每条记录独立 `.rimsrec`：写临时文件→`FileChannel.force(true)`→同目录 `ATOMIC_MOVE` 替换→目录 force 尽力而为 |
+| `RecoveryService` | 服务器线程状态机；begin 的两段后台耐久写经 `server.execute` 返回；重登恢复以玩家内标记为最终权威 |
+| `FabricPlayerRecoveryPort` | 真实 MC 26.4.1 适配：Fabric `AttachmentRegistry` 持久字符串标记，`TagValueOutput.saveWithoutId` 抓取、`TagValueInput`+`player.load` 恢复，同步客户端组件；`saveEverything` 落盘 |
+| `RimsRecoverySpikeMod` / `RimsRecoveryCommands` | `ServerPlayerEvents.JOIN` 自动恢复；`AFTER_RESPAWN` 仅记录标记；诊断命令（实验包） |
+
+### 状态与恢复规则
+
+- 记录 phase：`CAPTURED`（内存初始）→ `PERSISTED`（第一次耐久写）→ `ARMED`（第二次耐久写）→ `RESTORING`（尝试次数+1）→ `RESTORED`；失败为 `RECOVERY_REQUIRED`；无标记清理为 `ARCHIVED`。phase 只是审计/诊断；是否恢复只由玩家存档里的标记决定。
+- 标记为持久附件 `rims-rfm007-spike:recovery_marker`，值为 `rims-recovery/v1:<canonical-uuid>`，注册 `persistent(Codec.STRING)` 且 **`copyOnDeath=true`**；序列化器只支持字符串，严格格式由 `RecoveryMarker` 再校验。真实崩溃日志证明其随玩家 NBT 保存。
+- begin：在服务器线程校验会话/已有标记/同玩家 in-flight，捕获后立即形成不可变记录；IO 线程只拿字节数组/不可变记录，不持有活 `ServerPlayer`；每个 IO 完成回调重新验证 `player.connection` 身份、未断开、未移除且仍是登录列表同一对象。
+- 若写持久记录失败、或回调发现断线/关服：不设置标记、不执行 mutation；已写入的孤儿记录没有权威性。
+- 登录恢复：无标记→不触碰玩家；有记录则把非归档旧记录写成 `ARCHIVED`。有标记→校验标记与记录身份/哈希；写 `RESTORING`→apply→清除标记→强制保存玩家→写 `RESTORED`。缺失/损坏/串人或非法标记→保留现场并 `blockJoin`。
+- apply 或 clear 失败→保留标记并写 `RECOVERY_REQUIRED`，阻止进入，重试依赖 apply 幂等；保存失败→保留失败审计并阻止继续，磁盘旧标记存在时下次登录重放。审计写失败不谎报完全成功，标为 `RESTORED_AUDIT_WARNING`，已保存玩家不回滚。
+- `armMutation` 是 Spike 专用可见探针：把实时背包替换为 3 颗命名钻石、经验等级 +111、生命 -3；生产中应由受保护的 PlayerMutationPlan 接管，绝不能按实验命令直接上线。
+
+## 3. 自动验证结果（22/22）
+
+| 测试类 | 数量 | 覆盖 |
+|---|---:|---|
+| `RecoveryRecordCodecTest` | 6 | 各 phase/二进制载荷往返；防御复制与逐字节哈希敏感性；字段/载荷上限；压缩诊断；标记严格格式；错魔数/版本/尾随/截断；载荷与存储哈希篡改 |
+| `FileRecoveryStoreTest` | 3 | 不存在目录只读且不创建；排序/覆盖/新实例读回/无临时残留；截断/翻转/删除检测 |
+| `RecoveryProtocolTest` | 13 | 两阶段耐久后 arm；保存失败/崩溃重放幂等；初始写后断线；ARMED 写后断线；第一/第二写失败；mutation 失败保留标记；部分 apply 失败后重试；缺失/损坏/非法/他人记录隔离；已标记重复 begin 拒绝；捕获失败；同玩家并发/pending 拒绝；审计/归档写失败；错误线程 fail-closed |
+
+22/22 通过；最终全仓 clean gate 实际执行生产模块 92 项 + 本 Spike 22 项 = **114 项，0 failures/errors/skipped**（忽略的 `spikes/rfm-012`、`spikes/rfm-013` 历史构建输出不在 task graph，不计入）。RFM-006 OK 7 条声明 project 边；生产打包 80/80、classCount 64、errors []。
+
+## 4. 真实客户端 + 强制崩溃实机验证（最终构建）
+
+隔离目录 `_rfm007_spike_server_final_20261230` 从干净的既有 26.4.1 服务端副本建立，只装 Fabric API 与最终 Spike JAR；正式 `_rims_fabric_m0_server` 未运行/未改。绑定 `127.0.0.1:25579`，online-mode true、白名单仅 `Sh1noMio`。测试结束临时 op 已撤回。
+
+- 最终实验 JAR：`rims-rfm007-spike-0.1.0-m0.jar`，44,601 bytes，SHA-256 `da2b8663da9da84ca4e52170d3240171385b71ac29e4ea4ca5ff58ae5175fe40`。
+- 20:32:00 真实 MC 26.4.1 客户端 `Sh1noMio` 登录；JOIN 自动恢复日志 `NO_MARKER_NO_RECORD`，未执行任何覆盖。初始可见状态：xpLevel=0, xpTotal=0, health=20, food=20，槽位 9 有 1 个手写 RIMS `EMT 发射器`（原版 paper）。
+- 20:32:10 玩家执行 `/rimsrecover begin`：`capture thread=Server thread`，1748 bytes 玩家 NBT，含 Inventory/Xp*/Health/food*/Pos/Rotation/Dimension/attributes/EnderItems 等，`attachmentsStripped=true`（快照不携带旧标记），载荷 SHA-256 `3af25f89c55a8cc459e3b1bdc71c7641115eb34fbbfe0747f8841823406781a8`。
+- mutate 前日志：xpLevel=0, health=20, items=[9:1xEMT 发射器[minecraft:paper]]；mutate 后：xpLevel=111, xpTotal=0, xpProgress=0.14625446, health=17.0, items=[0:3xRIMS Recovery Mutation Probe[minecraft:diamond]]。`begin_result status=ARMED recordId=9e7d2b88-1184-4791-aae9-6db174ae7a75`。
+- 20:32:28 控制台 `save-all flush` 成功；`rimsrecover records` 读回唯一记录 `phase=ARMED attempts=0 payload=1748B sha256=3af25f89…81a8`。
+- **强杀前磁盘核验**：`world/players/data/1334961f-2909-4ef9-ae72-260213eccb23.dat` 解压后 2225 bytes（压缩 1117 bytes，文件 SHA-256 `26a481162ee22310767d27c2b95400351c6acee779f3376aafb25eda91645bde`）同时包含 `fabric:attachments`、附件名、探针物品名 `RIMS Recovery Mutation Probe`；二进制标记值 `rims-recovery/v1:9e7d2b88-1184-4791-aae9-6db174ae7a75`。恢复记录 `.rimsrec` 1943 bytes，SHA-256 `059ece3fba91a18099232e373e0445b28c623b783bf72f8e1d2fc07de76dbe7e`，phase=ARMED。
+- **强制崩溃**：`taskkill /F /T /PID 20360` 成功终止服务端 PID 20360 与子进程 32176；驱动记录非零退出码 1，25579 无监听，Java 进程不存在。没有走 `stop`/保存钩子；可复现日志未出现正常关闭行。
+- **重启后自动登录恢复**：服务端 20:32:58 就绪；20:33:00 认证、20:33:01 登录。`RIMS_RECOVERY apply_before`（Server thread）读到磁盘恢复的实时状态 xpLevel=111, xpTotal=0, health=20.0, items=[0:3xRIMS Recovery Mutation Probe] 且 marker=上述值；`apply_after` 变为 xpLevel=0, xpTotal=0, health=20.0, food=20, items=[9:1xEMT 发射器[minecraft:paper]]；`join_result status=RESTORED recordId=9e7d…7a75 markerPresent=false detail=attempt 1; player restored, saved and marker cleared`。日志里的 `Sh1noMio moved too quickly!` 是恢复位置后原版移动校验警告，未阻止恢复/存档。
+- 20:33:16 `rimsrecover records` 读回 phase=RESTORED attempts=1 payload sha 不变；随后正常 `stop` 退出码 0、端口释放。
+- **恢复后磁盘核验**：玩家文件压缩 1215 bytes（解压 2365 bytes，SHA-256 `ab303e32786cc4903e481322e0c0f9e4bd6b9c61b2c3774b837a2292d3551c07`）不再含探针名、附件名或标记值，仍含 `rims:item` 身份与 `EMT` 显示名；记录文件 1946 bytes SHA-256 `498849f87e15bcf814714771771fde42f5d37a18aac9626bea8fe0e637b28a31`，phase=RESTORED attempts=1。
+- 归档原始日志（UTF-8/LF，完整）：[强杀前](evidence/rfm007-final-crash-before.log)（92 行，8867 bytes，SHA-256 `c521ffc2…255a`）；[重启恢复后](evidence/rfm007-final-recovered.log)（97 行，8087 bytes，SHA-256 `c01f12a2…62a3`）。
+- 附历史记录：首次成功运行使用仅日志格式不同的中间构建 `e45a8451…`（同一协议结果，证据 [崩溃前](evidence/rfm007-live-crash-before.log)、[恢复后](evidence/rfm007-live-preliminary-recovered.log)）；最终报告/哈希以 `da2b8663…` 的 final 日志为准。两次都证实恢复成功。
+
+## 5. 复现命令
+
+```bash
+export JAVA_HOME='/d/MovedFromC/.vscode/extensions/redhat.java-1.59.0-win32-x64/jre/25.0.5.1-win32-x86_64'
+export PATH="$JAVA_HOME/bin:/c/Users/30904/AppData/Local/Programs/Python/Python312:$PATH"
+export RIMS_PYTHON='C:/Users/30904/AppData/Local/Programs/Python/Python312/python.exe'
+cd _rims_repo
+# 专项（纯 Java + Fabric 映射编译）
+./gradlew :spikes:rfm-007:test --rerun-tasks --no-daemon --console=plain
+# 全仓构建/边界/生产打包（还需真实客户端的手动阶段另见 §4）
+./gradlew clean build verifyModuleBoundaries verifyPackaging --no-daemon --console=plain
+```
+
+隔离服：把 `spikes/rfm-007/build/libs/rims-rfm007-spike-0.1.0-m0.jar` 与 Fabric API 放入全新 Java25 MC26.4.1 服务端 mods（不要同时放生产 RIMS 入口）；白名单/临时 op 仅测试账号。命令：`/rimsrecover status`、`/rimsrecover begin`、`/rimsrecover recover`、`/rimsrecover save`、`/rimsrecover records`；控制台 `save-all flush` 后强杀进程，重启再登录。真实客户端无法由 JUnit 代替；手动步骤需记录哈希与日志。
+
+## 6. 已知缺口与生产化建议（决定 Inconclusive）
+
+1. **维度不可用降级未实现**：适配器只是把保存的完整 NBT load 回同一玩家。目标维度缺失时如何切安全返回点、保留原目标/降级原因审计、安全重定位与客户端同步，均未设计/实测；当前通用 apply 异常只保留标记并拒绝进入，是 fail-closed 而不是规范要求的可用降级。
+2. **真实断线竞态未实测**：断线窗口用确定性内核故障注入与回调会话 token 校验验证，未在独立服务器用真实网络延迟复现；真实连接/断线保存路径仍需专门测试。
+3. **死亡复制未实测**：已声明 `copyOnDeath=true` 且 AFTER_RESPAWN 只记日志，但本轮没有让玩家死亡/重生验证新实体是否携带标记；不能把注册选项当行为已实测。
+4. **部分恢复重试/隔离仅内核**：真实客户端只测单次成功 apply；`RECOVERY_REQUIRED` 阻止加入、缺失/损坏隔离、审计失败警告是模拟故障注入证据。
+5. **全量 NBT 过宽**：实测捕获包含 recipeBook、EnderItems、attributes、Brain、UUID 等并非全部归 RIMS 修改；生产必须冻结 allowlist/schema 与逐字段恢复进度，不能直接复制原型。
+6. **性能未测**：登录恢复在服务器线程同步读/校验/写/保存；记录小、实测正常，但没有大背包/高并发玩家基准、登录超时或 tick 预算证明。Windows 目录 fsync 只能尽力而为；本次是进程强杀证明，不等于断电/磁盘谎报写入证明。
+7. **非生产集成**：未接 GameInstance/PlayerSession/PlayerMutationPlan，无保留期清理策略/管理员恢复 UI/审计轮转；实验代码不得合并为 Phase3 业务。
+
+## 7. 决策
+
+保留“服务器线程捕获不可变快照 → 两段耐久记录 → 玩家内持久标记与数据一起保存 → 标记总是权威 → 恢复幂等且保存后再写已恢复审计”的方向作为后续风险关闭的核心候选。先补齐维度降级、死亡复制、真实断线与性能验证，再由架构负责人决定是否提升为正式契约；当前状态 `Inconclusive`，其他 Phase 2 与 Phase 3 门禁不变。

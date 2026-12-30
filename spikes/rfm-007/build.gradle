@@ -1,0 +1,20 @@
+plugins { id 'net.fabricmc.fabric-loom' version "${loom_version}" }
+
+// RFM-007 experiment only. No dependency on production modules.
+base { archivesName = 'rims-rfm007-spike' }
+loom { mods { rfm007 { sourceSet sourceSets.main } } }
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    testImplementation "org.junit.jupiter:junit-jupiter:${junit_version}"
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+processResources {
+    def modVersion = project.version.toString()
+    inputs.property 'version', modVersion
+    filesMatching('fabric.mod.json') { expand 'version': modVersion }
+}
+tasks.named('test') {
+    systemProperty 'java.awt.headless', 'true'
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "rims-rfm007-spike",
+  "version": "${version}",
+  "name": "RIMS RFM-007 Player Recovery Spike",
+  "description": "Independent experiment for durable player recovery snapshots and persisted recovery markers. Not a production runtime.",
+  "environment": "server",
+  "entrypoints": {
+    "main": ["io.github.shir0tak1na.rims.spike.recovery.RimsRecoverySpikeMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4.1",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

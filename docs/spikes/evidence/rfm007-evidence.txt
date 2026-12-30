@@ -1,0 +1,37 @@
+RFM-007 Player Recovery Snapshot Spike — 可复现证据摘要（2026-12-30 Asia/Shanghai）
+
+分支: spike/rfm-007-player-recovery，基于 fabric/rewrite@30e43c9a；全部本地，无 push、无远端 tag。
+最终结论: 整体 RFM-007 Inconclusive（核心路径已实测，维度降级等缺口未验证），不关闭 Phase2、不开放 Phase3。
+
+最终实验产物
+- _rims_repo/spikes/rfm-007/build/libs/rims-rfm007-spike-0.1.0-m0.jar
+- 44601 bytes；SHA-256 da2b8663da9da84ca4e52170d3240171385b71ac29e4ea4ca5ff58ae5175fe40
+- 仅独立 :spikes:rfm-007，不进生产 JAR；正式 modules/rims-core/build/libs/rims-0.1.0-m0.jar 仍 108854 bytes / 22c39528781070731de0d835c8c21708c2da2f93e88240c40d8a64db1ce75285。
+
+自动测试（最终全仓 clean gate）
+- 本 Spike 22/22：RecoveryRecordCodecTest 6、FileRecoveryStoreTest 3、RecoveryProtocolTest 13；0 failures/errors/skipped。
+- 实际执行生产模块 92 + 本 Spike 22 = 114 tests，全部通过；生产打包80/80，RFM-006 OK 7条声明边。旧的 ignored rfm012/rfm013 build test-results 不在task graph，不计入。
+- 命令: ./gradlew :spikes:rfm-007:test --rerun-tasks --no-daemon --console=plain
+- 全仓: ./gradlew clean build verifyModuleBoundaries verifyPackaging --no-daemon --console=plain -> BUILD SUCCESSFUL in 32s。
+
+最终构建真实客户端与强制崩溃（隔离 _rfm007_spike_server_final_20261230）
+- 20:32:00 MC26.4.1 Sh1noMio登录：NO_MARKER_NO_RECORD；xp0 health20 food20 items=[9:1xEMT 发射器[minecraft:paper]]。
+- 20:32:10 begin: capture Server thread 1748 bytes，attachmentsStripped=true，payload SHA256 3af25f89c55a8cc459e3b1bdc71c7641115eb34fbbfe0747f8841823406781a8；recordId 9e7d2b88-1184-4791-aae9-6db174ae7a75；两阶段 durable writes 后 status=ARMED。
+- mutation: xpLevel 0->111, xpTotal0, xpProgress0->0.14625446, health20->17(capture后即时)，items EMT发射器 -> 3xRIMS Recovery Mutation Probe(minecraft:diamond)。
+- 20:32:28 save-all flush完成；records phase=ARMED attempts=0 payload1748B。
+- 强杀前磁盘 player dat: compressed1117/nbt2225 bytes SHA256 26a481162ee22310767d27c2b95400351c6acee779f3376aafb25eda91645bde；含 fabric:attachments、附件名、标记值 rims-recovery/v1:9e7d2b88-1184-4791-aae9-6db174ae7a75、探针物品名。
+- 强杀前记录: 1943 bytes SHA256 059ece3fba91a18099232e373e0445b28c623b783bf72f8e1d2fc07de76dbe7e，ARMED。
+- taskkill /F /T /PID 20360 返回0，杀 PID20360及子进程32176；驱动 exit1，端口无LISTEN，Java进程不存在。
+- 重启: 20:32:58 ready；20:33:00认证，20:33:01登录。apply_before Server thread读到磁盘探针物品/xpLevel111/marker；apply_after xpLevel0 xpTotal0 xpProgress0 health20 food20 items=[9:1xEMT发射器 paper]，marker在apply_after仍存在(清除步骤随后)。join_result status=RESTORED recordId9e7d…7a75 markerPresent=false detail=attempt1 restored saved marker cleared。
+- 原版日志有 moved too quickly WARN，未妨碍恢复/保存。
+- 20:33:16 records phase=RESTORED attempts=1 payloadsha不变；正常stop exit0；ops.json还原[]；端口无LISTEN。
+- 恢复后磁盘 player dat: compressed1215/nbt2365 bytes SHA256 ab303e32786cc4903e481322e0c0f9e4bd6b9c61b2c3774b837a2292d3551c07；不含附件名/标记值/探针名，仍含 rims:item 与 EMT 显示名。
+- 恢复后记录: 1946 bytes SHA256 498849f87e15bcf814714771771fde42f5d37a18aac9626bea8fe0e637b28a31，RESTORED attempts=1。
+
+归档原始日志（UTF-8/LF）
+- docs/spikes/evidence/rfm007-final-crash-before.log: 92行8867B SHA256 c521ffc2b647b9bbb821e728d31570b57ae8c9d38435bf477b442eb193bf255a
+- docs/spikes/evidence/rfm007-final-recovered.log: 97行8087B SHA256 c01f12a260043b770de710bed721da7bf9eb2aded1d06eda0594e7c044fa62a3
+- 历史中间构建 e45a8451…也成功；仅日志格式不同，证据 rfm007-live-crash-before.log 与 rfm007-live-preliminary-recovered.log；最终哈希以上述 da2b8663… 为准。
+
+未关闭缺口（详见 docs/spikes/RFM-007_PLAYER_RECOVERY.md §6）
+维度不可用安全返回/降级审计未实现；真实网络 I/O 断线竞态未实机；死亡/重生 copyOnDeath 仅配置/回调日志，未实测；部分恢复/隔离/审计失败为内核故障注入；全量NBT范围过宽；无性能/掉电证明；非生产集成。
