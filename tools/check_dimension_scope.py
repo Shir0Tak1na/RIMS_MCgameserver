@@ -78,6 +78,16 @@ hits = [(n, l) for n, l in lines(rel) if "@e[type=item,tag=corpse_drop" in l]
 require(len(hits) == 28 and all("distance=0.." in l for _, l in hits), f"{rel}: 28 处 corpse_drop 最近物品查找都必须带 distance=0..")
 for rel, needle in [("pubb/function/killfeed/attack.mcfunction", "@a[tag=kf_hurt,limit=1,sort=nearest,distance=0..]"), ("pubb/function/itemkiller.mcfunction", "kill @e[type=item,distance=0..]")]:
     require(sum(needle in l for _, l in lines(rel)) == (2 if "attack" in rel else 1), f"{rel}: 缺少限域写法 {needle}")
+for rel in ("pubb/function/killfeed/hurt.mcfunction", "pubb/function/killfeed/attack.mcfunction"):
+    body = lines(rel)
+    require(len(body) >= 2 and body[0][1].startswith("advancement revoke @s") and body[1][1] == "execute unless dimension pubb:arena run return 0", f"{rel}: 只有 revoke 可无条件执行，其余须先限定 pubb:arena")
+
+# 3b) SWON：近战归因必须先限定 swon:arena 且受害者查找与后续分发均带 distance=0..。
+rel = "swon/function/trace_adapt/attack.mcfunction"
+body = lines(rel)
+require(len(body) >= 2 and body[0][1].startswith("advancement revoke @s") and body[1][1] == "execute unless dimension swon:arena run return 0", f"{rel}: 只有 revoke 可无条件执行，其余须先限定 swon:arena")
+require(sum("@a[tag=swon_alive,tag=swon_hit_recv,limit=1,sort=nearest,distance=0..]" in l for _, l in body) == 2, f"{rel}: 受害者归因缺少 distance=0.. 维度限制")
+require(any("@a[tag=swon_alive,distance=0..]" in l for _, l in body), f"{rel}: 后续 swon:disaster/player_attack/victim 分发缺少 distance=0.. 维度限制")
 
 # 4) Bridge：只处理已在场内的未编队玩家；原因适配只在 arena 写账。
 rel = "bridge/function/tick.mcfunction"
