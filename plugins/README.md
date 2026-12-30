@@ -1,0 +1,50 @@
+# R.I.M.S. Paper 插件组（多模块工程）
+
+本目录将 `RIMS_MCgameserver` 数据包按模块拆分为 **9 个独立的 Paper 26.4 插件**（Java 25 + Gradle 9.9.4），所有插件可按需独立装卸。
+
+## 模块与依赖
+
+| 插件 Jar | 类型 | 依赖 | 状态 |
+|---|---|---|---|
+| `rims-core` | 核心前置 | 无 | ✅ 已实现（Plan / Signup / LobbyBar / Dim / Music / Sidebar / GameRule / Transfer / Structure / Probe） |
+| `rims-trace` | 可选前置 | `rims-core` | ✅ 已实现（通用伤害追溯、ActionBar、淘汰公示、排行榜） |
+| `rims-colorparty` | 独立玩法 | `rims-core` | ✅ 已实现（色盲派对） |
+| `rims-pit` | 独立玩法 | `rims-core` | ✅ 已实现（天坑随时直入 + YAML 档案 + 商店 + 转生 + 自动退坑挂点） |
+| `rims-bridge` | 独立玩法 | `rims-core`（可选 `rims-trace`） | ✅ 已实现（战桥 5 段 NBT 结构拼接 + 红蓝分队 + 阶梯补箭 + 加时赛） |
+| `rims-duel` | 独立玩法 | `rims-core`（可选 `rims-trace`） | ✅ 已实现（5 模式、双地图池、观战系统、伤害与回复战报） |
+| `rims-fbo` | 独立玩法 | `rims-core` | ✅ 已实现（3 模式、3 种 MapGen 擂台、临时羊毛与天空补给） |
+| `rims-swon` | 独立玩法 | `rims-core`（可选 `rims-trace`） | 🚧 骨架就绪 |
+| `rims-pubb` | 独立玩法 | `rims-core`（可选 `rims-trace`） | 🚧 骨架就绪 |
+
+## 构建方式
+
+在 `plugins/` 目录下执行：
+
+```bash
+./gradlew build collectJars
+```
+
+Windows PowerShell：
+
+```powershell
+.\gradlew.bat build collectJars
+```
+
+构建完成后，全部 9 个独立 `.jar` 会统一汇总到 `plugins/build/dist/`，按需复制到 Paper 服务端的 `plugins/` 目录即可。
+
+## 命令速查
+
+- **核心框架 (`rims-core`)**：
+  - `/rims signup join|leave|status`
+  - `/rims plan status|cancel`
+  - `/rims music status|stop|lobby`
+  - `/rims dim where|back|evacuate`
+  - `/rims probe [all|anomaly]`
+- **伤害追溯 (`rims-trace`)**：
+  - `/trace panel`、`/trace last`、`/trace probe`
+- **色盲派对 (`rims-colorparty`)**：
+  - `/colorparty start|test|join|leave|stop|status|debug build|debug skip`
+- **天坑 (`rims-pit`)**：
+  - `/pit start|join|leave|shop|prestige|stop|status`
+- **战桥 (`rims-bridge`)**：
+  - `/bridge start|test|join|leave|team red|blue|clear|stop|status|debug build`

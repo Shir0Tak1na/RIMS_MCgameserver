@@ -1,0 +1,16 @@
+name: RIMSPubb
+version: '${version}'
+main: cn.rims.pubb.PubbPlugin
+api-version: '${apiVersion}'
+description: R.I.M.S. PlayerUnknown's BattleBlock (PUBB) Minigame
+authors: [Shir0Tak1na, RIMS Studios]
+dependencies:
+  server:
+    RIMSCore:
+      load: BEFORE
+      required: true
+      join-classpath: true
+    RIMSTrace:
+      load: BEFORE
+      required: false
+      join-classpath: true

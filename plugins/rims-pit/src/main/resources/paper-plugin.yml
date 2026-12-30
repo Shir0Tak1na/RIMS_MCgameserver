@@ -1,0 +1,12 @@
+name: RIMSPit
+version: '${version}'
+main: cn.rims.pit.PitPlugin
+api-version: '${apiVersion}'
+description: R.I.M.S. The Pit Standalone Minigame
+authors: [Shir0Tak1na, RIMS Studios]
+dependencies:
+  server:
+    RIMSCore:
+      load: BEFORE
+      required: true
+      join-classpath: true

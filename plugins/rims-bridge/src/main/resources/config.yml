@@ -1,0 +1,13 @@
+# R.I.M.S. The Bridge Configuration
+lobby-time-seconds: 60
+min-players: 2
+max-players: 100
+target-goals: 5
+time-limit-seconds: 600
+respawn-delay-ticks: 60
+restore-on-goal: true
+arrow-max: 3
+arrow-base-ticks: 300
+arrow-step-ticks: 40
+arrow-min-ticks: 20
+auto-balance: true

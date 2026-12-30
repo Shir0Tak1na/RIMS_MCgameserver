@@ -1,0 +1,13 @@
+# R.I.M.S. The Pit Configuration
+max-level: 10
+xp-per-level: 100
+level-reward: 50
+kill-gold: 15
+kill-xp: 10
+prestige-max: 10
+prices:
+  gapple: 60
+  pearl: 30
+  steak: 12
+  arrows: 10
+map-id: 1

@@ -1,0 +1,12 @@
+name: RIMSFbo
+version: '${version}'
+main: cn.rims.fbo.FboPlugin
+api-version: '${apiVersion}'
+description: R.I.M.S. Force Back Others Minigame
+authors: [Shir0Tak1na, RIMS Studios]
+dependencies:
+  server:
+    RIMSCore:
+      load: BEFORE
+      required: true
+      join-classpath: true

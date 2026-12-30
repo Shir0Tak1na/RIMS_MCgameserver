@@ -1,0 +1,12 @@
+name: RIMSColorParty
+version: '${version}'
+main: cn.rims.colorparty.ColorPartyPlugin
+api-version: '${apiVersion}'
+description: R.I.M.S. ColorParty Minigame
+authors: [Shir0Tak1na, RIMS Studios]
+dependencies:
+  server:
+    RIMSCore:
+      load: BEFORE
+      required: true
+      join-classpath: true

@@ -1,0 +1,6 @@
+name: RIMSCore
+version: '${version}'
+main: cn.rims.core.RimsCorePlugin
+api-version: '${apiVersion}'
+description: R.I.M.S. Core Framework (Plan, Signup, Dimensions, Music, Sidebar, GameRule, Transfer, Probe)
+authors: [Shir0Tak1na, RIMS Studios]

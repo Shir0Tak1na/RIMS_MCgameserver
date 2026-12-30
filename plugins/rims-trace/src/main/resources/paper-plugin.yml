@@ -1,0 +1,12 @@
+name: RIMSTrace
+version: '${version}'
+main: cn.rims.trace.RimsTracePlugin
+api-version: '${apiVersion}'
+description: R.I.M.S. Universal Damage Trace Engine
+authors: [Shir0Tak1na, RIMS Studios]
+dependencies:
+  server:
+    RIMSCore:
+      load: BEFORE
+      required: true
+      join-classpath: true

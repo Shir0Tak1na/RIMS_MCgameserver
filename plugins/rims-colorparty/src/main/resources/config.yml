@@ -1,0 +1,13 @@
+# R.I.M.S. ColorParty Configuration
+lobby-time-seconds: 60
+min-players: 2
+max-players: 100
+wait-start-ticks: 200
+wait-step-ticks: 20
+wait-min-ticks: 60
+fall-delay-ticks: 40
+fall-buffer-blocks: 3
+round-gap-ticks: 20
+clump-start: 4
+pvp: false
+regen-floor-each-round: true

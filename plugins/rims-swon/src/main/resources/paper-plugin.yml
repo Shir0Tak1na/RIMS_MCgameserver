@@ -1,0 +1,16 @@
+name: RIMSSwon
+version: '${version}'
+main: cn.rims.swon.SwonPlugin
+api-version: '${apiVersion}'
+description: R.I.M.S. Sky With Only Natural-disasters (SWON) Minigame
+authors: [Shir0Tak1na, RIMS Studios]
+dependencies:
+  server:
+    RIMSCore:
+      load: BEFORE
+      required: true
+      join-classpath: true
+    RIMSTrace:
+      load: BEFORE
+      required: false
+      join-classpath: true

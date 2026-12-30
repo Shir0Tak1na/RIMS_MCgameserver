@@ -1,0 +1,9 @@
+# R.I.M.S. Force Back Others Configuration
+lobby-time-seconds: 60
+min-players: 2
+max-players: 8
+to-top-duration-seconds: 180
+arrow-interval-ticks: 100
+pearl-interval-ticks: 200
+refill-interval-ticks: 1200
+temp-wool-ticks: 100

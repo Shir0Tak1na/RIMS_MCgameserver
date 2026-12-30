@@ -1,0 +1,16 @@
+# R.I.M.S. Core Configuration
+lobby:
+  world: "world"
+  x: -361.0
+  y: 92.0
+  z: -307.0
+  yaw: 0.0
+  pitch: 0.0
+
+music:
+  # MUSIC | MASTER | UI | RECORDS
+  sound-source: "MUSIC"
+
+plan:
+  # 备场最大兜底超时（tick，默认 2400 = 2 分钟）
+  prepare-timeout-ticks: 2400

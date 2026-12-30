@@ -1,0 +1,16 @@
+name: RIMSDuel
+version: '${version}'
+main: cn.rims.duel.DuelPlugin
+api-version: '${apiVersion}'
+description: R.I.M.S. 1v1 Duel Minigame
+authors: [Shir0Tak1na, RIMS Studios]
+dependencies:
+  server:
+    RIMSCore:
+      load: BEFORE
+      required: true
+      join-classpath: true
+    RIMSTrace:
+      load: BEFORE
+      required: false
+      join-classpath: true
