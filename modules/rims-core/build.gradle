@@ -1,0 +1,60 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+base {
+    archivesName = 'rims'
+}
+
+loom {
+    mods {
+        rims {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+def bundledModules = [
+    ':modules:rims-api',
+    ':modules:rims-services',
+    ':modules:rims-persistence',
+    ':modules:rims-data',
+]
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    bundledModules.each { implementation project(it) }
+    testImplementation "org.junit.jupiter:junit-jupiter:${junit_version}"
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+processResources {
+    def modVersion = project.version.toString()
+    inputs.property 'version', modVersion
+    filesMatching('fabric.mod.json') {
+        expand 'version': modVersion
+    }
+}
+
+// RFM-004: merge first-party module classes into the only installable Mod JAR.
+// Third-party dependencies stay external (Fabric Loader / Fabric API).
+tasks.named('jar', Jar) {
+    bundledModules.each { modulePath ->
+        dependsOn "${modulePath}:classes"
+        from project(modulePath).sourceSets.main.output
+    }
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+// The distributable is the remapped JAR. Do not generate a sources JAR that could
+// be mistaken for a second installable artifact.
+tasks.configureEach { task ->
+    if (task.name == 'sourcesJar' || task.name == 'remapSourcesJar') {
+        task.enabled = false
+    }
+}

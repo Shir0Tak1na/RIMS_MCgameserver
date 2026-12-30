@@ -1,0 +1,17 @@
+pluginManagement {
+    repositories {
+        maven {
+            name = 'Fabric'
+            url = 'https://maven.fabricmc.net/'
+        }
+        gradlePluginPortal()
+    }
+}
+
+rootProject.name = 'rims'
+
+include 'modules:rims-api'
+include 'modules:rims-services'
+include 'modules:rims-persistence'
+include 'modules:rims-data'
+include 'modules:rims-core'

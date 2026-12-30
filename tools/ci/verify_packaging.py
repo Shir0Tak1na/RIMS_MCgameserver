@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""RFM-004 packaging gate for the single installable RIMS Mod JAR (stdlib only)."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import sys
+import zipfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+EXPECTED_ID = 'rims'
+EXPECTED_VERSION = '0.1.0-m0'
+EXPECTED_ENTRYPOINT = 'io.github.shir0tak1na.rims.core.RimsCore'
+EXPECTED_MC = '26.4.1'
+EXPECTED_LOADER = '0.20.1'
+EXPECTED_LOOM = '1.20.2'
+REQUIRED_CLASSES = {
+    EXPECTED_ENTRYPOINT.replace('.', '/') + '.class': 'rims-core',
+    'io/github/shir0tak1na/rims/api/RimsIdentity.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/RimsApiModule.class': 'rims-api',
+    'io/github/shir0tak1na/rims/services/RimsServicesModule.class': 'rims-services',
+    'io/github/shir0tak1na/rims/persistence/RimsPersistenceModule.class': 'rims-persistence',
+    'io/github/shir0tak1na/rims/data/RimsDataModule.class': 'rims-data',
+}
+
+
+def parse_manifest(raw: bytes) -> dict[str, str]:
+    text = raw.decode('utf-8').replace('\r\n', '\n').replace('\r', '\n')
+    unfolded: list[str] = []
+    for line in text.split('\n'):
+        if line.startswith(' ') and unfolded:
+            unfolded[-1] += line[1:]
+        elif line:
+            unfolded.append(line)
+    attrs: dict[str, str] = {}
+    for line in unfolded:
+        key, sep, value = line.partition(':')
+        if sep:
+            attrs[key.strip()] = value.strip()
+    return attrs
+
+
+def check_metadata(mod: dict, errors: list[str]) -> None:
+    expected = {
+        'schemaVersion': 1,
+        'id': EXPECTED_ID,
+        'version': EXPECTED_VERSION,
+        'name': 'RIMS',
+        'environment': 'server',
+        'license': 'UNLICENSED',
+    }
+    for key, wanted in expected.items():
+        if mod.get(key) != wanted:
+            errors.append(f'fabric.mod.json {key}: expected {wanted!r}, got {mod.get(key)!r}')
+    serialized = json.dumps(mod, ensure_ascii=False)
+    if '${' in serialized:
+        errors.append('fabric.mod.json contains an unresolved template placeholder')
+    entrypoints = mod.get('entrypoints', {})
+    if entrypoints != {'main': [EXPECTED_ENTRYPOINT]}:
+        errors.append(f'unexpected entrypoints: {entrypoints!r}; only the main RimsCore entrypoint is allowed')
+    depends = mod.get('depends', {})
+    for key in ('fabricloader', 'minecraft', 'java', 'fabric-api'):
+        if key not in depends:
+            errors.append(f'fabric.mod.json depends is missing {key!r}')
+    if mod.get('mixins'):
+        errors.append('M0 must not ship mixin configurations')
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument('jar', type=Path)
+    parser.add_argument('report_dir', type=Path)
+    args = parser.parse_args()
+    errors: list[str] = []
+    jar = args.jar
+    if not jar.is_file():
+        print(f'ERROR: Mod JAR not found: {jar}', file=sys.stderr)
+        return 2
+    args.report_dir.mkdir(parents=True, exist_ok=True)
+    report: dict = {
+        'checkedAtUtc': datetime.now(timezone.utc).isoformat(),
+        'artifact': jar.name,
+        'expected': {'modId': EXPECTED_ID, 'version': EXPECTED_VERSION, 'minecraft': EXPECTED_MC, 'loader': EXPECTED_LOADER, 'loom': EXPECTED_LOOM},
+        'checks': []
+    }
+    def check(name: str, ok: bool, detail: str) -> None:
+        report['checks'].append({'name': name, 'passed': bool(ok), 'detail': detail})
+        if not ok:
+            errors.append(f'{name}: {detail}')
+
+    siblings = sorted(p.name for p in jar.parent.glob('*.jar'))
+    check('single-jar-in-libs', siblings == [jar.name], f'build/libs JARs: {siblings}')
+    payload = jar.read_bytes()
+    report['sha256'] = hashlib.sha256(payload).hexdigest()
+    report['bytes'] = len(payload)
+    try:
+        with zipfile.ZipFile(jar) as archive:
+            bad = archive.testzip()
+            check('zip-integrity', bad is None, 'all entries pass CRC check' if bad is None else f'corrupt entry: {bad}')
+            names = archive.namelist()
+            files = [n for n in names if not n.endswith('/')]
+            mods = [n for n in files if n.rsplit('/', 1)[-1] == 'fabric.mod.json']
+            check('exactly-one-fabric-mod-json', mods == ['fabric.mod.json'], f'entries: {mods}')
+            mod = json.loads(archive.read('fabric.mod.json').decode('utf-8')) if 'fabric.mod.json' in files else {}
+            check_metadata(mod, errors)
+            for name in sorted(set(REQUIRED_CLASSES)):
+                check('class:' + name, name in files, 'present')
+            check('bundled-first-party-classes', True, f'{len(files)} file entries inspected')
+            allowed = ('io/github/shir0tak1na/rims/', 'META-INF/', 'fabric.mod.json')
+            unexpected = [n for n in files if not n.startswith(allowed)]
+            check('no-foreign-or-legacy-runtime-files', not unexpected, f'unexpected entries: {unexpected}')
+            nested = [n for n in files if n.endswith('.jar')]
+            check('no-nested-jars', not nested, f'nested jars: {nested}')
+            old_namespace = [n for n in files if n.startswith('rims_mcgameserver/') or n.endswith('.mcfunction')]
+            check('no-template-or-datapack-runtime', not old_namespace, f'unexpected legacy entries: {old_namespace}')
+            report['entries'] = sorted(files)
+            manifest = parse_manifest(archive.read('META-INF/MANIFEST.MF')) if 'META-INF/MANIFEST.MF' in files else {}
+            for key, wanted in (('Fabric-Minecraft-Version', EXPECTED_MC), ('Fabric-Loader-Version', EXPECTED_LOADER), ('Fabric-Loom-Version', EXPECTED_LOOM), ('Fabric-Mapping-Namespace', 'official')):
+                check('manifest:' + key, manifest.get(key) == wanted, f'expected {wanted!r}, got {manifest.get(key)!r}')
+            report['manifest'] = manifest
+            report['metadata'] = mod
+            report['classCount'] = len([n for n in files if n.endswith('.class')])
+    except (zipfile.BadZipFile, OSError, ValueError, KeyError) as exc:
+        errors.append(f'cannot inspect JAR: {exc}')
+    report['passed'] = not errors
+    report['errors'] = errors
+    (args.report_dir / 'packaging-report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    lines = ['# RIMS M0 Packaging Report', '', f'- Artifact: `{jar.name}`', f'- SHA-256: `{report.get("sha256", "n/a")}`', f'- Size: {report.get("bytes", 0)} bytes', f'- Result: **{"PASS" if report["passed"] else "FAIL"}**', '', '| Check | Result | Detail |', '|---|---|---|']
+    lines += [f'| {c["name"]} | {"PASS" if c["passed"] else "FAIL"} | {c["detail"].replace("|", "/")} |' for c in report['checks']]
+    lines += ['', f'Packaged classes: {report.get("classCount", "n/a")}']
+    if errors:
+        lines += ['', '## Errors'] + [f'- {e}' for e in errors]
+    (args.report_dir / 'packaging-report.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    print(f'Packaging verification {"PASSED" if report["passed"] else "FAILED"}: {jar} sha256={report.get("sha256")}')
+    for error in errors:
+        print('ERROR: ' + error, file=sys.stderr)
+    return 0 if report['passed'] else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

@@ -1,0 +1,35 @@
+# Gradle / build outputs
+.gradle/
+build/
+**/build/
+out/
+classes/
+bin/
+
+# IDE
+.idea/
+.vscode/
+.settings/
+*.iml
+.classpath
+.project
+*.launch
+
+# Fabric / local test runtime
+run/
+.fabric/
+
+# Logs and crash artifacts
+*.log
+hs_err_*.log
+replay_*.log
+*.hprof
+*.jfr
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+*.DS_Store
+Thumbs.db

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "rims",
+  "version": "${version}",
+  "name": "RIMS",
+  "description": "RIMS server-side minigame runtime for Fabric. M0 bootstrap only.",
+  "authors": [
+    "Shir0Tak1na"
+  ],
+  "contact": {
+    "sources": "https://github.com/Shir0Tak1na/RIMS_MCgameserver"
+  },
+  "license": "UNLICENSED",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "io.github.shir0tak1na.rims.core.RimsCore"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4.1",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

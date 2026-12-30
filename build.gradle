@@ -1,0 +1,38 @@
+plugins {
+    id 'base'
+}
+
+allprojects {
+    group = providers.gradleProperty('rims_group').get()
+    version = providers.gradleProperty('rims_version').get()
+    repositories {
+        mavenCentral()
+    }
+}
+
+subprojects {
+    plugins.withId('java') {
+        def javaVersion = JavaLanguageVersion.of(providers.gradleProperty('java_version').get().toInteger())
+        java {
+            toolchain {
+                languageVersion = javaVersion
+            }
+        }
+        tasks.withType(JavaCompile).configureEach {
+            options.release = javaVersion.asInt()
+            options.encoding = 'UTF-8'
+        }
+        tasks.withType(Test).configureEach {
+            useJUnitPlatform()
+        }
+    }
+}
+
+tasks.register('verifyPackaging', Exec) {
+    group = 'verification'
+    description = 'Checks the installable RIMS Mod JAR metadata and contents.'
+    dependsOn ':modules:rims-core:jar'
+    def jarFile = layout.projectDirectory.file('modules/rims-core/build/libs/rims-' + version + '.jar')
+    def reportDir = layout.buildDirectory.dir('reports/rims')
+    commandLine 'python', layout.projectDirectory.file('tools/ci/verify_packaging.py').asFile, jarFile.asFile, reportDir.get().asFile
+}
