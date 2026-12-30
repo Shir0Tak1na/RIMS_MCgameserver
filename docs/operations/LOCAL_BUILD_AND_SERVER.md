@@ -16,7 +16,7 @@ java -version   # openjdk 25.0.5.1, Temurin
 
 ```bash
 cd _rims_repo
-./gradlew clean build verifyPackaging --no-daemon --console=plain
+./gradlew clean build verifyModuleBoundaries verifyPackaging --no-daemon --console=plain
 ```
 
 - Windows niugit MSYS 的 `cygpath --path --mixed` 会把单个 `APP_HOME` 的盘符冒号当路径列表分隔符，首次报 `Unable to access jarfile D;/...`。已只在 `gradlew` 把 `APP_HOME` 转换改为不带 `--path` 的 `cygpath --mixed`，并设置可执行位；wrapper JAR 和下载的 Gradle 版本未改。

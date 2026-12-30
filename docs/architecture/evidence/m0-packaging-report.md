@@ -1,8 +1,8 @@
 # RIMS M0 Packaging Report
 
 - Artifact: `rims-0.1.0-m0.jar`
-- SHA-256: `110ee387053f52de8aafb9047e88e77e258ae236aa7e5792b4f88dbbedc2dc5b`
-- Size: 6296 bytes
+- SHA-256: `e5cf6a3f7fc3905fe961f95b89d666a01b25d09785278754d1d4e1343df9800f`
+- Size: 6392 bytes
 - Result: **PASS**
 
 | Check | Result | Detail |

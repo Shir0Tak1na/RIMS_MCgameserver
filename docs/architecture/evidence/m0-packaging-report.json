@@ -1,5 +1,5 @@
 {
-  "checkedAtUtc": "2026-12-30T10:24:15.335997+00:00",
+  "checkedAtUtc": "2026-12-30T10:48:27.715992+00:00",
   "artifact": "rims-0.1.0-m0.jar",
   "expected": {
     "modId": "rims",
@@ -95,8 +95,8 @@
       "detail": "expected 'official', got 'official'"
     }
   ],
-  "sha256": "110ee387053f52de8aafb9047e88e77e258ae236aa7e5792b4f88dbbedc2dc5b",
-  "bytes": 6296,
+  "sha256": "e5cf6a3f7fc3905fe961f95b89d666a01b25d09785278754d1d4e1343df9800f",
+  "bytes": 6392,
   "entries": [
     "META-INF/MANIFEST.MF",
     "fabric.mod.json",

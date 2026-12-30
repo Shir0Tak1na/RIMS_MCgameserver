@@ -1,43 +1,40 @@
 # RIMS Fabric Server Mod
 
-R.I.M.S 的 Fabric 服务端模组工作树。旧 Datapack 已冻结为历史基线；本分支从空历史开始，不加载旧 `.mcfunction`、scoreboard 或 storage。
+R.I.M.S 的 Fabric 服务端模组工作树。旧 Datapack 已冻结为历史基线；`fabric/rewrite` 从空历史开始，不加载旧 `.mcfunction`、scoreboard 或 storage。
 
-## 当前状态（2026-12-30）
+## 当前状态（2026-12-30，Phase 1 工程门禁）
 
-- 当前分支：`fabric/rewrite`（orphan，本地 `main` 与远端 `origin/main` 保持旧 Datapack，不推送）。
-- 旧版冻结 tag：`legacy-datapack-frozen-26.4.1` → `7f72172b4ccf6f9d7c16f18638948ec51303335283142043152d0d35ce502313`。
-- 最新验证提交：`bef1b2cce1e867645817d90f0e19c9bb5148561da68273aeff09fe2c5ddb522e`（第一提交 `6bbe665`）。
-- 产品版本：`0.1.0-m0`，Mod ID / namespace：`rims`，环境：`server`。
-- 已在本机通过的 M0 切片：Gradle multi-project 空骨架、Java 25 编译、3 个单元测试、单一 JAR 合并与元数据校验、隔离 Fabric Dedicated Server 启动 + RIMS 初始化日志 + 服务器列表协议查询 + 正常 `stop`。
-- 2026-12-30 18:43 实机连接：总负责人由 26.4.1 客户端直连 `127.0.0.1:25579` 并确认 `Passed.`；服务端日志记录正版 UUID 校验、`Sh1noMio joined the game`、在线 1/5、正常断开与服务器退出码 0。该客户端所在 Fabric-Vanilla 实例被 PCL 检测到已放置的 `rims-0.1.0` JAR，因此这是真实客户端连接证据，但**不是移除 RIMS JAR 后纯原版客户端的对照测试**。
-- 尚未完成：移除 RIMS JAR 的严格纯原版客户端对照、GitHub Actions 远端执行、RFM-004 的后续高级映射场景、RFM-005/006 正式关闭、Phase 2 风险 Spike。因此不宣称整个 Phase 1 已验收关闭，Phase 3 运行时业务未开工。
+- 当前分支 `fabric/rewrite`（orphan，仅本地）；旧 `main` 与远端 `origin/main` 保持旧 Datapack，未 push。
+- 旧版本地冻结 tag `legacy-datapack-frozen-26.4.1` → `7f72172b4ccf6f9d7c16f18638948ec51303335283142043152d0d35ce502313`。
+- RFM-004 扩大验证提交 `03cad777e19763f5dd4ba29d93a4016c73ad1ccd0aa832b1219eea4b9580a428`：`rims-api` 自身应用 Loom 1.20.2，公开 `RimsIdentity.identifier()` 返回真实 `net.minecraft.resources.Identifier`，编译并单测调用成功；Fabric API 公共 `Event`/`ServerLifecycleEvents` 类型对子项目可见。核心仍合并唯一可安装 JAR。
+- RFM-006：`./gradlew verifyModuleBoundaries` 检查全部声明的 project 依赖边（当前 6 条合法）；注入 `rims-services -> rims-persistence` 负向测试时任务以退出码 1 拒绝。
+- 当前本地产物 `rims-0.1.0-m0.jar`：6392 bytes，SHA-256 `e5cf6a3f7fc3905fe961f95b89d666a01b25d09785278754d1d4e1343df9800f`；4/4 单测通过；编译/打包/全新本地 clone 构建与全新目录 Dedicated Server 烟雾均通过。
+- 真实 26.4.1 客户端直连已由负责人确认 `Passed.`（2026-12-30 18:43），服务端登录/在线/正常断开有日志。该次使用前一构建 `110ee387…c2dc5b`，且客户端实例中 PCL 已检测到 RIMS JAR；当前 `e5cf6a3f…9800f` 已重跑真实服务端烟雾，但未重新请负责人做客户端登录，也不冒称已做无 JAR 的纯原版对照。
+- GitHub Actions 工作流已加入边界检查步骤但未推送/未远端执行；RFM-004 限定范围的 Loom 打包路径已验证，Mixin/access widener/客户端开发源集/资源包高级场景未测。Phase 2 的 RFM-007..014 风险 Spike 均尚未通过，Phase 3 运行时业务未开工。
 
-## 文档入口
+## 文档
 
-- [旧 Datapack 本地冻结记录](docs/legacy/LEGACY_FREEZE.md)
-- [版本基线](docs/architecture/BUILD_BASELINE.md)
+- [Phase 1 状态与证据](docs/architecture/PHASE1_STATUS.md)
+- [模块依赖规则（RFM-006）](docs/architecture/MODULE_DEPENDENCY_RULES.md)
 - [RFM-004 Loom 多项目打包 Spike](docs/architecture/RFM-004_LOOM_SPIKE.md)
-- [M0 验证证据](docs/architecture/evidence/m0-packaging-report.md)
-- [本地构建与 Dedicated Server 复现](docs/operations/LOCAL_BUILD_AND_SERVER.md)
+- [构建基线](docs/architecture/BUILD_BASELINE.md)
+- [旧 Datapack 本地冻结记录](docs/legacy/LEGACY_FREEZE.md)
+- [本地构建、服务器与候选 CI 最小复现](docs/operations/LOCAL_BUILD_AND_SERVER.md)
 
-## 构建
-
-需要 JDK 25。本机 PATH 默认仍是 Java 17，构建前先把 `JAVA_HOME` 指向 VS Code 自带的 Temurin 25（见操作文档）。
+## 一键本地门禁
 
 ```bash
 export JAVA_HOME='/d/MovedFromC/.vscode/extensions/redhat.java-1.59.0-win32-x64/jre/25.0.5.1-win32-x86_64'
 export PATH="$JAVA_HOME/bin:$PATH"
 cd _rims_repo
-./gradlew clean build verifyPackaging --no-daemon --console=plain
+./gradlew clean build verifyModuleBoundaries verifyPackaging --no-daemon --console=plain
 ```
-
-产物只有 `modules/rims-core/build/libs/rims-0.1.0-m0.jar`；它包含 6 个自有类（核心 + 4 个运行时模块的标记/身份类）且只有一个 `fabric.mod.json`。本阶段不包含游戏规则、服务、持久化或任何旧数据包逻辑。
 
 ## 分支与远端约束
 
 ```text
-main  = 旧 Datapack（拉取后 7f72172b，本地 tag 冻结，原样保留）
-fabric/rewrite = 新的 Fabric 产品历史（当前检出，全部本地）
+main           = 旧 Datapack（7f72172b，本地 tag 冻结，原样保留）
+fabric/rewrite = 新 Fabric 产品历史（当前检出，全部本地）
 ```
 
-在总负责人确认新架构实跑验收前，不创建远端 tag、不 push 任何分支。`E:\githubREPO\rims_fabric_construct` 的既有模板仅作参考，未修改。
+在总负责人明确批准推送前，不 push、不创建远端 tag。`E:\githubREPO\rims_fabric_construct` 既有模板仅参考，未修改。
