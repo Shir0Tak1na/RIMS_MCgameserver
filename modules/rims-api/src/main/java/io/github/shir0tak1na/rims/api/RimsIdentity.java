@@ -2,6 +2,7 @@ package io.github.shir0tak1na.rims.api;
 
 import java.util.Objects;
 import java.util.regex.Pattern;
+import net.minecraft.resources.Identifier;
 
 /** Stable product identity shared by RIMS runtime modules. */
 public final class RimsIdentity {
@@ -19,5 +20,10 @@ public final class RimsIdentity {
             throw new IllegalArgumentException("Invalid RIMS identifier path: " + path);
         }
         return NAMESPACE + ":" + path;
+    }
+
+    /** Typed Minecraft identifier for Fabric/Minecraft-facing API boundaries. */
+    public static Identifier identifier(String path) {
+        return Identifier.fromNamespaceAndPath(NAMESPACE, path);
     }
 }

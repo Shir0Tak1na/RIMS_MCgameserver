@@ -9,6 +9,8 @@ class RimsIdentityTest {
     @Test
     void buildsNamespacedIdentifiers() {
         assertEquals("rims:pubb/emt_launcher", RimsIdentity.id("pubb/emt_launcher"));
+        assertEquals("rims:pubb/emt_launcher", RimsIdentity.identifier("pubb/emt_launcher").toString());
+        assertEquals("rims", RimsIdentity.identifier("pubb/emt_launcher").getNamespace());
     }
 
     @Test

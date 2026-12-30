@@ -6,6 +6,10 @@ allprojects {
     group = providers.gradleProperty('rims_group').get()
     version = providers.gradleProperty('rims_version').get()
     repositories {
+        maven {
+            name = 'Fabric'
+            url = 'https://maven.fabricmc.net/'
+        }
         mavenCentral()
     }
 }
@@ -24,6 +28,62 @@ subprojects {
         }
         tasks.withType(Test).configureEach {
             useJUnitPlatform()
+        }
+    }
+}
+
+// RFM-006: fail the build on any declared project dependency outside the allowed direction.
+gradle.projectsEvaluated {
+    def corePath = ':modules:rims-core'
+    def apiPath = ':modules:rims-api'
+    def staticRuntimeModules = [
+        ':modules:rims-services',
+        ':modules:rims-persistence',
+        ':modules:rims-data',
+    ]
+    def edges = [] as LinkedHashSet
+    rootProject.subprojects.each { p ->
+        p.configurations.each { cfg ->
+            cfg.dependencies.findAll { it instanceof org.gradle.api.artifacts.ProjectDependency }.each { dep ->
+                edges << [from: p.path, to: dep.path, configuration: cfg.name]
+            }
+        }
+    }
+    def capturedEdges = edges.collect { it.asImmutable() }
+    tasks.register('verifyModuleBoundaries') {
+        group = 'verification'
+        description = 'RFM-006: checks declared Gradle project dependency directions.'
+        inputs.property('projectEdges', capturedEdges.collect { "${it.from}->${it.to}" })
+        doLast {
+            def allowedTargets = { String from ->
+                if (from == corePath) {
+                    return new HashSet<String>([apiPath] + staticRuntimeModules)
+                }
+                if (from == apiPath) {
+                    return new HashSet<String>()
+                }
+                if (from in staticRuntimeModules) {
+                    return new HashSet<String>([apiPath])
+                }
+                if (from.contains(':games:')) {
+                    // Future game modules may use public API only, never another game or core.
+                    return new HashSet<String>([apiPath])
+                }
+                return new HashSet<String>()
+            }
+            def violations = []
+            capturedEdges.each { edge ->
+                def allowed = allowedTargets(edge.from)
+                def ok = allowed.contains(edge.to)
+                logger.lifecycle("RIMS_DEPENDENCY ${ok ? 'ALLOWED' : 'FORBIDDEN'} ${edge.from} -> ${edge.to} [${edge.configuration}]")
+                if (!ok) {
+                    violations << "${edge.from} -> ${edge.to} [${edge.configuration}]".toString()
+                }
+            }
+            if (!violations.isEmpty()) {
+                throw new GradleException('RFM-006 module dependency violation(s): ' + violations.join('; '))
+            }
+            logger.lifecycle("RFM-006 OK: ${capturedEdges.size()} declared project dependency edges checked.")
         }
     }
 }

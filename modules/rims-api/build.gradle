@@ -1,8 +1,14 @@
 plugins {
     id 'java-library'
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
 }
 
+// RFM-004: rims-api is allowed to expose Minecraft/Fabric public types.
+// Keep the same pinned toolchain versions as rims-core; this project has no fabric.mod.json.
 dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${loader_version}"
+    api "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
     testImplementation "org.junit.jupiter:junit-jupiter:${junit_version}"
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
