@@ -40,9 +40,16 @@ import java.util.concurrent.ThreadLocalRandom;
 public final class SwonDisasterEngine {
     private final SwonPlugin plugin;
     private final NamespacedKey itemTagKey;
-    private final Map<UUID, Location> lastPositions = new HashMap<>();
+    private final Map<UUID, Location> adhdPositions = new HashMap<>();
+    private final Map<UUID, Location> brittlePositions = new HashMap<>();
     private final Map<UUID, Long> droughtImmuneUntil = new HashMap<>();
     private boolean linkGuard = false;
+
+    public void clearRuntimeState() {
+        adhdPositions.clear();
+        brittlePositions.clear();
+        droughtImmuneUntil.clear();
+    }
 
     public SwonDisasterEngine(SwonPlugin plugin) {
         this.plugin = plugin;
@@ -198,10 +205,11 @@ public final class SwonDisasterEngine {
             }
             case HURRICANE -> {
                 double radius = switch (d.tier) { case 2 -> 17.0; case 3 -> 24.0; default -> 12.0; };
+                double borderHalf = Math.min(40.0, world.getWorldBorder().getSize() / 2.0);
                 d.eyeX += d.eyeVx;
                 d.eyeZ += d.eyeVz;
-                if (Math.abs(d.eyeX - SwonArena.CENTER) > 40) d.eyeVx = -d.eyeVx;
-                if (Math.abs(d.eyeZ - SwonArena.CENTER) > 40) d.eyeVz = -d.eyeVz;
+                if (Math.abs(d.eyeX - SwonArena.CENTER) > borderHalf) d.eyeVx = -d.eyeVx;
+                if (Math.abs(d.eyeZ - SwonArena.CENTER) > borderHalf) d.eyeVz = -d.eyeVz;
                 Location eye = new Location(world, d.eyeX, SwonArena.GROUND_Y + 4, d.eyeZ);
                 if (d.elapsedTicks % 4 == 0) {
                     world.spawnParticle(Particle.CLOUD, eye, 12, 2.0, 5.0, 2.0, 0.05);
@@ -210,8 +218,9 @@ public final class SwonDisasterEngine {
                     double dist = p.getLocation().distance(eye);
                     if (dist <= radius && dist > 1.0) {
                         Vector pull = eye.toVector().subtract(p.getLocation().toVector()).normalize().multiply(0.12);
-                        pull.setY(0.08);
-                        p.setVelocity(p.getVelocity().add(pull));
+                        Vector nextVel = p.getVelocity().add(pull);
+                        nextVel.setY(Math.min(0.35, nextVel.getY() + 0.05));
+                        p.setVelocity(nextVel);
                     }
                 }
             }
@@ -397,7 +406,7 @@ public final class SwonDisasterEngine {
             case ADHD -> {
                 if (d.elapsedTicks % periodicInterval == 0) {
                     for (Player p : alive) {
-                        Location prev = lastPositions.put(p.getUniqueId(), p.getLocation());
+                        Location prev = adhdPositions.put(p.getUniqueId(), p.getLocation());
                         if (prev != null && prev.getWorld().equals(p.getWorld()) && prev.distanceSquared(p.getLocation()) < 0.04) {
                             p.damage(1.0);
                         }
@@ -407,7 +416,7 @@ public final class SwonDisasterEngine {
             case BRITTLE_BONES -> {
                 if (d.elapsedTicks % periodicInterval == 0) {
                     for (Player p : alive) {
-                        Location prev = lastPositions.put(p.getUniqueId(), p.getLocation());
+                        Location prev = brittlePositions.put(p.getUniqueId(), p.getLocation());
                         if (prev != null && prev.getWorld().equals(p.getWorld()) && prev.distanceSquared(p.getLocation()) > 0.09) {
                             p.damage(1.0);
                         }
@@ -469,11 +478,23 @@ public final class SwonDisasterEngine {
             case HOT_POTATO -> {
                 if (d.targetHolder != null) {
                     Player holder = Bukkit.getPlayer(d.targetHolder);
-                    if (holder != null && alive.contains(holder)) {
-                        world.createExplosion(holder.getLocation(), 4.0f, false, false);
-                        holder.damage(30.0);
-                        Bukkit.broadcast(Component.text("[烫手山芋] 阶段结束！" + holder.getName() + " 手中的山芋引爆了！", NamedTextColor.RED, TextDecoration.BOLD));
+                    if (holder != null) {
+                        removeSpecialItem(holder, "hot_potato");
+                        if (alive.contains(holder)) {
+                            world.createExplosion(holder.getLocation(), 3.0f, false, false);
+                            holder.damage(25.0);
+                            Bukkit.broadcast(Component.text("[烫手山芋] 阶段结束！" + holder.getName() + " 手中的山芋引爆了！", NamedTextColor.RED, TextDecoration.BOLD));
+                        }
                     }
+                }
+            }
+            case ALLIANCE_ARRAY -> {
+                for (Player p : alive) removeSpecialItem(p, "alliance_pact");
+            }
+            case HUNTER -> {
+                if (d.targetHolder != null) {
+                    Player h = Bukkit.getPlayer(d.targetHolder);
+                    if (h != null) removeSpecialItem(h, "hunter_blade");
                 }
             }
             case NECROMANCY_PACT -> {
@@ -491,18 +512,21 @@ public final class SwonDisasterEngine {
     }
 
     /**
-     * 处理对局内的 PvP / 伤害互动（和平协议、联盟、烫手山芋传递、食人、荆棘、换心链接、兴奋剂）。
-     * @return true 表示伤害应被取消
+     * HIGHEST 阶段：仅做取消判定（和平协议、联盟结盟与友伤拦截）。
      */
-    public boolean handleCombatDamage(Collection<ActiveDisaster> actives, Player attacker, Player victim, double finalDamage, List<Player> alive) {
-        if (linkGuard) return false;
-
+    public boolean shouldCancelCombat(Collection<ActiveDisaster> actives, Player attacker, Player victim) {
+        if (linkGuard || attacker == null) return false;
         for (ActiveDisaster d : actives) {
-            if (d.type == SwonDisasterType.PEACE_TREATY && attacker != null) {
+            if (d.type == SwonDisasterType.PEACE_TREATY) {
                 return true;
             }
-            if (d.type == SwonDisasterType.ALLIANCE_ARRAY && attacker != null) {
+            if (d.type == SwonDisasterType.ALLIANCE_ARRAY) {
                 if (isHoldingSpecial(attacker, "alliance_pact")) {
+                    // 解除旧双向绑定，避免单向免伤
+                    UUID oldA = d.allies.remove(attacker.getUniqueId());
+                    if (oldA != null) d.allies.remove(oldA);
+                    UUID oldV = d.allies.remove(victim.getUniqueId());
+                    if (oldV != null) d.allies.remove(oldV);
                     d.allies.put(attacker.getUniqueId(), victim.getUniqueId());
                     d.allies.put(victim.getUniqueId(), attacker.getUniqueId());
                     attacker.sendMessage(Component.text("[联盟] 已与 " + victim.getName() + " 结为同盟（友伤关闭）。", NamedTextColor.AQUA));
@@ -514,8 +538,14 @@ public final class SwonDisasterEngine {
                 }
             }
         }
+        return false;
+    }
 
-        // 非取消伤害的后置效果
+    /**
+     * MONITOR 阶段：确认伤害未被取消后执行后置效果（山芋传递、食人、荆棘、换心链接、兴奋剂）。
+     */
+    public void handleConfirmedDamage(Collection<ActiveDisaster> actives, Player attacker, Player victim, double finalDamage, List<Player> alive) {
+        if (linkGuard || finalDamage <= 0.0) return;
         for (ActiveDisaster d : actives) {
             if (d.type == SwonDisasterType.HOT_POTATO && attacker != null && attacker.getUniqueId().equals(d.targetHolder)) {
                 d.targetHolder = victim.getUniqueId();
@@ -523,10 +553,10 @@ public final class SwonDisasterEngine {
                 giveSpecialItem(victim, Material.BAKED_POTATO, "hot_potato", "烫手山芋（攻击他人传递！）", NamedTextColor.RED);
                 Bukkit.broadcast(Component.text("[烫手山芋] " + attacker.getName() + " 将山芋传给了 " + victim.getName() + "！", NamedTextColor.GOLD));
             }
-            if (d.type == SwonDisasterType.CANNIBALISM && attacker != null && finalDamage > 0) {
+            if (d.type == SwonDisasterType.CANNIBALISM && attacker != null) {
                 healPlayer(attacker, finalDamage);
             }
-            if (d.type == SwonDisasterType.THORNS && attacker != null && finalDamage > 0) {
+            if (d.type == SwonDisasterType.THORNS && attacker != null && !attacker.equals(victim)) {
                 linkGuard = true;
                 try {
                     attacker.damage(finalDamage);
@@ -534,7 +564,7 @@ public final class SwonDisasterEngine {
                     linkGuard = false;
                 }
             }
-            if (d.type == SwonDisasterType.SOUL_LINK && finalDamage > 0) {
+            if (d.type == SwonDisasterType.SOUL_LINK) {
                 linkGuard = true;
                 try {
                     for (Player other : alive) {
@@ -546,22 +576,25 @@ public final class SwonDisasterEngine {
                     linkGuard = false;
                 }
             }
-            if (d.type == SwonDisasterType.STIMULANT && finalDamage > 0 && d.infected.add(victim.getUniqueId())) {
+            if (d.type == SwonDisasterType.STIMULANT && d.infected.add(victim.getUniqueId())) {
                 victim.removePotionEffect(PotionEffectType.SPEED);
                 victim.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, PotionEffect.INFINITE_DURATION, 1, false, false));
             }
         }
-        return false;
     }
 
-    public void onItemConsumed(Collection<ActiveDisaster> actives, Player player, Material mat) {
+    public void onItemConsumed(Collection<ActiveDisaster> actives, Player player, Material mat, java.util.function.BooleanSupplier stillActive) {
         if (mat == Material.POTION || mat == Material.MILK_BUCKET) {
             droughtImmuneUntil.put(player.getUniqueId(), System.currentTimeMillis() + 5000L);
         }
         for (ActiveDisaster d : actives) {
             if (d.type == SwonDisasterType.EXTINCTION) {
                 Bukkit.getScheduler().runTaskLater(plugin, () -> {
+                    if (!player.isOnline() || !stillActive.getAsBoolean()) return;
                     player.getInventory().remove(mat);
+                    if (player.getInventory().getItemInOffHand().getType() == mat) {
+                        player.getInventory().setItemInOffHand(null);
+                    }
                     player.sendMessage(Component.text("[灭绝] 背包内所有 " + mat.name() + " 已消失！", NamedTextColor.YELLOW));
                 }, 1L);
             }

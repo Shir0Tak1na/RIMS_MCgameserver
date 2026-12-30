@@ -45,7 +45,7 @@ subprojects {
     }
 }
 
-tasks.register<Copy>("collectJars") {
+tasks.register<Sync>("collectJars") {
     group = "build"
     description = "Collect all built RIMS plugin jars into plugins/build/dist"
     subprojects.forEach { sub ->

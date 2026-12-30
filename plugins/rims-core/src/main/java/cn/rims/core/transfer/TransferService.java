@@ -21,7 +21,9 @@ public final class TransferService {
 
     public void leavePitIfNeeded(Player player) {
         if (pitLeaveHandler != null && player != null) {
-            pitLeaveHandler.accept(player);
+            try {
+                pitLeaveHandler.accept(player);
+            } catch (Throwable ignored) {}
         }
     }
 }

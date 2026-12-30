@@ -25,6 +25,8 @@ import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.entity.CreatureSpawnEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
@@ -79,16 +81,19 @@ public final class FboGame implements RimsGame, Listener {
 
     private State state = State.IDLE;
     private Mode requestedMode = Mode.RANDOM;
+    private Mode pendingMode = Mode.RANDOM;
     private Mode activeMode = Mode.TO_DEATH;
     private int elapsedTicks = 0;
     private int toTopRemainingTicks = 0;
     private boolean debugMode = false;
+    private boolean pendingDebugMode = false;
 
     private final Set<UUID> participants = new HashSet<>();
     private final Set<UUID> alivePlayers = new HashSet<>();
     private final Map<UUID, Integer> scores = new HashMap<>();
     private final Map<UUID, UUID> lastAttacker = new HashMap<>();
     private final Map<UUID, Long> lastAttackTime = new HashMap<>();
+    private final Map<Location, Long> tempWoolExpiry = new HashMap<>();
 
     public FboGame(FboPlugin plugin, RimsCorePlugin core) {
         this.plugin = plugin;
@@ -129,21 +134,34 @@ public final class FboGame implements RimsGame, Listener {
     }
 
     public boolean startSignup(Mode mode) {
-        this.requestedMode = mode;
-        this.debugMode = false;
+        this.pendingMode = mode;
+        this.pendingDebugMode = false;
         int ticks = Math.max(1, plugin.getConfig().getInt("lobby-time-seconds", 60)) * 20;
         return core.plan().open(PlanRequest.signup(GameId.FBO, true, ticks, 0));
     }
 
     public boolean ministerStart(Player admin, Mode mode) {
-        this.requestedMode = mode;
-        this.debugMode = true;
-        core.signup().join(admin, GameId.FBO);
-        return core.plan().open(PlanRequest.direct(GameId.FBO, false, 0, 0, false));
+        String lobbyWorld = core.getConfig().getString("lobby.world", "world");
+        if (!admin.getWorld().getName().equals(lobbyWorld)) {
+            admin.sendMessage(Component.text("[FBO] 请在主世界执行 ministerstart。", NamedTextColor.RED));
+            return false;
+        }
+        if (!core.signup().isPending(admin.getUniqueId(), GameId.FBO) && !core.signup().join(admin, GameId.FBO)) {
+            return false;
+        }
+        this.pendingMode = mode;
+        this.pendingDebugMode = true;
+        boolean ok = core.plan().open(PlanRequest.direct(GameId.FBO, false, 0, 0, false));
+        if (!ok) {
+            core.signup().leaveGame(admin, GameId.FBO);
+        }
+        return ok;
     }
 
     @Override
     public void onPlanAdmit(PlanContext ctx) {
+        this.requestedMode = this.pendingMode;
+        this.debugMode = this.pendingDebugMode;
         this.state = ctx.isSignupMode() ? State.SIGNUP : State.WIPING;
     }
 
@@ -202,27 +220,27 @@ public final class FboGame implements RimsGame, Listener {
 
     public void stopGame(boolean silent) {
         if (core.plan().isActiveFor(GameId.FBO)) {
-            core.plan().cancel(GameId.FBO);
+            core.plan().cancel(GameId.FBO, silent);
             return;
         }
         boolean wasRunning = state != State.IDLE;
         state = State.IDLE;
         debugMode = false;
+        elapsedTicks = 0;
+
+        for (Location loc : tempWoolExpiry.keySet()) {
+            if (loc.getBlock().getType() == Material.WHITE_WOOL) {
+                loc.getBlock().setType(Material.AIR, false);
+            }
+        }
+        tempWoolExpiry.clear();
 
         World world = Bukkit.getWorld(FboArena.WORLD_NAME);
         if (world != null) {
             arena.clearNonPlayers(world);
         }
         for (UUID id : new HashSet<>(participants)) {
-            Player p = Bukkit.getPlayer(id);
-            if (p != null) {
-                p.getInventory().clear();
-                for (PotionEffect eff : p.getActivePotionEffects()) {
-                    p.removePotionEffect(eff.getType());
-                }
-                p.setGameMode(GameMode.ADVENTURE);
-                core.dimensions().sendToLobby(p);
-            }
+            core.cleanup().returnToLobbyOrDefer(id, true);
         }
         core.dimensions().evacuateWorld(FboArena.WORLD_NAME);
         participants.clear();
@@ -242,9 +260,23 @@ public final class FboGame implements RimsGame, Listener {
         elapsedTicks++;
 
         World world = arenaWorld();
-        int arrowInterval = plugin.getConfig().getInt("arrow-interval-ticks", 100);
-        int pearlInterval = plugin.getConfig().getInt("pearl-interval-ticks", 200);
-        int refillInterval = plugin.getConfig().getInt("refill-interval-ticks", 1200);
+        int arrowInterval = Math.max(1, plugin.getConfig().getInt("arrow-interval-ticks", 100));
+        int pearlInterval = Math.max(1, plugin.getConfig().getInt("pearl-interval-ticks", 200));
+        int refillInterval = Math.max(1, plugin.getConfig().getInt("refill-interval-ticks", 1200));
+
+        // 统一驱动临时羊毛过期清除（零覆盖竞态）
+        if (!tempWoolExpiry.isEmpty()) {
+            var it = tempWoolExpiry.entrySet().iterator();
+            while (it.hasNext()) {
+                var e = it.next();
+                if (elapsedTicks >= e.getValue()) {
+                    if (e.getKey().getBlock().getType() == Material.WHITE_WOOL) {
+                        e.getKey().getBlock().setType(Material.AIR, false);
+                    }
+                    it.remove();
+                }
+            }
+        }
 
         if (elapsedTicks % arrowInterval == 0) {
             dropSkyItem(world, new ItemStack(Material.ARROW, 1));
@@ -277,29 +309,47 @@ public final class FboGame implements RimsGame, Listener {
 
         // 胜负判定
         if (activeMode == Mode.TO_DEATH) {
-            if (!debugMode && alivePlayers.size() <= 1) {
-                String winner = alivePlayers.isEmpty() ? "无" : nameOf(alivePlayers.iterator().next());
-                Bukkit.broadcast(Component.text("[FBO] To Death 结束！最终胜者：" + winner, NamedTextColor.GOLD, TextDecoration.BOLD));
-                stopGame(true);
+            if (debugMode) {
+                if (elapsedTicks >= 200 || alivePlayers.isEmpty()) {
+                    String winner = alivePlayers.isEmpty() ? "无" : nameOf(alivePlayers.iterator().next());
+                    Bukkit.broadcast(Component.text("[FBO 调试] To Death 结束！胜者：" + winner, NamedTextColor.GOLD, TextDecoration.BOLD));
+                    stopGame(true);
+                }
+            } else {
+                boolean finished = participants.size() >= 2 ? alivePlayers.size() <= 1 : alivePlayers.isEmpty();
+                if (finished) {
+                    String winner = alivePlayers.isEmpty() ? "无（平局）" : nameOf(alivePlayers.iterator().next());
+                    Bukkit.broadcast(Component.text("[FBO] To Death 结束！最终胜者：" + winner, NamedTextColor.GOLD, TextDecoration.BOLD));
+                    stopGame(true);
+                }
             }
         } else {
             toTopRemainingTicks--;
             if (toTopRemainingTicks <= 0) {
-                var best = scores.entrySet().stream()
-                    .max(Comparator.comparingInt(Map.Entry::getValue))
-                    .orElse(null);
-                String winner = best == null ? "无" : nameOf(best.getKey()) + "（" + best.getValue() + " 分）";
-                Bukkit.broadcast(Component.text("[FBO] To Top 时间到！最高分胜者：" + winner, NamedTextColor.GOLD, TextDecoration.BOLD));
+                int maxScore = scores.values().stream().mapToInt(Integer::intValue).max().orElse(0);
+                if (maxScore <= 0) {
+                    Bukkit.broadcast(Component.text("[FBO] To Top 时间到！全员 0 分，本局平局！", NamedTextColor.YELLOW, TextDecoration.BOLD));
+                } else {
+                    List<String> winners = scores.entrySet().stream()
+                        .filter(e -> e.getValue() == maxScore)
+                        .map(e -> nameOf(e.getKey()))
+                        .toList();
+                    Bukkit.broadcast(Component.text("[FBO] To Top 时间到！最高分胜者：" + String.join("、", winners) + "（" + maxScore + " 分）", NamedTextColor.GOLD, TextDecoration.BOLD));
+                }
                 stopGame(true);
             }
         }
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onDamageByEntity(EntityDamageByEntityEvent event) {
         if (state != State.PLAYING) return;
         if (!(event.getEntity() instanceof Player victim)) return;
-        if (!alivePlayers.contains(victim.getUniqueId())) return;
+        if (!victim.getWorld().getName().equals(FboArena.WORLD_NAME) || !alivePlayers.contains(victim.getUniqueId())) return;
+        if (elapsedTicks < 40) {
+            event.setCancelled(true);
+            return;
+        }
 
         Player attacker = null;
         if (event.getDamager() instanceof Player p) {
@@ -313,28 +363,45 @@ public final class FboGame implements RimsGame, Listener {
         }
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onBlockPlace(BlockPlaceEvent event) {
         if (state != State.PLAYING) return;
         if (!event.getBlock().getWorld().getName().equals(FboArena.WORLD_NAME)) return;
-        if (event.getBlockPlaced().getType() == Material.WHITE_WOOL) {
-            Block block = event.getBlockPlaced();
-            int delay = plugin.getConfig().getInt("temp-wool-ticks", 100);
-            Bukkit.getScheduler().runTaskLater(plugin, () -> {
-                if (block.getType() == Material.WHITE_WOOL) {
-                    block.setType(Material.AIR, false);
-                }
-            }, delay);
+        if (!alivePlayers.contains(event.getPlayer().getUniqueId()) || event.getBlockPlaced().getType() != Material.WHITE_WOOL) {
+            event.setCancelled(true);
+            return;
+        }
+        int delay = Math.max(1, plugin.getConfig().getInt("temp-wool-ticks", 100));
+        tempWoolExpiry.put(event.getBlockPlaced().getLocation(), (long) elapsedTicks + delay);
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onBlockBreak(BlockBreakEvent event) {
+        if (state != State.PLAYING) return;
+        if (!event.getBlock().getWorld().getName().equals(FboArena.WORLD_NAME)) return;
+        if (!alivePlayers.contains(event.getPlayer().getUniqueId()) || event.getBlock().getType() != Material.WHITE_WOOL) {
+            event.setCancelled(true);
+            return;
+        }
+        event.setDropItems(false);
+        tempWoolExpiry.remove(event.getBlock().getLocation());
+    }
+
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        UUID id = event.getPlayer().getUniqueId();
+        if (participants.contains(id)) {
+            alivePlayers.remove(id);
+            core.cleanup().markPendingReset(id);
         }
     }
 
     @EventHandler
-    public void onBlockBreak(BlockBreakEvent event) {
-        if (state != State.PLAYING) return;
-        if (!event.getBlock().getWorld().getName().equals(FboArena.WORLD_NAME)) return;
-        if (event.getBlock().getType() != Material.WHITE_WOOL) {
-            event.setCancelled(true);
-        }
+    public void onDeath(PlayerDeathEvent event) {
+        Player p = event.getPlayer();
+        if (state != State.PLAYING || !alivePlayers.contains(p.getUniqueId())) return;
+        event.getDrops().clear();
+        handleFall(p, arenaWorld());
     }
 
     @EventHandler
@@ -363,8 +430,11 @@ public final class FboGame implements RimsGame, Listener {
             victim.getInventory().clear();
             victim.teleport(new Location(world, 0.5, FboArena.TOP_Y + 12.0, 0.5));
         } else {
+            lastAttacker.remove(victim.getUniqueId());
+            lastAttackTime.remove(victim.getUniqueId());
             int idx = ThreadLocalRandom.current().nextInt(Math.max(1, participants.size()));
             preparePlayer(victim, arena.spawnPoint(world, idx, Math.max(1, participants.size())), false);
+            victim.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, PotionEffect.INFINITE_DURATION, 4, false, false));
         }
     }
 
@@ -389,16 +459,8 @@ public final class FboGame implements RimsGame, Listener {
     }
 
     private void preparePlayer(Player player, Location spawn, boolean openingFreeze) {
-        player.getInventory().clear();
-        for (PotionEffect eff : player.getActivePotionEffects()) {
-            player.removePotionEffect(eff.getType());
-        }
-        player.setGameMode(GameMode.SURVIVAL);
-        player.setHealth(20.0);
-        player.setFoodLevel(20);
-        player.setSaturation(20.0f);
+        core.cleanup().resetToCleanState(player, GameMode.SURVIVAL, true);
         player.teleport(spawn);
-
         refillKit(player);
 
         player.addPotionEffect(new PotionEffect(PotionEffectType.RESISTANCE, PotionEffect.INFINITE_DURATION, 4, false, false));

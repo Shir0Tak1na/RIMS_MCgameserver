@@ -10,17 +10,22 @@ import org.bukkit.Bukkit;
 import java.util.Optional;
 
 /**
- * 统一开场计划管理器，完整复刻 rims:plan 流水线：
- * 受理 (ADMIT) -> 备场 (BUILD) -> 倒计时 (COUNTDOWN) -> [等场地 (HOLD)] -> 入场 (ENTER) -> 空闲 (IDLE)
+ * 统一开场计划管理器（已修复重入双 abort、holdStop 死锁、beginCountdown 忽略拒绝与 open 假返回值）。
  */
 public final class PlanManager {
     private final RimsCorePlugin core;
     private PlanContext current;
     private GameId lastGame;
     private String lastResult = "无";
+    private int prepareTimeoutTicks = 2400;
 
     public PlanManager(RimsCorePlugin core) {
         this.core = core;
+        reloadConfig();
+    }
+
+    public void reloadConfig() {
+        this.prepareTimeoutTicks = Math.max(20, core.getConfig().getInt("plan.prepare-timeout-ticks", 2400));
     }
 
     public Optional<PlanContext> current() {
@@ -39,10 +44,6 @@ public final class PlanManager {
         return current != null && current.gameId() == gameId && current.phase().isActive();
     }
 
-    /**
-     * 申请开启一场开场计划。
-     * @return true 表示受理通过并进入备场/倒计时，false 表示被互斥或钩子拒绝
-     */
     public boolean open(PlanRequest request) {
         Optional<RimsGame> gameOpt = core.games().get(request.gameId());
         if (gameOpt.isEmpty()) {
@@ -51,13 +52,11 @@ public final class PlanManager {
         }
         RimsGame game = gameOpt.get();
 
-        // 1. 互斥检查：计划槽位是否被占用
         if (isBusy()) {
             broadcastError("已有一场开场计划在进行中（" + current.gameId().displayName() + " · " + current.phase().label() + "）。");
             return false;
         }
 
-        // 2. 互斥检查：是否有玩法正在运行
         GameId ignoreGame = request.force() ? request.gameId() : null;
         Optional<RimsGame> running = core.games().findRunningGame(ignoreGame);
         if (running.isPresent()) {
@@ -65,35 +64,32 @@ public final class PlanManager {
             return false;
         }
 
-        // 3. 占位并进入受理阶段
         PlanContext ctx = new PlanContext(request);
         this.current = ctx;
         this.lastGame = request.gameId();
 
         game.onPlanAdmit(ctx);
-        if (ctx.isRejected() || this.current != ctx) {
-            finishCancel(ctx, game, "受理拒绝");
+        if (this.current != ctx) return false;
+        if (ctx.isRejected()) {
+            finishCancel(ctx, game, "受理拒绝", ctx.isAbortSilent());
             return false;
         }
 
-        // 4. 进入备场阶段
         ctx.setPhase(PlanPhase.BUILD);
         game.onPlanBuild(ctx);
-        if (ctx.isRejected() || this.current != ctx) {
-            finishCancel(ctx, game, "备场拒绝");
+        if (this.current != ctx) return false;
+        if (ctx.isRejected()) {
+            finishCancel(ctx, game, "备场拒绝", ctx.isAbortSilent());
             return false;
         }
 
-        // 5. 若并行倒计时，或备场钩子已同步 ready，立即开启倒计时
         if (ctx.parallel() || ctx.isReady()) {
             beginCountdown(ctx, game);
+            return !ctx.isRejected();
         }
         return true;
     }
 
-    /**
-     * 玩法在场地真正可用时调用（幂等）。
-     */
     public void markReady(GameId gameId) {
         if (current == null || current.gameId() != gameId) {
             return;
@@ -101,10 +97,11 @@ public final class PlanManager {
         current.markReady();
     }
 
-    /**
-     * 取消当前在途计划（仅当归属 gameId 匹配，或 gameId 为 null 时强制取消）。
-     */
     public boolean cancel(GameId gameId) {
+        return cancel(gameId, false);
+    }
+
+    public boolean cancel(GameId gameId, boolean forceSilent) {
         if (current == null) {
             return false;
         }
@@ -113,13 +110,10 @@ public final class PlanManager {
         }
         PlanContext ctx = current;
         RimsGame game = core.games().get(ctx.gameId()).orElse(null);
-        finishCancel(ctx, game, "已取消");
+        finishCancel(ctx, game, "已取消", forceSilent || ctx.isAbortSilent());
         return true;
     }
 
-    /**
-     * 静默释放计划槽（供玩法 stop 兜底，但严格校验 gameId 防止误伤其他玩法）。
-     */
     public void release(GameId gameId) {
         if (current == null || current.gameId() != gameId) {
             return;
@@ -130,9 +124,6 @@ public final class PlanManager {
         this.lastResult = "已释放";
     }
 
-    /**
-     * 每 tick 驱动状态机（由 RimsCorePlugin 注册为 1t 定时任务）。
-     */
     public void tick() {
         if (current == null) {
             return;
@@ -144,19 +135,18 @@ public final class PlanManager {
             return;
         }
 
-        // 拍下当前阶段快照，避免同一 tick 刚切进 COUNTDOWN 又多跑一次 countdown tick
         PlanPhase phase = ctx.phase();
         ctx.incrementPhaseAge();
-
-        int prepareTimeout = core.getConfig().getInt("plan.prepare-timeout-ticks", 2400);
+        int hardTimeout = prepareTimeoutTicks * 3;
 
         switch (phase) {
             case BUILD -> {
                 if (ctx.isReady()) {
                     beginCountdown(ctx, game);
-                } else if (!ctx.isHoldStop() && ctx.phaseAgeTicks() >= prepareTimeout) {
-                    broadcastWarn("备场超过 2 分钟仍未就绪，已取消本次开场。");
-                    finishCancel(ctx, game, "备场超时");
+                } else if ((!ctx.isHoldStop() && ctx.phaseAgeTicks() >= prepareTimeoutTicks)
+                    || ctx.phaseAgeTicks() >= hardTimeout) {
+                    broadcastWarn("备场超时（" + (ctx.phaseAgeTicks() / 20) + " 秒）仍未就绪，已自动取消本次开场。");
+                    finishCancel(ctx, game, "备场超时", false);
                 }
             }
             case COUNTDOWN -> {
@@ -166,8 +156,9 @@ public final class PlanManager {
                     core.signup().announceTick(ctx);
                 }
                 game.onPlanCountdownTick(ctx);
-                if (ctx.isRejected() || this.current != ctx) {
-                    finishCancel(ctx, game, "倒计时取消");
+                if (this.current != ctx) return;
+                if (ctx.isRejected()) {
+                    finishCancel(ctx, game, "倒计时取消", ctx.isAbortSilent());
                     return;
                 }
                 core.lobbyBar().update(ctx);
@@ -188,8 +179,9 @@ public final class PlanManager {
                     return;
                 }
                 game.onPlanHold(ctx);
-                if (ctx.isRejected() || this.current != ctx) {
-                    finishCancel(ctx, game, "等场地取消");
+                if (this.current != ctx) return;
+                if (ctx.isRejected()) {
+                    finishCancel(ctx, game, "等场地取消", ctx.isAbortSilent());
                     return;
                 }
                 core.lobbyBar().update(ctx);
@@ -198,15 +190,16 @@ public final class PlanManager {
                     if (ctx.holdMax() > 0 && ctx.holdTicks() >= ctx.holdMax()) {
                         broadcastWarn("备场超时，强制入场。");
                         performEnter(ctx, game);
-                    } else if (ctx.phaseAgeTicks() >= prepareTimeout) {
-                        broadcastWarn("备场超过 2 分钟仍未就绪，已取消本次开场。");
-                        finishCancel(ctx, game, "备场超时");
+                    } else if (ctx.phaseAgeTicks() >= prepareTimeoutTicks) {
+                        broadcastWarn("备场超时（" + (prepareTimeoutTicks / 20) + " 秒）仍未就绪，已取消本次开场。");
+                        finishCancel(ctx, game, "备场超时", false);
                     }
+                } else if (ctx.phaseAgeTicks() >= hardTimeout) {
+                    broadcastWarn("备场失败停留过久（" + (hardTimeout / 20) + " 秒），已强制释放计划槽位。");
+                    finishCancel(ctx, game, "硬超时释放", false);
                 }
             }
-            default -> {
-                // IDLE / ADMIT / ENTER 不会停留在 tick 中
-            }
+            default -> {}
         }
     }
 
@@ -221,13 +214,18 @@ public final class PlanManager {
             return;
         }
         ctx.setPhase(PlanPhase.COUNTDOWN);
+        game.onPlanCountdownStart(ctx);
+        if (this.current != ctx) return;
+        if (ctx.isRejected()) {
+            finishCancel(ctx, game, "倒计时启动拒绝", ctx.isAbortSilent());
+            return;
+        }
+
         core.lobbyBar().start(ctx);
         if (ctx.isSignupMode()) {
             core.signup().announceStart(ctx);
         }
-        game.onPlanCountdownStart(ctx);
         core.music().playLobby();
-        core.lobbyBar().update(ctx);
     }
 
     private void performEnter(PlanContext ctx, RimsGame game) {
@@ -238,31 +236,43 @@ public final class PlanManager {
         if (ctx.isSignupMode()) {
             core.signup().pruneIneligible(ctx.gameId());
             if (!core.signup().admitCheck(ctx)) {
-                finishCancel(ctx, game, "人数不达标");
+                finishCancel(ctx, game, "人数不达标", true);
                 return;
             }
         }
 
-        // 先释放槽位再交由玩法接管，允许玩法在 enter 中设置自己的运行态
         this.current = null;
         this.lastResult = "已入场";
 
-        game.onPlanEnter(ctx);
+        try {
+            game.onPlanEnter(ctx);
+        } catch (Throwable t) {
+            core.getLogger().severe("Error during onPlanEnter for " + game.id() + ": " + t.getMessage());
+            t.printStackTrace();
+            ctx.reject(false);
+        }
+
         if (ctx.isRejected()) {
-            this.lastResult = "入场取消";
+            if (this.current == null) {
+                this.lastResult = "入场取消";
+            }
             game.onPlanAbort(ctx, ctx.isAbortSilent());
         }
     }
 
-    private void finishCancel(PlanContext ctx, RimsGame game, String reason) {
-        core.music().stopAll();
-        core.lobbyBar().stop();
+    private void finishCancel(PlanContext ctx, RimsGame game, String reason, boolean silent) {
         if (this.current == ctx) {
             this.current = null;
+            core.music().stopAll();
+            core.lobbyBar().stop();
+            this.lastResult = reason;
         }
-        this.lastResult = reason;
         if (game != null) {
-            game.onPlanAbort(ctx, ctx.isAbortSilent());
+            try {
+                game.onPlanAbort(ctx, silent);
+            } catch (Throwable t) {
+                core.getLogger().severe("Error during onPlanAbort for " + game.id() + ": " + t.getMessage());
+            }
         }
     }
 
@@ -276,7 +286,7 @@ public final class PlanManager {
             current.gameId().displayName(),
             current.phase().label(),
             current.mode().name(),
-            (current.remainingTicks() + 19) / 20,
+            Math.ceilDiv(Math.max(0, current.remainingTicks()), 20),
             current.isReady() ? "是" : "否",
             current.holdTicks()
         );

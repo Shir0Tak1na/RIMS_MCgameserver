@@ -6,9 +6,6 @@ import cn.rims.core.game.GameId;
 import cn.rims.core.game.RimsGame;
 import cn.rims.core.plan.PlanContext;
 import cn.rims.core.plan.PlanRequest;
-import cn.rims.trace.PlayerTraceStats;
-import cn.rims.trace.RimsTracePlugin;
-import cn.rims.trace.TraceSessionConfig;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -26,13 +23,20 @@ import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.entity.ProjectileLaunchEvent;
+import org.bukkit.event.player.PlayerDropItemEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.LeatherArmorMeta;
 import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 
 import java.time.Duration;
 import java.util.ArrayList;
@@ -65,6 +69,7 @@ public final class DuelGame implements RimsGame, Listener {
 
     private State state = State.IDLE;
     private DuelMode mode = DuelMode.CLASSIC;
+    private DuelMode pendingMode = DuelMode.CLASSIC;
     private UUID fighterA;
     private UUID fighterB;
     private final Set<UUID> spectators = new HashSet<>();
@@ -109,7 +114,7 @@ public final class DuelGame implements RimsGame, Listener {
     }
 
     public boolean startSignup(DuelMode selectedMode) {
-        this.mode = selectedMode;
+        this.pendingMode = selectedMode;
         int ticks = Math.max(1, plugin.getConfig().getInt("signup-time-seconds", 60)) * 20;
         return core.plan().open(PlanRequest.signup(GameId.DUEL, true, ticks, 0));
     }
@@ -133,6 +138,7 @@ public final class DuelGame implements RimsGame, Listener {
             player.sendMessage(Component.text("[Duel] 你正在参赛中，无法切换观战。", NamedTextColor.RED));
             return;
         }
+        core.transfer().leavePitIfNeeded(player);
         spectators.add(player.getUniqueId());
         player.setGameMode(GameMode.SPECTATOR);
         player.teleport(arena.spectatorSpawn(arenaWorld()));
@@ -150,6 +156,7 @@ public final class DuelGame implements RimsGame, Listener {
 
     @Override
     public void onPlanAdmit(PlanContext ctx) {
+        this.mode = this.pendingMode;
         this.state = State.SIGNUP;
     }
 
@@ -196,18 +203,12 @@ public final class DuelGame implements RimsGame, Listener {
             core.gameRules().acquire(world, GameRules.NATURAL_HEALTH_REGENERATION, "duel", false);
         }
 
-        RimsTracePlugin tracePlugin = RimsTracePlugin.get();
-        if (tracePlugin != null) {
-            tracePlugin.trace().configure(new TraceSessionConfig(null, null, null, false));
-            tracePlugin.trace().resetAll();
-        }
+        DuelTraceBridge.beginSession();
 
         prepareFighter(pA, arena.spawnA(world, mode.isSumoPool()), true);
         prepareFighter(pB, arena.spawnB(world, mode.isSumoPool()), false);
-        if (tracePlugin != null) {
-            tracePlugin.trace().enablePlayer(pA);
-            tracePlugin.trace().enablePlayer(pB);
-        }
+        DuelTraceBridge.enablePlayer(pA);
+        DuelTraceBridge.enablePlayer(pB);
 
         Component specBtn = Component.text("[点击观战]", NamedTextColor.GREEN, TextDecoration.BOLD)
             .clickEvent(ClickEvent.runCommand("/duel spec"));
@@ -224,7 +225,7 @@ public final class DuelGame implements RimsGame, Listener {
 
     public void stopGame(boolean silent) {
         if (core.plan().isActiveFor(GameId.DUEL)) {
-            core.plan().cancel(GameId.DUEL);
+            core.plan().cancel(GameId.DUEL, silent);
             return;
         }
         boolean wasRunning = state != State.IDLE;
@@ -233,17 +234,15 @@ public final class DuelGame implements RimsGame, Listener {
         World world = Bukkit.getWorld(DuelArena.WORLD_NAME);
         if (world != null) {
             core.gameRules().release(world, GameRules.NATURAL_HEALTH_REGENERATION, "duel");
+            arena.clear(world);
         }
 
-        RimsTracePlugin tracePlugin = RimsTracePlugin.get();
         for (UUID id : ofNullable(fighterA, fighterB)) {
-            if (tracePlugin != null) tracePlugin.trace().disablePlayer(id);
-            Player p = Bukkit.getPlayer(id);
-            if (p != null) resetAndReturn(p);
+            DuelTraceBridge.disablePlayer(id);
+            core.cleanup().returnToLobbyOrDefer(id, true);
         }
         for (UUID id : new HashSet<>(spectators)) {
-            Player p = Bukkit.getPlayer(id);
-            if (p != null) resetAndReturn(p);
+            core.cleanup().returnToLobbyOrDefer(id, false);
         }
         fighterA = null;
         fighterB = null;
@@ -289,23 +288,37 @@ public final class DuelGame implements RimsGame, Listener {
         if (state != State.FIGHTING) return;
         fightTicks++;
 
-        // 虚空掉落判定
+        // 虚空掉落判定（校验世界）
         for (UUID id : ofNullable(fighterA, fighterB)) {
             Player p = Bukkit.getPlayer(id);
-            if (p != null && p.getLocation().getY() <= DuelArena.BASE_Y - 12) {
+            if (p != null && p.getWorld().getName().equals(DuelArena.WORLD_NAME) && p.getLocation().getY() <= DuelArena.BASE_Y - 12) {
                 UUID winner = id.equals(fighterA) ? fighterB : fighterA;
                 finishMatch(winner, "击落虚空");
                 return;
             }
         }
 
-        // Crossbow 定时补给与升级（1/3/5/7 分钟）
+        // Crossbow 定时补给与石剑升级（1/3/5/7 分钟：锋利 II/III/IV/V）
         if (mode == DuelMode.CROSSBOW && (fightTicks == 1200 || fightTicks == 3600 || fightTicks == 6000 || fightTicks == 8400)) {
+            int sharpLevel = switch (fightTicks) {
+                case 1200 -> 2;
+                case 3600 -> 3;
+                case 6000 -> 4;
+                default -> 5;
+            };
             for (UUID id : ofNullable(fighterA, fighterB)) {
                 Player p = Bukkit.getPlayer(id);
                 if (p != null) {
-                    p.getInventory().addItem(new ItemStack(Material.ARROW, 16), new ItemStack(Material.GOLDEN_APPLE, 1));
-                    p.sendMessage(Component.text("[Duel] 阶段补给已发放！", NamedTextColor.AQUA));
+                    p.getInventory().remove(Material.STONE_SWORD);
+                    ItemStack upgraded = new ItemStack(Material.STONE_SWORD);
+                    ItemMeta sm = upgraded.getItemMeta();
+                    if (sm != null) {
+                        sm.addEnchant(Enchantment.SHARPNESS, sharpLevel, true);
+                        sm.setUnbreakable(true);
+                        upgraded.setItemMeta(sm);
+                    }
+                    p.getInventory().addItem(upgraded, new ItemStack(Material.ARROW, 32), new ItemStack(Material.GOLDEN_APPLE, 1), new ItemStack(Material.ENDER_PEARL, 1));
+                    p.sendMessage(Component.text("[Duel] 阶段升级：石剑锋利 " + sharpLevel + " 与补给已发放！", NamedTextColor.AQUA));
                 }
             }
         }
@@ -331,10 +344,47 @@ public final class DuelGame implements RimsGame, Listener {
     }
 
     @EventHandler
+    public void onFreezeDamage(EntityDamageEvent event) {
+        if (state != State.FREEZE) return;
+        if (event.getEntity() instanceof Player p && isFighter(p.getUniqueId())) event.setCancelled(true);
+    }
+
+    @EventHandler
+    public void onFreezePlace(BlockPlaceEvent event) {
+        if (state == State.FREEZE && isFighter(event.getPlayer().getUniqueId())) event.setCancelled(true);
+    }
+
+    @EventHandler
+    public void onFreezeBreak(BlockBreakEvent event) {
+        if (state == State.FREEZE && isFighter(event.getPlayer().getUniqueId())) event.setCancelled(true);
+    }
+
+    @EventHandler
+    public void onFreezeInteract(PlayerInteractEvent event) {
+        if (state == State.FREEZE && isFighter(event.getPlayer().getUniqueId())) event.setCancelled(true);
+    }
+
+    @EventHandler
+    public void onFreezeLaunch(ProjectileLaunchEvent event) {
+        if (state == State.FREEZE && event.getEntity().getShooter() instanceof Player p && isFighter(p.getUniqueId())) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void onFreezeDrop(PlayerDropItemEvent event) {
+        if (state == State.FREEZE && isFighter(event.getPlayer().getUniqueId())) event.setCancelled(true);
+    }
+
+    private boolean isFighter(UUID id) {
+        return id != null && (id.equals(fighterA) || id.equals(fighterB));
+    }
+
+    @EventHandler
     public void onDeath(PlayerDeathEvent event) {
-        if (state != State.FIGHTING) return;
+        if (state != State.FIGHTING && state != State.FREEZE) return;
         UUID id = event.getPlayer().getUniqueId();
-        if (!id.equals(fighterA) && !id.equals(fighterB)) return;
+        if (!isFighter(id)) return;
         event.getDrops().clear();
         UUID winner = id.equals(fighterA) ? fighterB : fighterA;
         finishMatch(winner, "击杀");
@@ -342,9 +392,14 @@ public final class DuelGame implements RimsGame, Listener {
 
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
-        if (state != State.FREEZE && state != State.FIGHTING) return;
         UUID id = event.getPlayer().getUniqueId();
-        if (id.equals(fighterA) || id.equals(fighterB)) {
+        if (spectators.remove(id)) {
+            core.cleanup().markPendingReset(id);
+            return;
+        }
+        if (state != State.FREEZE && state != State.FIGHTING) return;
+        if (isFighter(id)) {
+            core.cleanup().markPendingReset(id);
             UUID winner = id.equals(fighterA) ? fighterB : fighterA;
             finishMatch(winner, "对手断线");
         }
@@ -368,33 +423,20 @@ public final class DuelGame implements RimsGame, Listener {
             ));
         }
 
-        RimsTracePlugin tracePlugin = RimsTracePlugin.get();
-        if (tracePlugin != null && fighterA != null && fighterB != null) {
-            PlayerTraceStats sA = tracePlugin.trace().stats(fighterA).orElse(null);
-            PlayerTraceStats sB = tracePlugin.trace().stats(fighterB).orElse(null);
-            if (sA != null && sB != null) {
-                Bukkit.broadcast(Component.text(
-                    String.format(Locale.ROOT, "[Duel 战报] %s：输出 %.1f / 回复 %.1f ｜ %s：输出 %.1f / 回复 %.1f",
-                        nameA, sA.totalDealt(), sA.totalHealed(), nameB, sB.totalDealt(), sB.totalHealed()),
-                    NamedTextColor.AQUA
-                ));
-            }
-        }
+        DuelTraceBridge.broadcastDuelReport(fighterA, nameA, fighterB, nameB);
         stopGame(true);
     }
 
     private void prepareFighter(Player p, Location spawn, boolean isRed) {
         core.transfer().leavePitIfNeeded(p);
-        p.getInventory().clear();
-        for (PotionEffect eff : p.getActivePotionEffects()) {
-            p.removePotionEffect(eff.getType());
-        }
-        p.setGameMode(GameMode.SURVIVAL);
-        p.setHealth(20.0);
-        p.setFoodLevel(20);
-        p.setSaturation(20.0f);
+        GameMode targetGm = (mode == DuelMode.BUILDUHC || mode == DuelMode.CROSSBOW) ? GameMode.SURVIVAL : GameMode.ADVENTURE;
+        core.cleanup().resetToCleanState(p, targetGm, true);
         p.teleport(spawn);
         equipKit(p, isRed);
+        if (mode == DuelMode.SUMO) {
+            p.addPotionEffect(new PotionEffect(PotionEffectType.SATURATION, PotionEffect.INFINITE_DURATION, 0, false, false));
+            p.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, PotionEffect.INFINITE_DURATION, 4, false, false));
+        }
     }
 
     private void equipKit(Player p, boolean isRed) {

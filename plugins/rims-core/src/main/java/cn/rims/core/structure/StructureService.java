@@ -37,11 +37,14 @@ public final class StructureService {
     }
 
     public boolean place(Plugin owner, String resourcePath, Location origin, StructureRotation rotation, Mirror mirror, boolean includeEntities) {
+        if (owner == null || resourcePath == null || origin == null || origin.getWorld() == null) {
+            return false;
+        }
         try {
             Structure structure = loadFromResource(owner, resourcePath);
-            structure.place(origin, includeEntities, rotation, mirror, 0, 1.0f, new Random());
+            structure.place(origin, includeEntities, rotation, mirror, 0, 1.0f, java.util.concurrent.ThreadLocalRandom.current());
             return true;
-        } catch (IOException e) {
+        } catch (Exception e) {
             owner.getLogger().severe("Failed to place structure " + resourcePath + ": " + e.getMessage());
             return false;
         }

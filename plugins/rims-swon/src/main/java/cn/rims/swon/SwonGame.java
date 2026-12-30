@@ -7,8 +7,6 @@ import cn.rims.core.game.RimsGame;
 import cn.rims.core.music.MusicCue;
 import cn.rims.core.plan.PlanContext;
 import cn.rims.core.plan.PlanRequest;
-import cn.rims.trace.RimsTracePlugin;
-import cn.rims.trace.TraceSessionConfig;
 import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -22,12 +20,16 @@ import org.bukkit.World;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.Projectile;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerItemConsumeEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
@@ -74,6 +76,7 @@ public final class SwonGame implements RimsGame, Listener {
     private int stage = 0;
     private int timerTicks = 0;
     private int maxTimerTicks = 1;
+    private int dropElapsedTicks = 0;
     private boolean soloMode = false;
     private int deathmatchThreatCd = 160;
 
@@ -142,9 +145,17 @@ public final class SwonGame implements RimsGame, Listener {
     @Override
     public void onPlanEnter(PlanContext ctx) {
         List<Player> players = new ArrayList<>();
-        for (Player p : core.signup().getOnlinePending(GameId.SWON)) {
-            players.add(p);
-            core.signup().consume(p);
+        if (ctx.isSignupMode()) {
+            for (Player p : core.signup().getOnlinePending(GameId.SWON)) {
+                players.add(p);
+                core.signup().consume(p);
+            }
+        } else {
+            for (Player p : Bukkit.getOnlinePlayers()) {
+                if (p.getGameMode() == GameMode.SURVIVAL || p.getGameMode() == GameMode.ADVENTURE) {
+                    players.add(p);
+                }
+            }
         }
         if (players.isEmpty()) {
             Bukkit.broadcast(Component.text("[天弃之子] 无人报名，请先使用 /swon join 报名。", NamedTextColor.YELLOW));
@@ -163,15 +174,13 @@ public final class SwonGame implements RimsGame, Listener {
         survivalSeconds.clear();
         activeDisasters.clear();
         plannedNext.clear();
+        engine.clearRuntimeState();
         this.soloMode = players.size() == 1;
         this.stage = 0;
         this.secondCounter = 0;
+        this.dropElapsedTicks = 0;
 
-        RimsTracePlugin tracePlugin = RimsTracePlugin.get();
-        if (tracePlugin != null) {
-            tracePlugin.trace().configure(new TraceSessionConfig(null, null, null, false));
-            tracePlugin.trace().resetAll();
-        }
+        SwonTraceBridge.beginSession();
 
         for (Player p : players) {
             core.transfer().leavePitIfNeeded(p);
@@ -179,7 +188,7 @@ public final class SwonGame implements RimsGame, Listener {
             alivePlayers.add(p.getUniqueId());
             survivalSeconds.put(p.getUniqueId(), 0);
             preparePlayer(p, arena.dropLocation(world));
-            if (tracePlugin != null) tracePlugin.trace().enablePlayer(p);
+            SwonTraceBridge.enablePlayer(p);
         }
 
         this.state = State.DROP_WAIT;
@@ -197,29 +206,28 @@ public final class SwonGame implements RimsGame, Listener {
 
     public void stopGame(boolean silent) {
         if (core.plan().isActiveFor(GameId.SWON)) {
-            core.plan().cancel(GameId.SWON);
+            core.plan().cancel(GameId.SWON, silent);
             return;
         }
         boolean wasRunning = state != State.IDLE;
         World world = Bukkit.getWorld(SwonArena.WORLD_NAME);
-        List<Player> alive = onlineAlive();
+        List<Player> allOnline = onlineParticipants();
         if (world != null) {
             for (ActiveDisaster d : activeDisasters) {
-                engine.onEnd(d, world, alive);
+                engine.onEnd(d, world, allOnline);
             }
             core.gameRules().release(world, GameRules.KEEP_INVENTORY, "swon");
             core.gameRules().release(world, GameRules.IMMEDIATE_RESPAWN, "swon");
         }
         activeDisasters.clear();
         plannedNext.clear();
+        engine.clearRuntimeState();
         state = State.IDLE;
         hidePhaseBar();
 
-        RimsTracePlugin tracePlugin = RimsTracePlugin.get();
         for (UUID id : new HashSet<>(participants)) {
-            if (tracePlugin != null) tracePlugin.trace().disablePlayer(id);
-            Player p = Bukkit.getPlayer(id);
-            if (p != null) restorePlayer(p);
+            SwonTraceBridge.disablePlayer(id);
+            core.cleanup().returnToLobbyOrDefer(id, true);
         }
         participants.clear();
         alivePlayers.clear();
@@ -264,12 +272,15 @@ public final class SwonGame implements RimsGame, Listener {
 
         switch (state) {
             case DROP_WAIT -> {
-                boolean allLanded = true;
-                for (Player p : alive) {
-                    if (p.isOnGround()) {
-                        p.removePotionEffect(PotionEffectType.SLOW_FALLING);
-                    } else {
-                        allLanded = false;
+                dropElapsedTicks++;
+                boolean allLanded = dropElapsedTicks >= 15;
+                if (dropElapsedTicks >= 15) {
+                    for (Player p : alive) {
+                        if ((p.isOnGround() && p.getLocation().getY() < SwonArena.GROUND_Y + 35) || p.isInWater()) {
+                            p.removePotionEffect(PotionEffectType.SLOW_FALLING);
+                        } else {
+                            allLanded = false;
+                        }
                     }
                 }
                 timerTicks--;
@@ -373,7 +384,7 @@ public final class SwonGame implements RimsGame, Listener {
         this.timerTicks = this.maxTimerTicks;
         core.music().stopAll();
         world.getWorldBorder().setSize(32.0);
-        world.getWorldBorder().setSize(7.0, sec);
+        world.getWorldBorder().changeSize(7.0, sec * 20L);
         Bukkit.broadcast(Component.text("[天弃之子] 全部阶段结束，进入 3 分钟终局等待（边界收缩 32 → 7）！", NamedTextColor.GOLD, TextDecoration.BOLD));
     }
 
@@ -383,7 +394,7 @@ public final class SwonGame implements RimsGame, Listener {
         this.maxTimerTicks = sec * 20;
         this.timerTicks = this.maxTimerTicks;
         this.deathmatchThreatCd = 160;
-        world.getWorldBorder().setSize(3.0, sec);
+        world.getWorldBorder().changeSize(3.0, sec * 20L);
         core.music().playCue(MusicCue.PUBB_DEATHMATCH);
         Bukkit.broadcast(Component.text("[天弃之子] DEATHMATCH 开始！边界收至 3×3，空投威胁持续加速！", NamedTextColor.DARK_RED, TextDecoration.BOLD));
     }
@@ -442,21 +453,59 @@ public final class SwonGame implements RimsGame, Listener {
         return 3;
     }
 
-    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
-    public void onCombat(EntityDamageByEntityEvent event) {
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onCombatCancel(EntityDamageByEntityEvent event) {
         if (state == State.IDLE || state == State.LOBBY) return;
         if (!(event.getEntity() instanceof Player victim) || !alivePlayers.contains(victim.getUniqueId())) return;
-        Player attacker = event.getDamager() instanceof Player p ? p : null;
-        if (engine.handleCombatDamage(activeDisasters, attacker, victim, event.getFinalDamage(), onlineAlive())) {
+        Player attacker = null;
+        if (event.getDamager() instanceof Player p) attacker = p;
+        else if (event.getDamager() instanceof Projectile proj && proj.getShooter() instanceof Player p) attacker = p;
+        if (engine.shouldCancelCombat(activeDisasters, attacker, victim)) {
             event.setCancelled(true);
         }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onConfirmedDamage(EntityDamageEvent event) {
+        if (state == State.IDLE || state == State.LOBBY) return;
+        if (!(event.getEntity() instanceof Player victim) || !alivePlayers.contains(victim.getUniqueId())) return;
+        Player attacker = null;
+        if (event instanceof EntityDamageByEntityEvent byEnt) {
+            if (byEnt.getDamager() instanceof Player p) attacker = p;
+            else if (byEnt.getDamager() instanceof Projectile proj && proj.getShooter() instanceof Player p) attacker = p;
+        }
+        engine.handleConfirmedDamage(activeDisasters, attacker, victim, event.getFinalDamage(), onlineAlive());
     }
 
     @EventHandler
     public void onConsume(PlayerItemConsumeEvent event) {
         if (state == State.IDLE || state == State.LOBBY) return;
-        if (!alivePlayers.contains(event.getPlayer().getUniqueId())) return;
-        engine.onItemConsumed(activeDisasters, event.getPlayer(), event.getItem().getType());
+        Player p = event.getPlayer();
+        if (!alivePlayers.contains(p.getUniqueId())) return;
+        engine.onItemConsumed(activeDisasters, p, event.getItem().getType(),
+            () -> state != State.IDLE && state != State.LOBBY && alivePlayers.contains(p.getUniqueId()));
+    }
+
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        UUID id = event.getPlayer().getUniqueId();
+        if (participants.contains(id)) {
+            alivePlayers.remove(id);
+            eliminatedPlayers.add(id);
+            core.cleanup().markPendingReset(id);
+        }
+    }
+
+    @EventHandler
+    public void onRespawn(PlayerRespawnEvent event) {
+        Player p = event.getPlayer();
+        if (state == State.IDLE || state == State.LOBBY || !participants.contains(p.getUniqueId())) return;
+        event.setRespawnLocation(arena.centerSurface(arenaWorld()));
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            if (p.isOnline() && isRunning() && !alivePlayers.contains(p.getUniqueId())) {
+                p.setGameMode(GameMode.SPECTATOR);
+            }
+        }, 1L);
     }
 
     @EventHandler
@@ -505,16 +554,24 @@ public final class SwonGame implements RimsGame, Listener {
     }
 
     private void preparePlayer(Player p, Location loc) {
-        p.getInventory().clear();
-        for (PotionEffect eff : p.getActivePotionEffects()) p.removePotionEffect(eff.getType());
-        p.setGameMode(GameMode.SURVIVAL);
+        core.cleanup().resetToCleanState(p, GameMode.SURVIVAL, true);
         AttributeInstance maxHp = p.getAttribute(Attribute.MAX_HEALTH);
         if (maxHp != null) maxHp.setBaseValue(50.0);
         p.setHealth(50.0);
         p.setFoodLevel(20);
         p.setSaturation(5.0f);
         p.teleport(loc);
+        p.setRespawnLocation(arena.centerSurface(loc.getWorld()), true);
         p.addPotionEffect(new PotionEffect(PotionEffectType.SLOW_FALLING, 240, 0, false, false));
+    }
+
+    private List<Player> onlineParticipants() {
+        List<Player> list = new ArrayList<>();
+        for (UUID id : participants) {
+            Player p = Bukkit.getPlayer(id);
+            if (p != null && p.isOnline()) list.add(p);
+        }
+        return list;
     }
 
     private void restorePlayer(Player p) {

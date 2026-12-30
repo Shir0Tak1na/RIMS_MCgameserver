@@ -71,21 +71,29 @@ public final class PubbLootEngine {
         int placed = 0;
 
         for (int i = 0; i < count; i++) {
-            int dx, dz;
-            do {
-                dx = rng.nextInt(-116, 117);
-                dz = rng.nextInt(-116, 117);
-            } while (dx * dx + dz * dz > 116 * 116);
+            for (int attempt = 0; attempt < 6; attempt++) {
+                int dx, dz;
+                do {
+                    dx = rng.nextInt(-116, 117);
+                    dz = rng.nextInt(-116, 117);
+                } while (dx * dx + dz * dz > 116 * 116);
 
-            int x = -1 + dx;
-            int z = -1 + dz;
-            int y = world.getHighestBlockYAt(x, z) + 1;
-            if (y < 65 || y > 260) continue;
+                int x = -1 + dx;
+                int z = -1 + dz;
+                int topY = world.getHighestBlockYAt(x, z);
+                int y = topY + 1;
+                if (y < 66 || y > 240) continue;
+                Material ground = world.getBlockAt(x, topY, z).getType();
+                if (ground == Material.WATER || ground == Material.LAVA || ground.name().endsWith("_LEAVES")) {
+                    continue;
+                }
 
-            int roll = rng.nextInt(100);
-            Tier tier = roll < tier1Cutoff ? Tier.RARE : (roll < tier2Cutoff ? Tier.EPIC : Tier.LEGENDARY);
-            if (placeBox(world, x, y, z, tier)) {
-                placed++;
+                int roll = rng.nextInt(100);
+                Tier tier = roll < tier1Cutoff ? Tier.RARE : (roll < tier2Cutoff ? Tier.EPIC : Tier.LEGENDARY);
+                if (placeBox(world, x, y, z, tier)) {
+                    placed++;
+                }
+                break;
             }
         }
         return placed;
@@ -98,9 +106,9 @@ public final class PubbLootEngine {
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         double angle = rng.nextDouble(0, Math.PI * 2);
         double r = rng.nextDouble(0, Math.max(4.0, radius * 0.7));
-        int x = (int) Math.round(centerX + Math.cos(angle) * r);
-        int z = (int) Math.round(centerZ + Math.sin(angle) * r);
-        int y = world.getHighestBlockYAt(x, z) + 1;
+        int x = Math.clamp((int) Math.round(centerX + Math.cos(angle) * r), -116, 116);
+        int z = Math.clamp((int) Math.round(centerZ + Math.sin(angle) * r), -116, 116);
+        int y = Math.clamp(world.getHighestBlockYAt(x, z) + 1, 66, 240);
         placeBox(world, x, y, z, Tier.CAREPACKAGE);
 
         Location loc = new Location(world, x + 0.5, y + 1.0, z + 0.5);
@@ -136,11 +144,14 @@ public final class PubbLootEngine {
             case CAREPACKAGE -> 8;
         };
 
-        for (int i = 0; i < rolls; i++) {
+        List<Integer> slots = new ArrayList<>(inv.getSize());
+        for (int s = 0; s < inv.getSize(); s++) slots.add(s);
+        java.util.Collections.shuffle(slots, rng);
+
+        for (int i = 0; i < rolls && i < slots.size(); i++) {
             Tier effective = upgradeTier(baseTier, rng);
             ItemStack item = rollSingleItem(effective, rng);
-            int slot = rng.nextInt(inv.getSize());
-            inv.setItem(slot, item);
+            inv.setItem(slots.get(i), item);
         }
     }
 

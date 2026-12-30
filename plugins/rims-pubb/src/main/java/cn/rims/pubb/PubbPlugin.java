@@ -23,6 +23,7 @@ public final class PubbPlugin extends JavaPlugin {
         RimsCorePlugin core = RimsCorePlugin.get();
         this.itemSystem = new PubbItemSystem(this);
         this.game = new PubbGame(this, core, itemSystem);
+        this.itemSystem.bindGuards(game::isInCombatPhase, game::isActiveParticipant);
         core.games().register(game);
         Bukkit.getPluginManager().registerEvents(itemSystem, this);
         Bukkit.getPluginManager().registerEvents(game, this);

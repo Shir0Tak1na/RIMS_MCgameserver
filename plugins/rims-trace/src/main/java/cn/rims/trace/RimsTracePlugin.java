@@ -59,6 +59,9 @@ public final class RimsTracePlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (traceManager != null) {
+            traceManager.clearAll();
+        }
         instance = null;
     }
 

@@ -16,6 +16,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.inventory.ItemStack;
@@ -117,10 +118,7 @@ public final class PitSession implements Listener {
         }
         running = false;
         for (UUID id : new HashSet<>(activePlayers)) {
-            Player p = Bukkit.getPlayer(id);
-            if (p != null) {
-                exitPlayer(p);
-            }
+            core.cleanup().returnToLobbyOrDefer(id, true);
         }
         activePlayers.clear();
         currentStreak.clear();
@@ -209,11 +207,18 @@ public final class PitSession implements Listener {
             return;
         }
         prof.gold -= price;
-        player.getInventory().addItem(stack);
+        var leftover = player.getInventory().addItem(stack);
+        for (ItemStack drop : leftover.values()) {
+            player.getWorld().dropItemNaturally(player.getLocation(), drop);
+        }
         player.sendMessage(Component.text("[天坑] 购买成功！花费 " + price + "G，剩余 " + prof.gold + "G。", NamedTextColor.GREEN));
     }
 
     public void prestige(Player player) {
+        if (!activePlayers.contains(player.getUniqueId())) {
+            player.sendMessage(Component.text("[天坑] 请进入天坑后再执行转生。", NamedTextColor.RED));
+            return;
+        }
         PitProfileStore.Profile prof = profiles.get(player.getUniqueId());
         int maxLevel = plugin.getConfig().getInt("max-level", 10);
         int prestigeMax = plugin.getConfig().getInt("prestige-max", 10);
@@ -293,17 +298,28 @@ public final class PitSession implements Listener {
 
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
-        if (activePlayers.contains(event.getPlayer().getUniqueId())) {
+        UUID id = event.getPlayer().getUniqueId();
+        if (activePlayers.remove(id)) {
+            currentStreak.remove(id);
+            core.cleanup().markPendingReset(id);
             profiles.save();
+            checkEmpty();
+        }
+    }
+
+    @EventHandler
+    public void onWorldChange(PlayerChangedWorldEvent event) {
+        Player p = event.getPlayer();
+        if (activePlayers.contains(p.getUniqueId())
+            && !p.getWorld().getName().equals(ClassicPitArena.WORLD_NAME)) {
+            activePlayers.remove(p.getUniqueId());
+            currentStreak.remove(p.getUniqueId());
+            checkEmpty();
         }
     }
 
     private void enterPlayer(Player player, World world) {
-        player.getInventory().clear();
-        for (PotionEffect effect : player.getActivePotionEffects()) {
-            player.removePotionEffect(effect.getType());
-        }
-        player.setGameMode(GameMode.ADVENTURE);
+        core.cleanup().resetToCleanState(player, GameMode.ADVENTURE, true);
         Location spawn = arena.randomSpawn(world);
         player.teleport(spawn);
         player.setRespawnLocation(spawn, true);
@@ -319,20 +335,20 @@ public final class PitSession implements Listener {
     }
 
     private void exitPlayer(Player player) {
-        player.getInventory().clear();
-        for (PotionEffect effect : player.getActivePotionEffects()) {
-            player.removePotionEffect(effect.getType());
-        }
-        player.setGameMode(GameMode.ADVENTURE);
+        core.cleanup().resetToCleanState(player, GameMode.ADVENTURE, true);
         core.dimensions().sendToLobby(player);
     }
 
     private void checkEmpty() {
         if (!running) return;
         World world = Bukkit.getWorld(ClassicPitArena.WORLD_NAME);
+        if (world == null) {
+            stop(true);
+            return;
+        }
         long onlineInPit = activePlayers.stream()
             .map(Bukkit::getPlayer)
-            .filter(p -> p != null && p.isOnline() && (world == null || p.getWorld().equals(world)))
+            .filter(p -> p != null && p.isOnline() && p.getWorld().equals(world))
             .count();
         if (onlineInPit == 0) {
             stop(true);

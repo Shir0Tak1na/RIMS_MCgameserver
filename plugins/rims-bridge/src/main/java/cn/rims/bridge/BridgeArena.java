@@ -36,7 +36,7 @@ public final class BridgeArena {
 
     public void clearRegion(World world) {
         for (int x = -20; x <= 20; x++) {
-            for (int y = 64; y <= 120; y++) {
+            for (int y = 63; y <= 120; y++) {
                 for (int z = -58; z <= 58; z++) {
                     var b = world.getBlockAt(x, y, z);
                     if (b.getType() != Material.AIR) {

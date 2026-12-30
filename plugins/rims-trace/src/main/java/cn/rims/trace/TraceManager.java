@@ -18,6 +18,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.EntityRegainHealthEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.potion.PotionEffect;
@@ -34,9 +35,11 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * 通用伤害追溯核心（对应 trace: 命名空间）。
+ * 通用伤害追溯核心（已修复 lastTaken/lastDealt 拆分、ignoreCancelled、NaN 防护、非对称追踪与清理）。
  */
 public final class TraceManager implements Listener {
+    private static final long KILL_ATTRIBUTION_TTL_MS = 15_000L;
+
     private final Set<UUID> trackedPlayers = new HashSet<>();
     private final Map<UUID, PlayerTraceStats> statsMap = new HashMap<>();
     private TraceSessionConfig config = TraceSessionConfig.defaults();
@@ -47,6 +50,12 @@ public final class TraceManager implements Listener {
 
     public TraceSessionConfig config() {
         return config;
+    }
+
+    public void clearAll() {
+        trackedPlayers.clear();
+        statsMap.clear();
+        config = TraceSessionConfig.defaults();
     }
 
     public void enablePlayer(Player player) {
@@ -67,6 +76,10 @@ public final class TraceManager implements Listener {
         return trackedPlayers.size();
     }
 
+    public int statsCount() {
+        return statsMap.size();
+    }
+
     public void resetAll() {
         statsMap.clear();
         for (UUID id : trackedPlayers) {
@@ -85,6 +98,11 @@ public final class TraceManager implements Listener {
         return Optional.ofNullable(statsMap.get(playerId));
     }
 
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        trackedPlayers.remove(event.getPlayer().getUniqueId());
+    }
+
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onDamage(EntityDamageEvent event) {
         if (!(event.getEntity() instanceof Player victim)) {
@@ -94,8 +112,8 @@ public final class TraceManager implements Listener {
             return;
         }
 
-        double rawDamage = event.getDamage();
-        double finalDamage = event.getFinalDamage();
+        double rawDamage = finiteOrZero(event.getDamage());
+        double finalDamage = finiteOrZero(event.getFinalDamage());
         if (finalDamage <= 0.0 && rawDamage <= 0.0) {
             return;
         }
@@ -107,28 +125,33 @@ public final class TraceManager implements Listener {
         }
 
         CauseLabel cause = classifyDamage(source);
-        String weaponName = attacker == null ? "" : resolveWeaponName(attacker);
+        boolean isMelee = source.getDamageType() == DamageType.PLAYER_ATTACK;
+        String weaponName = attacker == null ? "" : (isMelee ? resolveWeaponName(attacker) : cause.detail());
 
         @SuppressWarnings("deprecation")
-        double armorRed = -event.getDamage(EntityDamageEvent.DamageModifier.ARMOR);
+        double armorRed = safeModifierReduction(event, EntityDamageEvent.DamageModifier.ARMOR);
         @SuppressWarnings("deprecation")
-        double resRed = -event.getDamage(EntityDamageEvent.DamageModifier.RESISTANCE);
+        double resRed = safeModifierReduction(event, EntityDamageEvent.DamageModifier.RESISTANCE);
         @SuppressWarnings("deprecation")
-        double magicRed = -event.getDamage(EntityDamageEvent.DamageModifier.MAGIC);
+        double magicRed = safeModifierReduction(event, EntityDamageEvent.DamageModifier.MAGIC);
         @SuppressWarnings("deprecation")
-        double absRed = -event.getDamage(EntityDamageEvent.DamageModifier.ABSORPTION);
+        double absRed = safeModifierReduction(event, EntityDamageEvent.DamageModifier.ABSORPTION);
 
-        double actualDealt = Math.max(0.0, finalDamage + Math.max(0.0, absRed));
+        double actualDealt = Math.max(0.0, finalDamage + absRed);
+        if (actualDealt <= 0.001) {
+            return;
+        }
+
         double expected;
         boolean showPercent;
-        if (attacker != null) {
+        if (attacker != null && isMelee) {
             expected = Math.max(1.0, computeBaseWeaponDamage(attacker));
             showPercent = true;
         } else {
             expected = Math.max(0.1, rawDamage);
             showPercent = resRed > 0.01 || armorRed > 0.01 || magicRed > 0.01;
         }
-        double percent = (actualDealt / expected) * 100.0;
+        double percent = finiteOrZero((actualDealt / expected) * 100.0);
 
         DamageRecord record = new DamageRecord(
             System.currentTimeMillis(),
@@ -143,10 +166,10 @@ public final class TraceManager implements Listener {
             actualDealt,
             percent,
             showPercent,
-            Math.max(0.0, armorRed),
-            Math.max(0.0, resRed),
-            Math.max(0.0, magicRed),
-            Math.max(0.0, absRed)
+            armorRed,
+            resRed,
+            magicRed,
+            absRed
         );
 
         PlayerTraceStats victimStats = statsMap.computeIfAbsent(
@@ -154,54 +177,54 @@ public final class TraceManager implements Listener {
         );
         victimStats.setName(victim.getName());
         victimStats.addTaken(attacker == null ? null : attacker.getUniqueId(), actualDealt);
-        victimStats.setLastDamage(record);
+        victimStats.setLastTaken(record);
 
-        if (attacker != null) {
+        if (attacker != null && trackedPlayers.contains(attacker.getUniqueId())) {
             final String attackerName = attacker.getName();
             PlayerTraceStats atkStats = statsMap.computeIfAbsent(
                 attacker.getUniqueId(), id -> new PlayerTraceStats(id, attackerName)
             );
             atkStats.setName(attackerName);
             atkStats.addDealt(victim.getUniqueId(), actualDealt);
-            atkStats.setLastDamage(record);
-
+            atkStats.setLastDealt(record);
             sendHitActionBar(attacker, record);
         }
         sendHurtActionBar(victim, record);
 
-        if (config.floatingDamageHandler() != null && actualDealt > 0.0) {
-            config.floatingDamageHandler().accept(victim, actualDealt);
+        if (config.floatingDamageHandler() != null) {
+            try {
+                config.floatingDamageHandler().accept(victim, actualDealt);
+            } catch (Throwable ignored) {}
         }
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onHeal(EntityRegainHealthEvent event) {
-        if (!(event.getEntity() instanceof Player player)) {
-            return;
-        }
-        if (!trackedPlayers.contains(player.getUniqueId())) {
-            return;
-        }
+        if (!(event.getEntity() instanceof Player player)) return;
+        if (!trackedPlayers.contains(player.getUniqueId())) return;
+        double amt = finiteOrZero(event.getAmount());
+        if (amt <= 0.0) return;
         PlayerTraceStats st = statsMap.computeIfAbsent(
             player.getUniqueId(), id -> new PlayerTraceStats(id, player.getName())
         );
-        st.addHealed(Math.max(0.0, event.getAmount()));
+        st.addHealed(amt);
     }
 
-    @EventHandler(priority = EventPriority.MONITOR)
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onDeath(PlayerDeathEvent event) {
         Player victim = event.getPlayer();
-        if (!trackedPlayers.contains(victim.getUniqueId())) {
-            return;
-        }
+        if (!trackedPlayers.contains(victim.getUniqueId())) return;
         PlayerTraceStats victimStats = statsMap.get(victim.getUniqueId());
-        DamageRecord last = victimStats == null ? null : victimStats.lastDamage();
-        if (last == null) {
-            return;
-        }
+        DamageRecord last = victimStats == null ? null : victimStats.lastTaken();
+        if (last == null) return;
+        if (!victim.getUniqueId().equals(last.victimId())) return;
+        if (System.currentTimeMillis() - last.timestampMillis() > KILL_ATTRIBUTION_TTL_MS) return;
 
+        victimStats.setLastTaken(null);
         if (config.killSummaryHandler() != null) {
-            config.killSummaryHandler().accept(victim, last);
+            try {
+                config.killSummaryHandler().accept(victim, last);
+            } catch (Throwable ignored) {}
         } else if (config.broadcastKillSummary()) {
             broadcastKillSummary(victim, last);
         }
@@ -213,11 +236,12 @@ public final class TraceManager implements Listener {
             PlayerTraceStats aStats = statsMap.get(last.attackerId());
             double aToV = aStats == null ? last.actualDamage() : aStats.dealtTo(victim.getUniqueId());
             double vToA = vStats == null ? 0.0 : vStats.dealtTo(last.attackerId());
+            String weapon = last.weaponName() == null || last.weaponName().isBlank() ? "未知" : last.weaponName();
 
             Bukkit.broadcast(Component.text("━━━ 伤害追溯 · 淘汰公示 ━━━", NamedTextColor.GOLD));
             Bukkit.broadcast(Component.text(
                 String.format(Locale.ROOT, "致死一击：%s 使用 [%s] 造成 %.1f（本应 %.1f · %.1f%%）",
-                    last.attackerName(), last.weaponName(), last.actualDamage(), last.expectedDamage(), last.percent()),
+                    last.attackerName(), weapon, last.actualDamage(), last.expectedDamage(), last.percent()),
                 NamedTextColor.WHITE
             ));
             Bukkit.broadcast(Component.text(
@@ -237,15 +261,16 @@ public final class TraceManager implements Listener {
 
     public void broadcastLeaderboard() {
         List<PlayerTraceStats> byDealt = statsMap.values().stream()
-            .filter(s -> s.totalDealt() > 0.0)
+            .filter(s -> Double.isFinite(s.totalDealt()) && s.totalDealt() > 0.0)
             .sorted(Comparator.comparingDouble(PlayerTraceStats::totalDealt).reversed())
             .limit(3)
             .toList();
         List<PlayerTraceStats> byTaken = statsMap.values().stream()
-            .filter(s -> s.totalTaken() > 0.0)
+            .filter(s -> Double.isFinite(s.totalTaken()) && s.totalTaken() > 0.0)
             .sorted(Comparator.comparingDouble(PlayerTraceStats::totalTaken).reversed())
             .limit(3)
             .toList();
+        if (byDealt.isEmpty() && byTaken.isEmpty()) return;
 
         Bukkit.broadcast(Component.text("━━━ 本局伤害排行榜 ━━━", NamedTextColor.GOLD));
         if (!byDealt.isEmpty()) {
@@ -295,7 +320,7 @@ public final class TraceManager implements Listener {
 
     public void showLastDamagePanel(Player player) {
         PlayerTraceStats st = statsMap.get(player.getUniqueId());
-        DamageRecord r = st == null ? null : st.lastDamage();
+        DamageRecord r = st == null ? null : (st.lastTaken() != null ? st.lastTaken() : st.lastDealt());
         if (r == null) {
             player.sendMessage(Component.text("[追溯] 暂无最近一次伤害记录。", NamedTextColor.GRAY));
             return;
@@ -313,7 +338,7 @@ public final class TraceManager implements Listener {
             percentColor(r.percent())
         ));
         player.sendMessage(Component.text(
-            String.format(Locale.ROOT, "减伤明细：护甲 -%.1f ｜ 抗性 -%.1f ｜ 保护附魔 -%.1f ｜ 吸收 -%.1f",
+            String.format(Locale.ROOT, "减伤明细：护甲 -%.1f ｜ 抗性 -%.1f ｜ 魔法/保护 -%.1f ｜ 吸收 -%.1f",
                 r.armorReduction(), r.resistanceReduction(), r.magicReduction(), r.absorptionReduction()),
             NamedTextColor.GRAY
         ));
@@ -340,6 +365,16 @@ public final class TraceManager implements Listener {
         }
     }
 
+    private static double finiteOrZero(double val) {
+        return Double.isFinite(val) ? val : 0.0;
+    }
+
+    @SuppressWarnings("deprecation")
+    private static double safeModifierReduction(EntityDamageEvent event, EntityDamageEvent.DamageModifier mod) {
+        if (!event.isApplicable(mod)) return 0.0;
+        return Math.max(0.0, finiteOrZero(-event.getDamage(mod)));
+    }
+
     private static NamedTextColor percentColor(double percent) {
         if (percent > 100.05) return NamedTextColor.GREEN;
         if (percent < 99.95) return NamedTextColor.RED;
@@ -362,14 +397,12 @@ public final class TraceManager implements Listener {
     private String resolveWeaponName(Player attacker) {
         ItemStack hand = attacker.getInventory().getItemInMainHand();
         if (config.weaponNameProvider() != null) {
-            String custom = config.weaponNameProvider().apply(attacker, hand);
-            if (custom != null && !custom.isBlank()) {
-                return custom;
-            }
+            try {
+                String custom = config.weaponNameProvider().apply(attacker, hand);
+                if (custom != null && !custom.isBlank()) return custom;
+            } catch (Throwable ignored) {}
         }
-        if (hand.getType() == Material.AIR) {
-            return "空手";
-        }
+        if (hand.getType() == Material.AIR) return "空手";
         ItemMeta meta = hand.getItemMeta();
         if (meta != null && meta.hasDisplayName() && meta.displayName() != null) {
             return PlainTextComponentSerializer.plainText().serialize(meta.displayName());
@@ -379,7 +412,7 @@ public final class TraceManager implements Listener {
 
     private static double computeBaseWeaponDamage(Player attacker) {
         AttributeInstance attr = attacker.getAttribute(Attribute.ATTACK_DAMAGE);
-        return attr == null ? 1.0 : Math.max(1.0, attr.getValue());
+        return attr == null ? 1.0 : Math.max(1.0, finiteOrZero(attr.getValue()));
     }
 
     private record CauseLabel(String category, String detail) {}
@@ -389,10 +422,12 @@ public final class TraceManager implements Listener {
         if (type == DamageType.PLAYER_ATTACK || type == DamageType.MOB_ATTACK || type == DamageType.MOB_ATTACK_NO_AGGRO) {
             return new CauseLabel("近战", "近战");
         }
+        if (type == DamageType.MACE_SMASH) return new CauseLabel("近战", "重锤");
         if (type == DamageType.ARROW) return new CauseLabel("弹射物", "箭");
         if (type == DamageType.TRIDENT) return new CauseLabel("弹射物", "三叉戟");
         if (type == DamageType.FIREBALL || type == DamageType.UNATTRIBUTED_FIREBALL) return new CauseLabel("弹射物", "火球");
         if (type == DamageType.THROWN || type == DamageType.WIND_CHARGE) return new CauseLabel("弹射物", "投掷物");
+        if (type == DamageType.SONIC_BOOM) return new CauseLabel("弹射物", "音爆");
         if (type == DamageType.EXPLOSION || type == DamageType.PLAYER_EXPLOSION) return new CauseLabel("爆炸", "爆炸");
         if (type == DamageType.FIREWORKS) return new CauseLabel("爆炸", "烟花");
         if (type == DamageType.FALL) return new CauseLabel("摔落", "摔落");
@@ -404,6 +439,7 @@ public final class TraceManager implements Listener {
         if (type == DamageType.STARVE) return new CauseLabel("持续", "饥饿");
         if (type == DamageType.WITHER) return new CauseLabel("持续", "凋零");
         if (type == DamageType.FREEZE) return new CauseLabel("持续", "冻伤");
+        if (type == DamageType.DRAGON_BREATH) return new CauseLabel("持续", "龙息");
         if (type == DamageType.DROWN) return new CauseLabel("窒息", "溺水");
         if (type == DamageType.IN_WALL) return new CauseLabel("窒息", "窒息");
         if (type == DamageType.OUT_OF_WORLD) return new CauseLabel("虚空", "虚空");

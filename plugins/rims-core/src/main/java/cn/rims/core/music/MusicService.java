@@ -10,6 +10,7 @@ import org.bukkit.scheduler.BukkitTask;
 
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -88,7 +89,7 @@ public final class MusicService {
     }
 
     private Sound.Source resolveSoundSource() {
-        String name = core.getConfig().getString("music.sound-source", "MUSIC").toUpperCase();
+        String name = core.getConfig().getString("music.sound-source", "MUSIC").toUpperCase(Locale.ROOT);
         return switch (name) {
             case "MASTER" -> Sound.Source.MASTER;
             case "UI" -> Sound.Source.UI;

@@ -5,6 +5,7 @@ import cn.rims.core.game.GameId;
 import cn.rims.core.game.RimsGame;
 import cn.rims.core.plan.PlanContext;
 import cn.rims.core.plan.PlanMode;
+import cn.rims.core.plan.PlanPhase;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.event.HoverEvent;
@@ -97,6 +98,13 @@ public final class SignupManager {
                 player.sendMessage(Component.text("[RIMS] 当前为调试直开模式，无需报名。", NamedTextColor.YELLOW));
                 return false;
             }
+            if (plan.phase() == PlanPhase.HOLD || plan.phase() == PlanPhase.ENTER) {
+                player.sendMessage(Component.text("[RIMS] 报名倒计时已结束，即将发车，暂不可加入。", NamedTextColor.YELLOW));
+                return false;
+            }
+        } else if (game.isRunning()) {
+            player.sendMessage(Component.text("[RIMS] " + gameId.displayName() + " 正在运行中，请等待本局结束。", NamedTextColor.RED));
+            return false;
         }
 
         // 玩法自定义拦截（如对局中/清场中）
@@ -160,6 +168,14 @@ public final class SignupManager {
      */
     public void consume(Player player) {
         pending.remove(player.getUniqueId());
+    }
+
+    public void removePlayer(UUID playerId) {
+        pending.remove(playerId);
+    }
+
+    public void removeAllForGame(GameId gameId) {
+        pending.entrySet().removeIf(e -> e.getValue() == gameId);
     }
 
     /**

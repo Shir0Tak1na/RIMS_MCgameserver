@@ -20,6 +20,11 @@ import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
@@ -33,7 +38,7 @@ import java.util.UUID;
 /**
  * 色盲派对状态机与 RimsGame 接入实现。
  */
-public final class ColorPartyGame implements RimsGame {
+public final class ColorPartyGame implements RimsGame, Listener {
     public enum State {
         IDLE(0, "空闲"),
         PREPARING(1, "备场"),
@@ -192,7 +197,7 @@ public final class ColorPartyGame implements RimsGame {
 
     public void stopGame(boolean silent) {
         if (core.plan().isActiveFor(GameId.COLORPARTY)) {
-            core.plan().cancel(GameId.COLORPARTY);
+            core.plan().cancel(GameId.COLORPARTY, silent);
             return;
         }
         boolean wasRunning = state != State.IDLE;
@@ -205,14 +210,10 @@ public final class ColorPartyGame implements RimsGame {
         World world = Bukkit.getWorld(ColorPartyArena.WORLD_NAME);
         if (world != null) {
             core.gameRules().release(world, GameRules.PVP, "colorparty");
+            arena.clear(world);
         }
         for (UUID id : new HashSet<>(joinedPlayers)) {
-            Player p = Bukkit.getPlayer(id);
-            if (p != null) {
-                p.getInventory().clear();
-                p.setGameMode(GameMode.ADVENTURE);
-                core.dimensions().sendToLobby(p);
-            }
+            core.cleanup().returnToLobbyOrDefer(id, true);
         }
         core.dimensions().evacuateWorld(ColorPartyArena.WORLD_NAME);
         joinedPlayers.clear();
@@ -278,12 +279,39 @@ public final class ColorPartyGame implements RimsGame {
     }
 
     private void preparePlayer(Player player, World world) {
-        player.getInventory().clear();
-        player.setGameMode(GameMode.ADVENTURE);
-        player.setHealth(20.0);
-        player.setFoodLevel(20);
-        player.setSaturation(20.0f);
-        player.teleport(arena.randomSpawnLocation(world));
+        core.cleanup().resetToCleanState(player, GameMode.ADVENTURE, true);
+        Location spawn = arena.randomSpawnLocation(world);
+        player.teleport(spawn);
+        player.setRespawnLocation(new Location(world, 0.5, ColorPartyArena.FLOOR_Y + 21.0, 0.5), true);
+    }
+
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        UUID id = event.getPlayer().getUniqueId();
+        if (joinedPlayers.contains(id)) {
+            alivePlayers.remove(id);
+            if (roundBar != null) event.getPlayer().hideBossBar(roundBar);
+            core.cleanup().markPendingReset(id);
+        }
+    }
+
+    @EventHandler
+    public void onDeath(PlayerDeathEvent event) {
+        Player p = event.getPlayer();
+        if (!joinedPlayers.contains(p.getUniqueId())) return;
+        event.getDrops().clear();
+        alivePlayers.remove(p.getUniqueId());
+    }
+
+    @EventHandler
+    public void onRespawn(PlayerRespawnEvent event) {
+        Player p = event.getPlayer();
+        if (!isRunning() || !joinedPlayers.contains(p.getUniqueId())) return;
+        Location spec = new Location(arenaWorld(), 0.5, ColorPartyArena.FLOOR_Y + 21.0, 0.5);
+        event.setRespawnLocation(spec);
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            if (p.isOnline() && isRunning()) p.setGameMode(GameMode.SPECTATOR);
+        }, 1L);
     }
 
     private void startNextRound(boolean regenFloor) {
@@ -365,10 +393,13 @@ public final class ColorPartyGame implements RimsGame {
                 eliminated.add(id);
                 continue;
             }
-            if (p.getLocation().getY() <= fallMinY) {
+            if (!p.getWorld().getName().equals(ColorPartyArena.WORLD_NAME) || p.getLocation().getY() <= fallMinY) {
                 eliminated.add(id);
                 p.setGameMode(GameMode.SPECTATOR);
                 p.getInventory().clear();
+                if (p.getWorld().getName().equals(ColorPartyArena.WORLD_NAME)) {
+                    p.teleport(new Location(p.getWorld(), 0.5, ColorPartyArena.FLOOR_Y + 21.0, 0.5));
+                }
                 Bukkit.broadcast(Component.text("[色盲派对] " + p.getName() + " 失足掉落，已被淘汰！", NamedTextColor.RED));
             }
         }
@@ -381,7 +412,7 @@ public final class ColorPartyGame implements RimsGame {
             this.state = State.GAME_OVER;
             this.timerTicks = 80;
             Bukkit.broadcast(Component.text("[色盲派对] 全员淘汰，本局平局！", NamedTextColor.YELLOW));
-        } else if (alive == 1 && !testMode) {
+        } else if (alive == 1 && joinedPlayers.size() >= 2) {
             UUID winnerId = alivePlayers.iterator().next();
             Player winner = Bukkit.getPlayer(winnerId);
             String name = winner == null ? "未知玩家" : winner.getName();

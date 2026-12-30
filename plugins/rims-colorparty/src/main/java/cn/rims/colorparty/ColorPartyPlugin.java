@@ -22,6 +22,7 @@ public final class ColorPartyPlugin extends JavaPlugin {
         RimsCorePlugin core = RimsCorePlugin.get();
         this.game = new ColorPartyGame(this, core);
         core.games().register(game);
+        Bukkit.getPluginManager().registerEvents(game, this);
 
         this.tickTask = Bukkit.getScheduler().runTaskTimer(this, game::tick, 1L, 1L);
 

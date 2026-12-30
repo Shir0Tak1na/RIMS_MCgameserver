@@ -82,6 +82,7 @@ public final class PubbMapGenerator {
 
     public void cancel() {
         generationToken.incrementAndGet();
+        this.ready = false;
         if (activeTask != null) {
             activeTask.cancel();
             activeTask = null;
@@ -89,7 +90,7 @@ public final class PubbMapGenerator {
     }
 
     /**
-     * 异步分 tick 铺设 5x5 = 25 个 48x48 地形模块（每 2 tick 铺 1 格，约 2.5 秒完成且不卡服）。
+     * 异步分 tick 铺设 5x5 = 25 个 48x48 地形模块（每 2 tick 清理旧格并铺 1 格，防主线程卡顿）。
      */
     public void generateAsync(World world, Consumer<Boolean> onComplete) {
         cancel();
@@ -98,7 +99,6 @@ public final class PubbMapGenerator {
         this.failedCount = 0;
         this.ready = false;
 
-        // 清理场地非玩家实体
         for (Entity e : world.getEntities()) {
             if (!(e instanceof Player)) {
                 e.remove();
@@ -108,14 +108,15 @@ public final class PubbMapGenerator {
         final int totalCells = GRID_COUNT * GRID_COUNT;
         final int[] index = {0};
 
-        this.activeTask = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
+        Bukkit.getScheduler().runTaskTimer(plugin, task -> {
             if (generationToken.get() != myToken) {
-                cancel();
+                task.cancel();
                 return;
             }
+            this.activeTask = task;
             if (index[0] >= totalCells) {
-                activeTask.cancel();
-                activeTask = null;
+                task.cancel();
+                this.activeTask = null;
                 this.ready = (failedCount == 0 && placedCount == totalCells);
                 onComplete.accept(this.ready);
                 return;
@@ -127,12 +128,23 @@ public final class PubbMapGenerator {
             int worldX = ORIGIN_X + gx * CELL_SIZE;
             int worldZ = ORIGIN_Z + gz * CELL_SIZE;
 
+            // 先清掉该格 y=65..155 的旧结构/建筑/弹坑残留
+            for (int x = worldX; x < worldX + CELL_SIZE; x++) {
+                for (int z = worldZ; z < worldZ + CELL_SIZE; z++) {
+                    for (int y = 65; y <= 155; y++) {
+                        var b = world.getBlockAt(x, y, z);
+                        if (b.getType() != Material.AIR) {
+                            b.setType(Material.AIR, false);
+                        }
+                    }
+                }
+            }
+
             ModuleDef mod = pickWeighted();
             boolean ok = structures.place(plugin, "structures/" + mod.id() + ".nbt", new Location(world, worldX, mod.baseY(), worldZ));
             if (ok) {
                 placedCount++;
             } else {
-                // 兜底铺一层草方块，避免出现虚空洞
                 for (int x = worldX; x < worldX + CELL_SIZE; x++) {
                     for (int z = worldZ; z < worldZ + CELL_SIZE; z++) {
                         world.getBlockAt(x, 107, z).setType(Material.GRASS_BLOCK, false);

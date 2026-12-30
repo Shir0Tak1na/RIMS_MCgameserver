@@ -48,8 +48,8 @@ public final class SwonArena {
         // 生成多样地形平台（地基 y=65..99 + 多变地表 y=100..104 + 顶部清空）
         for (int x = min; x <= max; x++) {
             for (int z = min; z <= max; z++) {
-                // 清空上方残留（洪水/岩浆/方块）
-                for (int y = GROUND_Y + 6; y <= GROUND_Y + 40; y++) {
+                // 清空上方残留（彻底覆盖 FLOOD 上限 y=159）
+                for (int y = GROUND_Y + 6; y <= GROUND_Y + 66; y++) {
                     Block b = world.getBlockAt(x, y, z);
                     if (b.getType() != Material.AIR) b.setType(Material.AIR, false);
                 }

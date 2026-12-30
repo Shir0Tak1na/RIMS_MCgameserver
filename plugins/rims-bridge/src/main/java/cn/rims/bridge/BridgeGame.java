@@ -8,8 +8,6 @@ import cn.rims.core.music.MusicCue;
 import cn.rims.core.plan.PlanContext;
 import cn.rims.core.plan.PlanMode;
 import cn.rims.core.plan.PlanRequest;
-import cn.rims.trace.RimsTracePlugin;
-import cn.rims.trace.TraceSessionConfig;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -23,9 +21,14 @@ import org.bukkit.Sound;
 import org.bukkit.World;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.Projectile;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.LeatherArmorMeta;
@@ -88,12 +91,15 @@ public final class BridgeGame implements RimsGame, Listener {
     private int redScore = 0;
     private int blueScore = 0;
     private int remainingTimeTicks = 0;
+    private boolean overtime = false;
     private int pauseTicks = 0;
+    private int dcGraceTicks = 0;
 
     private final Map<UUID, Team> preselectedTeams = new HashMap<>();
     private final Map<UUID, Team> playerTeams = new HashMap<>();
     private final Map<UUID, Integer> respawnTimers = new HashMap<>();
     private final Map<UUID, Integer> arrowTimers = new HashMap<>();
+    private final Map<UUID, Integer> lastArrowCounts = new HashMap<>();
 
     public BridgeGame(BridgePlugin plugin, RimsCorePlugin core) {
         this.plugin = plugin;
@@ -177,6 +183,9 @@ public final class BridgeGame implements RimsGame, Listener {
         World world = arenaWorld();
         if (arena.build(plugin, core.structures(), world)) {
             core.plan().markReady(GameId.BRIDGE);
+        } else {
+            Bukkit.broadcast(Component.text("[战桥] 战场结构加载失败，取消开局。", NamedTextColor.RED));
+            ctx.reject(true);
         }
     }
 
@@ -210,24 +219,21 @@ public final class BridgeGame implements RimsGame, Listener {
         this.redScore = 0;
         this.blueScore = 0;
         this.remainingTimeTicks = plugin.getConfig().getInt("time-limit-seconds", 600) * 20;
+        this.overtime = false;
+        this.dcGraceTicks = 0;
         this.respawnTimers.clear();
         this.arrowTimers.clear();
+        this.lastArrowCounts.clear();
         this.state = State.PLAYING;
 
-        RimsTracePlugin tracePlugin = RimsTracePlugin.get();
-        if (tracePlugin != null) {
-            tracePlugin.trace().configure(new TraceSessionConfig(null, null, null, false));
-            tracePlugin.trace().resetAll();
-        }
+        BridgeTraceBridge.beginSession();
 
         for (Player p : candidates) {
             core.transfer().leavePitIfNeeded(p);
             Team team = playerTeams.get(p.getUniqueId());
             if (team == null) continue;
             spawnPlayer(p, team, world, false);
-            if (tracePlugin != null) {
-                tracePlugin.trace().enablePlayer(p);
-            }
+            BridgeTraceBridge.enablePlayer(p);
             p.sendMessage(Component.text("[战桥] 你被分配到 " + team.label + "，冲进对方洞口得分！", team.chatColor, TextDecoration.BOLD));
         }
 
@@ -241,15 +247,17 @@ public final class BridgeGame implements RimsGame, Listener {
 
     public void stopGame(boolean silent) {
         if (core.plan().isActiveFor(GameId.BRIDGE)) {
-            core.plan().cancel(GameId.BRIDGE);
+            core.plan().cancel(GameId.BRIDGE, silent);
             return;
         }
         boolean wasRunning = state != State.IDLE;
         state = State.IDLE;
+        overtime = false;
+        dcGraceTicks = 0;
         respawnTimers.clear();
         arrowTimers.clear();
+        lastArrowCounts.clear();
 
-        RimsTracePlugin tracePlugin = RimsTracePlugin.get();
         World world = Bukkit.getWorld(BridgeArena.WORLD_NAME);
         if (world != null) {
             core.gameRules().release(world, GameRules.KEEP_INVENTORY, "bridge");
@@ -258,18 +266,8 @@ public final class BridgeGame implements RimsGame, Listener {
         }
 
         for (UUID id : new HashSet<>(playerTeams.keySet())) {
-            if (tracePlugin != null) {
-                tracePlugin.trace().disablePlayer(id);
-            }
-            Player p = Bukkit.getPlayer(id);
-            if (p != null) {
-                p.getInventory().clear();
-                for (PotionEffect eff : p.getActivePotionEffects()) {
-                    p.removePotionEffect(eff.getType());
-                }
-                p.setGameMode(GameMode.ADVENTURE);
-                core.dimensions().sendToLobby(p);
-            }
+            BridgeTraceBridge.disablePlayer(id);
+            core.cleanup().returnToLobbyOrDefer(id, true);
         }
         playerTeams.clear();
         core.dimensions().evacuateWorld(BridgeArena.WORLD_NAME);
@@ -312,8 +310,29 @@ public final class BridgeGame implements RimsGame, Listener {
                     finishWinner(Team.BLUE, "时间到");
                     return;
                 } else {
+                    overtime = true;
                     Bukkit.broadcast(Component.text("[战桥] 常规时间平分，进入加时赛（先得分者胜）！", NamedTextColor.GOLD, TextDecoration.BOLD));
                 }
+            }
+        }
+
+        // 断线宽限检查（dc_grace = 200t）
+        if (!testMode) {
+            long redOnline = playerTeams.entrySet().stream().filter(e -> e.getValue() == Team.RED && Bukkit.getPlayer(e.getKey()) != null).count();
+            long blueOnline = playerTeams.entrySet().stream().filter(e -> e.getValue() == Team.BLUE && Bukkit.getPlayer(e.getKey()) != null).count();
+            if (redOnline == 0 || blueOnline == 0) {
+                dcGraceTicks++;
+                if (dcGraceTicks >= 200) {
+                    if (redOnline == 0 && blueOnline == 0) {
+                        Bukkit.broadcast(Component.text("[战桥] 双方均已离线，本局平局结束。", NamedTextColor.YELLOW));
+                        stopGame(true);
+                    } else {
+                        finishWinner(redOnline > 0 ? Team.RED : Team.BLUE, "对方全员离场");
+                    }
+                    return;
+                }
+            } else {
+                dcGraceTicks = 0;
             }
         }
 
@@ -326,8 +345,58 @@ public final class BridgeGame implements RimsGame, Listener {
     public void onPlayerDeath(PlayerDeathEvent event) {
         Player victim = event.getPlayer();
         Team team = playerTeams.get(victim.getUniqueId());
-        if (state != State.PLAYING || team == null) return;
-        startRespawn(victim, team);
+        if ((state != State.PLAYING && state != State.GOAL_PAUSE) || team == null) return;
+        int delay = plugin.getConfig().getInt("respawn-delay-ticks", 60);
+        respawnTimers.put(victim.getUniqueId(), delay);
+        victim.sendActionBar(Component.text("3 秒后复活…", NamedTextColor.YELLOW));
+    }
+
+    @EventHandler
+    public void onPlayerRespawn(PlayerRespawnEvent event) {
+        Player p = event.getPlayer();
+        if (!isRunning() || !playerTeams.containsKey(p.getUniqueId())) return;
+        World world = arenaWorld();
+        event.setRespawnLocation(arena.spectatorSpawn(world));
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            if (p.isOnline() && isRunning() && respawnTimers.containsKey(p.getUniqueId())) {
+                p.setGameMode(GameMode.SPECTATOR);
+            }
+        }, 1L);
+    }
+
+    @EventHandler
+    public void onDamage(EntityDamageEvent event) {
+        if (!(event.getEntity() instanceof Player victim)) return;
+        if (!playerTeams.containsKey(victim.getUniqueId())) return;
+        if (state == State.GOAL_PAUSE || state == State.GAME_OVER) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onFriendlyFire(EntityDamageByEntityEvent event) {
+        if (state != State.PLAYING) return;
+        if (!(event.getEntity() instanceof Player victim)) return;
+        Team vTeam = playerTeams.get(victim.getUniqueId());
+        if (vTeam == null) return;
+        Player attacker = null;
+        if (event.getDamager() instanceof Player p) attacker = p;
+        else if (event.getDamager() instanceof Projectile proj && proj.getShooter() instanceof Player p) attacker = p;
+        if (attacker != null && !attacker.equals(victim) && playerTeams.get(attacker.getUniqueId()) == vTeam) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        UUID id = event.getPlayer().getUniqueId();
+        preselectedTeams.remove(id);
+        if (playerTeams.containsKey(id)) {
+            respawnTimers.remove(id);
+            arrowTimers.remove(id);
+            lastArrowCounts.remove(id);
+            core.cleanup().markPendingReset(id);
+        }
     }
 
     public void scoreFor(Team scoringTeam, String scorerName) {
@@ -354,7 +423,7 @@ public final class BridgeGame implements RimsGame, Listener {
             }
         }
 
-        boolean overtimeWin = remainingTimeTicks == 0 && redScore != blueScore;
+        boolean overtimeWin = overtime && redScore != blueScore;
         if (overtimeWin || (target > 0 && (redScore >= target || blueScore >= target))) {
             finishWinner(scoringTeam, overtimeWin ? "加时绝杀" : "率先达到目标分");
             return;
@@ -420,7 +489,7 @@ public final class BridgeGame implements RimsGame, Listener {
             UUID id = entry.getKey();
             Team team = entry.getValue();
             Player p = Bukkit.getPlayer(id);
-            if (p == null || respawnTimers.containsKey(id)) continue;
+            if (p == null || respawnTimers.containsKey(id) || !p.getWorld().equals(world)) continue;
 
             // 落水判定
             if (p.getLocation().getY() <= 63.0) {
@@ -438,20 +507,22 @@ public final class BridgeGame implements RimsGame, Listener {
                 return;
             }
 
-            // 阶梯补箭
+            // 阶梯补箭（数量变化立即重算间隔）
             int arrows = countArrows(p);
+            int prev = lastArrowCounts.getOrDefault(id, arrows);
+            lastArrowCounts.put(id, arrows);
             if (arrows > arrowMax) {
                 p.getInventory().removeItem(new ItemStack(Material.ARROW, arrows - arrowMax));
                 arrowTimers.remove(id);
             } else if (arrows < arrowMax) {
                 int missing = arrowMax - arrows;
                 int targetInterval = Math.max(arrowMin, arrowBase - missing * arrowStep);
-                int cur = arrowTimers.getOrDefault(id, targetInterval);
-                if (cur > targetInterval) cur = targetInterval;
+                int cur = (arrows != prev || !arrowTimers.containsKey(id)) ? targetInterval : arrowTimers.get(id);
                 cur--;
                 if (cur <= 0) {
-                    p.getInventory().addItem(new ItemStack(Material.ARROW, 1));
-                    arrowTimers.remove(id);
+                    if (p.getInventory().addItem(new ItemStack(Material.ARROW, 1)).isEmpty()) {
+                        arrowTimers.remove(id);
+                    }
                 } else {
                     arrowTimers.put(id, cur);
                 }
@@ -470,15 +541,9 @@ public final class BridgeGame implements RimsGame, Listener {
     }
 
     private void spawnPlayer(Player player, Team team, World world, boolean isRespawn) {
-        player.getInventory().clear();
-        for (PotionEffect eff : player.getActivePotionEffects()) {
-            player.removePotionEffect(eff.getType());
-        }
-        player.setGameMode(GameMode.SURVIVAL);
-        player.setHealth(20.0);
-        player.setFoodLevel(20);
-        player.setSaturation(20.0f);
+        core.cleanup().resetToCleanState(player, GameMode.SURVIVAL, true);
         player.teleport(team == Team.RED ? arena.redSpawn(world) : arena.blueSpawn(world));
+        player.setRespawnLocation(arena.spectatorSpawn(world), true);
 
         // 战桥标准装备
         ItemStack sword = new ItemStack(Material.WOODEN_SWORD);

@@ -34,6 +34,8 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.function.BooleanSupplier;
+import java.util.function.Predicate;
 
 /**
  * PUBB 扩展物品与异色食物系统：
@@ -124,11 +126,25 @@ public final class PubbItemSystem implements Listener {
     private final List<DeployedTrap> traps = new ArrayList<>();
     private final Map<UUID, TrapType> flyingTrapBalls = new ConcurrentHashMap<>();
     private final Map<UUID, RocketType> flyingRockets = new ConcurrentHashMap<>();
+    private Predicate<Player> activeParticipantGuard = p -> false;
+    private BooleanSupplier matchActiveGuard = () -> false;
+    private int trackerTickCounter = 0;
 
     public PubbItemSystem(PubbPlugin plugin) {
         this.plugin = plugin;
         this.itemKindKey = new NamespacedKey(plugin, "pubb_kind");
         this.itemSubtypeKey = new NamespacedKey(plugin, "pubb_sub");
+    }
+
+    public void bindGuards(BooleanSupplier matchActiveGuard, Predicate<Player> activeParticipantGuard) {
+        this.matchActiveGuard = matchActiveGuard;
+        this.activeParticipantGuard = activeParticipantGuard;
+    }
+
+    private boolean isAllowedPlayer(Player p) {
+        return p != null && matchActiveGuard.getAsBoolean()
+            && p.getWorld().getName().equals(PubbMapGenerator.WORLD_NAME)
+            && activeParticipantGuard.test(p);
     }
 
     public void clearAllTraps() {
@@ -231,7 +247,9 @@ public final class PubbItemSystem implements Listener {
             }
         }
 
-        // 2. 追踪指针更新
+        // 2. 追踪指针更新（每 10 tick 刷新一次，避免覆盖 RIMSTrace ActionBar）
+        trackerTickCounter++;
+        if (trackerTickCounter % 10 != 0) return;
         for (Player p : alivePlayers) {
             ItemStack hand = p.getInventory().getItemInMainHand();
             if (!hand.hasItemMeta()) continue;
@@ -256,16 +274,23 @@ public final class PubbItemSystem implements Listener {
         }
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onConsume(PlayerItemConsumeEvent event) {
+        Player p = event.getPlayer();
+        if (!isAllowedPlayer(p)) return;
         ItemStack item = event.getItem();
         if (!item.hasItemMeta()) return;
         String kind = item.getItemMeta().getPersistentDataContainer().get(itemKindKey, PersistentDataType.STRING);
         if (!"food".equals(kind)) return;
         String sub = item.getItemMeta().getPersistentDataContainer().get(itemSubtypeKey, PersistentDataType.STRING);
         if (sub == null) return;
-        Player p = event.getPlayer();
-        switch (FoodVariant.valueOf(sub)) {
+        FoodVariant variant;
+        try {
+            variant = FoodVariant.valueOf(sub);
+        } catch (IllegalArgumentException ex) {
+            return;
+        }
+        switch (variant) {
             case SWIFT -> p.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 200, 1, false, false));
             case HEARTY -> {
                 p.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 120, 1, false, false));
@@ -282,24 +307,27 @@ public final class PubbItemSystem implements Listener {
     @EventHandler
     public void onInteract(PlayerInteractEvent event) {
         if (!event.getAction().isRightClick()) return;
+        Player p = event.getPlayer();
+        if (!isAllowedPlayer(p)) return;
         ItemStack item = event.getItem();
         if (item == null || !item.hasItemMeta()) return;
         String kind = item.getItemMeta().getPersistentDataContainer().get(itemKindKey, PersistentDataType.STRING);
         String sub = item.getItemMeta().getPersistentDataContainer().get(itemSubtypeKey, PersistentDataType.STRING);
         if (kind == null || sub == null) return;
 
-        Player p = event.getPlayer();
         if ("rocket".equals(kind)) {
             event.setCancelled(true);
-            RocketType type = RocketType.valueOf(sub);
+            RocketType type;
+            try { type = RocketType.valueOf(sub); } catch (IllegalArgumentException ex) { return; }
             Fireball fb = p.launchProjectile(Fireball.class, p.getLocation().getDirection().multiply(1.8));
-            fb.setYield(0.0f); // 由自定义命中逻辑结算效果
+            fb.setYield(0.0f);
             flyingRockets.put(fb.getUniqueId(), type);
             p.playSound(p.getLocation(), Sound.ENTITY_FIREWORK_ROCKET_LAUNCH, 1.0f, 1.0f);
             item.setAmount(item.getAmount() - 1);
         } else if ("trap".equals(kind)) {
             event.setCancelled(true);
-            TrapType type = TrapType.valueOf(sub);
+            TrapType type;
+            try { type = TrapType.valueOf(sub); } catch (IllegalArgumentException ex) { return; }
             Snowball sb = p.launchProjectile(Snowball.class);
             flyingTrapBalls.put(sb.getUniqueId(), type);
             item.setAmount(item.getAmount() - 1);
@@ -311,6 +339,9 @@ public final class PubbItemSystem implements Listener {
         UUID id = event.getEntity().getUniqueId();
         RocketType rType = flyingRockets.remove(id);
         if (rType != null) {
+            if (!matchActiveGuard.getAsBoolean() || !event.getEntity().getWorld().getName().equals(PubbMapGenerator.WORLD_NAME)) {
+                return;
+            }
             Location hit = event.getEntity().getLocation();
             World w = hit.getWorld();
             switch (rType) {
@@ -319,6 +350,7 @@ public final class PubbItemSystem implements Listener {
                 case FROST -> {
                     w.spawnParticle(Particle.SNOWFLAKE, hit, 40, 2.5, 1.0, 2.5, 0.05);
                     for (Player p : hit.getNearbyPlayers(4.5)) {
+                        if (!activeParticipantGuard.test(p)) continue;
                         p.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 100, 3));
                         p.damage(4.0);
                     }
@@ -326,15 +358,19 @@ public final class PubbItemSystem implements Listener {
                 case GRAVITY -> {
                     w.spawnParticle(Particle.PORTAL, hit, 40, 2.0, 2.0, 2.0, 0.2);
                     for (Player p : hit.getNearbyPlayers(6.0)) {
-                        Vector pull = hit.toVector().subtract(p.getLocation().toVector()).normalize().multiply(1.1);
-                        p.setVelocity(pull);
+                        if (!activeParticipantGuard.test(p)) continue;
+                        Vector delta = hit.toVector().subtract(p.getLocation().toVector());
+                        if (delta.lengthSquared() < 1e-6) continue;
+                        p.setVelocity(delta.normalize().multiply(1.1));
                     }
                 }
                 case SHOCK -> {
                     w.spawnParticle(Particle.EXPLOSION, hit, 3);
                     for (Player p : hit.getNearbyPlayers(5.0)) {
-                        Vector push = p.getLocation().toVector().subtract(hit.toVector()).normalize().multiply(1.5).setY(0.8);
-                        p.setVelocity(push);
+                        if (!activeParticipantGuard.test(p)) continue;
+                        Vector delta = p.getLocation().toVector().subtract(hit.toVector());
+                        Vector dir = delta.lengthSquared() < 1e-6 ? new Vector(0, 1, 0) : delta.normalize();
+                        p.setVelocity(dir.multiply(1.5).setY(0.8));
                     }
                 }
                 case SMOKE -> w.spawnParticle(Particle.CAMPFIRE_COSY_SMOKE, hit, 80, 3.0, 2.0, 3.0, 0.02);
@@ -342,7 +378,11 @@ public final class PubbItemSystem implements Listener {
                     w.createExplosion(hit, 2.0f, false, false);
                     for (int i = 0; i < 4; i++) {
                         Location subLoc = hit.clone().add(ThreadLocalRandom.current().nextDouble(-3, 3), 0.5, ThreadLocalRandom.current().nextDouble(-3, 3));
-                        Bukkit.getScheduler().runTaskLater(plugin, () -> w.createExplosion(subLoc, 1.8f, false, false), 10L);
+                        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+                            if (matchActiveGuard.getAsBoolean()) {
+                                w.createExplosion(subLoc, 1.8f, false, false);
+                            }
+                        }, 10L);
                     }
                 }
             }
@@ -350,16 +390,17 @@ public final class PubbItemSystem implements Listener {
         }
 
         TrapType tType = flyingTrapBalls.remove(id);
-        if (tType != null && event.getEntity().getShooter() instanceof Player owner) {
+        if (tType != null && event.getEntity().getShooter() instanceof Player owner && isAllowedPlayer(owner)) {
             Location deploy = event.getEntity().getLocation();
             traps.add(new DeployedTrap(deploy, owner.getUniqueId(), tType, System.currentTimeMillis() + 1500L));
             owner.sendMessage(Component.text("[PUBB] 已部署 " + tType.label + "（1.5 秒后激活）。", tType.color));
         }
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onInterfereHit(EntityDamageByEntityEvent event) {
         if (!(event.getDamager() instanceof Player attacker) || !(event.getEntity() instanceof Player victim)) return;
+        if (!isAllowedPlayer(attacker) || !isAllowedPlayer(victim)) return;
         ItemStack hand = attacker.getInventory().getItemInMainHand();
         if (!hand.hasItemMeta()) return;
         String kind = hand.getItemMeta().getPersistentDataContainer().get(itemKindKey, PersistentDataType.STRING);
@@ -367,9 +408,11 @@ public final class PubbItemSystem implements Listener {
         String sub = hand.getItemMeta().getPersistentDataContainer().get(itemSubtypeKey, PersistentDataType.STRING);
         if (sub == null) return;
 
-        InterfereType type = InterfereType.valueOf(sub);
-        applyInterfere(type, attacker, victim);
-        hand.setAmount(hand.getAmount() - 1);
+        InterfereType type;
+        try { type = InterfereType.valueOf(sub); } catch (IllegalArgumentException ex) { return; }
+        if (applyInterfere(type, attacker, victim)) {
+            hand.setAmount(hand.getAmount() - 1);
+        }
     }
 
     private void triggerTrap(DeployedTrap trap, Player victim) {
@@ -386,7 +429,7 @@ public final class PubbItemSystem implements Listener {
         }
     }
 
-    private void applyInterfere(InterfereType type, Player attacker, Player victim) {
+    private boolean applyInterfere(InterfereType type, Player attacker, Player victim) {
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         switch (type) {
             case SORTER -> {
@@ -395,40 +438,65 @@ public final class PubbItemSystem implements Listener {
                 Collections.shuffle(bag);
                 for (int i = 9; i < 36; i++) victim.getInventory().setItem(i, bag.get(i - 9));
                 victim.sendMessage(Component.text("[干扰] 你的背包被整理大师打乱了！", NamedTextColor.AQUA));
+                return true;
             }
             case ERODE -> {
-                int slot = rng.nextInt(9, 36);
-                victim.getInventory().setItem(slot, null);
+                List<Integer> occupied = new ArrayList<>();
+                for (int i = 9; i < 36; i++) {
+                    ItemStack s = victim.getInventory().getItem(i);
+                    if (s != null && s.getType() != Material.AIR) occupied.add(i);
+                }
+                if (occupied.isEmpty()) return false;
+                victim.getInventory().setItem(occupied.get(rng.nextInt(occupied.size())), null);
                 victim.sendMessage(Component.text("[干扰] 侵蚀装置摧毁了你背包中的一个物品！", NamedTextColor.RED));
+                return true;
             }
             case CORRUPT -> {
-                for (int i = 0; i < 3; i++) {
-                    victim.getInventory().setItem(rng.nextInt(9, 36), new ItemStack(Material.DEAD_BUSH, 1));
+                int added = 0;
+                for (int i = 9; i < 36 && added < 3; i++) {
+                    ItemStack s = victim.getInventory().getItem(i);
+                    if (s == null || s.getType() == Material.AIR) {
+                        victim.getInventory().setItem(i, new ItemStack(Material.DEAD_BUSH, 1));
+                        added++;
+                    }
                 }
-                victim.sendMessage(Component.text("[干扰] 腐化核心向你的背包塞入了杂物！", NamedTextColor.DARK_PURPLE));
+                if (added > 0) {
+                    victim.sendMessage(Component.text("[干扰] 腐化核心向你的背包塞入了杂物！", NamedTextColor.DARK_PURPLE));
+                }
+                return added > 0;
             }
             case CHAIN -> {
                 ItemStack held = victim.getInventory().getItemInMainHand();
-                if (held.getType() != Material.AIR) {
-                    victim.getWorld().dropItemNaturally(victim.getLocation(), held.clone());
-                    victim.getInventory().setItemInMainHand(null);
-                    victim.sendMessage(Component.text("[干扰] 锁链震飞了你的主手物品！", NamedTextColor.GRAY));
-                }
+                if (held.getType() == Material.AIR) return false;
+                victim.getWorld().dropItemNaturally(victim.getLocation(), held.clone());
+                victim.getInventory().setItemInMainHand(null);
+                victim.sendMessage(Component.text("[干扰] 锁链震飞了你的主手物品！", NamedTextColor.GRAY));
+                return true;
             }
             case QILIN -> {
-                int slot = rng.nextInt(0, 36);
-                ItemStack stolen = victim.getInventory().getItem(slot);
-                if (stolen != null && stolen.getType() != Material.AIR) {
-                    victim.getInventory().setItem(slot, null);
-                    attacker.getInventory().addItem(stolen);
-                    attacker.sendMessage(Component.text("[麒麟弓] 成功夺取了对方一件物品！", NamedTextColor.GOLD));
+                List<Integer> occupied = new ArrayList<>();
+                for (int i = 0; i < 36; i++) {
+                    ItemStack s = victim.getInventory().getItem(i);
+                    if (s != null && s.getType() != Material.AIR) occupied.add(i);
                 }
+                if (occupied.isEmpty()) return false;
+                int slot = occupied.get(rng.nextInt(occupied.size()));
+                ItemStack stolen = victim.getInventory().getItem(slot);
+                victim.getInventory().setItem(slot, null);
+                var overflow = attacker.getInventory().addItem(stolen);
+                for (ItemStack drop : overflow.values()) {
+                    attacker.getWorld().dropItemNaturally(attacker.getLocation(), drop);
+                }
+                attacker.sendMessage(Component.text("[麒麟弓] 成功夺取了对方一件物品！", NamedTextColor.GOLD));
+                return true;
             }
             case EMT -> {
                 victim.addPotionEffect(new PotionEffect(PotionEffectType.MINING_FATIGUE, 120, 2));
                 victim.addPotionEffect(new PotionEffect(PotionEffectType.WEAKNESS, 120, 1));
                 victim.sendMessage(Component.text("[干扰] 受到 EMT 电磁干扰！", NamedTextColor.BLUE));
+                return true;
             }
         }
+        return false;
     }
 }

@@ -1,3 +1,1 @@
-dependencies {
-    compileOnly(project(":rims-core"))
-}
+// rims-trace: 独立通用伤害追溯插件（零内部强依赖）

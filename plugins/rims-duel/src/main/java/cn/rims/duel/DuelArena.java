@@ -83,7 +83,7 @@ public final class DuelArena {
     public void clear(World world) {
         for (int x = -36; x <= 36; x++) {
             for (int z = -36; z <= 36; z++) {
-                for (int y = BASE_Y - 2; y <= BASE_Y + 24; y++) {
+                for (int y = BASE_Y - 2; y <= BASE_Y + 36; y++) {
                     var b = world.getBlockAt(x, y, z);
                     if (b.getType() != Material.AIR) {
                         b.setType(Material.AIR, false);
@@ -105,7 +105,7 @@ public final class DuelArena {
                 Material floor = ((x + z) & 1) == 0 ? Material.SMOOTH_STONE : Material.STONE_BRICKS;
                 world.getBlockAt(x, BASE_Y, z).setType(floor, false);
                 if (border) {
-                    for (int y = BASE_Y + 1; y <= BASE_Y + 5; y++) {
+                    for (int y = BASE_Y + 1; y <= BASE_Y + 20; y++) {
                         world.getBlockAt(x, y, z).setType(Material.BARRIER, false);
                     }
                 }

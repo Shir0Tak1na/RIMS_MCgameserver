@@ -7,8 +7,6 @@ import cn.rims.core.game.RimsGame;
 import cn.rims.core.music.MusicCue;
 import cn.rims.core.plan.PlanContext;
 import cn.rims.core.plan.PlanRequest;
-import cn.rims.trace.RimsTracePlugin;
-import cn.rims.trace.TraceSessionConfig;
 import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -26,6 +24,8 @@ import org.bukkit.entity.TNTPrimed;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
@@ -36,7 +36,6 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
-import java.util.concurrent.TimeUnit;
 
 /**
  * PUBB 大逃杀完整状态机（8 状态：IDLE/CLEARING/BUILDING/AIRDROP/PLAYING/FINAL/SETTLING/DEATHMATCH）。
@@ -72,6 +71,8 @@ public final class PubbGame implements RimsGame, Listener {
     private boolean shrinking = false;
     private int timerTicks = 0;
     private int maxTimerTicks = 1;
+    private int dropElapsedTicks = 0;
+    private boolean finalWaiting = false;
     private double zoneCenterX = -1.0;
     private double zoneCenterZ = -1.0;
     private int dmThreatCd = 160;
@@ -107,6 +108,14 @@ public final class PubbGame implements RimsGame, Listener {
             return "PUBB 大逃杀正在进行中，暂时无法报名。";
         }
         return null;
+    }
+
+    public boolean isInCombatPhase() {
+        return state == State.AIRDROP || state == State.PLAYING || state == State.FINAL || state == State.DEATHMATCH;
+    }
+
+    public boolean isActiveParticipant(Player p) {
+        return p != null && alivePlayers.contains(p.getUniqueId());
     }
 
     public World arenaWorld() {
@@ -208,12 +217,10 @@ public final class PubbGame implements RimsGame, Listener {
         participants.clear();
         alivePlayers.clear();
         this.soloMode = players.size() == 1;
+        this.dropElapsedTicks = 0;
+        this.finalWaiting = false;
 
-        RimsTracePlugin tracePlugin = RimsTracePlugin.get();
-        if (tracePlugin != null) {
-            tracePlugin.trace().configure(new TraceSessionConfig(itemSystem::resolveCustomWeaponName, null, null, true));
-            tracePlugin.trace().resetAll();
-        }
+        PubbTraceBridge.beginSession(itemSystem::resolveCustomWeaponName);
 
         boolean dropMode = plugin.getConfig().getBoolean("drop-mode", true);
         for (Player p : players) {
@@ -221,7 +228,7 @@ public final class PubbGame implements RimsGame, Listener {
             participants.add(p.getUniqueId());
             alivePlayers.add(p.getUniqueId());
             preparePlayer(p, world, dropMode);
-            if (tracePlugin != null) tracePlugin.trace().enablePlayer(p);
+            PubbTraceBridge.enablePlayer(p);
         }
 
         showZoneBar();
@@ -245,13 +252,15 @@ public final class PubbGame implements RimsGame, Listener {
     public void stopGame(boolean silent) {
         mapGen.cancel();
         if (core.plan().isActiveFor(GameId.PUBB)) {
-            core.plan().cancel(GameId.PUBB);
+            core.plan().cancel(GameId.PUBB, silent);
             return;
         }
         boolean wasRunning = state != State.IDLE;
         state = State.IDLE;
+        finalWaiting = false;
         hideZoneBar();
         itemSystem.clearAllTraps();
+        lootEngine.clearPlacedBoxes();
 
         World world = Bukkit.getWorld(PubbMapGenerator.WORLD_NAME);
         if (world != null) {
@@ -259,16 +268,9 @@ public final class PubbGame implements RimsGame, Listener {
             core.gameRules().release(world, GameRules.KEEP_INVENTORY, "pubb");
         }
 
-        RimsTracePlugin tracePlugin = RimsTracePlugin.get();
         for (UUID id : new HashSet<>(participants)) {
-            if (tracePlugin != null) tracePlugin.trace().disablePlayer(id);
-            Player p = Bukkit.getPlayer(id);
-            if (p != null) {
-                p.getInventory().clear();
-                for (PotionEffect eff : p.getActivePotionEffects()) p.removePotionEffect(eff.getType());
-                p.setGameMode(GameMode.ADVENTURE);
-                core.dimensions().sendToLobby(p);
-            }
+            PubbTraceBridge.disablePlayer(id);
+            core.cleanup().returnToLobbyOrDefer(id, true);
         }
         participants.clear();
         alivePlayers.clear();
@@ -288,14 +290,17 @@ public final class PubbGame implements RimsGame, Listener {
 
         switch (state) {
             case AIRDROP -> {
-                boolean allLanded = true;
-                for (Player p : alive) {
-                    if (p.isOnGround()) {
-                        if (p.getInventory().getChestplate() != null && p.getInventory().getChestplate().getType() == Material.ELYTRA) {
-                            p.getInventory().setChestplate(null);
+                dropElapsedTicks++;
+                boolean allLanded = dropElapsedTicks >= 15;
+                if (dropElapsedTicks >= 15) {
+                    for (Player p : alive) {
+                        if ((p.isOnGround() && p.getLocation().getY() < 210.0) || p.isInWater()) {
+                            if (p.getInventory().getChestplate() != null && p.getInventory().getChestplate().getType() == Material.ELYTRA) {
+                                p.getInventory().setChestplate(null);
+                            }
+                        } else {
+                            allLanded = false;
                         }
-                    } else {
-                        allLanded = false;
                     }
                 }
                 timerTicks--;
@@ -317,7 +322,15 @@ public final class PubbGame implements RimsGame, Listener {
             case FINAL -> {
                 timerTicks--;
                 if (timerTicks <= 0) {
-                    beginDeathmatch();
+                    if (!finalWaiting) {
+                        finalWaiting = true;
+                        int waitSec = Math.max(10, plugin.getConfig().getInt("final-wait-seconds", 180));
+                        this.maxTimerTicks = waitSec * 20;
+                        this.timerTicks = this.maxTimerTicks;
+                        Bukkit.broadcast(Component.text("[PUBB 终局] 安全区已缩至 7×7，进入 " + waitSec + " 秒终局对峙，随后开启死斗！", NamedTextColor.GOLD, TextDecoration.BOLD));
+                    } else {
+                        beginDeathmatch();
+                    }
                 }
             }
             case DEATHMATCH -> {
@@ -372,7 +385,7 @@ public final class PubbGame implements RimsGame, Listener {
             double dmg = zoneStage < damages.size() ? damages.get(zoneStage) : 1.0;
 
             border.setCenter(zoneCenterX, zoneCenterZ);
-            border.setSize(targetSize, TimeUnit.SECONDS, shrinkSec);
+            border.changeSize(targetSize, shrinkSec * 20L);
             border.setDamageAmount(dmg);
             this.maxTimerTicks = shrinkSec * 20;
             this.timerTicks = this.maxTimerTicks;
@@ -412,7 +425,7 @@ public final class PubbGame implements RimsGame, Listener {
         this.maxTimerTicks = sec * 20;
         this.timerTicks = this.maxTimerTicks;
         this.dmThreatCd = 160;
-        world.getWorldBorder().setSize(3.0, TimeUnit.SECONDS, sec);
+        world.getWorldBorder().changeSize(3.0, sec * 20L);
         core.music().playCue(MusicCue.PUBB_DEATHMATCH);
         Bukkit.broadcast(Component.text("[PUBB] DEATHMATCH 死斗开始！安全区收至 3×3，高空 TNT 持续轰炸！", NamedTextColor.DARK_RED, TextDecoration.BOLD));
     }
@@ -427,6 +440,28 @@ public final class PubbGame implements RimsGame, Listener {
             "[PUBB] " + victim.getName() + " 被淘汰！当前剩余 " + alivePlayers.size() + " 人。",
             NamedTextColor.RED
         ));
+    }
+
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        UUID id = event.getPlayer().getUniqueId();
+        if (participants.contains(id)) {
+            alivePlayers.remove(id);
+            core.cleanup().markPendingReset(id);
+        }
+    }
+
+    @EventHandler
+    public void onRespawn(PlayerRespawnEvent event) {
+        Player p = event.getPlayer();
+        if (!isInCombatPhase() || !participants.contains(p.getUniqueId())) return;
+        World world = arenaWorld();
+        event.setRespawnLocation(new Location(world, zoneCenterX, 140.0, zoneCenterZ));
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            if (p.isOnline() && isRunning() && !alivePlayers.contains(p.getUniqueId())) {
+                p.setGameMode(GameMode.SPECTATOR);
+            }
+        }, 1L);
     }
 
     private void checkWinCondition(List<Player> alive) {
@@ -451,29 +486,22 @@ public final class PubbGame implements RimsGame, Listener {
             Bukkit.broadcast(Component.text("[PUBB] 全员淘汰，本局平局！", NamedTextColor.YELLOW, TextDecoration.BOLD));
         }
 
-        RimsTracePlugin tracePlugin = RimsTracePlugin.get();
-        if (tracePlugin != null) {
-            tracePlugin.trace().broadcastLeaderboard();
-        }
+        PubbTraceBridge.broadcastLeaderboard();
     }
 
     private void preparePlayer(Player p, World world, boolean dropMode) {
-        p.getInventory().clear();
+        core.cleanup().resetToCleanState(p, GameMode.SURVIVAL, true);
         p.getEnderChest().clear();
-        for (PotionEffect eff : p.getActivePotionEffects()) p.removePotionEffect(eff.getType());
-        p.setGameMode(GameMode.SURVIVAL);
-        p.setHealth(20.0);
-        p.setFoodLevel(20);
-        p.setSaturation(20.0f);
         p.setLevel(30);
 
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         double x = rng.nextInt(-80, 81) + 0.5;
         double z = rng.nextInt(-80, 81) + 0.5;
+        p.setRespawnLocation(new Location(world, zoneCenterX, 140.0, zoneCenterZ), true);
         if (dropMode) {
             p.teleport(new Location(world, x, 220.0, z));
             p.getInventory().setChestplate(new ItemStack(Material.ELYTRA));
-            p.addPotionEffect(new PotionEffect(PotionEffectType.RESISTANCE, 80, 4, false, false));
+            p.addPotionEffect(new PotionEffect(PotionEffectType.RESISTANCE, 120, 4, false, false));
         } else {
             int y = world.getHighestBlockYAt((int) x, (int) z) + 1;
             p.teleport(new Location(world, x, Math.max(108, y), z));

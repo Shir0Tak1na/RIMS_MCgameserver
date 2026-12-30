@@ -13,7 +13,8 @@ public final class PlayerTraceStats {
     private double totalHealed;
     private final Map<UUID, Double> dealtTo = new HashMap<>();
     private final Map<UUID, Double> takenFrom = new HashMap<>();
-    private DamageRecord lastDamage;
+    private DamageRecord lastTaken;
+    private DamageRecord lastDealt;
 
     public PlayerTraceStats(UUID playerId, String name) {
         this.playerId = playerId;
@@ -74,11 +75,19 @@ public final class PlayerTraceStats {
         return Collections.unmodifiableMap(dealtTo);
     }
 
-    public DamageRecord lastDamage() {
-        return lastDamage;
+    public DamageRecord lastTaken() {
+        return lastTaken;
     }
 
-    public void setLastDamage(DamageRecord lastDamage) {
-        this.lastDamage = lastDamage;
+    public void setLastTaken(DamageRecord lastTaken) {
+        this.lastTaken = lastTaken;
+    }
+
+    public DamageRecord lastDealt() {
+        return lastDealt;
+    }
+
+    public void setLastDealt(DamageRecord lastDealt) {
+        this.lastDealt = lastDealt;
     }
 }

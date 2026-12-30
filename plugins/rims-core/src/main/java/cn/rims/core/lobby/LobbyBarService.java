@@ -10,11 +10,13 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 /**
- * 统一大厅 BossBar（对应 rims:lobby）。
+ * 统一大厅 BossBar（仅在文本/进度变化时刷新，玩家加入/退出走事件回调）。
  */
 public final class LobbyBarService {
     private final RimsCorePlugin core;
     private BossBar activeBar;
+    private String lastRenderedText = "";
+    private float lastProgress = -1.0f;
 
     public LobbyBarService(RimsCorePlugin core) {
         this.core = core;
@@ -28,9 +30,23 @@ public final class LobbyBarService {
             BossBar.Color.BLUE,
             BossBar.Overlay.PROGRESS
         );
+        lastRenderedText = "";
+        lastProgress = -1.0f;
         update(ctx);
         for (Player player : Bukkit.getOnlinePlayers()) {
             player.showBossBar(activeBar);
+        }
+    }
+
+    public void applyTo(Player player) {
+        if (activeBar != null && player != null) {
+            player.showBossBar(activeBar);
+        }
+    }
+
+    public void removeFrom(Player player) {
+        if (activeBar != null && player != null) {
+            player.hideBossBar(activeBar);
         }
     }
 
@@ -38,37 +54,41 @@ public final class LobbyBarService {
         if (activeBar == null) {
             return;
         }
-        // 确保新上线玩家也能看到大厅条
-        for (Player player : Bukkit.getOnlinePlayers()) {
-            player.showBossBar(activeBar);
-        }
+        String text;
+        NamedTextColor textColor;
+        BossBar.Color barColor;
+        float progress;
 
         if (ctx.phase() == PlanPhase.HOLD) {
-            activeBar.name(Component.text(ctx.gameId().displayName() + " · 场地准备中 · 请稍候…", NamedTextColor.YELLOW));
-            activeBar.color(BossBar.Color.YELLOW);
-            activeBar.progress(0.0f);
-            return;
-        }
-
-        int sec = (ctx.remainingTicks() + 19) / 20;
-        int total = Math.max(1, ctx.totalTicks());
-        float progress = Math.clamp((float) ctx.remainingTicks() / (float) total, 0.0f, 1.0f);
-
-        if (ctx.isSignupMode()) {
-            int count = core.signup().countOnlinePending(ctx.gameId());
-            activeBar.name(Component.text(
-                ctx.gameId().displayName() + " · 报名中 · 剩余 " + sec + " 秒 · 已报名 " + count + " 人",
-                NamedTextColor.AQUA
-            ));
-            activeBar.color(sec <= 5 ? BossBar.Color.RED : BossBar.Color.BLUE);
+            text = ctx.gameId().displayName() + " · 场地准备中 · 请稍候…";
+            textColor = NamedTextColor.YELLOW;
+            barColor = BossBar.Color.YELLOW;
+            progress = 0.0f;
         } else {
-            activeBar.name(Component.text(
-                ctx.gameId().displayName() + " · 大厅等待 · 剩余 " + sec + " 秒",
-                NamedTextColor.GOLD
-            ));
-            activeBar.color(BossBar.Color.YELLOW);
+            int sec = Math.ceilDiv(Math.max(0, ctx.remainingTicks()), 20);
+            int total = Math.max(1, ctx.totalTicks());
+            progress = Math.clamp((float) ctx.remainingTicks() / (float) total, 0.0f, 1.0f);
+            if (ctx.isSignupMode()) {
+                int count = core.signup().countOnlinePending(ctx.gameId());
+                text = ctx.gameId().displayName() + " · 报名中 · 剩余 " + sec + " 秒 · 已报名 " + count + " 人";
+                textColor = NamedTextColor.AQUA;
+                barColor = sec <= 5 ? BossBar.Color.RED : BossBar.Color.BLUE;
+            } else {
+                text = ctx.gameId().displayName() + " · 大厅等待 · 剩余 " + sec + " 秒";
+                textColor = NamedTextColor.GOLD;
+                barColor = BossBar.Color.YELLOW;
+            }
         }
-        activeBar.progress(progress);
+
+        if (!text.equals(lastRenderedText)) {
+            activeBar.name(Component.text(text, textColor));
+            activeBar.color(barColor);
+            lastRenderedText = text;
+        }
+        if (Math.abs(progress - lastProgress) >= 0.005f) {
+            activeBar.progress(progress);
+            lastProgress = progress;
+        }
     }
 
     public void stop() {
@@ -79,5 +99,7 @@ public final class LobbyBarService {
             player.hideBossBar(activeBar);
         }
         activeBar = null;
+        lastRenderedText = "";
+        lastProgress = -1.0f;
     }
 }
