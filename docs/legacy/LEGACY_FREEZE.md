@@ -15,7 +15,7 @@
 | 最终提交 | `7f72172b4ccf6f9d7c16f18638948ec51303335283142043152d0d35ce502313` |
 | 提交父节点 | `6f6dc70358212221eeaf8d3620910d4d3d76cd58b82ef23cd780adfe85a5dece` |
 | 提交者/时间/标题 | Shir0Tak1na；2026-12-30T15:41:19+08:00；`new recipe for tactic items` |
-| 本地不可移动 tag | annotated `legacy-datapack-frozen-26.4.1`，tag 对象 `926ee5062f42dca3b15fb1d409b4bfd9c633cfbf0631795cef90c87e75bac80b`，peel 到上述提交 |
+| 本地不可移动 tag | annotated `legacy-datapack-frozen-26.4.1`，tag 对象 `c345f9b57e08b55214bf8f81a6cc1fdee6eabf852558c5293e5e0947f853444c`，peel 到上述提交（该提交树对象为 `926ee5062f42dca3b15fb1d409b4bfd9c633cfbf0631795cef90c87e75bac80b`） |
 | Tag 约束 | 不移动、不覆盖、不 force；本次未 `git push`、未创建远端 release/tag、未关闭或修改远端 Issue |
 
 拉取之后才打 tag、再创建 orphan 分支。因此旧提交与所有旧文件仍可从 `main`、tag、bundle、tree ZIP 四处独立恢复。
