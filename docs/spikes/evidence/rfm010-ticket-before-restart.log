@@ -1,0 +1,128 @@
+Starting net.fabricmc.loader.impl.game.minecraft.BundlerClassPathCapture
+[21:46:30] [main/INFO]: Loading Minecraft 26.4.1 with Fabric Loader 0.20.1
+[21:46:30] [main/INFO]: Mappings not present!
+[21:46:30] [main/INFO]: Loading 44 mods:
+	- fabric-api 0.170.1+26.4.1
+	   |-- fabric-advancement-api-v1 1.0.12+d014d2f6ed
+	   |-- fabric-api-base 2.2.0+d014d2f6ed
+	   |-- fabric-api-lookup-api-v1 2.0.32+d014d2f6ed
+	   |-- fabric-biome-api-v1 20.2.12+d014d2f6ed
+	   |-- fabric-block-api-v1 3.2.1+d014d2f6ed
+	   |-- fabric-block-getter-api-v2 2.0.16+d014d2f6ed
+	   |-- fabric-command-api-v2 4.0.6+d014d2f6ed
+	   |-- fabric-content-registries-v0 16.0.3+d014d2f6ed
+	   |-- fabric-convention-tags-v2 4.12.6+a5185b5eed
+	   |-- fabric-crash-report-info-v1 1.0.12+d014d2f6ed
+	   |-- fabric-creative-tab-api-v1 5.0.33+d014d2f6ed
+	   |-- fabric-data-attachment-api-v1 2.2.56+d014d2f6ed
+	   |-- fabric-data-generation-api-v1 28.0.18+a5185b5eed
+	   |-- fabric-debug-api-v1 1.0.13+d014d2f6ed
+	   |-- fabric-dimensions-v1 5.1.30+d014d2f6ed
+	   |-- fabric-entity-events-v1 6.0.12+d014d2f6ed
+	   |-- fabric-events-interaction-v0 5.3.24+d014d2f6ed
+	   |-- fabric-game-rule-api-v1 5.0.5+d014d2f6ed
+	   |-- fabric-item-api-v1 15.0.7+d014d2f6ed
+	   |-- fabric-lifecycle-events-v1 4.1.16+d014d2f6ed
+	   |-- fabric-loot-api-v3 4.0.20+d014d2f6ed
+	   |-- fabric-menu-api-v1 2.0.51+d014d2f6ed
+	   |-- fabric-message-api-v1 7.1.5+d014d2f6ed
+	   |-- fabric-mod-protocol-api-v1 1.0.7+d014d2f6ed
+	   |-- fabric-networking-api-v1 6.4.11+d014d2f6ed
+	   |-- fabric-object-builder-api-v1 25.0.21+d014d2f6ed
+	   |-- fabric-particles-v1 5.0.43+d014d2f6ed
+	   |-- fabric-permission-api-v1 2.0.7+d014d2f6ed
+	   |-- fabric-recipe-api-v1 10.0.26+d014d2f6ed
+	   |-- fabric-registry-sync-v0 8.1.17+67194773ed
+	   |-- fabric-rendering-fluids-v1 7.0.3+d014d2f6ed
+	   |-- fabric-resource-conditions-api-v1 7.0.4+d014d2f6ed
+	   |-- fabric-resource-loader-v0 3.3.37+4fc5413fed
+	   |-- fabric-resource-loader-v1 3.1.9+d014d2f6ed
+	   |-- fabric-serialization-api-v1 2.0.14+d014d2f6ed
+	   |-- fabric-tag-api-v1 2.1.21+d014d2f6ed
+	   |-- fabric-transfer-api-v1 8.0.41+d014d2f6ed
+	   \-- fabric-transitive-access-wideners-v1 9.0.9+d014d2f6ed
+	- fabricloader 0.20.1
+	   \-- mixinextras 0.5.5
+	- java 25
+	- minecraft 26.4.1
+	- rims-rfm010-spike 0.1.0-m0
+[21:46:30] [main/INFO]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/D:/down.minecraft/versions/26.3-Fabric%200.20.1/_rfm010_spike_server_20261230/libraries/net/fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[21:46:31] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.joml.MemUtil$MemUtilUnsafe (file:/D:/down.minecraft/versions/26.3-Fabric%200.20.1/_rfm010_spike_server_20261230/libraries/org/joml/joml/1.10.9/joml-1.10.9.jar)
+WARNING: Please consider reporting this to the maintainers of class org.joml.MemUtil$MemUtilUnsafe
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[21:46:36] [main/INFO]: RIMS_ARENA RFM-010 initialized modId=rims-rfm010-spike ticketType=TicketType[timeout=0, flags=6] radius=2
+[21:46:36] [main/INFO]: Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[21:46:37] [Worker-Main-11/INFO]: Loaded 1919 advancements
+[21:46:38] [main/INFO]: Applied 0 biome modifications to 0 of 68 new biomes in 1.130 ms
+[21:46:38] [Server thread/INFO]: Starting minecraft server version 26.4.1
+[21:46:38] [Server thread/INFO]: Loading properties
+[21:46:38] [Server thread/INFO]: Default game type: SURVIVAL
+[21:46:38] [Server thread/INFO]: Starting Minecraft server on 127.0.0.1:25579
+[21:46:38] [Server thread/INFO]: Preparing level "world"
+[21:46:38] [Server thread/INFO]: Loading 0 persistent chunks...
+[21:46:38] [Server thread/INFO]: Preparing spawn area: 100%
+[21:46:38] [Server thread/INFO]: Time elapsed: 60 ms
+[21:46:38] [Server thread/INFO]: Done (0.275s)! For help, type "help"
+[21:46:38] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[21:46:38] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[21:46:38] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[21:46:51] [Server thread/INFO]: RIMS_ARENA status begin leases=0 indexSize=0 hasActiveTickets=false
+[21:46:51] [Server thread/INFO]: RIMS_ARENA status id=rims-spike:arena_a leaseHeld=false owner=none footprintLoaded=0/25 loadedChunks=[] centerOwner=unowned intrinsicTicket=false centerDebug=[null]
+[21:46:51] [Server thread/INFO]: RIMS_ARENA status id=rims-spike:arena_b leaseHeld=false owner=none footprintLoaded=0/25 loadedChunks=[] centerOwner=unowned intrinsicTicket=false centerDebug=[null]
+[21:46:51] [Server thread/INFO]: RIMS_ARENA status id=rims-spike:arena_negative leaseHeld=false owner=none footprintLoaded=0/25 loadedChunks=[] centerOwner=unowned intrinsicTicket=false centerDebug=[null]
+[21:46:51] [Server thread/INFO]: RIMS_ARENA status end leases=0 indexSize=0
+[21:46:51] [Server thread/INFO]: System chat: [RIMS-ARENA] status written to server log: leases=0 index=0
+[21:46:51] [Server thread/INFO]: RIMS_ARENA acquire id=rims-spike:arena_a owner=instance-alpha centerChunk=(100,100) radius=2 expectedTicketLevel=31 bounds=[1568,1648]x[1568,1648]x-64,320 ticketType=TicketType[timeout=0, flags=6] persist=false hasActiveTickets=false
+[21:46:51] [Server thread/INFO]: System chat: [RIMS-ARENA] acquired rims-spike:arena_a centerChunk=(100,100) radius=2
+[21:46:51] [Server thread/INFO]: RIMS_ARENA acquire id=rims-spike:arena_b owner=instance-beta centerChunk=(130,130) radius=2 expectedTicketLevel=31 bounds=[2048,2128]x[2048,2128]x-64,320 ticketType=TicketType[timeout=0, flags=6] persist=false hasActiveTickets=false
+[21:46:51] [Server thread/INFO]: System chat: [RIMS-ARENA] acquired rims-spike:arena_b centerChunk=(130,130) radius=2
+[21:46:51] [Server thread/INFO]: RIMS_ARENA acquire id=rims-spike:arena_negative owner=instance-gamma centerChunk=(-10,-10) radius=2 expectedTicketLevel=31 bounds=[-192,-112]x[-192,-112]x-64,320 ticketType=TicketType[timeout=0, flags=6] persist=false hasActiveTickets=false
+[21:46:51] [Server thread/INFO]: System chat: [RIMS-ARENA] acquired rims-spike:arena_negative centerChunk=(-10,-10) radius=2
+[21:47:01] [Server thread/INFO]: RIMS_ARENA status begin leases=3 indexSize=3 hasActiveTickets=false
+[21:47:01] [Server thread/INFO]: RIMS_ARENA status id=rims-spike:arena_a leaseHeld=true owner=instance-alpha footprintLoaded=25/25 loadedChunks=[98,98, 98,99, 98,100, 98,101, 98,102, 99,98, 99,99, 99,100, 99,101, 99,102, 100,98, 100,99, 100,100, 100,101, 100,102, 101,98, 101,99, 101,100, 101,101, 101,102, 102,98, 102,99, 102,100, 102,101, 102,102] centerOwner=instance-alpha intrinsicTicket=true centerDebug=[31
+St: §10minecraft:full§r
+Ch: §10minecraft:full§r
+§3ENTITY_TICKING§r]
+[21:47:01] [Server thread/INFO]: RIMS_ARENA status id=rims-spike:arena_b leaseHeld=true owner=instance-beta footprintLoaded=25/25 loadedChunks=[128,128, 128,129, 128,130, 128,131, 128,132, 129,128, 129,129, 129,130, 129,131, 129,132, 130,128, 130,129, 130,130, 130,131, 130,132, 131,128, 131,129, 131,130, 131,131, 131,132, 132,128, 132,129, 132,130, 132,131, 132,132] centerOwner=instance-beta intrinsicTicket=true centerDebug=[31
+St: §10minecraft:full§r
+Ch: §10minecraft:full§r
+§3ENTITY_TICKING§r]
+[21:47:01] [Server thread/INFO]: RIMS_ARENA status id=rims-spike:arena_negative leaseHeld=true owner=instance-gamma footprintLoaded=25/25 loadedChunks=[-12,-12, -12,-11, -12,-10, -12,-9, -12,-8, -11,-12, -11,-11, -11,-10, -11,-9, -11,-8, -10,-12, -10,-11, -10,-10, -10,-9, -10,-8, -9,-12, -9,-11, -9,-10, -9,-9, -9,-8, -8,-12, -8,-11, -8,-10, -8,-9, -8,-8] centerOwner=instance-gamma intrinsicTicket=true centerDebug=[31
+St: §10minecraft:full§r
+Ch: §10minecraft:full§r
+§3ENTITY_TICKING§r]
+[21:47:01] [Server thread/INFO]: RIMS_ARENA status end leases=3 indexSize=3
+[21:47:01] [Server thread/INFO]: System chat: [RIMS-ARENA] status written to server log: leases=3 index=3
+[21:47:13] [Server thread/INFO]: RIMS_ARENA release id=rims-spike:arena_a centerChunk=(100,100) radius=2 indexSize=2 remainingLeases=2
+[21:47:13] [Server thread/INFO]: RIMS_ARENA release id=rims-spike:arena_a result=ALREADY_RELEASED
+[21:47:19] [Server thread/INFO]: RIMS_ARENA status begin leases=2 indexSize=2 hasActiveTickets=false
+[21:47:19] [Server thread/INFO]: RIMS_ARENA status id=rims-spike:arena_a leaseHeld=false owner=none footprintLoaded=0/25 loadedChunks=[] centerOwner=unowned intrinsicTicket=false centerDebug=[null]
+[21:47:19] [Server thread/INFO]: RIMS_ARENA status id=rims-spike:arena_b leaseHeld=true owner=instance-beta footprintLoaded=25/25 loadedChunks=[128,128, 128,129, 128,130, 128,131, 128,132, 129,128, 129,129, 129,130, 129,131, 129,132, 130,128, 130,129, 130,130, 130,131, 130,132, 131,128, 131,129, 131,130, 131,131, 131,132, 132,128, 132,129, 132,130, 132,131, 132,132] centerOwner=instance-beta intrinsicTicket=true centerDebug=[31
+St: §10minecraft:full§r
+Ch: §10minecraft:full§r
+§3ENTITY_TICKING§r]
+[21:47:19] [Server thread/INFO]: RIMS_ARENA status id=rims-spike:arena_negative leaseHeld=true owner=instance-gamma footprintLoaded=25/25 loadedChunks=[-12,-12, -12,-11, -12,-10, -12,-9, -12,-8, -11,-12, -11,-11, -11,-10, -11,-9, -11,-8, -10,-12, -10,-11, -10,-10, -10,-9, -10,-8, -9,-12, -9,-11, -9,-10, -9,-9, -9,-8, -8,-12, -8,-11, -8,-10, -8,-9, -8,-8] centerOwner=instance-gamma intrinsicTicket=true centerDebug=[31
+St: §10minecraft:full§r
+Ch: §10minecraft:full§r
+§3ENTITY_TICKING§r]
+[21:47:19] [Server thread/INFO]: RIMS_ARENA status end leases=2 indexSize=2
+[21:47:19] [Server thread/INFO]: System chat: [RIMS-ARENA] status written to server log: leases=2 index=2
+[21:47:28] [Server thread/INFO]: RIMS_ARENA release id=rims-spike:arena_b centerChunk=(130,130) radius=2 indexSize=1 remainingLeases=1
+[21:47:33] [Server thread/INFO]: RIMS_ARENA status begin leases=1 indexSize=1 hasActiveTickets=false
+[21:47:33] [Server thread/INFO]: RIMS_ARENA status id=rims-spike:arena_a leaseHeld=false owner=none footprintLoaded=0/25 loadedChunks=[] centerOwner=unowned intrinsicTicket=false centerDebug=[null]
+[21:47:33] [Server thread/INFO]: RIMS_ARENA status id=rims-spike:arena_b leaseHeld=false owner=none footprintLoaded=0/25 loadedChunks=[] centerOwner=unowned intrinsicTicket=false centerDebug=[null]
+[21:47:33] [Server thread/INFO]: RIMS_ARENA status id=rims-spike:arena_negative leaseHeld=true owner=instance-gamma footprintLoaded=25/25 loadedChunks=[-12,-12, -12,-11, -12,-10, -12,-9, -12,-8, -11,-12, -11,-11, -11,-10, -11,-9, -11,-8, -10,-12, -10,-11, -10,-10, -10,-9, -10,-8, -9,-12, -9,-11, -9,-10, -9,-9, -9,-8, -8,-12, -8,-11, -8,-10, -8,-9, -8,-8] centerOwner=instance-gamma intrinsicTicket=true centerDebug=[31
+St: §10minecraft:full§r
+Ch: §10minecraft:full§r
+§3ENTITY_TICKING§r]
+[21:47:33] [Server thread/INFO]: RIMS_ARENA status end leases=1 indexSize=1
+[21:47:33] [Server thread/INFO]: System chat: [RIMS-ARENA] status written to server log: leases=1 index=1
+[21:47:43] [Server thread/INFO]: System chat: Stopping the server
+[21:47:43] [Server thread/INFO]: Stopping server
+[21:47:43] [Server thread/INFO]: Saving players
+[21:47:43] [Server thread/INFO]: Saving worlds
+[21:47:43] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[21:47:43] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[21:47:43] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether

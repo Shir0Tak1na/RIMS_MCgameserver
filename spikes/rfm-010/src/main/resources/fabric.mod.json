@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "rims-rfm010-spike",
+  "version": "${version}",
+  "name": "RIMS RFM-010 Arena Ownership Spike",
+  "description": "Independent experiment for arena spatial ownership and ChunkTicket lifecycle. Not a production runtime.",
+  "environment": "server",
+  "entrypoints": { "main": ["io.github.shir0tak1na.rims.spike.arena.RimsArenaSpikeMod"] },
+  "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4.1", "java": ">=25", "fabric-api": "*" }
+}
