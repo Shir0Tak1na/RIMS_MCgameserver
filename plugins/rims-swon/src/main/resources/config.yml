@@ -1,0 +1,15 @@
+# R.I.M.S. SWON (天弃之子) Configuration
+lobby-time-seconds: 60
+min-players: 1
+max-players: 100
+transition-seconds: 10
+stage-seconds: 60
+total-stages: 10
+final-wait-seconds: 180
+deathmatch-seconds: 60
+# STANDARD | COMPETITIVE | ARCADE
+game-mode: "COMPETITIVE"
+clause-chance-percent: 50
+major-duration-stages: 2
+waterline-start-y: 100
+lava-start-y: 85
