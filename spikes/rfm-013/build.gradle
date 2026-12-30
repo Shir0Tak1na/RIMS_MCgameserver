@@ -1,0 +1,9 @@
+plugins {
+    id 'java-library'
+}
+
+// RFM-013 spike only: not part of the RIMS Mod runtime or final JAR.
+dependencies {
+    testImplementation "org.junit.jupiter:junit-jupiter:${junit_version}"
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}

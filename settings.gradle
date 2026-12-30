@@ -15,3 +15,6 @@ include 'modules:rims-services'
 include 'modules:rims-persistence'
 include 'modules:rims-data'
 include 'modules:rims-core'
+
+// Phase 2 risk-spike projects are isolated from the installable Mod runtime.
+include 'spikes:rfm-013'
