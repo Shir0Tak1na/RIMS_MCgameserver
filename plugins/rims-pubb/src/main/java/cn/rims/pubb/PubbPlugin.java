@@ -1,10 +1,143 @@
 package cn.rims.pubb;
 
+import cn.rims.core.RimsCorePlugin;
+import cn.rims.core.game.GameId;
+import com.mojang.brigadier.Command;
+import io.papermc.paper.command.brigadier.Commands;
+import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.scheduler.BukkitTask;
 
 public final class PubbPlugin extends JavaPlugin {
+    private PubbItemSystem itemSystem;
+    private PubbGame game;
+    private BukkitTask tickTask;
+
     @Override
     public void onEnable() {
-        getLogger().info("RIMSPubb scaffold enabled.");
+        saveDefaultConfig();
+        RimsCorePlugin core = RimsCorePlugin.get();
+        this.itemSystem = new PubbItemSystem(this);
+        this.game = new PubbGame(this, core, itemSystem);
+        core.games().register(game);
+        Bukkit.getPluginManager().registerEvents(itemSystem, this);
+        Bukkit.getPluginManager().registerEvents(game, this);
+        this.tickTask = Bukkit.getScheduler().runTaskTimer(this, game::tick, 1L, 1L);
+
+        getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
+            var giveRocket = Commands.literal("rocket");
+            for (PubbItemSystem.RocketType t : PubbItemSystem.RocketType.values()) {
+                giveRocket.then(Commands.literal(t.name().toLowerCase()).executes(ctx -> {
+                    if (ctx.getSource().getSender() instanceof Player p) {
+                        p.getInventory().addItem(itemSystem.createRocket(t));
+                    }
+                    return Command.SINGLE_SUCCESS;
+                }));
+            }
+            var giveTrap = Commands.literal("trap");
+            for (PubbItemSystem.TrapType t : PubbItemSystem.TrapType.values()) {
+                giveTrap.then(Commands.literal(t.name().toLowerCase()).executes(ctx -> {
+                    if (ctx.getSource().getSender() instanceof Player p) {
+                        p.getInventory().addItem(itemSystem.createTrap(t));
+                    }
+                    return Command.SINGLE_SUCCESS;
+                }));
+            }
+            var giveInterfere = Commands.literal("interfere");
+            for (PubbItemSystem.InterfereType t : PubbItemSystem.InterfereType.values()) {
+                giveInterfere.then(Commands.literal(t.name().toLowerCase()).executes(ctx -> {
+                    if (ctx.getSource().getSender() instanceof Player p) {
+                        p.getInventory().addItem(itemSystem.createInterfere(t));
+                    }
+                    return Command.SINGLE_SUCCESS;
+                }));
+            }
+
+            event.registrar().register(
+                Commands.literal("pubb")
+                    .then(Commands.literal("start")
+                        .requires(src -> src.getSender().hasPermission("rims.admin"))
+                        .executes(ctx -> {
+                            game.startSignup();
+                            return Command.SINGLE_SUCCESS;
+                        }))
+                    .then(Commands.literal("run")
+                        .requires(src -> src.getSender().hasPermission("rims.admin"))
+                        .executes(ctx -> {
+                            game.startDirectRun();
+                            return Command.SINGLE_SUCCESS;
+                        }))
+                    .then(Commands.literal("join")
+                        .executes(ctx -> {
+                            if (ctx.getSource().getSender() instanceof Player p) {
+                                core.signup().join(p, GameId.PUBB);
+                            }
+                            return Command.SINGLE_SUCCESS;
+                        }))
+                    .then(Commands.literal("leave")
+                        .executes(ctx -> {
+                            if (ctx.getSource().getSender() instanceof Player p) {
+                                core.signup().leaveGame(p, GameId.PUBB);
+                            }
+                            return Command.SINGLE_SUCCESS;
+                        }))
+                    .then(Commands.literal("stop")
+                        .requires(src -> src.getSender().hasPermission("rims.admin"))
+                        .executes(ctx -> {
+                            game.stopGame(false);
+                            return Command.SINGLE_SUCCESS;
+                        }))
+                    .then(Commands.literal("status")
+                        .executes(ctx -> {
+                            ctx.getSource().getSender().sendMessage(Component.text("[PUBB] " + game.probeSummary(), NamedTextColor.AQUA));
+                            return Command.SINGLE_SUCCESS;
+                        }))
+                    .then(Commands.literal("give")
+                        .requires(src -> src.getSender().hasPermission("rims.admin"))
+                        .then(giveRocket)
+                        .then(giveTrap)
+                        .then(giveInterfere)
+                        .then(Commands.literal("tracker").executes(ctx -> {
+                            if (ctx.getSource().getSender() instanceof Player p) {
+                                p.getInventory().addItem(itemSystem.createTracker());
+                            }
+                            return Command.SINGLE_SUCCESS;
+                        })))
+                    .then(Commands.literal("debug")
+                        .requires(src -> src.getSender().hasPermission("rims.admin"))
+                        .then(Commands.literal("mapgen").executes(ctx -> {
+                            game.debugBuildMap();
+                            return Command.SINGLE_SUCCESS;
+                        }))
+                        .then(Commands.literal("airdrop").executes(ctx -> {
+                            game.debugDropAirDrop();
+                            return Command.SINGLE_SUCCESS;
+                        }))
+                        .then(Commands.literal("nextphase").executes(ctx -> {
+                            game.debugNextPhase();
+                            return Command.SINGLE_SUCCESS;
+                        })))
+                    .build(),
+                "R.I.M.S. PUBB Battle Royale commands"
+            );
+        });
+
+        getLogger().info("RIMSPubb v" + getPluginMeta().getVersion() + " enabled (31 terrain modules loaded).");
+    }
+
+    @Override
+    public void onDisable() {
+        if (tickTask != null) {
+            tickTask.cancel();
+            tickTask = null;
+        }
+        if (game != null) {
+            game.stopGame(true);
+            RimsCorePlugin.get().games().unregister(GameId.PUBB);
+        }
     }
 }

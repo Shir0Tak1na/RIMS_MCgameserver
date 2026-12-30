@@ -13,8 +13,8 @@
 | `rims-bridge` | 独立玩法 | `rims-core`（可选 `rims-trace`） | ✅ 已实现（战桥 5 段 NBT 结构拼接 + 红蓝分队 + 阶梯补箭 + 加时赛） |
 | `rims-duel` | 独立玩法 | `rims-core`（可选 `rims-trace`） | ✅ 已实现（5 模式、双地图池、观战系统、伤害与回复战报） |
 | `rims-fbo` | 独立玩法 | `rims-core` | ✅ 已实现（3 模式、3 种 MapGen 擂台、临时羊毛与天空补给） |
-| `rims-swon` | 独立玩法 | `rims-core`（可选 `rims-trace`） | 🚧 骨架就绪 |
-| `rims-pubb` | 独立玩法 | `rims-core`（可选 `rims-trace`） | 🚧 骨架就绪 |
+| `rims-swon` | 独立玩法 | `rims-core`（可选 `rims-trace`） | ✅ 已实现（全部 40 种灾害、阶段时钟与预告、3 分钟终局等待 + 60 秒 DEATHMATCH） |
+| `rims-pubb` | 独立玩法 | `rims-core`（可选 `rims-trace`） | ✅ 已实现（31 地形模块 240×240 生成、跳伞/缩圈/空投/死斗、4 档逐抽升档战利品、63 异色食物 + 火箭筒/陷阱/干扰器） |
 
 ## 构建方式
 
@@ -48,3 +48,11 @@ Windows PowerShell：
   - `/pit start|join|leave|shop|prestige|stop|status`
 - **战桥 (`rims-bridge`)**：
   - `/bridge start|test|join|leave|team red|blue|clear|stop|status|debug build`
+- **FBO (`rims-fbo`)**：
+  - `/fbo start [random|to_death|to_top]|ministerstart|join|leave|stop|status`
+- **1v1 单挑 (`rims-duel`)**：
+  - `/duel start [classic|sumo|builduhc|archer|crossbow]|join|leave|spec|unspec|stop|status`
+- **天弃之子 (`rims-swon`)**：
+  - `/swon lobby|start|join|leave|stop|status|debug disaster <name>`
+- **PUBB 大逃杀 (`rims-pubb`)**：
+  - `/pubb start|run|join|leave|stop|status|give <rocket|trap|interfere|tracker>|debug <mapgen|airdrop|nextphase>`

@@ -1,0 +1,17 @@
+# R.I.M.S. PUBB (PlayerUnknown's BattleBlock) Configuration
+lobby-time-seconds: 60
+min-players: 2
+max-players: 100
+prep-seconds: 60
+drop-mode: true
+loot-count: 100
+tier1-cutoff: 60
+tier2-cutoff: 90
+phase-wait-seconds: [120, 90, 60, 30]
+shrink-seconds: [45, 45, 45, 60, 60]
+border-sizes: [479.0, 239.0, 149.0, 89.0, 39.0, 7.0, 3.0]
+border-damages: [0.25, 0.50, 0.75, 1.00, 2.00]
+final-bare-seconds: 60
+final-wait-seconds: 180
+deathmatch-seconds: 60
+airdrop-enabled: true
