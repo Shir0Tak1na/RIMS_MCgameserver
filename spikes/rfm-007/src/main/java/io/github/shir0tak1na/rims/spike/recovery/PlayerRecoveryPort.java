@@ -12,6 +12,10 @@ public interface PlayerRecoveryPort {
     void clearMarker();
     byte[] captureState() throws Exception;
     void applyState(byte[] snapshot) throws Exception;
+    /** True when the original dimension target is available; false selects the audited safe-return path. */
+    default boolean isOriginalTargetAvailable(byte[] snapshot) { return true; }
+    /** Applies owned player fields without moving back to an unavailable target; must remain idempotent. */
+    default void applySafeReturn(byte[] snapshot, String reason) throws Exception { throw new UnsupportedOperationException("no safe-return implementation"); }
     /** Spike-only mutation after arming; a production caller would run its guarded modification plan here. */
     void armMutation() throws Exception;
     void saveNow() throws Exception;

@@ -377,6 +377,65 @@ class RecoveryProtocolTest {
         assertEquals(INITIAL, player.state());
     }
 
+    @Test void unavailableOriginalTargetUsesAuditedSafeReturnInsteadOfNormalApply() throws Exception {
+        Harness h = harness("degraded-success");
+        BeginResult armed = h.armAndSave();
+        RecoveryRecord saved = h.store.delegate.read(armed.recordId()).orElseThrow();
+        h.player.targetAvailable = false;
+        RecoveryOutcome outcome = h.service.recoverOnServerThread(h.player);
+        assertEquals(RecoveryStatus.RESTORED_DEGRADED, outcome.status());
+        assertTrue(outcome.restored());
+        assertFalse(outcome.markerPresent());
+        assertEquals(0, h.player.applyCalls, "unavailable target must not run the normal target-moving apply");
+        assertEquals(1, h.player.safeReturnCalls);
+        assertEquals(INITIAL, h.player.state());
+        assertEquals(INITIAL, h.player.savedStateText());
+        assertNull(h.player.readMarker());
+        assertNull(h.player.savedMarker());
+        assertNull(h.player.blockedReason);
+        RecoveryRecord done = h.store.delegate.read(armed.recordId()).orElseThrow();
+        assertEquals(RecoveryPhase.RESTORED_DEGRADED, done.phase());
+        assertEquals(1, done.restoreAttempts());
+        assertTrue(done.lastError().contains("original dimension target unavailable"), done.lastError());
+        assertTrue(done.lastError().contains("safe return"), done.lastError());
+        assertArrayEquals(saved.payload(), done.payload(), "degraded audit keeps original full snapshot for diagnosis");
+        assertEquals(saved.payloadSha256(), done.payloadSha256());
+        RecoveryOutcome nextLogin = h.service.recoverOnServerThread(h.player);
+        assertEquals(RecoveryStatus.NO_MARKER_RECORD_ARCHIVED, nextLogin.status());
+        assertEquals(INITIAL, h.player.state());
+        assertEquals(0, h.player.applyCalls);
+        assertEquals(1, h.player.safeReturnCalls);
+        assertEquals(RecoveryPhase.ARCHIVED, h.store.delegate.read(armed.recordId()).orElseThrow().phase());
+    }
+
+    @Test void safeReturnFailureRetainsMarkerAuditAndConvergesOnRetry() throws Exception {
+        Harness h = harness("degraded-failure");
+        BeginResult armed = h.armAndSave();
+        h.player.targetAvailable = false;
+        h.player.failSafeReturn = true;
+        RecoveryOutcome failed = h.service.recoverOnServerThread(h.player);
+        assertEquals(RecoveryStatus.RECOVERY_REQUIRED, failed.status());
+        assertFalse(failed.restored());
+        assertTrue(failed.markerPresent());
+        assertTrue(h.player.blockedReason.contains("safe-return restore failed"));
+        assertEquals("MUTATED:" + INITIAL, h.player.state());
+        assertEquals(RecoveryMarker.encode(armed.recordId()), h.player.readMarker());
+        RecoveryRecord audit = h.store.delegate.read(armed.recordId()).orElseThrow();
+        assertEquals(RecoveryPhase.RECOVERY_REQUIRED, audit.phase());
+        assertTrue(audit.lastError().contains("safe-return"), audit.lastError());
+        h.player.failSafeReturn = false;
+        h.player.reconnect();
+        RecoveryOutcome retried = h.service.recoverOnServerThread(h.player);
+        assertEquals(RecoveryStatus.RESTORED_DEGRADED, retried.status());
+        assertEquals(INITIAL, h.player.savedStateText());
+        assertNull(h.player.savedMarker());
+        assertNull(h.player.blockedReason);
+        RecoveryRecord done = h.store.delegate.read(armed.recordId()).orElseThrow();
+        assertEquals(RecoveryPhase.RESTORED_DEGRADED, done.phase());
+        assertEquals(2, done.restoreAttempts());
+        assertTrue(done.lastError().contains("original dimension target unavailable"));
+    }
+
     private static final class QueueExecutor implements Executor {
         private final Deque<Runnable> queue = new ArrayDeque<>();
         @Override public void execute(Runnable command) { queue.addLast(command); }

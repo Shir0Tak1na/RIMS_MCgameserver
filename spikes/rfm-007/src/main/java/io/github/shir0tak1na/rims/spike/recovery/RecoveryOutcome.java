@@ -8,5 +8,5 @@ public record RecoveryOutcome(RecoveryStatus status, UUID recordId, String detai
         Objects.requireNonNull(status, "status");
         detail = detail == null ? "" : detail;
     }
-    public boolean restored() { return status == RecoveryStatus.RESTORED || status == RecoveryStatus.RESTORED_AUDIT_WARNING; }
+    public boolean restored() { return status == RecoveryStatus.RESTORED || status == RecoveryStatus.RESTORED_DEGRADED || status == RecoveryStatus.RESTORED_AUDIT_WARNING; }
 }

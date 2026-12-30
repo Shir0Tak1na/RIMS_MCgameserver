@@ -21,6 +21,9 @@ final class MemoryPlayer implements PlayerRecoveryPort {
     int failApplyTimes;
     int applyCalls;
     int saveCalls;
+    int safeReturnCalls;
+    boolean targetAvailable = true;
+    boolean failSafeReturn;
     String blockedReason;
 
     MemoryPlayer(UUID id, String initialState) {
@@ -44,6 +47,12 @@ final class MemoryPlayer implements PlayerRecoveryPort {
         }
         liveState = snapshot.clone();
     }
+    @Override public boolean isOriginalTargetAvailable(byte[] snapshot) { return targetAvailable; }
+    @Override public void applySafeReturn(byte[] snapshot, String reason) throws Exception {
+        safeReturnCalls++;
+        if (failSafeReturn) throw new IOException("injected safe-return failure");
+        liveState = snapshot.clone();
+    }
     @Override public void armMutation() throws Exception {
         if (failArmMutation) throw new IllegalStateException("injected mutation failure");
         liveState = ("MUTATED:" + state()).getBytes(StandardCharsets.UTF_8);
@@ -63,7 +72,7 @@ final class MemoryPlayer implements PlayerRecoveryPort {
     void persistAndDisconnect() { savedState = liveState.clone(); savedMarker = liveMarker; online = false; }
     /** Discards all unsaved live changes, like a new login after a hard process kill. */
     MemoryPlayer reconnect() {
-        liveState = savedState.clone(); liveMarker = savedMarker; token = new Object(); online = true; blockedReason = null; applyCalls = 0; saveCalls = 0;
+        liveState = savedState.clone(); liveMarker = savedMarker; token = new Object(); online = true; blockedReason = null; applyCalls = 0; saveCalls = 0; safeReturnCalls = 0;
         return this;
     }
     void corruptLiveMarker(String raw) { liveMarker = raw; }

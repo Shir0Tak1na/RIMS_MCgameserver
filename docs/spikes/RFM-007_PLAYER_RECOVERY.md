@@ -102,3 +102,12 @@ cd _rims_repo
 ## 7. 决策
 
 保留“服务器线程捕获不可变快照 → 两段耐久记录 → 玩家内持久标记与数据一起保存 → 标记总是权威 → 恢复幂等且保存后再写已恢复审计”的方向作为后续风险关闭的核心候选。先补齐维度降级、死亡复制、真实断线与性能验证，再由架构负责人决定是否提升为正式契约；当前状态 `Inconclusive`，其他 Phase 2 与 Phase 3 门禁不变。
+
+## 8. Patch rev2（按负责人“先修”指示；代码与内核测试已通过，待实机复测）
+
+- 新工作树产物：`rims-rfm007-spike-0.1.0-m0.jar`，48,703 bytes，SHA-256 `6e7502ce7cbb93f5360d3690e2772b39358a81a54dccef48103f893c6e656800`。这是对 `af08ec0` 的修订，**尚未由真实客户端复测**；§4 的实机记录仍只对应上一版 `da2b8663…`，不冒充新补丁实测。
+- **收紧快照范围（修 §6.5）**：新增纯 Java `SnapshotFieldPolicy` 显式 allowlist，只保留背包/选中槽、经验四字段、生命/吸收、饥饿/饱和/消耗、效果、abilities/game mode/FallFlying、Dimension/Pos/Rotation/Motion。`UUID`、`recipeBook`、`EnderItems`、`attributes`、`Brain`、`Stats/Score`、`DataVersion`、`warden_spawn_tracker` 等不再进入持久 payload。真实适配器改为先读回当前玩家完整 NBT（去附件），仅把记录里属于 allowlist 的字段覆盖进去，未拥有字段保持当前值，避免 `player.load` 因缺字段复位无关状态。
+- **安全返回降级（修 §6.1 的内核协议部分）**：`PlayerRecoveryPort` 增加 `isOriginalTargetAvailable` / `applySafeReturn`；服务在 `RESTORING` 後查询原维度，缺失时走 safe return，成功保存后写新 phase `RESTORED_DEGRADED` 并在 `lastError` 保存降级原因，原始完整快照与哈希保留供审计；仍先清标记/保存玩家再写审计。safe-return 失败保留标记、写 `RECOVERY_REQUIRED`、阻止进入并可幂等重试。
+- **Fabric 适配器方向**：按快照 `Dimension` 解析 `ResourceKey<Level>`，用 `server.getLevel(key)!=null` 判定；不可用时保留当前在线位置/维度，仅叠回其余 owned 字段（不恢复旧 Position/Dimension 等）。该真实适配器路径只通过编译，未在真实客户端/真实缺维度世界验证；不能据此宣布维度风险关闭。
+- **验证**：新增 `SnapshotFieldPolicyTest` 2 项，`RecoveryProtocolTest` 新增 unavailable-target 成功与 safe-return 失败重试两项（该类共 15）；Spike 专项 **26/26**，全仓实际执行生产 92 + Spike 26 = **118 项全部通过**，clean build/边界/打包通过，生产 JAR 仍 `22c39528…5285`。
+- **仍未关闭**：真实客户端对 rev2 allowlist overlay/降级的实测、真实缺维度与恢复点验收、真实网络 I/O 断线、死亡/重生复制、性能及掉电证明仍待做；整体状态保持 `Inconclusive`，不得合并为生产或开放 Phase 3。

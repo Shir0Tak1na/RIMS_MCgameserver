@@ -35,3 +35,10 @@ RFM-007 Player Recovery Snapshot Spike — 可复现证据摘要（2026-12-30 As
 
 未关闭缺口（详见 docs/spikes/RFM-007_PLAYER_RECOVERY.md §6）
 维度不可用安全返回/降级审计未实现；真实网络 I/O 断线竞态未实机；死亡/重生 copyOnDeath 仅配置/回调日志，未实测；部分恢复/隔离/审计失败为内核故障注入；全量NBT范围过宽；无性能/掉电证明；非生产集成。
+
+Patch rev2（2026-12-30，负责人要求先修；未实机复测）
+- 新实验 JAR 48703 bytes SHA256 6e7502ce7cbb93f5360d3690e2772b39358a81a54dccef48103f893c6e656800；不是上面已实机验证的 da2b8663…。
+- 新增 SnapshotFieldPolicy 显式 allowlist，丢弃 UUID/recipeBook/EnderItems/attributes/Brain/Score/DataVersion 等无关/敏感字段；Fabric 恢复改为在当前NBT上仅覆盖owned字段。
+- 新增可用性检查与 audited safe-return：缺失原维度时只恢复 owned 非位置字段，RESTORED_DEGRADED 记录保留降级原因/原载荷；失败保留标记并可重试。仅内核模拟验证；Fabric路径仅编译。
+- 专项 26/26（Record6 Store3 Protocol15 Policy2）；全仓实际执行92+26=118全通过；生产JAR不变。
+- 实机复测、真实缺维度、网络断线、死亡复制、性能仍待做，整体 Inconclusive 不变。

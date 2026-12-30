@@ -165,11 +165,19 @@ public final class RecoveryService {
         } catch (Exception failure) {
             return quarantine(port, RecoveryStatus.BLOCKED_PERSISTENCE_FAILED, recordId, message("could not persist RESTORING", failure), true);
         }
+        boolean degraded = false;
+        String degradationReason = "";
         try {
-            port.applyState(attempted.payload());
+            degraded = !port.isOriginalTargetAvailable(attempted.payload());
+            if (degraded) {
+                degradationReason = "original dimension target unavailable; restored owned fields at safe return (current location retained)";
+                port.applySafeReturn(attempted.payload(), degradationReason);
+            } else {
+                port.applyState(attempted.payload());
+            }
             port.clearMarker();
         } catch (Exception failure) {
-            String detail = message("restore failed, marker retained", failure);
+            String detail = message(degraded ? "safe-return restore failed, marker retained" : "restore failed, marker retained", failure);
             persistFailureBestEffort(attempted, detail);
             return quarantine(port, RecoveryStatus.RECOVERY_REQUIRED, recordId, detail, port.readMarker() != null);
         }
@@ -180,12 +188,14 @@ public final class RecoveryService {
             persistFailureBestEffort(attempted, detail);
             return quarantine(port, RecoveryStatus.BLOCKED_SAVE_FAILED, recordId, detail, port.readMarker() != null);
         }
+        RecoveryPhase completedPhase = degraded ? RecoveryPhase.RESTORED_DEGRADED : RecoveryPhase.RESTORED;
+        RecoveryStatus completedStatus = degraded ? RecoveryStatus.RESTORED_DEGRADED : RecoveryStatus.RESTORED;
         try {
-            store.write(attempted.withPhase(RecoveryPhase.RESTORED));
+            store.write(attempted.withPhase(completedPhase).withError(degraded ? degradationReason : ""));
         } catch (Exception auditFailure) {
-            return new RecoveryOutcome(RecoveryStatus.RESTORED_AUDIT_WARNING, recordId, message("player restored and saved, audit update failed", auditFailure), false);
+            return new RecoveryOutcome(RecoveryStatus.RESTORED_AUDIT_WARNING, recordId, message("player restored and saved, audit update failed", auditFailure) + (degraded ? "; degradation=" + degradationReason : ""), false);
         }
-        return new RecoveryOutcome(RecoveryStatus.RESTORED, recordId, "attempt " + attempted.restoreAttempts() + "; player restored, saved and marker cleared", false);
+        return new RecoveryOutcome(completedStatus, recordId, "attempt " + attempted.restoreAttempts() + "; player restored, saved and marker cleared" + (degraded ? "; degradation=" + degradationReason : ""), false);
     }
 
     private RecoveryOutcome recoverWithoutMarker(PlayerRecoveryPort port) {
