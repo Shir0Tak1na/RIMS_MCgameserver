@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import socket
 import struct
@@ -172,7 +173,10 @@ def main() -> int:
             exit_code = process.wait(timeout=args.stop_timeout if ready else 15.0)
         except subprocess.TimeoutExpired:
             errors.append('server did not stop within timeout; terminating process tree')
-            subprocess.run(['taskkill', '/F', '/T', '/PID', str(process.pid)], capture_output=True, check=False)
+            if os.name == 'nt':
+                subprocess.run(['taskkill', '/F', '/T', '/PID', str(process.pid)], capture_output=True, check=False)
+            else:
+                process.kill()
             exit_code = process.wait(timeout=20.0)
         reader.join(timeout=5.0)
         check('clean-process-exit', exit_code == 0, f'exit code {exit_code}')

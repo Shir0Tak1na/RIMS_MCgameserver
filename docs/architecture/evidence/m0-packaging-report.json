@@ -1,0 +1,151 @@
+{
+  "checkedAtUtc": "2026-12-30T10:24:15.335997+00:00",
+  "artifact": "rims-0.1.0-m0.jar",
+  "expected": {
+    "modId": "rims",
+    "version": "0.1.0-m0",
+    "minecraft": "26.4.1",
+    "loader": "0.20.1",
+    "loom": "1.20.2"
+  },
+  "checks": [
+    {
+      "name": "single-jar-in-libs",
+      "passed": true,
+      "detail": "build/libs JARs: ['rims-0.1.0-m0.jar']"
+    },
+    {
+      "name": "zip-integrity",
+      "passed": true,
+      "detail": "all entries pass CRC check"
+    },
+    {
+      "name": "exactly-one-fabric-mod-json",
+      "passed": true,
+      "detail": "entries: ['fabric.mod.json']"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/api/RimsApiModule.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/api/RimsIdentity.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/core/RimsCore.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/data/RimsDataModule.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/persistence/RimsPersistenceModule.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/services/RimsServicesModule.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "bundled-first-party-classes",
+      "passed": true,
+      "detail": "8 file entries inspected"
+    },
+    {
+      "name": "no-foreign-or-legacy-runtime-files",
+      "passed": true,
+      "detail": "unexpected entries: []"
+    },
+    {
+      "name": "no-nested-jars",
+      "passed": true,
+      "detail": "nested jars: []"
+    },
+    {
+      "name": "no-template-or-datapack-runtime",
+      "passed": true,
+      "detail": "unexpected legacy entries: []"
+    },
+    {
+      "name": "manifest:Fabric-Minecraft-Version",
+      "passed": true,
+      "detail": "expected '26.4.1', got '26.4.1'"
+    },
+    {
+      "name": "manifest:Fabric-Loader-Version",
+      "passed": true,
+      "detail": "expected '0.20.1', got '0.20.1'"
+    },
+    {
+      "name": "manifest:Fabric-Loom-Version",
+      "passed": true,
+      "detail": "expected '1.20.2', got '1.20.2'"
+    },
+    {
+      "name": "manifest:Fabric-Mapping-Namespace",
+      "passed": true,
+      "detail": "expected 'official', got 'official'"
+    }
+  ],
+  "sha256": "110ee387053f52de8aafb9047e88e77e258ae236aa7e5792b4f88dbbedc2dc5b",
+  "bytes": 6296,
+  "entries": [
+    "META-INF/MANIFEST.MF",
+    "fabric.mod.json",
+    "io/github/shir0tak1na/rims/api/RimsApiModule.class",
+    "io/github/shir0tak1na/rims/api/RimsIdentity.class",
+    "io/github/shir0tak1na/rims/core/RimsCore.class",
+    "io/github/shir0tak1na/rims/data/RimsDataModule.class",
+    "io/github/shir0tak1na/rims/persistence/RimsPersistenceModule.class",
+    "io/github/shir0tak1na/rims/services/RimsServicesModule.class"
+  ],
+  "manifest": {
+    "Manifest-Version": "1.0",
+    "Fabric-Mapping-Namespace": "official",
+    "Fabric-Gradle-Version": "9.9.4",
+    "Fabric-Loom-Version": "1.20.2",
+    "Fabric-Mixin-Compile-Extensions-Version": "0.6.0",
+    "Fabric-Minecraft-Version": "26.4.1",
+    "Fabric-Tiny-Remapper-Version": "0.15.0",
+    "Fabric-Loader-Version": "0.20.1",
+    "Fabric-Mixin-Version": "0.17.5+mixin.0.8.7",
+    "Fabric-Mixin-Group": "net.fabricmc"
+  },
+  "metadata": {
+    "schemaVersion": 1,
+    "id": "rims",
+    "version": "0.1.0-m0",
+    "name": "RIMS",
+    "description": "RIMS server-side minigame runtime for Fabric. M0 bootstrap only.",
+    "authors": [
+      "Shir0Tak1na"
+    ],
+    "contact": {
+      "sources": "https://github.com/Shir0Tak1na/RIMS_MCgameserver"
+    },
+    "license": "UNLICENSED",
+    "environment": "server",
+    "entrypoints": {
+      "main": [
+        "io.github.shir0tak1na.rims.core.RimsCore"
+      ]
+    },
+    "depends": {
+      "fabricloader": ">=0.20.1",
+      "minecraft": "~26.4.1",
+      "java": ">=25",
+      "fabric-api": "*"
+    }
+  },
+  "classCount": 6,
+  "passed": true,
+  "errors": []
+}
