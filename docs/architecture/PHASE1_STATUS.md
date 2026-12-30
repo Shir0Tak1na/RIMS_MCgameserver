@@ -2,7 +2,8 @@
 
 > 时间：2026-12-30  
 > 代码提交：`03cad777e19763f5dd4ba29d93a4016c73ad1ccd0aa832b1219eea4b9580a428`（其后文档提交不改变 JAR）  
-> 约束：全部本地，无 push、无远端 tag、无远端 CI 执行。
+> 约束：全部本地，无 push、无远端 tag、无远端 CI 执行。  
+> **历史范围说明：**本页记录 Phase 1 当时的产物与验收，`e5cf…`、4 项测试和当时的检出状态是历史快照，不是最新构建。其后 RFM-013 原型仅在独立本地分支验证；其已验证子集已提升为正式 [Runtime Data Contracts v1](RUNTIME_DATA_CONTRACTS_V1.md)，最新生产产物、测试总数与风险边界以该规范、[冻结证据摘要](evidence/runtime-data-v1-evidence.txt) 和当前 `fabric/rewrite` 为准。
 
 | Issue | 状态 | 证据 / 尚未完成 |
 |---|---|---|

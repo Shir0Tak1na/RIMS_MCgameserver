@@ -1,0 +1,14 @@
+RFM-013 spike/rfm-013-version-pinning (local only)
+Date: 2026-12-30 (Asia/Shanghai)
+Base: fabric/rewrite @ b163beba912b43489304a47f08cf0dfc64b93e3719c6e7af37da92048f7714d9
+Java: Temurin 25.0.5.1+2-LTS; Gradle 9.9.4; JUnit Jupiter 5.11.4
+Command: ./gradlew :spikes:rfm-013:test --no-daemon --console=plain
+Result: BUILD SUCCESSFUL; 18 tests, 0 failures, 0 errors, 0 skipped
+io.github.shir0tak1na.rims.spike.pinning.ConfigSnapshotTest tests=3 skipped=0 failures=0 errors=0
+io.github.shir0tak1na.rims.spike.pinning.DefinitionPinningTest tests=4 skipped=0 failures=0 errors=0
+io.github.shir0tak1na.rims.spike.pinning.InstanceRandomIsolationTest tests=3 skipped=0 failures=0 errors=0
+io.github.shir0tak1na.rims.spike.pinning.LootCatalogValidationTest tests=8 skipped=0 failures=0 errors=0
+
+Full repository gate: ./gradlew clean build verifyModuleBoundaries verifyPackaging --no-daemon --console=plain
+Result: BUILD SUCCESSFUL in 17s; 30 tasks executed; 22/22 total tests (4 existing + 18 spike); RFM-006 6 production edges allowed; packaging PASS
+Mod JAR unchanged: e5cf6a3f7fc3905fe961f95b89d666a01b25d09785278754d1d4e1343df9800f (6392 bytes)

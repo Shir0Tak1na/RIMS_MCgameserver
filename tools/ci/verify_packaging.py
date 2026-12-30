@@ -24,6 +24,27 @@ REQUIRED_CLASSES = {
     'io/github/shir0tak1na/rims/services/RimsServicesModule.class': 'rims-services',
     'io/github/shir0tak1na/rims/persistence/RimsPersistenceModule.class': 'rims-persistence',
     'io/github/shir0tak1na/rims/data/RimsDataModule.class': 'rims-data',
+    # Formal runtime-data contracts v1 (pure Java, bundled from rims-api).
+    'io/github/shir0tak1na/rims/api/runtime/ConfigSnapshot.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/runtime/ConfigValue.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/runtime/ConfigValue$BoolValue.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/runtime/ConfigValue$IntValue.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/runtime/ConfigValue$StringValue.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/runtime/DataValidationError.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/runtime/DataValidationException.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/runtime/DefinitionBundle.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/runtime/DefinitionRegistry.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/runtime/DefinitionRegistry$PinnedDefinitions.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/runtime/DefinitionRegistry$Publication.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/runtime/Hashes.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/runtime/InstanceRandom.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/runtime/LootCatalog.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/runtime/LootEntry.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/runtime/LootEntry$ItemEntry.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/runtime/LootEntry$PoolReference.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/runtime/LootPool.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/runtime/RuntimeDataVersion.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/runtime/TextChecks.class': 'rims-api',
 }
 
 

@@ -94,5 +94,10 @@ tasks.register('verifyPackaging', Exec) {
     dependsOn ':modules:rims-core:jar'
     def jarFile = layout.projectDirectory.file('modules/rims-core/build/libs/rims-' + version + '.jar')
     def reportDir = layout.buildDirectory.dir('reports/rims')
-    commandLine 'python', layout.projectDirectory.file('tools/ci/verify_packaging.py').asFile, jarFile.asFile, reportDir.get().asFile
+    // Windows launchers may expose only an App Execution Alias on PATH. An explicit
+    // interpreter can be supplied with -PrimsPython=... or RIMS_PYTHON=... .
+    def pythonExecutable = providers.gradleProperty('rimsPython')
+            .orElse(providers.environmentVariable('RIMS_PYTHON'))
+            .orElse('python')
+    commandLine pythonExecutable.get(), layout.projectDirectory.file('tools/ci/verify_packaging.py').asFile, jarFile.asFile, reportDir.get().asFile
 }

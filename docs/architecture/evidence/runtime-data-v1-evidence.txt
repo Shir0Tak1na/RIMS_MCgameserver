@@ -1,0 +1,53 @@
+RIMS Runtime Data Contracts v1 — 冻结验证证据摘要
+Date: 2026-12-30 (Asia/Shanghai); 全部本地，无 push、无远端 CI、无远端 tag。
+规范: docs/architecture/RUNTIME_DATA_CONTRACTS_V1.md
+
+范围与基线
+- 生产契约: modules/rims-api/src/main/java/io/github/shir0tak1na/rims/api/runtime (13 个源文件; 20 个 JVM class 含嵌套/辅助类)。
+- 契约测试: modules/rims-api/src/test/java/io/github/shir0tak1na/rims/api/runtime (6 类 43 测试)。
+- 生产分支从 fabric/rewrite @ b163beba 出发；独立原型分支 spike/rfm-013-version-pinning @ 380e1fd5 未并入，spike 模块不在最终 settings/build；其 18 项测试不计入下列生产数字。原型报告作为历史文档收录于 docs/spikes/。
+- JDK: openjdk 25.0.5.1 2026-11-17 LTS, OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)；Gradle wrapper 9.9.4；JUnit Jupiter 5.11.4。
+
+完整生产门禁
+Command: ./gradlew clean build verifyModuleBoundaries verifyPackaging --no-daemon --console=plain
+Env: JAVA_HOME 指向上述 JDK25；RIMS_PYTHON 指向 Python312/python.exe（仅供离线打包检查，不是 Mod 依赖）。
+Result: exit 0; BUILD SUCCESSFUL in 16s; 25 actionable tasks: 25 executed。
+RFM-006: 6 declared project dependency edges checked and allowed。
+Packaging verification PASSED: passed=true, checks=37, classCount=26, errors=[]。报告见 runtime-data-v1-packaging-report.json / .md。
+
+测试（当前生产模块实际执行报告；不包含遗留 spike build 目录）
+io.github.shir0tak1na.rims.api.runtime.RuntimeDataGoldenTest tests=9 failures=0 errors=0 skipped=0
+io.github.shir0tak1na.rims.api.runtime.ConfigSnapshotContractTest tests=8 failures=0 errors=0 skipped=0
+io.github.shir0tak1na.rims.api.runtime.LootCatalogContractTest tests=14 failures=0 errors=0 skipped=0
+io.github.shir0tak1na.rims.api.runtime.DefinitionPinningContractTest tests=6 failures=0 errors=0 skipped=0
+io.github.shir0tak1na.rims.api.runtime.RuntimeDataVersionTest tests=3 failures=0 errors=0 skipped=0
+io.github.shir0tak1na.rims.api.runtime.InstanceRandomIsolationTest tests=3 failures=0 errors=0 skipped=0
+既有 rims-api: RimsIdentityTest=2, FabricApiTypeAvailabilityTest=1
+既有 rims-core: RimsCoreTest=1
+Production total: 47 tests, 0 failures, 0 errors, 0 skipped (既有 4 + 新 runtime 43)。
+
+重复执行稳定性
+Command (each run): ./gradlew :modules:rims-api:test --rerun-tasks --no-daemon --console=plain
+Run 1: exit 0, BUILD SUCCESSFUL in 14s; rims-api tests=46 failures=0 errors=0 skipped=0 (含 runtime43 + 既有 api3)。
+Run 2: exit 0, BUILD SUCCESSFUL in 9s; rims-api tests=46 failures=0 errors=0 skipped=0。
+Run 3: exit 0, BUILD SUCCESSFUL in 9s; rims-api tests=46 failures=0 errors=0 skipped=0。
+其中 DefinitionPinningContractTest 每次实际执行单写者 200 次 install + 4 读者各 2000 次 pin 的并发检查。
+
+可安装产物
+Path: modules/rims-core/build/libs/rims-0.1.0-m0.jar (唯一生产 JAR)
+Bytes: 33176; SHA-256: c555af6d5b75458275129ccca36b75084176672a92607f7f6ef19d46f758e54d
+ZIP entries incl. directories: 39; own classes: 26 (新 io/github/shir0tak1na/rims/api/runtime class 20); 唯一 fabric.mod.json; 无嵌套 JAR/旧运行时/外部依赖 JAR。
+相对前次 Production JAR e5cf6a3f... (6392 bytes, 6 classes) 新增 20 个类，入口 RimsCore 未接线到 runtime 业务。
+
+Dedicated Server 更新 JAR 回归（无玩家）
+Server dir: ../_rims_fabric_m0_server（隔离测试目录，既有 launcher/Fabric API，空服配置）；在同一 shell 导出 JDK25 后运行 run_dedicated_smoke.py --port 25579 --ready-timeout 180 --stop-timeout 90。
+Staged mods: fabric-api-0.170.1+26.4.1.jar bytes1846734 SHA256 f12968c58ba86ada3840f3cab59db7e695974498b7aa85f7b8c759201a1f977b; rims-0.1.0-m0.jar bytes33176 SHA256 c555af6d5b75458275129ccca36b75084176672a92607f7f6ef19d46f758e54d。
+Report startedAtUtc 2026-12-30T11:18:11.524529+00:00, finishedAtUtc 2026-12-30T11:18:22.424798+00:00; passed=true; exitCode=0; readySeconds=9.303; errors=[]; 11 checks全部通过。
+Status ping: Minecraft 26.4.1, protocol 779, players online 0/max 5。
+Loader: rims 0.1.0-m0 listed; RIMS core initialized: modId=rims, namespace=rims, modules=[rims-api, rims-services, rims-persistence, rims-data]；服务端 Done 0.305s，正常 stop。
+归档: runtime-data-v1-dedicated-smoke-report.json, runtime-data-v1-dedicated-console.log。
+注意: 未新增真实客户端交互登录；历史真实登录用的是早期 110ee387... 构建而非本 c555... 产物。本次烟雾只说明更新 JAR 的 Dedicated Server 启动/停止无回归，不证明任何游戏内契约功能。
+
+验证边界
+- 冻结的是规范所述纯 Java 契约及金向量，不包含 JSON/文件 IO、Minecraft 重载命令/调度、实际 GameInstance、持久化、Loot 抽取/LootService、物品/地图派生、完整 RuntimeDataVersion 生成或 Phase 3。
+- RFM-013 仅记已验收子集提升为生产契约；其余生产集成和 RFM-007..012、014 等风险仍待验证。
