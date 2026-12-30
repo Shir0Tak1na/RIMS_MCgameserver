@@ -21,6 +21,8 @@ run/
 
 # Logs and crash artifacts
 *.log
+# Curated text evidence logs under docs are versioned (runtime logs elsewhere stay ignored).
+!docs/architecture/evidence/*.log
 hs_err_*.log
 replay_*.log
 *.hprof

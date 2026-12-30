@@ -2,7 +2,7 @@
 
 > 日期：2026-12-30（Asia/Shanghai）  
 > 验证代码：`6bbe665a89d9224cdde0778fe2fa4a1c9c5f4717828ee592353477e8dd8f073d` + wrapper 兼容修复 `bef1b2cce1e867645817d90f0e19c9bb5148561da68273aeff09fe2c5ddb522e`  
-> 状态：**本地候选组合构建与无玩家 Dedicated Server 已通过；最终版本锁定 / RFM-004 全场景关闭仍待真实客户端与后续验收，不提前宣称完成。**
+> 状态：**本地候选组合构建、无玩家 Dedicated Server 与真实 26.4.1 客户端直连均已通过；最终版本锁定 / RFM-004 全场景关闭仍待后续验收，不提前宣称完成。**
 
 ## 1. 候选版本与来源
 
@@ -53,9 +53,18 @@ cd _rims_repo
 - 无 ERROR/FATAL；仅 4 行 JDK/JOML `sun.misc.Unsafe` 弃用警告（第三方库，非 RIMS 启动失败）。
 - 原始证据：[烟雾 JSON](evidence/m0-dedicated-smoke-report.json)、[控制台日志](evidence/m0-dedicated-console.log)。
 
+### 3.1 实机客户端直连（总负责人验收）
+
+- 2026-12-30 18:40 左右负责人告知：26.4.1 Fabric-Vanilla 实例正在运行，PCL 已检测到放入客户端的 `rims-0.1.0`（对应构建 `rims-0.1.0-m0.jar`，6296 bytes）。公开直连地址为 `127.0.0.1:25579`，独立测试服按同一最终源码/构建运行。
+- 首次 18:42:17 正版 UUID `1334961f-2909-4ef9-ae72-260213eccb23` 完成认证后被服务器自身 `white-list=true` 拒绝；将 `Sh1noMio` 加入**仅该本地测试服**白名单后重试。这是测试配置问题，不修改 RIMS 代码或安全策略。
+- 18:42:59 重新认证；18:43:02 `Sh1noMio[/127.0.0.1:56046] logged in with entity id 15 at (-328.5, 70.0, 93.5)`、`Sh1noMio joined the game`；18:43:16 控制台 `list` 返回 `There are 1 of a max of 5 players online: Sh1noMio`。负责人确认 **“Passed.”**
+- 18:43:25 控制台 `stop`；服务器记录 `Sh1noMio lost connection: Server closed`、`Sh1noMio left the game`、保存玩家/世界，进程退出码 0，监听端口仅余 TIME_WAIT。会话期间无 ERROR/FATAL；唯一运行时 WARN 是首次被白名单拒绝时原版 `handleDisconnection() called twice`。
+- 原始证据：[实机会话服务端控制台](evidence/m0-live-client-console.log)，90 行，SHA-256 `a2b19f458fa2c38382a811a3a2da0fe0d814659fec6bffc849c1b5c09ccdf0ea`（含正版 UUID/本地测试服白名单记录，仅本地留档）。
+- **结论边界**：通过的是“真实 26.4.1 客户端直接连接并完成登录/保持在线/由服务器正常断开”的 M0 交互验收。客户端实例里已放置并被 PCL 识别的 RIMS JAR 仍在，不能宣称已做“完全不放 RIMS JAR 的纯 Vanilla 客户端”对照；也未测试游戏内视觉/玩法（M0 本来无业务）。RIMS 此 JAR 的 `environment=server` 且客户端连接成功，支持服务端模组方向，但严格纯原版对照可在后续补测。
+
 ## 4. 未完成门禁 / 限制
 
-- **真实 Vanilla 客户端交互连接尚未由本代理验证**。Server List Ping 只证明协议状态可达，不能替代玩家加入/离开/聊天与客户端视觉验收；需要总负责人用不装 RIMS 客户端 Mod 的 26.4.1 客户端确认。
+- **无 RIMS JAR 的严格纯 Vanilla 客户端对照未做**：本次负责人客户端为 Fabric-Vanilla 26.4.1 实例且 PCL 检测到 RIMS JAR；真实连接通过见 §3.1，不将二者混为同一证据。
 - 本机为 Windows 11、已有 Gradle 缓存的热依赖环境，不是干净 CI runner；`.github/workflows/build.yml` 已编写但尚未在 GitHub 实际执行，无远端 CI 结果。
 - `E:\githubREPO\rims_fabric_construct` 模板原有构建只留下问题报告且无 `build/libs`，本结论不依赖其构建成功；只参考/复制了候选配置与 wrapper，Loom 从 SNAPSHOT 改为 release 后在本仓库实测。
 - 未验证非 official mappings、Mixin/access widener、资源包生成、客户端 bundle、MC 类型在子模块的编译与 `namedElements` 替换；不声称 RFM-004 全部备选路径已验收。

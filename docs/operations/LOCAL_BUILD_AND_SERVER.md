@@ -42,3 +42,9 @@ python _rims_repo/tools/ci/run_dedicated_smoke.py --server-dir "$SRV" --port 255
 Harness 行为：`Popen` 启动真实 Fabric Dedicated Server，读取控制台直到 `Done (...)!`；以标准 Minecraft Server List Ping 查询 127.0.0.1:25579；控制台发 `list`；发 `stop`；断言退出码 0、RimsCore marker、Loader 列出 rims、状态返回 26.4.1。写出 `m0-smoke-console.log` 与 `m0-smoke-report.json` 到服务端目录。脚本只用 Python 标准库，Python 不进入 Mod 运行时依赖。
 
 安全与回滚：只运行在独立新目录、绑定 127.0.0.1 测试端口，不复制旧世界、不挂生产数据、不修改旧数据包实例、不 push。停止由控制台 `stop`；如失败，脚本只终止自己启动的进程树。删除测试目录只影响可再生成的服务器；该目录不在 Git 工作树内。
+
+### 手动玩家连接
+
+- `tools/ci/smoke-server.properties` 为隔离空服固定写明 `white-list=false`、`enforce-whitelist=false`，仅用于 127.0.0.1 的自动烟雾；不要把它当生产配置。
+- 2026-12-30 首次手动测试目录由旧版本生成过 `white-list=true`，导致空名单拒绝玩家。已在**运行中的本地测试服**通过控制台 `whitelist add Sh1noMio` 即时放行，只写该测试目录的 `whitelist.json`；未改任何正式服务器或源码。重新连接登录与正常断开证据见 [BUILD_BASELINE §3.1](../architecture/BUILD_BASELINE.md)、[实机会话日志](../architecture/evidence/m0-live-client-console.log)。
+- 手动测试结束后控制台发送 `stop`，进程退出码 0；未让测试后台进程继续驻留。

@@ -9,7 +9,8 @@ R.I.M.S 的 Fabric 服务端模组工作树。旧 Datapack 已冻结为历史基
 - 最新验证提交：`bef1b2cce1e867645817d90f0e19c9bb5148561da68273aeff09fe2c5ddb522e`（第一提交 `6bbe665`）。
 - 产品版本：`0.1.0-m0`，Mod ID / namespace：`rims`，环境：`server`。
 - 已在本机通过的 M0 切片：Gradle multi-project 空骨架、Java 25 编译、3 个单元测试、单一 JAR 合并与元数据校验、隔离 Fabric Dedicated Server 启动 + RIMS 初始化日志 + 服务器列表协议查询 + 正常 `stop`。
-- 尚未完成：真实玩家 Vanilla 客户端交互连接（需实机）、GitHub Actions 远端执行、RFM-004 的后续高级映射场景、RFM-005/006 正式关闭、Phase 2 风险 Spike。因此不宣称整个 M0 或 Phase 1 已验收关闭，Phase 3 运行时业务未开工。
+- 2026-12-30 18:43 实机连接：总负责人由 26.4.1 客户端直连 `127.0.0.1:25579` 并确认 `Passed.`；服务端日志记录正版 UUID 校验、`Sh1noMio joined the game`、在线 1/5、正常断开与服务器退出码 0。该客户端所在 Fabric-Vanilla 实例被 PCL 检测到已放置的 `rims-0.1.0` JAR，因此这是真实客户端连接证据，但**不是移除 RIMS JAR 后纯原版客户端的对照测试**。
+- 尚未完成：移除 RIMS JAR 的严格纯原版客户端对照、GitHub Actions 远端执行、RFM-004 的后续高级映射场景、RFM-005/006 正式关闭、Phase 2 风险 Spike。因此不宣称整个 Phase 1 已验收关闭，Phase 3 运行时业务未开工。
 
 ## 文档入口
 
