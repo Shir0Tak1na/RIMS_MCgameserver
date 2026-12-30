@@ -170,7 +170,8 @@ fi
 
 # For Cygwin or MSYS, switch paths to Windows format before running java
 if "$cygwin" || "$msys" ; then
-    APP_HOME=$( cygpath --path --mixed "$APP_HOME" )
+    # niugit MSYS: APP_HOME is one path, not a path list; --path splits the drive colon.
+    APP_HOME=$( cygpath --mixed "$APP_HOME" )
 
     JAVACMD=$( cygpath --unix "$JAVACMD" )
 
