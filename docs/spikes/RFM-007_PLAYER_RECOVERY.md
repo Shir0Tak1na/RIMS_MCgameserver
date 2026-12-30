@@ -123,3 +123,11 @@ cd _rims_repo
 - 恢复后磁盘玩家存档压缩1183/nbt2352B SHA-256 `544516f0b22c06b3f95defa646c764b126a18c332e1b952ff9ce91168e88391f`，不再含标记值/探针名，仍含 `rims:item` 与 `EMT`；记录1061B SHA-256 `780019f3d4bfe4da9dbd1bd3020c8eb4c2231ff63ba6f86e3277e9637d0050e2`，RESTORED。
 - 原始日志：[rev2 强杀前](evidence/rfm007-rev2-crash-before.log)（89行8391B SHA-256 `1235652bd41b79c2facaa39686556bc529cac5bab8a1235695efc72ce079e593`）、[rev2 恢复后](evidence/rfm007-rev2-recovered.log)（97行8317B SHA-256 `752213f32873efdcb3c10caf83d217a1c114a8eca5f6d230ae192e5c950508ce`）。
 - **结论更新**：§6.5 全量 NBT 过宽已在 rev2 代码与真实普通恢复路径中修复并实测；§6.1 仅内核安全返回已实现/测试，真实 Fabric 缺维度路径仍未实机，因此不能标整个 RFM-007 Validated。真实网络断线、死亡复制、性能仍待验证，整体仍 `Inconclusive`。
+
+### 8.2 rev2 真实死亡/重生复制与重生后恢复（20:48–20:49，已通过）
+
+- 测试服重新启动后旧记录已于无标记登录时归档（`NO_MARKER_RECORD_ARCHIVED`，玩家原状态未触碰）。20:48:09 新 `begin`：recordId `04ba7344-ffd1-4499-9dc7-12f0bcbe1c71`，863B allowlist 载荷 SHA-256 `c9360fec3c0ead676e2314214d1e685efc871e649677ba5f358ab73d33f84080`，`ARMED`；`save-all flush` 成功。
+- 20:48:35 控制台 `/kill Sh1noMio` 执行，日志确认击杀。20:48:41 负责人点击重生；`RIMS_RECOVERY respawn old=Sh1noMio alive=false oldMarker=rims-recovery/v1:04ba7344…1c71 newMarker=rims-recovery/v1:04ba7344…1c71 newState=[xpLevel=0,xpTotal=0,xpProgress=0.0,health=20.0,food=20,items=[]]`：**新玩家实体携带同一持久标记**，`copyOnDeath` 实测有效；死亡后经验重置/背包清空，但标记仍在。
+- 20:49:22 负责人在重生后的新实体执行 `/rimsrecover recover`：Server thread `apply_before` owned允许字段 dropped=[]、marker为上述UUID、state为空背包；`apply_after` state `[xpLevel0,xpTotal0,xpProgress0.0,health20.0,food20,items=[9:1xEMT 发射器[minecraft:paper]]]`。随后 `save_all_done`，`command_recover status=RESTORED recordId=04ba…1c71 markerPresent=false attempts=1`。负责人确认“it recovered even the pos”，即原位置/朝向也按 owned Pos/Rotation 恢复。
+- 归档：[死亡/重生/恢复原始日志](evidence/rfm007-rev2-death-respawn.log)（104行11031B SHA-256 `54354b281ed038e74bb99d84a66de83357a2cb64e2c419960ba9055db1d491af`）。测试结束后正常 stop exit0、端口无监听、临时 op 撤回。
+- **结论更新**：§6.3 死亡/重生复制与重生后恢复已从“未验证”变为真实客户端实测通过（手动 `/rimsrecover recover`，非自动 AFTER_RESPAWN；回调仍仅观测）。整体仍 `Inconclusive`：真实 Fabric 缺维度 safe-return、真实网络 I/O 断线、性能/掉电边界仍待做。
