@@ -1,7 +1,7 @@
 RFM-007 Player Recovery Snapshot Spike — 可复现证据摘要（2026-12-30 Asia/Shanghai）
 
 分支: spike/rfm-007-player-recovery，基于 fabric/rewrite@30e43c9a；全部本地，无 push、无远端 tag。
-最终结论: 整体 RFM-007 Inconclusive（核心路径已实测，维度降级等缺口未验证），不关闭 Phase2、不开放 Phase3。
+最终结论: 2026-12-30 收口为 Validated（限定于本地风险 Spike，带生产化条件）；核心路径、死亡重生、不可用目标安全返回均已实测。剩余真实网络竞态/性能/掉电边界降级为生产化验收条件，不阻塞 RFM-007 风险决策。实验分支仍不合并、不整体开放Phase3；详见报告§9。
 
 最终实验产物
 - _rims_repo/spikes/rfm-007/build/libs/rims-rfm007-spike-0.1.0-m0.jar
@@ -42,4 +42,4 @@ Patch rev2（2026-12-30，负责人要求先修；未实机复测）
 - 新增可用性检查与 audited safe-return：缺失原维度时只恢复 owned 非位置字段，RESTORED_DEGRADED 记录保留降级原因/原载荷；失败保留标记并可重试。仅内核模拟验证；Fabric路径仅编译。
 - 专项 26/26（Record6 Store3 Protocol15 Policy2）；全仓实际执行92+26=118全通过；生产JAR不变。
 - 【已更新】rev2 普通恢复路径随后在真实客户端复测通过：capture 863B，仅允许字段；强杀前记录ARMED payloadSHA24893890…cd82/1058B SHA164a3042…4173；重启自动RESTORED attempts1，玩家原状态恢复。原日志 docs/spikes/evidence/rfm007-rev2-crash-before.log(89行8391B SHA1235652b…e593)与rfm007-rev2-recovered.log(97行8317B SHA752213f3…c08ce)。【死亡复制已更新】rev2 又完成真实死亡/重生：record04ba7344…1c71 ARMED payloadSHAc9360fec…4080；/kill后负责人重生，日志oldMarker==newMarker==rims-recovery/v1:04ba7344…1c71、newState items=[]；手动/rimsrecover recover -> RESTORED attempts1，恢复原经验0/health20/EMT launcher且恢复原位置。归档 docs/spikes/evidence/rfm007-rev2-death-respawn.log 104行11031B SHA54354b281ed038e74bb99d84a66de83357a2cb64e2c419960ba9055db1d491af。
-【目标不可用safe-return已实测】rev2真实Fabric：record b22ffdef-8382-474d-8616-0e4dee424e0f ARMED payload863B sha418c33…e396，快照Pos(-307.887,70,92.300)，用户移动到磁盘Pos(-359.392,62.252,112.700)。停服后故障注入记录payload Dimension minecraft:overworld→同长rims:missingtargets并重算hash；记录1058B fileSHA dad0d6bb…8d0b8，新payloadSHA0d811e…aaf2。重启真实登录日志target_unavailable，safe_return_before keptLocation=true xp111 probe marker，safe_return_after xp0 health20 EMT launcher marker清除；join_result RESTORED_DEGRADED attempts1。在线查询位置(-353.627,65.42,122.579)非同旧位置，停服磁盘最终(-351.210,72.166,130.716)无marker/probe仍有rims:item EMT；记录1173B SHA4009bb4e…33931含降级原因。原日志 rfm007-rev2-degraded-before.log(106行10825B SHA5c3d17cd…308a)与 rfm007-rev2-degraded-recovered.log(105行10459B SHA8bbff7e7…8838e)。真实网络I/O断线、性能仍待做，整体Inconclusive。
+【目标不可用safe-return已实测】rev2真实Fabric：record b22ffdef-8382-474d-8616-0e4dee424e0f ARMED payload863B sha418c33…e396，快照Pos(-307.887,70,92.300)，用户移动到磁盘Pos(-359.392,62.252,112.700)。停服后故障注入记录payload Dimension minecraft:overworld→同长rims:missingtargets并重算hash；记录1058B fileSHA dad0d6bb…8d0b8，新payloadSHA0d811e…aaf2。重启真实登录日志target_unavailable，safe_return_before keptLocation=true xp111 probe marker，safe_return_after xp0 health20 EMT launcher marker清除；join_result RESTORED_DEGRADED attempts1。在线查询位置(-353.627,65.42,122.579)非同旧位置，停服磁盘最终(-351.210,72.166,130.716)无marker/probe仍有rims:item EMT；记录1173B SHA4009bb4e…33931含降级原因。原日志 rfm007-rev2-degraded-before.log(106行10825B SHA5c3d17cd…308a)与 rfm007-rev2-degraded-recovered.log(105行10459B SHA8bbff7e7…8838e)。【收口更新】真实网络I/O断线、性能/掉电边界转为生产化验收条件，不再阻塞风险决策。最终状态 Validated（限定本地 Spike），实验分支不合并、不开放Phase3。

@@ -3,7 +3,7 @@
 - 日期：2026-12-30（Asia/Shanghai）
 - 分支：`spike/rfm-007-player-recovery`，基于本地 `fabric/rewrite` 提交 `30e43c9a`（全部本地，不 push、不建远端 tag）。
 - 试验模块：`:spikes:rfm-007`，Fabric/Loom 仅服务端实验模组，**不依赖也不进入任何生产模块或正式 JAR**。
-- **结论：整个 RFM-007 门槛暂记 `Inconclusive`。核心恢复协议与真实崩溃后登录恢复已验证；目标维度不可用的安全返回点降级、真实网络断线 I/O 窗口、死亡/重生标记行为与生产性能预算仍未完成，因此不把 RFM-007 关闭、不开放 Phase 3。**
+- **最终收口结论（2026-12-30，§9）：`Validated（限定于本地风险 Spike；带生产化条件）`。** 核心恢复协议、真实强杀恢复、死亡/重生复制、allowlist overlay 与目标不可用安全返回均已有可复现证据；剩余真实网络竞态/性能/掉电边界转入生产化验证条件，不继续阻塞 RFM-007 风险决策。**实验代码不合入生产、不整体开放 Phase 3；其他 Phase 2 门槛照常独立评估。**
 
 ## 1. 目标、边界与结果概览
 
@@ -142,4 +142,16 @@ cd _rims_repo
 - 20:54:35 在线查询 Pos `(-353.62740,65.42,122.57913)`、Rotation `(-25.35064,-23.09994)`（玩家仍可走动）；`rimsrecover records` 读回 `phase=RESTORED_DEGRADED attempts=1 payload=863B sha256=0d811e…aaf2 error=original dimension target unavailable; restored owned fields at safe return (current location retained)`。
 - 正常 `stop` exit0、端口无监听、ops.json 撤回 `[]`。停服后玩家存档解压2428B：无标记值/探针名，仍有 `rims:item` 与 `EMT`；最终 Pos `(-351.20994,72.16611,130.71578)`、Rotation `(-77.70067,34.95005)`，明显不是快照旧位置/朝向。记录1173B SHA-256 `4009bb4e01092a1ba99165c142ced5528c0889dc4a3dd190cc37f11960233931`，含 `RESTORED_DEGRADED` 与降级原因。
 - 原始日志：[降级前（含武装、移动、停服记录）](evidence/rfm007-rev2-degraded-before.log)（106行10825B SHA-256 `5c3d17cde4c26d3a6b4ad11472679435ced01d0ffcb3d0fdcbd3944cc0a4308a`）；[降级恢复后](evidence/rfm007-rev2-degraded-recovered.log)（105行10459B SHA-256 `8bbff7e74a5187c7b5c6a8da7522e00af5576def4319c096fb110b7e51c8838e`）。
-- **结论更新**：真实 Fabric 适配器的不可用目标判定、保留当前位置/朝向、恢复 owned 状态、写 RESTORED_DEGRADED 审计与落盘均已实测。§6.1 的实现与模拟目标缺失路径关闭；边界是 synthetic unavailable identifier + 正常停服而非动态卸载真实维度。剩余真实网络 I/O 断线竞态与性能/掉电边界，整体保持 `Inconclusive`。
+- **结论更新**：真实 Fabric 适配器的不可用目标判定、保留当前位置/朝向、恢复 owned 状态、写 RESTORED_DEGRADED 审计与落盘均已实测。§6.1 的实现与模拟目标缺失路径关闭；边界是 synthetic unavailable identifier + 正常停服而非动态卸载真实维度。剩余真实网络 I/O 断线竞态与性能/掉电边界转入生产化验证条件，不再阻塞 RFM-007 风险决策。
+
+## 9. 最终收口决定（2026-12-30）
+
+- **状态：`Validated（限定范围）`。** 依据是 26 项专项测试、全仓实际执行118项通过，以及最终 rev2 构建在真实 MC26.4.1 客户端的四类实测：① allowlist 快照双阶段耐久后强杀自动登录恢复；② `/kill` 后新实体复制同一标记并手动恢复背包/经验/生命/位置；③ 目标不可用故障注入触发真实 Fabric `RESTORED_DEGRADED`，保留移动后位置/朝向并落盘降级原因。核心方案“服务器线程捕获不可变 owned 快照 → 先耐久记录再武装 → 玩家内持久标记权威 → 幂等恢复并保存后清标记 → 缺目标安全返回并审计”已足以支撑后续架构决策。
+- **为什么现在可以停：** 继续用真实客户端测网络微秒级竞态、硬件断电和负载曲线的边际收益低，不适合耗整夜；这些不再是选择架构方向的风险，而是工程化验收成本。未观察到物品复制/丢失、错误恢复旧位置或审计丢失。
+- **关闭的是风险 Spike 门槛，不是直接批准生产代码。** `spikes/rfm-007` 仍不合并，生产 JAR 不变。进入正式 PlayerSession/Instance 实现（仍需先满足其他 Phase 2/Phase 3 门槛）时必须落实以下条件：
+  1. I/O 窗口断线：内核故障注入已覆盖逻辑；生产实现禁止登录主线程同步磁盘恢复，必须补真实断线集成测试、取消/关服等待、背压和指标。
+  2. 性能/耐久：做多玩家并发、登录延迟/tick阻塞、记录清理保留期基准；明确文件系统 fsync/NTFS 断电假设与监控，故障时继续 fail-closed。
+  3. 维度：真实安全返回用合成缺失 ID 验证；生产需对动态维度卸载、数据包变更、安全点配置及失败补偿做集成测试，并保留 `RECOVERY_REQUIRED` 人工处置通道。
+  4. 自动恢复策略：重生后本次为手动 `/rimsrecover recover`；生产中进入小游戏重连/死亡由 GameInstance/PlayerMutationPlan 决定何时恢复，必须保留标记最终权威、归档保留期和管理员诊断。
+  5. 契约化：保持 owned 字段白名单，不直接复制原型包/命令/全量 NBT 方案；生产事件/菜单/统计等其他状态若由 RIMS 修改，必须进入明确版本化 DTO 与幂等恢复测试。
+- 残余项降级为生产验收门槛，不再维持 RFM-007 `Inconclusive`；若生产实现偏离本原型的安全顺序或真实回归失败，必须重新打开风险记录。其他 Phase 2 项（008–011、014 及013其余生产集成）不因本决定自动关闭。
