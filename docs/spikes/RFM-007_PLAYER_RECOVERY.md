@@ -111,3 +111,15 @@ cd _rims_repo
 - **Fabric 适配器方向**：按快照 `Dimension` 解析 `ResourceKey<Level>`，用 `server.getLevel(key)!=null` 判定；不可用时保留当前在线位置/维度，仅叠回其余 owned 字段（不恢复旧 Position/Dimension 等）。该真实适配器路径只通过编译，未在真实客户端/真实缺维度世界验证；不能据此宣布维度风险关闭。
 - **验证**：新增 `SnapshotFieldPolicyTest` 2 项，`RecoveryProtocolTest` 新增 unavailable-target 成功与 safe-return 失败重试两项（该类共 15）；Spike 专项 **26/26**，全仓实际执行生产 92 + Spike 26 = **118 项全部通过**，clean build/边界/打包通过，生产 JAR 仍 `22c39528…5285`。
 - **仍未关闭**：真实客户端对 rev2 allowlist overlay/降级的实测、真实缺维度与恢复点验收、真实网络 I/O 断线、死亡/重生复制、性能及掉电证明仍待做；整体状态保持 `Inconclusive`，不得合并为生产或开放 Phase 3。
+
+### 8.1 rev2 真实客户端强制崩溃复测（20:43–20:46，已通过）
+
+- 在全新隔离目录 `_rfm007_rev2_server_20261230` 装入 rev2 JAR `6e7502ce…6800`，真实 MC26.4.1 客户端 20:43:09 登录，原始状态 xp0/health20/food20、槽位9有 EMT 发射器；`NO_MARKER_NO_RECORD` 不覆盖。
+- 20:43:21 `/rimsrecover begin`：真实日志 `capture thread=Server thread bytes=863`；retainedFields 仅 `[AbsorptionAmount, Dimension, FallFlying, Health, Inventory, Motion, Pos, Rotation, SelectedItemSlot, XpLevel, XpP, XpSeed, XpTotal, abilities, foodExhaustionLevel, foodLevel, foodSaturationLevel, foodTickTimer, playerGameType, post_effects]`；droppedFields 含 `Air, Brain, DataVersion, DeathTime, EnderItems, Fire, HurtTime, Invulnerable, OnGround, PortalCooldown, Score, SleepTimer, UUID, attributes, current_impulse_context_reset_grace_time, fall_distance, recipeBook, seenCredits, spawn_extra_particles_on_fall, warden_spawn_tracker`。载荷 SHA-256 `24893890b3453cef7be20764cc24080ab37f81d7cc7ef50aff81319586cfcd82`，recordId `d09db9bb-906b-4d62-b6f4-8651e2cebec9`，`ARMED`。可见修改同前（111级/探针钻石/生命即时17，后回血）。
+- 20:44:00 `save-all flush` 成功；记录 `ARMED attempts=0 payload=863B`。强杀前磁盘玩家存档压缩1100/nbt2225B SHA-256 `308c367ce1a06c90411ae9947ede81db22b11e69c8f40f8a7e596c4fc4aca413`，含标记与探针；记录文件1058B SHA-256 `164a3042670c77bd083a8790c1625f2ade4d966b74de0ee26b996cd1005e4173`，ARMED。
+- `taskkill /F /T /PID 24028` 返回0（终止24028与子17712），驱动 exit1，端口无监听。20:44:29 重启就绪；真实客户端 20:45:16 认证、20:45:17 登录。
+- rev2 日志 `apply_before`（Server thread）owned 与采集一致、dropped=[]、keptLocation=false，实时状态 `xpLevel111,xpTotal0,xpProgress0.14625446,health20.0,food20,items=[1:3xRIMS Recovery Mutation Probe]`，marker 为上述 UUID；`apply_after` 恢复 `xpLevel0,xpTotal0,xpProgress0.0,health20.0,food20,items=[9:1xEMT 发射器[minecraft:paper]]`。`join_result status=RESTORED attempts=1 markerPresent=false`；负责人确认客户端状态已恢复。
+- 20:45:59 `records` 读回 `phase=RESTORED attempts=1 payload=863B` 原哈希；随后 `stop`正常 exit0、ioExecutorShutdown=true、端口无监听；实验目录 ops.json 恢复 `[]`，正式服务端/生产 JAR 未改。
+- 恢复后磁盘玩家存档压缩1183/nbt2352B SHA-256 `544516f0b22c06b3f95defa646c764b126a18c332e1b952ff9ce91168e88391f`，不再含标记值/探针名，仍含 `rims:item` 与 `EMT`；记录1061B SHA-256 `780019f3d4bfe4da9dbd1bd3020c8eb4c2231ff63ba6f86e3277e9637d0050e2`，RESTORED。
+- 原始日志：[rev2 强杀前](evidence/rfm007-rev2-crash-before.log)（89行8391B SHA-256 `1235652bd41b79c2facaa39686556bc529cac5bab8a1235695efc72ce079e593`）、[rev2 恢复后](evidence/rfm007-rev2-recovered.log)（97行8317B SHA-256 `752213f32873efdcb3c10caf83d217a1c114a8eca5f6d230ae192e5c950508ce`）。
+- **结论更新**：§6.5 全量 NBT 过宽已在 rev2 代码与真实普通恢复路径中修复并实测；§6.1 仅内核安全返回已实现/测试，真实 Fabric 缺维度路径仍未实机，因此不能标整个 RFM-007 Validated。真实网络断线、死亡复制、性能仍待验证，整体仍 `Inconclusive`。

@@ -41,4 +41,4 @@ Patch rev2（2026-12-30，负责人要求先修；未实机复测）
 - 新增 SnapshotFieldPolicy 显式 allowlist，丢弃 UUID/recipeBook/EnderItems/attributes/Brain/Score/DataVersion 等无关/敏感字段；Fabric 恢复改为在当前NBT上仅覆盖owned字段。
 - 新增可用性检查与 audited safe-return：缺失原维度时只恢复 owned 非位置字段，RESTORED_DEGRADED 记录保留降级原因/原载荷；失败保留标记并可重试。仅内核模拟验证；Fabric路径仅编译。
 - 专项 26/26（Record6 Store3 Protocol15 Policy2）；全仓实际执行92+26=118全通过；生产JAR不变。
-- 实机复测、真实缺维度、网络断线、死亡复制、性能仍待做，整体 Inconclusive 不变。
+- 【已更新】rev2 普通恢复路径随后在真实客户端复测通过：capture 863B，仅允许字段；强杀前记录ARMED payloadSHA24893890…cd82/1058B SHA164a3042…4173；重启自动RESTORED attempts1，玩家原状态恢复。原日志 docs/spikes/evidence/rfm007-rev2-crash-before.log(89行8391B SHA1235652b…e593)与rfm007-rev2-recovered.log(97行8317B SHA752213f3…c08ce)。真实缺维度safe-return/Fabric路径、网络断线、死亡复制、性能仍待做，整体 Inconclusive 不变。
