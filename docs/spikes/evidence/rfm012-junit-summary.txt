@@ -1,0 +1,21 @@
+RFM-012 spike unit evidence
+Command: ./gradlew :spikes:rfm-012:test --rerun-tasks --no-daemon --console=plain
+Repeat runs on 2026-12-30: run1 exit 0 (24s), run2 exit 0 (17s), run3 exit 0 (15s).
+Final XML from run 3:
+io.github.shir0tak1na.rims.spike.items.RimsItemIdentityTest tests=8 failures=0 errors=0 skipped=0
+  registryAndIdsRejectInvalidDeclarations()
+
+Full clean local gate on spike/rfm-012-item-identity (includes production modules + RFM-012; excludes unincluded prototype rfm-013):
+Command: ./gradlew clean build verifyModuleBoundaries verifyPackaging --no-daemon --console=plain
+Result: BUILD SUCCESSFUL in 23s; 32 actionable tasks executed; exit 0.
+RFM-006 OK: 6 declared project dependency edges checked.
+Packaging verification PASSED: rims-0.1.0-m0.jar 33176 bytes SHA-256 c555af6d5b75458275129ccca36b75084176672a92607f7f6ef19d46f758e54d (unchanged production artifact).
+Fresh test totals: production 47/47 + RFM-012 spike 8/8 = 55 tests, 0 failures, 0 errors, 0 skipped.
+RFM-012 built jar: rims-rfm012-spike-0.1.0-m0.jar 35144 bytes SHA-256 eea8e90af751a93731d84f935b7b7282c92cff7a6cf8aeb4eb6de406d90f1985. Test-only standalone JUnit has minimal synthetic prototype bindings; real server used separately.
+  factoryWritesIdentityTypeAndAllowsLegalMultipleCopies()
+  attributesAreTypedBoundedAndCheckedAgainstDefinitionSchema()
+  forgedUnknownWrongCarrierAndAlteredIdsAreInvalidNotOrdinary()
+  customDataSurvivesUncompressedNbtRoundTrip()
+  stackPolicyIsPerStackAndTamperingIsDetected()
+  copySplitMergeAndMoveKeepIdentityAndNeverChangeVanillaPrototype()
+  ordinaryVanillaAndUnrelatedCustomDataAreNotRimsItems()

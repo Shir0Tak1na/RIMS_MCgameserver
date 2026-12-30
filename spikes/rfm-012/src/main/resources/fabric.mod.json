@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "rims-rfm012-spike",
+  "version": "${version}",
+  "name": "RIMS RFM-012 Item Identity Spike",
+  "description": "Independent experiment for vanilla custom-data item identity. Not a production runtime.",
+  "environment": "server",
+  "entrypoints": {
+    "main": ["io.github.shir0tak1na.rims.spike.items.RimsItemSpikeMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4.1",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
