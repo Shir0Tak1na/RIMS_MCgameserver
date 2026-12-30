@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "rims-rfm008-spike",
+  "version": "${version}",
+  "name": "RIMS RFM-008 UI Isolation Spike",
+  "description": "Independent experiment for multi-player UI scope and cleanup. Not a production runtime.",
+  "environment": "server",
+  "entrypoints": { "main": ["io.github.shir0tak1na.rims.spike.ui.RimsUiSpikeMod"] },
+  "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4.1", "java": ">=25", "fabric-api": "*" }
+}

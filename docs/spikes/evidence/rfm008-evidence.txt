@@ -1,0 +1,15 @@
+RFM-008 UI Isolation Spike — evidence summary (2026-12-30)
+Branch spike/rfm-008-ui-isolation from fabric/rewrite@30e43c9a. Local only. Artifact rims-rfm008-spike-0.1.0-m0.jar 12338 bytes SHA256 181e719112f1c21cfdd5e699c469b674a06d899bb299a4d8a343c4f1fc157f17.
+
+Real dual verified-account test on isolated online-mode=true MC26.4.1 server _rfm008_spike_server_20261230.
+Sh1noMio UUID1334961f-2909-4ef9-ae72-260213eccb23; RyuTak1 UUID26aab0e7-557f-4eba-8955-65de2216f816.
+- Both /rimsui apply; user confirmed each client saw only own UI: actionbar/title/subtitle, blue BossBar, Tab header/footer, sidebar own uppercase name.
+- Log apply Sh1noMio21:11:56 bossbarId46c5b022-25aa-48b9-bcfe-fac7e81d7da6 directedSidebar rimsui_1334961f; RyuTak1 21:12:12 bossbarId676d1f50-cfa9-4464-bb41-e9505d0caa0d directedSidebar rimsui_26aab0e7.
+- Each /rimsui clear independently removed only caller persistent UI; other retained. User confirmed.
+- Both reapplied21:16:24/29. 21:16:41 RyuTak1 global-sidebar -> both see GLOBAL RYUTAK1;21:17:01 Sh1noMio -> both GLOBAL SH1NOMIO; BossBars unchanged. User confirmed.
+- 21:20:39 Sh1noMio global-team -> prefix [RIMS-UI SH1NOMIO];21:21:14 RyuTak1 -> shared team replaced prefix [RIMS-UI RYUTAK1], prior prefix removed, BossBars unchanged. User confirmed.
+- 21:22:44/49 both reapplied;21:23:06 RyuTak1 disconnected: RIMS_UI disconnect_cleanup player=RyuTak1 label=RYUTAK1 bossbarCleared=true directedSidebarRemoved=true from thread Netty NIO IO #8 (production must marshal server thread). Sh1noMio lease retained. Global shared state did not auto rollback on disconnect.
+- 21:23:39 console rimsui reset -> clear Sh1noMio labelSH1NOMIO reset_all remainingLeases=0; stop exit0. Temporary ops[]; production JAR unchanged.
+
+Raw log docs/spikes/evidence/rfm008-ui-isolation-session.log 138 lines11980 bytes SHA42c65ef86d83d2d4c3712f70b256aa8a7c68f339529e3177ad8abc2d2f050557.
+Gate: RFM006 OK7 edges; production tests92/92; packaging80/80 class64 errors0; RFM008 no JUnit yet. Verdict Validated scoped diagnostic with production conditions in docs/spikes/RFM-008_UI_ISOLATION.md. Untested types not allowed as core dependencies.
