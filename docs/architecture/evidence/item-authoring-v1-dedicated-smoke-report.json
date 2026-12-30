@@ -1,0 +1,132 @@
+{
+  "startedAtUtc": "2026-12-30T11:59:33.867624+00:00",
+  "serverDir": "D:\\down.minecraft\\versions\\26.3-Fabric 0.20.1\\_rims_fabric_m0_server",
+  "command": [
+    "java",
+    "-Xms256M",
+    "-Xmx1024M",
+    "-Dfile.encoding=UTF-8",
+    "-jar",
+    "D:\\down.minecraft\\versions\\26.3-Fabric 0.20.1\\_rims_fabric_m0_server\\fabric-server-launcher.jar",
+    "nogui"
+  ],
+  "launcher": {
+    "name": "fabric-server-launcher.jar",
+    "bytes": 102282,
+    "sha256": "4915a5af8af1ee618b7a7efc7d8cb9fb123fa1675e5cc77faea2876d362903ed"
+  },
+  "mods": [
+    {
+      "name": "fabric-api-0.170.1+26.4.1.jar",
+      "bytes": 1846734,
+      "sha256": "f12968c58ba86ada3840f3cab59db7e695974498b7aa85f7b8c759201a1f977b"
+    },
+    {
+      "name": "rims-0.1.0-m0.jar",
+      "bytes": 108854,
+      "sha256": "22c39528781070731de0d835c8c21708c2da2f93e88240c40d8a64db1ce75285"
+    }
+  ],
+  "readySeconds": 12.197,
+  "statusPing": {
+    "description": "RIMS Fabric M0 Smoke Test",
+    "players": {
+      "max": 5,
+      "online": 0
+    },
+    "version": {
+      "name": "26.4.1",
+      "protocol": 779
+    },
+    "enforcesSecureChat": true
+  },
+  "finishedAtUtc": "2026-12-30T11:59:47.661296+00:00",
+  "exitCode": 0,
+  "checks": [
+    {
+      "name": "eula-accepted-for-test-server",
+      "passed": true,
+      "detail": "isolated test server eula.txt"
+    },
+    {
+      "name": "rims-jar-installed",
+      "passed": true,
+      "detail": "2 mod JARs staged"
+    },
+    {
+      "name": "fabric-api-installed",
+      "passed": true,
+      "detail": "Fabric API staged"
+    },
+    {
+      "name": "dedicated-server-ready",
+      "passed": true,
+      "detail": "Done marker seen=True, 12.197s after launch"
+    },
+    {
+      "name": "server-status-endpoint",
+      "passed": true,
+      "detail": "version='26.4.1' players_online=0 max=5"
+    },
+    {
+      "name": "status-reports-minecraft-26.4.1",
+      "passed": true,
+      "detail": "version name='26.4.1'"
+    },
+    {
+      "name": "console-command-responsive",
+      "passed": true,
+      "detail": "list command produced a player-list response"
+    },
+    {
+      "name": "clean-process-exit",
+      "passed": true,
+      "detail": "exit code 0"
+    },
+    {
+      "name": "rims-core-bootstrap-logged",
+      "passed": true,
+      "detail": "RimsCore.onInitialize marker found"
+    },
+    {
+      "name": "fabric-loader-confirms-rims-mod",
+      "passed": true,
+      "detail": "Fabric Loader mod list contains rims 0.1.0-m0"
+    },
+    {
+      "name": "no-fatal-startup-markers",
+      "passed": true,
+      "detail": "none"
+    }
+  ],
+  "passed": true,
+  "errors": [],
+  "consoleLog": "D:\\down.minecraft\\versions\\26.3-Fabric 0.20.1\\_rims_fabric_m0_server\\m0-smoke-console.log",
+  "consoleTail": [
+    "[19:59:43] [main/INFO]: RIMS core initialized: modId=rims, namespace=rims, modules=[rims-api, rims-services, rims-persistence, rims-data]",
+    "[19:59:43] [main/INFO]: Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]",
+    "[19:59:45] [Worker-Main-18/INFO]: Loaded 1919 advancements",
+    "[19:59:45] [main/INFO]: Applied 0 biome modifications to 0 of 68 new biomes in 1.330 ms",
+    "[19:59:45] [Server thread/INFO]: Starting minecraft server version 26.4.1",
+    "[19:59:45] [Server thread/INFO]: Loading properties",
+    "[19:59:45] [Server thread/INFO]: Default game type: SURVIVAL",
+    "[19:59:45] [Server thread/INFO]: Starting Minecraft server on 127.0.0.1:25579",
+    "[19:59:45] [Server thread/INFO]: Preparing level \"world\"",
+    "[19:59:46] [Server thread/INFO]: Loading 0 persistent chunks...",
+    "[19:59:46] [Server thread/INFO]: Preparing spawn area: 100%",
+    "[19:59:46] [Server thread/INFO]: Time elapsed: 56 ms",
+    "[19:59:46] [Server thread/INFO]: Done (0.318s)! For help, type \"help\"",
+    "[19:59:46] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld",
+    "[19:59:46] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end",
+    "[19:59:46] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether",
+    "[19:59:46] [Server thread/INFO]: RIMS item catalogue published: generation=1, definitions=3, filesRead=3, directory=D:\\down.minecraft\\versions\\26.3-Fabric 0.20.1\\_rims_fabric_m0_server\\config\\rims\\items",
+    "[19:59:47] [Server thread/INFO]: System chat: There are 0 of a max of 5 players online: ",
+    "[19:59:47] [Server thread/INFO]: System chat: Stopping the server",
+    "[19:59:47] [Server thread/INFO]: Stopping server",
+    "[19:59:47] [Server thread/INFO]: Saving players",
+    "[19:59:47] [Server thread/INFO]: Saving worlds",
+    "[19:59:47] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld",
+    "[19:59:47] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end",
+    "[19:59:47] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "rims:pubb/emt_launcher",
+  "carrier": "minecraft:paper",
+  "displayName": "EMT 发射器",
+  "lore": ["RIMS 手写物品示例", "charge 与 cooldown 是每个物品堆的属性字符串"],
+  "maxStackSize": 1,
+  "behavior": "none",
+  "allowedAttributes": ["charge", "cooldown"],
+  "attributes": {"charge": "3", "cooldown": "20"}
+}

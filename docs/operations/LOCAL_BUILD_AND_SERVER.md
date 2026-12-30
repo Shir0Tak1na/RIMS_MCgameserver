@@ -40,7 +40,9 @@ printf 'eula=true\n' > "$SRV/eula.txt"   # 仅隔离测试服，表示接受 Moj
 python _rims_repo/tools/ci/run_dedicated_smoke.py --server-dir "$SRV" --port 25579 --ready-timeout 300 --stop-timeout 90
 ```
 
-运行烟雾的同一个 Shell 也必须先执行 §1 的 JDK 25 `JAVA_HOME` / `PATH` 导出；否则 Windows 默认 Java 17 会以 `UnsupportedClassVersionError: ... class file version 69.0` 启动失败。契约 v1 的更新回归记录见 [冻结证据摘要](../architecture/evidence/runtime-data-v1-evidence.txt)。
+运行烟雾的同一个 Shell 也必须先执行 §1 的 JDK 25 `JAVA_HOME` / `PATH` 导出；否则 Windows 默认 Java 17 会以 `UnsupportedClassVersionError: ... class file version 69.0` 启动失败。最新手写物品 v1 回归记录见 [证据摘要](../architecture/evidence/item-authoring-v1-evidence.txt)；更早的 Runtime Data Contracts v1 启动回归见 [契约证据摘要](../architecture/evidence/runtime-data-v1-evidence.txt)。
+
+最新物品 v1 服务端实测补充：首次启动会在隔离目录生成 `config/rims/items/{coin,emt_launcher,stacked_ticket}.json`，随后发布 generation 1；这些是运行时可编辑数据，不在 Gradle 构建输出。自动烟雾会覆盖测试目录中的 `m0-smoke-console.log`/`m0-smoke-report.json`，仓库归档副本在 `docs/architecture/evidence/item-authoring-v1-*`。同一最终 JAR 还通过独立 stdin 控制台驱动执行了 `rimsitem list`、`rimsitem reload` 与帮助；该驱动不是自动烟雾脚本的一部分，也不替代真实玩家 `inspect`/`give` 验收。
 
 Harness 行为：`Popen` 启动真实 Fabric Dedicated Server，读取控制台直到 `Done (...)!`；以标准 Minecraft Server List Ping 查询 127.0.0.1:25579；控制台发 `list`；发 `stop`；断言退出码 0、RimsCore marker、Loader 列出 rims、状态返回 26.4.1。写出 `m0-smoke-console.log` 与 `m0-smoke-report.json` 到服务端目录。脚本只用 Python 标准库，Python 不进入 Mod 运行时依赖。
 

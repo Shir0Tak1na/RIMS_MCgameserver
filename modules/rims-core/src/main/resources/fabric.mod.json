@@ -3,7 +3,7 @@
   "id": "rims",
   "version": "${version}",
   "name": "RIMS",
-  "description": "RIMS server-side minigame runtime for Fabric. M0 bootstrap only.",
+  "description": "RIMS server-side minigame runtime for Fabric with handwritten item definitions and item identity foundation.",
   "authors": [
     "Shir0Tak1na"
   ],

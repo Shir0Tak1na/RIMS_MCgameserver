@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "rims:misc/stacked_ticket",
+  "carrier": "minecraft:paper",
+  "displayName": "叠叠票券",
+  "lore": ["RIMS 手写物品示例", "数值与规则效果尚未接入，本版专注定义与身份"],
+  "maxStackSize": 16,
+  "behavior": "none",
+  "allowedAttributes": ["tier"],
+  "attributes": {"tier": "silver"}
+}

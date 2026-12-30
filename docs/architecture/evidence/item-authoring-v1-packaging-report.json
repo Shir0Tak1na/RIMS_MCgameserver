@@ -1,0 +1,527 @@
+{
+  "checkedAtUtc": "2026-12-30T11:59:24.075234+00:00",
+  "artifact": "rims-0.1.0-m0.jar",
+  "expected": {
+    "modId": "rims",
+    "version": "0.1.0-m0",
+    "minecraft": "26.4.1",
+    "loader": "0.20.1",
+    "loom": "1.20.2"
+  },
+  "checks": [
+    {
+      "name": "single-jar-in-libs",
+      "passed": true,
+      "detail": "build/libs JARs: ['rims-0.1.0-m0.jar']"
+    },
+    {
+      "name": "zip-integrity",
+      "passed": true,
+      "detail": "all entries pass CRC check"
+    },
+    {
+      "name": "exactly-one-fabric-mod-json",
+      "passed": true,
+      "detail": "entries: ['fabric.mod.json']"
+    },
+    {
+      "name": "resource:io/github/shir0tak1na/rims/core/starter-items/coin.json",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "resource:io/github/shir0tak1na/rims/core/starter-items/emt_launcher.json",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "resource:io/github/shir0tak1na/rims/core/starter-items/stacked_ticket.json",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/api/RimsApiModule.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/api/RimsIdentity.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/api/item/InvalidReason.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/api/item/RimsItemData.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/api/item/RimsItemDefinition.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/api/item/RimsItemId.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/api/item/RimsItemIdentification$Invalid.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/api/item/RimsItemIdentification$NotRimsItem.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/api/item/RimsItemIdentification$Valid.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/api/item/RimsItemIdentification.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/api/item/RimsItemView.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/api/runtime/ConfigSnapshot.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/api/runtime/ConfigValue$BoolValue.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/api/runtime/ConfigValue$IntValue.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/api/runtime/ConfigValue$StringValue.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/api/runtime/ConfigValue.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/api/runtime/DataValidationError.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/api/runtime/DataValidationException.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/api/runtime/DefinitionBundle.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/api/runtime/DefinitionRegistry$PinnedDefinitions.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/api/runtime/DefinitionRegistry$Publication.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/api/runtime/DefinitionRegistry.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/api/runtime/Hashes.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/api/runtime/InstanceRandom.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/api/runtime/LootCatalog.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/api/runtime/LootEntry$ItemEntry.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/api/runtime/LootEntry$PoolReference.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/api/runtime/LootEntry.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/api/runtime/LootPool.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/api/runtime/RuntimeDataVersion.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/api/runtime/TextChecks.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/core/RimsCore.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/core/RimsItemCommands.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/core/RimsItemHost.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/core/RimsItemReloadResult.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/core/StarterItemPack.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/data/RimsDataModule.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/data/item/AuthoringProblem.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/data/item/ItemAuthoringParser$JArray.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/data/item/ItemAuthoringParser$JBool.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/data/item/ItemAuthoringParser$JNull.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/data/item/ItemAuthoringParser$JNumber.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/data/item/ItemAuthoringParser$JObject.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/data/item/ItemAuthoringParser$JString.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/data/item/ItemAuthoringParser$JsonReader.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/data/item/ItemAuthoringParser$JsonValue.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/data/item/ItemAuthoringParser$ParseResult.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/data/item/ItemAuthoringParser$SyntaxError.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/data/item/ItemAuthoringParser.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/data/item/ItemPackLoader$LoadResult.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/data/item/ItemPackLoader.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/persistence/RimsPersistenceModule.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/services/RimsServicesModule.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/services/item/ItemDefinitionRejectedException.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/services/item/RimsItemFactory.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/services/item/RimsItemIdentityCodec$Decoded$Absent.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/services/item/RimsItemIdentityCodec$Decoded$Bad.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/services/item/RimsItemIdentityCodec$Decoded$Ok.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/services/item/RimsItemIdentityCodec$Decoded.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/services/item/RimsItemIdentityCodec.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/services/item/RimsItemMatcher.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/services/item/RimsItemRegistry$CompiledItem.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/services/item/RimsItemRegistry.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "class:io/github/shir0tak1na/rims/services/item/RimsItemService.class",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "name": "no-unlisted-first-party-classes",
+      "passed": true,
+      "detail": "unlisted: []"
+    },
+    {
+      "name": "no-unlisted-first-party-resources",
+      "passed": true,
+      "detail": "unlisted: []"
+    },
+    {
+      "name": "bundled-first-party-classes",
+      "passed": true,
+      "detail": "69 file entries inspected; 64 pinned classes and 3 pinned resources"
+    },
+    {
+      "name": "no-foreign-or-legacy-runtime-files",
+      "passed": true,
+      "detail": "unexpected entries: []"
+    },
+    {
+      "name": "no-nested-jars",
+      "passed": true,
+      "detail": "nested jars: []"
+    },
+    {
+      "name": "no-template-or-datapack-runtime",
+      "passed": true,
+      "detail": "unexpected legacy entries: []"
+    },
+    {
+      "name": "manifest:Fabric-Minecraft-Version",
+      "passed": true,
+      "detail": "expected '26.4.1', got '26.4.1'"
+    },
+    {
+      "name": "manifest:Fabric-Loader-Version",
+      "passed": true,
+      "detail": "expected '0.20.1', got '0.20.1'"
+    },
+    {
+      "name": "manifest:Fabric-Loom-Version",
+      "passed": true,
+      "detail": "expected '1.20.2', got '1.20.2'"
+    },
+    {
+      "name": "manifest:Fabric-Mapping-Namespace",
+      "passed": true,
+      "detail": "expected 'official', got 'official'"
+    }
+  ],
+  "sha256": "22c39528781070731de0d835c8c21708c2da2f93e88240c40d8a64db1ce75285",
+  "bytes": 108854,
+  "entries": [
+    "META-INF/MANIFEST.MF",
+    "fabric.mod.json",
+    "io/github/shir0tak1na/rims/api/RimsApiModule.class",
+    "io/github/shir0tak1na/rims/api/RimsIdentity.class",
+    "io/github/shir0tak1na/rims/api/item/InvalidReason.class",
+    "io/github/shir0tak1na/rims/api/item/RimsItemData.class",
+    "io/github/shir0tak1na/rims/api/item/RimsItemDefinition.class",
+    "io/github/shir0tak1na/rims/api/item/RimsItemId.class",
+    "io/github/shir0tak1na/rims/api/item/RimsItemIdentification$Invalid.class",
+    "io/github/shir0tak1na/rims/api/item/RimsItemIdentification$NotRimsItem.class",
+    "io/github/shir0tak1na/rims/api/item/RimsItemIdentification$Valid.class",
+    "io/github/shir0tak1na/rims/api/item/RimsItemIdentification.class",
+    "io/github/shir0tak1na/rims/api/item/RimsItemView.class",
+    "io/github/shir0tak1na/rims/api/runtime/ConfigSnapshot.class",
+    "io/github/shir0tak1na/rims/api/runtime/ConfigValue$BoolValue.class",
+    "io/github/shir0tak1na/rims/api/runtime/ConfigValue$IntValue.class",
+    "io/github/shir0tak1na/rims/api/runtime/ConfigValue$StringValue.class",
+    "io/github/shir0tak1na/rims/api/runtime/ConfigValue.class",
+    "io/github/shir0tak1na/rims/api/runtime/DataValidationError.class",
+    "io/github/shir0tak1na/rims/api/runtime/DataValidationException.class",
+    "io/github/shir0tak1na/rims/api/runtime/DefinitionBundle.class",
+    "io/github/shir0tak1na/rims/api/runtime/DefinitionRegistry$PinnedDefinitions.class",
+    "io/github/shir0tak1na/rims/api/runtime/DefinitionRegistry$Publication.class",
+    "io/github/shir0tak1na/rims/api/runtime/DefinitionRegistry.class",
+    "io/github/shir0tak1na/rims/api/runtime/Hashes.class",
+    "io/github/shir0tak1na/rims/api/runtime/InstanceRandom.class",
+    "io/github/shir0tak1na/rims/api/runtime/LootCatalog.class",
+    "io/github/shir0tak1na/rims/api/runtime/LootEntry$ItemEntry.class",
+    "io/github/shir0tak1na/rims/api/runtime/LootEntry$PoolReference.class",
+    "io/github/shir0tak1na/rims/api/runtime/LootEntry.class",
+    "io/github/shir0tak1na/rims/api/runtime/LootPool.class",
+    "io/github/shir0tak1na/rims/api/runtime/RuntimeDataVersion.class",
+    "io/github/shir0tak1na/rims/api/runtime/TextChecks.class",
+    "io/github/shir0tak1na/rims/core/RimsCore.class",
+    "io/github/shir0tak1na/rims/core/RimsItemCommands.class",
+    "io/github/shir0tak1na/rims/core/RimsItemHost.class",
+    "io/github/shir0tak1na/rims/core/RimsItemReloadResult.class",
+    "io/github/shir0tak1na/rims/core/StarterItemPack.class",
+    "io/github/shir0tak1na/rims/core/starter-items/coin.json",
+    "io/github/shir0tak1na/rims/core/starter-items/emt_launcher.json",
+    "io/github/shir0tak1na/rims/core/starter-items/stacked_ticket.json",
+    "io/github/shir0tak1na/rims/data/RimsDataModule.class",
+    "io/github/shir0tak1na/rims/data/item/AuthoringProblem.class",
+    "io/github/shir0tak1na/rims/data/item/ItemAuthoringParser$JArray.class",
+    "io/github/shir0tak1na/rims/data/item/ItemAuthoringParser$JBool.class",
+    "io/github/shir0tak1na/rims/data/item/ItemAuthoringParser$JNull.class",
+    "io/github/shir0tak1na/rims/data/item/ItemAuthoringParser$JNumber.class",
+    "io/github/shir0tak1na/rims/data/item/ItemAuthoringParser$JObject.class",
+    "io/github/shir0tak1na/rims/data/item/ItemAuthoringParser$JString.class",
+    "io/github/shir0tak1na/rims/data/item/ItemAuthoringParser$JsonReader.class",
+    "io/github/shir0tak1na/rims/data/item/ItemAuthoringParser$JsonValue.class",
+    "io/github/shir0tak1na/rims/data/item/ItemAuthoringParser$ParseResult.class",
+    "io/github/shir0tak1na/rims/data/item/ItemAuthoringParser$SyntaxError.class",
+    "io/github/shir0tak1na/rims/data/item/ItemAuthoringParser.class",
+    "io/github/shir0tak1na/rims/data/item/ItemPackLoader$LoadResult.class",
+    "io/github/shir0tak1na/rims/data/item/ItemPackLoader.class",
+    "io/github/shir0tak1na/rims/persistence/RimsPersistenceModule.class",
+    "io/github/shir0tak1na/rims/services/RimsServicesModule.class",
+    "io/github/shir0tak1na/rims/services/item/ItemDefinitionRejectedException.class",
+    "io/github/shir0tak1na/rims/services/item/RimsItemFactory.class",
+    "io/github/shir0tak1na/rims/services/item/RimsItemIdentityCodec$Decoded$Absent.class",
+    "io/github/shir0tak1na/rims/services/item/RimsItemIdentityCodec$Decoded$Bad.class",
+    "io/github/shir0tak1na/rims/services/item/RimsItemIdentityCodec$Decoded$Ok.class",
+    "io/github/shir0tak1na/rims/services/item/RimsItemIdentityCodec$Decoded.class",
+    "io/github/shir0tak1na/rims/services/item/RimsItemIdentityCodec.class",
+    "io/github/shir0tak1na/rims/services/item/RimsItemMatcher.class",
+    "io/github/shir0tak1na/rims/services/item/RimsItemRegistry$CompiledItem.class",
+    "io/github/shir0tak1na/rims/services/item/RimsItemRegistry.class",
+    "io/github/shir0tak1na/rims/services/item/RimsItemService.class"
+  ],
+  "manifest": {
+    "Manifest-Version": "1.0",
+    "Fabric-Mapping-Namespace": "official",
+    "Fabric-Gradle-Version": "9.9.4",
+    "Fabric-Loom-Version": "1.20.2",
+    "Fabric-Mixin-Compile-Extensions-Version": "0.6.0",
+    "Fabric-Minecraft-Version": "26.4.1",
+    "Fabric-Tiny-Remapper-Version": "0.15.0",
+    "Fabric-Loader-Version": "0.20.1",
+    "Fabric-Mixin-Version": "0.17.5+mixin.0.8.7",
+    "Fabric-Mixin-Group": "net.fabricmc"
+  },
+  "metadata": {
+    "schemaVersion": 1,
+    "id": "rims",
+    "version": "0.1.0-m0",
+    "name": "RIMS",
+    "description": "RIMS server-side minigame runtime for Fabric with handwritten item definitions and item identity foundation.",
+    "authors": [
+      "Shir0Tak1na"
+    ],
+    "contact": {
+      "sources": "https://github.com/Shir0Tak1na/RIMS_MCgameserver"
+    },
+    "license": "UNLICENSED",
+    "environment": "server",
+    "entrypoints": {
+      "main": [
+        "io.github.shir0tak1na.rims.core.RimsCore"
+      ]
+    },
+    "depends": {
+      "fabricloader": ">=0.20.1",
+      "minecraft": "~26.4.1",
+      "java": ">=25",
+      "fabric-api": "*"
+    }
+  },
+  "classCount": 64,
+  "passed": true,
+  "errors": []
+}

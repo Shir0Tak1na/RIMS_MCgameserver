@@ -45,6 +45,52 @@ REQUIRED_CLASSES = {
     'io/github/shir0tak1na/rims/api/runtime/LootPool.class': 'rims-api',
     'io/github/shir0tak1na/rims/api/runtime/RuntimeDataVersion.class': 'rims-api',
     'io/github/shir0tak1na/rims/api/runtime/TextChecks.class': 'rims-api',
+    # Formal item authoring contracts and production runtime (rims-api/data/services/core).
+    'io/github/shir0tak1na/rims/api/item/InvalidReason.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/item/RimsItemData.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/item/RimsItemDefinition.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/item/RimsItemId.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/item/RimsItemIdentification.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/item/RimsItemIdentification$Invalid.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/item/RimsItemIdentification$NotRimsItem.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/item/RimsItemIdentification$Valid.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/item/RimsItemView.class': 'rims-api',
+    'io/github/shir0tak1na/rims/core/RimsItemCommands.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsItemHost.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsItemReloadResult.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/StarterItemPack.class': 'rims-core',
+    'io/github/shir0tak1na/rims/data/item/AuthoringProblem.class': 'rims-data',
+    'io/github/shir0tak1na/rims/data/item/ItemAuthoringParser.class': 'rims-data',
+    'io/github/shir0tak1na/rims/data/item/ItemAuthoringParser$JArray.class': 'rims-data',
+    'io/github/shir0tak1na/rims/data/item/ItemAuthoringParser$JBool.class': 'rims-data',
+    'io/github/shir0tak1na/rims/data/item/ItemAuthoringParser$JNull.class': 'rims-data',
+    'io/github/shir0tak1na/rims/data/item/ItemAuthoringParser$JNumber.class': 'rims-data',
+    'io/github/shir0tak1na/rims/data/item/ItemAuthoringParser$JObject.class': 'rims-data',
+    'io/github/shir0tak1na/rims/data/item/ItemAuthoringParser$JsonReader.class': 'rims-data',
+    'io/github/shir0tak1na/rims/data/item/ItemAuthoringParser$JsonValue.class': 'rims-data',
+    'io/github/shir0tak1na/rims/data/item/ItemAuthoringParser$JString.class': 'rims-data',
+    'io/github/shir0tak1na/rims/data/item/ItemAuthoringParser$ParseResult.class': 'rims-data',
+    'io/github/shir0tak1na/rims/data/item/ItemAuthoringParser$SyntaxError.class': 'rims-data',
+    'io/github/shir0tak1na/rims/data/item/ItemPackLoader.class': 'rims-data',
+    'io/github/shir0tak1na/rims/data/item/ItemPackLoader$LoadResult.class': 'rims-data',
+    'io/github/shir0tak1na/rims/services/item/ItemDefinitionRejectedException.class': 'rims-services',
+    'io/github/shir0tak1na/rims/services/item/RimsItemFactory.class': 'rims-services',
+    'io/github/shir0tak1na/rims/services/item/RimsItemIdentityCodec.class': 'rims-services',
+    'io/github/shir0tak1na/rims/services/item/RimsItemIdentityCodec$Decoded.class': 'rims-services',
+    'io/github/shir0tak1na/rims/services/item/RimsItemIdentityCodec$Decoded$Absent.class': 'rims-services',
+    'io/github/shir0tak1na/rims/services/item/RimsItemIdentityCodec$Decoded$Bad.class': 'rims-services',
+    'io/github/shir0tak1na/rims/services/item/RimsItemIdentityCodec$Decoded$Ok.class': 'rims-services',
+    'io/github/shir0tak1na/rims/services/item/RimsItemMatcher.class': 'rims-services',
+    'io/github/shir0tak1na/rims/services/item/RimsItemRegistry.class': 'rims-services',
+    'io/github/shir0tak1na/rims/services/item/RimsItemRegistry$CompiledItem.class': 'rims-services',
+    'io/github/shir0tak1na/rims/services/item/RimsItemService.class': 'rims-services',
+}
+
+# Only these first-party resources may accompany classes in the installable Mod JAR.
+REQUIRED_RESOURCES = {
+    'io/github/shir0tak1na/rims/core/starter-items/emt_launcher.json': 'rims-core',
+    'io/github/shir0tak1na/rims/core/starter-items/coin.json': 'rims-core',
+    'io/github/shir0tak1na/rims/core/starter-items/stacked_ticket.json': 'rims-core',
 }
 
 
@@ -87,7 +133,7 @@ def check_metadata(mod: dict, errors: list[str]) -> None:
         if key not in depends:
             errors.append(f'fabric.mod.json depends is missing {key!r}')
     if mod.get('mixins'):
-        errors.append('M0 must not ship mixin configurations')
+        errors.append('packaging must not ship mixin configurations')
 
 
 def main() -> int:
@@ -127,9 +173,18 @@ def main() -> int:
             check('exactly-one-fabric-mod-json', mods == ['fabric.mod.json'], f'entries: {mods}')
             mod = json.loads(archive.read('fabric.mod.json').decode('utf-8')) if 'fabric.mod.json' in files else {}
             check_metadata(mod, errors)
+            for name in sorted(set(REQUIRED_RESOURCES)):
+                check('resource:' + name, name in files, 'present')
             for name in sorted(set(REQUIRED_CLASSES)):
                 check('class:' + name, name in files, 'present')
-            check('bundled-first-party-classes', True, f'{len(files)} file entries inspected')
+            own_prefix = 'io/github/shir0tak1na/rims/'
+            own_classes = {n for n in files if n.startswith(own_prefix) and n.endswith('.class')}
+            unlisted_classes = sorted(own_classes - set(REQUIRED_CLASSES))
+            check('no-unlisted-first-party-classes', not unlisted_classes, f'unlisted: {unlisted_classes}')
+            own_resources = {n for n in files if n.startswith(own_prefix) and not n.endswith('.class')}
+            unlisted_resources = sorted(own_resources - set(REQUIRED_RESOURCES))
+            check('no-unlisted-first-party-resources', not unlisted_resources, f'unlisted: {unlisted_resources}')
+            check('bundled-first-party-classes', True, f'{len(files)} file entries inspected; {len(own_classes)} pinned classes and {len(own_resources)} pinned resources')
             allowed = ('io/github/shir0tak1na/rims/', 'META-INF/', 'fabric.mod.json')
             unexpected = [n for n in files if not n.startswith(allowed)]
             check('no-foreign-or-legacy-runtime-files', not unexpected, f'unexpected entries: {unexpected}')
@@ -149,7 +204,7 @@ def main() -> int:
     report['passed'] = not errors
     report['errors'] = errors
     (args.report_dir / 'packaging-report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    lines = ['# RIMS M0 Packaging Report', '', f'- Artifact: `{jar.name}`', f'- SHA-256: `{report.get("sha256", "n/a")}`', f'- Size: {report.get("bytes", 0)} bytes', f'- Result: **{"PASS" if report["passed"] else "FAIL"}**', '', '| Check | Result | Detail |', '|---|---|---|']
+    lines = ['# RIMS Packaging Report', '', f'- Artifact: `{jar.name}`', f'- SHA-256: `{report.get("sha256", "n/a")}`', f'- Size: {report.get("bytes", 0)} bytes', f'- Result: **{"PASS" if report["passed"] else "FAIL"}**', '', '| Check | Result | Detail |', '|---|---|---|']
     lines += [f'| {c["name"]} | {"PASS" if c["passed"] else "FAIL"} | {c["detail"].replace("|", "/")} |' for c in report['checks']]
     lines += ['', f'Packaged classes: {report.get("classCount", "n/a")}']
     if errors:

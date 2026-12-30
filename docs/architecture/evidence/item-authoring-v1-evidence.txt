@@ -1,0 +1,69 @@
+RIMS 手写物品定义与身份契约 v1（Item Authoring v1）— 本地验证证据摘要
+Date: 2026-12-30 (Asia/Shanghai); 全部本地：无 push、无远端 CI、无远端 tag。
+规范: docs/architecture/ITEM_AUTHORING_V1.md
+
+范围与基线
+- 起始生产基线 fabric/rewrite @ 16f1f055d3d668284551c54982118ef9c63129d93e00ef820c1c7783a6be79a3（Runtime Data Contracts v1）。
+- 新生产源：rims-api/api/item 6；rims-data/data/item 3（AuthoringProblem、ItemAuthoringParser、ItemPackLoader）；rims-services/services/item 6（含包私有 RimsItemIdentityCodec）；rims-core 新增 4（RimsItemHost、RimsItemReloadResult、StarterItemPack、RimsItemCommands）+ 改写 RimsCore + 3 个资源 JSON。数量按 Java 源文件而非 JVM class。
+- 独立实验 spike/rfm-013-version-pinning @ 380e1fd5 与 spike/rfm-012-item-identity @ 635906cf 保留，不在最终 settings/打包中，不计入生产测试数字。
+- JDK: Temurin 25.0.5.1+2 LTS；Gradle wrapper 9.9.4；目标 MC 26.4.1 / Fabric Loader 0.20.1 / Fabric API 0.170.1+26.4.1。
+
+完整生产门禁（最终提交前在同一工作树实际运行）
+Command: ./gradlew clean build verifyModuleBoundaries verifyPackaging --no-daemon --console=plain
+Env: JAVA_HOME 指向 JDK25；PATH 同 shell 含 Java25 与 Python312；RIMS_PYTHON 指向真实 Python312/python.exe（仅离线打包检查）。
+Result: exit 0; BUILD SUCCESSFUL in 22s。
+RFM-006: OK, 7 declared project dependency edges checked（原 6 条 + rims-data -> rims-api）。
+Packaging verification PASSED: passed=true, checks=80, passed checks=80, classCount=64, errors=[]。
+报告归档: item-authoring-v1-packaging-report.json / .md（由最终 build/reports/rims 原样复制；JSON/Markdown 字节数 18562/7410）。
+
+测试（最终门禁实际执行的各模块 JUnit XML，合计 92）
+io.github.shir0tak1na.rims.api.RimsIdentityTest 2
+io.github.shir0tak1na.rims.api.FabricApiTypeAvailabilityTest 1
+io.github.shir0tak1na.rims.api.runtime.ConfigSnapshotContractTest 8
+io.github.shir0tak1na.rims.api.runtime.DefinitionPinningContractTest 6
+io.github.shir0tak1na.rims.api.runtime.InstanceRandomIsolationTest 3
+io.github.shir0tak1na.rims.api.runtime.LootCatalogContractTest 14
+io.github.shir0tak1na.rims.api.runtime.RuntimeDataGoldenTest 9
+io.github.shir0tak1na.rims.api.runtime.RuntimeDataVersionTest 3
+io.github.shir0tak1na.rims.data.item.ItemAuthoringParserTest 19
+io.github.shir0tak1na.rims.data.item.ItemPackLoaderTest 11
+io.github.shir0tak1na.rims.services.item.RimsItemServiceTest 9
+io.github.shir0tak1na.rims.core.RimsCoreTest 1
+io.github.shir0tak1na.rims.core.RimsItemHostTest 3
+io.github.shir0tak1na.rims.core.StarterItemPackTest 3
+TOTAL: 92 tests, 0 failures, 0 errors, 0 skipped。分解 rims-api 46（原 3 + runtime 43）、rims-data 30、rims-services 9、rims-core 7。
+覆盖重点: 严格 JSON 与字段边界；文件名排序/限额/跨文件重复；类型化属性/允许集；原版 bootstrap 后真实 ItemStack 工厂与识别；伪造/篡改三态拒绝；Host 启动发布、坏编辑/未知载体拒绝保留旧服务、修复后新代次且旧引用仍可用；Starter 不覆盖既有目录；Minecraft 命令注册在真实 Dedicated Server 中通过。
+
+可安装产物
+Path: modules/rims-core/build/libs/rims-0.1.0-m0.jar（唯一生产 JAR；版本字符串本版未提升，仍 0.1.0-m0）。
+Bytes: 108854; SHA-256: 22c39528781070731de0d835c8c21708c2da2f93e88240c40d8a64db1ce75285。
+ZIP: 84 项含目录 / 69 个文件条目，其中 64 个自有 .class（含嵌套/辅助类），唯一 fabric.mod.json、manifest、三份 starter-items JSON；无嵌套 JAR/外部依赖/旧运行时。
+Metadata: id rims, version 0.1.0-m0, environment server, main io.github.shir0tak1na.rims.core.RimsCore, license UNLICENSED, description handwritten item definitions and item identity foundation；依赖 loader/minecraft/java/fabric-api 保持。
+
+Dedicated Server 自动烟雾（最终 JAR，无玩家）
+Server dir: ../_rims_fabric_m0_server（隔离本地测试目录，既有 launcher/Fabric API；运行前只把 build/libs/rims-0.1.0-m0.jar 复制到该目录 mods，替代旧 c555 构建）。
+Staged mods: fabric-api-0.170.1+26.4.1.jar bytes1846734 SHA256 f12968c58ba86ada3840f3cab59db7e695974498b7aa85f7b8c759201a1f977b; rims-0.1.0-m0.jar bytes108854 SHA256 22c39528781070731de0d835c8c21708c2da2f93e88240c40d8a64db1ce75285。
+Report: item-authoring-v1-dedicated-smoke-report.json；startedAtUtc 2026-12-30T11:59:33.867624+00:00, finishedAtUtc 2026-12-30T11:59:47.661296+00:00；passed=true; exitCode=0; readySeconds=12.197; errors=[]; 11 checks 全 PASS。
+Status ping: Minecraft 26.4.1, protocol 779, players online 0/max 5。Loader 列出 rims 0.1.0-m0；日志含 RIMS core initialized 旧 marker 与 modules 列表；Done (0.318s)；正常 stop。
+首次落盘: 服务端目录原无 config/rims/items；最终日志记录 RIMS item catalogue published: generation=1, definitions=3, filesRead=3, directory=..._rims_fabric_m0_server\config\rims\items；实际文件 coin.json 303 bytes、emt_launcher.json 365 bytes、stacked_ticket.json 345 bytes。
+归档: item-authoring-v1-dedicated-console.log（来自该测试目录 m0-smoke-console.log，5229 bytes）。
+
+真实 Dedicated Server 控制台命令观察（同一最终 JAR/隔离目录，无玩家连接）
+Driver: stdlib Python Popen 启动 fabric-server-launcher.jar nogui，等待 Done，经 stdin 依次发送 rimsitem list、rimsitem reload、rimsitem、stop；exit 0。
+日志观察:
+[RIMS] Authored items (3, generation 1): rims:general/coin, rims:misc/stacked_ticket, rims:pubb/emt_launcher
+RIMS item catalogue published: generation=2, definitions=3, filesRead=3, directory=...
+[RIMS] Reloaded 3 item(s) from 3 file(s); generation 2.
+[RIMS] /rimsitem inspect | list | give <id> [count] | reload (op level 2)
+stop 正常。归档: item-authoring-v1-command-console.log（82 行）。
+这验证命令树在真实服务端成功注册并可执行 list/reload/help；没有自动执行玩家专属 inspect/give，也没有真实客户端在本 JAR 上的手动登录/发物验收。拒绝重载保留旧代次由纯 JVM Host 测试覆盖，本次控制台仅观察成功发布。
+
+实现期间实测发现并修正的真实服务端问题
+- MC 26.4 / Fabric API 下原版命令参数必须是可序列化的 Minecraft 类型：IntegerArgumentType.integer(1,99) 在 SERVER_STARTED 注册元数据时触发 UnsupportedOperationException: Invalid argument type: integer(1, 99)（StringArgumentType.string 同类问题早先在 RFM-012 spike 被发现）。最终用 net.minecraft.commands.arguments.IntegerArgument.integer(1,99) / getInteger，仍由 IdentifierArgument.id 读取 id。
+- CommandSourceStack 已无 hasPermission(int)；使用 permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER)。该自定义 .requires(...) 条件仍会令注册元数据失败，最终把相同检查移到 reload handler 内；最终真实服务端启动记录含 Done，命令实际可执行。
+中间失败构建（aa86f056...）及失败烟雾日志已被最终重建/重跑覆盖，不列为交付产物。
+
+验证边界
+- 完成的是物品定义/加载/冻结目录/堆身份/组件写入/手动重载与诊断命令，不是完整玩法或 Phase 3。行为仅 none；属性是字符串，没有技能/消费/发射效果。
+- 未接 RFM-013 正式 DefinitionRegistry/DefinitionBundle/LootCatalog 到物品系统；stored identity schema 与本目录 generation 不等同完整 RuntimeDataVersion。
+- 未新增实际客户端手动测试；未推送/未执行远端 CI；未来生产服务器与客户端配置不在本次自动化范围。

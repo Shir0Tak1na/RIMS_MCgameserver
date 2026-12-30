@@ -2,4 +2,10 @@ plugins {
     id 'java-library'
 }
 
-// rims-data is static data only; Java marker has no project dependencies.
+dependencies {
+    implementation project(':modules:rims-api')
+    testImplementation "org.junit.jupiter:junit-jupiter:${junit_version}"
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+// Runtime-data and authoring readers are pure Java; only the public rims-api project is visible.

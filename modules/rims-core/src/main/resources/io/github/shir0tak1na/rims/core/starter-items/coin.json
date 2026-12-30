@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "rims:general/coin",
+  "carrier": "minecraft:gold_nugget",
+  "displayName": "旅路金币",
+  "lore": ["RIMS 手写物品示例", "未写 maxStackSize 时继承载体堆叠上限"],
+  "behavior": "none",
+  "allowedAttributes": ["value"],
+  "attributes": {"value": "1"}
+}

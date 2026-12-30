@@ -2,18 +2,20 @@
 
 R.I.M.S 的 Fabric 服务端模组工作树。旧 Datapack 已冻结为历史基线；`fabric/rewrite` 从空历史开始，不加载旧 `.mcfunction`、scoreboard 或 storage。
 
-## 当前状态（2026-12-30，Runtime Data Contracts v1 冻结 / Phase 2 基础）
+## 当前状态（2026-12-30，手写物品定义与身份 v1 本地实现 / 待负责人验收）
 
 - 本地集成分支 `fabric/rewrite`（orphan，仅本地）；旧 `main`、`origin/main` 与本地冻结 tag 均未动，仍无 push / 远端 tag。
-- **Runtime Data Contracts v1 正式冻结**于 `rims-api` 的 `io.github.shir0tak1na.rims.api.runtime`：类型化 `ConfigSnapshot`、加权/嵌套 `LootCatalog`、`DefinitionBundle`、线程安全发布与未来实例 pin 的 `DefinitionRegistry`、四槽 `RuntimeDataVersion` 语法载体、每实例 `InstanceRandom`，以及 18 个稳定校验码/路径。详见 [Runtime Data Contracts v1](docs/architecture/RUNTIME_DATA_CONTRACTS_V1.md)。
-- 本次新增 13 个生产源文件、6 个契约测试类；43 个新测试加既有 4 个，**生产 47/47 通过**。完整门禁通过：RFM-006 6 条声明依赖边合法；打包 37 项检查通过、26 个自有 class（其中 20 个新 runtime class）、错误 0。
-- 当前本地产物 `rims-0.1.0-m0.jar`：**33,176 bytes，SHA-256 `c555af6d5b75458275129ccca36b75084176672a92607f7f6ef19d46f758e54d`**，取代 Phase 1 的 `e5cf6a3f…9800f`。记录见 [冻结证据摘要](docs/architecture/evidence/runtime-data-v1-evidence.txt)。
-- 新 JAR 已安装到原隔离空服并用 Java 25 重跑真实 Fabric Dedicated Server 烟雾：PASS，ready 9.303s，Loader 确认 `rims 0.1.0-m0`、RIMS 初始化标记、状态 26.4.1 无玩家、正常 `stop` 退码 0；[报告](docs/architecture/evidence/runtime-data-v1-dedicated-smoke-report.json)、[控制台](docs/architecture/evidence/runtime-data-v1-dedicated-console.log)。这是纯契约层的启动回归，未新增真实客户端登录测试。历史首个真实 26.4.1 客户端直连由负责人确认 `Passed.`，其服务端是早期 `110ee387…c2dc5b` 构建，PCL 已检测到 RIMS JAR；不冒称无 JAR 纯原版对照。
-- RFM-013 原型保留在独立本地分支 `spike/rfm-013-version-pinning` @ `380e1fd5`（18 项专项测试，不并入生产树）；仅其已验证子集提升为正式契约，**不等于 RFM-013 完整生产集成完成**。当前没有 JSON/文件 IO、实际 reload 命令、游戏实例生命周期、Loot 抽取/LootService、物品/地图目录派生或 Phase 3 运行时业务；完整版 `RuntimeDataVersion` 的 item/map 槽位尚未派生。RFM-007..012、014 等其余 Phase 2 风险仍待验证，Phase 3 继续禁止。
-- Phase 1 历史门禁仍有效：RFM-004 限定范围 Loom 多项目/真实 `Identifier` 类型已验证；RFM-006 负向注入曾被拒；Phase 1 的 6392-byte `e5cf…` 仅作历史证据，不再是最新产物。GitHub Actions 未推送、未远端执行，Mixin/access widener 等高级场景未测。
+- **手写物品定义与身份 v1（Item Authoring v1）已落地**：严格 UTF-8 JSON 作者格式、目录读取与定位诊断、原版载体解析与不可变物品目录、带类型/长度约束的每堆属性字符串、原版组件写入和三态身份校验。`config/rims/items` 首次不存在时落盘三个可编辑示例；服务器启动及 op 等级 2 的 `/rimsitem reload` 全量校验后原子发布，坏编辑保留旧目录。`/rimsitem inspect | list | give <id> [count] | reload` 供诊断；**行为仅 `none`，没有技能/发射/消耗等玩法效果**。详见 [Item Authoring v1 规范](docs/architecture/ITEM_AUTHORING_V1.md)。
+- 最终生产门禁通过：**92/92 测试**，0 失败/错误/跳过（api 46、data 30、services 9、core 7）；RFM-006 OK 7 条声明依赖边；打包 80 项检查全通过、64 个自有 class、错误 0。最终产物 `rims-0.1.0-m0.jar`（版本字符串未提升）：**108,854 bytes，SHA-256 `22c39528781070731de0d835c8c21708c2da2f93e88240c40d8a64db1ce75285`**，69 个文件条目；取代 33,176-byte `c555af6d…` 契约构建。记录见 [手写物品 v1 证据摘要](docs/architecture/evidence/item-authoring-v1-evidence.txt)。
+- 最终 JAR 装入隔离测试服并用 Java 25 跑真实 Fabric Dedicated Server：烟雾 **PASS**，ready 12.197s、状态 MC 26.4.1 无玩家、11 项检查通过、`stop` 退码 0。日志观察到首次安装三份示例并发布 `generation=1, definitions=3, filesRead=3`；随后控制台执行 `rimsitem list`、`rimsitem reload`（generation 2、3 定义）和帮助均成功。[烟雾报告](docs/architecture/evidence/item-authoring-v1-dedicated-smoke-report.json)、[控制台命令日志](docs/architecture/evidence/item-authoring-v1-command-console.log)。**最终产物尚未由真实客户端手动做 inspect/give 验收**；此前真实 26.4.1 客户端登录 `Passed.` 属早期 `110ee387…` 构建历史证据。
+- 上一步 **Runtime Data Contracts v1** 仍保留于 `rims-api/api/runtime`（43 项契约测试继续随全量门禁通过）：[规范](docs/architecture/RUNTIME_DATA_CONTRACTS_V1.md)、[冻结证据](docs/architecture/evidence/runtime-data-v1-evidence.txt)。其 artifact `c555af6d…` 已被本次取代；本版手写物品目录**未接入** `DefinitionRegistry`/`DefinitionBundle`/`LootCatalog`，存储身份也不等于完整 `RuntimeDataVersion`。
+- 独立 RFM-013 原型保留在 `spike/rfm-013-version-pinning` @ `380e1fd5`（18 项专项测试，不进生产构建）；RFM-012 实验包保留在 `spike/rfm-012-item-identity` @ `635906cf`，其源码未复制进本生产实现。正式产物内无旧 mcfunction/scoreboard、无 Mixin/access widener；无自动文件监听、游戏实例生命周期、LootService、地图/完整目录派生或 Phase 3 业务。**这些验证不等于剩余 Phase 2 风险已关闭，Phase 3 继续禁止。**
+- Phase 1 历史门禁仍有效：RFM-004 限定范围 Loom 多项目/真实 `Identifier` 类型已验证；RFM-006 负向注入曾被拒。GitHub Actions 未推送、未远端执行，其他高级场景未测。
 
 ## 文档
 
+- [Item Authoring v1 正式规范](docs/architecture/ITEM_AUTHORING_V1.md)
+- [Item Authoring v1 本地验证证据摘要](docs/architecture/evidence/item-authoring-v1-evidence.txt)
 - [Runtime Data Contracts v1 正式规范](docs/architecture/RUNTIME_DATA_CONTRACTS_V1.md)
 - [Runtime Data Contracts v1 冻结证据摘要](docs/architecture/evidence/runtime-data-v1-evidence.txt)
 - [Phase 1 状态与历史证据](docs/architecture/PHASE1_STATUS.md)
@@ -39,8 +41,9 @@ cd _rims_repo
 
 ```text
 main                           = 旧 Datapack（7f72172b，本地 tag 冻结，原样保留）
-fabric/rewrite                 = 新 Fabric 产品历史（当前检出，含 Runtime Data Contracts v1，全部本地）
+fabric/rewrite                 = 新 Fabric 产品历史（当前检出，含 Runtime Data Contracts v1 与 Item Authoring v1，全部本地）
 spike/rfm-013-version-pinning  = 独立本地 RFM-013 原型（380e1fd5，不并入生产构建）
+spike/rfm-012-item-identity    = 独立本地 RFM-012 实验包（635906cf，不经正式构建打包）
 ```
 
 在总负责人明确批准推送前，不 push、不创建远端 tag。`E:\githubREPO\rims_fabric_construct` 既有模板仅参考，未修改。

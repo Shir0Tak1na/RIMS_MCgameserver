@@ -4,6 +4,9 @@
 
 本文是 `rims-api` 中 `io.github.shir0tak1na.rims.api.runtime` 正式生产契约的规范。它把 RFM-013 原型中已验证的配置、Loot、定义束、版本固定与实例随机状态子集提升为可复用契约；**不表示 RFM-013 的完整生产集成已经完成，也不开放 Phase 3。** 可执行规范是生产源码与 `modules/rims-api/src/test/java` 下的契约测试；原型在独立本地分支，`spikes/rfm-013` 不进入生产构建或 JAR。
 
+> **后续演进说明（不改变冻结契约）：** 本文的 API、哈希、金向量与 v1 验证数字是冻结快照。之后 `RimsCore` 已接入独立的手写物品 v1（见 [物品定义与身份契约 v1](ITEM_AUTHORING_V1.md)）：它使用 `api.item` / `data.item` / `services.item` 解析 JSON、发布物品目录并提供 `/rimsitem` 诊断，不调用或实现本页的 `ConfigSnapshot`、`LootCatalog`、`DefinitionRegistry` 或实例生命周期。因此下文“v1 未实现/未接入”描述的是本 runtime 契约层的范围，不是当前整个 Mod 的功能清单；runtime 契约仍未接入物品目录、游戏实例或热重载。
+
+
 ## 1. 已冻结的公共 API
 
 | 类型 | 对外入口 | 语义 |
@@ -157,7 +160,7 @@ rims.definition-bundle.v1
 
 ## 7. 非目标与风险状态
 
-v1 **没有**实现也不隐含：JSON/TOML/YAML 或文件 IO、资源重载/数据包生成、Minecraft 注册表适配、配置命令、实际游戏实例/持久化、线程调度或热重载接入、Loot 加权抽取/嵌套展开/概率分布/重复条目抽取策略/奖励发放、LootService、物品/地图目录、完整 RuntimeDataVersion 派生、存档迁移或生产服务器部署。`RimsCore` 仍只初始化空骨架；v1 类被打包不等于被生命周期调用。
+v1 **没有**实现也不隐含：JSON/TOML/YAML 或文件 IO、资源重载/数据包生成、Minecraft 注册表适配、配置命令、实际游戏实例/持久化、线程调度或热重载接入、Loot 加权抽取/嵌套展开/概率分布/重复条目抽取策略/奖励发放、LootService、物品/地图目录、完整 RuntimeDataVersion 派生、存档迁移或生产服务器部署。当前 `RimsCore` 只组合手写物品 v1 的启动与命令，未调用本页任何 runtime 契约；v1 类被打包不等于被生命周期调用。
 
 RFM-013 只能标为“**已验证子集已提升为正式契约**”；本契约不关闭 RFM-013 的其余生产集成验证，也不关闭 RFM-026 或 Phase 2 的 RFM-007..012、014。Phase 3（RFM-015+）继续禁止，直到对应风险 Spike 有验证结论或替代方案。全部工作本地完成，未 push/建远端 tag。
 
@@ -174,4 +177,4 @@ export RIMS_PYTHON='C:/Users/30904/AppData/Local/Programs/Python/Python312/pytho
 ./gradlew clean build verifyModuleBoundaries verifyPackaging --no-daemon --console=plain
 ```
 
-本次冻结构建 JAR `rims-0.1.0-m0.jar` 为 33,176 bytes、SHA-256 `c555af6d5b75458275129ccca36b75084176672a92607f7f6ef19d46f758e54d`，含 26 个自有 class（20 个新 runtime class，含嵌套/辅助类）与唯一 `fabric.mod.json`，无嵌套 JAR；打包门禁 37 项通过、模块边界 6 条合法。正式产物以 `fabric/rewrite` 集成分支的干净重建与证据摘要为准：见 [冻结证据摘要](evidence/runtime-data-v1-evidence.txt)、[打包报告](evidence/runtime-data-v1-packaging-report.json)。Dedicated Server 烟雾验证的是更新 JAR 可被 Fabric 加载且空骨架正常启动/停止，不是游戏内契约功能验收。
+本次冻结构建 JAR `rims-0.1.0-m0.jar` 为 33,176 bytes、SHA-256 `c555af6d5b75458275129ccca36b75084176672a92607f7f6ef19d46f758e54d`，含 26 个自有 class（20 个新 runtime class，含嵌套/辅助类）与唯一 `fabric.mod.json`，无嵌套 JAR；打包门禁 37 项通过、模块边界 6 条合法。正式产物以 `fabric/rewrite` 集成分支的干净重建与证据摘要为准：见 [冻结证据摘要](evidence/runtime-data-v1-evidence.txt)、[打包报告](evidence/runtime-data-v1-packaging-report.json)。当时那次 Dedicated Server 烟雾验证的是契约 v1 JAR 可被 Fabric 加载且启动/停止正常，不是游戏内契约功能验收；后续手写物品 v1 的独立验证记录见 [物品证据摘要](evidence/item-authoring-v1-evidence.txt)。
