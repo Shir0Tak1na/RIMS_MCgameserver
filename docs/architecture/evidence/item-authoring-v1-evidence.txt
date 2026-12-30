@@ -56,7 +56,7 @@ RIMS item catalogue published: generation=2, definitions=3, filesRead=3, directo
 [RIMS] Reloaded 3 item(s) from 3 file(s); generation 2.
 [RIMS] /rimsitem inspect | list | give <id> [count] | reload (op level 2)
 stop 正常。归档: item-authoring-v1-command-console.log（82 行）。
-这验证命令树在真实服务端成功注册并可执行 list/reload/help；没有自动执行玩家专属 inspect/give，也没有真实客户端在本 JAR 上的手动登录/发物验收。拒绝重载保留旧代次由纯 JVM Host 测试覆盖，本次控制台仅观察成功发布。
+这验证命令树在真实服务端成功注册并可执行 list/reload/help；该自动控制台阶段没有玩家专属 inspect/give 或真实客户端连接。拒绝重载保留旧代次由纯 JVM Host 测试覆盖，本次控制台仅观察成功发布。之后同一最终 JAR 已由负责人实机测试，见下方“真实客户端实机补充”。
 
 实现期间实测发现并修正的真实服务端问题
 - MC 26.4 / Fabric API 下原版命令参数必须是可序列化的 Minecraft 类型：IntegerArgumentType.integer(1,99) 在 SERVER_STARTED 注册元数据时触发 UnsupportedOperationException: Invalid argument type: integer(1, 99)（StringArgumentType.string 同类问题早先在 RFM-012 spike 被发现）。最终用 net.minecraft.commands.arguments.IntegerArgument.integer(1,99) / getInteger，仍由 IdentifierArgument.id 读取 id。
@@ -66,4 +66,11 @@ stop 正常。归档: item-authoring-v1-command-console.log（82 行）。
 验证边界
 - 完成的是物品定义/加载/冻结目录/堆身份/组件写入/手动重载与诊断命令，不是完整玩法或 Phase 3。行为仅 none；属性是字符串，没有技能/消费/发射效果。
 - 未接 RFM-013 正式 DefinitionRegistry/DefinitionBundle/LootCatalog 到物品系统；stored identity schema 与本目录 generation 不等同完整 RuntimeDataVersion。
-- 未新增实际客户端手动测试；未推送/未执行远端 CI；未来生产服务器与客户端配置不在本次自动化范围。
+- 上述自动烟雾与控制台回归本身不含客户端手动测试；真实客户端补充见下；未推送/未执行远端 CI；未来生产服务器与客户端配置不在本次自动化范围。
+
+真实客户端实机补充（2026-12-30 20:05–20:08 Asia/Shanghai，同一最终 JAR）
+- 负责人用现有 MC 26.4.1 客户端连接隔离服 127.0.0.1:25579；日志 20:05:34 记录 Sh1noMio 成功登录并加入。为同时允许重载回归，测试服控制台临时授予 op；测试后 ops.json 已还原为 []。
+- 负责人回报 Finished 后，20:07:46 从服务端控制台读取在线玩家 Inventory，观察到唯一物品堆：Slot 9b, id minecraft:paper, count 1；components 中 minecraft:custom_name="EMT 发射器"、两行 RIMS 中文 lore、minecraft:max_stack_size=1；minecraft:custom_data.rims:item={schema:1, attributes:{charge:"3", cooldown:"20"}, id:"rims:pubb/emt_launcher"}。
+- 结论：最终产物确已由真实原版兼容客户端收到并显示承载组件；服务端从真实玩家实体读回生产运行时生成的 RIMS 身份与默认属性，而非仅控制台或单元测试自证。
+- 未捕获/截图玩家的 /rimsitem inspect 聊天反馈；未实机逐项验证 coin、stacked_ticket、越界参数或热重载后新物品；自动测试/独立控制台记录继续作为这些部分的证据。
+- 20:07:53 stop 正常关闭，玩家断线，20:07:54 保存维度；进程退出码 0，25579 无 LISTEN。原始日志归档 item-authoring-v1-live-client-console.log（88 行，6376 bytes，SHA-256 3bd9345449453ae1e08e7c249b8c3ac19bd9dfd69bdf8299ace7a5bfc9f2454f）。其中第76–77行 Unknown or incomplete command 是助手探测控制台驱动字节偏移造成的残缺查询，不是玩家输入也不是模组输出；详细说明见 item-authoring-v1-live-client-evidence.txt。

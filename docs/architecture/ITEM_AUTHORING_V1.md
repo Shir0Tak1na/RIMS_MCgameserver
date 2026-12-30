@@ -1,6 +1,6 @@
 # RIMS 手写物品定义与身份契约 v1（Item Authoring v1）
 
-> 状态：2026-12-30 本地实现与验证完成，待负责人验收；仅本地提交，无 push、无远端 tag。
+> 状态：2026-12-30 本地实现、自动验证与首轮真实客户端实机演示完成；仅本地提交，无 push、无远端 tag。
 > 范围：`rims-api` 物品值契约、`rims-data` 严格 JSON 解析与目录读取、`rims-services` Minecraft 物品身份与工厂、`rims-core` 启动/重载与命令。
 
 ## 1. 目标与边界
@@ -134,7 +134,7 @@ v1 让服务器负责人用手写 UTF-8 JSON 声明自定义物品：选择原�
 | `/rimsitem give <id> [count]` | 玩家自身 | 使用该堆默认属性创建；count 默认 1，参数范围 1..99，再受该物品有效上限约束；未知 id/构造拒绝/背包插入失败给出提示。 |
 | `/rimsitem reload` | 任意命令源，但处理函数检查 `Permissions.COMMANDS_GAMEMASTER`（op 等级 2） | 调用 `host.reload()`；成功反馈定义/文件数与 generation 并广播给有权限者；失败列出诊断数量与逐条诊断，返回 0。权限检查刻意放在 handler 内：MC 26.4 的 Fabric 命令元数据不接受此自定义 `.requires(...)` 条件（服务端启动实测会 `Invalid argument type`/序列化失败）。 |
 
-`inspect`/`give` 通过 `ServerPlayer` 交互，自动烟雾仅验证服务端控制台的 `list`/`reload`/帮助；真实客户端上的 `inspect`/`give` 手动演示尚待负责人实测，不把自动测试冒称客户端实测。
+`inspect`/`give` 通过 `ServerPlayer` 交互，自动烟雾只验证服务端控制台的 `list`/`reload`/帮助。随后已用负责人现有 MC 26.4.1 客户端在最终 JAR 上实机登录并领取 `rims:pubb/emt_launcher`：服务端读取在线玩家 Inventory，确认快捷栏槽位 `9b` 的 `minecraft:paper` 堆带有正确中文显示名/lore、`max_stack_size=1`、`rims:item` schema=1 身份及默认 `charge="3"`/`cooldown="20"`；同轮 `stop` 退出码 0。该次实机证据没有捕获聊天栏 `inspect` 文本，也没有逐一实机覆盖 coin、stacked_ticket、越界 give 或重载失败分支，详见 [实机证据](evidence/item-authoring-v1-live-client-evidence.txt)。
 
 ## 11. 验证摘要与复现
 
@@ -142,4 +142,4 @@ v1 让服务器负责人用手写 UTF-8 JSON 声明自定义物品：选择原�
 - 全量门禁命令（同 shell 设置 JDK25；打包脚本用 `RIMS_PYTHON`）：`./gradlew clean build verifyModuleBoundaries verifyPackaging --no-daemon --console=plain`；最终 exit 0，`BUILD SUCCESSFUL in 22s`，RFM-006 OK 7 条声明边，打包 80 项检查全部通过、错误 0。
 - 生产 92/92 测试、0 失败/错误/跳过：rims-api 46（既有 3 + 运行时契约 43）；rims-data 30（解析 19 + 目录加载 11）；rims-services 9；rims-core 7（既有 RimsCoreTest 1 + Host 3 + Starter 3）。合计 46+30+9+7=92。测试使用真实映射的 Minecraft 类与小规模 bootstrap，不启动完整服务端替代集成烟雾。
 - 最终 JAR 装入隔离 `_rims_fabric_m0_server`，Java25 `run_dedicated_smoke.py` PASS：ready 12.197s、协议 779、MC26.4.1、状态无玩家、11 项检查通过、exit 0；Loader 确认 RIMS，日志首次自动落盘三个示例并发布 `generation=1, definitions=3, filesRead=3`。随后同目录独立控制台驱动执行 `rimsitem list`（3 个 id、generation1）、`rimsitem reload`（generation2、3 定义）、`rimsitem` 帮助，正常 `stop` exit 0。原始摘要与日志见 [证据摘要](evidence/item-authoring-v1-evidence.txt)。
-- 最新纯 Java/映射类测试与烟雾验证不等于真实客户端本版本手动验收；对于早期构建的真实登录证据仍只作历史。RFM-012 风险是否正式关闭由架构验收决定；其他 Phase 2 风险与 Phase 3 门禁不变。
+- 同最终 JAR 的真实客户端实机记录：[实机证据](evidence/item-authoring-v1-live-client-evidence.txt)、[原始日志](evidence/item-authoring-v1-live-client-console.log)。测得的是登录/物品送达/关闭流程及生产组件的实际呈现，不替代未覆盖分支的自动测试或控制台回归；早期 `110ee387…` 构建的登录证据仍只作历史。RFM-012 风险是否正式关闭由架构验收决定；其他 Phase 2 风险与 Phase 3 门禁不变。
