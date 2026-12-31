@@ -1,0 +1,125 @@
+Starting net.fabricmc.loader.impl.game.minecraft.BundlerClassPathCapture
+[13:20:05] [main/INFO]: Loading Minecraft 26.4.1 with Fabric Loader 0.20.1
+[13:20:05] [main/INFO]: Mappings not present!
+[13:20:05] [main/INFO]: Loading 44 mods:
+	- fabric-api 0.170.1+26.4.1
+	   |-- fabric-advancement-api-v1 1.0.12+d014d2f6ed
+	   |-- fabric-api-base 2.2.0+d014d2f6ed
+	   |-- fabric-api-lookup-api-v1 2.0.32+d014d2f6ed
+	   |-- fabric-biome-api-v1 20.2.12+d014d2f6ed
+	   |-- fabric-block-api-v1 3.2.1+d014d2f6ed
+	   |-- fabric-block-getter-api-v2 2.0.16+d014d2f6ed
+	   |-- fabric-command-api-v2 4.0.6+d014d2f6ed
+	   |-- fabric-content-registries-v0 16.0.3+d014d2f6ed
+	   |-- fabric-convention-tags-v2 4.12.6+a5185b5eed
+	   |-- fabric-crash-report-info-v1 1.0.12+d014d2f6ed
+	   |-- fabric-creative-tab-api-v1 5.0.33+d014d2f6ed
+	   |-- fabric-data-attachment-api-v1 2.2.56+d014d2f6ed
+	   |-- fabric-data-generation-api-v1 28.0.18+a5185b5eed
+	   |-- fabric-debug-api-v1 1.0.13+d014d2f6ed
+	   |-- fabric-dimensions-v1 5.1.30+d014d2f6ed
+	   |-- fabric-entity-events-v1 6.0.12+d014d2f6ed
+	   |-- fabric-events-interaction-v0 5.3.24+d014d2f6ed
+	   |-- fabric-game-rule-api-v1 5.0.5+d014d2f6ed
+	   |-- fabric-item-api-v1 15.0.7+d014d2f6ed
+	   |-- fabric-lifecycle-events-v1 4.1.16+d014d2f6ed
+	   |-- fabric-loot-api-v3 4.0.20+d014d2f6ed
+	   |-- fabric-menu-api-v1 2.0.51+d014d2f6ed
+	   |-- fabric-message-api-v1 7.1.5+d014d2f6ed
+	   |-- fabric-mod-protocol-api-v1 1.0.7+d014d2f6ed
+	   |-- fabric-networking-api-v1 6.4.11+d014d2f6ed
+	   |-- fabric-object-builder-api-v1 25.0.21+d014d2f6ed
+	   |-- fabric-particles-v1 5.0.43+d014d2f6ed
+	   |-- fabric-permission-api-v1 2.0.7+d014d2f6ed
+	   |-- fabric-recipe-api-v1 10.0.26+d014d2f6ed
+	   |-- fabric-registry-sync-v0 8.1.17+67194773ed
+	   |-- fabric-rendering-fluids-v1 7.0.3+d014d2f6ed
+	   |-- fabric-resource-conditions-api-v1 7.0.4+d014d2f6ed
+	   |-- fabric-resource-loader-v0 3.3.37+4fc5413fed
+	   |-- fabric-resource-loader-v1 3.1.9+d014d2f6ed
+	   |-- fabric-serialization-api-v1 2.0.14+d014d2f6ed
+	   |-- fabric-tag-api-v1 2.1.21+d014d2f6ed
+	   |-- fabric-transfer-api-v1 8.0.41+d014d2f6ed
+	   \-- fabric-transitive-access-wideners-v1 9.0.9+d014d2f6ed
+	- fabricloader 0.20.1
+	   \-- mixinextras 0.5.5
+	- java 25
+	- minecraft 26.4.1
+	- rims-rfm010-spike 0.1.0-m0
+[13:20:05] [main/INFO]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/D:/down.minecraft/versions/26.3-Fabric%200.20.1/_rfm010_spike_server_20261230/libraries/net/fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[13:20:06] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.joml.MemUtil$MemUtilUnsafe (file:/D:/down.minecraft/versions/26.3-Fabric%200.20.1/_rfm010_spike_server_20261230/libraries/org/joml/joml/1.10.9/joml-1.10.9.jar)
+WARNING: Please consider reporting this to the maintainers of class org.joml.MemUtil$MemUtilUnsafe
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[13:20:11] [main/INFO]: RIMS_ARENA RFM-010 initialized modId=rims-rfm010-spike ticketType=TicketType[timeout=0, flags=6] radius=5
+[13:20:11] [main/INFO]: Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[13:20:12] [Worker-Main-1/INFO]: Loaded 1919 advancements
+[13:20:13] [main/INFO]: Applied 0 biome modifications to 0 of 68 new biomes in 1.267 ms
+[13:20:13] [Server thread/INFO]: Starting minecraft server version 26.4.1
+[13:20:13] [Server thread/INFO]: Loading properties
+[13:20:13] [Server thread/INFO]: Default game type: SURVIVAL
+[13:20:13] [Server thread/INFO]: Starting Minecraft server on 127.0.0.1:25579
+[13:20:13] [Server thread/INFO]: Preparing level "world"
+[13:20:13] [Server thread/INFO]: Loading 0 persistent chunks...
+[13:20:13] [Server thread/INFO]: Preparing spawn area: 100%
+[13:20:13] [Server thread/INFO]: Time elapsed: 46 ms
+[13:20:13] [Server thread/INFO]: Done (0.274s)! For help, type "help"
+[13:20:13] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[13:20:13] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[13:20:13] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[13:20:23] [Server thread/INFO]: System chat: Nothing changed. The player is already an operator
+[13:20:23] [Server thread/INFO]: RIMS_ARENA acquire id=rims-spike:arena_a owner=instance-alpha centerChunk=(100,100) radius=5 expectedTicketLevel=28 bounds=[1568,1648]x[1568,1648]x-64,320 ticketType=TicketType[timeout=0, flags=6] persist=false hasActiveTickets=false
+[13:20:23] [Server thread/INFO]: System chat: [RIMS-ARENA] acquired rims-spike:arena_a centerChunk=(100,100) radius=5
+[13:20:23] [Server thread/INFO]: RIMS_GUARD mode enabled=true trackedReset=true policy=deny_cross_boundary_damage_from_owned_attacker,revert_owned_living_escape,remove_owned_nonliving_escape
+[13:20:23] [Server thread/INFO]: System chat: [RIMS-ARENA] guard enabled=true
+[13:20:42] [User Authenticator #1/INFO]: UUID of player Sh1noMio is 1334961f-2909-4ef9-ae72-260213eccb23
+[13:20:43] [Server thread/INFO]: Sh1noMio[/127.0.0.1:58489] logged in with entity id 19 at (1620.5, 100.0, 1608.5)
+[13:20:43] [Server thread/INFO]: System chat: Sh1noMio joined the game
+[13:20:50] [Server thread/INFO]: System chat: [Sh1noMio: Teleported Sh1noMio to 1620.500000, 100.000000, 1608.500000]
+[13:21:00] [Server thread/INFO]: System chat: No entity was found
+[13:21:00] [Server thread/INFO]: System chat: Summoned new Armor Stand
+[13:21:00] [Server thread/INFO]: System chat: Summoned new Armor Stand
+[13:21:00] [Server thread/INFO]: System chat: Summoned new Primed TNT
+[13:21:00] [Server thread/INFO]: RIMS_ARENA entity id=35 uuid=ec5682c3-8b5d-4940-8aec-f1db64d41347 type=entity.minecraft.armor_stand x=1644.5 y=100.0 z=1600.0 health=20.0 owner=instance-alpha removed=false
+[13:21:00] [Server thread/INFO]: RIMS_ARENA entity id=36 uuid=2ae9e30a-a859-42a9-a668-353bf06b9bb4 type=entity.minecraft.armor_stand x=1651.5 y=100.0 z=1600.0 health=20.0 owner=unowned removed=false
+[13:21:00] [Server thread/INFO]: RIMS_ARENA entity id=37 uuid=71dbf475-e045-4b4c-98f2-dfd389aae48b type=entity.minecraft.tnt x=1647.0 y=100.0 z=1600.0 health=-1.0 owner=instance-alpha removed=false
+[13:21:00] [Server thread/INFO]: RIMS_ARENA scan complete
+[13:21:25] [Server thread/INFO]: RIMS_ARENA scan complete
+[13:21:36] [Server thread/INFO]: System chat: Summoned new Armor Stand
+[13:21:36] [Server thread/INFO]: System chat: Target is invulnerable to the given damage type
+[13:21:36] [Server thread/INFO]: RIMS_ARENA entity id=38 uuid=f7fd963d-b917-466f-aed6-d22a2c0800c7 type=entity.minecraft.armor_stand x=1644.5 y=100.0 z=1600.0 health=20.0 owner=instance-alpha removed=false
+[13:21:36] [Server thread/INFO]: RIMS_ARENA scan complete
+[13:21:43] [Server thread/INFO]: System chat: Applied 1.0 damage to Armor Stand
+[13:21:43] [Server thread/INFO]: RIMS_ARENA entity id=38 uuid=f7fd963d-b917-466f-aed6-d22a2c0800c7 type=entity.minecraft.armor_stand x=1644.5 y=100.0 z=1600.0 health=20.0 owner=instance-alpha removed=false
+[13:21:43] [Server thread/INFO]: RIMS_ARENA scan complete
+[13:21:57] [Server thread/INFO]: System chat: Summoned new Cow
+[13:21:57] [Server thread/INFO]: RIMS_GUARD damage_seen victim=entity.minecraft.cow#39 victimOwner=instance-alpha direct=null sourceEntity=null damageType=minecraft:player_attack amount=1.0 sourcePos=null
+[13:21:57] [Server thread/INFO]: System chat: Applied 1.0 damage to Cow
+[13:21:57] [Server thread/INFO]: RIMS_ARENA entity id=38 uuid=f7fd963d-b917-466f-aed6-d22a2c0800c7 type=entity.minecraft.armor_stand x=1644.5 y=100.0 z=1600.0 health=20.0 owner=instance-alpha removed=false
+[13:21:57] [Server thread/INFO]: RIMS_ARENA entity id=39 uuid=27857615-6ee7-4f18-94e0-c8e95553759e type=entity.minecraft.cow x=1644.5 y=100.0 z=1604.0 health=9.0 owner=instance-alpha removed=false
+[13:21:57] [Server thread/INFO]: RIMS_ARENA scan complete
+[13:22:07] [Server thread/INFO]: RIMS_GUARD damage_seen victim=entity.minecraft.cow#39 victimOwner=instance-alpha direct=null sourceEntity=null damageType=minecraft:generic_kill amount=3.4028235E38 sourcePos=null
+[13:22:07] [Server thread/INFO]: System chat: Killed 2 entities
+[13:22:07] [Server thread/INFO]: System chat: Summoned new Cow
+[13:22:07] [Server thread/INFO]: System chat: Summoned new Cow
+[13:22:07] [Server thread/INFO]: System chat: Summoned new Primed TNT
+[13:22:07] [Server thread/INFO]: RIMS_ARENA entity id=39 uuid=27857615-6ee7-4f18-94e0-c8e95553759e type=entity.minecraft.cow x=1644.5 y=100.0 z=1604.0 health=0.0 owner=instance-alpha removed=false
+[13:22:07] [Server thread/INFO]: RIMS_ARENA entity id=42 uuid=605b0b25-8d91-4cf3-9448-f077f597fd31 type=entity.minecraft.cow x=1644.5 y=100.0 z=1600.0 health=10.0 owner=instance-alpha removed=false
+[13:22:07] [Server thread/INFO]: RIMS_ARENA entity id=43 uuid=27c90619-8c31-4c48-8dd3-4b212fa2b681 type=entity.minecraft.cow x=1651.5 y=100.0 z=1600.0 health=10.0 owner=unowned removed=false
+[13:22:07] [Server thread/INFO]: RIMS_ARENA entity id=44 uuid=c2278efa-c70b-45ea-a80e-fd5730fd5b90 type=entity.minecraft.tnt x=1647.0 y=100.0 z=1600.0 health=-1.0 owner=instance-alpha removed=false
+[13:22:07] [Server thread/INFO]: RIMS_ARENA scan complete
+[13:22:11] [Server thread/INFO]: RIMS_GUARD damage_seen victim=entity.minecraft.cow#42 victimOwner=instance-alpha direct=entity.minecraft.tnt#44 sourceEntity=null damageType=minecraft:explosion amount=33.478138 sourcePos=(1647.0, 100.0, 1600.0)
+[13:22:11] [Server thread/INFO]: RIMS_GUARD damage_seen victim=entity.minecraft.cow#43 victimOwner=unowned direct=entity.minecraft.tnt#44 sourceEntity=null damageType=minecraft:explosion amount=18.60664 sourcePos=(1647.0, 100.0, 1600.0)
+[13:22:11] [Server thread/WARN]: RIMS_GUARD damage_cancelled actor=entity.minecraft.tnt#44 actorOwner=instance-alpha victim=27c90619-8c31-4c48-8dd3-4b212fa2b681#43 victimType=entity.minecraft.cow victimPos=(1651.5,100.0,1600.0) victimOwner=unowned amount=18.60664 damageType=minecraft:explosion
+[13:22:24] [Server thread/INFO]: RIMS_ARENA entity id=43 uuid=27c90619-8c31-4c48-8dd3-4b212fa2b681 type=entity.minecraft.cow x=1651.5 y=100.0 z=1600.0 health=10.0 owner=unowned removed=false
+[13:22:24] [Server thread/INFO]: RIMS_ARENA scan complete
+[13:22:31] [Server thread/INFO]: System chat: Stopping the server
+[13:22:31] [Server thread/INFO]: Stopping server
+[13:22:31] [Server thread/INFO]: Saving players
+[13:22:31] [Server thread/INFO]: Sh1noMio lost connection: Server closed
+[13:22:31] [Server thread/INFO]: System chat: Sh1noMio left the game
+[13:22:31] [Server thread/INFO]: Saving worlds
+[13:22:31] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[13:22:31] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[13:22:31] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
