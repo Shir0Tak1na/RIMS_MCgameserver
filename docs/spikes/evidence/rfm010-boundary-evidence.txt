@@ -1,0 +1,8 @@
+RFM-010 cross-boundary diagnostic evidence (2026-12-31)
+Final uncommitted halo artifact rims-rfm010-spike-0.1.0-m0.jar23901B SHA20a85016ee1627566fe4db3b1519d8e6274a033593d1367d5427c84580228ef2. Overall RFM010 Inconclusive.
+RADIUS5 ticket level28 center full; ownership A unchanged [1568,1648). Real player Sh1noMio spectator at1620.5,100,1608.5 required for actual projectile/TNT ticking; no player snowball with Motion0.8 stayed static.
+ArmorStand id44 UUIDf6f33646-c6db-47c3-86fc-0db5464f04f1 x1645.5 owner instance-alpha; id45 UUID23e1cc23-1454-4407-92d1-ed0da7f55bf3 x1652.5 owner unowned; tp id45 to1647.5 owner alpha then1652.5 unowned health20 removedfalse.
+Snowball id242 UUIDbc5e4e7c-51ac-44a6-add7-26050f81fc48 spawned x1620 z1608 Motion0.8; positions x1631.7645 owner alpha, x1644.0441 alpha, x1652.2371 unowned, x1660.7887 unowned removedfalse across ticks.
+Explosion test1: armor stand id243 inside x1644.5 health20 alpha; id244 outside x1651.5 health20 unowned; primed TNT id245 x1647 inside alpha default fuse. After ~5s scan none; execute if entity tag rims_probe Test failed; data get entity244 No entity found. Both victims killed incl outside.
+Test2 farther: id246 inside x1641.5 health20 alpha; id247 outside x1653.5 health20 unowned; TNT id248 x1647 inside alpha. After ~10s scan none. Both lethal at distances6.5; no surviving partial health measurement. Space index does not enforce physical blast isolation. Production needs event guards/cancel/filter or padded isolation; ticket loading != entity ticking in no-player condition; persist/hardkill/reset/perf remain.
+Raw log docs/spikes/evidence/rfm010-boundary-halo5.log190lines20839B SHA57cc3e0186c7a5ec2424ed7e927fd468930a68a11cf4d3ea818c5c6dfa502f52. docs/spikes/RFM-010_BOUNDARY_PROBES.md.

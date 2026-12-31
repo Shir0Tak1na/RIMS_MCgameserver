@@ -15,6 +15,8 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerChunkCache;
 import net.minecraft.server.level.TicketType;
 import net.minecraft.server.permissions.Permissions;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.ChunkPos;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -26,7 +28,8 @@ public final class RimsArenaSpikeMod implements ModInitializer {
     /** Deliberately non-persistent, load+simulation ticket type owned by this isolated experiment only. */
     private static final TicketType ARENA_TICKET = new TicketType(TicketType.NO_TIMEOUT, TicketType.FLAG_LOADING | TicketType.FLAG_SIMULATION);
     private static final DimensionKey OVERWORLD = DimensionKey.parse("minecraft:overworld");
-    private static final int RADIUS = 2;
+    // Wide ticket halo: ownership stays 5x5, external ring is loaded and entity-ticking for boundary probes.
+    private static final int RADIUS = 5;
     private final ArenaOwnershipIndex ownership = new ArenaOwnershipIndex();
     private final Map<ArenaId, Lease> leases = new LinkedHashMap<>();
 
@@ -53,6 +56,7 @@ public final class RimsArenaSpikeMod implements ModInitializer {
         CommandRegistrationCallback.EVENT.register((dispatcher, registry, environment) -> dispatcher.register(literal("rimsarena")
                 .executes(context -> help(context.getSource()))
                 .then(literal("status").executes(context -> status(context.getSource())))
+                .then(literal("scan").executes(context -> scan(context.getSource())))
                 .then(literal("acquire")
                         .then(literal("a").executes(context -> acquire(context.getSource(), "a")))
                         .then(literal("b").executes(context -> acquire(context.getSource(), "b")))
@@ -117,6 +121,17 @@ public final class RimsArenaSpikeMod implements ModInitializer {
         source.sendSuccess(() -> Component.literal("[RIMS-ARENA] status written to server log: leases=" + leases.size() + " index=" + ownership.size()), false);
         return 1;
     }
+    private int scan(CommandSourceStack source) {
+        for (Entity entity : source.getServer().overworld().getAllEntities()) {
+            if (!entity.entityTags().contains("rims_probe")) continue;
+            var owner = ownership.ownerAt(OVERWORLD, entity.getX(), entity.getY(), entity.getZ());
+            double health = entity instanceof LivingEntity living ? living.getHealth() : -1.0;
+            LOGGER.info("RIMS_ARENA entity id={} uuid={} type={} x={} y={} z={} health={} owner={} removed={}", entity.getId(), entity.getUUID(), entity.getType(), entity.getX(), entity.getY(), entity.getZ(), health, owner.map(ArenaClaim::ownerInstanceId).orElse("unowned"), entity.isRemoved());
+        }
+        LOGGER.info("RIMS_ARENA scan complete");
+        return 1;
+    }
+
     private void statusOne(MinecraftServer server, ServerChunkCache chunks, Definition def) {
         ChunkCoordinate first = def.bounds().minChunk(), last = def.bounds().maxChunk(); int loaded = 0; List<String> loadedChunks = new ArrayList<>();
         for (int cx = first.x(); cx <= last.x(); cx++) for (int cz = first.z(); cz <= last.z(); cz++) if (chunks.getChunkNow(cx, cz) != null) { loaded++; loadedChunks.add(cx + "," + cz); }
