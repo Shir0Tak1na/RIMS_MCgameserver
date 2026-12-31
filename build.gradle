@@ -57,7 +57,7 @@ gradle.projectsEvaluated {
         doLast {
             def allowedTargets = { String from ->
                 if (from == corePath) {
-                    return new HashSet<String>([apiPath] + staticRuntimeModules)
+                    return new HashSet<String>([apiPath] + staticRuntimeModules + [':modules:games:pubb'])
                 }
                 if (from == apiPath) {
                     return new HashSet<String>()

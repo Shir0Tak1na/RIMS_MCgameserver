@@ -19,6 +19,7 @@ def bundledModules = [
     ':modules:rims-services',
     ':modules:rims-persistence',
     ':modules:rims-data',
+    ':modules:games:pubb',
 ]
 
 dependencies {

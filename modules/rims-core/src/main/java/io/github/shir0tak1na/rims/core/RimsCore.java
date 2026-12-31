@@ -3,6 +3,13 @@ package io.github.shir0tak1na.rims.core;
 import io.github.shir0tak1na.rims.api.RimsApiModule;
 import io.github.shir0tak1na.rims.api.RimsIdentity;
 import io.github.shir0tak1na.rims.data.RimsDataModule;
+import io.github.shir0tak1na.rims.api.item.RimsItemIdentification;
+import io.github.shir0tak1na.rims.games.pubb.items.PubbInterferenceRules;
+import io.github.shir0tak1na.rims.games.pubb.items.PubbInterferenceRules.Tool;
+import io.github.shir0tak1na.rims.games.pubb.runtime.PubbInterferenceAdapter;
+import io.github.shir0tak1na.rims.services.item.RimsItemService;
+import net.minecraft.world.item.ItemStack;
+import java.util.Optional;
 import io.github.shir0tak1na.rims.persistence.RimsPersistenceModule;
 import io.github.shir0tak1na.rims.services.RimsServicesModule;
 import java.io.IOException;
@@ -43,7 +50,16 @@ public final class RimsCore implements ModInitializer {
             LOGGER.error("RIMS starter item files could not be installed at {}: {}", itemsDirectory, starterFailed.getMessage());
         }
         RimsItemCommands.register(host);
+        PubbInterferenceAdapter.install(stack -> resolvePubbTool(host, stack));
         // Vanilla item components are bound by the time SERVER_STARTED fires; never compile during onInitialize.
         ServerLifecycleEvents.SERVER_STARTED.register(server -> host.reload());
+    }
+
+    private static Optional<Tool> resolvePubbTool(RimsItemHost host, ItemStack stack) {
+        Optional<RimsItemService> service = host.current();
+        if (service.isEmpty()) return Optional.empty();
+        RimsItemIdentification identification = service.get().identify(stack);
+        if (!(identification instanceof RimsItemIdentification.Valid valid)) return Optional.empty();
+        return PubbInterferenceRules.fromItemId(valid.item().id().asString());
     }
 }

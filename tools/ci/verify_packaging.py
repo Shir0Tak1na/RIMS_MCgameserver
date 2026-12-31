@@ -84,6 +84,21 @@ REQUIRED_CLASSES = {
     'io/github/shir0tak1na/rims/services/item/RimsItemRegistry.class': 'rims-services',
     'io/github/shir0tak1na/rims/services/item/RimsItemRegistry$CompiledItem.class': 'rims-services',
     'io/github/shir0tak1na/rims/services/item/RimsItemService.class': 'rims-services',
+    # First activated game module: PUBB interference inventory rules and server-thread Fabric adapter.
+    'io/github/shir0tak1na/rims/games/pubb/PubbGameModule.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/items/PubbInventory.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/items/PubbInventory$Stack.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/items/PubbInventory$ErodeOutcome.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/items/PubbInventory$CorruptOutcome.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/items/PubbInventory$InsertOutcome.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/items/PubbInterferenceTools.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/items/PubbInterferenceRules.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/items/PubbInterferenceRules$Tool.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/items/PubbInterferenceRules$AttackResult.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/runtime/PubbInterferenceAdapter.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/runtime/PubbInterferenceAdapter$ToolResolver.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/runtime/PubbInterferenceAdapter$Applied.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/runtime/PubbInterferenceAdapter$1.class': 'rims-pubb',
 }
 
 # Only these first-party resources may accompany classes in the installable Mod JAR.
