@@ -11,7 +11,7 @@ scoreboard players set mg_dx mapgen 0
 scoreboard players set mg_dz mapgen 0
 # Y 轴偏移：正数整图抬高、负数压低；模块自身也可以带 dy（见 modules 头部说明）
 scoreboard players set mg_dy mapgen 0
-# 朝向：0 = 不旋转（先保证对齐）；1 = 随机旋转（会绕原点转，暂不推荐）
+# 朝向：旋转暂未支持（室内点/挖洞坐标未做旋转变换）；step 会强制 mg_rot=0 并写入 rot=none
 scoreboard players set mg_rot mapgen 0
 scoreboard players set mg_i mapgen 0
 scoreboard players set mg_ok mapgen 0

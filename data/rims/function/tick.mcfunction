@@ -9,6 +9,13 @@
 # 通用层：伤害追溯（靠 tag 取追踪名单，跨维度）
 function rims:signup/heartbeat
 function trace:tick
+# 各玩法的离线残留身份清理：只清在线且 session 不属于本局的身份标签，不传送、不背包操作。
+function bridge:cleanup_stale
+function colorparty:cleanup_stale
+function fbo:cleanup_stale
+function swon:cleanup_stale
+# 天坑离线残留身份：不属于当前会话/空闲时仍带 pit_player 的在线玩家退回主世界
+function pit:session/reap
 
 # 通用层：主世界自定义物品栏编辑器（/trigger rims_layout_cmd 与防丢弃守卫）
 execute in minecraft:overworld run function rims:layout/tick

@@ -1,3 +1,6 @@
-# 受害者：被玩家近战命中时留下 1 tick 的待处理标记，供攻击者函数配对目标
+# 受害者回调：直接按攻击者主手配对并落到本次受伤者，避免全局共享 tag 选错目标
 advancement revoke @s only pubb:player/mushroom_hurt_player
-tag @s add rims_mush_pending
+tag @s add rims_mush_target
+execute on attacker if items entity @s weapon.mainhand minecraft:red_mushroom[minecraft:custom_data~{rims_mushroom:"shrink"}] run function pubb:mushroom/hit_shrink
+execute on attacker if items entity @s weapon.mainhand minecraft:brown_mushroom[minecraft:custom_data~{rims_mushroom:"grow"}] run function pubb:mushroom/hit_grow
+tag @s remove rims_mush_target

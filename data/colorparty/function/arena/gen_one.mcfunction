@@ -28,6 +28,10 @@ scoreboard players operation #wz cp_tmp *= #neg1 cp_tmp
 scoreboard players operation #wz cp_tmp += #20 cp_tmp
 execute if score #wz cp_tmp > #S cp_tmp run scoreboard players operation #wz cp_tmp = #S cp_tmp
 
+# 实际块面积 = wx*wz：20 不能被 S 整除时边缘块更小，不能按 S*S 计色块面积
+scoreboard players operation #area cp_tmp = #wx cp_tmp
+scoreboard players operation #area cp_tmp *= #wz cp_tmp
+
 # 终点 = 起点 + w*3 - 1
 scoreboard players operation #x2 cp_tmp = #wx cp_tmp
 scoreboard players operation #x2 cp_tmp *= #3 cp_tmp

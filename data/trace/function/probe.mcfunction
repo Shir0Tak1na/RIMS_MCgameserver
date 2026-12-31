@@ -1,8 +1,16 @@
 # 只读自检：把攻/防拆解的原始值打出来，并检查「修饰符读不到」这类静默失败
 tellraw @s {"text":"════ 伤害追溯自检 ════","color":"#95ffe9","bold":true}
+# 快照保存玩法钩子与共享上下文，自检期间断开钩子并在结束后恢复，保证不触发玩法副作用。
+data modify storage trace:data probe_ctx set from storage trace:data ctx
+data modify storage trace:data probe_cfg set from storage trace:data cfg
+data remove storage trace:data cfg.hook_weapon
 function trace:zero
 function trace:side_atk
 function trace:side_def
+data modify storage trace:data ctx set from storage trace:data probe_ctx
+data modify storage trace:data cfg set from storage trace:data probe_cfg
+data remove storage trace:data probe_ctx
+data remove storage trace:data probe_cfg
 tellraw @s [{"text":"攻击 属性 ","color":"gray"},{"score":{"name":"#atk","objective":"trace_vals"}},{"text":"‰ = 基 ","color":"gray"},{"score":{"name":"#bas","objective":"trace_vals"}},{"text":" + 剑 ","color":"gray"},{"score":{"name":"#wep","objective":"trace_vals"}},{"text":" + 锭 ","color":"gray"},{"score":{"name":"#ing","objective":"trace_vals"}},{"text":" + 燧 ","color":"gray"},{"score":{"name":"#fli","objective":"trace_vals"}},{"text":" + 余 ","color":"gray"},{"score":{"name":"#oth","objective":"trace_vals"}},{"text":"（力量 ","color":"gray"},{"score":{"name":"#str","objective":"trace_vals"}},{"text":"）","color":"gray"}]
 tellraw @s [{"text":"防御 甲 ","color":"gray"},{"score":{"name":"#arm","objective":"trace_vals"}},{"text":"‰ · 韧 ","color":"gray"},{"score":{"name":"#tou","objective":"trace_vals"}},{"text":"‰ · 减伤率 ","color":"gray"},{"score":{"name":"#red","objective":"trace_vals"}},{"text":" ‰(百分比×10) · 抗性级 ","color":"gray"},{"score":{"name":"#reslv","objective":"trace_vals"}},{"text":" · 吸收 ","color":"gray"},{"score":{"name":"#abs","objective":"trace_vals"}},{"text":"‰","color":"gray"}]
 # 武器修饰符：手上有剑却读到 0，说明 minecraft:base_attack_damage 这个 id 在本版本里不对
@@ -21,4 +29,4 @@ tellraw @s [{"text":"附魔 锋利 ","color":"gray"},{"score":{"name":"#en1","ob
 # 上下文自检：这三项是「受害者自己的」，不该是全局共享的
 tellraw @s [{"text":"上下文 原因码 ","color":"gray"},{"score":{"name":"@s","objective":"trace_cause"}},{"text":" · 类别码 ","color":"gray"},{"score":{"name":"@s","objective":"trace_kind"}},{"text":" · 穿透 ","color":"gray"},{"score":{"name":"@s","objective":"trace_byp"}}]
 # 构建标记：用来区分「审计修复前 / 后」的包（版本号同为 0.8.0，只能靠这个认）
-tellraw @s {"text":"构建 0.9.1+20261224-221147","color":"#ffd36e","bold":true}
+tellraw @s {"text":"构建 0.9.1+20261228-233318","color":"#ffd36e","bold":true}

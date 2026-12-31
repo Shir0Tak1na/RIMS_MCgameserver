@@ -71,13 +71,20 @@ scoreboard players set #kit_timer fbo_tmp 0
 scoreboard players set #arrow_timer fbo_tmp 0
 scoreboard players set #pearl_timer fbo_tmp 0
 scoreboard players set #alive fbo_tmp 0
+scoreboard players set #roster fbo_tmp 0
 scoreboard players operation #mode fbo_tmp = mode fbo_cfg
 # mode=2（random）在本局发车时随机抽取 to_death(0) 或 to_top(1)；后续只读取已确定的 #mode。
 execute if score #mode fbo_tmp matches 2 store result score #mode fbo_tmp run random value 0..1
 # 参赛身份只来自统一报名名单：发车瞬间仍是 FBO 报名者的在线玩家转为参赛者，其他玩法/未报名者不参赛。
+# 每局递增 session，先清掉在线玩家身上的上一局残留，再把本局报名者写进新 session。
+scoreboard players add #fbo_session rims_roster 1
+execute as @a[tag=fbo_participant] unless score @s rims_roster = #fbo_session rims_roster run function fbo:cleanup_stale_one
+execute as @a[tag=fbo_alive] unless score @s rims_roster = #fbo_session rims_roster run function fbo:cleanup_stale_one
 tag @a[tag=rims_signup_pending,scores={rims_signup_game=5}] add fbo_participant
+execute as @a[tag=fbo_participant] run scoreboard players operation @s rims_roster = #fbo_session rims_roster
 execute as @a[tag=rims_signup_pending,scores={rims_signup_game=5}] run function rims:signup/consume
 tag @a[tag=fbo_participant] add fbo_alive
+execute store result score #roster fbo_tmp run execute if entity @a[tag=fbo_participant]
 execute as @a[tag=fbo_participant,sort=random] run function fbo:lobby/assign_slot
 execute as @a[tag=fbo_participant] run function fbo:player/prepare
 function fbo:lobby/enter

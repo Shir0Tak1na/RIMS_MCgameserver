@@ -11,10 +11,11 @@ execute if score state br_state matches 1..5 run scoreboard objectives setdispla
 execute if score state br_state matches 1..5 run return 1
 execute if score state cp_state matches 1..6 run scoreboard objectives setdisplay sidebar cp_hud
 execute if score state cp_state matches 1..6 run return 1
+execute if score #state duel_state matches 1..4 run return 1
 execute if score #state swon_state matches 1..6 run scoreboard objectives setdisplay sidebar swon_hud
 execute if score #state swon_state matches 1..6 run return 1
-execute if score #state fbo_state matches 1 if score #mode fbo_tmp matches 1 run scoreboard objectives setdisplay sidebar fbo_score
-execute if score #state fbo_state matches 1 if score #mode fbo_tmp matches 1 run return 1
+execute if score #state fbo_state matches 1..3 if score #mode fbo_tmp matches 1 run scoreboard objectives setdisplay sidebar fbo_score
+execute if score #state fbo_state matches 1..3 if score #mode fbo_tmp matches 1 run return 1
 
 # 若当前会话显式注册了 default_sidebar 则回退至它（rims:ui/load 在 /reload 时会清除它）；默认为空
 execute if data storage rims:ui default_sidebar run data modify storage rims:ui apply_req set value {}

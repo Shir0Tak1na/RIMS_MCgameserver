@@ -14,6 +14,11 @@ scoreboard players set #solo_clock swon_tmp 0
 scoreboard players set #solo_elapsed swon_tmp 0
 scoreboard players set #prepare_wait swon_tmp 0
 scoreboard players set #prepare_grace swon_tmp 0
+scoreboard players set #roster swon_tmp 0
+scoreboard players set #elim swon_tmp 0
+scoreboard players set #pending swon_tmp 0
+scoreboard players set #missing swon_tmp 0
+scoreboard players set #dc_clock swon_tmp 0
 tag @a remove swon_skydiving
 execute in swon:arena run worldborder center 119.5 119.5
 execute in swon:arena run worldborder set 1024

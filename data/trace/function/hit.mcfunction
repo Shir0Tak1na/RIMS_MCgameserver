@@ -10,13 +10,14 @@ scoreboard players operation #d_ab trace_vals = @s trace_pendab
 scoreboard players operation #d_total trace_vals = #d_hp trace_vals
 scoreboard players operation #d_total trace_vals += #d_ab trace_vals
 execute if score #d_total trace_vals matches ..0 run return 0
-scoreboard players operation #dmg1k trace_vals = #d_total trace_vals
+# 实测口径用「实际掉血」#d_hp：伤害吸收只是先扣的护盾，不是多掉的血。
+scoreboard players operation #dmg1k trace_vals = #d_hp trace_vals
 scoreboard players operation #dmg1k trace_vals *= #c10 trace_vals
 scoreboard players operation #dmg trace_vals = #dmg1k trace_vals
 
 # ---- 受害者记账：本局承伤 / 最近一击 ----
-scoreboard players operation @s trace_in += #d_total trace_vals
-scoreboard players operation @s trace_last = #d_total trace_vals
+scoreboard players operation @s trace_in += #d_hp trace_vals
+scoreboard players operation @s trace_last = #d_hp trace_vals
 scoreboard players operation #pb trace_vals = @s trace_id
 
 # ---- 归因：玩法写的 trace_att（一次性，读完即清） ----
@@ -28,7 +29,7 @@ execute if score #att trace_vals matches 1.. unless score @s trace_opp = #att tr
 execute if score #att trace_vals matches 1.. unless score @s trace_opp = #att trace_vals run scoreboard players set @s trace_oi 0
 execute if score #att trace_vals matches 1.. run scoreboard players operation @s trace_opp = #att trace_vals
 # 只有「确实有人打」才记进交锋；环境伤害不该算成对手打的
-execute if score #att trace_vals matches 1.. run scoreboard players operation @s trace_oi += #d_total trace_vals
+execute if score #att trace_vals matches 1.. run scoreboard players operation @s trace_oi += #d_hp trace_vals
 
 # ---- 飘字：玩法自己的伤害数字（可选钩子） ----
 data remove storage trace:data arg.f
@@ -68,4 +69,3 @@ execute if score #att trace_vals matches 1.. as @a if score @s trace_id = #att t
 execute if score #att trace_vals matches 1.. run function trace:msg_hurt with storage trace:data h
 execute if score #envr trace_vals matches 1 run function trace:msg_hurt_er with storage trace:data h
 execute unless score #att trace_vals matches 1.. unless score #envr trace_vals matches 1 run function trace:msg_hurt_e with storage trace:data h
-

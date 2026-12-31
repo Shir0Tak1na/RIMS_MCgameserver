@@ -21,6 +21,7 @@ scoreboard players operation @s pit_rank = @s pit_kills
 # pit_health 由只读的 health 准则自动同步，不需要也不能手动写入。
 tag @s add pit_player
 tag @s remove pit_dead
+scoreboard players operation @s pit_sid = #sid pit_tmp
 # 迁移兼容：清理旧版天坑报名残留（game=6）的通用候场标记；新流程不再产生天坑报名。
 execute if entity @s[tag=rims_signup_pending,scores={rims_signup_game=6}] run function rims:signup/consume
 gamemode adventure @s

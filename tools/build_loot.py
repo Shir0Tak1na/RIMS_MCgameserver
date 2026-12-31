@@ -24,6 +24,11 @@ ITEM_MODIFIER = DATA / "pubb/item_modifier"
 HOOK_FILES = {
     DATA / "pubb/function/load.mcfunction": "function pubb:loot/runtime/load",
 }
+# Hooks are checked against templates under loot_source, never against the real
+# output file: reading the live output as "expected" makes --check self-referential.
+HOOK_TEMPLATES = {
+    DATA / "pubb/function/load.mcfunction": SRC / "hooks/load.mcfunction",
+}
 ALIASES = [DATA / "opencase/loot_table" / n for n in ("poor.json", "medium.json", "rich.json")]
 OWNED_DIRS = [LT / "tier", LT / "offer", LT / "draw", LT / "roll", LT / "tint", LT / "internal", ITEM_MODIFIER, RUNTIME,
               RUNTIME_LT, RUNTIME_TAGS, RUNTIME_BLOCK_TAGS, RUNTIME_ADV]
@@ -370,13 +375,28 @@ CATEGORY_EMPTY_PERCENT = 15
 
 
 def add_empty_probability(obj, probability=Fraction(CATEGORY_EMPTY_PERCENT, 100)):
-    """Append one empty outcome at the requested probability in every pool."""
+    """Make exactly one empty outcome at the requested probability in every pool.
+
+    Pools that already declare an empty entry (build_potion's second pool) have
+    that legacy entry replaced, not counted as non-empty weight.  Otherwise the
+    old empty weight is counted in the new 15/85 ratio and the real empty share
+    doubles to 32% (PL-01).
+    """
     for pool in obj.get("pools", []):
-        entries = pool.get("entries", [])
+        entries = [entry for entry in pool.get("entries", [])
+                   if entry.get("type") != "minecraft:empty"]
+        assert entries, "pool without non-empty outcomes"
         total = sum(Fraction(entry.get("weight", 1)) for entry in entries)
+        assert total > 0, "pool without positive non-empty weight"
         empty_weight = total * probability / (1 - probability)
         entries.append({"type": "minecraft:empty", "weight": empty_weight})
         pool["entries"] = normalize_entries(entries)
+        normalized_total = sum(Fraction(entry.get("weight", 1)) for entry in entries)
+        normalized_empty = sum(Fraction(entry.get("weight", 1)) for entry in entries
+                              if entry.get("type") == "minecraft:empty")
+        actual = Fraction(normalized_empty, normalized_total)
+        assert abs(actual - probability) <= Fraction(1, 10000), (
+            "empty probability drift", actual, probability)
     return obj
 
 
@@ -1475,9 +1495,17 @@ def build_static_expected():
         out["pubb/loot_table/offer/carepackage/bulk/" + cat + ".json"] = build_care_bulk(cat)
     for category_set in CARE_CATEGORY_SETS:
         out[care_category_set_path(category_set)] = build_care_category_set(category_set)
-    for tkey in list(TIERS) + ["carepackage"]:
-        for base in FOOD_TINT_BASES:
-            out["pubb/loot_table/tint/food/" + tkey + "/" + base + ".json"] = build_tint_food(tkey, base)
+    # Only emit tint tables that a tier food offer can actually draw.  The
+    # carepackage bulk food offer inlines its items, and legendary food never
+    # selects the T1 group (weight 0), so those tables used to be dead output.
+    for tkey in TIERS:
+        for gi, bases in enumerate(FOOD_GROUPS.values()):
+            if FOOD_WEIGHTS[tkey][gi] <= 0:
+                continue
+            for base in bases:
+                if base == "cake":
+                    continue
+                out["pubb/loot_table/tint/food/" + tkey + "/" + base + ".json"] = build_tint_food(tkey, base)
     for tier in TIERS:
         out["pubb/loot_table/tier/" + tier + ".json"] = build_tier(tier)
     out["pubb/loot_table/tier/carepackage.json"] = build_tier_carepackage()
@@ -1577,14 +1605,17 @@ def build_runtime_files():
     wnames.add("minecraft:golden_axe")  # Kill At Once / K1ll At Once are custom weapons.
     wnames.add("#minecraft:axes")  # Any material of vanilla axe counts, not only the special axe drops.
     out[rel(RUNTIME_TAGS / "weapon.json")] = dump({"replace": False, "values": sorted(wnames)})
-    # Idempotently install the single tick/load hooks.  Their complete new text is
-    # part of expected state, so build_loot --check catches edits to either file.
-    for hook_path, hook_line in HOOK_FILES.items():
-        text = hook_path.read_text(encoding="utf-8")
-        if hook_line not in [ln.strip() for ln in text.splitlines()]:
-            if text and not text.endswith("\n"):
-                text += "\n"
-            text += hook_line + "\n"
+    # The complete expected hook text comes from a generator-owned template.
+    # build_loot --check then catches any edit to the real hook, not only a
+    # missing hook line (PL-05).
+    for hook_path, template_path in HOOK_TEMPLATES.items():
+        hook_line = HOOK_FILES[hook_path]
+        assert template_path.exists(), "missing hook template: " + str(template_path)
+        text = template_path.read_text(encoding="utf-8")
+        assert hook_line in [ln.strip() for ln in text.splitlines()], (
+            "hook template misses required hook", template_path, hook_line)
+        if text and not text.endswith("\n"):
+            text += "\n"
         out[rel(hook_path)] = text
     return out
 

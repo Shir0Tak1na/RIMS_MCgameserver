@@ -32,14 +32,9 @@ data modify storage pubb:mapgen job.tpl set from storage pubb:mapgen sel.tpl
 execute if data storage pubb:mapgen sel.indoor run data modify storage pubb:mapgen job.indoor set from storage pubb:mapgen sel.indoor
 execute if data storage pubb:mapgen sel.pit run data modify storage pubb:mapgen job.pit set from storage pubb:mapgen sel.pit
 
-# 朝向：mg_rot=0 不旋转；=1 随机 0/90/180/270
-execute store result score mg_r mapgen run random value 1..4
-execute if score mg_rot mapgen matches 0 run data modify storage pubb:mapgen job.rot set value "none"
-execute if score mg_rot mapgen matches 1 if score mg_r mapgen matches 1 run data modify storage pubb:mapgen job.rot set value "none"
-execute if score mg_rot mapgen matches 1 if score mg_r mapgen matches 2 run data modify storage pubb:mapgen job.rot set value "clockwise_90"
-execute if score mg_rot mapgen matches 1 if score mg_r mapgen matches 3 run data modify storage pubb:mapgen job.rot set value "180"
-execute if score mg_rot mapgen matches 1 if score mg_r mapgen matches 4 run data modify storage pubb:mapgen job.rot set value "counterclockwise_90"
-execute unless data storage pubb:mapgen job.rot run data modify storage pubb:mapgen job.rot set value "none"
+# 朝向：模板旋转尚未同步室内点/末地挖洞点坐标，禁用非 0 旋转避免错位（保留 job.rot 字段兼容）
+data modify storage pubb:mapgen job.rot set value "none"
+scoreboard players set mg_rot mapgen 0
 
 # 放置：成功 → 通用收尾；失败 → 入重试队列（连同 indoor/pit 一起，重试后才不会丢点位）
 function pubb:mapgen/place with storage pubb:mapgen job

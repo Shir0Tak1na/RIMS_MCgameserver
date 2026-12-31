@@ -1,4 +1,6 @@
 # 立即发车受理：对局/结算中（1..5）拒绝；报名中（6）允许直接发车
+function swon:plan/conflict
+execute if score plan_reject rims_plan matches 1 run return 0
 execute if score #state swon_state matches 1..5 run tellraw @s {"text":"[天弃之子] 当前已有一局正在运行。","color":"red"}
 execute if score #state swon_state matches 1..5 run scoreboard players set plan_reject rims_plan 1
 execute if score plan_reject rims_plan matches 1 run return 0

@@ -17,6 +17,25 @@ schedule clear pubb:final/drop
 schedule clear pubb:final/tick
 schedule clear pubb:final/air_step
 schedule clear pubb:loot/awarenotice
+# 比赛结束：一并停掉物资/空投的延迟链，避免结算后继续刷箱子、烟花和光圈
+schedule clear pubb:drop/launch
+schedule clear pubb:loot/summon_point
+schedule clear pubb:loot/place_all
+schedule clear pubb:loot/settle
+schedule clear pubb:loot/ensure
+schedule clear pubb:loot/glow_end
+schedule clear pubb:loot/glow_firework_repeat
+schedule clear pubb:loot/scan_tick
+schedule clear pubb:loot/carepackage/drop
+schedule clear pubb:loot/carepackage/place_at
+schedule clear pubb:loot/carepackage/ensure
+schedule clear pubb:loot/carepackage/glow
+schedule clear pubb:loot/carepackage/glow_end
+execute in pubb:arena run kill @e[type=armor_stand,tag=care_package_marker]
+execute in pubb:arena run kill @e[type=armor_stand,tag=cp_glow]
+execute in pubb:arena run kill @e[type=falling_block,tag=carepackage]
+scoreboard players set cp_busy drop_info 0
+scoreboard players set cp_placed drop_info 0
 execute in pubb:arena run kill @e[type=minecraft:text_display,tag=rims_dmg]
 execute in pubb:arena run kill @e[type=minecraft:wither_skull,tag=rims_final_skull]
 execute in pubb:arena run kill @e[type=minecraft:wither_skull,tag=rims_final_black_skull]

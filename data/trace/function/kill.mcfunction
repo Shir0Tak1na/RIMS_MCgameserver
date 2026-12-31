@@ -3,6 +3,7 @@
 function trace:zero
 scoreboard players operation #pb trace_vals = @s trace_id
 scoreboard players operation #pa trace_vals = #killer trace_vals
+scoreboard players operation #byp trace_vals = @s trace_byp
 execute if score #pa trace_vals matches 1.. as @a if score @s trace_id = #pa trace_vals run function trace:side_atk
 function trace:side_def
 # 致死一击 = 最近结算的那一下（命中记录跑在死亡判定之前，致死那一击拿得到）
@@ -11,6 +12,12 @@ scoreboard players operation #kdm trace_vals *= #c10 trace_vals
 scoreboard players operation #dmg1k trace_vals = #kdm trace_vals
 scoreboard players operation #dmg trace_vals = #kdm trace_vals
 function trace:calc
+# 环境死亡（无击杀者）同样按受害者的抗性/穿透折算，与 hit 的环境分支保持一致口径。
+scoreboard players set #envr trace_vals 0
+execute if score #pa trace_vals matches 0 if score #reslv trace_vals matches 1.. unless score #byp trace_vals matches 1 run scoreboard players set #envr trace_vals 1
+execute if score #pa trace_vals matches 0 run scoreboard players operation #exp trace_vals = #dmg1k trace_vals
+execute if score #pa trace_vals matches 0 run scoreboard players set #pct trace_vals 1000
+execute if score #envr trace_vals matches 1 run function trace:env_calc
 # 交锋：谁打谁多少，两边各记各的，不互相推断；只有「当前对手确实是对方」才认这对数
 execute if score #pa trace_vals matches 1.. as @a if score @s trace_id = #pa trace_vals run scoreboard players operation #out trace_vals = @s trace_out
 scoreboard players operation #out trace_vals *= #c10 trace_vals

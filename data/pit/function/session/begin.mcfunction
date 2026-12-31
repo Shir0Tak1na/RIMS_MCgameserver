@@ -18,6 +18,8 @@ execute unless score #build_ok pit_tmp matches 1 run return 0
 execute in pit:arena run worldborder set 59999968
 # 每场击杀榜从零开始；玩家入场时用个人累计击杀建立初始显示分。
 scoreboard players reset * pit_rank
+# 新会话编号：用于识别上一场遗留在离线和在线玩家身上的 pit_player 身份
+scoreboard players add #sid pit_tmp 1
 scoreboard players set #state pit_state 1
 scoreboard players set #uptime pit_tmp 0
 scoreboard players set #hud_t pit_tmp 0

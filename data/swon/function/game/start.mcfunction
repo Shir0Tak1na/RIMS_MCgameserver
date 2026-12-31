@@ -18,6 +18,12 @@ execute if score #alive swon_tmp matches ..0 run execute unless entity @a[tag=sw
 execute if score #alive swon_tmp matches ..0 if entity @a[tag=swon_participant] run tellraw @a {"text":"[天弃之子] 有人报名但没进到场里：入场传送失败（多半是落点区块没加载）。用 /function probe:swon 看场地那一行，或重新报名后再发车。","color":"red"}
 execute if score #alive swon_tmp matches ..0 run return 0
 execute if score #alive swon_tmp matches 1.. run tellraw @a [{"text":"[天弃之子] 发车，参战 ","color":"green"},{"score":{"name":"#alive","objective":"swon_tmp"},"color":"aqua"},{"text":" 人。","color":"green"}]
+# 本局名册与淘汰/返场候选计数：用于识别掉线未淘汰者并给重连宽限。
+scoreboard players operation #roster swon_tmp = #alive swon_tmp
+scoreboard players set #elim swon_tmp 0
+scoreboard players set #pending swon_tmp 0
+scoreboard players set #missing swon_tmp 0
+scoreboard players set #dc_clock swon_tmp 0
 
 # 保存将被灾害临时覆盖的全局状态；reset_world 只恢复本局快照
 execute store result score #old_difficulty swon_tmp run difficulty
@@ -29,6 +35,9 @@ scoreboard players set #world_saved swon_tmp 1
 
 function swon:trace_adapt/load
 function trace:reset
+# 新一局会话号：给本局参赛者写名单标记，重连的旧会话残留会被 cleanup_stale 清走。
+scoreboard players add #swon_session rims_roster 1
+execute as @a[tag=swon_participant] run scoreboard players operation @s rims_roster = #swon_session rims_roster
 # 参赛身份只来自 finish 消费的通用报名名单（pending,game=4），不再自动吸纳场地维度里的路人
 tag @a remove swon_alive
 execute as @a[tag=swon_participant] at @s if dimension swon:arena run tag @s add swon_alive
