@@ -1,0 +1,268 @@
+Downloading Minecraft server
+Installing Fabric Loader 0.20.1(26.4.1) on the server
+Downloading required files
+Downloading library org.ow2.asm:asm:9.10.1
+Downloading library org.ow2.asm:asm-analysis:9.10.1
+Downloading library org.ow2.asm:asm-commons:9.10.1
+Downloading library org.ow2.asm:asm-tree:9.10.1
+Downloading library org.ow2.asm:asm-util:9.10.1
+Downloading library net.fabricmc:sponge-mixin:0.17.5+mixin.0.8.7
+Downloading library net.fabricmc:fabric-loader:0.20.1
+Generating server launch JAR
+Starting net.fabricmc.loader.impl.game.minecraft.BundlerClassPathCapture
+[20:14:01] [main/INFO]: Loading Minecraft 26.4.1 with Fabric Loader 0.20.1
+[20:14:01] [main/INFO]: Mappings not present!
+[20:14:01] [main/INFO]: Loading 44 mods:
+	- fabric-api 0.170.1+26.4.1
+	   |-- fabric-advancement-api-v1 1.0.12+d014d2f6ed
+	   |-- fabric-api-base 2.2.0+d014d2f6ed
+	   |-- fabric-api-lookup-api-v1 2.0.32+d014d2f6ed
+	   |-- fabric-biome-api-v1 20.2.12+d014d2f6ed
+	   |-- fabric-block-api-v1 3.2.1+d014d2f6ed
+	   |-- fabric-block-getter-api-v2 2.0.16+d014d2f6ed
+	   |-- fabric-command-api-v2 4.0.6+d014d2f6ed
+	   |-- fabric-content-registries-v0 16.0.3+d014d2f6ed
+	   |-- fabric-convention-tags-v2 4.12.6+a5185b5eed
+	   |-- fabric-crash-report-info-v1 1.0.12+d014d2f6ed
+	   |-- fabric-creative-tab-api-v1 5.0.33+d014d2f6ed
+	   |-- fabric-data-attachment-api-v1 2.2.56+d014d2f6ed
+	   |-- fabric-data-generation-api-v1 28.0.18+a5185b5eed
+	   |-- fabric-debug-api-v1 1.0.13+d014d2f6ed
+	   |-- fabric-dimensions-v1 5.1.30+d014d2f6ed
+	   |-- fabric-entity-events-v1 6.0.12+d014d2f6ed
+	   |-- fabric-events-interaction-v0 5.3.24+d014d2f6ed
+	   |-- fabric-game-rule-api-v1 5.0.5+d014d2f6ed
+	   |-- fabric-item-api-v1 15.0.7+d014d2f6ed
+	   |-- fabric-lifecycle-events-v1 4.1.16+d014d2f6ed
+	   |-- fabric-loot-api-v3 4.0.20+d014d2f6ed
+	   |-- fabric-menu-api-v1 2.0.51+d014d2f6ed
+	   |-- fabric-message-api-v1 7.1.5+d014d2f6ed
+	   |-- fabric-mod-protocol-api-v1 1.0.7+d014d2f6ed
+	   |-- fabric-networking-api-v1 6.4.11+d014d2f6ed
+	   |-- fabric-object-builder-api-v1 25.0.21+d014d2f6ed
+	   |-- fabric-particles-v1 5.0.43+d014d2f6ed
+	   |-- fabric-permission-api-v1 2.0.7+d014d2f6ed
+	   |-- fabric-recipe-api-v1 10.0.26+d014d2f6ed
+	   |-- fabric-registry-sync-v0 8.1.17+67194773ed
+	   |-- fabric-rendering-fluids-v1 7.0.3+d014d2f6ed
+	   |-- fabric-resource-conditions-api-v1 7.0.4+d014d2f6ed
+	   |-- fabric-resource-loader-v0 3.3.37+4fc5413fed
+	   |-- fabric-resource-loader-v1 3.1.9+d014d2f6ed
+	   |-- fabric-serialization-api-v1 2.0.14+d014d2f6ed
+	   |-- fabric-tag-api-v1 2.1.21+d014d2f6ed
+	   |-- fabric-transfer-api-v1 8.0.41+d014d2f6ed
+	   \-- fabric-transitive-access-wideners-v1 9.0.9+d014d2f6ed
+	- fabricloader 0.20.1
+	   \-- mixinextras 0.5.5
+	- java 25
+	- minecraft 26.4.1
+	- rims-rfm014-spike 0.1.0-m0
+[20:14:02] [main/INFO]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/D:/down.minecraft/versions/26.3-Fabric%200.20.1/_rfm014_spike_server_final_20261231/libraries/net/fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[20:14:03] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.joml.MemUtil$MemUtilUnsafe (file:/D:/down.minecraft/versions/26.3-Fabric%200.20.1/_rfm014_spike_server_final_20261231/libraries/org/joml/joml/1.10.9/joml-1.10.9.jar)
+WARNING: Please consider reporting this to the maintainers of class org.joml.MemUtil$MemUtilUnsafe
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[20:14:14] [main/INFO]: Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[20:14:15] [Worker-Main-16/INFO]: No existing world data, creating new world
+[20:14:16] [Worker-Main-12/INFO]: Loaded 1919 advancements
+[20:14:17] [main/INFO]: Applied 0 biome modifications to 0 of 68 new biomes in 2.164 ms
+[20:14:17] [Server thread/INFO]: Starting minecraft server version 26.4.1
+[20:14:17] [Server thread/INFO]: Loading properties
+[20:14:17] [Server thread/INFO]: Default game type: SURVIVAL
+[20:14:17] [Server thread/INFO]: Starting Minecraft server on 127.0.0.1:25581
+[20:14:17] [Server thread/INFO]: Preparing level "world"
+[20:14:17] [Server thread/INFO]: Selecting global world spawn...
+[20:14:21] [Server thread/INFO]: Loading 0 persistent chunks...
+[20:14:21] [Server thread/INFO]: Preparing spawn area: 100%
+[20:14:21] [Server thread/INFO]: Time elapsed: 3327 ms
+[20:14:21] [Server thread/INFO]: Done (3.613s)! For help, type "help"
+[20:14:21] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[20:14:21] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[20:14:21] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[20:14:21] [Server thread/INFO]: RIMS014 runtime_started thread=Server thread java=25.0.5.1+2-LTS mappingNamespace=official mcClass=net.minecraft.resources.Identifier stoneId=minecraft:stone executorThread=RIMS014-Worker-1
+[20:14:37] [Server thread/INFO]: System chat: Marked chunk [0, 0] in minecraft:overworld to be force loaded
+[20:14:38] [Server thread/INFO]: System chat: No blocks were filled
+[20:14:38] [Server thread/INFO]: RIMS014 status active=none guardChecks=1 guardViolations=0 executorShutdown=false thread=Server thread
+[20:14:38] [Server thread/INFO]: System chat: [RIMS014] active=none
+[20:14:51] [Server thread/INFO]: RIMS014 run_queued run=1 units=64 budget=3 delayMs=0 failAt=-1 thread=Server thread plan=immutable-block-id-strings
+[20:14:51] [Server thread/INFO]: System chat: [RIMS014] queued run=1 units=64 budget=3
+[20:14:51] [RIMS014-Worker-1/INFO]: RIMS014 io_complete run=1 thread=RIMS014-Worker-1 serverThread=false bytes=5408 lines=64 checksum=343427a74e816840224755cf432ed57e480c2756c3ba99afaf21edf49ba35966
+[20:14:51] [RIMS014-Worker-1/INFO]: RIMS014 callback_posted run=1 fromThread=RIMS014-Worker-1 target=server_thread
+[20:14:51] [Server thread/INFO]: RIMS014 callback_on_server run=1 thread=Server thread serverThread=true guardChecks=3 checksum=343427a74e816840224755cf432ed57e480c2756c3ba99afaf21edf49ba35966 queuedUnits=64
+[20:14:51] [Server thread/INFO]: RIMS014 tick_progress run=1 tick=1 appliedThisTick=3 total=3/64 maxAppliedPerTick=3 setBlockReturnedTrue=3 thread=Server thread
+[20:14:51] [Server thread/INFO]: RIMS014 tick_progress run=1 tick=2 appliedThisTick=3 total=6/64 maxAppliedPerTick=3 setBlockReturnedTrue=3 thread=Server thread
+[20:14:51] [Server thread/INFO]: RIMS014 tick_progress run=1 tick=3 appliedThisTick=3 total=9/64 maxAppliedPerTick=3 setBlockReturnedTrue=3 thread=Server thread
+[20:14:51] [Server thread/INFO]: RIMS014 tick_progress run=1 tick=4 appliedThisTick=3 total=12/64 maxAppliedPerTick=3 setBlockReturnedTrue=3 thread=Server thread
+[20:14:51] [Server thread/INFO]: RIMS014 tick_progress run=1 tick=5 appliedThisTick=3 total=15/64 maxAppliedPerTick=3 setBlockReturnedTrue=3 thread=Server thread
+[20:14:51] [Server thread/INFO]: RIMS014 tick_progress run=1 tick=6 appliedThisTick=3 total=18/64 maxAppliedPerTick=3 setBlockReturnedTrue=3 thread=Server thread
+[20:14:51] [Server thread/INFO]: RIMS014 tick_progress run=1 tick=7 appliedThisTick=3 total=21/64 maxAppliedPerTick=3 setBlockReturnedTrue=3 thread=Server thread
+[20:14:51] [Server thread/INFO]: RIMS014 tick_progress run=1 tick=8 appliedThisTick=3 total=24/64 maxAppliedPerTick=3 setBlockReturnedTrue=3 thread=Server thread
+[20:14:51] [Server thread/INFO]: RIMS014 tick_progress run=1 tick=9 appliedThisTick=3 total=27/64 maxAppliedPerTick=3 setBlockReturnedTrue=3 thread=Server thread
+[20:14:51] [Server thread/INFO]: RIMS014 tick_progress run=1 tick=10 appliedThisTick=3 total=30/64 maxAppliedPerTick=3 setBlockReturnedTrue=3 thread=Server thread
+[20:14:51] [Server thread/INFO]: RIMS014 tick_progress run=1 tick=11 appliedThisTick=3 total=33/64 maxAppliedPerTick=3 setBlockReturnedTrue=3 thread=Server thread
+[20:14:51] [Server thread/INFO]: RIMS014 tick_progress run=1 tick=12 appliedThisTick=3 total=36/64 maxAppliedPerTick=3 setBlockReturnedTrue=3 thread=Server thread
+[20:14:51] [Server thread/INFO]: RIMS014 tick_progress run=1 tick=13 appliedThisTick=3 total=39/64 maxAppliedPerTick=3 setBlockReturnedTrue=3 thread=Server thread
+[20:14:51] [Server thread/INFO]: RIMS014 tick_progress run=1 tick=14 appliedThisTick=3 total=42/64 maxAppliedPerTick=3 setBlockReturnedTrue=3 thread=Server thread
+[20:14:51] [Server thread/INFO]: RIMS014 tick_progress run=1 tick=15 appliedThisTick=3 total=45/64 maxAppliedPerTick=3 setBlockReturnedTrue=3 thread=Server thread
+[20:14:51] [Server thread/INFO]: RIMS014 tick_progress run=1 tick=16 appliedThisTick=3 total=48/64 maxAppliedPerTick=3 setBlockReturnedTrue=3 thread=Server thread
+[20:14:51] [Server thread/INFO]: RIMS014 tick_progress run=1 tick=17 appliedThisTick=3 total=51/64 maxAppliedPerTick=3 setBlockReturnedTrue=3 thread=Server thread
+[20:14:52] [Server thread/INFO]: RIMS014 tick_progress run=1 tick=18 appliedThisTick=3 total=54/64 maxAppliedPerTick=3 setBlockReturnedTrue=3 thread=Server thread
+[20:14:52] [Server thread/INFO]: RIMS014 tick_progress run=1 tick=19 appliedThisTick=3 total=57/64 maxAppliedPerTick=3 setBlockReturnedTrue=3 thread=Server thread
+[20:14:52] [Server thread/INFO]: RIMS014 tick_progress run=1 tick=20 appliedThisTick=3 total=60/64 maxAppliedPerTick=3 setBlockReturnedTrue=3 thread=Server thread
+[20:14:52] [Server thread/INFO]: RIMS014 tick_progress run=1 tick=21 appliedThisTick=3 total=63/64 maxAppliedPerTick=3 setBlockReturnedTrue=3 thread=Server thread
+[20:14:52] [Server thread/INFO]: RIMS014 tick_progress run=1 tick=22 appliedThisTick=1 total=64/64 maxAppliedPerTick=3 setBlockReturnedTrue=1 thread=Server thread
+[20:14:52] [Server thread/INFO]: RIMS014 run_completed run=1 state=COMPLETED applied=64/64 ticks=22 maxAppliedPerTick=3 changedCalls=64 checksum=343427a74e816840224755cf432ed57e480c2756c3ba99afaf21edf49ba35966 guardChecks=89 guardViolations=0
+[20:14:52] [Server thread/INFO]: RIMS014 cleanup run=1 reason=completed state=COMPLETED applied=64/64 ticks=22 maxAppliedPerTick=3 changedCalls=64 futureDone=true pendingRefs=0 released=activeReference,plan,futureHandle
+[20:15:01] [Server thread/INFO]: System chat: Test passed
+[20:15:01] [Server thread/INFO]: System chat: Test passed
+[20:15:01] [Server thread/INFO]: System chat: Test passed
+[20:15:01] [Server thread/INFO]: RIMS014 status active=none guardChecks=90 guardViolations=0 executorShutdown=false thread=Server thread
+[20:15:01] [Server thread/INFO]: System chat: [RIMS014] active=none
+[20:15:01] [RIMS014-Worker-1/INFO]: RIMS014 io_complete run=2 thread=RIMS014-Worker-1 serverThread=false bytes=5408 lines=32 checksum=343427a74e816840224755cf432ed57e480c2756c3ba99afaf21edf49ba35966
+[20:15:01] [RIMS014-Worker-1/INFO]: RIMS014 callback_posted run=2 fromThread=RIMS014-Worker-1 target=server_thread
+[20:15:01] [Server thread/INFO]: RIMS014 run_queued run=2 units=32 budget=4 delayMs=0 failAt=10 thread=Server thread plan=immutable-block-id-strings
+[20:15:01] [Server thread/INFO]: System chat: [RIMS014] queued run=2 units=32 budget=4
+[20:15:01] [Server thread/INFO]: RIMS014 callback_on_server run=2 thread=Server thread serverThread=true guardChecks=92 checksum=343427a74e816840224755cf432ed57e480c2756c3ba99afaf21edf49ba35966 queuedUnits=32
+[20:15:01] [Server thread/INFO]: RIMS014 tick_progress run=2 tick=1 appliedThisTick=4 total=4/32 maxAppliedPerTick=4 setBlockReturnedTrue=0 thread=Server thread
+[20:15:01] [Server thread/INFO]: RIMS014 tick_progress run=2 tick=2 appliedThisTick=4 total=8/32 maxAppliedPerTick=4 setBlockReturnedTrue=0 thread=Server thread
+[20:15:01] [Server thread/INFO]: RIMS014 tick_progress run=2 tick=3 appliedThisTick=2 total=10/32 maxAppliedPerTick=4 setBlockReturnedTrue=0 thread=Server thread
+[20:15:01] [Server thread/WARN]: RIMS014 run_failed run=2 state=FAILED applied=10/32 ticks=3 code=INJECTED_FAILURE_AT_UNIT_10 changedCalls=0
+[20:15:01] [Server thread/INFO]: RIMS014 cleanup run=2 reason=injected_failure state=FAILED applied=10/32 ticks=3 maxAppliedPerTick=4 changedCalls=0 futureDone=true pendingRefs=0 released=activeReference,plan,futureHandle
+[20:15:11] [Server thread/INFO]: System chat: Successfully filled 64 block(s)
+[20:15:11] [Server thread/INFO]: RIMS014 status active=none guardChecks=106 guardViolations=0 executorShutdown=false thread=Server thread
+[20:15:11] [Server thread/INFO]: System chat: [RIMS014] active=none
+[20:15:13] [Server thread/INFO]: RIMS014 run_queued run=3 units=32 budget=4 delayMs=0 failAt=10 thread=Server thread plan=immutable-block-id-strings
+[20:15:13] [Server thread/INFO]: System chat: [RIMS014] queued run=3 units=32 budget=4
+[20:15:13] [RIMS014-Worker-1/INFO]: RIMS014 io_complete run=3 thread=RIMS014-Worker-1 serverThread=false bytes=5408 lines=32 checksum=343427a74e816840224755cf432ed57e480c2756c3ba99afaf21edf49ba35966
+[20:15:13] [RIMS014-Worker-1/INFO]: RIMS014 callback_posted run=3 fromThread=RIMS014-Worker-1 target=server_thread
+[20:15:13] [Server thread/INFO]: RIMS014 callback_on_server run=3 thread=Server thread serverThread=true guardChecks=108 checksum=343427a74e816840224755cf432ed57e480c2756c3ba99afaf21edf49ba35966 queuedUnits=32
+[20:15:13] [Server thread/INFO]: RIMS014 tick_progress run=3 tick=1 appliedThisTick=4 total=4/32 maxAppliedPerTick=4 setBlockReturnedTrue=4 thread=Server thread
+[20:15:13] [Server thread/INFO]: RIMS014 tick_progress run=3 tick=2 appliedThisTick=4 total=8/32 maxAppliedPerTick=4 setBlockReturnedTrue=4 thread=Server thread
+[20:15:13] [Server thread/INFO]: RIMS014 tick_progress run=3 tick=3 appliedThisTick=2 total=10/32 maxAppliedPerTick=4 setBlockReturnedTrue=2 thread=Server thread
+[20:15:13] [Server thread/WARN]: RIMS014 run_failed run=3 state=FAILED applied=10/32 ticks=3 code=INJECTED_FAILURE_AT_UNIT_10 changedCalls=10
+[20:15:13] [Server thread/INFO]: RIMS014 cleanup run=3 reason=injected_failure state=FAILED applied=10/32 ticks=3 maxAppliedPerTick=4 changedCalls=10 futureDone=true pendingRefs=0 released=activeReference,plan,futureHandle
+[20:15:23] [Server thread/INFO]: System chat: Test passed
+[20:15:23] [Server thread/INFO]: System chat: Test failed
+[20:15:23] [Server thread/INFO]: RIMS014 status active=none guardChecks=122 guardViolations=0 executorShutdown=false thread=Server thread
+[20:15:23] [Server thread/INFO]: System chat: [RIMS014] active=none
+[20:15:23] [Server thread/INFO]: System chat: Successfully filled 10 block(s)
+[20:15:25] [Server thread/INFO]: RIMS014 run_queued run=4 units=128 budget=1 delayMs=0 failAt=-1 thread=Server thread plan=immutable-block-id-strings
+[20:15:25] [Server thread/INFO]: System chat: [RIMS014] queued run=4 units=128 budget=1
+[20:15:25] [RIMS014-Worker-1/INFO]: RIMS014 io_complete run=4 thread=RIMS014-Worker-1 serverThread=false bytes=5408 lines=128 checksum=343427a74e816840224755cf432ed57e480c2756c3ba99afaf21edf49ba35966
+[20:15:25] [RIMS014-Worker-1/INFO]: RIMS014 callback_posted run=4 fromThread=RIMS014-Worker-1 target=server_thread
+[20:15:25] [Server thread/INFO]: RIMS014 callback_on_server run=4 thread=Server thread serverThread=true guardChecks=124 checksum=343427a74e816840224755cf432ed57e480c2756c3ba99afaf21edf49ba35966 queuedUnits=128
+[20:15:25] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=1 appliedThisTick=1 total=1/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:26] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=2 appliedThisTick=1 total=2/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:26] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=3 appliedThisTick=1 total=3/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:26] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=4 appliedThisTick=1 total=4/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:26] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=5 appliedThisTick=1 total=5/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:26] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=6 appliedThisTick=1 total=6/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:26] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=7 appliedThisTick=1 total=7/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:26] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=8 appliedThisTick=1 total=8/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:26] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=9 appliedThisTick=1 total=9/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:26] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=10 appliedThisTick=1 total=10/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:26] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=11 appliedThisTick=1 total=11/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:26] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=12 appliedThisTick=1 total=12/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:26] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=13 appliedThisTick=1 total=13/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:26] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=14 appliedThisTick=1 total=14/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:26] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=15 appliedThisTick=1 total=15/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:26] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=16 appliedThisTick=1 total=16/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:26] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=17 appliedThisTick=1 total=17/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:26] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=18 appliedThisTick=1 total=18/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:26] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=19 appliedThisTick=1 total=19/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:26] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=20 appliedThisTick=1 total=20/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:26] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=21 appliedThisTick=1 total=21/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:27] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=22 appliedThisTick=1 total=22/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:27] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=23 appliedThisTick=1 total=23/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:27] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=24 appliedThisTick=1 total=24/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:27] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=25 appliedThisTick=1 total=25/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:27] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=26 appliedThisTick=1 total=26/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:27] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=27 appliedThisTick=1 total=27/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:27] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=28 appliedThisTick=1 total=28/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:27] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=29 appliedThisTick=1 total=29/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:27] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=30 appliedThisTick=1 total=30/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:27] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=31 appliedThisTick=1 total=31/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:27] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=32 appliedThisTick=1 total=32/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:27] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=33 appliedThisTick=1 total=33/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:27] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=34 appliedThisTick=1 total=34/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:27] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=35 appliedThisTick=1 total=35/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:27] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=36 appliedThisTick=1 total=36/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:27] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=37 appliedThisTick=1 total=37/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:27] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=38 appliedThisTick=1 total=38/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:27] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=39 appliedThisTick=1 total=39/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:27] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=40 appliedThisTick=1 total=40/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:27] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=41 appliedThisTick=1 total=41/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:28] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=42 appliedThisTick=1 total=42/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:28] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=43 appliedThisTick=1 total=43/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:28] [Server thread/INFO]: RIMS014 tick_progress run=4 tick=44 appliedThisTick=1 total=44/128 maxAppliedPerTick=1 setBlockReturnedTrue=1 thread=Server thread
+[20:15:28] [Server thread/INFO]: RIMS014 cancel_requested run=4 accepted=true state=CANCELLED applied=44/128 planReady=true workerDone=true thread=Server thread
+[20:15:28] [Server thread/INFO]: RIMS014 cleanup run=4 reason=cancelled state=CANCELLED applied=44/128 ticks=44 maxAppliedPerTick=1 changedCalls=44 futureDone=true pendingRefs=0 released=activeReference,plan,futureHandle
+[20:15:28] [Server thread/INFO]: System chat: [RIMS014] cancelled run=4 applied=44
+[20:15:28] [Server thread/INFO]: RIMS014 status active=none guardChecks=214 guardViolations=0 executorShutdown=false thread=Server thread
+[20:15:28] [Server thread/INFO]: System chat: [RIMS014] active=none
+[20:15:29] [Server thread/INFO]: RIMS014 status active=none guardChecks=215 guardViolations=0 executorShutdown=false thread=Server thread
+[20:15:29] [Server thread/INFO]: System chat: [RIMS014] active=none
+[20:15:38] [Server thread/INFO]: System chat: Unknown or incomplete command. See below for error
+[20:15:38] [Server thread/INFO]: System chat: 00<--[HERE]
+[20:15:40] [Server thread/INFO]: System chat: Unknown or incomplete command. See below for error
+[20:15:40] [Server thread/INFO]: System chat: ims014 cancel<--[HERE]
+[20:15:40] [Server thread/INFO]: RIMS014 status active=none guardChecks=216 guardViolations=0 executorShutdown=false thread=Server thread
+[20:15:40] [Server thread/INFO]: System chat: [RIMS014] active=none
+[20:15:43] [Server thread/INFO]: System chat: Unknown or incomplete command. See below for error
+[20:15:43] [Server thread/INFO]: System chat: ms014 status<--[HERE]
+[20:16:05] [Server thread/INFO]: RIMS014 status active=none guardChecks=217 guardViolations=0 executorShutdown=false thread=Server thread
+[20:16:05] [Server thread/INFO]: System chat: [RIMS014] active=none
+[20:16:18] [Server thread/INFO]: RIMS014 run_queued run=5 units=32 budget=2 delayMs=1500 failAt=-1 thread=Server thread plan=immutable-block-id-strings
+[20:16:18] [Server thread/INFO]: System chat: [RIMS014] queued run=5 units=32 budget=2
+[20:16:19] [Server thread/INFO]: RIMS014 cancel_requested run=5 accepted=true state=CANCELLED applied=0/32 planReady=false workerDone=true thread=Server thread
+[20:16:19] [Server thread/INFO]: RIMS014 cleanup run=5 reason=cancelled state=CANCELLED applied=0/32 ticks=0 maxAppliedPerTick=0 changedCalls=0 futureDone=true pendingRefs=0 released=activeReference,plan,futureHandle
+[20:16:19] [RIMS014-Worker-1/INFO]: RIMS014 worker_interrupted run=5 thread=RIMS014-Worker-1 cancelled=true
+[20:16:19] [Server thread/INFO]: System chat: [RIMS014] cancelled run=5 applied=0
+[20:16:19] [Server thread/INFO]: RIMS014 status active=none guardChecks=220 guardViolations=0 executorShutdown=false thread=Server thread
+[20:16:19] [Server thread/INFO]: System chat: [RIMS014] active=none
+[20:16:22] [Server thread/INFO]: RIMS014 status active=none guardChecks=221 guardViolations=0 executorShutdown=false thread=Server thread
+[20:16:22] [Server thread/INFO]: System chat: [RIMS014] active=none
+[20:16:31] [Server thread/INFO]: RIMS014 run_queued run=6 units=256 budget=1 delayMs=0 failAt=-1 thread=Server thread plan=immutable-block-id-strings
+[20:16:31] [Server thread/INFO]: System chat: [RIMS014] queued run=6 units=256 budget=1
+[20:16:31] [RIMS014-Worker-1/INFO]: RIMS014 io_complete run=6 thread=RIMS014-Worker-1 serverThread=false bytes=5408 lines=256 checksum=343427a74e816840224755cf432ed57e480c2756c3ba99afaf21edf49ba35966
+[20:16:31] [RIMS014-Worker-1/INFO]: RIMS014 callback_posted run=6 fromThread=RIMS014-Worker-1 target=server_thread
+[20:16:31] [Server thread/INFO]: RIMS014 callback_on_server run=6 thread=Server thread serverThread=true guardChecks=223 checksum=343427a74e816840224755cf432ed57e480c2756c3ba99afaf21edf49ba35966 queuedUnits=256
+[20:16:31] [Server thread/INFO]: RIMS014 tick_progress run=6 tick=1 appliedThisTick=1 total=1/256 maxAppliedPerTick=1 setBlockReturnedTrue=0 thread=Server thread
+[20:16:31] [Server thread/INFO]: RIMS014 tick_progress run=6 tick=2 appliedThisTick=1 total=2/256 maxAppliedPerTick=1 setBlockReturnedTrue=0 thread=Server thread
+[20:16:31] [Server thread/INFO]: RIMS014 tick_progress run=6 tick=3 appliedThisTick=1 total=3/256 maxAppliedPerTick=1 setBlockReturnedTrue=0 thread=Server thread
+[20:16:31] [Server thread/INFO]: RIMS014 tick_progress run=6 tick=4 appliedThisTick=1 total=4/256 maxAppliedPerTick=1 setBlockReturnedTrue=0 thread=Server thread
+[20:16:31] [Server thread/INFO]: RIMS014 tick_progress run=6 tick=5 appliedThisTick=1 total=5/256 maxAppliedPerTick=1 setBlockReturnedTrue=0 thread=Server thread
+[20:16:31] [Server thread/INFO]: RIMS014 tick_progress run=6 tick=6 appliedThisTick=1 total=6/256 maxAppliedPerTick=1 setBlockReturnedTrue=0 thread=Server thread
+[20:16:31] [Server thread/INFO]: RIMS014 tick_progress run=6 tick=7 appliedThisTick=1 total=7/256 maxAppliedPerTick=1 setBlockReturnedTrue=0 thread=Server thread
+[20:16:31] [Server thread/INFO]: RIMS014 tick_progress run=6 tick=8 appliedThisTick=1 total=8/256 maxAppliedPerTick=1 setBlockReturnedTrue=0 thread=Server thread
+[20:16:31] [Server thread/INFO]: RIMS014 tick_progress run=6 tick=9 appliedThisTick=1 total=9/256 maxAppliedPerTick=1 setBlockReturnedTrue=0 thread=Server thread
+[20:16:31] [Server thread/INFO]: RIMS014 tick_progress run=6 tick=10 appliedThisTick=1 total=10/256 maxAppliedPerTick=1 setBlockReturnedTrue=0 thread=Server thread
+[20:16:31] [Server thread/INFO]: RIMS014 tick_progress run=6 tick=11 appliedThisTick=1 total=11/256 maxAppliedPerTick=1 setBlockReturnedTrue=0 thread=Server thread
+[20:16:31] [Server thread/INFO]: RIMS014 tick_progress run=6 tick=12 appliedThisTick=1 total=12/256 maxAppliedPerTick=1 setBlockReturnedTrue=0 thread=Server thread
+[20:16:31] [Server thread/INFO]: RIMS014 tick_progress run=6 tick=13 appliedThisTick=1 total=13/256 maxAppliedPerTick=1 setBlockReturnedTrue=0 thread=Server thread
+[20:16:31] [Server thread/INFO]: RIMS014 tick_progress run=6 tick=14 appliedThisTick=1 total=14/256 maxAppliedPerTick=1 setBlockReturnedTrue=0 thread=Server thread
+[20:16:31] [Server thread/INFO]: RIMS014 tick_progress run=6 tick=15 appliedThisTick=1 total=15/256 maxAppliedPerTick=1 setBlockReturnedTrue=0 thread=Server thread
+[20:16:31] [Server thread/INFO]: RIMS014 tick_progress run=6 tick=16 appliedThisTick=1 total=16/256 maxAppliedPerTick=1 setBlockReturnedTrue=0 thread=Server thread
+[20:16:31] [Server thread/INFO]: RIMS014 tick_progress run=6 tick=17 appliedThisTick=1 total=17/256 maxAppliedPerTick=1 setBlockReturnedTrue=0 thread=Server thread
+[20:16:32] [Server thread/INFO]: RIMS014 tick_progress run=6 tick=18 appliedThisTick=1 total=18/256 maxAppliedPerTick=1 setBlockReturnedTrue=0 thread=Server thread
+[20:16:32] [Server thread/INFO]: RIMS014 tick_progress run=6 tick=19 appliedThisTick=1 total=19/256 maxAppliedPerTick=1 setBlockReturnedTrue=0 thread=Server thread
+[20:16:32] [Server thread/INFO]: RIMS014 tick_progress run=6 tick=20 appliedThisTick=1 total=20/256 maxAppliedPerTick=1 setBlockReturnedTrue=0 thread=Server thread
+[20:16:32] [Server thread/INFO]: RIMS014 tick_progress run=6 tick=21 appliedThisTick=1 total=21/256 maxAppliedPerTick=1 setBlockReturnedTrue=0 thread=Server thread
+[20:16:32] [Server thread/INFO]: RIMS014 tick_progress run=6 tick=22 appliedThisTick=1 total=22/256 maxAppliedPerTick=1 setBlockReturnedTrue=0 thread=Server thread
+[20:16:32] [Server thread/INFO]: RIMS014 tick_progress run=6 tick=23 appliedThisTick=1 total=23/256 maxAppliedPerTick=1 setBlockReturnedTrue=0 thread=Server thread
+[20:16:32] [Server thread/INFO]: RIMS014 tick_progress run=6 tick=24 appliedThisTick=1 total=24/256 maxAppliedPerTick=1 setBlockReturnedTrue=0 thread=Server thread
+[20:16:32] [Server thread/INFO]: RIMS014 tick_progress run=6 tick=25 appliedThisTick=1 total=25/256 maxAppliedPerTick=1 setBlockReturnedTrue=0 thread=Server thread
+[20:16:32] [Server thread/INFO]: RIMS014 tick_progress run=6 tick=26 appliedThisTick=1 total=26/256 maxAppliedPerTick=1 setBlockReturnedTrue=0 thread=Server thread
+[20:16:32] [Server thread/INFO]: RIMS014 tick_progress run=6 tick=27 appliedThisTick=1 total=27/256 maxAppliedPerTick=1 setBlockReturnedTrue=0 thread=Server thread
+[20:16:32] [Server thread/INFO]: System chat: Stopping the server
+[20:16:32] [Server thread/INFO]: RIMS014 tick_progress run=6 tick=28 appliedThisTick=1 total=28/256 maxAppliedPerTick=1 setBlockReturnedTrue=0 thread=Server thread
+[20:16:32] [Server thread/INFO]: RIMS014 server_stopping run=6 state=CANCELLED applied=28/256 planReady=true
+[20:16:32] [Server thread/INFO]: RIMS014 cleanup run=6 reason=server_stopping state=CANCELLED applied=28/256 ticks=28 maxAppliedPerTick=1 changedCalls=0 futureDone=true pendingRefs=0 released=activeReference,plan,futureHandle
+[20:16:32] [Server thread/INFO]: RIMS014 executor_stopped terminated=true active=false thread=Server thread guardChecks=280 guardViolations=0
+[20:16:32] [Server thread/INFO]: Stopping server
+[20:16:32] [Server thread/INFO]: Saving players
+[20:16:32] [Server thread/INFO]: Saving worlds
+[20:16:32] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[20:16:33] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[20:16:33] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether

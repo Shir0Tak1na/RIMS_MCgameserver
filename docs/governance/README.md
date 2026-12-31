@@ -49,3 +49,5 @@
 | RFM-014 | 无 | — | `Not evidenced / Not started` | 不适用 | 未实现；应尽早启动 |
 
 说明：规格/路线图文本中的 `ADR-REV-001`/`ADR-REV-003` 为 Accepted，其余仍为 Proposed/Provisional；这些治理状态不代替独立技术复核。
+
+**后续实施更新（2026-12-31）：** 上表保留负责人入库的 v3.2 状态矩阵审查输入快照原意。其后实现方新开 `spike/rfm-014-mapping-threading`，报告 [RFM-014_MAPPING_THREADING_PREP.md](../spikes/RFM-014_MAPPING_THREADING_PREP.md) 自评 `Scoped Validated` 并列出范围限制与生产化条件；独立复核仍 Pending，正式 Issue 仍未关闭，Phase 3 保持 CLOSED。不得用该自评覆盖矩阵或代替独立复核。

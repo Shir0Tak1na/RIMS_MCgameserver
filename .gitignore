@@ -23,6 +23,7 @@ run/
 *.log
 # Curated text evidence logs under docs are versioned (runtime logs elsewhere stay ignored).
 !docs/architecture/evidence/*.log
+!docs/spikes/evidence/rfm014-*.log
 hs_err_*.log
 replay_*.log
 *.hprof

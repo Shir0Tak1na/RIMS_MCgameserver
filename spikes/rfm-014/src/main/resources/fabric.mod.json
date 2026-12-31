@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "rims-rfm014-spike",
+  "version": "${version}",
+  "name": "RIMS RFM-014 Mapping Threading Preparation Spike",
+  "description": "Independent experiment for server-thread world writes, off-thread I/O and budgeted cancellable preparation. Not a production runtime.",
+  "environment": "server",
+  "entrypoints": { "main": ["io.github.shir0tak1na.rims.spike.prep.RimsPreparationSpikeMod"] },
+  "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4.1", "java": ">=25", "fabric-api": "*" }
+}
