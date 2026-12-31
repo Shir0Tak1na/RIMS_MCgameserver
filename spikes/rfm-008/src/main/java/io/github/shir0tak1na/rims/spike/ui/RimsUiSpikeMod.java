@@ -25,6 +25,8 @@ public final class RimsUiSpikeMod implements ModInitializer {
                 .executes(context -> help(context.getSource()))
                 .then(literal("apply").executes(context -> apply(context.getSource())))
                 .then(literal("clear").executes(context -> clear(context.getSource())))
+                .then(literal("chat").executes(context -> chat(context.getSource())))
+                .then(literal("global-chat").executes(context -> globalChat(context.getSource())))
                 .then(literal("global-sidebar").executes(context -> globalSidebar(context.getSource())))
                 .then(literal("global-team").executes(context -> globalTeam(context.getSource())))
                 .then(literal("clear-global").executes(context -> clearGlobal(context.getSource())))
@@ -36,7 +38,7 @@ public final class RimsUiSpikeMod implements ModInitializer {
     }
 
     private int help(CommandSourceStack source) {
-        source.sendSuccess(() -> Component.literal("[RIMS-UI] /rimsui apply | clear | status || op: global-sidebar | global-team | clear-global | reset"), false);
+        source.sendSuccess(() -> Component.literal("[RIMS-UI] /rimsui apply | clear | status | chat || op: global-chat | global-sidebar | global-team | clear-global | reset"), false);
         return 1;
     }
 
@@ -63,6 +65,17 @@ public final class RimsUiSpikeMod implements ModInitializer {
         String summary = ui.status(player);
         LOGGER.info("RIMS_UI status {}", summary);
         source.sendSuccess(() -> Component.literal("[RIMS-UI] " + summary), false);
+        return 1;
+    }
+    private int chat(CommandSourceStack source) throws CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        ui.sendDirectedChat(player);
+        return 1;
+    }
+    private int globalChat(CommandSourceStack source) throws CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        if (!requireOperator(source)) return 0;
+        ui.broadcastGlobalChat(source.getServer(), player);
         return 1;
     }
     private int globalSidebar(CommandSourceStack source) throws CommandSyntaxException {

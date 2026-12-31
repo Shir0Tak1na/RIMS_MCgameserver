@@ -1,9 +1,9 @@
 # RFM-008 — Multi-instance UI Isolation Spike
 
 - 日期：2026-12-30（Asia/Shanghai）
-- 分支：`spike/rfm-008-ui-isolation`，基于本地 `fabric/rewrite` 提交 `30e43c9a`；仅本地，不 push、不合并。
+- 分支：原实验为 `spike/rfm-008-ui-isolation`，基于本地 `fabric/rewrite` 提交 `30e43c9a`；2026-12-31 Chat 补测位于续作分支 `spike/rfm-008-chat-arbitration`（同一历史 + 两处诊断扩展）。仅隔离实验，不合并生产。
 - 试验模块：`:spikes:rfm-008`，Fabric/Loom 服务端诊断模组，无生产项目依赖，不进入正式 JAR。
-- **结论：`Validated（限定于本地双玩家诊断原型；带生产化条件）`。** 两个正版 Java 账号 `Sh1noMio` / `RyuTak1` 在同一 MC26.4.1 服务端并发实测：定向通道可每玩家隔离并独立清理；vanilla 高层 sidebar/team 是服务器共享状态，会互相覆盖，不能作为实例私有 UI 依赖。
+- **结论：`Validated（限定于本地双玩家诊断原型；带生产化条件；待 v3.2 独立复核）`。** 两个正版 Java 账号 `Sh1noMio` / `RyuTak1` 在同一 MC26.4.1 服务端并发实测：定向通道可每玩家隔离并独立清理；vanilla 高层 sidebar/team 是服务器共享状态，会互相覆盖，不能作为实例私有 UI 依赖。2026-12-31 已补测 Chat：服务器生成的定向 system chat 可每玩家隔离，原生玩家聊天与全服广播是共享全局通道；详见 §8。报告自评不等于独立复核通过或正式 Issue 关闭。
 
 ## 1. 范围
 
@@ -62,3 +62,16 @@ cd _rims_repo
 ## 7. 决策
 
 RFM-008 风险已有足够可复现结论，可本地收口为限定 `Validated`：禁止把 vanilla 全局 `Scoreboard.setDisplayObjective` 与共享 `PlayerTeam` 当作多实例私有 UI；采用每玩家定向通道，对不能隔离的高层状态拒绝并发或降级。生产前须修复断线线程调度并补自动测试；其他 Phase2/3 门槛不被本报告自动关闭。
+
+## 8. Chat 补测（2026-12-31，续作分支 `spike/rfm-008-chat-arbitration`）
+
+- **目的：** v3.2 状态矩阵指出原 RFM-008 报告 Chat 未测，不能完整结项。本次只补 Chat 传输作用域与清理结论，不改已实测的其他 UI 类型，也不把实验模块并入生产。
+- **诊断实现：** `UiIsolationService.sendDirectedChat(ServerPlayer)` 调用 `player.sendSystemMessage(Component.literal("RIMS-CHAT " + label + " | directed"), false)`，只向该玩家连接发送 server-authored system chat；`broadcastGlobalChat(server, actor)` 调用 `server.getPlayerList().broadcastSystemMessage(Component.literal("RIMS-CHAT " + label + " | global"), false)` 广播给当前全部在线玩家。命令 `/rimsui chat`（执行者本人，无 op 要求）与 `/rimsui global-chat`（op2，仅隔离诊断）均为即时消息，不写共享 Chat 状态、不建 lease、不发送玩家签名聊天。
+- **产物与环境：** 新实验 JAR `rims-rfm008-spike-0.1.0-m0.jar`，**13,071 bytes，SHA-256 `07067abe9ad641ba3478b323c44a1ea05cd17e5e865ca8e7af8ac94d36eabcc8`**。同一隔离服 `_rfm008_spike_server_20261230`，MC26.4.1 / Java25，`127.0.0.1:25579`，`online-mode=true`、白名单只含 `Sh1noMio` 与 `RyuTak1`；临时授予两账号 op，测试后 deop 并恢复 `ops.json=[]`。
+- **真实双客户端观察（用户明确回报“预期完全相符”）：** 两正版客户端同时在线（日志 20:38:27 Sh1noMio 登录，20:39:37 RyuTak1 登录，无第三方）。
+  1. Sh1noMio 在 20:40:59 执行 `/rimsui chat`，服务端日志 `RIMS_UI chat_directed player=Sh1noMio label=SH1NOMIO delivery=own_connection_only scope=per_viewer`；RyuTak1 在 20:41:19 执行同一命令，日志 `player=RyuTak1 label=RYUTAK1`。两名用户确认：**各自只收到自己的定向行 `RIMS-CHAT SH1NOMIO | directed` / `RIMS-CHAT RYUTAK1 | directed`，没有看到对方的定向行。** 因而服务器生成的定向 system chat 可按玩家连接隔离，不依赖全局 Chat 广播。
+  2. Sh1noMio 执行 `/rimsui global-chat`，20:43:10 服务端日志 `System chat: RIMS-CHAT SH1NOMIO | global` 及 `RIMS_UI chat_global owner=Sh1noMio label=SH1NOMIO recipients=[Sh1noMio, RyuTak1] scope=server_global`。用户确认：**两个客户端都收到同一条 global 消息。** 该高层广播是服务器全局共享通道，不是 per-instance。
+  3. 原生客户端聊天：20:43:35 服务端记录 `<Sh1noMio> chat from shinomio`；20:43:46 记录 `<RyuTak1> chat from ryutaki`。用户确认：**普通玩家聊天在两边都可见。** 这与 server-global 广播一致；定向 system chat 的结果不能外推为原生玩家聊天可私有隔离。
+- **结论与替代策略：** Chat 同时存在两种传输语义：服务器生成的 system chat 可定向至单个连接（适合实例私有的系统提示/结算消息）；原生玩家聊天与显式全服广播是共享的服务器全局通道，不能承诺 per-instance 私有。后续生产（RFM-030/ADR-REV-006）应：实例系统消息使用每玩家定向 `sendSystemMessage`/system-chat packet；全服玩家 Chat 作为单一全局资源，采用明确实例前缀/频道标识、所有权或全局仲裁；若产品要求实例私有玩家聊天，必须另有取消原生广播并安全重分发的规格与签名/审计/重连验证，不能直接声明 Team 或 Chat 已隔离。不得把定向 system chat 的成功当作原生广播隔离证据。
+- **证据与收尾：** 原始服务端日志 [rfm008-chat-20261231.log](evidence/rfm008-chat-20261231.log)，108行，7,824 bytes，SHA-256 `e75665959538d2378147aa3fbab53d60075f530e8c271d0b31905214c7215c5e`（其中 20:41–20:42 的 `global_sidebar_clear/global_team_clear existed=false` 是操作者误触 clear-global 的空操作，不影响 Chat 消息观察）。20:44:21 临时 op 全部撤销，`reset_all ... remainingLeases=0`，正常 `stop` 退出码0，端口无监听，ops `[]`。客户端接收内容为用户实机观察，服务端日志只证明发送路径/recipients，不冒充抓包；未测 >2 人、重连、聊天签名/举报/过滤、聊天组件样式、全局 Chat 仲裁实现或性能。
+- **状态：** Chat 缺测已补齐；RFM-008 报告自评可更新为限定范围 `Validated`（Sidebar、BossBar、Actionbar、Team 前缀、Tab header/footer、定向 Sidebar、Chat 的作用域与限制均有真实证据；高层全局 UI/Chat 采用拒绝并发、定向替代或全局仲裁，不宣称 per-instance）。独立复核仍 Pending，正式 Issue 仍未关闭，生产代码未改，Phase 3 继续 CLOSED。

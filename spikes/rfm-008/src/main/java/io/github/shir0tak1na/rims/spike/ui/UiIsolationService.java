@@ -102,6 +102,20 @@ public final class UiIsolationService {
         }
     }
 
+    /** Server-authored system chat sent only to this player's connection; no shared chat state is mutated. */
+    public void sendDirectedChat(ServerPlayer player) {
+        String label = labelFor(player);
+        player.sendSystemMessage(Component.literal("RIMS-CHAT " + label + " | directed"), false);
+        LOGGER.info("RIMS_UI chat_directed player={} label={} delivery=own_connection_only scope=per_viewer", player.getScoreboardName(), label);
+    }
+
+    /** High-level broadcast is intentionally server-global for comparison with directed system chat. */
+    public void broadcastGlobalChat(MinecraftServer server, ServerPlayer actor) {
+        String label = labelFor(actor);
+        server.getPlayerList().broadcastSystemMessage(Component.literal("RIMS-CHAT " + label + " | global"), false);
+        LOGGER.info("RIMS_UI chat_global owner={} label={} recipients={} scope=server_global", actor.getScoreboardName(), label, server.getPlayerList().getPlayers().stream().map(ServerPlayer::getScoreboardName).toList());
+    }
+
     /** High-level vanilla display slot is server/world global, not per-player. */
     public void applyGlobalSidebar(ServerPlayer player) {
         ServerScoreboard sb = player.level().getServer().getScoreboard();
