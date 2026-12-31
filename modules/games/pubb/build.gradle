@@ -3,6 +3,8 @@ plugins { id 'java-library' }
 // Independent RIMS game module. It may use public rims-api contracts only; it is not yet bundled into the production JAR.
 dependencies {
     implementation project(':modules:rims-api')
+    testImplementation "org.junit.jupiter:junit-jupiter:${junit_version}"
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 // Future game modules may declare Fabric API/Minecraft only through rims-api; no core/services/persistence dependencies.
