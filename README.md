@@ -4,7 +4,7 @@ R.I.M.S 的 Fabric 服务端模组工作树。旧 Datapack 已冻结为历史基
 
 ## 当前状态（2026-12-30，手写物品定义与身份 v1 本地实现，已完成首轮真实客户端实测）
 
-- 本地集成分支 `fabric/rewrite`（orphan，仅本地）；旧 `main`、`origin/main` 与本地冻结 tag 均未动，仍无 push / 远端 tag。
+- 本地集成分支 `fabric/rewrite`（orphan，已推送至 `origin/fabric/rewrite` 供远程审查）；旧 `main`、`origin/main` 与本地冻结 tag 均未动，无远端 tag。
 - **手写物品定义与身份 v1（Item Authoring v1）已落地**：严格 UTF-8 JSON 作者格式、目录读取与定位诊断、原版载体解析与不可变物品目录、带类型/长度约束的每堆属性字符串、原版组件写入和三态身份校验。`config/rims/items` 首次不存在时落盘三个可编辑示例；服务器启动及 op 等级 2 的 `/rimsitem reload` 全量校验后原子发布，坏编辑保留旧目录。`/rimsitem inspect | list | give <id> [count] | reload` 供诊断；**行为仅 `none`，没有技能/发射/消耗等玩法效果**。详见 [Item Authoring v1 规范](docs/architecture/ITEM_AUTHORING_V1.md)。
 - 最终生产门禁通过：**92/92 测试**，0 失败/错误/跳过（api 46、data 30、services 9、core 7）；RFM-006 OK 7 条声明依赖边；打包 80 项检查全通过、64 个自有 class、错误 0。最终产物 `rims-0.1.0-m0.jar`（版本字符串未提升）：**108,854 bytes，SHA-256 `22c39528781070731de0d835c8c21708c2da2f93e88240c40d8a64db1ce75285`**，69 个文件条目；取代 33,176-byte `c555af6d…` 契约构建。记录见 [手写物品 v1 证据摘要](docs/architecture/evidence/item-authoring-v1-evidence.txt)。
 - 最终 JAR 装入隔离测试服并用 Java 25 跑真实 Fabric Dedicated Server：烟雾 **PASS**，ready 12.197s、状态 MC 26.4.1 无玩家、11 项检查通过、`stop` 退码 0。日志观察到首次安装三份示例并发布 `generation=1, definitions=3, filesRead=3`；随后控制台执行 `rimsitem list`、`rimsitem reload`（generation 2、3 定义）和帮助均成功。[烟雾报告](docs/architecture/evidence/item-authoring-v1-dedicated-smoke-report.json)、[控制台命令日志](docs/architecture/evidence/item-authoring-v1-command-console.log)。
@@ -41,10 +41,15 @@ cd _rims_repo
 ## 分支与远端约束
 
 ```text
-main                           = 旧 Datapack（7f72172b，本地 tag 冻结，原样保留）
-fabric/rewrite                 = 新 Fabric 产品历史（当前检出，含 Runtime Data Contracts v1 与 Item Authoring v1，全部本地）
-spike/rfm-013-version-pinning  = 独立本地 RFM-013 原型（380e1fd5，不并入生产构建）
-spike/rfm-012-item-identity    = 独立本地 RFM-012 实验包（635906cf，不经正式构建打包）
+main                            = 旧 Datapack（原样保留；不改 origin/main）
+fabric/rewrite                  = 新 Fabric 产品历史（30e43c9a 及文档更新；含 Runtime Data Contracts v1 与 Item Authoring v1）
+spike/rfm-007-player-recovery   = 独立实验（23d5a8d0，限定范围通过，未合并）
+spike/rfm-008-ui-isolation      = 独立实验（7c98331f，限定诊断，未合并）
+spike/rfm-009-gamerule-scope    = 独立实验（12d03b97，未合并）
+spike/rfm-010-arena-ownership   = 独立实验（af59d2d2，整体 Inconclusive，未合并）
+spike/rfm-011-map-rollback      = 独立实验（c91c37dd，仅限定子集通过，整体风险未关闭，未合并）
+spike/rfm-012-item-identity     = 独立实验（635906cf，不进生产构建）
+spike/rfm-013-version-pinning   = 独立实验（380e1fd5，不进生产构建）
 ```
 
-在总负责人明确批准推送前，不 push、不创建远端 tag。`E:\githubREPO\rims_fabric_construct` 既有模板仅参考，未修改。
+上述分支已推送至 `origin` 供远程审查；不修改 `main`、不创建远端 tag、不将实验 Spike 合入生产。`E:\githubREPO\rims_fabric_construct` 既有模板仅参考，未修改。
