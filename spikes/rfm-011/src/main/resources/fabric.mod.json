@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "rims-rfm011-spike",
+  "version": "${version}",
+  "name": "RIMS RFM-011 Map Rollback Spike",
+  "description": "Independent experiment for bounded block snapshot and rollback. Not a production runtime.",
+  "environment": "server",
+  "entrypoints": { "main": ["io.github.shir0tak1na.rims.spike.rollback.RimsRollbackSpikeMod"] },
+  "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4.1", "java": ">=25", "fabric-api": "*" }
+}

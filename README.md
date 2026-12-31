@@ -11,6 +11,7 @@ R.I.M.S 的 Fabric 服务端模组工作树。旧 Datapack 已冻结为历史基
 - **真实客户端实测（同一最终 JAR，SHA-256 `22c39528…`）**：负责人用现有 MC 26.4.1 客户端登录隔离服，控制台记录 `Sh1noMio` 加入（20:05:34）。负责人回报 `Finished` 后，通过服务端控制台读取该在线玩家 Inventory，确认快捷栏槽位 `9b` 存在由 RIMS 生成的 `rims:pubb/emt_launcher`：原版 `minecraft:paper`、数量 1、显示名 `EMT 发射器`、两行 lore、`max_stack_size=1`，以及 `rims:item` 自定义数据 `schema=1, id=rims:pubb/emt_launcher, attributes={charge:"3", cooldown:"20"}`。这是真实客户端收到 RIMS 创造物品的直接证据；未捕获玩家聊天栏里的 `inspect` 文本，也未实机逐项验证另外两个物品或错误分支。随后 `stop` 正常退码 0，端口无监听。[实机客户端原始日志](docs/architecture/evidence/item-authoring-v1-live-client-console.log)、[实机证据说明](docs/architecture/evidence/item-authoring-v1-live-client-evidence.txt)。
 - 上一步 **Runtime Data Contracts v1** 仍保留于 `rims-api/api/runtime`（43 项契约测试继续随全量门禁通过）：[规范](docs/architecture/RUNTIME_DATA_CONTRACTS_V1.md)、[冻结证据](docs/architecture/evidence/runtime-data-v1-evidence.txt)。其 artifact `c555af6d…` 已被本次取代；本版手写物品目录**未接入** `DefinitionRegistry`/`DefinitionBundle`/`LootCatalog`，存储身份也不等于完整 `RuntimeDataVersion`。
 - 独立 RFM-013 原型保留在 `spike/rfm-013-version-pinning` @ `380e1fd5`（18 项专项测试，不进生产构建）；RFM-012 实验包保留在 `spike/rfm-012-item-identity` @ `635906cf`，其源码未复制进本生产实现。正式产物内无旧 mcfunction/scoreboard、无 Mixin/access widener；无自动文件监听、游戏实例生命周期、LootService、地图/完整目录派生或 Phase 3 业务。**这些验证不等于剩余 Phase 2 风险已关闭，Phase 3 继续禁止。**
+- **RFM-011 基础区块回滚 Spike（仅独立本地分支 `spike/rfm-011-map-rollback`，未合并）**：固定 320 格 Overworld 区域的真实 MC 26.4.1 服务端实验通过限定子集——捕获方块状态与箱子物品 NBT、批量改块后仅回写差异并复验、重复 reset 幂等、正常停启后从原子快照文件重载同一摘要。第二轮修改 9 格，`changedBefore=9 restored=9 remaining=0`，箱子恢复为原 diamond×5；首轮在活的 ticking 世界中采样差异由140变118，说明未冻结世界。**仅 Scoped Validated，整体 RFM-011 未关闭**：不覆盖完整块实体/流体/重力/爆炸/实体掉落物、重置中崩溃 journal、并发修改或性能；实验 JAR `a5957809…dfb3`，生产 JAR 未改。详见 [RFM-011 报告](docs/spikes/RFM-011_MAP_ROLLBACK.md)。
 - Phase 1 历史门禁仍有效：RFM-004 限定范围 Loom 多项目/真实 `Identifier` 类型已验证；RFM-006 负向注入曾被拒。GitHub Actions 未推送、未远端执行，其他高级场景未测。
 
 ## 文档
@@ -20,6 +21,7 @@ R.I.M.S 的 Fabric 服务端模组工作树。旧 Datapack 已冻结为历史基
 - [Runtime Data Contracts v1 正式规范](docs/architecture/RUNTIME_DATA_CONTRACTS_V1.md)
 - [Runtime Data Contracts v1 冻结证据摘要](docs/architecture/evidence/runtime-data-v1-evidence.txt)
 - [Phase 1 状态与历史证据](docs/architecture/PHASE1_STATUS.md)
+- [RFM-011 区块回滚 Spike 报告（独立分支实验）](docs/spikes/RFM-011_MAP_ROLLBACK.md)
 - [RFM-013 版本固定原型报告（独立分支历史）](docs/spikes/RFM-013_VERSION_PINNING.md)
 - [模块依赖规则（RFM-006）](docs/architecture/MODULE_DEPENDENCY_RULES.md)
 - [RFM-004 Loom 多项目打包 Spike](docs/architecture/RFM-004_LOOM_SPIKE.md)
