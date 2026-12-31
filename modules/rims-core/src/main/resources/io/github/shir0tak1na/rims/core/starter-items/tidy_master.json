@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "rims:pubb/tidy_master",
+  "carrier": "minecraft:stick",
+  "displayName": "整理大师",
+  "lore": [
+    "PUBB 扩展武器",
+    "命中后随机重排目标的 36 格背包"
+  ],
+  "maxStackSize": 1,
+  "behavior": "none",
+  "allowedAttributes": [
+    "tier"
+  ],
+  "attributes": {
+    "tier": "pubb"
+  }
+}

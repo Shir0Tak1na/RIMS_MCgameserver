@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "rims:pubb/pollution_sword",
+  "carrier": "minecraft:iron_sword",
+  "displayName": "污染之剑",
+  "lore": [
+    "PUBB 扩展武器",
+    "命中使目标获得灰色染色玻璃板"
+  ],
+  "maxStackSize": 1,
+  "behavior": "none",
+  "allowedAttributes": [
+    "tier"
+  ],
+  "attributes": {
+    "tier": "pubb"
+  }
+}

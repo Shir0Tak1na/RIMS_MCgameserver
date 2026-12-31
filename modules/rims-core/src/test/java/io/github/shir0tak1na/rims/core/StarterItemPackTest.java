@@ -25,7 +25,7 @@ class StarterItemPackTest {
         try (var listing = Files.list(items)) {
             names = listing.map(path -> path.getFileName().toString()).collect(Collectors.toSet());
         }
-        assertEquals(Set.of("emt_launcher.json", "coin.json", "stacked_ticket.json"), names);
+        assertEquals(Set.of("emt_launcher.json", "coin.json", "stacked_ticket.json", "pollution_sword.json", "erosion_sword.json", "tidy_master.json", "corruption_sword.json"), names);
         Path coin = items.resolve("coin.json");
         assertTrue(Files.readString(coin).contains("\"rims:general/coin\""));
     }

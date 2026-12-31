@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "rims:pubb/erosion_sword",
+  "carrier": "minecraft:stone_sword",
+  "displayName": "侵蚀",
+  "lore": [
+    "PUBB 扩展武器",
+    "命中随机侵蚀目标背包中的一件物品"
+  ],
+  "maxStackSize": 1,
+  "behavior": "none",
+  "allowedAttributes": [
+    "tier"
+  ],
+  "attributes": {
+    "tier": "pubb"
+  }
+}

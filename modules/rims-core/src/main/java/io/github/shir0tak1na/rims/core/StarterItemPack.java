@@ -15,7 +15,9 @@ import java.util.Objects;
  */
 public final class StarterItemPack {
     private static final String RESOURCE_ROOT = "/io/github/shir0tak1na/rims/core/starter-items/";
-    private static final List<String> FILES = List.of("emt_launcher.json", "coin.json", "stacked_ticket.json");
+    private static final List<String> FILES = List.of(
+            "emt_launcher.json", "coin.json", "stacked_ticket.json",
+            "pollution_sword.json", "erosion_sword.json", "tidy_master.json", "corruption_sword.json");
 
     private StarterItemPack() {}
 

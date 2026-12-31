@@ -106,6 +106,10 @@ REQUIRED_RESOURCES = {
     'io/github/shir0tak1na/rims/core/starter-items/emt_launcher.json': 'rims-core',
     'io/github/shir0tak1na/rims/core/starter-items/coin.json': 'rims-core',
     'io/github/shir0tak1na/rims/core/starter-items/stacked_ticket.json': 'rims-core',
+    'io/github/shir0tak1na/rims/core/starter-items/pollution_sword.json': 'rims-core',
+    'io/github/shir0tak1na/rims/core/starter-items/erosion_sword.json': 'rims-core',
+    'io/github/shir0tak1na/rims/core/starter-items/tidy_master.json': 'rims-core',
+    'io/github/shir0tak1na/rims/core/starter-items/corruption_sword.json': 'rims-core',
 }
 
 

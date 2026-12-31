@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "rims:pubb/corruption_sword",
+  "carrier": "minecraft:golden_sword",
+  "displayName": "腐化",
+  "lore": [
+    "PUBB 扩展武器",
+    "命中将目标的一件物品腐化为灵魂沙或灵魂土"
+  ],
+  "maxStackSize": 1,
+  "behavior": "none",
+  "allowedAttributes": [
+    "tier"
+  ],
+  "attributes": {
+    "tier": "pubb"
+  }
+}
