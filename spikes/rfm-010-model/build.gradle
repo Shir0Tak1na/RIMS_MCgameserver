@@ -1,0 +1,7 @@
+plugins { id 'java-library' }
+
+// Pure Java RFM-010 ADR protocol model. No Minecraft or production project dependencies.
+dependencies {
+    testImplementation "org.junit.jupiter:junit-jupiter:${junit_version}"
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}

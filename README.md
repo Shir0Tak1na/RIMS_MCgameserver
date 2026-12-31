@@ -22,6 +22,7 @@ R.I.M.S 的 Fabric 服务端模组工作树。旧 Datapack 已冻结为历史基
 - [Migration ADR & Roadmap v3.2（Review Candidate）](docs/governance/RIMS_Fabric_Migration_ADR_Roadmap_v3.2.md)
 - [Phase 0–2 Status Matrix v3.2（Review Working Matrix）](docs/governance/RIMS_Fabric_Phase_0-2_Status_Matrix_v3.2.md)
 - [ADR-REV-002 深化草案 v2：RFM-010 物理隔离优先（Proposed / Request Changes，待独立复审；未批准）](docs/architecture/ADR_RFM-010_PHYSICAL_ISOLATION.md)
+- [RFM-010 生命周期 / Fencing / 恢复协议参考模型（纯 Java，8项测试；非真实隔离 Spike）](docs/spikes/RFM-010_LEASE_PROTOCOL_MODEL.md)
 - [Item Authoring v1 正式规范](docs/architecture/ITEM_AUTHORING_V1.md)
 - [Item Authoring v1 本地验证证据摘要](docs/architecture/evidence/item-authoring-v1-evidence.txt)
 - [Runtime Data Contracts v1 正式规范](docs/architecture/RUNTIME_DATA_CONTRACTS_V1.md)
