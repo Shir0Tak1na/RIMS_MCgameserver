@@ -1,6 +1,6 @@
 # RIMS 手写物品定义与身份契约 v1（Item Authoring v1）
 
-> 状态：2026-12-30 本地实现、自动验证与首轮真实客户端实机演示完成；仅本地提交，无 push、无远端 tag。
+> 状态：2026-12-30 本地实现、自动验证与首轮真实客户端实机演示完成；当时仅本地提交，其后 `fabric/rewrite` 已推送供远程审查，无远端 tag。**2026-12-31 按 [v3.2 状态矩阵](../governance/RIMS_Fabric_Phase_0-2_Status_Matrix_v3.2.md) §6 与 ADR-REV-001：本项是保留的生产子集，不关闭 RFM-012，也不继续扩张依赖未验证风险的生产功能。**
 > 范围：`rims-api` 物品值契约、`rims-data` 严格 JSON 解析与目录读取、`rims-services` Minecraft 物品身份与工厂、`rims-core` 启动/重载与命令。
 
 ## 1. 目标与边界

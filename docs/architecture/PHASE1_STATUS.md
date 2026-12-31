@@ -1,5 +1,7 @@
 # Phase 1 状态与验收证据（RFM-002..006）
 
+> **治理口径（2026-12-31）：** v3.2 三份审查稿及基线缺件见 [治理索引](../governance/README.md)。本页的“全部本地、无 push”“6条声明边”“Risk Spike 未做”等是各自日期的历史快照：其后分支已推送供审查、门禁当前为7条并已同步至 [MODULE_DEPENDENCY_RULES](MODULE_DEPENDENCY_RULES.md)。当前 Spike 自评/独立复核/正式状态以 v3.2 状态矩阵为准；报告自评不等于独立通过，Phase 3 继续 **CLOSED**。
+
 > 时间：2026-12-30  
 > 代码提交：`03cad777e19763f5dd4ba29d93a4016c73ad1ccd0aa832b1219eea4b9580a428`（其后文档提交不改变 JAR）  
 > 约束：全部本地，无 push、无远端 tag、无远端 CI 执行。  

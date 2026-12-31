@@ -1,5 +1,7 @@
 # RIMS Fabric 构建基线（Phase 1 工程门禁实测）
 
+> **历史范围说明（2026-12-31 更新）：** 本文是 2026-12-30 Phase 1 的实测快照，4 项测试、6,392 bytes JAR、6 条依赖边与“风险 Spike 未做”等均为当时状态。其后生产 JAR、测试数与7条声明依赖边已更新，最新版本文义务以 [v3.2 状态矩阵与治理索引](../governance/README.md) 及当前 `fabric/rewrite` 为准；独立复核与 Phase 3 门禁状态不由本文推断。
+
 > 日期：2026-12-30（Asia/Shanghai）  
 > 工程代码提交：`03cad777e19763f5dd4ba29d93a4016c73ad1ccd0aa832b1219eea4b9580a428`（旧版纯 Java 打包为 `bef1b2cc`，M0 原提交 `6bbe665`）  
 > 状态：**构建、4 项单测、模块边界、打包、Dedicated Server、fresh clone 构建与回归烟雾均通过。GitHub Actions 未推送/未远端执行；发布基线未冻结。**
@@ -55,5 +57,5 @@ cd _rims_repo
 
 - GitHub Actions `.github/workflows/build.yml` 已含 `verifyModuleBoundaries` 与 Dedicated Server smoke，本地 YAML 解析通过；未推送，无远端 CI 结果。
 - RFM-004 限定 official server-only、无 Mixin/AccessWidener/客户端源集/资源包/数据生成的高级场景已验证；不能外推到这些未测配置。
-- RFM-005/006 本地证据成立；正式远端 CI 与字节码/ArchUnit 级检查未完成。RFM-007..014 风险 Spike 未做，Phase 3 未启动。
+- RFM-005/006 本地证据成立；正式远端 CI 与字节码/ArchUnit 级检查未完成。截至本文原始快照（2026-12-30 Phase 1）RFM-007..014 风险 Spike 尚未完成；其后已有独立 Spike 分支/报告，但截至 v3.2 状态矩阵均待独立复核，Phase 3 继续 **CLOSED**。现状见 [治理索引](../governance/README.md)，不由历史快照覆盖。
 - 依赖组合稳定用于 Phase 1 工程候选，后续发布版本锁定仍需负责人批准与实际远端 CI/纯原版对照等门禁。

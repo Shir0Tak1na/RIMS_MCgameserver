@@ -1,6 +1,8 @@
 # RIMS Runtime Data Contracts v1
 
-> 状态：**Frozen v1（纯 Java 领域契约基础）**　日期：2026-12-30（Asia/Shanghai）　范围：全部本地，无 push、无远端 tag。
+> 状态：**Frozen v1（纯 Java 领域契约基础）**　日期：2026-12-30（Asia/Shanghai）　范围：历史冻结时为本地实现，当时无 push、无远端 tag；其后分支已推送供远程审查。
+>
+> **2026-12-31 治理口径：** 生产子集保留见 [v3.2 状态矩阵](../governance/RIMS_Fabric_Phase_0-2_Status_Matrix_v3.2.md) §6 与 ADR-REV-001：本契约不自动关闭 RFM-013，不表示真实 JSON/IO、LootService、GameInstance pin 或 reload 生命周期已接线，也不开放 Phase 3。以下测试数、6 条边、33,176-byte `c555…` JAR 等为冻结快照；当前产物与7条边见 [构建证据摘要](evidence/item-authoring-v1-evidence.txt)。
 
 本文是 `rims-api` 中 `io.github.shir0tak1na.rims.api.runtime` 正式生产契约的规范。它把 RFM-013 原型中已验证的配置、Loot、定义束、版本固定与实例随机状态子集提升为可复用契约；**不表示 RFM-013 的完整生产集成已经完成，也不开放 Phase 3。** 可执行规范是生产源码与 `modules/rims-api/src/test/java` 下的契约测试；原型在独立本地分支，`spikes/rfm-013` 不进入生产构建或 JAR。
 
@@ -162,7 +164,7 @@ rims.definition-bundle.v1
 
 v1 **没有**实现也不隐含：JSON/TOML/YAML 或文件 IO、资源重载/数据包生成、Minecraft 注册表适配、配置命令、实际游戏实例/持久化、线程调度或热重载接入、Loot 加权抽取/嵌套展开/概率分布/重复条目抽取策略/奖励发放、LootService、物品/地图目录、完整 RuntimeDataVersion 派生、存档迁移或生产服务器部署。当前 `RimsCore` 只组合手写物品 v1 的启动与命令，未调用本页任何 runtime 契约；v1 类被打包不等于被生命周期调用。
 
-RFM-013 只能标为“**已验证子集已提升为正式契约**”；本契约不关闭 RFM-013 的其余生产集成验证，也不关闭 RFM-026 或 Phase 2 的 RFM-007..012、014。Phase 3（RFM-015+）继续禁止，直到对应风险 Spike 有验证结论或替代方案。全部工作本地完成，未 push/建远端 tag。
+RFM-013 只能标为“**已验证子集已提升为正式契约**”；本契约不关闭 RFM-013 的其余生产集成验证，也不关闭 RFM-026 或 Phase 2 的 RFM-007..012、014。Phase 3（RFM-015+）继续禁止，直到 RFM-007..014 全部经独立复核达到 Gate；报告自评或分支已 push 不构成通过。上述“全部工作本地完成，未 push/建远端 tag”描述的是本次冻结时状态，其后为远程审查已推送既有分支（无远端 tag）。
 
 ## 8. 可复现验证
 

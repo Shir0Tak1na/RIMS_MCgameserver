@@ -2,7 +2,9 @@
 
 R.I.M.S 的 Fabric 服务端模组工作树。旧 Datapack 已冻结为历史基线；`fabric/rewrite` 从空历史开始，不加载旧 `.mcfunction`、scoreboard 或 storage。
 
-## 当前状态（2026-12-30，手写物品定义与身份 v1 本地实现，已完成首轮真实客户端实测）
+## 当前状态（2026-12-31，v3.2 审查稿入库；生产证据仍为物品 v1 快照）
+- **治理基线（v3.2 Review Candidate，非正式归档完成）**：负责人提供的三份 v3.2 修订文件已原文入库：[治理索引](docs/governance/README.md)、[实施规格 v3.2](docs/governance/RIMS_Fabric_Implementation_Specification_v3.2.md)、[路线图 v3.2](docs/governance/RIMS_Fabric_Migration_ADR_Roadmap_v3.2.md)、[Phase 0–2 状态矩阵 v3.2](docs/governance/RIMS_Fabric_Phase_0-2_Status_Matrix_v3.2.md)。**正式归档阻塞：v2.3 实施规格原文、v2.3 路线图原文与 Engineering Plan v1.1 尚未提供；v3.2 是增量修订，不替代 v2.3 全文，不能宣称完整规范基线已入库。**
+- **当前门禁判断**：Phase 3 继续 **CLOSED**。按状态矩阵，报告自评与独立复核、正式 Issue 状态分离：RFM-007/013 自评限定范围通过待复核；RFM-008 因 Chat 缺测不能完整结项；RFM-009 原 per-instance lease 被否定、替代方案待 Spike 级验证；RFM-010 `Inconclusive`；RFM-011 仅 `Scoped Validated` 且依赖 010；RFM-012 限定假设已验证但未完整结项；RFM-014 未开始。生产分支保留 Runtime Data Contracts v1 与 Item Authoring v1，但不视为 RFM-012/013 完整通过，也不继续扩张未验证依赖的生产功能。下方条目为既有生产验证证据，不覆盖状态矩阵。
 
 - 本地集成分支 `fabric/rewrite`（orphan，已推送至 `origin/fabric/rewrite` 供远程审查）；旧 `main`、`origin/main` 与本地冻结 tag 均未动，无远端 tag。
 - **手写物品定义与身份 v1（Item Authoring v1）已落地**：严格 UTF-8 JSON 作者格式、目录读取与定位诊断、原版载体解析与不可变物品目录、带类型/长度约束的每堆属性字符串、原版组件写入和三态身份校验。`config/rims/items` 首次不存在时落盘三个可编辑示例；服务器启动及 op 等级 2 的 `/rimsitem reload` 全量校验后原子发布，坏编辑保留旧目录。`/rimsitem inspect | list | give <id> [count] | reload` 供诊断；**行为仅 `none`，没有技能/发射/消耗等玩法效果**。详见 [Item Authoring v1 规范](docs/architecture/ITEM_AUTHORING_V1.md)。
@@ -15,6 +17,10 @@ R.I.M.S 的 Fabric 服务端模组工作树。旧 Datapack 已冻结为历史基
 
 ## 文档
 
+- [RIMS Fabric 规范与治理索引（v3.2 审查稿、缺件与状态口径）](docs/governance/README.md)
+- [Implementation Specification v3.2（Review Candidate）](docs/governance/RIMS_Fabric_Implementation_Specification_v3.2.md)
+- [Migration ADR & Roadmap v3.2（Review Candidate）](docs/governance/RIMS_Fabric_Migration_ADR_Roadmap_v3.2.md)
+- [Phase 0–2 Status Matrix v3.2（Review Working Matrix）](docs/governance/RIMS_Fabric_Phase_0-2_Status_Matrix_v3.2.md)
 - [Item Authoring v1 正式规范](docs/architecture/ITEM_AUTHORING_V1.md)
 - [Item Authoring v1 本地验证证据摘要](docs/architecture/evidence/item-authoring-v1-evidence.txt)
 - [Runtime Data Contracts v1 正式规范](docs/architecture/RUNTIME_DATA_CONTRACTS_V1.md)
