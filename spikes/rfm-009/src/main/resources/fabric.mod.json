@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "rims-rfm009-spike",
+  "version": "${version}",
+  "name": "RIMS RFM-009 Behavior and Global Rule Arbitration Spike",
+  "description": "Independent experiment for instance-context behavior and durable global gamerule arbitration. Not a production runtime.",
+  "environment": "server",
+  "entrypoints": { "main": ["io.github.shir0tak1na.rims.spike.rules.RimsRuleSpikeMod"] },
+  "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4.1", "java": ">=25", "fabric-api": "*" }
+}
