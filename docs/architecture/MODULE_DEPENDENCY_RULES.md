@@ -13,7 +13,7 @@
 
 根任务 `verifyModuleBoundaries` 在 Gradle `projectsEvaluated` 后收集所有子项目所有 configuration 的 `ProjectDependency`，检查每条声明边的方向，不依赖类名反射，也不会自动放行未知模块。CI/本地命令显式执行该任务。
 
-### 正向结果（2026-12-31，v3.2 §7 文档对齐）
+### 正向结果（2026-12-31，加入独立游戏模块骨架）
 
 ```text
 RIMS_DEPENDENCY ALLOWED :modules:rims-core -> :modules:rims-api [implementation]
@@ -23,10 +23,19 @@ RIMS_DEPENDENCY ALLOWED :modules:rims-core -> :modules:rims-data [implementation
 RIMS_DEPENDENCY ALLOWED :modules:rims-data -> :modules:rims-api [implementation]
 RIMS_DEPENDENCY ALLOWED :modules:rims-persistence -> :modules:rims-api [implementation]
 RIMS_DEPENDENCY ALLOWED :modules:rims-services -> :modules:rims-api [implementation]
-RFM-006 OK: 7 declared project dependency edges checked.
+RIMS_DEPENDENCY ALLOWED :modules:games:bridge -> :modules:rims-api [implementation]
+RIMS_DEPENDENCY ALLOWED :modules:games:colorparty -> :modules:rims-api [implementation]
+RIMS_DEPENDENCY ALLOWED :modules:games:duel -> :modules:rims-api [implementation]
+RIMS_DEPENDENCY ALLOWED :modules:games:fbo -> :modules:rims-api [implementation]
+RIMS_DEPENDENCY ALLOWED :modules:games:opencase -> :modules:rims-api [implementation]
+RIMS_DEPENDENCY ALLOWED :modules:games:pit -> :modules:rims-api [implementation]
+RIMS_DEPENDENCY ALLOWED :modules:games:pubb -> :modules:rims-api [implementation]
+RIMS_DEPENDENCY ALLOWED :modules:games:swon -> :modules:rims-api [implementation]
+RIMS_DEPENDENCY ALLOWED :modules:games:trace -> :modules:rims-api [implementation]
+RFM-006 OK: 16 declared project dependency edges checked.
 ```
 
-实际方向为：core 以 `implementation` 向 api、services、persistence、data 各一条（4 条）；data、persistence、services 各以 `implementation` 依赖 api（3 条），共 7 条。第7条是手写物品解析/加载进入 `rims-data` 后新增的 `data -> api`；旧的“rims-data 不依赖任何自有项目”规则记录已由本节更正。2026-12-31 运行 `./gradlew verifyModuleBoundaries --no-daemon --console=plain`（JDK25）实际输出以上7条 ALLOWED 与 `BUILD SUCCESSFUL`。
+实际方向：平台 7 条边保留；9 个游戏模块各以 `implementation` 只依赖 `:modules:rims-api`，共16条；`rims-core` 不依赖任何游戏模块，它们尚未打进正式 JAR。新游戏模块结构与旧 namespace 映射见 [GAME_MODULE_STRUCTURE.md](GAME_MODULE_STRUCTURE.md)。2026-12-31 实际运行 `./gradlew verifyModuleBoundaries` 输出以上16条 ALLOWED 与 `BUILD SUCCESSFUL`。
 
 ### 负向结果
 
