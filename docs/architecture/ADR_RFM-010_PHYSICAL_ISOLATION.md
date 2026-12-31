@@ -1,9 +1,9 @@
 # ADR-REV-002 深化草案 — RFM-010 Arena 物理隔离优先
 
-- 状态：**Proposed / Request Changes（修订稿 v2，待独立复审；未批准）**
+- 状态：**Proposed / Request Changes（修订稿 v3，待独立复审；未批准）**
 - 日期：2026-12-31（Asia/Shanghai）
 - 关联：v3.2 Roadmap ADR-REV-002、Implementation Specification §6/§9、Roadmap §5/§9（RFM-019/021）、RFM-010 既有报告。
-- 审查状态：独立技术审查认可“优先独占 ServerLevel/物理维度”的方向和 A/B/C/D 取舍，但判定 **Request Changes / 暂缓批准**。本 v2 只补齐决策闭环，不把审查意见写成批准；缺少的 v2.3 原文与 RFM-019/021 原始条款仍待负责人提供并交叉核对。
+- 审查状态：第一轮独立审查认可方向但 Request Changes；v2 补齐生命周期/fencing/恢复文档。**第二轮独立审查（代码+测试级）仍判定 Request Changes**：指出模型 TOCTOU、恢复清零任务、确定性 leaseId、心跳语义、时间校验、启动记录校验、Journal 持久化契约及旧任务隔离证据不足。修订稿 v3 同步吸收 DOC-001～003，并在纯 Java 参考模型 v2 中修复 P0/P1、增加 T09–T18；仍不把意见写成批准，缺少的 v2.3 原文与 RFM-019/021 原始条款仍待交叉核对。
 - 目的：把“逻辑 ownership 不是物理隔离”的实测结论收敛为完整边界协议与可量化 Spike 验收。**本文件不修改生产代码、不改变 RFM-010 `Inconclusive / Blocked`、不解锁 RFM-011、不开放 Phase 3。**
 
 ## 1. 背景与不可接受的风险
@@ -130,6 +130,8 @@ stateDiagram-v2
 
 - 状态转换以持久化状态机记录为权威；内存对象不是授权来源。加载到任何非 AVAILABLE 的旧状态或校验失败，必须先视为不可分配并进入规定的恢复/隔离，不得乐观清零。
 - 仅 `AVAILABLE --RESERVED--> ...` 路径可分配；D 单实例模式可视为逻辑池容量1，仍走相同状态机与清理恢复，而不是绕过。
+- **RESERVED 初始化崩溃规则（DOC-001）：** 只要持久记录为 RESERVED，重启一律 QUARANTINED，不允许自动回 AVAILABLE；RESERVED 阶段可能已加载部分 chunk/创建实体/执行初始化副作用，必须由恢复流程检查/清理并验证后才能可用。
+- **RELEASING 排空预算（DOC-002）：** 最大等待时间、取消策略、任务取消确认、排空超时指标必须在实现中可配置。超时后进入 QUARANTINED，禁止强行清零 activeTasks；不可取消/无法确认结束的任务使维度保持隔离。旧任务终止必须有独立确认，不能用 recovery 标志替代。
 
 ### 7.2 租约记录（每维度单调代数，持久化）
 
@@ -168,6 +170,8 @@ stateDiagram-v2
 
 验收必须同时覆盖普通玩家传送、内部代码直接调用跨维度生成/传送/世界修改、命令方块/数据包函数、portals、管理员授权与未授权绕过；不能只测玩家 `/teleport`。
 
+**管理员权限分级（DOC-003）：** `READ_ONLY_INSPECT` 只读检查；`CONTROLLED_MUTATION` 审计受控修改；`EMERGENCY_QUARANTINE` 仅可立即隔离/撤销授权；`EMERGENCY_RECOVERY` 只能走完整恢复/清理/验收流程。任何管理入口都不能直接把维度提交为 AVAILABLE，也不能绕过 fencing/审计直接写活动世界。
+
 ## 9. 崩溃恢复与 Reset 一致性协议
 
 归还必须是**事务式、持久化分阶段、可重入幂等**流程，而不是普通 reset 调用：
@@ -195,7 +199,7 @@ stateDiagram-v2
 
 只有全部满足才可将 ADR-REV-002 从 Proposed/Request Changes 改为 Accepted：
 
-1. §5 S1、S2、S3 全部测试通过，覆盖本文件 v2 新增测试与可量化通过/失败判据；真实 Dedicated Server 行为与纯逻辑/并发测试均有原始证据。
+1. §5 S1、S2、S3 全部测试通过，覆盖本文件 v3 与 v2 全部新增测试与可量化通过/失败判据；真实 Dedicated Server 行为与纯逻辑/并发测试均有原始证据。第二轮审查 P0（统一原子写入入口、恢复不清零任务、旧任务排空/终止证据）与 P1（随机唯一 leaseId、心跳/任务时间分离、单调时间校验、启动快照校验、Journal 持久化契约）必须全部修复。
 2. §7 生命周期状态机、持久租约字段、fencing 写入顺序与 §9 reset/恢复协议全部落实为可执行 Spike 证据；无未解决的 Critical/Blocker。
 3. 所有崩溃/失败/旧任务迟到/池耗尽/错误路由恢复路径有实际故障注入/强杀/重启证据，不仅文档声明。
 4. B + D 策略、池复用与资源容量、管理员/传送门政策由负责人明确决定；v2.3 原文及 RFM-019/021 原始验收条款已补齐并交叉核对。
@@ -207,6 +211,6 @@ stateDiagram-v2
 |---|---|
 | ADR 状态 | 当前 Request Changes（修订稿 v2，待复审）；未批准 |
 | 审查记录 | 2026-12-31 用户转述独立技术审查：方向认可，生命周期/fencing/恢复/威胁模型/可量化验收不足，Request Changes/暂缓批准；生产冻结，RFM-010 Inconclusive/Blocked，RFM-011 不启动完整 Journal，Phase 3 锁定 |
-| 本次修订响应 | 新增 §7 状态机+租约/fencing、§8 威胁模型、§9 崩溃/reset 协议、§10 性能容量、§11 批准条件、§12 决策记录；S1 增至7项、S2 8项、S3 5项并定义通用证据规则 |
+| 本次修订响应 | v2 新增 §7 状态机+租约/fencing、§8 威胁模型、§9 崩溃/reset 协议、§10 性能容量、§11 批准条件、§12 决策记录；S1 7项、S2 8项、S3 5项。**第二轮独立审查 Request Changes；v3 新增 DOC-001 RESERVED 崩溃一律 quarantine、DOC-002 排空预算/禁止清零计数/取消确认、DOC-003 管理员权限分级；纯 Java 协议模型 v2 修复 P0/P1 并新增 T09–T18，共18项测试；仍待复审。** |
 | 批准结论 | 待重新独立审查，不预填通过/签署人/日期 |
 | 未核对范围 | v2.3 原文、Engineering Plan v1.1 与 RFM-019/021 原始条款仍未提供，不能声称兼容性已验证 |

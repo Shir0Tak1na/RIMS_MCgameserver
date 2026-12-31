@@ -29,7 +29,7 @@
 - 四类状态必须分开：报告自评、证据范围、独立复核、正式 Issue 状态。分支存在、已推送或报告自评通过，都不等于独立复核通过或 Issue 已关闭。
 - Phase 3 保持 **CLOSED**；RFM-007..014 全部经独立复核达到 `Validated` 或 `Rejected + Alternative` 前不得开放 RFM-015。RFM-043 的 Durable Journal / Player Recovery Store / settlement-intent storage 是 Phase 3 生产实现，不等同于 RFM-007/011。
 - 保留已进入生产分支的 Runtime Data Contracts v1 与 Item Authoring v1；按 ADR-REV-001 不把它们当作 RFM-012/013 完整结项，也不继续扩张依赖未验证风险的生产功能。
-- RFM-010 为 `Inconclusive`，ADR-REV-002 “Arena 物理隔离优先”为 `Proposed`；事件守卫仅补充。实现侧已提交深化审查草案 [ADR_RFM-010_PHYSICAL_ISOLATION.md](../architecture/ADR_RFM-010_PHYSICAL_ISOLATION.md)；独立初审认可独占维度方向但结论为 **Request Changes / 暂缓批准**。当前修订稿 v2 仍为 Proposed / Request Changes（待独立复审、未批准、不改变矩阵状态），已补齐生命周期状态机、租约 fencing、跨维度威胁模型、事务式 reset/崩溃恢复、性能容量规划与可量化 S1–S3 验收；建议 B+D 组合（受控专用维度池为近期目标，D 单活动实例须走同一清理恢复协议且不替代 RFM-011）。RFM-011 仅 `Scoped Validated` 子集，依赖 RFM-010，不能提升为完整通过；先完成物理隔离决策，再补 Durable Journal、故障注入与崩溃恢复。
+- RFM-010 为 `Inconclusive`，ADR-REV-002 “Arena 物理隔离优先”为 `Proposed`；事件守卫仅补充。实现侧已提交深化审查草案 [ADR_RFM-010_PHYSICAL_ISOLATION.md](../architecture/ADR_RFM-010_PHYSICAL_ISOLATION.md)；独立初审认可独占维度方向但结论为 **Request Changes / 暂缓批准**。当前修订稿 v3 仍为 Proposed / Request Changes（第二轮独立审查 Request Changes，待复审、未批准、不改变矩阵状态），已补齐生命周期状态机、租约 fencing、跨维度威胁模型、事务式 reset/崩溃恢复、性能容量规划与可量化 S1–S3 验收，并吸收 DOC-001～003；纯 Java 参考协议模型 v2 修复审查 P0/P1、18/18 测试通过，但仍不是 Minecraft 实机隔离或生产持久化证明；建议 B+D 组合（受控专用维度池为近期目标，D 单活动实例须走同一清理恢复协议且不替代 RFM-011）。RFM-011 仅 `Scoped Validated` 子集，依赖 RFM-010，不能提升为完整通过；先完成物理隔离决策，再补 Durable Journal、故障注入与崩溃恢复。
 - RFM-008 因 Chat 缺测不能完整结项；RFM-009 原 per-instance lease 被否定，替代方案尚待规格 §3.4 的 Spike 级验证；RFM-014 为 `Not evidenced / Not started`，应尽早启动。
 - ADR-REV-004 对 `plugins` 线为 `Provisional`：不删除、不合并、不继续扩张，等待负责人决定归属。
 

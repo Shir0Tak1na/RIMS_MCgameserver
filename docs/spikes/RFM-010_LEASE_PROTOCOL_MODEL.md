@@ -1,42 +1,48 @@
-# RFM-010 — ADR-REV-002 v2 生命周期、Fencing 与恢复协议参考模型
+# RFM-010 — ADR-REV-002 生命周期、Fencing 与恢复协议参考模型（v2 修订）
 
 - 日期：2026-12-31（Asia/Shanghai）
-- 分支：`spike/rfm-010-lease-model`，基于 `fabric/rewrite` 提交 `7e0e663f`（ADR v2 Request Changes）。
-- 性质：**纯 Java 协议参考模型与自动测试，不是 Minecraft 物理隔离 Spike，不是生产实现。** ADR-REV-002 仍为 `Proposed / Request Changes`，未批准；RFM-010 仍 `Inconclusive / Blocked`，RFM-011 不启动完整 Journal，Phase 3 继续 CLOSED。
-- 目的：独立审查认为物理隔离方向正确但生命周期状态机、持久租约/fencing、reset/崩溃恢复协议必须先定义并证明。本模型在不接触 Minecraft、世界数据或文件系统的前提下，把这些协议不变量做成可执行、可重复的参考行为，供复审与后续真实 Spike 对照；不将其冒充 S1–S3 实机通过。
+- 分支：`spike/rfm-010-lease-model`，基于 `fabric/rewrite` 提交 `7e0e663f`（ADR v2）与 `90b7ef21`（模型 v1）。本文件/代码为第二轮独立审查后的 v2 修订。
+- 性质：**纯 Java 协议参考模型与自动测试，不是 Minecraft 物理隔离 Spike，不是生产实现。** ADR-REV-002 仍为 `Proposed / Request Changes`（文档修订稿 v3，未批准）；RFM-010 仍 `Inconclusive / Blocked`，RFM-011 不启动完整 Journal，Phase 3 CLOSED。
 
-## 1. 实现范围
+## 1. 对第二轮审查意见的修复
 
-新增隔离纯 Java 子项目 `spikes/rfm-010-model`（`java-library`，不依赖任何生产项目、Fabric 或 Minecraft），主类 `DimensionLeaseProtocol`：
+| 编号 | 修复 |
+|---|---|
+| MODEL-001 | 删除可单独授权后续操作的 `authorizeMutation`；改为唯一受控入口 `executeMutation(Fence, Mutation<T>)`，验证与操作执行在同一同步线性化边界内。RELEASING 无法与已进入边界的写入交错，之后才到达的旧任务被拒；正常任务完成前保持 activeTasks。真实 MC 适配仍须在 Server thread 的串行邮箱执行写入，不得用 Java synchronized 包住世界 tick。 |
+| MODEL-002 | `verifyRecovery` 不再清零 activeTasks；`completeRecovery`、`beginReset` 等要求任务数为0。异常隔离后的旧任务只能由 `acknowledgeTaskTermination(oldFence)` 显式确认终止并递减计数；不可取消/未确认的任务使恢复保持 `TASK_DRAIN_PENDING`，不能完成。 |
+| MODEL-003 | leaseId 改为 `UUID.randomUUID()`；协议维护已发出 UUID 集合并拒绝碰撞，commit 失败回滚集合。generation 继续 `Math.addExact` 溢出 fail-closed。 |
+| MODEL-004 | 拆分 `lastHeartbeat` 与 `lastTaskActivity`；`beginTask` 只更新任务活动时间，不刷新健康心跳。`completeTask/acknowledgeTaskTermination` 更新任务活动时间。 |
+| MODEL-005 | 时间为非负单调纳秒逻辑值（真实实现应取 `System.nanoTime` 域，墙上时间仅审计）；拒绝负时间、回退、负 timeout，用安全差值检测过期。 |
+| MODEL-006 | `LeaseRecord` 增加 formatVersion；`recoverOnStartup` 先完整校验到独立表：格式版本、字段、时间、AVAILABLE 必须无 lease/无任务、非 AVAILABLE 必须有实例/lease/generation≥1、重复 dimensionKey/重复 leaseId 拒绝；任何校验失败毒化整个池（RECOVERY_SNAPSHOT_INVALID），不再后写覆盖。 |
+| MODEL-007 | Journal 文档明确 durable append/fsync/尾部完整性契约，仅内存测试替身；新增 `LeaseJournalCodec` 做 magic/version/长度上限/CRC32/尾随字节完整性帧校验；仍不宣称真实文件持久化或断电安全。 |
+| MODEL-008 | 原过期测试更名 `oldFenceIsRejectedAfterLeaseReuse`，并新增真实线程竞态/队列/T09–T18证据；文档明确模型只证明 fence 拒绝与同步边界，不证明真实旧世界对象已停止（生产还需 server-thread mailbox/取消确认）。 |
 
-- 状态：`AVAILABLE / RESERVED / ACTIVE / RELEASING / RESETTING / QUARANTINED / RECOVERING`；未注册维度或持久状态非 AVAILABLE 一律不可分配。
-- 租约记录：`dimensionKey / state / instanceId / leaseId / generation / createdAt / lastHeartbeat / recoveryPhase / cleanupVerified / activeTasks`。
-- Fence：`(dimensionKey, instanceId, leaseId, generation)`；`authorizeMutation` 只对当前 ACTIVE 且四字段全匹配返回 true。释放进入 RELEASING 后新 mutation/新 task 立即被拒；旧 generation/lease 即使在维度重新分配后也永远被拒，task 完成只允许匹配的 ACTIVE/RELEASING 租约排空。
-- 写前持久化：每次状态转换构造新 `LeaseRecord`，先 `Journal.append(record)` 成功，才更新内存权威记录并返回 fence。注入 `JOURNAL_COMMIT_FAILED` 时旧状态保持，未返回半成品 fence。`reserve` 从 AVAILABLE 生成递增 generation 与新 leaseId；ACTIVE 失败不会留下错误状态。
-- 正常归还：`ACTIVE→RELEASING` 停止接新操作 → 必须完成全部 activeTasks 才可 `RELEASING→RESETTING` → `verifyReset` 写入清理验收 → 只有 `cleanupVerified=true` 且 tasks=0 才可 `completeReset` 提交 AVAILABLE 并清空旧 lease（generation 保留）；下一次分配 generation+1 且 leaseId 不同。
-- 失败/崩溃：初始化/异常退出/reset 失败/租约过期转 QUARANTINED；`recoverOnStartup` 将任何非 AVAILABLE 持久记录转为 QUARANTINED（`CRASH_RECOVERY_REQUIRED`）而不是乐观清零；RESETTING 中途崩溃重启不 AVAILABLE。恢复只能 QUARANTINED→RECOVERING→验证→AVAILABLE，重复 begin/verify/complete 幂等，失败保持/回到 QUARANTINED，generation 不回退。
+## 2. 自动测试（18/18 通过）
 
-## 2. 自动测试（8/8 通过）
+原 8 项继续覆盖：journal 写前顺序/仅 AVAILABLE 可分配、失败注入旧状态保持、完整生命周期与任务排空/代际拒绝、reset 失败/崩溃恢复幂等、RESETTING 中途崩溃不提前可用、**24 线程并发预约恰一成功并逐个 Future.get 检查异常**、过期旧 fence 重用被拒、非法 key/转换拒绝。
 
-`DimensionLeaseProtocolTest`：
+新增第二轮审查要求：
 
-1. `reservationPersistsBeforeFenceAndOnlyAvailableAllocatable`：确认 journal 先记录 AVAILABLE/RESERVED，只有 AVAILABLE 可 reserve，RESERVED 未授权 mutation/release。
-2. `persistenceFailureLeavesPreviousStateAndNoFence`：reserve 日志失败后仍 AVAILABLE generation0；activate 失败仍 RESERVED；重试成功。
-3. `lifecycleDrainsTasksVerifiesResetAndMonotonicGenerationRejectsOldFence`：完整正常流程；未排空 TASK_DRAIN_PENDING；未 verify 不可 completeReset；重用 generation2 新 lease 生效，旧 lease authorize/heartbeat 被拒 STALE_FENCE。
-4. `resetFailureAndCrashStayQuarantinedUntilVerifiedRecoveryAndRecoveryIsIdempotent`：reset 失败 QUARANTINED；从 journal 重启重新 QUARANTINED；旧 fence 不能 beginReset/authorize；重复 begin/verify 幂等，未 verify complete 被拒，complete 后重复返回 false，generation保持。
-5. `midResetCrashNeverBecomesAvailableBeforeCleanRecovery`：RESETTING 已 verify 后模拟重启仍 QUARANTINED，不能 reserve；再次恢复加载仍 QUARANTINED。
-6. `concurrentReservationsGrantExactlyOneLease`：24 个并发线程同时调用 reserve，恰1成功、23 NOT_AVAILABLE，最终 RESERVED generation1。
-7. `leaseExpiryOnlyQuarantinesAndOldTasksCannotMutateAfterReuse`：timeout 只触发 QUARANTINED；恢复重用后新 lease 可写，旧 lease authorize=false、completeTask 被拒。
-8. `malformedKeysAndInvalidTransitionsFailClosed`：非法维度 key、未知维度、generation 不符、非法状态转换全部拒绝。
+- `T09_mutationAuthorizationRaceWithRelease`：写入回调进入后阻塞；释放线程在另一个线程调用 beginRelease，因同一同步边界被阻塞直到 mutation 完成；随后新 mutation / 已过时 mutation 被拒且操作体不执行。
+- `T10_recoveryCannotClearUndrainedTasks`：异常隔离保留 activeTasks=1；恢复 verify 返回 TASK_DRAIN_PENDING，complete 不通过，计数仍1；只有旧任务显式 acknowledge 后才归零、verify 并可完成恢复。
+- `T11_leaseIdIsUniqueAcrossRetries`：同实例、同逻辑输入经过32次分配/归还复用，全部 leaseId 不同；写盘失败后无半成品。
+- `T12_heartbeatDoesNotChangeOnTaskStart`：心跳更新到10后，任务在50启动不刷新 lastHeartbeat；基于心跳的过期在61触发 quarantine，任务时间单独保留，activeTasks仍1。
+- `T13_clockRegressionAndOverflowFailClosed`：负时间、回退、负 timeout 拒绝；非负单调时间差无溢出；generation=Long.MAX_VALUE 恢复为 AVAILABLE 后 reserve 抛 ArithmeticException 且状态/代数不变。
+- `T14_duplicateDimensionRecordsAreRejected`：重复维度毒化池并拒绝分配；未知 formatVersion2、带 lease 的脏 AVAILABLE 均 fail-closed。
+- `T15_malformedJournalTailFailsClosed`：合法帧 roundtrip；截断尾、payload位翻转CRC失败、未知版本、短帧分别报稳定错误码；只证明帧校验不证明磁盘fsync。
+- `T16_staleQueuedMutationRejectedAfterRelease`：任务已排队但尚未调用 write 时维度 RELEASING，队列执行时拒绝 NOT_ACTIVE，操作体未运行。
+- `T17_concurrentRecoveryAndTaskCompletion`：恢复中并发确认旧任务终止与 verifyRecovery；verify 只能在计数归零后成功，竞争后清理验收/完成均一致。
+- `T18_crashAfterJournalAppendBeforeMemoryCommit`：模拟 Journal 已写成功而进程在内存提交前崩溃；旧内存仍 AVAILABLE，重启从 journal 读到 RESERVED 并强制 quarantine，不自动分配。
 
 ## 3. 构建与边界
 
-- 全量门禁 `./gradlew clean build verifyModuleBoundaries verifyPackaging --no-daemon --console=plain`：exit 0，`BUILD SUCCESSFUL in 31s`；生产 92 项测试继续通过，`spikes/rfm-010-model` 8 项通过、0失败/错误；RFM-006 OK 7条声明边；打包门禁通过。生产 JAR 重构建仍 108,854 bytes、SHA-256 `22c39528781070731de0d835c8c21708c2da2f93e88240c40d8a64db1ce75285`。
+- `./gradlew clean build verifyModuleBoundaries verifyPackaging --no-daemon --console=plain` 本轮最终结果见下方证据摘要；生产模块与生产 JAR 不改。
 - 证据摘要：[rfm010-lease-model-evidence.txt](evidence/rfm010-lease-model-evidence.txt)。
 
-## 4. 不能由本模型宣称的结论
+## 4. 仍不能由模型宣称的结论
 
-- **不是 S1 物理隔离证据**：未启动真实 Minecraft Dedicated Server，未创建/删除/加载/卸载任何维度，未验证 TNT/实体/方块/玩家跨 level 隔离或跨维度传送/命令/传送门。
-- **不是 S2/S3 实机证据**：Journal 只是内存接口与注入失败，未实现磁盘 WAL/fsync/原子替换、进程强杀掉电、Minecraft 实体/方块/reset 执行、UI 审计或性能容量。模型只证明参考协议在给定抽象下行为和拒绝路径自洽。
-- **不是完整协议证明**：没有形式化模型检查/穷举所有交错；并发测试只覆盖 24 线程 reserve 单一场景；heartbeat/lease expiry 是逻辑时间，未验证真实时钟漂移/网络调度；没有比较多个维度/池耗尽/管理员跨维路由/维度删除。
-- **生产与门禁不变**：后续须由独立复审接受协议并批准 ADR（或继续 Request Changes），然后才按 v2 §5 在真实 Dedicated Server 上做 S1–S3 及故障注入；此前 RFM-010 仍 `Inconclusive / Blocked`，RFM-011 不启动完整 Durable Journal，Phase 3 锁定。
+- **不是 S1–S3 Minecraft 实机证据**：未启动 Dedicated Server、未创建/加载/卸载真实维度、未验证实体/爆炸/方块/传送/命令/传送门跨界。
+- **不是生产持久化证明**：Journal 只是契约与内存替身；CRC 帧 codec 只证明单帧损坏检测，没有真实 file append/fsync/torn-tail 恢复/掉电/文件系统测试，无生产 FileJournal。
+- **同步模型不是 MC 调度器**：executeMutation 在同一锁内调用短操作；真实世界修改必须投递到 Server thread 并协调 tick/取消/对象引用，不能把模型成功当实际旧任务已停。
+- **不是完整形式化验证**：并发只测指定场景；未验证管理员跨维、真实心跳时钟漂移、多维度池耗尽、真实 reset/性能容量。
+- ADR 仍 Request Changes；独立复审通过前 RFM-010 `Inconclusive / Blocked`，RFM-011/Phase3 保持冻结。后续须由独立审查确认本轮 P0/P1/DOC 修复，再批准真实 Dedicated Server Spike。
