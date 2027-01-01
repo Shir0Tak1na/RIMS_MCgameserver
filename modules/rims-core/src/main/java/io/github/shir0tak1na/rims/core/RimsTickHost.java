@@ -1,11 +1,14 @@
 package io.github.shir0tak1na.rims.core;
 
+import io.github.shir0tak1na.rims.api.match.MatchAlert;
+import io.github.shir0tak1na.rims.api.match.MatchFlow;
 import io.github.shir0tak1na.rims.api.schedule.TickReport;
 import io.github.shir0tak1na.rims.api.schedule.TickScheduler;
 import io.github.shir0tak1na.rims.api.schedule.TickTaskStatus;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -17,9 +20,12 @@ import org.slf4j.LoggerFactory;
  * {@link TickScheduler} at interval {@code 1} and phase {@code 0}, and the composition root drives
  * {@link #advance()} from {@code ServerTickEvents.END_SERVER_TICK}.</p>
  *
- * <p>This is the mount-point skeleton only: every chain counts its invocations and logs at
- * {@code DEBUG} level. Gameplay is migrated chain by chain into the owning game module later; the
- * ids stay stable so the migration is a mechanical replacement of the task bodies.</p>
+ * <p>Every chain counts its invocations and logs at {@code DEBUG} level. The {@code pubb:game/flow}
+ * chain is no longer just a counter: its task body calls {@link MatchFlow#tick()}, the pure-Java port
+ * of the legacy watchdog, and every alert it returns is logged at {@code WARN} and remembered for
+ * {@code /pubbflow}. The remaining chains keep counting until their gameplay is migrated into the
+ * owning game module; the ids stay stable so the migration is a mechanical replacement of the task
+ * bodies.</p>
  *
  * <p>All methods must be called from the server thread.</p>
  */
@@ -43,6 +49,9 @@ public final class RimsTickHost {
             "duel:tick",
             "rims:plan/tick");
 
+    /** The one chain whose body is already migrated: it drives the PUBB match flow state machine. */
+    public static final String MATCH_FLOW_CHAIN_ID = "pubb:game/flow";
+
     /** A heartbeat is logged every this many server ticks, so the chain is visible on a live server. */
     static final int HEARTBEAT_INTERVAL_TICKS = 200;
 
@@ -50,6 +59,8 @@ public final class RimsTickHost {
 
     private final TickScheduler scheduler = new TickScheduler();
     private final Map<String, long[]> chainRuns = new LinkedHashMap<>();
+    private final MatchFlow matchFlow = new MatchFlow();
+    private MatchAlert lastMatchAlert;
 
     private RimsTickHost() {
     }
@@ -66,13 +77,28 @@ public final class RimsTickHost {
     private void mount(String chainId) {
         long[] runs = new long[1];
         chainRuns.put(chainId, runs);
+        boolean matchFlowChain = MATCH_FLOW_CHAIN_ID.equals(chainId);
         scheduler.register(chainId, 1, 0, context -> {
             runs[0]++;
+            if (matchFlowChain) {
+                advanceMatchFlow();
+            }
             if (LOGGER.isDebugEnabled()) {
                 LOGGER.debug("[RIMS] tick chain {} ran at tick {} (runs={})",
                         context.taskId(), context.tick(), runs[0]);
             }
         });
+    }
+
+    /**
+     * One tick of the legacy {@code pubb:game/flow} body: advance the state machine and surface
+     * every alert it raises. Always called from the server thread, inside the tick chain.
+     */
+    private void advanceMatchFlow() {
+        for (MatchAlert alert : matchFlow.tick()) {
+            lastMatchAlert = alert;
+            LOGGER.warn(RimsFlowFormat.alertLogLine(alert));
+        }
     }
 
     /**
@@ -118,6 +144,16 @@ public final class RimsTickHost {
     /** Report of the most recent {@link #advance()}. */
     public TickReport lastReport() {
         return scheduler.lastReport();
+    }
+
+    /** The PUBB match flow driven by the {@code pubb:game/flow} chain; server thread only. */
+    public MatchFlow matchFlow() {
+        return matchFlow;
+    }
+
+    /** Most recent watchdog alert, for {@code /pubbflow}; empty until the first threshold is hit. */
+    public Optional<MatchAlert> lastMatchAlert() {
+        return Optional.ofNullable(lastMatchAlert);
     }
 
     /** Invocations of one mounted chain since the host was created. */

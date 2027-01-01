@@ -57,7 +57,7 @@ v1.1 组件在实机 NBT 中确认：`minecraft:enchantments` 有 sharpness 1 / 
 1. ~~作者格式 v1 无法表达附魔、不可破坏、最大耐久~~ → **已由 Item Authoring v1.1 解决**（`enchantments` / `unbreakable` / `maxDamage`，见 [ITEM_AUTHORING_V1](ITEM_AUTHORING_V1.md)）；六件干扰武器定义已补齐附魔与耐久。
 2. ~~麒麟弓命中未扣自身耐久~~ → **实机已证明由原版弓射击扣耐久**（`damage: 2` / `max_damage: 8`）；无需额外代码。
 3. 战利品管线未移植：`tools/build_loot.py` → `loot_source/pubb` → 543 张 `loot_table` 的生成语义仍在旧 tag 里。
-4. ~~未移植 tick 调度器~~ → 已落地 `api.schedule.TickScheduler`（确定性 `(phase,id)` 排序、一次性延迟、失败隔离、512/4096 上限），并按旧 `rims:tick` 顺序注册 **16 条链**为 interval 1 的骨架（当前只计数，玩法未接）。仍未移植：`/schedule` 延迟链语义、killfeed/stats/hud/rank、zone/mapgen、projectile/trap/bomb/drop、cfg 按钮。
+4. ~~未移植 tick 调度器~~ → 已落地 `api.schedule.TickScheduler`（确定性 `(phase,id)` 排序、一次性延迟、失败隔离、512/4096 上限），并按旧 `rims:tick` 顺序注册 **16 条链**为 interval 1 的骨架（其中 `pubb:game/flow` 已接对局状态机，其余只计数，玩法未接；状态机见 [MATCH_FLOW_V1](MATCH_FLOW_V1.md)）。仍未移植：`/schedule` 延迟链语义、killfeed/stats/hud/rank、zone/mapgen、projectile/trap/bomb/drop、cfg 按钮。
 5. **未做双人实机 PvP 验证**：需要两名真实 26.4.1 客户端同服；当前只有单元测试与打包门禁。
 
 ## 5. 下一批顺序

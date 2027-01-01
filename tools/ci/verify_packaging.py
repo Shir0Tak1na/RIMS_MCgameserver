@@ -115,6 +115,12 @@ REQUIRED_CLASSES = {
     'io/github/shir0tak1na/rims/core/RimsTickCommands.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsTickFormat.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsTickHost.class': 'rims-core',
+    # PUBB match flow v1: pure-Java state machine in rims-api, wiring and /pubbflow in rims-core.
+    'io/github/shir0tak1na/rims/api/match/MatchAlert.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/match/MatchFlow.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/match/MatchState.class': 'rims-api',
+    'io/github/shir0tak1na/rims/core/RimsFlowCommands.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsFlowFormat.class': 'rims-core',
     'io/github/shir0tak1na/rims/data/loot/LootCategory.class': 'rims-data',
     'io/github/shir0tak1na/rims/data/loot/LootPackLoader.class': 'rims-data',
     'io/github/shir0tak1na/rims/data/loot/LootPackLoader$Expanded.class': 'rims-data',

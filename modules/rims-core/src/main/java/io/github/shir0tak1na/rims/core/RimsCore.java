@@ -70,8 +70,12 @@ public final class RimsCore implements ModInitializer {
         RimsTickHost tickHost = RimsTickHost.withLegacyChains();
         ServerTickEvents.END_SERVER_TICK.register(server -> tickHost.advance());
         RimsTickCommands.register(tickHost);
+        RimsFlowCommands.register(tickHost);
         LOGGER.info("[RIMS] tick scheduler mounted {} legacy chain(s) at interval 1, phase 0",
                 RimsTickHost.CHAIN_IDS.size());
+        LOGGER.info("[RIMS] match flow state machine mounted on {}: state={} code={}",
+                RimsTickHost.MATCH_FLOW_CHAIN_ID, tickHost.matchFlow().state(),
+                tickHost.matchFlow().state().code());
         PubbInterferenceAdapter.install(stack -> resolvePubbTool(host, stack));
         // Vanilla item components are bound by the time SERVER_STARTED fires; never compile during onInitialize.
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
