@@ -13,23 +13,38 @@ import java.util.Optional;
 final class RimsMatchFormat {
     private static final String PREFIX = "[RIMS] ";
 
+    /** Prefix of the public round announcements; the legacy {@code tellraw} used {@code [PUBB]}. */
+    private static final String PUBB_PREFIX = "[PUBB] ";
+
     private RimsMatchFormat() {
     }
 
     /**
-     * {@code /pubbgame status}: state, timer, participants, survivors and the last decided outcome.
+     * {@code /pubbgame status}: state, timer, participants, survivors, eliminations, the most recent
+     * elimination and the last decided outcome.
      *
      * @param state current match state
      * @param timer ticks spent in that state
      * @param players registered participants, the legacy {@code #match_players}
      * @param alive participants still alive, the legacy {@code alive}
+     * @param eliminated participants eliminated in this round, {@code players - alive}
+     * @param recent participant eliminated most recently, empty when nobody was eliminated yet
      * @param last last decided outcome of this server run, empty until a round was decided
      */
-    static String statusLine(MatchState state, long timer, int players, int alive,
-            Optional<RimsMatchOffice.Result> last) {
+    static String statusLine(MatchState state, long timer, int players, int alive, int eliminated,
+            Optional<String> recent, Optional<RimsMatchOffice.Result> last) {
         return PREFIX + "pubbgame status: state=" + RimsFlowFormat.stateLabel(state)
                 + " timer=" + timer + " players=" + players + " alive=" + alive
+                + " eliminated=" + eliminated + " recent=" + recentLabel(recent)
                 + " last=" + outcomeLabel(last);
+    }
+
+    /** The most recently eliminated participant, or {@code none}. */
+    static String recentLabel(Optional<String> recent) {
+        if (recent == null || recent.isEmpty()) {
+            return "none";
+        }
+        return recent.get();
     }
 
     /** {@code VICTORY winner=<id>}, {@code DRAW} or {@code none}. */
@@ -79,6 +94,16 @@ final class RimsMatchFormat {
     static String stopped(int clearedPlayers) {
         return PREFIX + "对局已停止：参赛名单清空 " + clearedPlayers + " 人；state="
                 + RimsFlowFormat.stateLabel(MatchState.IDLE);
+    }
+
+    /**
+     * Announcement of one death-caused elimination, broadcast to every player.
+     *
+     * <p>Keeps the legacy {@code [PUBB]} prefix and wording instead of the operator {@code [RIMS]}
+     * feedback, because this line is public round chat, not a command reply.</p>
+     */
+    static String eliminationBroadcast(String id) {
+        return PUBB_PREFIX + id + " 被淘汰";
     }
 
     /** Feedback of {@code /pubbgame eliminate} when the participant was alive. */

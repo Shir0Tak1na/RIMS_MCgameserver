@@ -29,6 +29,11 @@ import net.minecraft.server.permissions.Permissions;
  * {@code status} and the bare command stay open to every source. {@code eliminate} takes the vanilla
  * {@link EntityArgument#player()} selector, so the dispatcher resolves and validates the target and
  * this class never parses a player name itself; no string argument type is used.</p>
+ *
+ * <p>Elimination is no longer command-only: {@link RimsEliminationService} eliminates a participant
+ * from a real death through the same {@link RimsMatchOffice#eliminate(String)} choke point, so
+ * {@code /pubbgame status} reports the command and the death path identically and the manual
+ * subcommand stays as the operator override.</p>
  */
 final class RimsMatchCommands {
     private RimsMatchCommands() {
@@ -63,7 +68,7 @@ final class RimsMatchCommands {
             return 0;
         }
         MatchRoster roster = host.matchOffice().roster();
-        String id = participantId(player);
+        String id = RimsParticipantIds.of(player);
         roster.join(id);
         source.sendSuccess(() -> Component.literal(RimsMatchFormat.joined(id, roster.matchPlayers())), false);
         return 1;
@@ -76,7 +81,7 @@ final class RimsMatchCommands {
             return 0;
         }
         MatchRoster roster = host.matchOffice().roster();
-        String id = participantId(player);
+        String id = RimsParticipantIds.of(player);
         if (!roster.leave(id)) {
             source.sendFailure(Component.literal(RimsMatchFormat.notInRoster(id, roster.matchPlayers())));
             return 0;
@@ -134,13 +139,13 @@ final class RimsMatchCommands {
         if (!requireGamemaster(source, "eliminate")) {
             return 0;
         }
-        MatchRoster roster = host.matchOffice().roster();
-        String id = participantId(target);
-        if (!roster.eliminate(id)) {
+        RimsMatchOffice office = host.matchOffice();
+        String id = RimsParticipantIds.of(target);
+        if (!office.eliminate(id)) {
             source.sendFailure(Component.literal(RimsMatchFormat.eliminateRejected(id)));
             return 0;
         }
-        int alive = roster.aliveCount();
+        int alive = office.roster().aliveCount();
         source.sendSuccess(() -> Component.literal(RimsMatchFormat.eliminated(id, alive)), true);
         return 1;
     }
@@ -149,19 +154,9 @@ final class RimsMatchCommands {
         RimsMatchOffice office = host.matchOffice();
         MatchRoster roster = office.roster();
         source.sendSuccess(() -> Component.literal(RimsMatchFormat.statusLine(office.flow().state(),
-                office.flow().timer(), roster.matchPlayers(), roster.aliveCount(), office.lastOutcome())),
-                false);
+                office.flow().timer(), roster.matchPlayers(), roster.aliveCount(),
+                office.eliminatedCount(), office.lastEliminated(), office.lastOutcome())), false);
         return 1;
-    }
-
-    /**
-     * Participant identity of one command target: the vanilla player name.
-     *
-     * <p>The roster accepts any stable {@code String}, so switching to {@code getUUID()} later only
-     * changes this method and the format tests, never the roster or the office.</p>
-     */
-    private static String participantId(ServerPlayer player) {
-        return player.getName().getString();
     }
 
     private static boolean requireGamemaster(CommandSourceStack source, String action) {

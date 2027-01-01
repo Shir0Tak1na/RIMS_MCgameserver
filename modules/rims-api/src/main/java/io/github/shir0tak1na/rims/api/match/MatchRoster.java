@@ -118,6 +118,35 @@ public final class MatchRoster {
         return alive.remove(checked);
     }
 
+    /**
+     * Whether {@code id} is registered in this roster, alive or already eliminated.
+     *
+     * <p>The death listener asks this before it touches a player: a spectator, an operator or a
+     * player who never ran {@code /pubbgame join} is not part of the round and must not be
+     * eliminated by an unrelated death.</p>
+     *
+     * @param id participant id
+     * @return {@code true} when the id is in the roster
+     * @throws NullPointerException when {@code id} is {@code null}
+     * @throws IllegalArgumentException when {@code id} is blank
+     */
+    public boolean isParticipant(String id) {
+        return participants.contains(requireId(id));
+    }
+
+    /**
+     * Whether {@code id} is a participant the roster still counts as alive; the legacy {@code alive}
+     * tag test.
+     *
+     * @param id participant id
+     * @return {@code true} only for a registered participant that was not eliminated or removed
+     * @throws NullPointerException when {@code id} is {@code null}
+     * @throws IllegalArgumentException when {@code id} is blank
+     */
+    public boolean isAlive(String id) {
+        return alive.contains(requireId(id));
+    }
+
     /** Legacy {@code #match_players}: how many participants the round started with, minus the leavers. */
     public int matchPlayers() {
         return participants.size();

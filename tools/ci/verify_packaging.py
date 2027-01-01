@@ -124,6 +124,10 @@ REQUIRED_CLASSES = {
     # PUBB minimal round orchestration v1: pure-Java roster, office and the /pubbgame command.
     'io/github/shir0tak1na/rims/api/match/MatchRoster.class': 'rims-api',
     'io/github/shir0tak1na/rims/api/match/MatchRoster$Outcome.class': 'rims-api',
+    # Death -> elimination v1: pure-Java phase gate plus the Fabric AFTER_DEATH / AFTER_RESPAWN wiring.
+    'io/github/shir0tak1na/rims/api/match/EliminationRules.class': 'rims-api',
+    'io/github/shir0tak1na/rims/core/RimsEliminationService.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsParticipantIds.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsMatchCommands.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsMatchFormat.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsMatchOffice.class': 'rims-core',

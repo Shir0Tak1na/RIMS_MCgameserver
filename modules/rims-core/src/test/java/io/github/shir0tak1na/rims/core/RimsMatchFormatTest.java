@@ -10,16 +10,31 @@ import org.junit.jupiter.api.Test;
 /** Locks the operator-visible /pubbgame wording without invoking a Minecraft command. */
 class RimsMatchFormatTest {
     @Test
-    void statusLinePinsStateTimerCountsAndTheLastOutcome() {
+    void statusLinePinsStateTimerCountsEliminationsAndTheLastOutcome() {
         assertEquals("[RIMS] pubbgame status: state=RUNNING(4) timer=200 players=2 alive=1"
-                + " last=VICTORY winner=alice",
-                RimsMatchFormat.statusLine(MatchState.RUNNING, 200L, 2, 1,
+                + " eliminated=1 recent=bob last=VICTORY winner=alice",
+                RimsMatchFormat.statusLine(MatchState.RUNNING, 200L, 2, 1, 1, Optional.of("bob"),
                         Optional.of(new RimsMatchOffice.Result(MatchRoster.Outcome.VICTORY, "alice"))));
-        assertEquals("[RIMS] pubbgame status: state=IDLE(0) timer=0 players=0 alive=0 last=none",
-                RimsMatchFormat.statusLine(MatchState.IDLE, 0L, 0, 0, Optional.empty()));
-        assertEquals("[RIMS] pubbgame status: state=SETTLE(6) timer=0 players=3 alive=0 last=DRAW",
-                RimsMatchFormat.statusLine(MatchState.SETTLE, 0L, 3, 0,
+        assertEquals("[RIMS] pubbgame status: state=IDLE(0) timer=0 players=0 alive=0"
+                + " eliminated=0 recent=none last=none",
+                RimsMatchFormat.statusLine(MatchState.IDLE, 0L, 0, 0, 0, Optional.empty(),
+                        Optional.empty()));
+        assertEquals("[RIMS] pubbgame status: state=SETTLE(6) timer=0 players=3 alive=0"
+                + " eliminated=3 recent=carol last=DRAW",
+                RimsMatchFormat.statusLine(MatchState.SETTLE, 0L, 3, 0, 3, Optional.of("carol"),
                         Optional.of(new RimsMatchOffice.Result(MatchRoster.Outcome.DRAW, null))));
+    }
+
+    @Test
+    void recentEliminationLabelPinsTheNoneFallback() {
+        assertEquals("none", RimsMatchFormat.recentLabel(Optional.empty()));
+        assertEquals("none", RimsMatchFormat.recentLabel(null));
+        assertEquals("bob", RimsMatchFormat.recentLabel(Optional.of("bob")));
+    }
+
+    @Test
+    void eliminationBroadcastKeepsTheLegacyPubbPrefix() {
+        assertEquals("[PUBB] bob 被淘汰", RimsMatchFormat.eliminationBroadcast("bob"));
     }
 
     @Test

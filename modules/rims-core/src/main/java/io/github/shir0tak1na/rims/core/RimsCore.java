@@ -72,6 +72,8 @@ public final class RimsCore implements ModInitializer {
         RimsTickCommands.register(tickHost);
         RimsFlowCommands.register(tickHost);
         RimsMatchCommands.register(tickHost);
+        // Death -> elimination: the legacy pubb:game/check.mcfunction rims_death branch, event driven.
+        RimsEliminationService.install(tickHost);
         RimsHudCommands.register(tickHost);
         LOGGER.info("[RIMS] tick scheduler mounted {} legacy chain(s) at interval 1, phase 0; {} at interval {}",
                 RimsTickHost.CHAIN_IDS.size() - 1, RimsTickHost.HUD_CHAIN_ID, RimsTickHost.HUD_INTERVAL_TICKS);
@@ -79,6 +81,8 @@ public final class RimsCore implements ModInitializer {
                 RimsTickHost.MATCH_FLOW_CHAIN_ID, tickHost.matchFlow().state(),
                 tickHost.matchFlow().state().code());
         LOGGER.info("[RIMS] /pubbgame mounted (join|leave|start|go|stop|eliminate|status); roster is command-driven only");
+        LOGGER.info("[RIMS] death -> elimination mounted on ServerLivingEntityEvents.AFTER_DEATH,"
+                + " respawn re-enforcement on ServerPlayerEvents.AFTER_RESPAWN");
         PubbInterferenceAdapter.install(stack -> resolvePubbTool(host, stack));
         // Vanilla item components are bound by the time SERVER_STARTED fires; never compile during onInitialize.
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {

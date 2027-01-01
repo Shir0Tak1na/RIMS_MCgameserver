@@ -181,6 +181,77 @@ class RimsMatchOfficeTest {
     }
 
     @Test
+    void eliminateIsIdempotentAndLeavesTheFlowAlone() {
+        MatchFlow flow = new MatchFlow();
+        RimsMatchOffice office = new RimsMatchOffice(flow);
+        office.roster().join("alice");
+        office.roster().join("bob");
+        assertTrue(office.beginRunning().isEmpty());
+        MatchState state = flow.state();
+        long timer = flow.timer();
+
+        assertTrue(office.eliminate("bob"));
+
+        assertEquals(Optional.of("bob"), office.lastEliminated());
+        assertEquals(1, office.eliminatedCount());
+        assertTrue(office.isParticipant("bob"));
+        assertTrue(office.isEliminated("bob"));
+        assertFalse(office.isEliminated("alice"));
+        assertFalse(office.isEliminated("carol"));
+        assertEquals(state, flow.state());
+        assertEquals(timer, flow.timer());
+        assertEquals(Optional.empty(), office.lastOutcome());
+
+        assertFalse(office.eliminate("bob"));
+        assertFalse(office.eliminate("carol"));
+        assertEquals(Optional.of("bob"), office.lastEliminated());
+        assertEquals(1, office.eliminatedCount());
+        assertEquals(state, flow.state());
+        assertEquals(2, office.roster().matchPlayers());
+        assertEquals(1, office.roster().aliveCount());
+    }
+
+    @Test
+    void aNewRoundForgetsTheLastElimination() {
+        MatchFlow flow = new MatchFlow();
+        RimsMatchOffice office = new RimsMatchOffice(flow);
+        assertTrue(office.start().isEmpty());
+        office.roster().join("alice");
+        office.roster().join("bob");
+        assertTrue(office.eliminate("bob"));
+        assertEquals(Optional.of("bob"), office.lastEliminated());
+
+        assertTrue(office.beginRunning().isEmpty());
+
+        assertEquals(Optional.empty(), office.lastEliminated());
+        assertEquals(1, office.eliminatedCount());
+
+        assertTrue(office.eliminate("alice"));
+        assertEquals(Optional.of("alice"), office.lastEliminated());
+        office.stop();
+        assertEquals(Optional.empty(), office.lastEliminated());
+        assertEquals(0, office.eliminatedCount());
+        assertFalse(office.isParticipant("alice"));
+    }
+
+    @Test
+    void aDeathEliminationIsDecidedByTheNextTick() {
+        MatchFlow flow = new MatchFlow();
+        RimsMatchOffice office = new RimsMatchOffice(flow);
+        office.roster().join("alice");
+        office.roster().join("bob");
+        assertTrue(office.beginRunning().isEmpty());
+
+        assertTrue(office.eliminate("bob"));
+        assertTrue(office.tick());
+
+        assertEquals(MatchState.SETTLE, flow.state());
+        assertEquals("alice", office.lastOutcome().orElseThrow().winnerId());
+        assertEquals(Optional.of("bob"), office.lastEliminated());
+        assertEquals(1, office.eliminatedCount());
+    }
+
+    @Test
     void aVictoryAlwaysNamesItsWinner() {
         assertThrows(IllegalArgumentException.class,
                 () -> new RimsMatchOffice.Result(MatchRoster.Outcome.VICTORY, null));

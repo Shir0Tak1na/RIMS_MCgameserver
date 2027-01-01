@@ -60,6 +60,24 @@ class MatchRosterTest {
     }
 
     @Test
+    void participantAndAliveQueriesMirrorTheTwoSets() {
+        MatchRoster roster = new MatchRoster();
+        roster.join("alice");
+        roster.join("bob");
+        roster.eliminate("bob");
+
+        assertTrue(roster.isParticipant("alice"));
+        assertTrue(roster.isParticipant("bob"));
+        assertFalse(roster.isParticipant("carol"));
+        assertTrue(roster.isAlive("alice"));
+        assertFalse(roster.isAlive("bob"));
+        assertFalse(roster.isAlive("carol"));
+        assertThrows(NullPointerException.class, () -> roster.isParticipant(null));
+        assertThrows(NullPointerException.class, () -> roster.isAlive(null));
+        assertThrows(IllegalArgumentException.class, () -> roster.isAlive(" "));
+    }
+
+    @Test
     void leaveRemovesTheParticipantEntirely() {
         MatchRoster roster = new MatchRoster();
         roster.join("alice");

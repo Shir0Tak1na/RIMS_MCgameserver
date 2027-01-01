@@ -70,6 +70,9 @@ final class RimsMatchOffice {
     private final MatchRoster roster = new MatchRoster();
     private Result lastOutcome;
 
+    /** Participant id of the most recent elimination in this round; {@code null} between rounds. */
+    private String lastEliminatedId;
+
     /**
      * Creates the office for one flow; the caller keeps ownership of that flow and drives its tick.
      *
@@ -94,6 +97,51 @@ final class RimsMatchOffice {
         return Optional.ofNullable(lastOutcome);
     }
 
+    /** Whether {@code id} is registered in the round's roster, alive or already eliminated. */
+    boolean isParticipant(String id) {
+        return roster.isParticipant(id);
+    }
+
+    /** Whether {@code id} is a participant the round has already eliminated. */
+    boolean isEliminated(String id) {
+        return roster.isParticipant(id) && !roster.isAlive(id);
+    }
+
+    /** Participants eliminated in this round: the roster size minus the survivors, the legacy {@code alive} gap. */
+    int eliminatedCount() {
+        return roster.matchPlayers() - roster.aliveCount();
+    }
+
+    /** Participant id of the most recent elimination in this round, empty for a fresh round. */
+    Optional<String> lastEliminated() {
+        return Optional.ofNullable(lastEliminatedId);
+    }
+
+    /**
+     * Eliminates one participant: the roster half of the legacy {@code pubb:game/eliminate}.
+     *
+     * <p>This is the single choke point between a death and the roster, so the office also
+     * remembers the id for {@code /pubbgame status}. The spectator switch, the broadcast and the
+     * survivor recount are server-side effects and stay in {@code RimsEliminationService}: this
+     * class never imports a Minecraft type.</p>
+     *
+     * <p>The call is idempotent - {@link MatchRoster#eliminate(String)} only reports {@code true}
+     * once - and it never touches the flow, so a death that ends the round still leaves the
+     * {@code pubb:game/flow} chain to record the outcome on the next tick.</p>
+     *
+     * @param id participant id
+     * @return {@code true} when the participant was alive and is now eliminated
+     * @throws NullPointerException when {@code id} is {@code null}
+     * @throws IllegalArgumentException when {@code id} is blank
+     */
+    boolean eliminate(String id) {
+        if (!roster.eliminate(id)) {
+            return false;
+        }
+        lastEliminatedId = id;
+        return true;
+    }
+
     /**
      * Starts a new round: {@link MatchState#IDLE} to {@link MatchState#AIRDROP}.
      *
@@ -110,6 +158,7 @@ final class RimsMatchOffice {
         }
         flow.setState(MatchState.AIRDROP);
         lastOutcome = null;
+        lastEliminatedId = null;
         return Optional.empty();
     }
 
@@ -128,6 +177,7 @@ final class RimsMatchOffice {
         }
         flow.setState(MatchState.RUNNING);
         lastOutcome = null;
+        lastEliminatedId = null;
         return Optional.empty();
     }
 
@@ -142,6 +192,8 @@ final class RimsMatchOffice {
         flow.setState(MatchState.SETTLE);
         flow.setState(MatchState.IDLE);
         roster.clear();
+        // The roster the last elimination referred to is gone, so the office forgets it too.
+        lastEliminatedId = null;
     }
 
     /**
