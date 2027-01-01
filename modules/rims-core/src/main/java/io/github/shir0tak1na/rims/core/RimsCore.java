@@ -71,8 +71,9 @@ public final class RimsCore implements ModInitializer {
         ServerTickEvents.END_SERVER_TICK.register(server -> tickHost.advance());
         RimsTickCommands.register(tickHost);
         RimsFlowCommands.register(tickHost);
-        LOGGER.info("[RIMS] tick scheduler mounted {} legacy chain(s) at interval 1, phase 0",
-                RimsTickHost.CHAIN_IDS.size());
+        RimsHudCommands.register(tickHost);
+        LOGGER.info("[RIMS] tick scheduler mounted {} legacy chain(s) at interval 1, phase 0; {} at interval {}",
+                RimsTickHost.CHAIN_IDS.size() - 1, RimsTickHost.HUD_CHAIN_ID, RimsTickHost.HUD_INTERVAL_TICKS);
         LOGGER.info("[RIMS] match flow state machine mounted on {}: state={} code={}",
                 RimsTickHost.MATCH_FLOW_CHAIN_ID, tickHost.matchFlow().state(),
                 tickHost.matchFlow().state().code());
@@ -89,6 +90,21 @@ public final class RimsCore implements ModInitializer {
             } else {
                 LOGGER.warn("RIMS loot catalogue reload rejected: generation={}, pools={}, issues={}",
                         loot.activeGeneration(), loot.activePools(), loot.diagnostics());
+            }
+            // The bar belongs to one server run, so it is created here and refreshed by pubb:hud/tick.
+            RimsHudHost hud = new RimsHudHost(tickHost.matchFlow(),
+                    () -> server.getPlayerList().getPlayers());
+            tickHost.mountHud(hud);
+            LOGGER.info("[RIMS] pubb HUD mounted on {}: interval={} phase={} title={}",
+                    RimsTickHost.HUD_CHAIN_ID, RimsTickHost.HUD_INTERVAL_TICKS,
+                    RimsTickHost.HUD_PHASE_OFFSET, hud.title());
+        });
+        // Drop every viewer before the world goes away, so a reloaded server never inherits the bar.
+        ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
+            RimsHudHost stopped = tickHost.unmountHud();
+            if (stopped != null) {
+                stopped.shutdown();
+                LOGGER.info("[RIMS] pubb HUD removed from all players and unmounted");
             }
         });
     }

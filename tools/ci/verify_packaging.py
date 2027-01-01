@@ -121,6 +121,10 @@ REQUIRED_CLASSES = {
     'io/github/shir0tak1na/rims/api/match/MatchState.class': 'rims-api',
     'io/github/shir0tak1na/rims/core/RimsFlowCommands.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsFlowFormat.class': 'rims-core',
+    # PUBB HUD v1 (slice B): boss-bar presentation, membership sync and /pubbhud.
+    'io/github/shir0tak1na/rims/core/RimsHudCommands.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsHudFormat.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsHudHost.class': 'rims-core',
     'io/github/shir0tak1na/rims/data/loot/LootCategory.class': 'rims-data',
     'io/github/shir0tak1na/rims/data/loot/LootPackLoader.class': 'rims-data',
     'io/github/shir0tak1na/rims/data/loot/LootPackLoader$Expanded.class': 'rims-data',

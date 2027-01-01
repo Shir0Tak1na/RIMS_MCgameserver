@@ -1,7 +1,8 @@
-# PUBB 对局状态机 v1（A 切片：flow 看门狗）
+# PUBB 对局状态机 v1（A 切片：flow 看门狗；B 切片：HUD）
 
 > 更新日期：2027-01-01（Asia/Shanghai）　分支：`feat/pubb-migration`
-> 范围：只搬旧数据包 `pubb:game/flow` 的看门狗语义。HUD、开场/空投保险、存活胜负判定不在本切片。
+> 范围：旧数据包 `pubb:game/flow` 的看门狗语义（A），加上 `pubb:hud/tick` 展示层（B，见 §6）。
+> 开场/空投保险、存活胜负判定仍不在本切片。
 
 ## 1. 状态码（旧 `rims_game` objective）
 
@@ -56,14 +57,35 @@
 
 `MatchFlow` **非线程安全**，只允许在 **服务器线程** 上使用：tick 由 `ServerTickEvents.END_SERVER_TICK` 驱动，命令在服务器线程执行。不要在其它线程读写状态机，也不要缓存它的引用到异步任务里。类内无静态可变状态，测试和未来的每局实例可以共存。
 
-## 6. 未做（诚实记录）
+## 6. HUD（B 切片 v1）
+
+- 服务端 BossBar（`ServerBossEvent`）由 `rims-core` 的 `RimsHudHost` 持有；标题为
+  `R.I.M.S. | <状态中文名> | <timer/20 保留 1 位>s`，`IDLE` 没有计时段，只有 `R.I.M.S. | 空闲`。
+- 颜色：清场/建图 黄、空投 蓝、对局 绿、终局/死斗 红、结算 白（`IDLE` 用白，但此时隐藏）。
+  进度条固定 `1.0`，本版不显示血量/圈。
+- 可见性：`IDLE` → `setVisible(false)` 且清空成员；非 `IDLE` → 对所有在线玩家 `addPlayer`
+  并 `setVisible(true)`。成员在**每次刷新时**按 `PlayerList#getPlayers()` 重新收敛，不挂
+  JOIN/DISCONNECT 监听：刷新本身每 10 tick 跑一次，join/leave/kick 共用同一条幂等路径，不会
+  残留监听器或已下线玩家，代价是最多 0.5 秒延迟。
+- 节奏：`pubb:hud/tick` 由 interval 1 改为 `interval=10, phase=0`（旧 HUD 就是每 10 tick），
+  其余 15 条链保持 interval 1。调度器按 `(phase, id)` 排序，`pubb:game/flow` 先于
+  `pubb:hud/tick` 执行，所以 HUD 读到的是本 tick 自增后的 timer。
+- 生命周期：`SERVER_STARTED` 创建并 `mountHud`；`SERVER_STOPPING` `removeAllPlayers()` +
+  `setVisible(false)` 并卸载，重载不残留。
+- `/pubbhud`：无参数节点，打印 `title=… color=… visible=… members=… lastRefreshTick=…`
+  （未刷新过打印 `never`）。
+
+## 7. 未做（诚实记录）
 
 - `check.mcfunction` 的开场判定、空投保险、存活胜负判定；
-- `pubb:hud/tick` 展示层（B 切片）；
 - 状态机的持久化（服务器重启后从 `IDLE` 重新开始）；
-- 实机验证：只跑过单元测试与打包门禁，尚未在隔离服里用 `/pubbflow set` 走一遍四条看门狗。
+- 实机验证：只跑过单元测试与打包门禁，尚未在隔离服里用 `/pubbflow set` 走一遍四条看门狗，
+  也没有在真客户端上观察 BossBar 的颜色/计时刷新与玩家上下线同步。
 
-## 7. 测试锚点
+## 8. 测试锚点
 
 - `rims-api`: `MatchStateTest`（编码表、`fromCode` 越界）、`MatchFlowTest`（初始值、连续 tick、迁移重置、同状态不重置、四条阈值、去重与再进入、无看门狗状态、`null`）。
-- `rims-core`: `RimsFlowFormatTest`（`/pubbflow` 文案）、`RimsTickHostTest`（链体每 tick 推进状态机、阈值告警被记住）。
+- `rims-core`: `RimsFlowFormatTest`（`/pubbflow` 文案）、`RimsTickHostTest`（链体每 tick 推进状态机、
+  阈值告警被记住、`pubb:hud/tick` 注册为 interval 10/phase 0 且每 10 tick 才刷新 HUD）、
+  `RimsHudFormatTest`（标题/中文名/秒数/颜色/可见性/成员/`/pubbhud` 文案）、`RimsHudHostTest`
+  （隐藏起步、IDLE 与对局刷新、进度固定 1.0、shutdown）。

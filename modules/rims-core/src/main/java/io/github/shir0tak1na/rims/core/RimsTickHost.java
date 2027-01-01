@@ -15,10 +15,13 @@ import org.slf4j.LoggerFactory;
 /**
  * Mod-side replacement for the legacy {@code #minecraft:tick} datapack chain.
  *
- * <p>The frozen datapack called thirteen {@code function} chains from the tick function tag. The
+ * <p>The frozen datapack called sixteen {@code function} chains from the tick function tag. The
  * Mod now owns that loop: {@link #withLegacyChains()} mounts the same ids, in the same order, on a
- * {@link TickScheduler} at interval {@code 1} and phase {@code 0}, and the composition root drives
- * {@link #advance()} from {@code ServerTickEvents.END_SERVER_TICK}.</p>
+ * {@link TickScheduler}, and the composition root drives {@link #advance()} from
+ * {@code ServerTickEvents.END_SERVER_TICK}. Fifteen chains keep the legacy interval {@code 1} and
+ * phase {@code 0}; {@code pubb:hud/tick} is the one exception because the legacy HUD itself only
+ * refreshed every ten ticks, so {@link #HUD_CHAIN_ID} is mounted at interval {@code 10} and phase
+ * {@code 0}.</p>
  *
  * <p>Every chain counts its invocations and logs at {@code DEBUG} level. The {@code pubb:game/flow}
  * chain is no longer just a counter: its task body calls {@link MatchFlow#tick()}, the pure-Java port
@@ -49,8 +52,17 @@ public final class RimsTickHost {
             "duel:tick",
             "rims:plan/tick");
 
-    /** The one chain whose body is already migrated: it drives the PUBB match flow state machine. */
+    /** The chain whose body drives the PUBB match flow state machine. */
     public static final String MATCH_FLOW_CHAIN_ID = "pubb:game/flow";
+
+    /** The chain whose body refreshes the PUBB boss bar; the legacy HUD also ran every ten ticks. */
+    public static final String HUD_CHAIN_ID = "pubb:hud/tick";
+
+    /** Legacy {@code pubb:hud/tick} cadence: one refresh every ten server ticks (half a second). */
+    public static final int HUD_INTERVAL_TICKS = 10;
+
+    /** The HUD chain keeps phase {@code 0}, so it fires on the same ticks as the legacy function. */
+    public static final int HUD_PHASE_OFFSET = 0;
 
     /** A heartbeat is logged every this many server ticks, so the chain is visible on a live server. */
     static final int HEARTBEAT_INTERVAL_TICKS = 200;
@@ -61,6 +73,7 @@ public final class RimsTickHost {
     private final Map<String, long[]> chainRuns = new LinkedHashMap<>();
     private final MatchFlow matchFlow = new MatchFlow();
     private MatchAlert lastMatchAlert;
+    private RimsHudHost hud;
 
     private RimsTickHost() {
     }
@@ -78,10 +91,16 @@ public final class RimsTickHost {
         long[] runs = new long[1];
         chainRuns.put(chainId, runs);
         boolean matchFlowChain = MATCH_FLOW_CHAIN_ID.equals(chainId);
-        scheduler.register(chainId, 1, 0, context -> {
+        boolean hudChain = HUD_CHAIN_ID.equals(chainId);
+        int interval = hudChain ? HUD_INTERVAL_TICKS : 1;
+        int phase = hudChain ? HUD_PHASE_OFFSET : 0;
+        scheduler.register(chainId, interval, phase, context -> {
             runs[0]++;
             if (matchFlowChain) {
                 advanceMatchFlow();
+            }
+            if (hudChain && hud != null) {
+                hud.refresh(context.tick());
             }
             if (LOGGER.isDebugEnabled()) {
                 LOGGER.debug("[RIMS] tick chain {} ran at tick {} (runs={})",
@@ -149,6 +168,33 @@ public final class RimsTickHost {
     /** The PUBB match flow driven by the {@code pubb:game/flow} chain; server thread only. */
     public MatchFlow matchFlow() {
         return matchFlow;
+    }
+
+    /**
+     * Mounts the PUBB boss bar on the {@code pubb:hud/tick} chain; called from
+     * {@code SERVER_STARTED}, because the bar belongs to one server run.
+     *
+     * @param hud bar host to refresh every {@value #HUD_INTERVAL_TICKS} ticks
+     */
+    public void mountHud(RimsHudHost hud) {
+        this.hud = hud;
+    }
+
+    /**
+     * Detaches the mounted bar; called from {@code SERVER_STOPPING} so a stopped server is never
+     * refreshed.
+     *
+     * @return the bar host that was mounted, or {@code null} when none was
+     */
+    public RimsHudHost unmountHud() {
+        RimsHudHost mounted = hud;
+        hud = null;
+        return mounted;
+    }
+
+    /** The bar mounted for the current server run, empty before {@code SERVER_STARTED}. */
+    public Optional<RimsHudHost> hud() {
+        return Optional.ofNullable(hud);
     }
 
     /** Most recent watchdog alert, for {@code /pubbflow}; empty until the first threshold is hit. */
