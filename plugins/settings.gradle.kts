@@ -10,4 +10,5 @@ include(
     "rims-fbo",
     "rims-swon",
     "rims-pubb",
+    "rims-gui",
 )

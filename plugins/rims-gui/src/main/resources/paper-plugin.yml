@@ -1,0 +1,12 @@
+name: RIMSGui
+version: '${version}'
+main: cn.rims.gui.RimsGuiPlugin
+api-version: '${apiVersion}'
+description: R.I.M.S. Comprehensive GUI Configuration & Control Panel
+authors: [Shir0Tak1na, RIMS Studios]
+dependencies:
+  server:
+    RIMSCore:
+      load: BEFORE
+      required: true
+      join-classpath: true

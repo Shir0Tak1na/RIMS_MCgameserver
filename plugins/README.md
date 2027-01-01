@@ -1,6 +1,6 @@
 # R.I.M.S. Paper 插件组（多模块工程）
 
-本目录将 `RIMS_MCgameserver` 数据包按模块拆分为 **9 个独立的 Paper 26.4 插件**（Java 25 + Gradle 9.9.4），所有插件可按需独立装卸。
+本目录将 `RIMS_MCgameserver` 数据包按模块拆分为 **10 个独立的 Paper 26.4 插件**（Java 25 + Gradle 9.9.4），所有插件可按需独立装卸。
 
 ## 模块与依赖
 
@@ -15,6 +15,7 @@
 | `rims-fbo` | 独立玩法 | `rims-core` | ✅ 已实现（3 模式、3 种 MapGen 擂台、临时羊毛与天空补给） |
 | `rims-swon` | 独立玩法 | `rims-core`（可选 `rims-trace`） | ✅ 已实现（全部 40 种灾害、阶段时钟与预告、3 分钟终局等待 + 60 秒 DEATHMATCH） |
 | `rims-pubb` | 独立玩法 | `rims-core`（可选 `rims-trace`） | ✅ 已实现（31 地形模块 240×240 生成、跳伞/缩圈/空投/死斗、4 档逐抽升档战利品、63 异色食物 + 火箭筒/陷阱/干扰器） |
+| `rims-gui` | 综合面板 | `rims-core` | ✅ 已实现（综合控制总面板、通用 YAML 可视化配置编辑器、玩法快捷操作中心、终端菜单物品） |
 
 ## 构建方式
 
@@ -34,7 +35,9 @@ Windows PowerShell：
 
 ## 命令速查
 
-- **核心框架 (`rims-core`)**：
+- **综合配置面板 (`rims-gui`)**：
+  - `/rgui`（别名 `/rimsgui`、`/rims-gui`）：打开综合控制总面板（左键编辑任意插件 `config.yml`，右键快捷控制玩法）
+  - `/rgui item`：领取「R.I.M.S. 综合配置终端」下界之星（右键打开面板）
   - `/rims signup join|leave|status`
   - `/rims plan status|cancel`
   - `/rims music status|stop|lobby`
