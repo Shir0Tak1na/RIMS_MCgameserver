@@ -1,11 +1,12 @@
 {
   "schemaVersion": 1,
-  "id": "rims:pubb/corruption_sword",
+  "id": "rims:interfere_corruption",
   "carrier": "minecraft:golden_sword",
   "displayName": "腐化",
   "lore": [
     "PUBB 扩展武器",
-    "命中将目标的一件物品腐化为灵魂沙或灵魂土"
+    "命中随机把目标 1 件物品变成灵魂沙或灵魂土",
+    "每次命中最多转化 1 件"
   ],
   "maxStackSize": 1,
   "behavior": "none",

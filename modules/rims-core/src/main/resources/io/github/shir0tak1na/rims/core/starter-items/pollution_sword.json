@@ -1,11 +1,12 @@
 {
   "schemaVersion": 1,
-  "id": "rims:pubb/pollution_sword",
+  "id": "rims:interfere_pollution",
   "carrier": "minecraft:iron_sword",
   "displayName": "污染之剑",
   "lore": [
     "PUBB 扩展武器",
-    "命中使目标获得灰色染色玻璃板"
+    "命中使目标获得一片不可堆叠的淡灰色染色玻璃板",
+    "背包已满时掉落在附近"
   ],
   "maxStackSize": 1,
   "behavior": "none",

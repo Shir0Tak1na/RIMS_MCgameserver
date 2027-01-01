@@ -1,11 +1,12 @@
 {
   "schemaVersion": 1,
-  "id": "rims:pubb/erosion_sword",
+  "id": "rims:interfere_erosion",
   "carrier": "minecraft:stone_sword",
   "displayName": "侵蚀",
   "lore": [
     "PUBB 扩展武器",
-    "命中随机侵蚀目标背包中的一件物品"
+    "命中随机摧毁目标 36 格中的 1 件物品",
+    "堆叠多于 1 时只减少 1 个并保留组件"
   ],
   "maxStackSize": 1,
   "behavior": "none",

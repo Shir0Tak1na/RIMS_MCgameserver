@@ -31,10 +31,12 @@ class RimsItemHostTest {
     static final RimsItemId LAUNCHER = new RimsItemId("rims", "pubb/emt_launcher");
     static final RimsItemId COIN = new RimsItemId("rims", "general/coin");
     static final RimsItemId TICKET = new RimsItemId("rims", "misc/stacked_ticket");
-    static final RimsItemId POLLUTION = new RimsItemId("rims", "pubb/pollution_sword");
-    static final RimsItemId EROSION = new RimsItemId("rims", "pubb/erosion_sword");
-    static final RimsItemId TIDY = new RimsItemId("rims", "pubb/tidy_master");
-    static final RimsItemId CORRUPTION = new RimsItemId("rims", "pubb/corruption_sword");
+    static final RimsItemId POLLUTION = new RimsItemId("rims", "interfere_pollution");
+    static final RimsItemId EROSION = new RimsItemId("rims", "interfere_erosion");
+    static final RimsItemId TIDY = new RimsItemId("rims", "interfere_shuffler");
+    static final RimsItemId CORRUPTION = new RimsItemId("rims", "interfere_corruption");
+    static final RimsItemId QILIN = new RimsItemId("rims", "interfere_qilin");
+    static final RimsItemId DISARM = new RimsItemId("rims", "interfere_disarm");
     static final String UNKNOWN_CARRIER = "{\"schemaVersion\":1,\"id\":\"rims:ghost\",\"carrier\":\"minecraft:not_a_real_item\",\"displayName\":\"Ghost\"}";
     static final String VALID_GHOST = "{\"schemaVersion\":1,\"id\":\"rims:ghost\",\"carrier\":\"minecraft:paper\",\"displayName\":\"Ghost\"}";
     @TempDir Path temporary;
@@ -49,6 +51,8 @@ class RimsItemHostTest {
         bindCarrier("stone_sword", 1);
         bindCarrier("golden_sword", 1);
         bindCarrier("stick", 64);
+        bindCarrier("bow", 1);
+        bindCarrier("breeze_rod", 1);
     }
 
     static void bindCarrier(String carrier, int maxStack) {
@@ -68,11 +72,11 @@ class RimsItemHostTest {
         assertTrue(result.accepted(), result.diagnostics().toString());
         assertTrue(result.diagnostics().isEmpty());
         assertEquals(1, result.activeGeneration());
-        assertEquals(7, result.activeDefinitions());
-        assertEquals(7, result.filesRead());
+        assertEquals(9, result.activeDefinitions());
+        assertEquals(9, result.filesRead());
         RimsItemService service = host.current().orElseThrow();
-        assertEquals(7, service.registry().size());
-        assertEquals(java.util.List.of(COIN, TICKET, CORRUPTION, LAUNCHER, EROSION, POLLUTION, TIDY), service.registry().definitions().stream().map(item -> item.id()).toList());
+        assertEquals(9, service.registry().size());
+        assertEquals(java.util.List.of(COIN, CORRUPTION, DISARM, EROSION, POLLUTION, QILIN, TIDY, TICKET, LAUNCHER), service.registry().definitions().stream().map(item -> item.id()).toList());
         ItemStack launcher = service.create(LAUNCHER);
         ItemStack coins = service.create(COIN, 7);
         ItemStack tickets = service.create(TICKET);
@@ -99,8 +103,8 @@ class RimsItemHostTest {
         RimsItemReloadResult syntax = host.reload();
         assertFalse(syntax.accepted());
         assertEquals(1, syntax.activeGeneration());
-        assertEquals(7, syntax.activeDefinitions());
-        assertEquals(7, syntax.filesRead());
+        assertEquals(9, syntax.activeDefinitions());
+        assertEquals(9, syntax.filesRead());
         assertTrue(syntax.diagnostics().stream().anyMatch(line -> line.contains("coin.json") && line.contains("[INVALID_JSON]")));
         assertSame(first, host.current().orElseThrow());
         assertInstanceOf(RimsItemIdentification.Valid.class, first.identify(first.create(COIN)));
@@ -113,19 +117,19 @@ class RimsItemHostTest {
         assertEquals(1, carrier.activeGeneration());
         assertTrue(carrier.diagnostics().stream().anyMatch(line -> line.contains("UNKNOWN_CARRIER") && line.contains("rims:ghost")));
         assertSame(first, host.current().orElseThrow());
-        assertEquals(7, first.registry().size());
+        assertEquals(9, first.registry().size());
 
         Files.writeString(ghost, VALID_GHOST);
         RimsItemReloadResult repaired = host.reload();
         assertTrue(repaired.accepted(), repaired.diagnostics().toString());
         assertEquals(2, repaired.activeGeneration());
-        assertEquals(8, repaired.activeDefinitions());
-        assertEquals(8, repaired.filesRead());
+        assertEquals(10, repaired.activeDefinitions());
+        assertEquals(10, repaired.filesRead());
         RimsItemService second = host.current().orElseThrow();
         assertNotSame(first, second);
-        assertEquals(8, second.registry().size());
+        assertEquals(10, second.registry().size());
         assertTrue(second.isValid(second.create(new RimsItemId("rims", "ghost")), new RimsItemId("rims", "ghost")));
-        assertEquals(7, first.registry().size());
+        assertEquals(9, first.registry().size());
         assertTrue(first.isValid(first.create(COIN), COIN));
     }
 

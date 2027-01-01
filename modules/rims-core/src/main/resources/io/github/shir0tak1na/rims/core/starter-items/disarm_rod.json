@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "rims:interfere_disarm",
+  "carrier": "minecraft:breeze_rod",
+  "displayName": "除你武器",
+  "lore": [
+    "PUBB 扩展武器",
+    "命中销毁目标主手与副手物品",
+    "命中后自身也被消耗"
+  ],
+  "maxStackSize": 1,
+  "behavior": "none",
+  "allowedAttributes": [
+    "tier"
+  ],
+  "attributes": {
+    "tier": "pubb"
+  }
+}

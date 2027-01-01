@@ -17,7 +17,7 @@ import org.junit.jupiter.api.io.TempDir;
 class StarterItemPackTest {
     @TempDir Path temporary;
 
-    @Test void installsThreeBundledJsonFilesOnlyWhenDirectoryIsAbsent() throws IOException {
+    @Test void installsNineBundledJsonFilesOnlyWhenDirectoryIsAbsent() throws IOException {
         Path items = temporary.resolve("config/rims/items");
         assertFalse(Files.exists(items));
         assertTrue(StarterItemPack.ensureInstalled(items));
@@ -25,7 +25,7 @@ class StarterItemPackTest {
         try (var listing = Files.list(items)) {
             names = listing.map(path -> path.getFileName().toString()).collect(Collectors.toSet());
         }
-        assertEquals(Set.of("emt_launcher.json", "coin.json", "stacked_ticket.json", "pollution_sword.json", "erosion_sword.json", "tidy_master.json", "corruption_sword.json"), names);
+        assertEquals(Set.of("emt_launcher.json", "coin.json", "stacked_ticket.json", "pollution_sword.json", "erosion_sword.json", "tidy_master.json", "corruption_sword.json", "qilin_bow.json", "disarm_rod.json"), names);
         Path coin = items.resolve("coin.json");
         assertTrue(Files.readString(coin).contains("\"rims:general/coin\""));
     }

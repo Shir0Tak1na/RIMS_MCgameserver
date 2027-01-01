@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "rims:interfere_qilin",
+  "carrier": "minecraft:bow",
+  "displayName": "麒麟弓",
+  "lore": [
+    "PUBB 扩展武器",
+    "箭矢命中时摧毁目标 40 格中第一件武器或护甲",
+    "耐久仅 8 点"
+  ],
+  "maxStackSize": 1,
+  "behavior": "none",
+  "allowedAttributes": [
+    "tier"
+  ],
+  "attributes": {
+    "tier": "pubb"
+  }
+}

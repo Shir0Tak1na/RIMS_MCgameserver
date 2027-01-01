@@ -1,11 +1,12 @@
 {
   "schemaVersion": 1,
-  "id": "rims:pubb/tidy_master",
-  "carrier": "minecraft:stick",
+  "id": "rims:interfere_shuffler",
+  "carrier": "minecraft:stone_sword",
   "displayName": "整理大师",
   "lore": [
     "PUBB 扩展武器",
-    "命中后随机重排目标的 36 格背包"
+    "命中对目标 36 格做 12 次随机两槽交换",
+    "只交换位置，不增减也不改组件"
   ],
   "maxStackSize": 1,
   "behavior": "none",

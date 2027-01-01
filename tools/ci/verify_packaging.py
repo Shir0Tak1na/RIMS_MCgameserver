@@ -95,6 +95,9 @@ REQUIRED_CLASSES = {
     'io/github/shir0tak1na/rims/games/pubb/items/PubbInterferenceRules.class': 'rims-pubb',
     'io/github/shir0tak1na/rims/games/pubb/items/PubbInterferenceRules$Tool.class': 'rims-pubb',
     'io/github/shir0tak1na/rims/games/pubb/items/PubbInterferenceRules$AttackResult.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/items/PubbInterferenceRules$QilinResult.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/items/PubbInterferenceRules$DisarmResult.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/items/PubbPlayerInventory.class': 'rims-pubb',
     'io/github/shir0tak1na/rims/games/pubb/runtime/PubbInterferenceAdapter.class': 'rims-pubb',
     'io/github/shir0tak1na/rims/games/pubb/runtime/PubbInterferenceAdapter$ToolResolver.class': 'rims-pubb',
     'io/github/shir0tak1na/rims/games/pubb/runtime/PubbInterferenceAdapter$Applied.class': 'rims-pubb',
@@ -110,6 +113,8 @@ REQUIRED_RESOURCES = {
     'io/github/shir0tak1na/rims/core/starter-items/erosion_sword.json': 'rims-core',
     'io/github/shir0tak1na/rims/core/starter-items/tidy_master.json': 'rims-core',
     'io/github/shir0tak1na/rims/core/starter-items/corruption_sword.json': 'rims-core',
+    'io/github/shir0tak1na/rims/core/starter-items/qilin_bow.json': 'rims-core',
+    'io/github/shir0tak1na/rims/core/starter-items/disarm_rod.json': 'rims-core',
 }
 
 
