@@ -1,23 +1,37 @@
 package io.github.shir0tak1na.rims.core;
 
 import io.github.shir0tak1na.rims.api.match.MatchRoster;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * The single arena dimension: resolve {@code rims:arena} and move a player into it.
+ * The single arena dimension: resolve {@code rims:arena}, move a player into it, and keep it clean.
+ *
+ * <h2>Hygiene</h2>
+ * <p>Two world-side operations belong to this class because they need a {@code ServerLevel}:
+ * {@link #ensurePlatform(MinecraftServer)} lays the {@code 15x15} smooth-stone spawn platform once per
+ * server start, and {@link #resetArena(MinecraftServer)} discards every non-player entity and restores
+ * that same platform layer between rounds. Both are idempotent and only ever touch the one platform
+ * layer below the spawn; the geometry itself lives in the pure {@link RimsArenaPlatform}.</p>
  *
  * <h2>Architecture position</h2>
  * <p>RFM-010's near-term architecture B keeps one dedicated, pre-created dimension per active
@@ -37,8 +51,9 @@ import org.slf4j.LoggerFactory;
  * shows {@code arena=missing} instead of failing the operator's round.
  *
  * <h2>Threading</h2>
- * <p>Every method runs on the server thread: they are called from the {@code /pubbgame} handlers and
- * from the death listener, both of which the server invokes on its own thread.</p>
+ * <p>Every method runs on the server thread: they are called from the {@code /pubbgame} handlers, from
+ * the death listener and from {@code SERVER_STARTED}, all of which the server invokes on its own
+ * thread.</p>
  */
 final class RimsArenaService {
     private static final Logger LOGGER = LoggerFactory.getLogger(RimsCore.MOD_ID);
@@ -47,6 +62,12 @@ final class RimsArenaService {
     static final ResourceKey<Level> ARENA_KEY = ResourceKey.create(Registries.DIMENSION,
             Identifier.fromNamespaceAndPath(RimsArenaPlacement.ARENA_NAMESPACE,
                     RimsArenaPlacement.ARENA_PATH));
+
+    /** Silent block flags: clients receive the new state, no neighbour or shape cascade is fired. */
+    private static final int PLATFORM_FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
+
+    /** Result of the most recent {@link #resetArena(MinecraftServer)}; {@code null} before the first. */
+    private static ResetReport lastReset;
 
     private RimsArenaService() {
     }
@@ -130,6 +151,119 @@ final class RimsArenaService {
             dimensionOf.put(RimsParticipantIds.of(online), dimensionId(online));
         }
         return RimsArenaPlacement.arenaPlayers(roster, dimensionOf::get);
+    }
+
+    /**
+     * Lays the {@code 15x15} spawn platform in the arena, one layer below the spawn feet, and reports
+     * how many cells it had to write.
+     *
+     * <p>Called from {@code SERVER_STARTED}, after the datapack and the registries are loaded, so a
+     * freshly started server always has a floor under {@code 0, 100, 0}. The method is idempotent: a
+     * cell that already holds {@code minecraft:smooth_stone} is skipped without a block update, so a
+     * second call writes nothing and a reloaded server does not churn the world.</p>
+     *
+     * <p>Only the one layer is laid. The column beneath the platform is left alone - the frozen
+     * {@code rims:arena} preset keeps its own blocks there, and filling the water below belongs to the
+     * map-generation slice, not to this one.</p>
+     *
+     * @param server the running server, may be {@code null} while no server is attached
+     * @return how many platform cells were actually changed, {@code 0} when the platform was already there
+     */
+    static int ensurePlatform(MinecraftServer server) {
+        Optional<ServerLevel> target = arena(server);
+        if (target.isEmpty()) {
+            LOGGER.warn("[RIMS] arena platform skipped: {} is not loaded; the spawn has no floor yet",
+                    RimsArenaPlacement.ARENA_DIMENSION_ID);
+            return 0;
+        }
+        int written = layPlatform(target.get());
+        if (written == 0) {
+            LOGGER.info("[RIMS] arena platform already present: {} cells at y={} centered on ({}, {})",
+                    RimsArenaPlatform.cells().size(), RimsArenaPlatform.Y, RimsArenaPlatform.CENTER_X,
+                    RimsArenaPlatform.CENTER_Z);
+        } else {
+            LOGGER.info("[RIMS] arena platform laid: {} of {} cells at y={} centered on ({}, {})",
+                    written, RimsArenaPlatform.cells().size(), RimsArenaPlatform.Y,
+                    RimsArenaPlatform.CENTER_X, RimsArenaPlatform.CENTER_Z);
+        }
+        return written;
+    }
+
+    /**
+     * Cleans the arena between rounds: every non-player entity is discarded and the platform layer is
+     * restored to {@code minecraft:smooth_stone}.
+     *
+     * <p>The player entities themselves are never removed - a participant standing in the arena is how
+     * the next round starts. Everything else is: dropped items, arrows, primed TNT, armour stands, item
+     * frames and display entities, all of them through {@link Entity#discard()}. The entity list is
+     * copied before discarding, so removing an entity never invalidates the iteration.</p>
+     *
+     * <p>Block rollback is deliberately flat: only the platform layer is rewritten, so a block a player
+     * placed one layer above the platform survives. A cell that already holds smooth stone is skipped,
+     * which makes a repeated reset a no-op and keeps the reset free of block-update storms (flags
+     * {@code UPDATE_CLIENTS | UPDATE_KNOWN_SHAPE}).</p>
+     *
+     * @param server the running server, may be {@code null} while no server is attached
+     * @return the counts and tick of this clean-up, never {@code null}; all zero when the arena was
+     *         already clean or when it is not loaded
+     */
+    static ResetReport resetArena(MinecraftServer server) {
+        long tick = server == null ? 0L : server.getTickCount();
+        Optional<ServerLevel> target = arena(server);
+        if (target.isEmpty()) {
+            lastReset = new ResetReport(0, 0, tick);
+            LOGGER.warn("[RIMS] arena reset skipped at tick {}: {} is not loaded; nothing removed or restored",
+                    tick, RimsArenaPlacement.ARENA_DIMENSION_ID);
+            return lastReset;
+        }
+        ServerLevel level = target.get();
+        List<Entity> doomed = new ArrayList<>();
+        for (Entity entity : level.getAllEntities()) {
+            if (!(entity instanceof ServerPlayer)) {
+                doomed.add(entity);
+            }
+        }
+        for (Entity entity : doomed) {
+            entity.discard();
+        }
+        int restored = layPlatform(level);
+        ResetReport report = new ResetReport(doomed.size(), restored, tick);
+        lastReset = report;
+        LOGGER.info("[RIMS] arena reset at tick {}: entitiesRemoved={} blocksRestored={}{}",
+                tick, report.entitiesRemoved(), report.blocksRestored(),
+                report.nothingChanged() ? " (arena already clean)" : "");
+        return report;
+    }
+
+    /** The most recent clean-up of this server run, empty until the first {@link #resetArena}. */
+    static Optional<ResetReport> lastReset() {
+        return Optional.ofNullable(lastReset);
+    }
+
+    /** Forgets the previous server run's clean-up; called from {@code SERVER_STARTED}. */
+    static void forgetLastReset() {
+        lastReset = null;
+    }
+
+    /**
+     * Writes {@code minecraft:smooth_stone} into every platform cell that does not hold it yet.
+     *
+     * @param level the loaded arena level
+     * @return how many cells were changed; {@code 0} when the platform was already complete
+     */
+    private static int layPlatform(ServerLevel level) {
+        BlockState smoothStone = Blocks.SMOOTH_STONE.defaultBlockState();
+        int written = 0;
+        for (RimsArenaPlatform.Cell cell : RimsArenaPlatform.cells()) {
+            BlockPos pos = new BlockPos(cell.x(), cell.y(), cell.z());
+            if (level.getBlockState(pos).getBlock() == Blocks.SMOOTH_STONE) {
+                continue;
+            }
+            if (level.setBlock(pos, smoothStone, PLATFORM_FLAGS)) {
+                written++;
+            }
+        }
+        return written;
     }
 
     private static boolean teleport(ServerPlayer player, RimsArenaPlacement.Spawn spawn, boolean spectator) {

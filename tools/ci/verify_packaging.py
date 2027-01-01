@@ -136,6 +136,10 @@ REQUIRED_CLASSES = {
     'io/github/shir0tak1na/rims/core/RimsArenaPlacement.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsArenaPlacement$Spawn.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsArenaService.class': 'rims-core',
+    # Arena hygiene v1: pure spawn-platform geometry, the immutable reset report and the reset.
+    'io/github/shir0tak1na/rims/core/RimsArenaPlatform.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsArenaPlatform$Cell.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/ResetReport.class': 'rims-core',
     # PUBB HUD v1 (slice B): boss-bar presentation, membership sync and /pubbhud.
     'io/github/shir0tak1na/rims/core/RimsHudCommands.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsHudFormat.class': 'rims-core',

@@ -104,6 +104,9 @@ public final class RimsCore implements ModInitializer {
             LOGGER.info("[RIMS] pubb HUD mounted on {}: interval={} phase={} title={}",
                     RimsTickHost.HUD_CHAIN_ID, RimsTickHost.HUD_INTERVAL_TICKS,
                     RimsTickHost.HUD_PHASE_OFFSET, hud.title());
+            // Arena hygiene: one clean report per server run, and the spawn platform before players arrive.
+            RimsArenaService.forgetLastReset();
+            RimsArenaService.ensurePlatform(server);
         });
         // Drop every viewer before the world goes away, so a reloaded server never inherits the bar.
         ServerLifecycleEvents.SERVER_STOPPING.register(server -> {

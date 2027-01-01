@@ -94,6 +94,15 @@ class RimsMatchFormatTest {
     }
 
     @Test
+    void arenaResetLinePinsTheLastResetCountersAndTheTick() {
+        assertEquals("[RIMS] pubbgame arenaReset=none", RimsMatchFormat.arenaResetLine(null));
+        assertEquals("[RIMS] pubbgame arenaReset=3/12 @tick=4200",
+                RimsMatchFormat.arenaResetLine(new ResetReport(3, 12, 4200L)));
+        assertEquals("[RIMS] pubbgame arenaReset=0/0 @tick=0",
+                RimsMatchFormat.arenaResetLine(new ResetReport(0, 0, 0L)));
+    }
+
+    @Test
     void arenaStatusLinePinsTheLoadedStateAndTheArenaPlayerCount() {
         assertEquals("[RIMS] pubbgame arena: arena=loaded arenaPlayers=0",
                 RimsMatchFormat.arenaStatusLine(true, 0));

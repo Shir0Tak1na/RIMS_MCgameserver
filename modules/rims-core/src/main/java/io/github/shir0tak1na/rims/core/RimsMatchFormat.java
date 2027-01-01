@@ -55,6 +55,23 @@ final class RimsMatchFormat {
                 + " arenaPlayers=" + arenaPlayers;
     }
 
+    /**
+     * The third {@code /pubbgame status} line: the most recent arena clean-up of this server run.
+     *
+     * <p>{@code arenaReset=<entitiesRemoved>/<blocksRestored> @tick=<tick>} is the same shape the
+     * {@code /pubbgame stop} feedback uses, so an operator reading the log and chat sees the two
+     * counters in one place. Before the first reset - and right after a server start - the value is
+     * {@code arenaReset=none} instead of a fabricated zero, because no reset has run yet.</p>
+     *
+     * @param report the last clean-up of this server run, {@code null} before the first one
+     */
+    static String arenaResetLine(ResetReport report) {
+        String detail = report == null
+                ? "none"
+                : report.entitiesRemoved() + "/" + report.blocksRestored() + " @tick=" + report.tick();
+        return PREFIX + "pubbgame arenaReset=" + detail;
+    }
+
     /** The most recently eliminated participant, or {@code none}. */
     static String recentLabel(Optional<String> recent) {
         if (recent == null || recent.isEmpty()) {

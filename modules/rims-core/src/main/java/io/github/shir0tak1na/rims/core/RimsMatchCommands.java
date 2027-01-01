@@ -28,7 +28,9 @@ import org.slf4j.LoggerFactory;
  *
  * <p>Three subcommands also move players: {@code join} drops the registering player into the arena,
  * {@code go} drops every still-alive participant there, and {@code status} reports whether the arena
- * dimension is loaded and how many participants are currently inside it.</p>
+ * dimension is loaded, how many participants are currently inside it and the most recent arena
+ * clean-up. {@code stop} also runs the clean-up, so a round ends on the same world state it started
+ * from.</p>
  *
  * <p>Subcommands that change the round - {@code start}, {@code go}, {@code stop}, {@code eliminate} -
  * check {@link Permissions#COMMANDS_GAMEMASTER} inside the handler, exactly like
@@ -171,6 +173,9 @@ final class RimsMatchCommands {
         int cleared = roster.matchPlayers();
         host.matchOffice().stop();
         source.sendSuccess(() -> Component.literal(RimsMatchFormat.stopped(cleared)), true);
+        // The office stays pure Java: the world-side clean-up runs here, outside it.
+        ResetReport reset = RimsArenaService.resetArena(source.getServer());
+        source.sendSuccess(() -> Component.literal(RimsMatchFormat.arenaResetLine(reset)), false);
         return 1;
     }
 
@@ -198,6 +203,8 @@ final class RimsMatchCommands {
         MinecraftServer server = source.getServer();
         source.sendSuccess(() -> Component.literal(RimsMatchFormat.arenaStatusLine(
                 RimsArenaService.loaded(server), RimsArenaService.arenaPlayers(server, roster))), false);
+        source.sendSuccess(() -> Component.literal(RimsMatchFormat.arenaResetLine(
+                RimsArenaService.lastReset().orElse(null))), false);
         return 1;
     }
 
