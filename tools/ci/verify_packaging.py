@@ -132,6 +132,10 @@ REQUIRED_CLASSES = {
     'io/github/shir0tak1na/rims/core/RimsMatchFormat.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsMatchOffice.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsMatchOffice$Result.class': 'rims-core',
+    # Arena dimension + teleport v1: pure placement constants/count plus the Fabric-facing service.
+    'io/github/shir0tak1na/rims/core/RimsArenaPlacement.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsArenaPlacement$Spawn.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsArenaService.class': 'rims-core',
     # PUBB HUD v1 (slice B): boss-bar presentation, membership sync and /pubbhud.
     'io/github/shir0tak1na/rims/core/RimsHudCommands.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsHudFormat.class': 'rims-core',
@@ -215,6 +219,10 @@ REQUIRED_DATA_RESOURCES = {
     'data/rims/tags/enchantment/helmet.json': 'rims-core',
     'data/rims/tags/enchantment/boots.json': 'rims-core',
     'data/rims/tags/enchantment/curse.json': 'rims-core',
+    # Arena dimension: the frozen datapack's rims:arena preset, its dimension type and its world clock.
+    'data/rims/dimension/arena.json': 'rims-core',
+    'data/rims/dimension_type/arena.json': 'rims-core',
+    'data/rims/world_clock/arena.json': 'rims-core',
 }
 
 

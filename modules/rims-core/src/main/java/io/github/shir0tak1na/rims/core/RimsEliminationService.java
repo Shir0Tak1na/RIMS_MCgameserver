@@ -83,8 +83,8 @@ final class RimsEliminationService {
      * <p>Does nothing unless {@link EliminationRules#shouldEliminate(MatchState, boolean, boolean)}
      * accepts the death - a lobby, build or drop death leaves the player alone - and unless the
      * roster still counted them alive. On success the roster drops the participant, the player is
-     * switched to spectator, the elimination is broadcast and logged; the round outcome is left to
-     * the already-mounted decision.</p>
+     * moved to the arena spectator spawn and switched to spectator, the elimination is broadcast and
+     * logged; the round outcome is left to the already-mounted decision.</p>
      *
      * @param host the tick host that owns the round
      * @param player the player that died
@@ -101,7 +101,8 @@ final class RimsEliminationService {
             // The roster disagreed with its own alive set; never announce a second elimination.
             return;
         }
-        player.setGameMode(GameType.SPECTATOR);
+        // The spectator is parked at the arena spectator spawn, not left where they died.
+        RimsArenaService.sendToSpectatorSpawn(player);
         String line = RimsMatchFormat.eliminationBroadcast(id);
         MinecraftServer server = player.level().getServer();
         if (server != null) {

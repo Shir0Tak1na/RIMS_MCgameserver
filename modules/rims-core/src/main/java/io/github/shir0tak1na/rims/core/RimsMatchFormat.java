@@ -39,6 +39,22 @@ final class RimsMatchFormat {
                 + " last=" + outcomeLabel(last);
     }
 
+    /**
+     * The second {@code /pubbgame status} line: whether the arena dimension is loaded and how many
+     * registered participants are standing in it right now.
+     *
+     * <p>Kept as its own line instead of being appended to {@link #statusLine}: the round counters and
+     * the world diagnostics answer different questions, and an operator reading the two replies wants
+     * both verbatim.</p>
+     *
+     * @param arenaLoaded whether {@code rims:arena} resolved to a loaded level
+     * @param arenaPlayers registered participants currently inside the arena
+     */
+    static String arenaStatusLine(boolean arenaLoaded, int arenaPlayers) {
+        return PREFIX + "pubbgame arena: arena=" + (arenaLoaded ? "loaded" : "missing")
+                + " arenaPlayers=" + arenaPlayers;
+    }
+
     /** The most recently eliminated participant, or {@code none}. */
     static String recentLabel(Optional<String> recent) {
         if (recent == null || recent.isEmpty()) {

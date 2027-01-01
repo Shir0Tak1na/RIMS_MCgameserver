@@ -92,4 +92,12 @@ class RimsMatchFormatTest {
                 RimsMatchFormat.outcomeLogLine(
                         new RimsMatchOffice.Result(MatchRoster.Outcome.DRAW, null)));
     }
+
+    @Test
+    void arenaStatusLinePinsTheLoadedStateAndTheArenaPlayerCount() {
+        assertEquals("[RIMS] pubbgame arena: arena=loaded arenaPlayers=0",
+                RimsMatchFormat.arenaStatusLine(true, 0));
+        assertEquals("[RIMS] pubbgame arena: arena=missing arenaPlayers=3",
+                RimsMatchFormat.arenaStatusLine(false, 3));
+    }
 }

@@ -10,17 +10,25 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.Permissions;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * {@code /pubbgame}: the command surface of the minimal PUBB round orchestration.
  *
  * <p>The legacy datapack opened a round from scoreboards written by the lobby and by signs, and the
- * migrated slices still own none of the map generation, airdrop and arena dimension. This command
- * therefore drives the whole round by hand: participants register themselves, an operator starts the
- * round, enters it, eliminates players and stops it. Every transition goes through
- * {@link RimsMatchOffice}, so the state machine and the roster stay in step.</p>
+ * migrated slices still own none of the map generation and airdrop; the only world this command owns
+ * is the single pre-created arena dimension behind {@link RimsArenaService}. This command therefore
+ * drives the whole round by hand: participants register themselves, an operator starts the round,
+ * enters it, eliminates players and stops it. Every transition goes through {@link RimsMatchOffice},
+ * so the state machine and the roster stay in step.</p>
+ *
+ * <p>Three subcommands also move players: {@code join} drops the registering player into the arena,
+ * {@code go} drops every still-alive participant there, and {@code status} reports whether the arena
+ * dimension is loaded and how many participants are currently inside it.</p>
  *
  * <p>Subcommands that change the round - {@code start}, {@code go}, {@code stop}, {@code eliminate} -
  * check {@link Permissions#COMMANDS_GAMEMASTER} inside the handler, exactly like
@@ -36,6 +44,8 @@ import net.minecraft.server.permissions.Permissions;
  * subcommand stays as the operator override.</p>
  */
 final class RimsMatchCommands {
+    private static final Logger LOGGER = LoggerFactory.getLogger(RimsCore.MOD_ID);
+
     private RimsMatchCommands() {
     }
 
@@ -71,6 +81,8 @@ final class RimsMatchCommands {
         String id = RimsParticipantIds.of(player);
         roster.join(id);
         source.sendSuccess(() -> Component.literal(RimsMatchFormat.joined(id, roster.matchPlayers())), false);
+        // A registered participant is dropped into the arena right away; a missing arena only warns.
+        RimsArenaService.sendToArena(player);
         return 1;
     }
 
@@ -121,7 +133,34 @@ final class RimsMatchCommands {
         MatchState after = office.flow().state();
         source.sendSuccess(() -> Component.literal(
                 RimsMatchFormat.transitioned("进入对局", before, after)), true);
+        // The round now runs in the arena: every still-alive participant is moved there.
+        sendAliveToArena(office, source.getServer());
         return 1;
+    }
+
+    /**
+     * Moves every still-alive participant into the arena, resolving each roster id to its online player.
+     *
+     * <p>The roster stores participant ids, not player objects, so the online player is looked up by
+     * name. A participant that is offline is skipped with a warning: a round is never cancelled by a
+     * player who disconnected while the operator entered it.</p>
+     *
+     * @param office the round whose roster names the participants
+     * @param server the running server, {@code null} only while the server is shutting down
+     */
+    private static void sendAliveToArena(RimsMatchOffice office, MinecraftServer server) {
+        if (server == null) {
+            LOGGER.warn("[RIMS] /pubbgame go: no server attached; skipping the arena teleports");
+            return;
+        }
+        for (String id : office.roster().aliveIds()) {
+            ServerPlayer player = server.getPlayerList().getPlayerByName(id);
+            if (player == null) {
+                LOGGER.warn("[RIMS] /pubbgame go: alive participant {} is not online; not sent to the arena", id);
+                continue;
+            }
+            RimsArenaService.sendToArena(player);
+        }
     }
 
     private static int stop(RimsTickHost host, CommandSourceStack source) {
@@ -156,6 +195,9 @@ final class RimsMatchCommands {
         source.sendSuccess(() -> Component.literal(RimsMatchFormat.statusLine(office.flow().state(),
                 office.flow().timer(), roster.matchPlayers(), roster.aliveCount(),
                 office.eliminatedCount(), office.lastEliminated(), office.lastOutcome())), false);
+        MinecraftServer server = source.getServer();
+        source.sendSuccess(() -> Component.literal(RimsMatchFormat.arenaStatusLine(
+                RimsArenaService.loaded(server), RimsArenaService.arenaPlayers(server, roster))), false);
         return 1;
     }
 
