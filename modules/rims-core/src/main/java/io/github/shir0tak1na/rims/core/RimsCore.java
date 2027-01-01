@@ -80,7 +80,7 @@ public final class RimsCore implements ModInitializer {
         LOGGER.info("[RIMS] match flow state machine mounted on {}: state={} code={}",
                 RimsTickHost.MATCH_FLOW_CHAIN_ID, tickHost.matchFlow().state(),
                 tickHost.matchFlow().state().code());
-        LOGGER.info("[RIMS] /pubbgame mounted (join|leave|start|go|stop|eliminate|status); roster is command-driven only");
+        LOGGER.info("[RIMS] /pubbgame mounted (join|leave|start|go|build|stop|eliminate|status); roster and mapgen v0 are command-driven only");
         LOGGER.info("[RIMS] death -> elimination mounted on ServerLivingEntityEvents.AFTER_DEATH,"
                 + " respawn re-enforcement on ServerPlayerEvents.AFTER_RESPAWN");
         PubbInterferenceAdapter.install(stack -> resolvePubbTool(host, stack));
@@ -107,6 +107,8 @@ public final class RimsCore implements ModInitializer {
             // Arena hygiene: one clean report per server run, and the spawn platform before players arrive.
             RimsArenaService.forgetLastReset();
             RimsArenaService.ensurePlatform(server);
+            // Mapgen v0 is command driven: a new server run reports mapgen=idle until /pubbgame build.
+            RimsMapgenService.forgetLastBuild();
         });
         // Drop every viewer before the world goes away, so a reloaded server never inherits the bar.
         ServerLifecycleEvents.SERVER_STOPPING.register(server -> {

@@ -11,6 +11,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.Permissions;
 import org.slf4j.Logger;
@@ -31,6 +32,10 @@ import org.slf4j.LoggerFactory;
  * dimension is loaded, how many participants are currently inside it and the most recent arena
  * clean-up. {@code stop} also runs the clean-up, so a round ends on the same world state it started
  * from.</p>
+ *
+ * <p>{@code build} is the mapgen v0 entry point: it drops the four legacy colour templates into
+ * the arena through {@link RimsMapgenService} and echoes the counters; {@code status} also reports
+ * {@code mapgen=idle|built @tick=<n>} on its own line.</p>
  *
  * <p>Subcommands that change the round - {@code start}, {@code go}, {@code stop}, {@code eliminate} -
  * check {@link Permissions#COMMANDS_GAMEMASTER} inside the handler, exactly like
@@ -63,6 +68,8 @@ final class RimsMatchCommands {
                                 .executes(context -> start(host, context.getSource())))
                         .then(literal("go")
                                 .executes(context -> go(host, context.getSource())))
+                        .then(literal("build")
+                                .executes(context -> build(context.getSource())))
                         .then(literal("stop")
                                 .executes(context -> stop(host, context.getSource())))
                         .then(literal("status")
@@ -179,6 +186,33 @@ final class RimsMatchCommands {
         return 1;
     }
 
+    /**
+     * {@code /pubbgame build}: places the four legacy colour templates with mapgen v0.
+     *
+     * <p>Resolves {@code rims:arena} first and refuses with a chat line when the dimension is not
+     * loaded, because {@link RimsMapgenService#build(ServerLevel)} needs a level. The service never
+     * throws: a missing template or a refused placement becomes a counter and a warning, and this
+     * handler still prints the {@code placed=<n>/<requested>} line plus the ids that did not land.</p>
+     *
+     * @param source the command source that asked for the build
+     * @return {@code 1} when all four templates landed, {@code 0} otherwise
+     */
+    private static int build(CommandSourceStack source) {
+        if (!requireGamemaster(source, "build")) {
+            return 0;
+        }
+        Optional<ServerLevel> arena = RimsArenaService.arena(source.getServer());
+        if (arena.isEmpty()) {
+            source.sendFailure(Component.literal(RimsMapgenFormat.arenaMissing()));
+            return 0;
+        }
+        BuildReport report = RimsMapgenService.build(arena.get());
+        source.sendSuccess(() -> Component.literal(RimsMapgenFormat.builtLine(report)), true);
+        RimsMapgenFormat.failureLine(report)
+                .ifPresent(line -> source.sendFailure(Component.literal(line)));
+        return report.allPlaced() ? 1 : 0;
+    }
+
     private static int eliminate(RimsTickHost host, CommandSourceStack source, ServerPlayer target) {
         if (!requireGamemaster(source, "eliminate")) {
             return 0;
@@ -205,6 +239,8 @@ final class RimsMatchCommands {
                 RimsArenaService.loaded(server), RimsArenaService.arenaPlayers(server, roster))), false);
         source.sendSuccess(() -> Component.literal(RimsMatchFormat.arenaResetLine(
                 RimsArenaService.lastReset().orElse(null))), false);
+        source.sendSuccess(() -> Component.literal(RimsMapgenFormat.statusLine(
+                RimsMapgenService.lastBuild().orElse(null))), false);
         return 1;
     }
 

@@ -140,6 +140,13 @@ REQUIRED_CLASSES = {
     'io/github/shir0tak1na/rims/core/RimsArenaPlatform.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsArenaPlatform$Cell.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/ResetReport.class': 'rims-core',
+    # Mapgen v0: pure layout/report/format plus the Fabric-facing one-pass structure placement.
+    'io/github/shir0tak1na/rims/core/BuildReport.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/BuildReport$Placement.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsMapgenFormat.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsMapgenLayout.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsMapgenLayout$Slot.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsMapgenService.class': 'rims-core',
     # PUBB HUD v1 (slice B): boss-bar presentation, membership sync and /pubbhud.
     'io/github/shir0tak1na/rims/core/RimsHudCommands.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsHudFormat.class': 'rims-core',
@@ -227,6 +234,12 @@ REQUIRED_DATA_RESOURCES = {
     'data/rims/dimension/arena.json': 'rims-core',
     'data/rims/dimension_type/arena.json': 'rims-core',
     'data/rims/world_clock/arena.json': 'rims-core',
+    # Mapgen v0: the four frozen legacy colour structures, copied byte for byte from
+    # _legacy/world_pubb_structure/*.nbt and loadable as rims:blue|green|red|yellow.
+    'data/rims/structure/blue.nbt': 'rims-core',
+    'data/rims/structure/green.nbt': 'rims-core',
+    'data/rims/structure/red.nbt': 'rims-core',
+    'data/rims/structure/yellow.nbt': 'rims-core',
 }
 
 
