@@ -274,7 +274,11 @@ public final class PitSession implements Listener {
                     killer.sendMessage(Component.text("[天坑] 升级！当前 Lv." + kProf.level + "（奖励 +" + levelReward + "G）", NamedTextColor.GOLD));
                 }
             }
-            killer.sendMessage(Component.text("[天坑] 击杀 " + victim.getName() + "：+" + goldGain + "G  +" + xpGain + "XP（" + streak + " 连杀）", NamedTextColor.GREEN));
+            var leftover = killer.getInventory().addItem(new ItemStack(Material.GOLDEN_APPLE, 1));
+            for (ItemStack drop : leftover.values()) {
+                killer.getWorld().dropItemNaturally(killer.getLocation(), drop);
+            }
+            killer.sendMessage(Component.text("[天坑] 击杀 " + victim.getName() + "：+" + goldGain + "G  +" + xpGain + "XP  金苹果 ×1（" + streak + " 连杀）", NamedTextColor.GREEN));
             if (streak == 3 || streak == 5 || streak == 10) {
                 Bukkit.broadcast(Component.text("[天坑] " + killer.getName() + " 已达成 " + streak + " 连杀！", NamedTextColor.GOLD, TextDecoration.BOLD));
             }
@@ -396,6 +400,7 @@ public final class PitSession implements Listener {
 
     private void applyEffects(Player player, PitProfileStore.Profile prof) {
         player.removePotionEffect(PotionEffectType.HEALTH_BOOST);
+        player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, PotionEffect.INFINITE_DURATION, 1, false, false));
         player.addPotionEffect(new PotionEffect(PotionEffectType.JUMP_BOOST, PotionEffect.INFINITE_DURATION, 2, false, false));
         player.addPotionEffect(new PotionEffect(PotionEffectType.SATURATION, PotionEffect.INFINITE_DURATION, 0, false, false));
         int tier = 0;

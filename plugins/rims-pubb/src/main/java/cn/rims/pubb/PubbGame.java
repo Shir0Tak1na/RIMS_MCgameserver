@@ -65,6 +65,7 @@ public final class PubbGame implements RimsGame, Listener {
     private final PubbMapGenerator mapGen;
     private final PubbItemSystem itemSystem;
     private final PubbLootEngine lootEngine;
+    private final PubbZoneEngine zoneEngine = new PubbZoneEngine();
 
     private State state = State.IDLE;
     private int zoneStage = 0; // 0=准备, 1..4=各阶段, 5=终局
@@ -143,7 +144,7 @@ public final class PubbGame implements RimsGame, Listener {
 
     public void debugDropAirDrop() {
         World world = arenaWorld();
-        lootEngine.dropCarePackage(world, zoneCenterX, zoneCenterZ, world.getWorldBorder().getSize() / 2.0);
+        lootEngine.dropCarePackage(world, zoneEngine.curCenterX(), zoneEngine.curCenterZ(), zoneEngine.curHalf());
     }
 
     public void debugNextPhase() {
@@ -198,15 +199,11 @@ public final class PubbGame implements RimsGame, Listener {
         core.gameRules().acquire(world, GameRules.PVP, "pubb", true);
         core.gameRules().acquire(world, GameRules.KEEP_INVENTORY, "pubb", false);
 
-        // 随机终局圈心（位于中心区域 [-60..60]）
+        // 初始化新版粒子双边界毒圈引擎（原版 WorldBorder 固定远方）
         ThreadLocalRandom rng = ThreadLocalRandom.current();
-        this.zoneCenterX = rng.nextInt(-60, 61) + 0.5;
-        this.zoneCenterZ = rng.nextInt(-60, 61) + 0.5;
-
-        WorldBorder border = world.getWorldBorder();
-        border.setCenter(-0.5, -0.5);
-        border.setSize(479.0);
-        border.setDamageAmount(0.25);
+        this.zoneCenterX = rng.nextInt(-50, 51) + 0.5;
+        this.zoneCenterZ = rng.nextInt(-50, 51) + 0.5;
+        zoneEngine.init(world, zoneCenterX, zoneCenterZ);
 
         int lootCount = plugin.getConfig().getInt("loot-count", 100);
         int t1 = plugin.getConfig().getInt("tier1-cutoff", 60);
@@ -261,6 +258,7 @@ public final class PubbGame implements RimsGame, Listener {
         hideZoneBar();
         itemSystem.clearAllTraps();
         lootEngine.clearPlacedBoxes();
+        zoneEngine.reset();
 
         World world = Bukkit.getWorld(PubbMapGenerator.WORLD_NAME);
         if (world != null) {
@@ -287,6 +285,9 @@ public final class PubbGame implements RimsGame, Listener {
 
         List<Player> alive = onlineAlive();
         itemSystem.tick(alive);
+        if (state == State.PLAYING || state == State.FINAL || state == State.DEATHMATCH) {
+            zoneEngine.tick(arenaWorld(), alive);
+        }
 
         switch (state) {
             case AIRDROP -> {
@@ -338,7 +339,10 @@ public final class PubbGame implements RimsGame, Listener {
                 dmThreatCd--;
                 if (dmThreatCd <= 0) {
                     World world = arenaWorld();
-                    Location loc = new Location(world, zoneCenterX, world.getHighestBlockYAt((int) zoneCenterX, (int) zoneCenterZ) + 25, zoneCenterZ);
+                    ThreadLocalRandom rng = ThreadLocalRandom.current();
+                    double tx = zoneEngine.curCenterX() + rng.nextDouble(-Math.max(4.0, zoneEngine.curHalf()), Math.max(4.0, zoneEngine.curHalf()));
+                    double tz = zoneEngine.curCenterZ() + rng.nextDouble(-Math.max(4.0, zoneEngine.curHalf()), Math.max(4.0, zoneEngine.curHalf()));
+                    Location loc = new Location(world, tx, world.getHighestBlockYAt((int) tx, (int) tz) + 25, tz);
                     TNTPrimed tnt = (TNTPrimed) world.spawnEntity(loc, EntityType.TNT);
                     tnt.setFuseTicks(45);
                     double ratio = Math.clamp((double) timerTicks / Math.max(1.0, maxTimerTicks), 0.0, 1.0);
@@ -366,34 +370,31 @@ public final class PubbGame implements RimsGame, Listener {
         this.shrinking = false;
         this.maxTimerTicks = Math.max(5, plugin.getConfig().getInt("prep-seconds", 60)) * 20;
         this.timerTicks = this.maxTimerTicks;
-        Bukkit.broadcast(Component.text("[PUBB] 全员落地！进入准备阶段，搜寻潜影盒物资！", NamedTextColor.GREEN, TextDecoration.BOLD));
+        List<Double> sizes = plugin.getConfig().getDoubleList("border-sizes");
+        double firstTarget = sizes.size() > 1 ? sizes.get(1) : 160.0;
+        zoneEngine.planNextZone(firstTarget, 0);
+        Bukkit.broadcast(Component.text("[PUBB] 全员落地！进入准备阶段，青色粒子墙为下阶段安全区预告！", NamedTextColor.GREEN, TextDecoration.BOLD));
     }
 
     private void advanceZoneStage() {
         World world = arenaWorld();
-        WorldBorder border = world.getWorldBorder();
         List<Integer> waits = plugin.getConfig().getIntegerList("phase-wait-seconds");
         List<Integer> shrinks = plugin.getConfig().getIntegerList("shrink-seconds");
         List<Double> sizes = plugin.getConfig().getDoubleList("border-sizes");
-        List<Double> damages = plugin.getConfig().getDoubleList("border-damages");
 
         if (!shrinking) {
-            // 开始缩圈
             this.shrinking = true;
             int shrinkSec = zoneStage < shrinks.size() ? shrinks.get(zoneStage) : 45;
             double targetSize = (zoneStage + 1) < sizes.size() ? sizes.get(zoneStage + 1) : 7.0;
-            double dmg = zoneStage < damages.size() ? damages.get(zoneStage) : 1.0;
 
-            border.setCenter(zoneCenterX, zoneCenterZ);
-            border.changeSize(targetSize, shrinkSec * 20L);
-            border.setDamageAmount(dmg);
+            zoneEngine.beginShrink(shrinkSec * 20, zoneStage + 1);
             this.maxTimerTicks = shrinkSec * 20;
             this.timerTicks = this.maxTimerTicks;
 
             if (zoneStage >= 4) {
                 this.state = State.FINAL;
                 core.music().playCue(MusicCue.PUBB_FINAL);
-                Bukkit.broadcast(Component.text("[PUBB 终局] 最终缩圈开始（39 → 7）！", NamedTextColor.RED, TextDecoration.BOLD));
+                Bukkit.broadcast(Component.text("[PUBB 终局] 最终缩圈开始（39 → 7，递增真实毒圈伤害）！", NamedTextColor.RED, TextDecoration.BOLD));
             } else {
                 core.music().playCue(MusicCue.PUBB_SHRINK);
                 Bukkit.broadcast(Component.text(
@@ -402,32 +403,33 @@ public final class PubbGame implements RimsGame, Listener {
                 ));
             }
         } else {
-            // 缩圈完成，进入下一阶段等待并投放阶段空投
             this.shrinking = false;
             core.music().stopAll();
             this.zoneStage++;
 
             if (plugin.getConfig().getBoolean("airdrop-enabled", true) && zoneStage <= 4) {
-                lootEngine.dropCarePackage(world, zoneCenterX, zoneCenterZ, border.getSize() / 2.0);
+                lootEngine.dropCarePackage(world, zoneEngine.curCenterX(), zoneEngine.curCenterZ(), zoneEngine.curHalf());
             }
+
+            double nextSize = (zoneStage + 1) < sizes.size() ? sizes.get(zoneStage + 1) : 7.0;
+            zoneEngine.planNextZone(nextSize, zoneStage);
 
             int waitSec = (zoneStage - 1) < waits.size() ? waits.get(zoneStage - 1) : 30;
             this.maxTimerTicks = waitSec * 20;
             this.timerTicks = this.maxTimerTicks;
-            Bukkit.broadcast(Component.text("[PUBB] 第 " + zoneStage + " 阶段安全区已稳定，下一轮缩圈将在 " + waitSec + " 秒后开始。", NamedTextColor.AQUA));
+            Bukkit.broadcast(Component.text("[PUBB] 第 " + zoneStage + " 阶段安全区已稳定，下阶段安全区（青墙）已预告，" + waitSec + " 秒后缩圈。", NamedTextColor.AQUA));
         }
     }
 
     private void beginDeathmatch() {
-        World world = arenaWorld();
         this.state = State.DEATHMATCH;
-        int sec = plugin.getConfig().getInt("deathmatch-seconds", 60);
+        int sec = plugin.getConfig().getInt("deathmatch-seconds", 180);
         this.maxTimerTicks = sec * 20;
         this.timerTicks = this.maxTimerTicks;
         this.dmThreatCd = 160;
-        world.getWorldBorder().changeSize(3.0, sec * 20L);
+        zoneEngine.beginDeathmatchShrink(sec * 20);
         core.music().playCue(MusicCue.PUBB_DEATHMATCH);
-        Bukkit.broadcast(Component.text("[PUBB] DEATHMATCH 死斗开始！安全区收至 3×3，高空 TNT 持续轰炸！", NamedTextColor.DARK_RED, TextDecoration.BOLD));
+        Bukkit.broadcast(Component.text("[PUBB] DEATHMATCH 死斗开始！安全区持续收至 0×0，全图高空威胁加速空投！", NamedTextColor.DARK_RED, TextDecoration.BOLD));
     }
 
     @EventHandler

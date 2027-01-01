@@ -8,7 +8,10 @@ import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
+import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ShapedRecipe;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
 
@@ -28,6 +31,7 @@ public final class PubbPlugin extends JavaPlugin {
         Bukkit.getPluginManager().registerEvents(itemSystem, this);
         Bukkit.getPluginManager().registerEvents(game, this);
         this.tickTask = Bukkit.getScheduler().runTaskTimer(this, game::tick, 1L, 1L);
+        registerTacticRecipes();
 
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
             var giveRocket = Commands.literal("rocket");
@@ -127,7 +131,29 @@ public final class PubbPlugin extends JavaPlugin {
             );
         });
 
-        getLogger().info("RIMSPubb v" + getPluginMeta().getVersion() + " enabled (31 terrain modules loaded).");
+        getLogger().info("RIMSPubb v" + getPluginMeta().getVersion() + " enabled (31 terrain modules + custom zone engine + tactic recipes).");
+    }
+
+    private void registerTacticRecipes() {
+        registerRecipe("recipe_panzerfaust", itemSystem.createRocket(PubbItemSystem.RocketType.PANZER),
+            new String[]{"IGI", "CTC", "IGI"}, 'I', Material.IRON_INGOT, 'G', Material.GUNPOWDER, 'C', Material.COPPER_INGOT, 'T', Material.TNT);
+        registerRecipe("recipe_cluster", itemSystem.createRocket(PubbItemSystem.RocketType.CLUSTER),
+            new String[]{"GTG", "TCT", "GTG"}, 'G', Material.GUNPOWDER, 'T', Material.TNT, 'C', Material.CROSSBOW);
+        registerRecipe("recipe_trap_mine", itemSystem.createTrap(PubbItemSystem.TrapType.MINE),
+            new String[]{" G ", "GTG", " I "}, 'G', Material.GUNPOWDER, 'T', Material.TNT, 'I', Material.IRON_INGOT);
+        registerRecipe("recipe_tracker", itemSystem.createTracker(),
+            new String[]{" R ", "RCR", " R "}, 'R', Material.REDSTONE, 'C', Material.COMPASS);
+    }
+
+    private void registerRecipe(String keyName, org.bukkit.inventory.ItemStack result, String[] shape, Object... ingredients) {
+        NamespacedKey key = new NamespacedKey(this, keyName);
+        Bukkit.removeRecipe(key);
+        ShapedRecipe recipe = new ShapedRecipe(key, result);
+        recipe.shape(shape);
+        for (int i = 0; i < ingredients.length; i += 2) {
+            recipe.setIngredient((Character) ingredients[i], (Material) ingredients[i + 1]);
+        }
+        Bukkit.addRecipe(recipe);
     }
 
     @Override

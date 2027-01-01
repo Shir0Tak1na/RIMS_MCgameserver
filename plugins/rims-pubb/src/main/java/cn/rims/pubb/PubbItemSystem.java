@@ -115,7 +115,9 @@ public final class PubbItemSystem implements Listener {
         Material.COOKED_MUTTON, Material.COOKED_RABBIT, Material.COOKED_COD, Material.COOKED_SALMON,
         Material.BAKED_POTATO, Material.CARROT, Material.GOLDEN_CARROT, Material.MELON_SLICE,
         Material.SWEET_BERRIES, Material.GLOW_BERRIES, Material.COOKIE, Material.PUMPKIN_PIE,
-        Material.BEETROOT, Material.DRIED_KELP, Material.HONEY_BOTTLE, Material.CHORUS_FRUIT
+        Material.BEETROOT, Material.DRIED_KELP, Material.HONEY_BOTTLE, Material.CHORUS_FRUIT,
+        Material.ENCHANTED_GOLDEN_APPLE, Material.BEEF, Material.PORKCHOP, Material.CHICKEN,
+        Material.MUTTON, Material.RABBIT, Material.COD, Material.SALMON
     );
 
     private record DeployedTrap(Location loc, UUID owner, TrapType type, long armedAtMillis) {}
