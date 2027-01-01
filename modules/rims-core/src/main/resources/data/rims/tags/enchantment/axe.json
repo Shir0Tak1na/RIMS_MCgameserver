@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:efficiency",
+    "minecraft:sharpness",
+    "minecraft:fire_aspect",
+    "minecraft:knockback",
+    "minecraft:silk_touch",
+    "minecraft:fortune",
+    "minecraft:unbreaking",
+    "minecraft:mending"
+  ]
+}

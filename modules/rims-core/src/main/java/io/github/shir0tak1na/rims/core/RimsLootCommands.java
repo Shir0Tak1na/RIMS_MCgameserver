@@ -11,6 +11,7 @@ import java.util.concurrent.ThreadLocalRandom;
 import java.util.random.RandomGenerator;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.commands.arguments.IdentifierArgument;
 import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -78,6 +79,8 @@ final class RimsLootCommands {
             return 0;
         }
         ServerPlayer player = source.getPlayer();
+        // The running server owns the data-driven enchantment registry; the draw applies modifiers against it.
+        HolderLookup.Provider registries = source.getServer().registryAccess();
         RandomGenerator random = ThreadLocalRandom.current();
         for (int index = 1; index <= draws; index++) {
             int ordinal = index;
@@ -89,21 +92,29 @@ final class RimsLootCommands {
                         RimsLootFormat.drawFailedLine(ordinal, String.valueOf(rejected.getMessage()))));
                 return 0;
             }
-            if (player == null) {
-                // Console and RCON never receive items: the draw is reported, nothing is granted.
-                source.sendSuccess(() -> Component.literal(
-                        RimsLootFormat.drawLine(ordinal, result.itemId(), result.count())), false);
-                continue;
-            }
             Identifier itemId = Identifier.tryParse(result.itemId());
             Item item = itemId == null ? null : BuiltInRegistries.ITEM.getValue(itemId);
+            if (player == null) {
+                // Console and RCON never receive items: the draw is reported with the modifiers it rolled.
+                List<String> summary = item == null || item == Items.AIR
+                        ? List.of()
+                        : LootModifierApplier.apply(new ItemStack(item, result.count()), result.modifiers(),
+                                registries, random).descriptions();
+                source.sendSuccess(() -> Component.literal(
+                        RimsLootFormat.drawLine(ordinal, result.itemId(), result.count(), summary)), false);
+                continue;
+            }
             if (item == null || item == Items.AIR) {
                 source.sendFailure(Component.literal(RimsLootFormat.drawUnknownItem(result.itemId())));
                 return 0;
             }
-            boolean dropped = grant(player, item, result.count());
+            // A drawn stack is enriched before it reaches the inventory, so a partial grant still carries
+            // the same enchantments, damage and lore on every split-off stack.
+            LootModifierApplier.Applied enriched = LootModifierApplier.apply(new ItemStack(item, result.count()),
+                    result.modifiers(), registries, random);
+            boolean dropped = grant(player, enriched.stack());
             player.sendSystemMessage(Component.literal(
-                    RimsLootFormat.drawLine(ordinal, result.itemId(), result.count())));
+                    RimsLootFormat.drawLine(ordinal, result.itemId(), result.count(), enriched.descriptions())));
             if (dropped) {
                 player.sendSystemMessage(Component.literal(
                         RimsLootFormat.drawDroppedLine(result.itemId(), result.count())));
@@ -113,13 +124,13 @@ final class RimsLootCommands {
     }
 
     /** Adds every stack that fits to the real inventory and drops the remainder as an item entity. */
-    private static boolean grant(ServerPlayer player, Item item, int count) {
-        int chunkSize = Math.max(1, item.getDefaultMaxStackSize());
-        int remaining = count;
+    private static boolean grant(ServerPlayer player, ItemStack template) {
+        int chunkSize = Math.max(1, template.getMaxStackSize());
+        int remaining = template.getCount();
         boolean droppedAny = false;
         while (remaining > 0) {
             int chunk = Math.min(remaining, chunkSize);
-            ItemStack stack = new ItemStack(item, chunk);
+            ItemStack stack = template.copyWithCount(chunk);
             if (!player.getInventory().add(stack)) {
                 player.drop(stack.copy(), false, Prediction.SERVER_ONLY);
                 droppedAny = true;
@@ -156,7 +167,7 @@ final class RimsLootCommands {
             return 0;
         }
         source.sendSuccess(() -> Component.literal(RimsLootFormat.showHeader(pool, table.counts(poolId))), false);
-        for (String line : RimsLootFormat.showEntries(pool, table.counts(poolId))) {
+        for (String line : RimsLootFormat.showEntries(pool, table.counts(poolId), table.modifiers(poolId))) {
             source.sendSuccess(() -> Component.literal(line), false);
         }
         return 1;

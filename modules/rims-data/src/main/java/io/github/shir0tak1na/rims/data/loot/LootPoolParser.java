@@ -1,6 +1,7 @@
 package io.github.shir0tak1na.rims.data.loot;
 
 import io.github.shir0tak1na.rims.api.loot.CountRange;
+import io.github.shir0tak1na.rims.api.loot.LootModifier;
 import io.github.shir0tak1na.rims.api.runtime.LootCatalog;
 import io.github.shir0tak1na.rims.api.runtime.LootEntry;
 import io.github.shir0tak1na.rims.api.runtime.LootPool;
@@ -33,6 +34,11 @@ import java.util.regex.Pattern;
  *
  * <p>Tags are not resolved here because one file cannot know what {@code tags.json} declares; the
  * parser keeps {@link EntryDraft.Tag} in place and the loader expands it in entry order.
+ *
+ * <p>Schema 2 also accepts an optional {@code modifiers} array on item and tag entries: draw-time
+ * enchantment, durability and presentation changes, validated here because the grammar is per-entry.
+ * The modifiers travel with the entry through tag expansion; a pool reference cannot declare them
+ * because it draws the target entry's own modifiers.
  */
 public final class LootPoolParser {
     /** Oldest authoring schema accepted by this parser: weighted pools without counts or tags. */
@@ -52,13 +58,29 @@ public final class LootPoolParser {
             Set.of("schemaVersion", "id", "entries", "defaults", "tier", "category");
     private static final List<String> V2_POOL_FIELDS = List.of("defaults", "tier", "category");
     private static final Set<String> ENTRY_FIELDS_V1 = Set.of("item", "pool", "weight");
-    private static final Set<String> ENTRY_FIELDS_V2 = Set.of("item", "tag", "pool", "weight", "count");
-    private static final List<String> V2_ENTRY_FIELDS = List.of("tag", "count");
+    private static final Set<String> ENTRY_FIELDS_V2 =
+            Set.of("item", "tag", "pool", "weight", "count", "modifiers");
+    private static final List<String> V2_ENTRY_FIELDS = List.of("tag", "count", "modifiers");
     private static final Set<String> DEFAULTS_FIELDS = Set.of("weight", "count");
+    private static final Set<String> MODIFIER_FIELDS_ENCHANT_RANDOMLY = Set.of("type", "group", "levels");
+    private static final Set<String> MODIFIER_FIELDS_ENCHANT_CURSE =
+            Set.of("type", "group", "levels", "chance");
+    private static final Set<String> MODIFIER_FIELDS_SET_ENCHANTMENTS = Set.of("type", "enchantments");
+    private static final Set<String> MODIFIER_FIELDS_SET_DAMAGE = Set.of("type", "range");
+    private static final Set<String> MODIFIER_FIELDS_SET_COMPONENTS = Set.of("type", "lore");
+    private static final List<String> MODIFIER_TYPES = List.of(LootModifier.TYPE_ENCHANT_RANDOMLY,
+            LootModifier.TYPE_ENCHANT_CURSE, LootModifier.TYPE_SET_ENCHANTMENTS, LootModifier.TYPE_SET_DAMAGE,
+            LootModifier.TYPE_SET_COMPONENTS);
+    private static final int MAX_LEVEL = LootModifier.MAX_LEVEL;
+    private static final int MAX_LORE_LINES = LootModifier.MAX_LORE_LINES;
+    private static final int MAX_LORE_LINE_LENGTH = LootModifier.MAX_LORE_LINE_LENGTH;
 
     private LootPoolParser() {}
 
-    /** One authored entry before tag expansion; {@code count} is the already-resolved stack range. */
+    /**
+     * One authored entry before tag expansion; {@code count} is the already-resolved stack range and
+     * {@code modifiers} the draw-time recipe, in declaration order.
+     */
     public sealed interface EntryDraft permits EntryDraft.Item, EntryDraft.Tag, EntryDraft.Pool {
         /** Resolved weight: entry value, else file defaults, else 1. */
         int weight();
@@ -66,14 +88,38 @@ public final class LootPoolParser {
         /** Resolved stack-size range: entry value, else file defaults, else {@code [1,1]}. */
         CountRange count();
 
-        /** Leaf that names a concrete item id. */
-        record Item(String itemId, int weight, CountRange count) implements EntryDraft {}
+        /** Draw-time modifiers in declaration order; never null and never containing null. */
+        List<LootModifier> modifiers();
 
-        /** Request to splice every item of a declared tag in place, keeping weight and count. */
-        record Tag(String tagId, int weight, CountRange count) implements EntryDraft {}
+        /** Leaf that names a concrete item id. */
+        record Item(String itemId, int weight, CountRange count, List<LootModifier> modifiers) implements EntryDraft {
+            public Item {
+                Objects.requireNonNull(itemId, "itemId");
+                Objects.requireNonNull(count, "count");
+                modifiers = List.copyOf(Objects.requireNonNull(modifiers, "modifiers"));
+            }
+        }
+
+        /** Request to splice every item of a declared tag in place, keeping weight, count and modifiers. */
+        record Tag(String tagId, int weight, CountRange count, List<LootModifier> modifiers) implements EntryDraft {
+            public Tag {
+                Objects.requireNonNull(tagId, "tagId");
+                Objects.requireNonNull(count, "count");
+                modifiers = List.copyOf(Objects.requireNonNull(modifiers, "modifiers"));
+            }
+        }
 
         /** Weighted reference to another pool declared in the same loot directory. */
-        record Pool(String poolId, int weight, CountRange count) implements EntryDraft {}
+        record Pool(String poolId, int weight, CountRange count, List<LootModifier> modifiers) implements EntryDraft {
+            public Pool {
+                Objects.requireNonNull(poolId, "poolId");
+                Objects.requireNonNull(count, "count");
+                if (!Objects.requireNonNull(modifiers, "modifiers").isEmpty()) {
+                    throw new IllegalArgumentException("a pool reference cannot declare modifiers");
+                }
+                modifiers = List.of();
+            }
+        }
     }
 
     /**
@@ -297,7 +343,7 @@ public final class LootPoolParser {
                 return null;
             }
             return new EntryDraft.Item(shorthand.value(), defaultWeight == null ? 1 : defaultWeight,
-                    defaultCount == null ? CountRange.exact(1) : defaultCount);
+                    defaultCount == null ? CountRange.exact(1) : defaultCount, List.of());
         }
         if (!(value instanceof JObject entry)) {
             problems.add(problem(file, "INVALID_POOL_FILE", path, value,
@@ -355,6 +401,11 @@ public final class LootPoolParser {
                 rejected = true;
             }
         }
+        List<LootModifier> modifiers = List.of();
+        JsonValue modifiersValue = entry.fields().get("modifiers");
+        if (modifiersValue != null && !schema1) {
+            modifiers = parseModifiers(file, path, modifiersValue, problems);
+        }
         int resolvedWeight = weight == null ? (defaultWeight == null ? 1 : defaultWeight) : weight;
         CountRange resolvedCount = count != null ? count : (defaultCount == null ? CountRange.exact(1) : defaultCount);
         if (itemValue != null) {
@@ -364,7 +415,7 @@ public final class LootPoolParser {
                         "item must be a lowercase namespaced item id such as rims:pubb/emt_launcher"));
                 return null;
             }
-            return rejected ? null : new EntryDraft.Item(itemId, resolvedWeight, resolvedCount);
+            return rejected ? null : new EntryDraft.Item(itemId, resolvedWeight, resolvedCount, modifiers);
         }
         if (tagValue != null) {
             String tagId = tagValue instanceof JString text ? tagId(text.value()) : null;
@@ -373,7 +424,7 @@ public final class LootPoolParser {
                         "tag must be written as #namespace:path, e.g. #rims:pubb/swords"));
                 return null;
             }
-            return rejected ? null : new EntryDraft.Tag(tagId, resolvedWeight, resolvedCount);
+            return rejected ? null : new EntryDraft.Tag(tagId, resolvedWeight, resolvedCount, modifiers);
         }
         if (poolValue != null) {
             String poolId = poolValue instanceof JString text && namespacedId(text.value()) ? text.value() : null;
@@ -382,11 +433,289 @@ public final class LootPoolParser {
                         "pool must be a lowercase namespaced pool id declared in another loot file"));
                 return null;
             }
-            return rejected ? null : new EntryDraft.Pool(poolId, resolvedWeight, resolvedCount);
+            if (!modifiers.isEmpty()) {
+                problems.add(problem(file, "INVALID_MODIFIER", path + ".modifiers", modifiersValue,
+                        "a pool reference cannot declare modifiers; put them on the entry inside the target pool"));
+                return null;
+            }
+            return rejected ? null : new EntryDraft.Pool(poolId, resolvedWeight, resolvedCount, List.of());
         }
         return null;
     }
 
+    /* --- schema 2 modifiers: enchant_randomly, enchant_curse, set_enchantments, set_damage, set_components --- */
+
+    /* A modifier list is all-or-nothing: one bad modifier rejects the whole array, so a half-applied
+       recipe can never be published. Every diagnostic points at the modifier element to fix. */
+    private static List<LootModifier> parseModifiers(String file, String entryPath, JsonValue value,
+            List<AuthoringProblem> problems) {
+        if (!(value instanceof JArray array)) {
+            problems.add(problem(file, "INVALID_MODIFIER", entryPath + ".modifiers", value,
+                    "modifiers must be an array of modifier objects"));
+            return List.of();
+        }
+        if (array.items().isEmpty()) {
+            problems.add(problem(file, "INVALID_MODIFIER", entryPath + ".modifiers", array,
+                    "modifiers must declare at least one modifier; remove the field instead of writing an empty array"));
+            return List.of();
+        }
+        if (array.items().size() > LootModifier.MAX_PER_ENTRY) {
+            problems.add(problem(file, "INVALID_MODIFIER", entryPath + ".modifiers", array,
+                    "modifier count " + array.items().size() + " exceeds " + LootModifier.MAX_PER_ENTRY));
+            return List.of();
+        }
+        List<LootModifier> modifiers = new ArrayList<>(array.items().size());
+        boolean clean = true;
+        for (int index = 0; index < array.items().size(); index++) {
+            LootModifier modifier = parseModifier(file, entryPath + ".modifiers[" + index + "]",
+                    array.items().get(index), problems);
+            if (modifier == null) clean = false;
+            else modifiers.add(modifier);
+        }
+        return clean ? List.copyOf(modifiers) : List.of();
+    }
+
+    private static LootModifier parseModifier(String file, String path, JsonValue value,
+            List<AuthoringProblem> problems) {
+        if (!(value instanceof JObject object)) {
+            problems.add(problem(file, "INVALID_MODIFIER", path, value,
+                    "modifier must be an object with a type; supported types are " + MODIFIER_TYPES));
+            return null;
+        }
+        JsonValue typeValue = object.fields().get("type");
+        if (!(typeValue instanceof JString typeText)) {
+            problems.add(problem(file, "INVALID_MODIFIER", path, typeValue == null ? object : typeValue,
+                    "modifier must declare a string type; supported types are " + MODIFIER_TYPES));
+            return null;
+        }
+        String type = typeText.value();
+        return switch (type) {
+            case LootModifier.TYPE_ENCHANT_RANDOMLY -> enchantRandomly(file, path, object, problems);
+            case LootModifier.TYPE_ENCHANT_CURSE -> enchantCurse(file, path, object, problems);
+            case LootModifier.TYPE_SET_ENCHANTMENTS -> setEnchantments(file, path, object, problems);
+            case LootModifier.TYPE_SET_DAMAGE -> setDamage(file, path, object, problems);
+            case LootModifier.TYPE_SET_COMPONENTS -> setComponents(file, path, object, problems);
+            default -> {
+                problems.add(problem(file, "INVALID_MODIFIER", path, typeValue,
+                        "unknown modifier type \"" + type + "\"; supported types are " + MODIFIER_TYPES));
+                yield null;
+            }
+        };
+    }
+
+    private static boolean knownModifierFields(String file, String path, JObject object, Set<String> allowed,
+            List<AuthoringProblem> problems) {
+        boolean clean = true;
+        for (Map.Entry<String, JsonValue> member : object.fields().entrySet()) {
+            if (allowed.contains(member.getKey())) continue;
+            problems.add(problem(file, "INVALID_MODIFIER", path, member.getValue(),
+                    "unknown modifier field \"" + member.getKey() + "\"; allowed fields are "
+                            + new TreeSet<>(allowed)));
+            clean = false;
+        }
+        return clean;
+    }
+
+    private static LootModifier enchantRandomly(String file, String path, JObject object,
+            List<AuthoringProblem> problems) {
+        boolean clean = knownModifierFields(file, path, object, MODIFIER_FIELDS_ENCHANT_RANDOMLY, problems);
+        JsonValue groupValue = object.fields().get("group");
+        String group = groupValue instanceof JString text ? text.value() : null;
+        if (!LootModifier.isGroupReference(group)) {
+            problems.add(problem(file, "INVALID_MODIFIER", path, groupValue == null ? object : groupValue,
+                    "enchant_randomly requires group written as #namespace:path, e.g. #rims:weapon"));
+            clean = false;
+        }
+        int[] levels = {LootModifier.MIN_LEVEL, LootModifier.MIN_LEVEL};
+        JsonValue levelsValue = object.fields().get("levels");
+        if (levelsValue != null) {
+            int[] parsed = levelRange(levelsValue);
+            if (parsed == null) {
+                problems.add(problem(file, "INVALID_MODIFIER", path, levelsValue,
+                        "levels must be an integer in 1..255 or [min,max] with min<=max"));
+                clean = false;
+            } else {
+                levels = parsed;
+            }
+        }
+        return clean ? new LootModifier.EnchantRandomly(group, levels[0], levels[1]) : null;
+    }
+
+    /* enchant_curse defaults both the group and the chance, so the bare {"type":"enchant_curse"} still
+       yields the 20% #rims:curse roll the operator asked for; chance 0 disables the curse entirely. */
+    private static LootModifier enchantCurse(String file, String path, JObject object,
+            List<AuthoringProblem> problems) {
+        boolean clean = knownModifierFields(file, path, object, MODIFIER_FIELDS_ENCHANT_CURSE, problems);
+        String group = LootModifier.DEFAULT_CURSE_GROUP;
+        JsonValue groupValue = object.fields().get("group");
+        if (groupValue != null) {
+            String declared = groupValue instanceof JString text ? text.value() : null;
+            if (!LootModifier.isGroupReference(declared)) {
+                problems.add(problem(file, "INVALID_MODIFIER", path, groupValue,
+                        "enchant_curse group must be written as #namespace:path, e.g. "
+                                + LootModifier.DEFAULT_CURSE_GROUP));
+                clean = false;
+            } else {
+                group = declared;
+            }
+        }
+        int[] levels = {LootModifier.MIN_LEVEL, LootModifier.MIN_LEVEL};
+        JsonValue levelsValue = object.fields().get("levels");
+        if (levelsValue != null) {
+            int[] parsed = levelRange(levelsValue);
+            if (parsed == null) {
+                problems.add(problem(file, "INVALID_MODIFIER", path, levelsValue,
+                        "levels must be an integer in 1..255 or [min,max] with min<=max"));
+                clean = false;
+            } else {
+                levels = parsed;
+            }
+        }
+        double chance = LootModifier.DEFAULT_CHANCE;
+        JsonValue chanceValue = object.fields().get("chance");
+        if (chanceValue != null) {
+            Double declared = decimal(chanceValue);
+            if (declared == null || declared < 0.0d || declared > 1.0d) {
+                problems.add(problem(file, "INVALID_MODIFIER", path, chanceValue,
+                        "chance must be a decimal in [0.0, 1.0]; 0 disables the curse"));
+                clean = false;
+            } else {
+                chance = declared;
+            }
+        }
+        return clean ? new LootModifier.EnchantCurse(group, levels[0], levels[1], chance) : null;
+    }
+
+    private static LootModifier setEnchantments(String file, String path, JObject object,
+            List<AuthoringProblem> problems) {
+        boolean clean = knownModifierFields(file, path, object, MODIFIER_FIELDS_SET_ENCHANTMENTS, problems);
+        JsonValue value = object.fields().get("enchantments");
+        if (!(value instanceof JObject declarations)) {
+            problems.add(problem(file, "INVALID_MODIFIER", path, value == null ? object : value,
+                    "set_enchantments requires an enchantments object mapping ids to levels 1..255"));
+            return null;
+        }
+        if (declarations.fields().isEmpty()) {
+            problems.add(problem(file, "INVALID_MODIFIER", path, declarations,
+                    "set_enchantments must declare at least one enchantment id"));
+            return null;
+        }
+        if (declarations.fields().size() > LootModifier.MAX_ENCHANTMENTS) {
+            problems.add(problem(file, "INVALID_MODIFIER", path, declarations,
+                    "enchantment count " + declarations.fields().size() + " exceeds "
+                            + LootModifier.MAX_ENCHANTMENTS));
+            return null;
+        }
+        LinkedHashMap<String, Integer> resolved = new LinkedHashMap<>();
+        for (Map.Entry<String, JsonValue> member : declarations.fields().entrySet()) {
+            if (!namespacedId(member.getKey())) {
+                problems.add(problem(file, "INVALID_MODIFIER", path, member.getValue(),
+                        "enchantment id must be lowercase namespace:path, got \"" + member.getKey() + "\""));
+                clean = false;
+                continue;
+            }
+            Long level = integral(member.getValue());
+            if (level == null || level < LootModifier.MIN_LEVEL || level > MAX_LEVEL) {
+                problems.add(problem(file, "INVALID_MODIFIER", path, member.getValue(),
+                        "enchantment " + member.getKey() + " level must be an integer in 1.." + MAX_LEVEL));
+                clean = false;
+                continue;
+            }
+            resolved.put(member.getKey(), level.intValue());
+        }
+        return clean ? new LootModifier.SetEnchantments(resolved) : null;
+    }
+
+    private static LootModifier setDamage(String file, String path, JObject object,
+            List<AuthoringProblem> problems) {
+        boolean clean = knownModifierFields(file, path, object, MODIFIER_FIELDS_SET_DAMAGE, problems);
+        JsonValue value = object.fields().get("range");
+        if (!(value instanceof JArray array) || array.items().size() != 2) {
+            problems.add(problem(file, "INVALID_MODIFIER", path, value == null ? object : value,
+                    "set_damage requires range written as [min,max] with 0.0 <= min <= max <= 1.0"));
+            return null;
+        }
+        Double min = decimal(array.items().get(0));
+        Double max = decimal(array.items().get(1));
+        if (min == null || max == null || min < 0.0d || max > 1.0d || min > max) {
+            problems.add(problem(file, "INVALID_MODIFIER", path, array,
+                    "range must be [min,max] with 0.0 <= min <= max <= 1.0"));
+            return null;
+        }
+        return clean ? new LootModifier.SetDamage(min, max) : null;
+    }
+
+    private static LootModifier setComponents(String file, String path, JObject object,
+            List<AuthoringProblem> problems) {
+        boolean clean = knownModifierFields(file, path, object, MODIFIER_FIELDS_SET_COMPONENTS, problems);
+        JsonValue value = object.fields().get("lore");
+        if (!(value instanceof JArray array)) {
+            problems.add(problem(file, "INVALID_MODIFIER", path, value == null ? object : value,
+                    "set_components requires a lore array of strings; v1 supports the lore component only"));
+            return null;
+        }
+        if (array.items().isEmpty()) {
+            problems.add(problem(file, "INVALID_MODIFIER", path, array,
+                    "lore must list at least one line"));
+            return null;
+        }
+        if (array.items().size() > MAX_LORE_LINES) {
+            problems.add(problem(file, "INVALID_MODIFIER", path, array,
+                    "lore lists " + array.items().size() + " lines; limit is " + MAX_LORE_LINES));
+            return null;
+        }
+        List<String> lore = new ArrayList<>(array.items().size());
+        for (JsonValue item : array.items()) {
+            String line = item instanceof JString text ? text.value() : null;
+            if (line == null) {
+                problems.add(problem(file, "INVALID_MODIFIER", path, item, "lore lines must be strings"));
+                clean = false;
+                continue;
+            }
+            if (line.length() > MAX_LORE_LINE_LENGTH) {
+                problems.add(problem(file, "INVALID_MODIFIER", path, item,
+                        "lore line is " + line.length() + " characters; limit is " + MAX_LORE_LINE_LENGTH));
+                clean = false;
+                continue;
+            }
+            lore.add(line);
+        }
+        return clean ? new LootModifier.SetComponents(lore) : null;
+    }
+
+    private static int[] levelRange(JsonValue value) {
+        if (value instanceof JNumber) {
+            Long exact = integral(value);
+            return exact == null ? null : levelBounds(exact, exact);
+        }
+        if (value instanceof JArray array && array.items().size() == 2) {
+            Long min = integral(array.items().get(0));
+            Long max = integral(array.items().get(1));
+            if (min == null || max == null) return null;
+            return levelBounds(min, max);
+        }
+        return null;
+    }
+
+    private static int[] levelBounds(long min, long max) {
+        if (min < LootModifier.MIN_LEVEL || min > MAX_LEVEL) return null;
+        if (max < LootModifier.MIN_LEVEL || max > MAX_LEVEL) return null;
+        if (min > max) return null;
+        return new int[] {(int) min, (int) max};
+    }
+
+    /* Damage fractions are plain JSON numbers; fractions and exponents are tolerated because the JSON
+       grammar accepts them, but only a value inside [0.0, 1.0] is a legal proportion. */
+    private static Double decimal(JsonValue value) {
+        if (!(value instanceof JNumber number)) return null;
+        String raw = number.raw();
+        if (!raw.matches("-?(0|[1-9][0-9]*)(\\.[0-9]+)?([eE][+-]?[0-9]+)?")) return null;
+        try {
+            return Double.valueOf(raw);
+        } catch (NumberFormatException tooLarge) {
+            return null;
+        }
+    }
     private static ParseResult invalid(String file, AuthoringProblem problem) {
         return new ParseResult(Optional.empty(), List.of(problem));
     }

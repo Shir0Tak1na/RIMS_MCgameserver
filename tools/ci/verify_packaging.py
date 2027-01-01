@@ -88,6 +88,16 @@ REQUIRED_CLASSES = {
     'io/github/shir0tak1na/rims/api/loot/CountRange.class': 'rims-api',
     'io/github/shir0tak1na/rims/api/loot/LootTable.class': 'rims-api',
     'io/github/shir0tak1na/rims/api/loot/LootTable$DrawResult.class': 'rims-api',
+    # Loot entry modifiers v1: draw-time enchantment, durability and presentation recipes.
+    'io/github/shir0tak1na/rims/api/loot/LootModifier.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/loot/LootModifier$EnchantRandomly.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/loot/LootModifier$SetEnchantments.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/loot/LootModifier$SetDamage.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/loot/LootModifier$SetComponents.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/loot/LootModifier$EnchantCurse.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/loot/LootModifierRules.class': 'rims-api',
+    'io/github/shir0tak1na/rims/core/LootModifierApplier.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/LootModifierApplier$Applied.class': 'rims-core',
     # Loot pool authoring v1/v2: strict parser, tags, directory loader, publish host and starter pack.
     'io/github/shir0tak1na/rims/core/LootStarterPack.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsLootCommands.class': 'rims-core',
@@ -153,6 +163,24 @@ REQUIRED_RESOURCES = {
     'io/github/shir0tak1na/rims/core/starter-loot/tags.json': 'rims-core',
     'io/github/shir0tak1na/rims/core/starter-loot/demo_colors.json': 'rims-core',
     'io/github/shir0tak1na/rims/core/starter-loot/draw.json': 'rims-core',
+}
+
+# Bundled datapack resources: the corrected enchantment groups the loot modifiers reference. A
+# Fabric Mod JAR's data/ directory is loaded as a server datapack, so these files ship unpacked.
+REQUIRED_DATA_RESOURCES = {
+    'data/rims/tags/enchantment/weapon.json': 'rims-core',
+    'data/rims/tags/enchantment/pickaxe.json': 'rims-core',
+    'data/rims/tags/enchantment/shovel.json': 'rims-core',
+    'data/rims/tags/enchantment/hoe.json': 'rims-core',
+    'data/rims/tags/enchantment/axe.json': 'rims-core',
+    'data/rims/tags/enchantment/bow.json': 'rims-core',
+    'data/rims/tags/enchantment/crossbow.json': 'rims-core',
+    'data/rims/tags/enchantment/trident.json': 'rims-core',
+    'data/rims/tags/enchantment/mace.json': 'rims-core',
+    'data/rims/tags/enchantment/armor.json': 'rims-core',
+    'data/rims/tags/enchantment/helmet.json': 'rims-core',
+    'data/rims/tags/enchantment/boots.json': 'rims-core',
+    'data/rims/tags/enchantment/curse.json': 'rims-core',
 }
 
 
@@ -237,6 +265,8 @@ def main() -> int:
             check_metadata(mod, errors)
             for name in sorted(set(REQUIRED_RESOURCES)):
                 check('resource:' + name, name in files, 'present')
+            for name in sorted(set(REQUIRED_DATA_RESOURCES)):
+                check('data-resource:' + name, name in files, 'present')
             for name in sorted(set(REQUIRED_CLASSES)):
                 check('class:' + name, name in files, 'present')
             own_prefix = 'io/github/shir0tak1na/rims/'
@@ -246,8 +276,11 @@ def main() -> int:
             own_resources = {n for n in files if n.startswith(own_prefix) and not n.endswith('.class')}
             unlisted_resources = sorted(own_resources - set(REQUIRED_RESOURCES))
             check('no-unlisted-first-party-resources', not unlisted_resources, f'unlisted: {unlisted_resources}')
-            check('bundled-first-party-classes', True, f'{len(files)} file entries inspected; {len(own_classes)} pinned classes and {len(own_resources)} pinned resources')
-            allowed = ('io/github/shir0tak1na/rims/', 'META-INF/', 'fabric.mod.json')
+            bundled_data = {n for n in files if n.startswith('data/rims/')}
+            unlisted_data = sorted(bundled_data - set(REQUIRED_DATA_RESOURCES))
+            check('no-unlisted-bundled-data-resources', not unlisted_data, f'unlisted: {unlisted_data}')
+            check('bundled-first-party-classes', True, f'{len(files)} file entries inspected; {len(own_classes)} pinned classes, {len(own_resources)} pinned resources and {len(bundled_data)} pinned data resources')
+            allowed = ('io/github/shir0tak1na/rims/', 'data/rims/', 'META-INF/', 'fabric.mod.json')
             unexpected = [n for n in files if not n.startswith(allowed)]
             check('no-foreign-or-legacy-runtime-files', not unexpected, f'unexpected entries: {unexpected}')
             nested = [n for n in files if n.endswith('.jar')]

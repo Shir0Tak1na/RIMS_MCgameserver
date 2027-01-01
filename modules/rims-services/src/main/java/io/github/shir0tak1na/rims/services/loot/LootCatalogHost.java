@@ -1,6 +1,7 @@
 package io.github.shir0tak1na.rims.services.loot;
 
 import io.github.shir0tak1na.rims.api.loot.CountRange;
+import io.github.shir0tak1na.rims.api.loot.LootModifier;
 import io.github.shir0tak1na.rims.api.loot.LootTable;
 import io.github.shir0tak1na.rims.api.runtime.DataValidationException;
 import io.github.shir0tak1na.rims.api.runtime.LootCatalog;
@@ -30,11 +31,13 @@ public final class LootCatalogHost {
     }
 
     /**
-     * One authoring attempt: the candidate drafts, their stack-size ranges, the already formatted
-     * diagnostics, and the number of files the source inspected for operator feedback.
+     * One authoring attempt: the candidate drafts, their stack-size ranges, their per-entry modifier
+     * lists, the already formatted diagnostics, and the number of files the source inspected for
+     * operator feedback.
      */
     public record LoadReport(List<LootPool> pools, Map<String, List<CountRange>> counts,
-                             List<String> diagnostics, int filesRead) {
+                             Map<String, List<List<LootModifier>>> modifiers, List<String> diagnostics,
+                             int filesRead) {
         public LoadReport {
             pools = List.copyOf(pools);
             LinkedHashMap<String, List<CountRange>> countCopy = new LinkedHashMap<>();
@@ -42,13 +45,28 @@ public final class LootCatalogHost {
                 countCopy.put(member.getKey(), List.copyOf(member.getValue()));
             }
             counts = Collections.unmodifiableMap(countCopy);
+            LinkedHashMap<String, List<List<LootModifier>>> modifierCopy = new LinkedHashMap<>();
+            for (Map.Entry<String, List<List<LootModifier>>> member : modifiers.entrySet()) {
+                List<List<LootModifier>> perEntry = new ArrayList<>(member.getValue().size());
+                for (List<LootModifier> entryModifiers : member.getValue()) {
+                    perEntry.add(List.copyOf(entryModifiers));
+                }
+                modifierCopy.put(member.getKey(), List.copyOf(perEntry));
+            }
+            modifiers = Collections.unmodifiableMap(modifierCopy);
             diagnostics = List.copyOf(diagnostics);
             if (filesRead < 0) throw new IllegalArgumentException("filesRead must be non-negative");
         }
 
+        /** A report with counts but no modifiers, e.g. from a caller that only authored stack sizes. */
+        public LoadReport(List<LootPool> pools, Map<String, List<CountRange>> counts,
+                          List<String> diagnostics, int filesRead) {
+            this(pools, counts, Map.of(), diagnostics, filesRead);
+        }
+
         /** A report whose pools all use the default {@code [1,1]} counts, i.e. a plain weighted pool set. */
         public LoadReport(List<LootPool> pools, List<String> diagnostics, int filesRead) {
-            this(pools, Map.of(), diagnostics, filesRead);
+            this(pools, Map.of(), Map.of(), diagnostics, filesRead);
         }
     }
 
@@ -98,7 +116,7 @@ public final class LootCatalogHost {
         if (diagnostics.isEmpty()) {
             try {
                 LootCatalog catalogue = LootCatalog.compile(report.pools());
-                candidate = LootTable.compile(catalogue, report.counts());
+                candidate = LootTable.compile(catalogue, report.counts(), report.modifiers());
             } catch (DataValidationException rejected) {
                 diagnostics.add("<runtime> [" + rejected.code() + "] " + rejected.path() + ": " + rejected.getMessage());
             }

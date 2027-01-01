@@ -1,6 +1,7 @@
 package io.github.shir0tak1na.rims.core;
 
 import io.github.shir0tak1na.rims.api.loot.CountRange;
+import io.github.shir0tak1na.rims.api.loot.LootModifier;
 import io.github.shir0tak1na.rims.api.runtime.LootEntry;
 import io.github.shir0tak1na.rims.api.runtime.LootPool;
 import java.util.ArrayList;
@@ -39,6 +40,15 @@ final class RimsLootFormat {
 
     /** One line per entry, in declaration order, with the resolved weight and count range. */
     static List<String> showEntries(LootPool pool, List<CountRange> counts) {
+        return showEntries(pool, counts, List.of());
+    }
+
+    /**
+     * One line per entry, in declaration order, with the resolved weight, count range and, when the entry
+     * declares any, its draw-time modifiers.
+     */
+    static List<String> showEntries(LootPool pool, List<CountRange> counts,
+            List<List<LootModifier>> modifiers) {
         List<LootEntry> entries = pool.entries();
         List<String> lines = new ArrayList<>(entries.size());
         for (int index = 0; index < entries.size(); index++) {
@@ -52,8 +62,18 @@ final class RimsLootFormat {
                 kind = "pool";
                 id = ((LootEntry.PoolReference) entry).poolId();
             }
-            lines.add(PREFIX + "  " + (index + 1) + ". " + kind + " " + id + " weight " + entry.weight()
-                    + " count " + range(counts, index));
+            StringBuilder line = new StringBuilder(PREFIX).append("  ").append(index + 1).append(". ")
+                    .append(kind).append(' ').append(id).append(" weight ").append(entry.weight())
+                    .append(" count ").append(range(counts, index));
+            List<LootModifier> declared = index < modifiers.size() ? modifiers.get(index) : List.of();
+            if (!declared.isEmpty()) {
+                line.append(" modifiers ");
+                for (int modifierIndex = 0; modifierIndex < declared.size(); modifierIndex++) {
+                    if (modifierIndex > 0) line.append(", ");
+                    line.append(declared.get(modifierIndex).describe());
+                }
+            }
+            lines.add(line.toString());
         }
         return Collections.unmodifiableList(lines);
     }
@@ -61,6 +81,17 @@ final class RimsLootFormat {
     /** One draw result line; the player chat copy and the server console/RCON copy are identical. */
     static String drawLine(int ordinal, String itemId, int count) {
         return PREFIX + "draw #" + ordinal + " -> " + itemId + " x" + count;
+    }
+
+    /**
+     * Draw line including the modifiers that were actually applied, e.g.
+     * {@code [RIMS] draw #1 -> minecraft:diamond_sword x1 [+minecraft:sharpness=3, damage=241]}.
+     * An entry without modifiers prints exactly the plain {@link #drawLine(int, String, int)} line.
+     */
+    static String drawLine(int ordinal, String itemId, int count, List<String> modifiers) {
+        String line = drawLine(ordinal, itemId, count);
+        if (modifiers == null || modifiers.isEmpty()) return line;
+        return line + " [+" + String.join(", ", modifiers) + "]";
     }
 
     /** Extra player-only line when the drawn stack did not fit and was dropped instead. */

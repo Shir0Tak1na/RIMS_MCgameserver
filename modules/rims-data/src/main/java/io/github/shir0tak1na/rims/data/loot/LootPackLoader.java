@@ -1,6 +1,7 @@
 package io.github.shir0tak1na.rims.data.loot;
 
 import io.github.shir0tak1na.rims.api.loot.CountRange;
+import io.github.shir0tak1na.rims.api.loot.LootModifier;
 import io.github.shir0tak1na.rims.api.runtime.LootEntry;
 import io.github.shir0tak1na.rims.api.runtime.LootPool;
 import io.github.shir0tak1na.rims.data.item.AuthoringProblem;
@@ -56,11 +57,13 @@ public final class LootPackLoader {
     private LootPackLoader() {}
 
     /**
-     * Parsed pools, their aligned count vectors and every diagnostic; callers must require
-     * {@link #isClean()} before publishing because a non-clean report may hold partially expanded pools.
+     * Parsed pools, their aligned count vectors and per-entry modifier lists, plus every diagnostic;
+     * callers must require {@link #isClean()} before publishing because a non-clean report may hold
+     * partially expanded pools.
      */
     public record LoadResult(List<LootPool> pools, Map<String, List<CountRange>> counts,
-                             List<AuthoringProblem> problems, int filesRead, boolean missingDirectory) {
+                             Map<String, List<List<LootModifier>>> modifiers, List<AuthoringProblem> problems,
+                             int filesRead, boolean missingDirectory) {
         public LoadResult {
             pools = List.copyOf(pools);
             LinkedHashMap<String, List<CountRange>> countCopy = new LinkedHashMap<>();
@@ -68,8 +71,23 @@ public final class LootPackLoader {
                 countCopy.put(member.getKey(), List.copyOf(member.getValue()));
             }
             counts = Collections.unmodifiableMap(countCopy);
+            LinkedHashMap<String, List<List<LootModifier>>> modifierCopy = new LinkedHashMap<>();
+            for (Map.Entry<String, List<List<LootModifier>>> member : modifiers.entrySet()) {
+                List<List<LootModifier>> perEntry = new ArrayList<>(member.getValue().size());
+                for (List<LootModifier> entryModifiers : member.getValue()) {
+                    perEntry.add(List.copyOf(entryModifiers));
+                }
+                modifierCopy.put(member.getKey(), List.copyOf(perEntry));
+            }
+            modifiers = Collections.unmodifiableMap(modifierCopy);
             problems = List.copyOf(problems);
             if (filesRead < 0) throw new IllegalArgumentException("filesRead must be non-negative");
+        }
+
+        /** A report whose entries declare no modifiers, e.g. an empty or rejected directory. */
+        public LoadResult(List<LootPool> pools, Map<String, List<CountRange>> counts,
+                          List<AuthoringProblem> problems, int filesRead, boolean missingDirectory) {
+            this(pools, counts, Map.of(), problems, filesRead, missingDirectory);
         }
 
         public boolean isClean() {
@@ -80,6 +98,12 @@ public final class LootPackLoader {
         public List<CountRange> counts(String poolId) {
             List<CountRange> ranges = counts.get(poolId);
             return ranges == null ? List.of() : ranges;
+        }
+
+        /** Per-entry modifier lists of one loaded pool; empty for an unknown pool id. */
+        public List<List<LootModifier>> modifiers(String poolId) {
+            List<List<LootModifier>> perEntry = modifiers.get(poolId);
+            return perEntry == null ? List.of() : perEntry;
         }
     }
 
@@ -122,6 +146,7 @@ public final class LootPackLoader {
 
         List<LootPool> pools = new ArrayList<>();
         Map<String, List<CountRange>> counts = new LinkedHashMap<>();
+        Map<String, List<List<LootModifier>>> modifiers = new LinkedHashMap<>();
         Map<String, int[]> origins = new HashMap<>();
         List<String> owners = new ArrayList<>();
         List<AuthoringProblem> problems = new ArrayList<>();
@@ -188,21 +213,25 @@ public final class LootPackLoader {
             Expanded expanded = expand(name, draft, tags, reportUnknownTags, problems);
             pools.add(expanded.pool());
             counts.put(draft.id(), expanded.counts());
+            modifiers.put(draft.id(), expanded.modifiers());
             origins.put(draft.id(), expanded.origins());
             owners.add(name);
         }
         problems.addAll(danglingReferences(pools, owners, origins));
-        return new LoadResult(pools, counts, problems, filesRead, false);
+        return new LoadResult(pools, counts, modifiers, problems, filesRead, false);
     }
 
-    /* One pool after tag expansion: the compiled-shape pool, its aligned counts and, per emitted entry,
-       the authoring index it came from (so later diagnostics can still point at the handwritten entry). */
-    private record Expanded(LootPool pool, List<CountRange> counts, int[] origins) {}
+    /* One pool after tag expansion: the compiled-shape pool, its aligned counts and modifiers and, per
+       emitted entry, the authoring index it came from (so later diagnostics can still point at the
+       handwritten entry). */
+    private record Expanded(LootPool pool, List<CountRange> counts, List<List<LootModifier>> modifiers,
+                            int[] origins) {}
 
     private static Expanded expand(String file, LootPoolParser.PoolDraft draft, Map<String, List<String>> tags,
             boolean reportUnknownTags, List<AuthoringProblem> problems) {
         List<LootEntry> entries = new ArrayList<>();
         List<CountRange> counts = new ArrayList<>();
+        List<List<LootModifier>> entryModifiers = new ArrayList<>();
         List<Integer> origins = new ArrayList<>();
         List<LootPoolParser.EntryDraft> drafts = draft.entries();
         for (int index = 0; index < drafts.size(); index++) {
@@ -210,10 +239,12 @@ public final class LootPackLoader {
             if (entry instanceof LootPoolParser.EntryDraft.Item item) {
                 entries.add(new LootEntry.ItemEntry(item.itemId(), item.weight()));
                 counts.add(item.count());
+                entryModifiers.add(item.modifiers());
                 origins.add(index);
             } else if (entry instanceof LootPoolParser.EntryDraft.Pool reference) {
                 entries.add(new LootEntry.PoolReference(reference.poolId(), reference.weight()));
                 counts.add(reference.count());
+                entryModifiers.add(List.of());
                 origins.add(index);
             } else {
                 LootPoolParser.EntryDraft.Tag tag = (LootPoolParser.EntryDraft.Tag) entry;
@@ -229,6 +260,7 @@ public final class LootPackLoader {
                 for (String itemId : items) {
                     entries.add(new LootEntry.ItemEntry(itemId, tag.weight()));
                     counts.add(tag.count());
+                    entryModifiers.add(tag.modifiers());
                     origins.add(index);
                 }
             }
@@ -239,7 +271,7 @@ public final class LootPackLoader {
                             + "; tags are spliced in place, so each tag item counts as one entry"));
         }
         return new Expanded(new LootPool(draft.id(), List.copyOf(entries)), List.copyOf(counts),
-                origins.stream().mapToInt(Integer::intValue).toArray());
+                List.copyOf(entryModifiers), origins.stream().mapToInt(Integer::intValue).toArray());
     }
 
     private static byte[] readFile(Path file, String name, int limit, List<AuthoringProblem> problems) {

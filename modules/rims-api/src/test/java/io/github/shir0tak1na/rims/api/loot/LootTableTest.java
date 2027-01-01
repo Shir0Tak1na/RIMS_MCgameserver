@@ -86,7 +86,7 @@ class LootTableTest {
         assertEquals(first.contentHash(), second.contentHash());
         assertEquals(64, first.contentHash().length());
         assertTrue(first.contentHash().matches("[0-9a-f]{64}"), first::contentHash);
-        assertEquals("rims.loot-table.v2", LootTable.DOMAIN);
+        assertEquals("rims.loot-table.v3", LootTable.DOMAIN);
     }
 
     @Test void requiresNonNullArguments() {
