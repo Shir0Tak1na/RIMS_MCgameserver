@@ -84,6 +84,25 @@ REQUIRED_CLASSES = {
     'io/github/shir0tak1na/rims/services/item/RimsItemRegistry.class': 'rims-services',
     'io/github/shir0tak1na/rims/services/item/RimsItemRegistry$CompiledItem.class': 'rims-services',
     'io/github/shir0tak1na/rims/services/item/RimsItemService.class': 'rims-services',
+    # Loot pool authoring v1: strict parser, directory loader, publish host and starter pack.
+    'io/github/shir0tak1na/rims/core/LootStarterPack.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsLootCommands.class': 'rims-core',
+    'io/github/shir0tak1na/rims/data/loot/LootPackLoader.class': 'rims-data',
+    'io/github/shir0tak1na/rims/data/loot/LootPackLoader$LoadResult.class': 'rims-data',
+    'io/github/shir0tak1na/rims/data/loot/LootPoolParser.class': 'rims-data',
+    'io/github/shir0tak1na/rims/data/loot/LootPoolParser$JArray.class': 'rims-data',
+    'io/github/shir0tak1na/rims/data/loot/LootPoolParser$JLiteral.class': 'rims-data',
+    'io/github/shir0tak1na/rims/data/loot/LootPoolParser$JNumber.class': 'rims-data',
+    'io/github/shir0tak1na/rims/data/loot/LootPoolParser$JObject.class': 'rims-data',
+    'io/github/shir0tak1na/rims/data/loot/LootPoolParser$JString.class': 'rims-data',
+    'io/github/shir0tak1na/rims/data/loot/LootPoolParser$JsonReader.class': 'rims-data',
+    'io/github/shir0tak1na/rims/data/loot/LootPoolParser$JsonValue.class': 'rims-data',
+    'io/github/shir0tak1na/rims/data/loot/LootPoolParser$ParseResult.class': 'rims-data',
+    'io/github/shir0tak1na/rims/data/loot/LootPoolParser$SyntaxError.class': 'rims-data',
+    'io/github/shir0tak1na/rims/services/loot/LootCatalogHost.class': 'rims-services',
+    'io/github/shir0tak1na/rims/services/loot/LootCatalogHost$LoadReport.class': 'rims-services',
+    'io/github/shir0tak1na/rims/services/loot/LootCatalogHost$ReloadResult.class': 'rims-services',
+    'io/github/shir0tak1na/rims/services/loot/LootCatalogHost$Source.class': 'rims-services',
     # First activated game module: PUBB interference inventory rules and server-thread Fabric adapter.
     'io/github/shir0tak1na/rims/games/pubb/PubbGameModule.class': 'rims-pubb',
     'io/github/shir0tak1na/rims/games/pubb/items/PubbInventory.class': 'rims-pubb',
@@ -115,6 +134,7 @@ REQUIRED_RESOURCES = {
     'io/github/shir0tak1na/rims/core/starter-items/corruption_sword.json': 'rims-core',
     'io/github/shir0tak1na/rims/core/starter-items/qilin_bow.json': 'rims-core',
     'io/github/shir0tak1na/rims/core/starter-items/disarm_rod.json': 'rims-core',
+    'io/github/shir0tak1na/rims/core/starter-loot/pubb_interference.json': 'rims-core',
 }
 
 

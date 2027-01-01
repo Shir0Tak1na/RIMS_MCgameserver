@@ -7,8 +7,12 @@ import io.github.shir0tak1na.rims.api.item.RimsItemIdentification;
 import io.github.shir0tak1na.rims.games.pubb.items.PubbInterferenceRules;
 import io.github.shir0tak1na.rims.games.pubb.items.PubbInterferenceRules.Tool;
 import io.github.shir0tak1na.rims.games.pubb.runtime.PubbInterferenceAdapter;
+import io.github.shir0tak1na.rims.data.item.AuthoringProblem;
+import io.github.shir0tak1na.rims.data.loot.LootPackLoader;
 import io.github.shir0tak1na.rims.services.item.RimsItemService;
+import io.github.shir0tak1na.rims.services.loot.LootCatalogHost;
 import net.minecraft.world.item.ItemStack;
+import java.util.ArrayList;
 import java.util.Optional;
 import io.github.shir0tak1na.rims.persistence.RimsPersistenceModule;
 import io.github.shir0tak1na.rims.services.RimsServicesModule;
@@ -49,14 +53,40 @@ public final class RimsCore implements ModInitializer {
         } catch (IOException | IllegalStateException starterFailed) {
             LOGGER.error("RIMS starter item files could not be installed at {}: {}", itemsDirectory, starterFailed.getMessage());
         }
+        Path lootDirectory = FabricLoader.getInstance().getConfigDir().resolve("rims").resolve("loot");
+        LootCatalogHost lootHost = new LootCatalogHost(() -> loadLootReport(lootDirectory));
+        try {
+            if (LootStarterPack.ensureInstalled(lootDirectory)) {
+                LOGGER.info("RIMS starter loot pool files installed at {}; edit them freely or add more .json files", lootDirectory);
+            }
+        } catch (IOException | IllegalStateException starterFailed) {
+            LOGGER.error("RIMS starter loot files could not be installed at {}: {}", lootDirectory, starterFailed.getMessage());
+        }
         RimsItemCommands.register(host);
+        RimsLootCommands.register(lootHost);
         PubbInterferenceAdapter.install(stack -> resolvePubbTool(host, stack));
         // Vanilla item components are bound by the time SERVER_STARTED fires; never compile during onInitialize.
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
             // Enchantments are a data-driven registry, so it only exists once the server is running.
             host.attachRegistries(server.registryAccess());
             host.reload();
+            LootCatalogHost.ReloadResult loot = lootHost.reload();
+            if (loot.accepted()) {
+                LOGGER.info("[RIMS] loot catalogue published: generation={} pools={} hash={}",
+                        loot.activeGeneration(), loot.activePools(), loot.contentHash());
+            } else {
+                LOGGER.warn("RIMS loot catalogue reload rejected: generation={}, pools={}, issues={}",
+                        loot.activeGeneration(), loot.activePools(), loot.diagnostics());
+            }
         });
+    }
+
+    /* The service layer is Minecraft-free, so the host receives formatted authoring diagnostics from this adapter. */
+    private static LootCatalogHost.LoadReport loadLootReport(Path lootDirectory) {
+        LootPackLoader.LoadResult loaded = LootPackLoader.load(lootDirectory);
+        List<String> diagnostics = new ArrayList<>();
+        for (AuthoringProblem problem : loaded.problems()) diagnostics.add(problem.format());
+        return new LootCatalogHost.LoadReport(loaded.pools(), diagnostics, loaded.filesRead());
     }
 
     private static Optional<Tool> resolvePubbTool(RimsItemHost host, ItemStack stack) {

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "rims:pubb/interference",
+  "entries": [
+    { "item": "rims:interfere_pollution", "weight": 1 },
+    { "item": "rims:interfere_erosion", "weight": 1 },
+    { "item": "rims:interfere_shuffler", "weight": 1 },
+    { "item": "rims:interfere_corruption", "weight": 1 },
+    { "item": "rims:interfere_qilin", "weight": 1 },
+    { "item": "rims:interfere_disarm", "weight": 1 }
+  ]
+}
