@@ -46,7 +46,7 @@ config/rims/loot/
 
 ### 3.1 条目修饰 `modifiers`（v1）
 
-`modifiers` 只能写在 `item` / `tag` 条目上：`tag` 展开后每个物品各带一份同样的修饰；`pool` 引用不能声明修饰（它抽取目标条目的自带修饰），写了得到 `INVALID_MODIFIER`。修饰按书写顺序依次应用，后写的覆盖同名附魔。
+`modifiers` 只能写在 `item` / `tag` 条目上：`tag` 展开后每个物品各带一份同样的修饰；`pool` 引用不能声明修饰（它抽取目标条目的自带修饰），写了得到 `INVALID_MODIFIER`。修饰按书写顺序依次应用，后写的覆盖同名附魔；唯一例外是 `enchant_curse`——它在所有普通附魔修饰（`enchant_randomly` / `set_enchantments`）之后统一执行，因此诅咒判定看到的是物品**最终**的附魔集合。
 
 ```jsonc
 { "item": "minecraft:diamond_sword", "weight": 3,
@@ -61,8 +61,8 @@ config/rims/loot/
 
 | type | 字段 | 约束 |
 |---|---|---|
-| `enchant_randomly` | `group`（必填，`#ns:path`）、`levels`（可选，整数或 `[min,max]`，默认 `[1,1]`） | 等级 1..255；展开时只保留与该物品兼容的附魔，不兼容重掷，最多 32 次，仍失败则跳过该修饰 |
-| `enchant_curse` | `group`（可选，`#ns:path`，默认 `#rims:curse`）、`levels`（可选，同 `enchant_randomly`，默认 `[1,1]`）、`chance`（可选，小数 0.0..1.0，默认 `0.20`） | 独立伯努利判定 `random.nextDouble() < chance`；命中后只写与该物品 `canEnchant` 兼容的诅咒（不兼容重试 ≤32 次，仍失败则跳过并 `warn`）；`chance: 0` 永不出诅咒；**每件物品最多 1 个诅咒**——同条目多个 `enchant_curse`、或已有 `set_enchantments` 写了诅咒 id 时，后到的直接跳过 |
+| `enchant_randomly` | `group`（必填，`#ns:path`）、`levels`（可选，整数或 `[min,max]`，默认 `[1,1]`） | 等级 1..255；**有放回**地从整组抽成员，兼容性只问 `Enchantment.canEnchant`（**不检查互斥**，保护与爆炸保护可共存）；最多 32 次，仍失败则跳过该修饰；失败按 `EnchantOutcome` 分三类且命令/日志可区分：组为空 `GROUP_EMPTY`（不消耗随机）、组内无兼容成员 `NO_COMPATIBLE`、有兼容成员但 32 次未抽中 `EXHAUSTED`（不得记成“不兼容”） |
+| `enchant_curse` | `group`（可选，`#ns:path`，默认 `#rims:curse`）、`levels`（可选，同 `enchant_randomly`，默认 `[1,1]`）、`chance`（可选，小数 0.0..1.0，默认 `0.20`） | 独立伯努利判定 `random.nextDouble() < chance`（`chance: 0` 永不出诅咒）；命中后只写与该物品 `canEnchant` 兼容的诅咒（不兼容重试 ≤32 次，仍失败则跳过并 `warn`）；**全局诅咒判定**：诅咒集合取服务端附魔注册表的 `minecraft:curse` tag，解析不到或为空时才退回 `#rims:curse` 组并 `warn`；物品**最终**附魔集合含任一诅咒即跳过本次诅咒；每件物品最多 1 个诅咒 |
 | `set_enchantments` | `enchantments`（必填，附魔 id → 等级 1..255） | 1..64 个；id 为小写命名空间 id；未知 id 跳过该修饰并 `warn` |
 | `set_damage` | `range`（必填，`[min,max]`） | 两端 0.0..1.0 且 `min<=max`；按 `max_damage` 比例换算成 `DataComponents.DAMAGE`，无耐久物品跳过 |
 | `set_components` | `lore`（必填，字符串数组） | 1..32 行，每行 ≤256 字符；写入 `DataComponents.LORE`，v1 只支持 `lore` |
@@ -114,19 +114,21 @@ config/rims/loot/
 - `LootCatalogHost` 原子发布 `LootTable`（catalog + 与条目一一对齐的 count 计划 + 对齐的 modifiers 计划）；失败保留旧表与 generation。
 - `LootTable.contentHash = sha256("rims.loot-table.v3" ‖ catalogHash ‖ 规范化 counts ‖ 规范化 modifiers)`（修饰加入后编码变了，域串从 v2 升到 v3；旧 hash 不再复现，避免误判）；冻结的 `LootCatalog` v1 未改，修饰不进 catalog 哈希。
 - `LootTable.draw` 只掷权重与数量，并返回命中条目的修饰列表；`RandomGenerator` 是唯一随机源，同种子可复现。
-- `LootModifierApplier`（rims-core）把修饰应用到真实 `ItemStack`：附魔经服务端 `RegistryAccess` 的 `Registries.ENCHANTMENT` 解析，`#ns:path` 组按附魔 tag 取成员，兼容性用 `Enchantment.canEnchant`；未知附魔 id / 未知或空 tag / 无耐久条目一律跳过该修饰并 `LOGGER.warn`，不抛异常。
-- 诅咒上限：应用前先解析该条目所有 `enchant_curse` 组的成员集，逐个修饰后按「物品现有附魔 ∩ 该集合」判定是否已有诅咒；已有则后到的 `enchant_curse` 直接跳过，`set_enchantments` 只跳过超额诅咒 id（其余 id 照写）。
+- `LootModifierApplier`（rims-core）把修饰应用到真实 `ItemStack`：附魔经服务端 `RegistryAccess` 的 `Registries.ENCHANTMENT` 解析，`#ns:path` 组按附魔 tag 取成员，兼容性用 `Enchantment.canEnchant`（**只问兼容性，不检查互斥**）；未知附魔 id / 未知或空 tag / 无耐久条目一律跳过该修饰并 `LOGGER.warn`，不抛异常。
+- 失败语义（L-01）：`enchant_randomly` 每次返回一个 `EnchantOutcome`（`APPLIED` / `NO_REGISTRY` / `GROUP_UNRESOLVED` / `GROUP_EMPTY` / `NO_COMPATIBLE` / `EXHAUSTED` / `UNKNOWN_ENCHANTMENT` / `CURSE_PRESENT`），`LootModifierApplier.Applied` 按应用顺序记录失败项与首个失败原因；`/rimsloot draw` 在应用列表后追加 `[!<modifier> -> <原因>]`，日志用同一原因的长句。有放回随机与 32 次上限保持不变，没有改成“先建候选集再抽”；`EXHAUSTED`（有兼容成员但 32 次未抽中）与 `NO_COMPATIBLE`（组内无兼容成员）是两种不同结论。
+- 诅咒上限（L-02 方案 B：全局诅咒）：`enchant_curse` 在所有普通附魔修饰之后执行；诅咒集合由 `EnchantmentTags.CURSE`（`minecraft:curse`）经服务端 `RegistryAccess` 解析，解析不到或为空时才退回 `#rims:curse` 并 `warn`（每次 draw 至多一条，不是每个修饰一条）。判定看物品的**最终**附魔集合：已有任一全局诅咒即跳过本次诅咒，最多 1 个；`set_enchantments` 只跳过超额诅咒 id（其余 id 照写）。`#rims:curse` 只是 fallback，不再是诅咒语义的唯一依据。
 - `/rimsloot list`（generation/池数/hash/每池条目数与 count 摘要）、`/rimsloot show <pool>`（逐条 id+weight+count，有修饰时追加修饰配方）、`/rimsloot reload`（op 2）。
-- `/rimsloot draw [count]`：控制台/RCON 打印 `draw #n -> <id> x<count> [+mods]` 且不发放物品；玩家先构造并修饰 `ItemStack` 再进背包，满了掉落，每一份拆分堆叠都带同样的附魔/耐久/词条。
+- `/rimsloot draw [count]`：控制台/RCON 打印 `draw #n -> <id> x<count> [+mods] [!失败修饰 -> 原因]` 且不发放物品；玩家先构造并修饰 `ItemStack` 再进背包，满了掉落，每一份拆分堆叠都带同样的附魔/耐久/词条。
 - 启动日志：`[RIMS] loot catalogue published: generation=… pools=… hash=…`。
 
 ## 7. 验证
 
-- 门禁 `clean build verifyModuleBoundaries verifyPackaging` 通过，exit 0、`BUILD SUCCESSFUL`，**273 项测试**（34 suites，0 失败/错误/跳过；api 71、data 104、services 25、core 51、pubb 22）。
+- 门禁 `clean build verifyModuleBoundaries verifyPackaging` 通过，exit 0、`BUILD SUCCESSFUL`，**450 项测试**（56 suites，0 失败/错误/跳过；api 118、data 104、services 25、core 181、games/pubb 22）。
 - `verifyModuleBoundaries`：`RFM-006 OK: 17 declared project dependency edges checked.`
-- `verifyPackaging`：`Packaging verification PASSED`；`rims-0.1.0-m0.jar` 254,468 bytes（177 条目），SHA-256 `28a619e922b7e72add51c5c27c86b63d7234c159d96f91819f6149279f5a76d6`；13 个附魔 tag 与新增 class（含 `LootModifier$EnchantCurse.class`）全部登记在 `tools/ci/verify_packaging.py`。
+- `verifyPackaging`：`Packaging verification PASSED`；`rims-0.1.0-m0.jar` 362,934 bytes（218 条目，183 个 class，230 项检查全 PASS），SHA-256 `eab06e4f6dbba3fb3184e01b68feba49ca048cb7855d9d2911d608e25755efea`；13 个附魔 tag 与全部新增 class（含 `LootModifier$EnchantCurse.class`、`EnchantOutcome.class`、`LootModifierApplier$CurseSet.class`、`LootModifierApplier$Skip.class`）登记在 `tools/ci/verify_packaging.py`。
 - 数据测试直接读取 classpath 上的 13 个 tag 文件：`pickaxe`/`shovel`/`hoe` 含 `efficiency`+`silk_touch`+`fortune`+`sharpness`+`fire_aspect`+`knockback`，`weapon` **不含 `looting`**，`curse.json` 恰为 `binding_curse`/`vanishing_curse`，`armor`/`helmet`/`boots` 不含任何诅咒。
-- 应用测试用假注册表注册 8 个附魔并绑定 `#rims:weapon`/`#rims:pickaxe`/`#rims:curse`：剑只出 weapon 组；镐只出 tool 组且 400 次抽取内到齐 efficiency/silk_touch/fortune；`set_damage` 落到 `DAMAGE`（1561 耐久的镐 0.5→781）；`set_components` 的 lore 生效；`enchant_curse` 100,000 次抽取命中率落在 0.20±0.002、`chance=0` 命中 0 次；两个 `enchant_curse`、以及 `enchant_curse`+`set_enchantments`(诅咒) 都只留 1 个诅咒；不兼容诅咒组 32 次重试后跳过且不抛异常；同种子可复现。
+- 应用测试用假注册表注册附魔并绑定 `#rims:weapon`/`#rims:pickaxe`/`#rims:curse`：剑只出 weapon 组；镐只出 tool 组且 400 次抽取内到齐 efficiency/silk_touch/fortune；`set_damage` 落到 `DAMAGE`（1561 耐久的镐 0.5→781）；`set_components` 的 lore 生效；`enchant_curse` 100,000 次抽取命中率落在 0.20±0.002、`chance=0` 命中 0 次；同种子可复现。
+- L-01/L-02 回归（本轮新增）：全局诅咒——物品已有 `minecraft:curse` 里、但不在 `#rims:curse` 里的诅咒时 `enchant_curse` 不再追加；已有 2 个诅咒仍不追加；绑定 `minecraft:curse` 时以它为准（只有 `#rims:curse` 知道的诅咒不构成全局诅咒）；不绑定时退回 `#rims:curse` 且每次 draw 只 warn 一条；`enchant_curse` 在 `set_enchantments` 之后执行，后者先占掉唯一诅咒位。失败语义——组空（0 次随机）/ 组内无兼容（32 次后 `NO_COMPATIBLE`）/ 有兼容但 32 次未抽中（`EXHAUSTED`，标签不含“compatible”）三者可区分，`/rimsloot draw` 的 `[!…]` 与日志措辞分别锁定。互斥忽略——`blast_protection` 的 `exclusiveSet` 指向 `protection`，两者仍同时写在同一条目上。
 
 
 ## 8. 旧数据转写（loot_source → v2）

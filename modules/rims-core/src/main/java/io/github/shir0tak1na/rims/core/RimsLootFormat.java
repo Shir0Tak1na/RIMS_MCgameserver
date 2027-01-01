@@ -94,6 +94,25 @@ final class RimsLootFormat {
         return line + " [+" + String.join(", ", modifiers) + "]";
     }
 
+    /**
+     * Draw line including both the modifiers that applied and the enchantment modifiers that changed
+     * nothing, e.g. {@code [RIMS] draw #1 -> minecraft:diamond_pickaxe x1 [!enchant_randomly #rims:weapon
+     * l1..1 -> no compatible member]}. Each skip carries its own reason, so an empty group, a group whose
+     * members the item cannot take and a roll budget that ran out never read as the same failure.
+     */
+    static String drawLine(int ordinal, String itemId, int count, List<String> modifiers,
+            List<LootModifierApplier.Skip> skips) {
+        StringBuilder line = new StringBuilder(drawLine(ordinal, itemId, count, modifiers));
+        if (skips == null || skips.isEmpty()) return line.toString();
+        line.append(" [!");
+        for (int index = 0; index < skips.size(); index++) {
+            if (index > 0) line.append(", ");
+            LootModifierApplier.Skip skip = skips.get(index);
+            line.append(skip.modifier()).append(" -> ").append(skip.outcome().label());
+        }
+        return line.append(']').toString();
+    }
+
     /** Extra player-only line when the drawn stack did not fit and was dropped instead. */
     static String drawDroppedLine(String itemId, int count) {
         return PREFIX + "  inventory full; dropped " + itemId + " x" + count;

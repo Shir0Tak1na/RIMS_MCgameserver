@@ -96,12 +96,18 @@ final class RimsLootCommands {
             Item item = itemId == null ? null : BuiltInRegistries.ITEM.getValue(itemId);
             if (player == null) {
                 // Console and RCON never receive items: the draw is reported with the modifiers it rolled.
-                List<String> summary = item == null || item == Items.AIR
-                        ? List.of()
-                        : LootModifierApplier.apply(new ItemStack(item, result.count()), result.modifiers(),
-                                registries, random).descriptions();
-                source.sendSuccess(() -> Component.literal(
-                        RimsLootFormat.drawLine(ordinal, result.itemId(), result.count(), summary)), false);
+                List<String> summary = List.of();
+                List<LootModifierApplier.Skip> skips = List.of();
+                if (item != null && item != Items.AIR) {
+                    LootModifierApplier.Applied rolled = LootModifierApplier.apply(
+                            new ItemStack(item, result.count()), result.modifiers(), registries, random);
+                    summary = rolled.descriptions();
+                    skips = rolled.skips();
+                }
+                List<String> reportedSummary = summary;
+                List<LootModifierApplier.Skip> reportedSkips = skips;
+                source.sendSuccess(() -> Component.literal(RimsLootFormat.drawLine(ordinal, result.itemId(),
+                        result.count(), reportedSummary, reportedSkips)), false);
                 continue;
             }
             if (item == null || item == Items.AIR) {
@@ -113,8 +119,8 @@ final class RimsLootCommands {
             LootModifierApplier.Applied enriched = LootModifierApplier.apply(new ItemStack(item, result.count()),
                     result.modifiers(), registries, random);
             boolean dropped = grant(player, enriched.stack());
-            player.sendSystemMessage(Component.literal(
-                    RimsLootFormat.drawLine(ordinal, result.itemId(), result.count(), enriched.descriptions())));
+            player.sendSystemMessage(Component.literal(RimsLootFormat.drawLine(ordinal, result.itemId(),
+                    result.count(), enriched.descriptions(), enriched.skips())));
             if (dropped) {
                 player.sendSystemMessage(Component.literal(
                         RimsLootFormat.drawDroppedLine(result.itemId(), result.count())));

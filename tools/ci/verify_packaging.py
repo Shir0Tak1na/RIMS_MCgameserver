@@ -98,6 +98,12 @@ REQUIRED_CLASSES = {
     'io/github/shir0tak1na/rims/api/loot/LootModifierRules.class': 'rims-api',
     'io/github/shir0tak1na/rims/core/LootModifierApplier.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/LootModifierApplier$Applied.class': 'rims-core',
+    # L-01/L-02 (loot review): one failure kind per skipped enchantment modifier and the
+    # authoritative global curse set, so a skip names its reason and the one-curse rule uses
+    # minecraft:curse instead of only the authored #rims:curse group.
+    'io/github/shir0tak1na/rims/core/EnchantOutcome.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/LootModifierApplier$CurseSet.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/LootModifierApplier$Skip.class': 'rims-core',
     # Loot pool authoring v1/v2: strict parser, tags, directory loader, publish host and starter pack.
     'io/github/shir0tak1na/rims/core/LootStarterPack.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsLootCommands.class': 'rims-core',

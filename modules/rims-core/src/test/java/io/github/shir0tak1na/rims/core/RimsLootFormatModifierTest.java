@@ -25,6 +25,27 @@ class RimsLootFormatModifierTest {
                 RimsLootFormat.drawLine(1, "minecraft:diamond_sword", 1, List.of()));
     }
 
+    /**
+     * L-01: the draw line names the reason an enchantment modifier changed nothing, so "the group is empty",
+     * "no member fits the item" and "the 32 rolls missed a compatible member" stay distinguishable.
+     */
+    @Test void drawLineNamesTheReasonAnEnchantmentModifierChangedNothing() {
+        assertEquals("[RIMS] draw #1 -> minecraft:diamond_sword x1 [+minecraft:sharpness=3]"
+                        + " [!enchant_randomly #rims:weapon l1..1 -> group empty]",
+                RimsLootFormat.drawLine(1, "minecraft:diamond_sword", 1, List.of("minecraft:sharpness=3"),
+                        List.of(new LootModifierApplier.Skip("enchant_randomly #rims:weapon l1..1",
+                                EnchantOutcome.GROUP_EMPTY))));
+        assertEquals("[RIMS] draw #1 -> minecraft:diamond_sword x1"
+                        + " [!enchant_randomly #rims:weapon l1..1 -> not drawn in 32 rolls]",
+                RimsLootFormat.drawLine(1, "minecraft:diamond_sword", 1, List.of(),
+                        List.of(new LootModifierApplier.Skip("enchant_randomly #rims:weapon l1..1",
+                                EnchantOutcome.EXHAUSTED))));
+        assertEquals("[RIMS] draw #1 -> minecraft:diamond_sword x1",
+                RimsLootFormat.drawLine(1, "minecraft:diamond_sword", 1, List.of(), List.of()));
+        assertEquals(RimsLootFormat.drawLine(1, "minecraft:diamond_sword", 1, List.of("damage=1")),
+                RimsLootFormat.drawLine(1, "minecraft:diamond_sword", 1, List.of("damage=1"), null));
+    }
+
     @Test void showEntriesAppendTheDeclaredModifierRecipes() {
         LootPool pool = new LootPool("rims:pubb/rare/weapon", List.of(
                 new LootEntry.ItemEntry("minecraft:diamond_sword", 3),
