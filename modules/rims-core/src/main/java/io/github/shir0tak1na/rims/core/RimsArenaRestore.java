@@ -224,6 +224,17 @@ final class RimsArenaRestore {
     }
 
     /**
+     * Forgets the in-flight guard; called when a server instance starts.
+     *
+     * <p>The guard is a {@code finally}-protected set, so it should never leak an id. Clearing it at
+     * server start is the A-03 half: a reloaded server in the same JVM must not believe a restore of
+     * some player is still running.</p>
+     */
+    static void forgetInFlight() {
+        IN_FLIGHT.clear();
+    }
+
+    /**
      * Restores one participant from the store, in {@link #RESTORE_ORDER}, resuming where an earlier
      * attempt stopped.
      *

@@ -79,6 +79,21 @@ final class RimsMapgenFormat {
         return PREFIX + "pubbgame mapgen=" + label + " (" + counters + ")";
     }
 
+    /**
+     * The recovery advice of a pass whose failure may have written part of a template.
+     *
+     * <p>Shape: {@code [RIMS] mapgen: [rims:green] 可能已写入部分结构，请执行 /pubbgame rebuild}.
+     * A plain build refuses to touch such a world, so saying so here is what turns a stuck operator
+     * into one that runs the recovery command.</p>
+     *
+     * @param report the pass that left the arena dirty, never {@code null}
+     * @return one chat line naming the slots a rebuild has to replay
+     */
+    static String rebuildRequiredLine(BuildReport report) {
+        return PREFIX + "mapgen: " + report.dirtyTemplateIds()
+                + " 可能已写入部分结构，普通 build 不会重试；请执行 /pubbgame rebuild";
+    }
+
     /** Feedback of {@code /pubbgame build} when {@code rims:arena} is not loaded. */
     static String arenaMissing() {
         return PREFIX + "mapgen v0: " + RimsArenaPlacement.ARENA_DIMENSION_ID

@@ -96,6 +96,39 @@ final class RimsEliminationService {
     }
 
     /**
+     * One participant leaving the server during a live round: the D-03 rule, event driven.
+     *
+     * <p>Only a still-alive participant of a round that is being fought is eliminated; a lobby
+     * disconnect, a spectator and an operator walking out of {@code IDLE} change nothing. The effects
+     * resolve the participant on the call, and the player is already on their way out, so this is the
+     * {@code ELIMINATED_OFFLINE} path in practice: the roster changes, the announcement is skipped and
+     * there is nobody to switch to spectator.</p>
+     *
+     * @param office the round the participant belongs to
+     * @param player the player that disconnected
+     * @param server the running server, {@code null} only while it is shutting down
+     * @return the elimination, or empty when this disconnect must not eliminate anybody
+     * @throws NullPointerException when {@code office} or {@code player} is {@code null}
+     */
+    static java.util.Optional<EliminationOutcome> disconnected(RimsMatchOffice office,
+            ServerPlayer player, MinecraftServer server) {
+        java.util.Objects.requireNonNull(office, "office");
+        if (player == null) {
+            return java.util.Optional.empty();
+        }
+        String id = RimsParticipantIds.of(player);
+        if (!EliminationRules.shouldEliminate(office.flow().state(), office.roster(), id)) {
+            return java.util.Optional.empty();
+        }
+        EliminationOutcome outcome = eliminate(office, id, server);
+        if (outcome.eliminated()) {
+            LOGGER.info("[RIMS] {} disconnected during {} and was eliminated: alive={}",
+                    RimsCore.MOD_ID, id, office.flow().state(), outcome.alive());
+        }
+        return java.util.Optional.of(outcome);
+    }
+
+    /**
      * The server-side half of an elimination, for the chain and for
      * {@link RimsMatchOffice#leave(String, RimsEliminationEffects)}.
      *

@@ -93,9 +93,48 @@ record BuildReport(long tick, List<SlotOutcome> slots) {
         return blocks;
     }
 
-    /** {@link MapgenState#BUILT} when every slot settled, else {@link MapgenState#DEGRADED}. */
+    /**
+     * {@link MapgenState#BUILT} when every slot settled, {@link MapgenState#REBUILD_REQUIRED} when a
+     * failed slot may have written part of its template, else {@link MapgenState#DEGRADED}.
+     */
     MapgenState state() {
-        return failedCount() == 0 ? MapgenState.BUILT : MapgenState.DEGRADED;
+        if (failedCount() == 0) {
+            return MapgenState.BUILT;
+        }
+        return rebuildRequired() ? MapgenState.REBUILD_REQUIRED : MapgenState.DEGRADED;
+    }
+
+    /** The failed slots that may have left part of their template in the world, in placement order. */
+    List<SlotOutcome> dirtyOutcomes() {
+        List<SlotOutcome> dirty = new ArrayList<>();
+        for (SlotOutcome outcome : slots) {
+            if (outcome.dirty()) {
+                dirty.add(outcome);
+            }
+        }
+        return List.copyOf(dirty);
+    }
+
+    /** Registry ids of {@link #dirtyOutcomes()}, in placement order. */
+    List<String> dirtyTemplateIds() {
+        List<String> ids = new ArrayList<>();
+        for (SlotOutcome outcome : dirtyOutcomes()) {
+            ids.add(outcome.templateId());
+        }
+        return List.copyOf(ids);
+    }
+
+    /**
+     * Whether the arena may hold part of a template that is not counted as placed.
+     *
+     * <p>This is the honest answer to "is the world still clean after this pass": a slot that failed
+     * while writing is neither absent nor present, and calling that world complete would be the
+     * mistake A-04 was about.</p>
+     *
+     * @return {@code true} when at least one slot failed at {@link SlotOutcome.Stage#PLACE}
+     */
+    boolean rebuildRequired() {
+        return !dirtyOutcomes().isEmpty();
     }
 
     /** Whether the arena now holds every requested template. */

@@ -273,7 +273,44 @@ class MapgenPassTest {
         assertEquals(SlotOutcome.Stage.PLACE, failed.stage());
         assertEquals(PAD, failed.size());
         assertTrue(failed.message().contains("refused"));
+        assertTrue(failed.dirty(), "a refused placement may have written part of the template");
+        assertEquals(MapgenState.REBUILD_REQUIRED, report.state());
+        assertEquals(List.of("rims:blue"), report.dirtyTemplateIds());
+        assertTrue(report.rebuildRequired());
         assertEquals(1, source.template("rims:green").placementCount());
+    }
+
+    /**
+     * The A-04 rule: a slot that failed while writing makes the arena dirty, and a plain build must not
+     * guess what is there - it returns the same report and touches nothing. Only a rebuild replays.
+     */
+    @Test
+    void aPlaceFailureRefusesRetryUntilARebuild() {
+        FakeSource dirty = fourPlaceableTemplates().put("rims:blue", new FakeTemplate(false));
+        BuildReport first = run(dirty, null, false);
+        assertEquals(MapgenState.REBUILD_REQUIRED, first.state());
+        assertEquals(List.of("rims:blue"), first.dirtyTemplateIds());
+        int loadsBefore = dirty.loads();
+        int placementsBefore = dirty.placementCount();
+
+        BuildReport second = run(dirty, first, false);
+
+        assertSame(first, second, "a plain build must not touch a world that may hold a partial template");
+        assertEquals(loadsBefore, dirty.loads());
+        assertEquals(placementsBefore, dirty.placementCount());
+        assertEquals(MapgenState.REBUILD_REQUIRED, second.state());
+
+        // The operator replaces the broken template and rebuilds: every slot is replayed, dirty or not.
+        FakeSource fixed = fourPlaceableTemplates();
+        BuildReport rebuilt = run(fixed, first, true);
+
+        assertEquals(MapgenState.BUILT, rebuilt.state());
+        assertEquals(4, rebuilt.placedCount());
+        assertEquals(0, rebuilt.failedCount());
+        assertFalse(rebuilt.rebuildRequired());
+        for (RimsMapgenLayout.Slot slot : RimsMapgenLayout.slots()) {
+            assertEquals(1, fixed.template(slot.templateId()).placementCount());
+        }
     }
 
     @Test

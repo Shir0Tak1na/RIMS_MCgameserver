@@ -200,41 +200,75 @@ final class RimsMatchCommands {
         }
         RimsMatchOffice office = host.matchOffice();
         MatchState before = office.flow().state();
+        MinecraftServer server = source.getServer();
+        // READY_CHECK before COMMIT: a participant who cannot be moved into the arena keeps the round
+        // out of RUNNING instead of leaving it half initialised (review A-05).
+        RimsMatchReadiness.Outcome readiness =
+                RimsMatchReadiness.prepare(office.roster().aliveIds(), id -> prepareArena(server, id));
+        if (!readiness.committed()) {
+            rollbackPrepared(server, readiness.prepared());
+            LOGGER.warn("[RIMS] /pubbgame go: ready check aborted ({}); the flow stays {}",
+                    readiness.describe(), RimsFlowFormat.stateLabel(before));
+            source.sendFailure(RimsFeedback.failure(
+                    RimsMatchFormat.readyCheckFailed(readiness.failList())));
+            return 0;
+        }
         Optional<String> rejected = office.beginRunning();
         if (rejected.isPresent()) {
+            rollbackPrepared(server, readiness.prepared());
             source.sendFailure(RimsFeedback.failure(RimsMatchFormat.runningRejected(rejected.get())));
             return 0;
         }
         MatchState after = office.flow().state();
+        LOGGER.info("[RIMS] /pubbgame go: ready check passed ({}); state {} -> {}",
+                readiness.describe(), RimsFlowFormat.stateLabel(before),
+                RimsFlowFormat.stateLabel(after));
         source.sendSuccess(() -> RimsFeedback.success(
                 RimsMatchFormat.transitioned("进入对局", before, after)), true);
-        // The round now runs in the arena: every still-alive participant is moved there.
-        sendAliveToArena(office, source.getServer());
         return 1;
     }
 
     /**
-     * Moves every still-alive participant into the arena, resolving each roster id to its online player.
+     * READY_CHECK step for one participant: online, and the arena accepted them.
      *
-     * <p>The roster stores participant ids, not player objects, so the online player is looked up by
-     * name. A participant that is offline is skipped with a warning: a round is never cancelled by a
-     * player who disconnected while the operator entered it.</p>
-     *
-     * @param office the round whose roster names the participants
-     * @param server the running server, {@code null} only while the server is shutting down
+     * @param server the running server, {@code null} only while it is shutting down
+     * @param id participant id
+     * @return {@code true} when the participant is prepared for the round
      */
-    private static void sendAliveToArena(RimsMatchOffice office, MinecraftServer server) {
+    private static boolean prepareArena(MinecraftServer server, String id) {
         if (server == null) {
-            LOGGER.warn("[RIMS] /pubbgame go: no server attached; skipping the arena teleports");
+            return false;
+        }
+        ServerPlayer player = server.getPlayerList().getPlayerByName(id);
+        if (player == null) {
+            LOGGER.warn("[RIMS] /pubbgame go: alive participant {} is not online; the round does not"
+                    + " start", id);
+            return false;
+        }
+        return RimsArenaService.sendToArena(player);
+    }
+
+    /**
+     * Puts back the participants a refused ready check already moved.
+     *
+     * <p>Without this an aborted {@code go} would leave half the roster isolated inside the arena
+     * while the flow still says {@code AIRDROP}: exactly the half-initialised round A-05 describes.</p>
+     *
+     * @param server the running server, {@code null} only while it is shutting down
+     * @param prepared the ids this call already prepared
+     */
+    private static void rollbackPrepared(MinecraftServer server, List<String> prepared) {
+        if (server == null || prepared.isEmpty()) {
             return;
         }
-        for (String id : office.roster().aliveIds()) {
+        for (String id : prepared) {
             ServerPlayer player = server.getPlayerList().getPlayerByName(id);
             if (player == null) {
-                LOGGER.warn("[RIMS] /pubbgame go: alive participant {} is not online; not sent to the arena", id);
                 continue;
             }
-            RimsArenaService.sendToArena(player);
+            RimsArenaRestore.Outcome outcome = RimsArenaService.restoreParticipant(server, player);
+            LOGGER.info("[RIMS] /pubbgame go: rolled {} back after an aborted ready check ({})",
+                    id, outcome);
         }
     }
 
@@ -322,6 +356,11 @@ final class RimsMatchCommands {
                 : RimsFeedback.warning(RimsMapgenFormat.builtLine(report)), true);
         for (String line : RimsMapgenFormat.failureLines(report)) {
             source.sendFailure(RimsFeedback.failure(line));
+        }
+        if (report.rebuildRequired()) {
+            // A slot failed while writing: the arena may hold part of the template and a plain build
+            // will refuse to retry it, so name the recovery command here (A-04).
+            source.sendFailure(RimsFeedback.failure(RimsMapgenFormat.rebuildRequiredLine(report)));
         }
         return report.built() ? 1 : 0;
     }

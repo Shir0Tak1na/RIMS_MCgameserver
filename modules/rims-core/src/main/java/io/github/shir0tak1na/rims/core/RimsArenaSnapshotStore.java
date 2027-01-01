@@ -281,6 +281,26 @@ final class RimsArenaSnapshotStore<P> {
     private final Map<String, Snapshot<P>> snapshots = new LinkedHashMap<>();
 
     /**
+     * Player UUIDs of the held records, by participant id.
+     *
+     * <p>The roster still names participants by player name, but a persisted record must survive a
+     * rename - which is what A-06 asked for: the durable identity is the UUID, the roster id is only
+     * the current spelling of it. The archive writes both, and a reconnect resolves the record by
+     * UUID first ({@link #idForUuid(String)}) so a renamed player still finds their backpack.</p>
+     */
+    private final Map<String, String> uuids = new LinkedHashMap<>();
+
+    /**
+     * What to run after every change, so the composition root can persist the records.
+     *
+     * <p>The listener lives here instead of in the callers because a restore marks progress step by
+     * step and a capture, a remove and a clear are all worth persisting: a run that dies between two
+     * steps must come back with the marks it had already written.</p>
+     */
+    private Runnable onChanged = () -> {
+    };
+
+    /**
      * Records one snapshot unless the player already has one.
      *
      * <p>First-wins is the whole point: the first record is the pre-arena origin, and every later
@@ -295,13 +315,107 @@ final class RimsArenaSnapshotStore<P> {
      * @throws IllegalArgumentException when {@code id} is blank
      */
     boolean captureIfAbsent(String id, Snapshot<P> snapshot) {
+        return captureIfAbsent(id, null, snapshot);
+    }
+
+    /**
+     * Records one snapshot together with the player UUID it belongs to.
+     *
+     * @param id participant id
+     * @param uuid player UUID, may be {@code null} for a record that has none
+     * @param snapshot the state to remember
+     * @return {@code true} when the snapshot was recorded, {@code false} when one already existed
+     * @throws NullPointerException when {@code id} or {@code snapshot} is {@code null}
+     * @throws IllegalArgumentException when {@code id} is blank
+     */
+    boolean captureIfAbsent(String id, String uuid, Snapshot<P> snapshot) {
         String checked = requireId(id);
         Objects.requireNonNull(snapshot, "snapshot");
         if (snapshots.containsKey(checked)) {
             return false;
         }
         snapshots.put(checked, snapshot);
+        if (uuid != null && !uuid.isBlank()) {
+            uuids.put(checked, uuid);
+        } else {
+            uuids.remove(checked);
+        }
+        changed();
         return true;
+    }
+
+    /**
+     * The participant id of the record captured for this UUID, if any.
+     *
+     * @param uuid player UUID
+     * @return the participant id the record is filed under, empty when no record carries that UUID
+     */
+    Optional<String> idForUuid(String uuid) {
+        if (uuid == null || uuid.isBlank()) {
+            return Optional.empty();
+        }
+        for (Map.Entry<String, String> entry : uuids.entrySet()) {
+            if (uuid.equalsIgnoreCase(entry.getValue())) {
+                return Optional.of(entry.getKey());
+            }
+        }
+        return Optional.empty();
+    }
+
+    /**
+     * The UUID filed with a held record, if the record carries one.
+     *
+     * @param id participant id
+     * @return the player UUID, empty when none was recorded
+     */
+    Optional<String> uuidOf(String id) {
+        return Optional.ofNullable(uuids.get(requireId(id)));
+    }
+
+    /**
+     * Files the record held under {@code fromId} under {@code toId} instead, keeping its order.
+     *
+     * <p>Used when a renamed player reconnects: the record is keyed by the name it was captured under,
+     * and the roster only knows the new name.</p>
+     *
+     * @param fromId the id the record is filed under now
+     * @param toId the id to file it under
+     * @return {@code true} when a record was moved
+     * @throws IllegalArgumentException when either id is blank, or when {@code toId} already holds one
+     */
+    boolean rekey(String fromId, String toId) {
+        String from = requireId(fromId);
+        String to = requireId(toId);
+        if (from.equals(to)) {
+            return false;
+        }
+        Snapshot<P> held = snapshots.get(from);
+        if (held == null || snapshots.containsKey(to)) {
+            return false;
+        }
+        snapshots.remove(from);
+        snapshots.put(to, held);
+        String uuid = uuids.remove(from);
+        if (uuid != null) {
+            uuids.put(to, uuid);
+        }
+        changed();
+        return true;
+    }
+
+    /**
+     * Registers what to run after every change; the composition root persists the records here.
+     *
+     * @param listener the listener, never {@code null}
+     * @throws NullPointerException when {@code listener} is {@code null}
+     */
+    void onChanged(Runnable listener) {
+        this.onChanged = Objects.requireNonNull(listener, "listener");
+    }
+
+    /** Tells the listener that the records changed; a no-op listener by default. */
+    private void changed() {
+        onChanged.run();
     }
 
     /**
@@ -340,7 +454,14 @@ final class RimsArenaSnapshotStore<P> {
      * @throws IllegalArgumentException when {@code id} is blank
      */
     Optional<Snapshot<P>> remove(String id) {
-        return Optional.ofNullable(snapshots.remove(requireId(id)));
+        String checked = requireId(id);
+        Snapshot<P> held = snapshots.remove(checked);
+        if (held == null) {
+            return Optional.empty();
+        }
+        uuids.remove(checked);
+        changed();
+        return Optional.of(held);
     }
 
     /**
@@ -376,6 +497,7 @@ final class RimsArenaSnapshotStore<P> {
             return false;
         }
         snapshots.put(checked, held.withItemsIsolated(true));
+        changed();
         return true;
     }
 
@@ -400,6 +522,7 @@ final class RimsArenaSnapshotStore<P> {
             return false;
         }
         snapshots.put(checked, held.withItemsIsolated(false));
+        changed();
         return true;
     }
 
@@ -423,6 +546,7 @@ final class RimsArenaSnapshotStore<P> {
             return false;
         }
         snapshots.put(checked, held.withItemsPurged(true));
+        changed();
         return true;
     }
 
@@ -442,6 +566,7 @@ final class RimsArenaSnapshotStore<P> {
             return false;
         }
         snapshots.put(checked, held.withPositionRestored(true));
+        changed();
         return true;
     }
 
@@ -461,6 +586,7 @@ final class RimsArenaSnapshotStore<P> {
             return false;
         }
         snapshots.put(checked, held.withGameModeRestored(true));
+        changed();
         return true;
     }
 
@@ -506,6 +632,8 @@ final class RimsArenaSnapshotStore<P> {
     /** Forgets every snapshot; the next server run records fresh origins. */
     void clear() {
         snapshots.clear();
+        uuids.clear();
+        changed();
     }
 
     /**

@@ -262,6 +262,17 @@ REQUIRED_CLASSES = {
     'io/github/shir0tak1na/rims/core/RimsArenaInventory$Slots.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsArenaInventory$Restored.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsArenaService$LiveInventory.class': 'rims-core',
+    # Durable snapshots (review N-01/C-02, A-06): one NBT archive in the world folder, its versioned
+    # loader/quarantine, and the two payload codecs (item stacks live, strings for the file test).
+    'io/github/shir0tak1na/rims/core/RimsArenaSnapshotArchive.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsArenaSnapshotArchive$LoadResult.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsArenaSnapshotArchive$PayloadCodec.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsArenaSnapshotArchive$ItemImageCodec.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsArenaSnapshotArchive$StringImageCodec.class': 'rims-core',
+    # Opening readiness (review A-05): PREPARE every participant, then COMMIT or ABORT with rollback.
+    'io/github/shir0tak1na/rims/core/RimsMatchReadiness.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsMatchReadiness$Verdict.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsMatchReadiness$Outcome.class': 'rims-core',
 }
 
 # Only these first-party resources may accompany classes in the installable Mod JAR.

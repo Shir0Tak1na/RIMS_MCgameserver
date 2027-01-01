@@ -55,12 +55,24 @@
 7. **结算离场**（N-07）：`leave` 只在 `RUNNING`/`DEATHMATCH` 视为弃赛，`SETTLE` 后胜者与已淘汰者
    都能安全离场并触发恢复。
 8. **报名阶段**（N-04）：仅 `IDLE`/`AIRDROP` 接受新报名；已淘汰者不能重新报名。
+9. **快照落盘**（N-01/C-02，A-06）：`RimsArenaSnapshotArchive` 把每条记录写进
+   `<world>/rims/arena-snapshots.nbt`（版本 1、UUID 为键、临时文件 + 替换），捕获／每一步进度／
+   删除都立即写盘；服务器启动读回，崩溃或强杀后重连即可恢复。不可读或版本不符时改名为 `.corrupt`，
+   一条形状不对的记录只跳过自己。
+10. **断线即淘汰**（N-05/D-03）：`ServerPlayConnectionEvents.DISCONNECT` → 正在进行的对局里存活参赛者
+   断线按淘汰处理（名单变更 + 广播；人已走，走 `ELIMINATED_OFFLINE` 分支）。
+11. **开局就绪门禁**（A-05）：`/pubbgame go` 先对每个存活参赛者做 PREPARE（送入 arena），
+   `RimsMatchReadiness` 决定 COMMIT/ABORT；任一人失败则把已送入的人恢复原状态、流程保持原阶段并报出名单。
+12. **Server 生命周期隔离**（A-03）：`SERVER_STARTED` 重置名单／流程／在飞守卫，并按世界重新打开快照档案，
+   静态 map 不再把上一个实例的记录带进新实例。
+13. **PLACE 失败语义**（A-04）：PLACE 阶段失败记为 `rebuild_required`（可能已写了一半），普通 `build`
+   拒绝重试，只接受 `rebuild`；RESOLVE/LOAD/SIZE 失败仍是 `degraded`，普通 build 只重试这些槽位。
 
 ## 3. 未修复（明确保留）
 
-- 快照持久化（N-01/C-02 的根治项）：需要存档格式、版本与登录期恢复，属 PR-3。
-- 断线即淘汰（N-05/D-03）：需要 `DISCONNECT` 监听并协调名单、快照与胜负判定，属 PR-2。
-- Server 生命周期隔离（A-03）、PLACE 失败注入（A-04）、开局 PREPARE/READY_CHECK/COMMIT（A-05）。
+- 对局名单与流程不落盘：重启后回到 `IDLE`、名单为空；只有进场快照会落盘并在重连时交还，重启前正在进行的对局不会续局。
+- 「重连接续赛」没有实现（D-03 的默认为断线即淘汰）。
+- arena 维度缺失时的恢复失败、`BUSY` 并发互斥仍只有单元测试覆盖。
 - 末影箱、经验、合成格与光标物品仍不在隔离/清空范围（D-01 明确要求范围与快照一致，不扩大）。
 - 死亡界面、重生时序、停服交还均为**代码与单测**结论，尚缺实机记录。
 

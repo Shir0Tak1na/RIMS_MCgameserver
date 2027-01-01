@@ -96,6 +96,15 @@ final class RimsArenaService {
      */
     private static final RimsArenaSnapshotStore<ItemStack[]> SNAPSHOTS = new RimsArenaSnapshotStore<>();
 
+    /**
+     * The durable home of {@link #SNAPSHOTS}, bound to one server run.
+     *
+     * <p>{@code null} before {@code SERVER_STARTED} and after {@code SERVER_STOPPING}: the archive is
+     * per world, so a reloaded server in the same JVM reads its own file instead of inheriting the
+     * previous instance's records (the A-03 half of the same problem).</p>
+     */
+    private static RimsArenaSnapshotArchive archive;
+
     private RimsArenaService() {
     }
 
@@ -163,6 +172,7 @@ final class RimsArenaService {
      * @return {@code true} when the server moved the player into the arena
      */
     static boolean sendToArena(ServerPlayer player) {
+        resolveRekey(player);
         String id = RimsParticipantIds.of(player);
         RimsArenaEntry.Result result = RimsArenaEntry.enter(new LiveEntry(player));
         if (!result.moved()) {
@@ -239,6 +249,40 @@ final class RimsArenaService {
      */
     static RimsArenaRestore.Summary restoreParticipants(MinecraftServer server, List<String> ids) {
         return RimsArenaRestore.restoreAll(SNAPSHOTS, ids, new ArenaRestoreEffects(server));
+    }
+
+    /**
+     * Loads the world's snapshot archive and starts persisting every change; called from
+     * {@code SERVER_STARTED}, once the world folder and the registries exist.
+     *
+     * <p>The listener is installed after the load, so reading the file cannot immediately write an
+     * empty one back over records that are still being loaded.</p>
+     *
+     * @param server the server that just started, never {@code null}
+     * @return what the archive held, so the composition root can log one line
+     * @throws NullPointerException when {@code server} is {@code null}
+     */
+    static RimsArenaSnapshotArchive.LoadResult openArchive(MinecraftServer server) {
+        archive = RimsArenaSnapshotArchive.forItems(server, SNAPSHOTS);
+        RimsArenaSnapshotArchive.LoadResult loaded = archive.load();
+        RimsArenaSnapshotStore<ItemStack[]> persisted = SNAPSHOTS;
+        persisted.onChanged(() -> {
+            RimsArenaSnapshotArchive target = archive;
+            if (target != null) {
+                target.save();
+            }
+        });
+        return loaded;
+    }
+
+    /** The archive file of this server run, or {@code null} before the first archive was opened. */
+    static java.nio.file.Path archivePath() {
+        return archive == null ? null : archive.file();
+    }
+
+    /** Drops the archive binding; the next {@code SERVER_STARTED} opens a fresh one. */
+    static void closeArchive() {
+        archive = null;
     }
 
     /**
@@ -332,6 +376,7 @@ final class RimsArenaService {
      * @return what the retry did
      */
     static RimsArenaRestore.Outcome restoreIfPending(MinecraftServer server, ServerPlayer player) {
+        resolveRekey(player);
         String id = RimsParticipantIds.of(player);
         if (!hasSnapshot(id)) {
             return RimsArenaRestore.Outcome.NO_SNAPSHOT;
@@ -589,11 +634,13 @@ final class RimsArenaService {
         }
         Inventory inventory = player.getInventory();
         ItemStack[] items = RimsArenaInventory.capture(new LiveInventory(inventory), ItemStack[]::new);
+        // A-06: the durable identity is the UUID, the roster id is only the current spelling of it.
+        String uuid = player.getUUID().toString();
         int slots = items.length;
         RimsArenaSnapshotStore.Snapshot<ItemStack[]> snapshot = new RimsArenaSnapshotStore.Snapshot<>(
                 dimensionId(player), player.getX(), player.getY(), player.getZ(),
                 player.getYRot(), player.getXRot(), player.gameMode().name(), items, false);
-        if (!SNAPSHOTS.captureIfAbsent(id, snapshot)) {
+        if (!SNAPSHOTS.captureIfAbsent(id, uuid, snapshot)) {
             return false;
         }
         // The one line an operator greps for when a round loses its snapshots.
@@ -634,6 +681,32 @@ final class RimsArenaService {
         int cleared = RimsArenaInventory.clear(new LiveInventory(inventory));
         inventory.setSelectedItem(ItemStack.EMPTY);
         return cleared;
+    }
+
+    /**
+     * Re-files a held record under the player's current name when it was captured under an older one.
+     *
+     * <p>A record that came back from the archive is keyed by the name it was captured under, while
+     * the roster and every command use the current name. The UUID is what survives the rename, so a
+     * reconnect is the moment to move the record: without this, a renamed participant would look like
+     * a fresh player, their old record would stay orphaned, and a new capture would sit next to it.</p>
+     *
+     * @param player the player that just joined or is about to enter the arena
+     */
+    private static void resolveRekey(ServerPlayer player) {
+        String current = RimsParticipantIds.of(player);
+        String uuid = player.getUUID().toString();
+        Optional<String> filed = SNAPSHOTS.idForUuid(uuid);
+        if (filed.isEmpty() || filed.get().equals(current)) {
+            return;
+        }
+        if (SNAPSHOTS.rekey(filed.get(), current)) {
+            LOGGER.info("[RIMS] pre-arena snapshot re-filed for {}: captured as {}, same uuid {}",
+                    current, filed.get(), uuid);
+        } else {
+            LOGGER.warn("[RIMS] pre-arena snapshot of {} is filed as {} for uuid {}, and could not be"
+                    + " re-filed; the old record stays", current, filed.get(), uuid);
+        }
     }
 
     /**

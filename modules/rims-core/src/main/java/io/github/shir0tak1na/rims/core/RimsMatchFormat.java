@@ -148,6 +148,15 @@ final class RimsMatchFormat {
                 + "；请稍后重试，或让管理员执行 /pubbgame stop";
     }
 
+    /**
+     * Feedback of a refused {@code /pubbgame go}: the ready check did not pass, so the round did not
+     * start and the participants that were already moved have been put back.
+     */
+    static String readyCheckFailed(String failList) {
+        return PREFIX + "开局就绪检查未通过，没有进入对局：" + failList
+                + "（离线或未能送入 arena；已把已送入的参与者送回原状态）";
+    }
+
     /** Feedback of a rejected {@code /pubbgame start}. */
     static String startRejected(String reason) {
         return PREFIX + "无法开始对局：" + reason;

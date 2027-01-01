@@ -62,6 +62,14 @@ class RimsMatchFormatTest {
                 RimsMatchFormat.alreadyEliminated("alice", 1));
     }
 
+    /** A refused {@code go} names the participants the ready check could not prepare. */
+    @Test
+    void aRefusedGoNamesTheUnpreparedParticipants() {
+        assertEquals("[RIMS] 开局就绪检查未通过，没有进入对局：bob,carol"
+                + "（离线或未能送入 arena；已把已送入的参与者送回原状态）",
+                RimsMatchFormat.readyCheckFailed("bob,carol"));
+    }
+
     /** A refused join names the phases that still accept a sign-up, a rejected elimination does not. */
     @Test
     void rejectedJoinFeedbackNamesThePhaseAndTheReason() {

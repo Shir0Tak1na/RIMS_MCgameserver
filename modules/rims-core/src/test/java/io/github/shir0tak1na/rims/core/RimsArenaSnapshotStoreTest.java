@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
+import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -163,6 +164,69 @@ class RimsArenaSnapshotStoreTest {
         assertFalse(store.snapshot("alice").orElseThrow().itemsPurged());
         // A participant without a record has no phase at all.
         assertEquals(java.util.Optional.empty(), store.phase("bob"));
+    }
+
+    /** A record is filed with the player UUID, so a renamed player is found again (A-06). */
+    @Test
+    void aRecordIsFiledWithItsPlayerUuid() {
+        RimsArenaSnapshotStore<String> store = new RimsArenaSnapshotStore<>();
+        store.captureIfAbsent("alice", "uuid-alice", snapshot("minecraft:overworld", 10.0D));
+
+        assertEquals("uuid-alice", store.uuidOf("alice").orElseThrow());
+        assertEquals("alice", store.idForUuid("uuid-alice").orElseThrow());
+        assertEquals("alice", store.idForUuid("UUID-ALICE").orElseThrow());
+        assertEquals(Optional.empty(), store.idForUuid("uuid-bob"));
+        assertEquals(Optional.empty(), store.idForUuid(null));
+        assertEquals(Optional.empty(), store.uuidOf("bob"));
+    }
+
+    /** A rename moves the record instead of leaving an orphan next to a new one. */
+    @Test
+    void aRenameRefilesTheHeldRecord() {
+        RimsArenaSnapshotStore<String> store = new RimsArenaSnapshotStore<>();
+        store.captureIfAbsent("alice", "uuid-alice", snapshot("minecraft:overworld", 10.0D));
+
+        assertTrue(store.rekey("alice", "alice2"));
+
+        assertEquals(List.of("alice2"), store.ids());
+        assertFalse(store.contains("alice"));
+        assertEquals("alice2", store.idForUuid("uuid-alice").orElseThrow());
+        assertFalse(store.rekey("alice", "alice3"), "nothing is filed under the old id anymore");
+        assertFalse(store.rekey("alice2", "alice2"));
+        // A record is never overwritten by a rename.
+        store.captureIfAbsent("bob", snapshot("minecraft:overworld", 1.0D));
+        assertFalse(store.rekey("alice2", "bob"));
+        assertTrue(store.contains("alice2"));
+    }
+
+    /** The change listener is what persists the records, so every mutation has to reach it. */
+    @Test
+    void everyMutationTellsTheChangeListener() {
+        RimsArenaSnapshotStore<String> store = new RimsArenaSnapshotStore<>();
+        int[] changes = {0};
+        store.onChanged(() -> changes[0]++);
+
+        store.captureIfAbsent("alice", "uuid-alice",
+                snapshot("minecraft:overworld", 10.0D).withItemsIsolated(false));
+        assertEquals(1, changes[0]);
+        assertTrue(store.markItemsIsolated("alice"));
+        assertEquals(2, changes[0]);
+        assertTrue(store.markPositionRestored("alice"));
+        assertTrue(store.markItemsPurged("alice"));
+        assertTrue(store.markItemsRestored("alice"));
+        assertTrue(store.markGameModeRestored("alice"));
+        assertEquals(6, changes[0]);
+        // Marking the same step again changes nothing, so it must not write.
+        assertFalse(store.markPositionRestored("alice"));
+        assertEquals(6, changes[0]);
+        assertTrue(store.rekey("alice", "alice2"));
+        assertEquals(7, changes[0]);
+        assertTrue(store.remove("alice2").isPresent());
+        assertEquals(8, changes[0]);
+        assertTrue(store.remove("alice2").isEmpty());
+        assertEquals(8, changes[0], "a miss must not write");
+        store.clear();
+        assertEquals(9, changes[0]);
     }
 
     @Test

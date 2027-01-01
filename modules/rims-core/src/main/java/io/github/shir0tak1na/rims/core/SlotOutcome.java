@@ -126,6 +126,22 @@ record SlotOutcome(String templateId, Status status, Stage stage, TemplateSize s
         return status != Status.FAILED;
     }
 
+    /**
+     * Whether this failure could have left part of the template in the world.
+     *
+     * <p>A {@link Stage#PLACE} failure is the ambiguous one: the placer was already writing when it
+     * refused or threw, so blocks may be there while the slot still counts as failed. The arena is
+     * then dirty for that slot and only {@code /pubbgame rebuild} - which replays every slot and
+     * overwrites - makes the state trustworthy again. A failure at {@link Stage#RESOLVE},
+     * {@link Stage#LOAD} or {@link Stage#SIZE} never reached the world, so a plain retry of those is
+     * safe and stays allowed.</p>
+     *
+     * @return {@code true} only for a failed slot that failed while placing
+     */
+    boolean dirty() {
+        return failed() && stage == Stage.PLACE;
+    }
+
     /** {@code rims:blue status=placed size=5x3x5} or {@code ... status=failed stage=load ...}. */
     String describe() {
         String shape = templateId + " status=" + status.name().toLowerCase(Locale.ROOT)

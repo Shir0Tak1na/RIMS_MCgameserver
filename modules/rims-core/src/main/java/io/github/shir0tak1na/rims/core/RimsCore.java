@@ -87,6 +87,11 @@ public final class RimsCore implements ModInitializer {
                 retryPendingRestore(tickHost, newPlayer));
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) ->
                 retryPendingRestore(tickHost, handler.player));
+        // D-03: a participant who leaves the server during a live round is eliminated. The round must
+        // not keep counting somebody who is not there, or the win rule waits for a player who will
+        // never come back. Reconnecting does not undo it: the elimination is the round's verdict.
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) ->
+                RimsEliminationService.disconnected(tickHost.matchOffice(), handler.player, server));
         RimsHudCommands.register(tickHost);
         LOGGER.info("[RIMS] tick scheduler mounted {} legacy chain(s) at interval 1, phase 0; {} at interval {}",
                 RimsTickHost.CHAIN_IDS.size() - 1, RimsTickHost.HUD_CHAIN_ID, RimsTickHost.HUD_INTERVAL_TICKS);
@@ -122,6 +127,15 @@ public final class RimsCore implements ModInitializer {
             LOGGER.info("[RIMS] pubb HUD mounted on {}: interval={} phase={} title={}",
                     RimsTickHost.HUD_CHAIN_ID, RimsTickHost.HUD_INTERVAL_TICKS,
                     RimsTickHost.HUD_PHASE_OFFSET, hud.title());
+            // A fresh server instance starts from a clean round: the in-memory roster, the flow and the
+            // restore guard of a reloaded server belong to the previous world (A-03).
+            RimsArenaRestore.forgetInFlight();
+            tickHost.matchOffice().reset();
+            // The snapshot archive is per world: open it before anything can capture, so a record
+            // written by an earlier run is available to the participant who reconnects after a crash.
+            RimsArenaSnapshotArchive.LoadResult archive = RimsArenaService.openArchive(server);
+            LOGGER.info("[RIMS] pre-arena snapshot archive {}: {}",
+                    RimsArenaService.archivePath(), archive.describe());
             // Arena hygiene: one clean report per server run, and the spawn platform before players arrive.
             RimsArenaService.forgetLastReset();
             RimsArenaService.ensurePlatform(server);
@@ -140,6 +154,9 @@ public final class RimsCore implements ModInitializer {
             // mitigation for an ordinary stop, not persistence - an offline participant and a killed
             // process stay lost, which is what KNOWN_LIMITS.md records.
             RimsArenaService.restoreAllOnShutdown(server);
+            // Whatever could not be handed back is already rewritten to the archive by the store's
+            // change listener; the binding goes away with the world it belonged to.
+            RimsArenaService.closeArchive();
         });
     }
 

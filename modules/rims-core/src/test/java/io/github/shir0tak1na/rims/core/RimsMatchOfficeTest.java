@@ -373,6 +373,29 @@ class RimsMatchOfficeTest {
         assertEquals(List.of(), effects.spectators());
     }
 
+    /** A fresh server instance starts from an empty round: no roster, no state, no last outcome (A-03). */
+    @Test
+    void resetForgetsTheRoundOfThePreviousServer() {
+        MatchFlow flow = new MatchFlow();
+        RimsMatchOffice office = new RimsMatchOffice(flow);
+        office.join("alice");
+        office.join("bob");
+        assertTrue(office.beginRunning().isEmpty());
+        office.eliminate("bob");
+        assertTrue(office.tick());
+        assertEquals(MatchState.SETTLE, flow.state());
+        assertTrue(office.lastOutcome().isPresent());
+        assertEquals(Optional.of("bob"), office.lastEliminated());
+
+        office.reset();
+
+        assertEquals(MatchState.IDLE, flow.state());
+        assertEquals(0, office.roster().matchPlayers());
+        assertEquals(0, office.roster().aliveCount());
+        assertEquals(Optional.empty(), office.lastOutcome());
+        assertEquals(Optional.empty(), office.lastEliminated());
+    }
+
     @Test
     void leaveForAnUnknownIdChangesNothing() {
         MatchFlow flow = new MatchFlow();

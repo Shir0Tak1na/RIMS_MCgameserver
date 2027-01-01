@@ -14,6 +14,9 @@ import java.util.Optional;
  *   <li>previous report is {@link MapgenState#DEGRADED}: retry only the slots that failed, record
  *       every slot that was already placed as {@link SlotOutcome.Status#SKIPPED_ALREADY_PLACED} and
  *       leave it untouched;</li>
+ *   <li>previous report is {@link MapgenState#REBUILD_REQUIRED}: return it without touching the
+ *       world - a slot that failed while writing may have left part of its template behind, so a
+ *       plain retry cannot make the arena truthful. Only a rebuild replays every slot;</li>
  *   <li>rebuild: ignore the previous report and replay every slot, overwriting whatever is already
  *       in the world;</li>
  *   <li>a pass whose slots all settled (placed or skipped) is {@link MapgenState#BUILT}, anything
@@ -48,6 +51,12 @@ final class MapgenPass {
     static BuildReport run(long tick, List<RimsMapgenLayout.Slot> slots, TemplateSource source,
             BuildReport previous, boolean rebuild) {
         if (previous != null && !rebuild && previous.state() == MapgenState.BUILT) {
+            return previous;
+        }
+        if (previous != null && !rebuild && previous.state() == MapgenState.REBUILD_REQUIRED) {
+            // A slot failed while writing, so the arena may hold part of that template. Retrying it
+            // would place the template into its own leftovers, and skipping it would report a map
+            // that is not the one in the world: only a rebuild can make the state truthful (A-04).
             return previous;
         }
         List<SlotOutcome> outcomes = new ArrayList<>(slots.size());

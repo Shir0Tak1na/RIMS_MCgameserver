@@ -112,6 +112,13 @@ final class RimsMapgenService {
         BuildReport report = MapgenPass.run(tick, RimsMapgenLayout.slots(),
                 StructurePlacer.forArena(arena), previous, rebuild);
         if (report == previous) {
+            if (report.state() == MapgenState.REBUILD_REQUIRED) {
+                // A slot failed while writing: the arena may hold part of that template.
+                LOGGER.warn("[RIMS] mapgen v0: the arena may hold part of {} (a slot failed while"
+                        + " writing); a plain build refuses to retry it - run /pubbgame rebuild",
+                        report.dirtyTemplateIds());
+                return report;
+            }
             // A complete map: no slot was attempted and the arena was not touched.
             LOGGER.info("[RIMS] mapgen v0: already built at tick {}; returning that report "
                     + "without touching the arena (use rebuild to place again)", report.tick());
@@ -127,9 +134,11 @@ final class RimsMapgenService {
             LOGGER.info("[RIMS] mapgen v0 slot: {}", outcome.describe());
         }
         if (!report.built()) {
-            LOGGER.warn("[RIMS] mapgen v0 incomplete: {} template(s) did not settle: {}; "
-                    + "a plain build retries only these slots",
-                    report.failedCount(), report.failedTemplateIds());
+            LOGGER.warn("[RIMS] mapgen v0 incomplete: {} template(s) did not settle: {}; {}",
+                    report.failedCount(), report.failedTemplateIds(),
+                    report.rebuildRequired()
+                            ? "a slot failed while writing, so run /pubbgame rebuild"
+                            : "a plain build retries only these slots");
         }
         return report;
     }

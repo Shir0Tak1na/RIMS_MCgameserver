@@ -216,6 +216,20 @@ final class RimsMatchOffice {
         return state == MatchState.RUNNING || state == MatchState.DEATHMATCH;
     }
 
+    /**
+     * Forgets every round fact of this server run; called when a server instance starts.
+     *
+     * <p>The office is owned by one composition root, so a reloaded server in the same JVM would
+     * otherwise inherit the previous world's roster, flow state and last outcome - A-03's "old
+     * instance state read by a new instance", one level up from the snapshots.</p>
+     */
+    void reset() {
+        flow.setState(MatchState.IDLE);
+        lastOutcome = null;
+        lastEliminatedId = null;
+        roster.clear();
+    }
+
     /** The outcome of the most recent round, empty while no round has been decided. */
     Optional<Result> lastOutcome() {
         return Optional.ofNullable(lastOutcome);
