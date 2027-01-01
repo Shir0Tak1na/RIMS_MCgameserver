@@ -6,6 +6,8 @@ gamemode survival @s
 advancement revoke @s only pubb:player/shot_repeater_crossbow
 advancement revoke @s only pubb:player/consumed_wall_brick
 scoreboard players set @s rims_ammo 32
+scoreboard players set @s duel_bolt 0
+scoreboard players set @s duel_bolt_off 0
 # 不可破坏皮革套：P1 蓝色（#3C44AA = 3949738），P2 红色（#B02E26 = 11546150）
 execute if entity @s[tag=duel_p1] run item replace entity @s armor.head with minecraft:leather_helmet[minecraft:unbreakable={},minecraft:dyed_color=3949738]
 execute if entity @s[tag=duel_p1] run item replace entity @s armor.chest with minecraft:leather_chestplate[minecraft:unbreakable={},minecraft:dyed_color=3949738]

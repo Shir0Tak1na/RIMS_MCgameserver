@@ -1,0 +1,64 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "ABA",
+        "BCB",
+        "ABA"
+    ],
+    "key": {
+        "A": "#minecraft:coals",
+        "B": "minecraft:gunpowder",
+        "C": "minecraft:clay_ball"
+    },
+    "result": {
+        "id": "minecraft:fire_charge",
+        "count": 1,
+        "components": {
+                                "custom_data": {
+                                    "custom_item": true,
+                                    "consume_trigger_fire_charge": true,
+                                    "id": "rims:throwable_fire_charge"
+                                },
+                                "item_model": "minecraft:fire_charge",
+                                "item_name": {
+                                    "text": "可投掷火焰弹 | Throwable Fire Charge",
+                                    "color": "#ff7a1f",
+                                    "bold": true,
+                                    "italic": false
+                                },
+                                "consumable": {
+                                    "animation": "none",
+                                    "consume_seconds": 0.01,
+                                    "has_consume_particles": false,
+                                    "sound": "minecraft:item.firecharge.use"
+                                },
+                                "enchantment_glint_override": true,
+                                "use_cooldown": {
+                                    "seconds": 0.8,
+                                    "cooldown_group": "rims:throwable_fire_charge"
+                                },
+                                "lore": [
+                                    {
+                                        "text": "使用：沿视线扔出一枚火焰弹，命中爆炸并击退。",
+                                        "color": "#ff7a1f",
+                                        "italic": false,
+                                        "bold": false
+                                    },
+                                    {
+                                        "text": "Use: hurl a fire charge that explodes and knocks back on impact.",
+                                        "color": "dark_gray",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": "HANDMADE | 制作",
+                                        "color": "#3B614D",
+                                        "bold": true,
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:enchantments": {
+                                    "minecraft:unbreaking": 1
+                                }
+                            }
+    }
+}

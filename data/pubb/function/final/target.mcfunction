@@ -1,10 +1,10 @@
-# 终局 3x3 DM 内的随机落点：以圈心为中心，X/Z 各随机 -1..1（共 9 个格子）
-function pubb:final/center
-execute store result score #fox safe_zone run random value -1..1
-execute store result score #foz safe_zone run random value -1..1
-scoreboard players operation #fox safe_zone *= #two safe_zone
-scoreboard players operation #foz safe_zone *= #two safe_zone
-scoreboard players operation #fx2 safe_zone += #fox safe_zone
-scoreboard players operation #fz2 safe_zone += #foz safe_zone
+# 终局全地图随机落点：x/z 各在 -120..119 的 240×240 个方块中均匀抽取，转成方块中心坐标
+scoreboard players set #two safe_zone 2
+execute store result score #fx2 safe_zone run random value -120..119
+execute store result score #fz2 safe_zone run random value -120..119
+scoreboard players operation #fx2 safe_zone *= #two safe_zone
+scoreboard players operation #fz2 safe_zone *= #two safe_zone
+scoreboard players add #fx2 safe_zone 1
+scoreboard players add #fz2 safe_zone 1
 execute store result storage pubb:final x double 0.5 run scoreboard players get #fx2 safe_zone
 execute store result storage pubb:final z double 0.5 run scoreboard players get #fz2 safe_zone

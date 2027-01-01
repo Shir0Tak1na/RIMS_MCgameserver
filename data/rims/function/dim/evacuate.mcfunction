@@ -6,3 +6,4 @@ execute as @a at @s if dimension bridge:arena run function rims:dim/to_overworld
 execute as @a at @s if dimension colorparty:arena run function rims:dim/to_overworld
 execute as @a at @s if dimension swon:arena run function rims:dim/to_overworld
 execute as @a at @s if dimension duel:arena run function rims:dim/to_overworld
+execute as @a at @s if dimension pit:arena run function rims:dim/to_overworld

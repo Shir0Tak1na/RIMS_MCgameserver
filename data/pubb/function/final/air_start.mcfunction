@@ -1,13 +1,14 @@
-# 3x3 DM 地板掏空：从 y=65 开始，每 2 秒（40 tick）把一层替换为空气
-# 与旧岩浆上涌相同的范围和起点，只把填充物从岩浆换成空气（下面是虚空）。
-scoreboard players operation #lx1 safe_zone = size_x safe_zone
-scoreboard players remove #lx1 safe_zone 1
-scoreboard players operation #lx2 safe_zone = size_x safe_zone
-scoreboard players add #lx2 safe_zone 1
-scoreboard players operation #lz1 safe_zone = size_z safe_zone
-scoreboard players remove #lz1 safe_zone 1
-scoreboard players operation #lz2 safe_zone = size_z safe_zone
-scoreboard players add #lz2 safe_zone 1
+# 5×5 DM 地板掏空：从 y=65 开始，每2秒（40 tick）把一层替换为空气；范围=final_center ±2
+execute store result score #fx2 safe_zone run data get storage pubb:zone/area final_center.x 1
+execute store result score #fz2 safe_zone run data get storage pubb:zone/area final_center.z 1
+scoreboard players operation #lx1 safe_zone = #fx2 safe_zone
+scoreboard players remove #lx1 safe_zone 2
+scoreboard players operation #lx2 safe_zone = #fx2 safe_zone
+scoreboard players add #lx2 safe_zone 2
+scoreboard players operation #lz1 safe_zone = #fz2 safe_zone
+scoreboard players remove #lz1 safe_zone 2
+scoreboard players operation #lz2 safe_zone = #fz2 safe_zone
+scoreboard players add #lz2 safe_zone 2
 execute store result storage pubb:final lx1 int 1 run scoreboard players get #lx1 safe_zone
 execute store result storage pubb:final lx2 int 1 run scoreboard players get #lx2 safe_zone
 execute store result storage pubb:final lz1 int 1 run scoreboard players get #lz1 safe_zone

@@ -3,7 +3,7 @@
   "generator": {
     "type": "minecraft:flat",
     "settings": {
-      "biome": "minecraft:meadow",
+      "biome": "pit:arena",
       "features": false,
       "lakes": false,
       "layers": [

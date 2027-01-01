@@ -1,9 +1,10 @@
 # 中止对局：停掉所有异步链 → 清场 → 把人送回准备区
-function rims:music/stop
 execute if score state br_state matches 1.. run tellraw @a {"text":"[RIMS] 小游戏进行中，先结束小游戏。","color":"red"}
 execute if score state br_state matches 1.. run return 0
 execute if score state cp_state matches 1.. run tellraw @a {"text":"[RIMS] 小游戏进行中，先结束小游戏。","color":"red"}
 execute if score state cp_state matches 1.. run return 0
+# 只有确实允许中止时才停音乐，不能把别的正在运行的小游戏音乐停掉
+function rims:music/stop
 execute if score state rims_game matches 1..7 run scoreboard players set was_running rims_game 1
 
 # 1) 停掉所有可能还在排队的异步链（建图后半段、物资、空投、计时）

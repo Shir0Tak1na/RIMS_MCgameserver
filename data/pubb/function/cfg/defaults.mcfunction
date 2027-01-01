@@ -4,7 +4,7 @@ scoreboard players set cfg_prep rims_cfg 60
 scoreboard players set cfg_p1 rims_cfg 120
 scoreboard players set cfg_p2 rims_cfg 90
 scoreboard players set cfg_p3 rims_cfg 60
-scoreboard players set cfg_p4 rims_cfg 30
+scoreboard players set cfg_p4 rims_cfg 60
 scoreboard players set cfg_s0 rims_cfg 45
 scoreboard players set cfg_s1 rims_cfg 45
 scoreboard players set cfg_s2 rims_cfg 45

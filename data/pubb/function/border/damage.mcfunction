@@ -1,1 +1,1 @@
-$execute in pubb:arena run worldborder damage amount $(v)
+# 旧宏入口已停用；世界边界伤害恒为0，避免与 zone/damage 双重扣血。

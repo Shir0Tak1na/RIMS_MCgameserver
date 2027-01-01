@@ -1,6 +1,7 @@
 # 终局公共清理：取消循环、释放侧栏所有权、送回参赛者、清掉落物、释放区块票据。
 schedule clear fbo:game/tick
 scoreboard players set #state fbo_state 0
+scoreboard players set #roster fbo_tmp 0
 function fbo:ui/release_sidebar
 execute as @a[tag=fbo_participant] run function fbo:player/release
 tag @a[tag=fbo_winner] remove fbo_winner

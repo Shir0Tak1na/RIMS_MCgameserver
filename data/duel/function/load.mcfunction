@@ -14,12 +14,17 @@ scoreboard objectives add duel_py dummy
 scoreboard objectives add duel_death deathCount
 scoreboard objectives add duel_join trigger "Duel Join"
 scoreboard objectives add duel_spec trigger "Duel Spectate"
+scoreboard objectives add duel_match dummy
+scoreboard objectives add duel_gm dummy
+scoreboard objectives add duel_bolt dummy
+scoreboard objectives add duel_bolt_off dummy
+scoreboard objectives add duel_bolt_sel dummy
+execute unless score #match duel_tmp matches 0.. run scoreboard players set #match duel_tmp 0
 execute unless score #state duel_state matches 0.. run scoreboard players set #state duel_state 0
 execute unless score #signup duel_tmp matches 0.. run scoreboard players set #signup duel_tmp 0
 execute unless score #countdown duel_tmp matches 0.. run scoreboard players set #countdown duel_tmp 0
 execute unless score #elapsed duel_tmp matches 0.. run scoreboard players set #elapsed duel_tmp 0
 execute unless score #req_kit duel_tmp matches -2147483648.. run scoreboard players set #req_kit duel_tmp -1
-execute unless score #abort_silent duel_tmp matches 0.. run scoreboard players set #abort_silent duel_tmp 0
 execute unless score #regen_saved duel_tmp matches 0.. run scoreboard players set #regen_saved duel_tmp 0
 execute unless score #wipe_active duel_tmp matches 0.. run scoreboard players set #wipe_active duel_tmp 0
 execute unless score #wipe_cb duel_tmp matches 0.. run scoreboard players set #wipe_cb duel_tmp 0

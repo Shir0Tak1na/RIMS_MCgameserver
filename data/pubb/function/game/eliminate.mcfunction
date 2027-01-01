@@ -3,6 +3,8 @@
 scoreboard players set @s rims_death 0
 scoreboard players set @s rims_death_last 0
 tag @s remove alive
+# 死亡/淘汰：只清该玩家的暴露计时与对局编号
+function pubb:zone/damage/clean
 attribute @s minecraft:scale modifier remove rims:mushroom_scale
 scoreboard players set @s mushroom_expire 0
 tag @s add eliminated

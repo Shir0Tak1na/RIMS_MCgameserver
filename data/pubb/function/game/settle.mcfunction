@@ -22,6 +22,8 @@ execute in pubb:arena run gamemode survival @a[tag=eliminated]
 execute in minecraft:overworld run spawnpoint @a[tag=pubb_participant] -361 92 -307
 tag @a remove eliminated
 tag @a remove alive
+# 排行榜只统计本局参赛者：在清 participant 标签前保存一份用于排名的名单
+tag @a[tag=pubb_participant] add pubb_ranked
 # 回到准备区后把参赛者的生命上限恢复成原版 20
 execute as @a[tag=pubb_participant] run attribute @s minecraft:max_health base set 20
 effect give @a[tag=pubb_participant] minecraft:instant_health 1 20 true
@@ -33,6 +35,7 @@ function pubb:hud/release
 scoreboard players set alive rims_game 0
 # 回准备区之前先出本局排行榜（分数还在）
 function pubb:rank/settle
+tag @a remove pubb_ranked
 # 回准备区结算
 function rims:dim/evacuate
 execute in minecraft:overworld run setworldspawn -361 92 -307

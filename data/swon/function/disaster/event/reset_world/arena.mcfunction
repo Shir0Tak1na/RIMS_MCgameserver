@@ -13,7 +13,8 @@ kill @e[tag=swon_disaster_mob]
 kill @e[tag=swon_meteor]
 kill @e[tag=swon_hail]
 kill @e[tag=swon_hot_bomb]
-kill @e[tag=swon_carnival]
+kill @e[tag=swon_carnival_drop]
+kill @e[type=minecraft:area_effect_cloud]
 kill @e[tag=swon_final]
 tag @a remove swon_plague_carrier
 tag @a remove swon_hunter

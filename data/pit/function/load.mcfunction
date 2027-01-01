@@ -13,6 +13,8 @@ scoreboard objectives add pit_best dummy "天坑最高连杀"
 scoreboard objectives add pit_prestige dummy "天坑转生"
 scoreboard objectives add pit_health health
 scoreboard objectives add pit_rank dummy "天坑 · 击杀榜"
+scoreboard objectives add pit_sid dummy "天坑 · 会话编号"
+scoreboard players add #sid pit_tmp 0
 execute unless score #state pit_state matches 0..1 run scoreboard players set #state pit_state 0
 execute unless score #uptime pit_tmp matches 0.. run scoreboard players set #uptime pit_tmp 0
 execute unless score #hud_t pit_tmp matches 0.. run scoreboard players set #hud_t pit_tmp 0

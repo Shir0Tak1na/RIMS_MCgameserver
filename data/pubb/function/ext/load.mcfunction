@@ -26,3 +26,8 @@ scoreboard players set #rx_knock_den rx_vec 4
 scoreboard players set #rx_knock_sub rx_vec 16
 scoreboard objectives add rx_obs dummy
 scoreboard objectives add rx_done dummy
+# 清理旧版跨回调共享 tag（新版只在单次受害者回调内使用临时 target tag）
+tag @a remove rims_ext_victim
+tag @a remove rims_mush_pending
+tag @a remove rims_ext_target
+tag @a remove rims_mush_target

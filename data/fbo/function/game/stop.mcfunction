@@ -13,6 +13,7 @@ execute unless score #state fbo_state matches 1 run tellraw @a {"text":"[FBO] �
 execute unless score #state fbo_state matches 1 run return 0
 schedule clear fbo:game/tick
 scoreboard players set #state fbo_state 0
+scoreboard players set #roster fbo_tmp 0
 # 通过 RIMS 侧栏所有权服务幂等释放侧栏（不硬编码 rims_hud）。
 function fbo:ui/release_sidebar
 tellraw @a [{"text":"[FBO] ","color":"aqua","bold":true},{"text":"对局已被管理员中止。","color":"red"}]

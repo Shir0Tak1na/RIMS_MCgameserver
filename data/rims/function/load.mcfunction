@@ -24,6 +24,8 @@ tellraw @a {"text": "R.I.M.S. 準備完了.", "color": "#95ffe9", "bold": true}
 tellraw @a {"text": "当前版本Latest,ver0.9.1+20261228-233318","color": "#1fffa5"}
 
 # 通用开场计划管理器：计分板 + 钩子表（PUBB/战桥/色盲派对/天弃之子/FBO/单挑 的报名开场接入这里；天坑独立随时进入）
+# 跨玩法会话名册：记录玩家最后一次被哪个玩法以哪一局 session 正式登记，用来识别离线残留的旧身份标签。
+scoreboard objectives add rims_roster dummy
 function rims:plan/load
 
 # 通用报名/候场服务（PUBB/战桥/色盲派对/天弃之子/FBO 全部复用这里；天坑不参与报名）

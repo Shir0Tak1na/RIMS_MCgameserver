@@ -2,9 +2,9 @@
 scoreboard objectives add probe dummy
 scoreboard players set #an probe 0
 tellraw @s [{"text":"── 异常自检 ──","color":"dark_red"}]
-# 1 PUBB 对局中但圈心缺失
-execute if score state rims_game matches 4..7 in pubb:arena unless entity @e[type=armor_stand,tag=zonez_centre,limit=1,distance=0..] run tellraw @s [{"text":"[PUBB] 对局进行中却没有圈心标记：进度条不走、缩圈中心不对","color":"red"}]
-execute if score state rims_game matches 4..7 in pubb:arena unless entity @e[type=armor_stand,tag=zonez_centre,limit=1,distance=0..] run scoreboard players add #an probe 1
+# 1 PUBB 对局中但新毒圈区域未初始化
+execute if score state rims_game matches 4..7 unless score #z_init zone_state matches 1 run tellraw @s [{"text":"[PUBB] 对局进行中但毒圈权威区域未初始化：zone/tick 或 setup 链可能断了","color":"red"}]
+execute if score state rims_game matches 4..7 unless score #z_init zone_state matches 1 run scoreboard players add #an probe 1
 # 2 PUBB 对局中但物资点数为 0
 execute if score state rims_game matches 4..7 if score #loot_pts rims_game matches 0 run tellraw @s [{"text":"[PUBB] 对局进行中但地面物资点为 0：撒点链路可能断了","color":"red"}]
 execute if score state rims_game matches 4..7 if score #loot_pts rims_game matches 0 run scoreboard players add #an probe 1
@@ -53,6 +53,8 @@ execute if score plan_phase rims_plan matches 2..5 if score plan_game rims_plan 
 execute if score plan_phase rims_plan matches 2..5 if score plan_game rims_plan matches 2 if score state br_state matches 0 run scoreboard players add #an probe 1
 execute if score plan_phase rims_plan matches 2..5 if score plan_game rims_plan matches 3 if score state cp_state matches 0 run tellraw @s [{"text":"[计划] 色盲派对的开场计划在跑，但 state cp_state 已经是 0","color":"red"}]
 execute if score plan_phase rims_plan matches 2..5 if score plan_game rims_plan matches 3 if score state cp_state matches 0 run scoreboard players add #an probe 1
+execute if score plan_phase rims_plan matches 2..5 if score plan_game rims_plan matches 4 if score #state swon_state matches 0 run tellraw @s [{"text":"[计划] 天弃之子的开场计划在跑，但 #state swon_state 已经是 0","color":"red"}]
+execute if score plan_phase rims_plan matches 2..5 if score plan_game rims_plan matches 4 if score #state swon_state matches 0 run scoreboard players add #an probe 1
 execute if score plan_phase rims_plan matches 2..5 if score plan_game rims_plan matches 5 if score #state fbo_state matches 0 run tellraw @s [{"text":"[计划] FBO 的开场计划在跑，但 #state fbo_state 已经是 0","color":"red"}]
 execute if score plan_phase rims_plan matches 2..5 if score plan_game rims_plan matches 5 if score #state fbo_state matches 0 run scoreboard players add #an probe 1
 execute if score plan_phase rims_plan matches 2..5 if score plan_game rims_plan matches 7 if score #state duel_state matches 0 run tellraw @s [{"text":"[计划] 单挑的开场计划在跑，但 #state duel_state 已经是 0","color":"red"}]

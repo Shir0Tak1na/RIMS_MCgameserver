@@ -1,13 +1,13 @@
 # 天坑地图接口：建场前把配置 map（pit_cfg）解析为已注册地图编号（#map pit_tmp）。
 # 只由 session/begin 调用。默认 #min_y=-11、#max_y=79（被活动地图 meta 覆盖），
-# 校验后把 min_y / dy 写入 storage pit:map active，供热路径 check_bounds 宏读取。
+# 校验后把 min_y / dy 写入 storage pit:map active 作为地图范围元数据；核心不据此限制玩家或拉回。
 function pit:load
 scoreboard players add map pit_cfg 0
 execute unless score map pit_cfg matches 1..999 run tellraw @a [{"text":"[天坑] 地图编号无效（有效 1..999），已改为地图 1（经典天坑）。","color":"red"}]
 execute unless score map pit_cfg matches 1..999 run scoreboard players set map pit_cfg 1
 scoreboard players operation #map pit_tmp = map pit_cfg
 scoreboard players set #map_ok pit_tmp 0
-# 默认范围也是防呆：模板未设置 min_y/max_y 时仍能得到一个可用的活动玩家范围。
+# 默认范围也是防呆：模板未设置 min_y/max_y 时仍能得到合法的地图范围元数据。
 scoreboard players set #min_y pit_tmp -11
 scoreboard players set #max_y pit_tmp 79
 function #pit:map/meta
@@ -18,7 +18,7 @@ execute if score #map_ok pit_tmp matches 0 run scoreboard players set #min_y pit
 execute if score #map_ok pit_tmp matches 0 run scoreboard players set #max_y pit_tmp 79
 # 本次调用的 #map_ok 仍是 0，所以会额外触发地图 1 的 meta；若地图 1 也缺失则后续 build 会报告失败。
 execute if score #map_ok pit_tmp matches 0 run function #pit:map/meta
-# 活动玩家高度范围必须落在维度世界高度 -64..319 内且跨度合法，否则退回默认范围。
+# 地图范围元数据必须落在维度世界高度 -64..319 内且跨度合法，否则退回默认范围。
 execute unless score #min_y pit_tmp matches -64..319 run scoreboard players set #min_y pit_tmp -11
 execute unless score #max_y pit_tmp matches -64..319 run scoreboard players set #max_y pit_tmp 79
 scoreboard players operation #dy pit_tmp = #max_y pit_tmp

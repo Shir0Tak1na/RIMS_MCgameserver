@@ -14,8 +14,8 @@ execute unless score cfg_p2 rims_cfg matches 1.. run scoreboard players set cfg_
 execute if score cfg_p2 rims_cfg matches 301.. run scoreboard players set cfg_p2 rims_cfg 90
 execute unless score cfg_p3 rims_cfg matches 1.. run scoreboard players set cfg_p3 rims_cfg 60
 execute if score cfg_p3 rims_cfg matches 301.. run scoreboard players set cfg_p3 rims_cfg 60
-execute unless score cfg_p4 rims_cfg matches 1.. run scoreboard players set cfg_p4 rims_cfg 30
-execute if score cfg_p4 rims_cfg matches 301.. run scoreboard players set cfg_p4 rims_cfg 30
+execute unless score cfg_p4 rims_cfg matches 1.. run scoreboard players set cfg_p4 rims_cfg 60
+execute if score cfg_p4 rims_cfg matches 301.. run scoreboard players set cfg_p4 rims_cfg 60
 execute unless score cfg_s0 rims_cfg matches 1.. run scoreboard players set cfg_s0 rims_cfg 45
 execute if score cfg_s0 rims_cfg matches 181.. run scoreboard players set cfg_s0 rims_cfg 45
 execute unless score cfg_s1 rims_cfg matches 1.. run scoreboard players set cfg_s1 rims_cfg 45

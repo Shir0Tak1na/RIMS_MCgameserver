@@ -1,4 +1,6 @@
 # 报名大厅受理：等一切就位后进 state 6，倒计时由计划管理器驱动
+function swon:plan/conflict
+execute if score plan_reject rims_plan matches 1 run return 0
 # 老存档里没有 cfg_lobby（cfg/default 只在首次写入），这里兜底成 60 秒，与 PUBB 一致
 execute unless score cfg_lobby swon_cfg matches 10.. run scoreboard players set cfg_lobby swon_cfg 60
 scoreboard players set #state swon_state 6

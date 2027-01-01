@@ -27,8 +27,10 @@ execute if score state rims_game matches 4..7 as @a[tag=alive] at @s run spawnpo
 # 只认生存 / 冒险（两条筛选，避免同一选择器里写两遍 gamemode=）；创造 / 旁观是观众，不登记
 # 必须 at @s if dimension pubb:arena：@a 无空间参数是全服选择器，不加维度条件会把主世界新加入的生存玩家
 #   也登记成 alive（人在场外、计数在场上，直接破坏存活 / 胜负 / DRAW 判定）
-execute in pubb:arena run execute if score state rims_game matches 4..7 as @a[tag=!alive,tag=!eliminated,gamemode=survival] at @s if dimension pubb:arena run function pubb:game/join_match
-execute in pubb:arena run execute if score state rims_game matches 4..7 as @a[tag=!alive,tag=!eliminated,gamemode=adventure] at @s if dimension pubb:arena run function pubb:game/join_match
+execute in pubb:arena run execute if score state rims_game matches 4..5 as @a[tag=!alive,tag=!eliminated,gamemode=survival] at @s if dimension pubb:arena run function pubb:game/join_match
+execute in pubb:arena run execute if score state rims_game matches 4..5 as @a[tag=!alive,tag=!eliminated,gamemode=adventure] at @s if dimension pubb:arena run function pubb:game/join_match
+execute in pubb:arena run execute if score state rims_game matches 7 as @a[tag=!alive,tag=!eliminated,gamemode=survival] at @s if dimension pubb:arena run function pubb:game/join_match
+execute in pubb:arena run execute if score state rims_game matches 7 as @a[tag=!alive,tag=!eliminated,gamemode=adventure] at @s if dimension pubb:arena run function pubb:game/join_match
 
 # 伤害追溯的追踪名单跟着 alive 走：进对局就标上，淘汰/结算就摘掉（自愈，漏标也没关系）
 execute as @a[tag=alive,tag=!trace_on] run tag @s add trace_on

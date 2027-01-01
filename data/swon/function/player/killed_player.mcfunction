@@ -5,6 +5,7 @@ execute unless entity @s[tag=swon_necro_pending] run return 0
 tag @s remove swon_necro_pending
 tag @s remove swon_eliminated
 tag @s add swon_alive
+scoreboard players remove #pending swon_tmp 1
 tag @s add trace_on
 scoreboard players set @s swon_deaths 0
 function trace:reset_one

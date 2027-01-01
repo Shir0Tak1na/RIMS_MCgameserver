@@ -1,7 +1,7 @@
 # 格式化单个在线选手（@s）的造成伤害与回复血量并播报
+# trace_out 为 0.01 HP 单位，先除以 10 得到 0.1 HP 单位的 #d10，再拆成一位整数和一位小数；duel_heal 本身已是 0.1 HP 单位。
 scoreboard players set #10 duel_tmp 10
 scoreboard players operation #d10 duel_tmp = @s trace_out
-# trace_out 为 ×100 刻度（20.0 HP = 2000），先 ÷10 转为十分位刻度再拆分整数与小数位
 scoreboard players operation #d10 duel_tmp /= #10 duel_tmp
 scoreboard players operation #d_int duel_tmp = #d10 duel_tmp
 scoreboard players operation #d_int duel_tmp /= #10 duel_tmp
