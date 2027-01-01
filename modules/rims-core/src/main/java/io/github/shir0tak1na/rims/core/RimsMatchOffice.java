@@ -2,6 +2,7 @@ package io.github.shir0tak1na.rims.core;
 
 import io.github.shir0tak1na.rims.api.match.MatchFlow;
 import io.github.shir0tak1na.rims.api.match.MatchRoster;
+import io.github.shir0tak1na.rims.api.match.MatchRosterView;
 import io.github.shir0tak1na.rims.api.match.MatchState;
 import java.util.Objects;
 import java.util.Optional;
@@ -32,8 +33,13 @@ import java.util.Optional;
  *
  * <h2>Participants</h2>
  * <p>This slice only knows the participants a command registered; it never scans the world. The
- * caller passes the participant id to {@link #roster()}, so the composition root keeps the choice of
- * player name versus UUID in one place.</p>
+ * caller passes the participant id in, so the composition root keeps the choice of player name
+ * versus UUID in one place.</p>
+ *
+ * <p>The roster is owned here: {@link #join(String)}, {@link #leave(String, RimsEliminationEffects)}
+ * and {@link #eliminate(String)} are the only ways to change it, and {@link #roster()} hands out a
+ * read-only {@link MatchRosterView}. A leave during a running round is therefore an elimination for
+ * every caller, not only for the command that remembered to test the state.</p>
  *
  * <p>Pure Java: no Minecraft type is imported. Not thread-safe; server thread only, like
  * {@link MatchFlow}.</p>
@@ -66,6 +72,49 @@ final class RimsMatchOffice {
         }
     }
 
+    /** What one {@code /pubbgame leave} did. */
+    enum LeaveKind {
+        /** The id was not registered; nothing changed. */
+        NOT_IN_ROSTER,
+        /** The round had not started: the participant is removed from the roster entirely. */
+        PRE_MATCH_LEFT,
+        /** The round was running: the leave was turned into a full elimination. */
+        ELIMINATED,
+        /** The participant was already eliminated when they asked to leave; nothing was announced. */
+        ALREADY_ELIMINATED
+    }
+
+    /**
+     * Outcome of one {@link #leave(String, RimsEliminationEffects)}.
+     *
+     * <p>Carries the counters the command renders, so the handler never has to read the roster again
+     * after the mutation and cannot print a stale participant or survivor count.</p>
+     *
+     * @param kind what the leave did
+     * @param id participant id the leave was about
+     * @param players registered participants after the leave, the legacy {@code #match_players}
+     * @param alive participants still alive after the leave, the legacy {@code alive}
+     */
+    record LeaveResult(LeaveKind kind, String id, int players, int alive) {
+        LeaveResult {
+            Objects.requireNonNull(kind, "kind");
+            Objects.requireNonNull(id, "id");
+            if (players < 0 || alive < 0) {
+                throw new IllegalArgumentException("roster counters must not be negative");
+            }
+        }
+
+        /** Whether this call eliminated the participant, as opposed to a plain pre-round leave. */
+        boolean eliminated() {
+            return kind == LeaveKind.ELIMINATED;
+        }
+
+        /** Whether the roster still lists the participant after the call. */
+        boolean accepted() {
+            return kind == LeaveKind.PRE_MATCH_LEFT || kind == LeaveKind.ELIMINATED;
+        }
+    }
+
     private final MatchFlow flow;
     private final MatchRoster roster = new MatchRoster();
     private Result lastOutcome;
@@ -87,9 +136,67 @@ final class RimsMatchOffice {
         return flow;
     }
 
-    /** The live roster; commands register and eliminate participants through it. */
-    MatchRoster roster() {
+    /**
+     * Read-only view of the roster: counters, ids and membership, and nothing that changes them.
+     *
+     * <p>The field stays private and mutable, so the ordering rules of {@link #join(String)},
+     * {@link #leave(String, RimsEliminationEffects)} and {@link #eliminate(String)} live in one
+     * place. Everything outside this class - the command handlers, the boss bar, the arena service -
+     * sees the {@link MatchRosterView} only, which is why a roster change cannot skip the office.</p>
+     */
+    MatchRosterView roster() {
         return roster;
+    }
+
+    /**
+     * Registers one participant, the roster half of {@code /pubbgame join}.
+     *
+     * <p>Joining twice changes nothing, and a repeated join never revives an already eliminated
+     * participant: the legacy {@code #match_players} had already counted them and only death removed
+     * them from {@code alive}. The next round starts after {@link #start()} or {@link #stop()}.</p>
+     *
+     * @param id participant id
+     * @return {@code true} when the roster grew
+     * @throws NullPointerException when {@code id} is {@code null}
+     * @throws IllegalArgumentException when {@code id} is blank
+     */
+    boolean join(String id) {
+        return roster.join(id);
+    }
+
+    /**
+     * {@code /pubbgame leave}: removes a participant before the round, eliminates them during it.
+     *
+     * <p>The phase gate lives here, not in the command handler. The legacy sign-up allowed leaving
+     * until the round started; once the flow reached {@link MatchState#RUNNING} ({@code state
+     * matches 4..}) the participant is part of the round, and simply dropping them from the roster
+     * would leave the survivor count describing a tournament nobody can win. The leave is therefore
+     * routed through the same {@link RimsEliminationChain} as a death: the roster marks them dead,
+     * they become a spectator, they are parked at the spectator spawn and the elimination is
+     * announced exactly once.</p>
+     *
+     * <p>Before the round the old semantics stay: only the roster changes. A repeated leave during
+     * the round is idempotent and reports {@link LeaveKind#ALREADY_ELIMINATED} without a second
+     * announcement or a second survivor count.</p>
+     *
+     * @param id participant id
+     * @param effects the server-side half of an in-round elimination
+     * @return what the leave did, with the counters the command renders
+     * @throws NullPointerException when {@code id} or {@code effects} is {@code null}
+     * @throws IllegalArgumentException when {@code id} is blank
+     */
+    LeaveResult leave(String id, RimsEliminationEffects effects) {
+        Objects.requireNonNull(effects, "effects");
+        if (!roster.isParticipant(id)) {
+            return new LeaveResult(LeaveKind.NOT_IN_ROSTER, id, roster.matchPlayers(), roster.aliveCount());
+        }
+        if (flow.state().code() >= MatchState.RUNNING.code()) {
+            EliminationOutcome outcome = RimsEliminationChain.eliminate(this, id, effects);
+            LeaveKind kind = outcome.eliminated() ? LeaveKind.ELIMINATED : LeaveKind.ALREADY_ELIMINATED;
+            return new LeaveResult(kind, id, roster.matchPlayers(), roster.aliveCount());
+        }
+        roster.leave(id);
+        return new LeaveResult(LeaveKind.PRE_MATCH_LEFT, id, roster.matchPlayers(), roster.aliveCount());
     }
 
     /** The outcome of the most recent round, empty while no round has been decided. */

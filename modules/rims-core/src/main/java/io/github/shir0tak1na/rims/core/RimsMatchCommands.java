@@ -3,7 +3,7 @@ package io.github.shir0tak1na.rims.core;
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
 
-import io.github.shir0tak1na.rims.api.match.MatchRoster;
+import io.github.shir0tak1na.rims.api.match.MatchRosterView;
 import io.github.shir0tak1na.rims.api.match.MatchState;
 import java.util.Optional;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
@@ -48,10 +48,14 @@ import org.slf4j.LoggerFactory;
  * {@link EntityArgument#player()} selector, so the dispatcher resolves and validates the target and
  * this class never parses a player name itself; no string argument type is used.</p>
  *
- * <p>Elimination is no longer command-only: {@link RimsEliminationService} eliminates a participant
- * from a real death through the same {@link RimsMatchOffice#eliminate(String)} choke point, so
- * {@code /pubbgame status} reports the command and the death path identically and the manual
- * subcommand stays as the operator override.</p>
+ * <p>Elimination is no longer command-only: a real death and {@code /pubbgame eliminate} both run
+ * {@link RimsEliminationChain} through {@link RimsEliminationService}, so the roster change, the
+ * spectator switch, the arena spectator spawn, the broadcast and the remembered last elimination
+ * happen exactly once per participant on either path, and {@code /pubbgame status} cannot tell the
+ * two apart. {@code /pubbgame leave} reaches the same chain through
+ * {@link RimsMatchOffice#leave(String, RimsEliminationEffects)} once the round is running, because
+ * walking out of a live round is an elimination; before the round it keeps the plain sign-up
+ * semantics. The subcommand handlers only forward: every phase decision is made in the office.</p>
  */
 final class RimsMatchCommands {
     private static final Logger LOGGER = LoggerFactory.getLogger(RimsCore.MOD_ID);
@@ -91,10 +95,11 @@ final class RimsMatchCommands {
             source.sendFailure(Component.literal(RimsMatchFormat.notPlayer()));
             return 0;
         }
-        MatchRoster roster = host.matchOffice().roster();
+        RimsMatchOffice office = host.matchOffice();
         String id = RimsParticipantIds.of(player);
-        roster.join(id);
-        source.sendSuccess(() -> Component.literal(RimsMatchFormat.joined(id, roster.matchPlayers())), false);
+        office.join(id);
+        source.sendSuccess(() -> Component.literal(
+                RimsMatchFormat.joined(id, office.roster().matchPlayers())), false);
         // A registered participant is dropped into the arena right away; a missing arena only warns.
         RimsArenaService.sendToArena(player);
         return 1;
@@ -106,13 +111,25 @@ final class RimsMatchCommands {
             source.sendFailure(Component.literal(RimsMatchFormat.notPlayer()));
             return 0;
         }
-        MatchRoster roster = host.matchOffice().roster();
+        // The office decides whether this is a pre-round leave or an in-round elimination, so the
+        // rule has one home and the handler only renders the answer it gets back.
         String id = RimsParticipantIds.of(player);
-        if (!roster.leave(id)) {
-            source.sendFailure(Component.literal(RimsMatchFormat.notInRoster(id, roster.matchPlayers())));
+        RimsMatchOffice.LeaveResult result = host.matchOffice().leave(id,
+                RimsEliminationService.effects(source.getServer()));
+        if (result.kind() == RimsMatchOffice.LeaveKind.NOT_IN_ROSTER) {
+            source.sendFailure(Component.literal(RimsMatchFormat.notInRoster(id, result.players())));
             return 0;
         }
-        source.sendSuccess(() -> Component.literal(RimsMatchFormat.left(id, roster.matchPlayers())), false);
+        if (result.kind() == RimsMatchOffice.LeaveKind.ALREADY_ELIMINATED) {
+            source.sendFailure(Component.literal(RimsMatchFormat.alreadyEliminated(id, result.alive())));
+            return 0;
+        }
+        if (result.eliminated()) {
+            source.sendSuccess(() -> Component.literal(
+                    RimsMatchFormat.leftAsEliminated(id, result.alive())), false);
+            return 1;
+        }
+        source.sendSuccess(() -> Component.literal(RimsMatchFormat.left(id, result.players())), false);
         return 1;
     }
 
@@ -181,8 +198,7 @@ final class RimsMatchCommands {
         if (!requireGamemaster(source, "stop")) {
             return 0;
         }
-        MatchRoster roster = host.matchOffice().roster();
-        int cleared = roster.matchPlayers();
+        int cleared = host.matchOffice().roster().matchPlayers();
         host.matchOffice().stop();
         source.sendSuccess(() -> Component.literal(RimsMatchFormat.stopped(cleared)), true);
         // The office stays pure Java: the world-side clean-up runs here, outside it.
@@ -244,20 +260,28 @@ final class RimsMatchCommands {
         if (!requireGamemaster(source, "eliminate")) {
             return 0;
         }
-        RimsMatchOffice office = host.matchOffice();
+        // The same entry as a death: roster, spectator switch, spectator spawn, broadcast, lastEliminated.
         String id = RimsParticipantIds.of(target);
-        if (!office.eliminate(id)) {
+        EliminationOutcome outcome = RimsEliminationService.eliminate(host.matchOffice(), id,
+                source.getServer());
+        if (!outcome.eliminated()) {
             source.sendFailure(Component.literal(RimsMatchFormat.eliminateRejected(id)));
             return 0;
         }
-        int alive = office.roster().aliveCount();
-        source.sendSuccess(() -> Component.literal(RimsMatchFormat.eliminated(id, alive)), true);
+        if (outcome.kind() == EliminationOutcome.Kind.ELIMINATED_OFFLINE) {
+            // The selector only names online players, so this is a guard, not a reachable path today.
+            source.sendSuccess(() -> Component.literal(
+                    RimsMatchFormat.eliminatedOffline(id, outcome.alive())), true);
+            return 1;
+        }
+        source.sendSuccess(() -> Component.literal(
+                RimsMatchFormat.eliminated(id, outcome.alive())), true);
         return 1;
     }
 
     private static int status(RimsTickHost host, CommandSourceStack source) {
         RimsMatchOffice office = host.matchOffice();
-        MatchRoster roster = office.roster();
+        MatchRosterView roster = office.roster();
         source.sendSuccess(() -> Component.literal(RimsMatchFormat.statusLine(office.flow().state(),
                 office.flow().timer(), roster.matchPlayers(), roster.aliveCount(),
                 office.eliminatedCount(), office.lastEliminated(), office.lastOutcome())), false);

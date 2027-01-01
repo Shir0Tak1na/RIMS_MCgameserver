@@ -124,14 +124,24 @@ REQUIRED_CLASSES = {
     # PUBB minimal round orchestration v1: pure-Java roster, office and the /pubbgame command.
     'io/github/shir0tak1na/rims/api/match/MatchRoster.class': 'rims-api',
     'io/github/shir0tak1na/rims/api/match/MatchRoster$Outcome.class': 'rims-api',
+    # Read-only roster view (M-03): the office publishes this instead of the mutable roster.
+    'io/github/shir0tak1na/rims/api/match/MatchRosterView.class': 'rims-api',
     # Death -> elimination v1: pure-Java phase gate plus the Fabric AFTER_DEATH / AFTER_RESPAWN wiring.
     'io/github/shir0tak1na/rims/api/match/EliminationRules.class': 'rims-api',
     'io/github/shir0tak1na/rims/core/RimsEliminationService.class': 'rims-core',
+    # Elimination chain v2 (M-01/M-02): one entry for a death, /pubbgame eliminate and a live leave.
+    'io/github/shir0tak1na/rims/core/EliminationOutcome.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/EliminationOutcome$Kind.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsEliminationChain.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsEliminationEffects.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsEliminationService$ServerEffects.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsParticipantIds.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsMatchCommands.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsMatchFormat.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsMatchOffice.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsMatchOffice$Result.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsMatchOffice$LeaveKind.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsMatchOffice$LeaveResult.class': 'rims-core',
     # Arena dimension + teleport v1: pure placement constants/count plus the Fabric-facing service.
     'io/github/shir0tak1na/rims/core/RimsArenaPlacement.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsArenaPlacement$Spawn.class': 'rims-core',

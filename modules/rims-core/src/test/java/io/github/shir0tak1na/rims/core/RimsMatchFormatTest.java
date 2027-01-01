@@ -55,6 +55,14 @@ class RimsMatchFormatTest {
     }
 
     @Test
+    void inRoundLeaveFeedbackSaysTheLeaveIsAnElimination() {
+        assertEquals("[RIMS] 赛中退出视为淘汰：alice；存活 1 人",
+                RimsMatchFormat.leftAsEliminated("alice", 1));
+        assertEquals("[RIMS] 你已被淘汰，无需重复退出：alice；存活 1 人",
+                RimsMatchFormat.alreadyEliminated("alice", 1));
+    }
+
+    @Test
     void transitionFeedbackPinsTheLegacyStateCodes() {
         assertEquals("[RIMS] 对局开始：IDLE(0) -> AIRDROP(3)",
                 RimsMatchFormat.transitioned("对局开始", MatchState.IDLE, MatchState.AIRDROP));
@@ -81,6 +89,8 @@ class RimsMatchFormatTest {
         assertEquals("[RIMS] 已淘汰 bob；存活 1 人", RimsMatchFormat.eliminated("bob", 1));
         assertEquals("[RIMS] 无法淘汰 bob：不在参赛名单中或已被淘汰",
                 RimsMatchFormat.eliminateRejected("bob"));
+        assertEquals("[RIMS] 已淘汰 bob（离线，仅更新名单）；存活 1 人",
+                RimsMatchFormat.eliminatedOffline("bob", 1));
     }
 
     @Test

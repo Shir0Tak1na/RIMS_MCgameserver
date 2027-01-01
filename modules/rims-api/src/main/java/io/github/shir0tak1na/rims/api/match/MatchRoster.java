@@ -36,10 +36,15 @@ import java.util.Set;
  * nor observe a later join or elimination. Insertion order is preserved, which makes the reported
  * roster deterministic.</p>
  *
+ * <p>The mutators stay on this class so a plain JUnit test can build a roster directly, but the
+ * round orchestration never hands the live object out: {@code RimsMatchOffice#roster()} answers a
+ * {@link MatchRosterView}, so a command, the HUD or the arena service can read the counters and
+ * still cannot bypass the office when the roster has to change.</p>
+ *
  * <p>Pure Java: no Minecraft type is imported, so the class is exercised by plain JUnit tests. It is
  * not thread-safe and must be driven from the server thread, like {@link MatchFlow}.</p>
  */
-public final class MatchRoster {
+public final class MatchRoster implements MatchRosterView {
     /** {@code timer} threshold of the legacy draw rule: 200 ticks, ten seconds. */
     public static final long DRAW_TIMER_TICKS = 200L;
 

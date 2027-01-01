@@ -93,8 +93,9 @@
   （隐藏起步、IDLE 与对局刷新、进度固定 1.0、shutdown）。
 - `rims-api`（C 切片）：`MatchRosterTest`（join 幂等、淘汰/退出、清空、不可变视图、`null`/空 id、
   胜利与平局阈值、`state 4..` 开区间）。
-- `rims-core`（C 切片）：`RimsMatchOfficeTest`（start 仅 IDLE、go 与 stop、一次性判定、链上接线）、
-  `RimsMatchFormatTest`（`/pubbgame` 文案）。
+- `rims-core`（C 切片）：`RimsMatchOfficeTest`（start 仅 IDLE、go 与 stop、一次性判定、链上接线、
+  赛中 leave 即淘汰、只读 roster 视图）、`RimsEliminationChainTest`（在线/离线/缺 arena/重复淘汰四条
+  路径）与 `RimsMatchFormatTest`（`/pubbgame` 文案）。
 
 ## 9. 最小对局编排 v1（C 切片：`/pubbgame`）
 
@@ -107,6 +108,9 @@ arena 维度都还没移植，所以这一版用**命令驱动**跑完一整局�
   `eliminate(id)` 只把存活数减一（参赛人数不变）；`clear()` 清空两边。
 - `aliveCount()` / `matchPlayers()`；`ids()` / `aliveIds()` 返回**不可变副本**（插入序）。
 - `null` id → `NullPointerException`；空/纯空白 id → `IllegalArgumentException`。
+- 外部只看到 `MatchRosterView`（只读接口，只声明 `isParticipant` / `isAlive` / `matchPlayers` /
+  `aliveCount` / `ids` / `aliveIds`）：`RimsMatchOffice.roster()` 返回它，命令、HUD、arena 计数都
+  拿不到 `join` / `leave` / `eliminate` / `clear`，改动只能走 office；`MatchRoster` 自己仍可变以便单测。
 - `evaluate(state, timer)`：名单非空且 `state.code() >= 4`（旧 `state matches 4..`）时，
   `matchPlayers >= 2 && alive == 1` → `VICTORY`；`timer >= 200 && alive == 0` → `DRAW`；否则 `empty`。
   单人局（`matchPlayers == 1`）永远不判胜。
@@ -120,16 +124,23 @@ arena 维度都还没移植，所以这一版用**命令驱动**跑完一整局�
   `Result(outcome, winnerId)`（平局 `winnerId == null`）并把 state 置 6。
 - **一局只判定一次**：记录后不再评估（`state 6` 仍满足 `matches 4..`），`start()` / `beginRunning()`
   才重新激活；`stop()` 保留最近结果供 `status` 查看。
+- 名单入口只有三个：`join(id)`、`leave(id, effects)`、`eliminate(id)`。`leave` 的阶段判定在 office 里：
+  `state.code() >= 4` 时转成与死亡完全相同的 `RimsEliminationChain`（名单淘汰 → 切旁观 → 传旁观位 →
+  广播 → 记 `lastEliminated`），低于 4 才是赛前退出（只动名单）。命令层只做转发与文案。
+- 淘汰链 `RimsEliminationChain`（纯 Java）：`/pubbgame eliminate`、死亡事件、赛中 leave 共用同一条；
+  重复调用幂等（不二次广播、不二次扣人数）；离线参与者只更新名单并 warn；arena 缺失时仍切旁观，
+  只跳过传送。服务端副作用由 `RimsEliminationEffects` 端口注入，单测用测试双记录。
 
 ### 9.3 `/pubbgame`
 
 | 子命令 | 权限 | 行为 |
 |---|---|---|
-| `join` / `leave` | 任何玩家 | 登记 / 退出，回显当前参赛人数 |
+| `join` | 任何玩家 | 登记并回显当前参赛人数 |
+| `leave` | 任何玩家 | `state < 4` 赛前退出（只动名单）；`state >= 4` 视为淘汰，回显「赛中退出视为淘汰」 |
 | `start` | op 2 | `IDLE → AIRDROP`，非 IDLE 回显原因 |
 | `go` | op 2 | `AIRDROP`/`IDLE → RUNNING` |
 | `stop` | op 2 | `SETTLE → IDLE` 并清空名单 |
-| `eliminate <player>` | op 2 | 淘汰指定在线玩家 |
+| `eliminate <player>` | op 2 | 淘汰指定在线玩家，走与死亡相同的淘汰链（含旁观切换与广播） |
 | `status`（裸 `/pubbgame` 同此） | 任何人 | state / timer / 参赛 / 存活 / 最近结果 |
 
 参数只用原版注册类型（`EntityArgument.player()`），不使用 `StringArgumentType`；权限检查放在

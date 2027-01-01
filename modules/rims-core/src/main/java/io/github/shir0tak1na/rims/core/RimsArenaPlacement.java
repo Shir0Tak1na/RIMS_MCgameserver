@@ -1,6 +1,6 @@
 package io.github.shir0tak1na.rims.core;
 
-import io.github.shir0tak1na.rims.api.match.MatchRoster;
+import io.github.shir0tak1na.rims.api.match.MatchRosterView;
 import java.util.Objects;
 import java.util.function.Function;
 
@@ -77,12 +77,12 @@ final class RimsArenaPlacement {
      * still somebody the operator wants to see while diagnosing a round. An id with no online player
      * yields {@code null} from the function and is not counted.</p>
      *
-     * @param roster the round roster whose participants are counted
+     * @param roster the round roster's read-only view, whose participants are counted
      * @param dimensionOf participant id to dimension id, {@code null} when the player is offline
      * @return how many participants are currently in {@code rims:arena}
      * @throws NullPointerException when either argument is {@code null}
      */
-    static int arenaPlayers(MatchRoster roster, Function<String, String> dimensionOf) {
+    static int arenaPlayers(MatchRosterView roster, Function<String, String> dimensionOf) {
         Objects.requireNonNull(roster, "roster");
         Objects.requireNonNull(dimensionOf, "dimensionOf");
         int inArena = 0;

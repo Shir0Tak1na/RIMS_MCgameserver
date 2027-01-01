@@ -1,14 +1,12 @@
 package io.github.shir0tak1na.rims.core;
 
 import io.github.shir0tak1na.rims.api.match.EliminationRules;
-import io.github.shir0tak1na.rims.api.match.MatchState;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.GameType;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -29,8 +27,8 @@ import org.slf4j.LoggerFactory;
  * observed no death, and the round decision stays exactly where it was: eliminating only touches
  * the roster, and the already-mounted one-shot decision in {@link RimsMatchOffice#tick()} reports
  * the outcome on the following tick. The phase gate lives in {@link EliminationRules} and is pure
- * Java; this class owns only the server-side effects - the spectator switch, the broadcast and the
- * log line.</p>
+ * Java; the side effects live in {@link RimsEliminationChain}, which both this listener and
+ * {@code /pubbgame eliminate} call, so a manual elimination can never run half of the chain.</p>
  *
  * <h2>Events used</h2>
  * <ul>
@@ -78,13 +76,46 @@ final class RimsEliminationService {
     }
 
     /**
-     * One player death: the legacy {@code rims_death >= 1 && alive} test, then {@code eliminate}.
+     * The one elimination entry every caller shares: a death, {@code /pubbgame eliminate} and an
+     * in-round {@code /pubbgame leave} all end up in {@link RimsEliminationChain}.
      *
-     * <p>Does nothing unless {@link EliminationRules#shouldEliminate(MatchState, boolean, boolean)}
-     * accepts the death - a lobby, build or drop death leaves the player alone - and unless the
-     * roster still counted them alive. On success the roster drops the participant, the player is
-     * moved to the arena spectator spawn and switched to spectator, the elimination is broadcast and
-     * logged; the round outcome is left to the already-mounted decision.</p>
+     * <p>Takes the server instead of a player, because the participant is named by roster id: the
+     * chain resolves the online player itself, which is also what lets an offline participant be
+     * eliminated with the roster change alone.</p>
+     *
+     * @param office the tick host's round
+     * @param id participant id
+     * @param server the running server, {@code null} only while it is shutting down
+     * @return what the elimination did, with the survivor count
+     * @throws NullPointerException when {@code office} or {@code id} is {@code null}
+     * @throws IllegalArgumentException when {@code id} is blank
+     */
+    static EliminationOutcome eliminate(RimsMatchOffice office, String id, MinecraftServer server) {
+        return RimsEliminationChain.eliminate(office, id, effects(server));
+    }
+
+    /**
+     * The server-side half of an elimination, for the chain and for
+     * {@link RimsMatchOffice#leave(String, RimsEliminationEffects)}.
+     *
+     * <p>Resolves the participant's player by name on every call, so a participant who left the
+     * server between the roster check and the effect is reported offline instead of throwing.</p>
+     *
+     * @param server the running server, {@code null} while none is attached
+     * @return a port that looks players up on that server
+     */
+    static RimsEliminationEffects effects(MinecraftServer server) {
+        return new ServerEffects(server);
+    }
+
+    /**
+     * One player death: the legacy {@code rims_death >= 1 && alive} test, then the shared chain.
+     *
+     * <p>Does nothing unless {@link EliminationRules#shouldEliminate}
+     * accepts the death, so a lobby, build or drop death leaves the player alone. On success the
+     * roster drops the participant, the player is moved to the arena spectator spawn and switched to
+     * spectator, the elimination is broadcast and logged, and the round outcome is left to the
+     * already-mounted decision.</p>
      *
      * @param host the tick host that owns the round
      * @param player the player that died
@@ -93,24 +124,14 @@ final class RimsEliminationService {
     private static void onPlayerDeath(RimsTickHost host, ServerPlayer player, DamageSource source) {
         RimsMatchOffice office = host.matchOffice();
         String id = RimsParticipantIds.of(player);
-        MatchState state = office.flow().state();
-        if (!EliminationRules.shouldEliminate(state, office.roster(), id)) {
+        if (!EliminationRules.shouldEliminate(office.flow().state(), office.roster(), id)) {
             return;
         }
-        if (!office.eliminate(id)) {
-            // The roster disagreed with its own alive set; never announce a second elimination.
-            return;
+        EliminationOutcome outcome = eliminate(office, id, player.level().getServer());
+        if (outcome.eliminated()) {
+            LOGGER.info("[RIMS] {} death-eliminated {}: cause={} alive={}",
+                    RimsCore.MOD_ID, id, source.getMsgId(), outcome.alive());
         }
-        // The spectator is parked at the arena spectator spawn, not left where they died.
-        RimsArenaService.sendToSpectatorSpawn(player);
-        String line = RimsMatchFormat.eliminationBroadcast(id);
-        MinecraftServer server = player.level().getServer();
-        if (server != null) {
-            server.getPlayerList().broadcastSystemMessage(Component.literal(line), false);
-        }
-        LOGGER.info("[RIMS] {} eliminated {}: state={} alive={} cause={}",
-                RimsCore.MOD_ID, id, RimsFlowFormat.stateLabel(state), office.roster().aliveCount(),
-                source.getMsgId());
     }
 
     /**
@@ -129,6 +150,46 @@ final class RimsEliminationService {
             player.setGameMode(GameType.SPECTATOR);
             LOGGER.info("[RIMS] {} re-applied SPECTATOR to eliminated participant {} after respawn",
                     RimsCore.MOD_ID, id);
+        }
+    }
+
+    /**
+     * {@link RimsEliminationEffects} over one {@link MinecraftServer}.
+     *
+     * <p>Every method looks the player up by roster id, so the three effects always describe the
+     * same, current player even when the participant reconnected in between. A {@code null} server
+     * (shutdown) reports nobody online, which turns an elimination into the roster-only path instead
+     * of a crash.</p>
+     */
+    private static final class ServerEffects implements RimsEliminationEffects {
+        private final MinecraftServer server;
+
+        ServerEffects(MinecraftServer server) {
+            this.server = server;
+        }
+
+        @Override
+        public boolean isOnline(String id) {
+            return player(id) != null;
+        }
+
+        @Override
+        public boolean toSpectator(String id) {
+            ServerPlayer player = player(id);
+            // The service switches the game mode even when the arena is missing; the return value
+            // only reports whether the teleport itself happened.
+            return player != null && RimsArenaService.sendToSpectatorSpawn(player);
+        }
+
+        @Override
+        public void broadcast(String line) {
+            if (server != null) {
+                server.getPlayerList().broadcastSystemMessage(Component.literal(line), false);
+            }
+        }
+
+        private ServerPlayer player(String id) {
+            return server == null ? null : server.getPlayerList().getPlayerByName(id);
         }
     }
 }

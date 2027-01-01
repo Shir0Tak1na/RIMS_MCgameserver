@@ -7,13 +7,19 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import io.github.shir0tak1na.rims.api.match.MatchFlow;
 import io.github.shir0tak1na.rims.api.match.MatchRoster;
+import io.github.shir0tak1na.rims.api.match.MatchRosterView;
 import io.github.shir0tak1na.rims.api.match.MatchState;
+import java.lang.reflect.Method;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 /**
- * Locks the minimal round orchestration: start only from idle, the go shortcut, the stop reset, and
- * the one-shot win / draw decision mounted on the {@code pubb:game/flow} chain.
+ * Locks the minimal round orchestration: start only from idle, the go shortcut, the stop reset, the
+ * one-shot win / draw decision mounted on the {@code pubb:game/flow} chain, the leave-is-an-
+ * elimination rule of a running round and the read-only roster view the office publishes.
  */
 class RimsMatchOfficeTest {
     @Test
@@ -80,8 +86,8 @@ class RimsMatchOfficeTest {
         MatchFlow flow = new MatchFlow();
         RimsMatchOffice office = new RimsMatchOffice(flow);
         assertTrue(office.start().isEmpty());
-        office.roster().join("alice");
-        office.roster().join("bob");
+        office.join("alice");
+        office.join("bob");
         assertTrue(office.beginRunning().isEmpty());
 
         office.stop();
@@ -97,10 +103,10 @@ class RimsMatchOfficeTest {
         MatchFlow flow = new MatchFlow();
         RimsMatchOffice office = new RimsMatchOffice(flow);
         assertTrue(office.start().isEmpty());
-        office.roster().join("alice");
-        office.roster().join("bob");
+        office.join("alice");
+        office.join("bob");
         assertTrue(office.beginRunning().isEmpty());
-        assertTrue(office.roster().eliminate("bob"));
+        assertTrue(office.eliminate("bob"));
 
         assertTrue(office.tick());
 
@@ -120,11 +126,11 @@ class RimsMatchOfficeTest {
         MatchFlow flow = new MatchFlow();
         RimsMatchOffice office = new RimsMatchOffice(flow);
         assertTrue(office.start().isEmpty());
-        office.roster().join("alice");
-        office.roster().join("bob");
+        office.join("alice");
+        office.join("bob");
         assertTrue(office.beginRunning().isEmpty());
-        office.roster().eliminate("alice");
-        office.roster().eliminate("bob");
+        office.eliminate("alice");
+        office.eliminate("bob");
         for (long tick = 0L; tick < MatchRoster.DRAW_TIMER_TICKS - 1L; tick++) {
             flow.tick();
         }
@@ -146,9 +152,9 @@ class RimsMatchOfficeTest {
     void nothingIsDecidedBeforeTheRoundRuns() {
         MatchFlow flow = new MatchFlow();
         RimsMatchOffice office = new RimsMatchOffice(flow);
-        office.roster().join("alice");
-        office.roster().join("bob");
-        office.roster().eliminate("bob");
+        office.join("alice");
+        office.join("bob");
+        office.eliminate("bob");
 
         assertFalse(office.tick());
 
@@ -164,17 +170,17 @@ class RimsMatchOfficeTest {
         MatchFlow flow = new MatchFlow();
         RimsMatchOffice office = new RimsMatchOffice(flow);
         assertTrue(office.start().isEmpty());
-        office.roster().join("alice");
-        office.roster().join("bob");
+        office.join("alice");
+        office.join("bob");
         assertTrue(office.beginRunning().isEmpty());
-        office.roster().eliminate("bob");
+        office.eliminate("bob");
         assertTrue(office.tick());
 
         office.stop();
         assertTrue(office.beginRunning().isEmpty());
-        office.roster().join("carol");
-        office.roster().join("dave");
-        office.roster().eliminate("dave");
+        office.join("carol");
+        office.join("dave");
+        office.eliminate("dave");
 
         assertTrue(office.tick());
         assertEquals("carol", office.lastOutcome().orElseThrow().winnerId());
@@ -184,8 +190,8 @@ class RimsMatchOfficeTest {
     void eliminateIsIdempotentAndLeavesTheFlowAlone() {
         MatchFlow flow = new MatchFlow();
         RimsMatchOffice office = new RimsMatchOffice(flow);
-        office.roster().join("alice");
-        office.roster().join("bob");
+        office.join("alice");
+        office.join("bob");
         assertTrue(office.beginRunning().isEmpty());
         MatchState state = flow.state();
         long timer = flow.timer();
@@ -216,8 +222,8 @@ class RimsMatchOfficeTest {
         MatchFlow flow = new MatchFlow();
         RimsMatchOffice office = new RimsMatchOffice(flow);
         assertTrue(office.start().isEmpty());
-        office.roster().join("alice");
-        office.roster().join("bob");
+        office.join("alice");
+        office.join("bob");
         assertTrue(office.eliminate("bob"));
         assertEquals(Optional.of("bob"), office.lastEliminated());
 
@@ -238,8 +244,8 @@ class RimsMatchOfficeTest {
     void aDeathEliminationIsDecidedByTheNextTick() {
         MatchFlow flow = new MatchFlow();
         RimsMatchOffice office = new RimsMatchOffice(flow);
-        office.roster().join("alice");
-        office.roster().join("bob");
+        office.join("alice");
+        office.join("bob");
         assertTrue(office.beginRunning().isEmpty());
 
         assertTrue(office.eliminate("bob"));
@@ -252,6 +258,145 @@ class RimsMatchOfficeTest {
     }
 
     @Test
+    void leaveBeforeTheRoundOnlyTouchesTheRoster() {
+        MatchFlow flow = new MatchFlow();
+        RimsMatchOffice office = new RimsMatchOffice(flow);
+        office.join("alice");
+        office.join("bob");
+        RecordingEliminationEffects effects = new RecordingEliminationEffects("alice", "bob");
+
+        RimsMatchOffice.LeaveResult result = office.leave("alice", effects);
+
+        assertEquals(RimsMatchOffice.LeaveKind.PRE_MATCH_LEFT, result.kind());
+        assertFalse(result.eliminated());
+        assertTrue(result.accepted());
+        assertEquals(1, result.players());
+        assertEquals(1, result.alive());
+        assertEquals(List.of("bob"), office.roster().ids());
+        assertEquals(List.of("bob"), office.roster().aliveIds());
+        // A pre-round leave is not an elimination: no spectator switch, no announcement, no memory.
+        assertEquals(List.of(), effects.spectators());
+        assertEquals(List.of(), effects.broadcasts());
+        assertEquals(Optional.empty(), office.lastEliminated());
+        assertEquals(MatchState.IDLE, flow.state());
+    }
+
+    @Test
+    void leaveInTheAirdropStaysAPlainLeave() {
+        MatchFlow flow = new MatchFlow();
+        RimsMatchOffice office = new RimsMatchOffice(flow);
+        assertTrue(office.start().isEmpty());
+        assertEquals(MatchState.AIRDROP, flow.state());
+        office.join("alice");
+        office.join("bob");
+        RecordingEliminationEffects effects = new RecordingEliminationEffects("alice", "bob");
+
+        RimsMatchOffice.LeaveResult result = office.leave("alice", effects);
+
+        assertEquals(RimsMatchOffice.LeaveKind.PRE_MATCH_LEFT, result.kind());
+        assertEquals(1, office.roster().matchPlayers());
+        assertEquals(1, office.roster().aliveCount());
+        assertEquals(List.of(), effects.broadcasts());
+    }
+
+    @Test
+    void leaveDuringTheRoundIsAnEliminationWithTheFullSideEffects() {
+        MatchFlow flow = new MatchFlow();
+        RimsMatchOffice office = new RimsMatchOffice(flow);
+        office.join("alice");
+        office.join("bob");
+        assertTrue(office.beginRunning().isEmpty());
+        RecordingEliminationEffects effects = new RecordingEliminationEffects("alice", "bob");
+
+        RimsMatchOffice.LeaveResult result = office.leave("bob", effects);
+
+        assertEquals(RimsMatchOffice.LeaveKind.ELIMINATED, result.kind());
+        assertTrue(result.eliminated());
+        assertTrue(result.accepted());
+        assertEquals(2, result.players());
+        assertEquals(1, result.alive());
+        assertEquals(2, office.roster().matchPlayers());
+        assertEquals(1, office.roster().aliveCount());
+        assertEquals(List.of("alice"), office.roster().aliveIds());
+        assertEquals(Optional.of("bob"), office.lastEliminated());
+        assertEquals(1, office.eliminatedCount());
+        assertEquals(List.of("bob"), effects.spectators());
+        assertEquals(List.of("[PUBB] bob 被淘汰"), effects.broadcasts());
+        // The leave alone does not decide the round: the mounted one-shot decision still runs.
+        assertEquals(MatchState.RUNNING, flow.state());
+        assertTrue(office.tick());
+        assertEquals(MatchRoster.Outcome.VICTORY, office.lastOutcome().orElseThrow().outcome());
+
+        // Idempotent: a repeated leave announces nothing and does not drop a second survivor.
+        RimsMatchOffice.LeaveResult again = office.leave("bob", effects);
+
+        assertEquals(RimsMatchOffice.LeaveKind.ALREADY_ELIMINATED, again.kind());
+        assertFalse(again.eliminated());
+        assertFalse(again.accepted());
+        assertEquals(1, again.alive());
+        assertEquals(2, office.roster().matchPlayers());
+        assertEquals(1, office.roster().aliveCount());
+        assertEquals(List.of("bob"), effects.spectators());
+        assertEquals(List.of("[PUBB] bob 被淘汰"), effects.broadcasts());
+    }
+
+    @Test
+    void leaveForAnUnknownIdChangesNothing() {
+        MatchFlow flow = new MatchFlow();
+        RimsMatchOffice office = new RimsMatchOffice(flow);
+        office.join("alice");
+        assertTrue(office.beginRunning().isEmpty());
+        RecordingEliminationEffects effects = new RecordingEliminationEffects("alice", "carol");
+
+        RimsMatchOffice.LeaveResult result = office.leave("carol", effects);
+
+        assertEquals(RimsMatchOffice.LeaveKind.NOT_IN_ROSTER, result.kind());
+        assertFalse(result.eliminated());
+        assertEquals(1, result.players());
+        assertEquals(1, result.alive());
+        assertEquals(List.of("alice"), office.roster().ids());
+        assertEquals(List.of(), effects.spectators());
+        assertEquals(List.of(), effects.broadcasts());
+        assertEquals(Optional.empty(), office.lastEliminated());
+    }
+
+    @Test
+    void theOfficePublishesTheRosterAsAReadOnlyView() {
+        RimsMatchOffice office = new RimsMatchOffice(new MatchFlow());
+        // Compile-time proof: roster() is typed as the view, so no caller can join, leave or
+        // eliminate through it and every roster change has to go through the office.
+        MatchRosterView view = office.roster();
+        assertTrue(view.ids().isEmpty());
+        Set<String> declared = new HashSet<>();
+        for (Method method : MatchRosterView.class.getMethods()) {
+            declared.add(method.getName());
+        }
+        for (String forbidden : List.of("join", "leave", "eliminate", "clear")) {
+            assertFalse(declared.contains(forbidden), "MatchRosterView must not declare " + forbidden);
+        }
+
+        assertTrue(office.join("alice"));
+        assertEquals(List.of("alice"), view.ids());
+        assertEquals(List.of("alice"), view.aliveIds());
+        // The lists are copies, so a caller cannot rewrite the roster through the view.
+        assertThrows(UnsupportedOperationException.class, () -> view.ids().add("bob"));
+        assertThrows(UnsupportedOperationException.class, () -> view.aliveIds().clear());
+        assertEquals(1, view.matchPlayers());
+        assertTrue(view.isParticipant("alice"));
+        assertTrue(view.isAlive("alice"));
+
+        // The view is live: it observes the office's own mutations.
+        assertTrue(office.eliminate("alice"));
+        assertEquals(List.of("alice"), view.ids());
+        assertEquals(List.of(), view.aliveIds());
+        assertEquals(1, view.matchPlayers());
+        assertEquals(0, view.aliveCount());
+        assertFalse(view.isAlive("alice"));
+        assertFalse(view.isParticipant("bob"));
+        assertThrows(IllegalArgumentException.class, () -> view.isAlive(" "));
+    }
+
+    @Test
     void aVictoryAlwaysNamesItsWinner() {
         assertThrows(IllegalArgumentException.class,
                 () -> new RimsMatchOffice.Result(MatchRoster.Outcome.VICTORY, null));
@@ -261,10 +406,10 @@ class RimsMatchOfficeTest {
     void theMatchFlowChainDrivesTheOffice() {
         RimsTickHost host = RimsTickHost.withLegacyChains();
         assertTrue(host.matchOffice().start().isEmpty());
-        host.matchOffice().roster().join("alice");
-        host.matchOffice().roster().join("bob");
+        host.matchOffice().join("alice");
+        host.matchOffice().join("bob");
         assertTrue(host.matchOffice().beginRunning().isEmpty());
-        host.matchOffice().roster().eliminate("bob");
+        host.matchOffice().eliminate("bob");
 
         host.advance();
 

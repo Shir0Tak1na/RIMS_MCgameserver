@@ -107,6 +107,22 @@ final class RimsMatchFormat {
         return PREFIX + "你不在参赛名单中：" + id + "；当前参赛 " + players + " 人";
     }
 
+    /**
+     * Feedback of {@code /pubbgame leave} during a running round, where the leave became an
+     * elimination.
+     *
+     * <p>The wording states the rule instead of only the result: the player asked to leave, so the
+     * reply has to say why they are now a spectator.</p>
+     */
+    static String leftAsEliminated(String id, int alive) {
+        return PREFIX + "赛中退出视为淘汰：" + id + "；存活 " + alive + " 人";
+    }
+
+    /** Feedback of {@code /pubbgame leave} for a participant the round already eliminated. */
+    static String alreadyEliminated(String id, int alive) {
+        return PREFIX + "你已被淘汰，无需重复退出：" + id + "；存活 " + alive + " 人";
+    }
+
     /** Feedback of a rejected {@code /pubbgame start}. */
     static String startRejected(String reason) {
         return PREFIX + "无法开始对局：" + reason;
@@ -142,6 +158,14 @@ final class RimsMatchFormat {
     /** Feedback of {@code /pubbgame eliminate} when the participant was alive. */
     static String eliminated(String id, int alive) {
         return PREFIX + "已淘汰 " + id + "；存活 " + alive + " 人";
+    }
+
+    /**
+     * Feedback of {@code /pubbgame eliminate} for a participant without an online player: the roster
+     * was updated, but nothing was announced, because there was nobody to switch, move or tell.
+     */
+    static String eliminatedOffline(String id, int alive) {
+        return PREFIX + "已淘汰 " + id + "（离线，仅更新名单）；存活 " + alive + " 人";
     }
 
     /** Feedback of {@code /pubbgame eliminate} for an id that is not a surviving participant. */

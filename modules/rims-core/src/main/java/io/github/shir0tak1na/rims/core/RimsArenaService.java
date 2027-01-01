@@ -1,6 +1,6 @@
 package io.github.shir0tak1na.rims.core;
 
-import io.github.shir0tak1na.rims.api.match.MatchRoster;
+import io.github.shir0tak1na.rims.api.match.MatchRosterView;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -135,14 +135,14 @@ final class RimsArenaService {
      * online in {@code rims:arena}.
      *
      * <p>The mapping player -&gt; dimension id is built here and handed to the pure
-     * {@link RimsArenaPlacement#arenaPlayers(MatchRoster, java.util.function.Function)}, so the
+     * {@link RimsArenaPlacement#arenaPlayers(MatchRosterView, java.util.function.Function)}, so the
      * counting rule itself needs no server.</p>
      *
      * @param server the running server, may be {@code null}
-     * @param roster the round roster
+     * @param roster the round roster's read-only view
      * @return how many registered participants are currently in the arena
      */
-    static int arenaPlayers(MinecraftServer server, MatchRoster roster) {
+    static int arenaPlayers(MinecraftServer server, MatchRosterView roster) {
         if (server == null || roster.matchPlayers() == 0) {
             return 0;
         }

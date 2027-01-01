@@ -52,14 +52,18 @@ public final class EliminationRules {
     /**
      * Convenience overload that reads the two roster facts from {@code roster} itself.
      *
+     * <p>Takes the read-only {@link MatchRosterView} the round orchestration publishes, so the same
+     * gate works for the death listener and for a command without either of them being able to
+     * change the roster through it.</p>
+     *
      * @param state state the flow is in
-     * @param roster the round's roster
+     * @param roster the round's roster, read through its read-only view
      * @param id participant id of the dead player
      * @return {@code true} only for a still-alive participant in a playing phase
      * @throws NullPointerException when {@code state} or {@code roster} is {@code null}
      * @throws IllegalArgumentException when {@code id} is blank
      */
-    public static boolean shouldEliminate(MatchState state, MatchRoster roster, String id) {
+    public static boolean shouldEliminate(MatchState state, MatchRosterView roster, String id) {
         Objects.requireNonNull(roster, "roster");
         return shouldEliminate(state, roster.isParticipant(id), roster.isAlive(id));
     }

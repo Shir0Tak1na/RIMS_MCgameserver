@@ -1,7 +1,7 @@
 package io.github.shir0tak1na.rims.core;
 
 import io.github.shir0tak1na.rims.api.match.MatchFlow;
-import io.github.shir0tak1na.rims.api.match.MatchRoster;
+import io.github.shir0tak1na.rims.api.match.MatchRosterView;
 import io.github.shir0tak1na.rims.api.match.MatchState;
 import java.util.ArrayList;
 import java.util.List;
@@ -36,7 +36,7 @@ import net.minecraft.world.BossEvent;
  */
 final class RimsHudHost {
     private final MatchFlow flow;
-    private final MatchRoster roster;
+    private final MatchRosterView roster;
     private final Supplier<List<ServerPlayer>> onlinePlayers;
     private final ServerBossEvent bar;
     private long lastRefreshTick = -1L;
@@ -45,10 +45,10 @@ final class RimsHudHost {
      * Creates the bar for one server run, hidden with no members, showing the state the flow is in.
      *
      * @param flow the state machine to display; server thread only
-     * @param roster the roster whose survivor and participant counts the title reports
+     * @param roster the roster's read-only view, whose survivor and participant counts the title reports
      * @param onlinePlayers source of the players online right now, normally the player list
      */
-    RimsHudHost(MatchFlow flow, MatchRoster roster, Supplier<List<ServerPlayer>> onlinePlayers) {
+    RimsHudHost(MatchFlow flow, MatchRosterView roster, Supplier<List<ServerPlayer>> onlinePlayers) {
         this.flow = Objects.requireNonNull(flow, "flow");
         this.roster = Objects.requireNonNull(roster, "roster");
         this.onlinePlayers = Objects.requireNonNull(onlinePlayers, "onlinePlayers");
