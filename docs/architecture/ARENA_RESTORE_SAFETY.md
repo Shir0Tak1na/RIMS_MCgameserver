@@ -125,3 +125,17 @@ jar `084089ae…`（D-01 实现），两名 OP 玩家 `Sh1noMio` / `RyuTak1`，�
 4. 正常 `stop` 再启动：日志出现 shutdown restore 统计，背包/位置/模式正确。
 5. 已淘汰者 `join`：被拒绝并给出阶段提示。
 6. 结算阶段胜者 `leave`：不再被淘汰，物品被恢复。
+
+### 4.2 实机（2026-01-01 第二轮：落盘、断线、存档）
+
+| 场景 | 操作 | 结果 |
+|---|---|---|
+| 断线即淘汰（D-03） | 对局 `RUNNING` 中用 `/kick` 断开 `RyuTak1` | `[PUBB] RyuTak1 被淘汰` 广播、`alive 2 → 1`、下一 tick `match decided: VICTORY winner=Sh1noMio` |
+| 离线玩家记录落盘 | 该玩家离线后 `/pubbgame stop` | 记录留在档案里（422 B，含 `player`、`uuid`、41 槽与钻石四件套 + 盾 + 剑/苹果/木头），停服日志只报 1 人已恢复 |
+| 正常重启读回 | `stop` 后重启 | `pre-arena snapshot archive … loaded=1 skipped=0 quarantined=false` |
+| **强杀后读回**（N-01 根治） | `kill -9` 服务器（无保存、无 `SERVER_STOPPING`）→ 重启 | 进程 `DEAD`/exit 137，档案文件未变；重启仍 `loaded=1`，记录完整 |
+| 就绪门禁 COMMIT 分支 | 两名参赛者都在线 | `ready check passed (verdict=COMMIT prepared=2 failed=0 (none))` |
+
+顺带修掉一处日志占位符错位（`disconnected during {} and was eliminated` 传了 4 个参数却只有 3 个 `{}`，SLF4J 打 WARN 且把状态印进了名字位）。
+
+仍需实机：ABORT 分支的**回滚**（需要一名「在名单但离线」的参赛者，即两人上线后踢掉一人再 `go`）、以及崩溃后玩家重连时的交还（档案已 `loaded=1`，等玩家上线）。

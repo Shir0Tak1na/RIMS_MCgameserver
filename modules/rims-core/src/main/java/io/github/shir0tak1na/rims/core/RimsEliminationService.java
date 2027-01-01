@@ -122,8 +122,8 @@ final class RimsEliminationService {
         }
         EliminationOutcome outcome = eliminate(office, id, server);
         if (outcome.eliminated()) {
-            LOGGER.info("[RIMS] {} disconnected during {} and was eliminated: alive={}",
-                    RimsCore.MOD_ID, id, office.flow().state(), outcome.alive());
+            LOGGER.info("[RIMS] {} disconnected during {} and was eliminated: alive={}", id,
+                    office.flow().state(), outcome.alive());
         }
         return java.util.Optional.of(outcome);
     }
