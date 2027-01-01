@@ -15,7 +15,8 @@ import java.util.Objects;
  */
 public final class LootStarterPack {
     private static final String RESOURCE_ROOT = "/io/github/shir0tak1na/rims/core/starter-loot/";
-    private static final List<String> FILES = List.of("tags.json", "pubb_interference.json");
+    private static final List<String> FILES =
+            List.of("tags.json", "pubb_interference.json", "demo_colors.json", "draw.json");
 
     private LootStarterPack() {}
 

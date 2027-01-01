@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 2,
+  "id": "rims:pubb/draw",
+  "entries": [
+    {
+      "pool": "rims:pubb/demo",
+      "weight": 1
+    },
+    {
+      "pool": "rims:pubb/interference",
+      "weight": 1
+    }
+  ]
+}

@@ -58,6 +58,38 @@ final class RimsLootFormat {
         return Collections.unmodifiableList(lines);
     }
 
+    /** One draw result line; the player chat copy and the server console/RCON copy are identical. */
+    static String drawLine(int ordinal, String itemId, int count) {
+        return PREFIX + "draw #" + ordinal + " -> " + itemId + " x" + count;
+    }
+
+    /** Extra player-only line when the drawn stack did not fit and was dropped instead. */
+    static String drawDroppedLine(String itemId, int count) {
+        return PREFIX + "  inventory full; dropped " + itemId + " x" + count;
+    }
+
+    /** Failure line when the draw is refused because the draw call itself rejected the table. */
+    static String drawFailedLine(int ordinal, String reason) {
+        return PREFIX + "draw #" + ordinal + " failed: " + reason;
+    }
+
+    /**
+     * Failure line when the active table has no single usable draw root: the draw pool is absent and the
+     * root count is not exactly one. Every root id is listed so the operator can add the missing pool.
+     */
+    static String drawRootUnresolved(List<String> roots) {
+        if (roots.isEmpty()) {
+            return PREFIX + "Cannot draw: every declared pool is referenced by another pool.";
+        }
+        return PREFIX + "Cannot draw: declare a rims:pubb/draw pool, or keep exactly one root pool."
+                + " Roots (" + roots.size() + "): " + String.join(", ", roots);
+    }
+
+    /** Failure line for a drawn item id that the vanilla registry does not know. */
+    static String drawUnknownItem(String itemId) {
+        return PREFIX + "Drawn item " + itemId + " is not a registered item; nothing was granted.";
+    }
+
     /** Failure line for a pool id that the active table does not declare. */
     static String unknownPool(String poolId) {
         return PREFIX + "Unknown loot pool " + poolId + ". Use /rimsloot list to see the declared pool ids.";

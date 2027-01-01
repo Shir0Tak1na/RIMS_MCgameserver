@@ -87,6 +87,7 @@ REQUIRED_CLASSES = {
     # Loot table v2 contracts: stack-size ranges and the catalog + counts identity.
     'io/github/shir0tak1na/rims/api/loot/CountRange.class': 'rims-api',
     'io/github/shir0tak1na/rims/api/loot/LootTable.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/loot/LootTable$DrawResult.class': 'rims-api',
     # Loot pool authoring v1/v2: strict parser, tags, directory loader, publish host and starter pack.
     'io/github/shir0tak1na/rims/core/LootStarterPack.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsLootCommands.class': 'rims-core',
@@ -150,6 +151,8 @@ REQUIRED_RESOURCES = {
     'io/github/shir0tak1na/rims/core/starter-items/disarm_rod.json': 'rims-core',
     'io/github/shir0tak1na/rims/core/starter-loot/pubb_interference.json': 'rims-core',
     'io/github/shir0tak1na/rims/core/starter-loot/tags.json': 'rims-core',
+    'io/github/shir0tak1na/rims/core/starter-loot/demo_colors.json': 'rims-core',
+    'io/github/shir0tak1na/rims/core/starter-loot/draw.json': 'rims-core',
 }
 
 

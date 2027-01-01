@@ -32,9 +32,11 @@ class StarterLootPackTest {
         try (var listing = Files.list(loot)) {
             names = listing.map(path -> path.getFileName().toString()).collect(Collectors.toSet());
         }
-        assertEquals(Set.of("pubb_interference.json", "tags.json"), names);
+        assertEquals(Set.of("demo_colors.json", "draw.json", "pubb_interference.json", "tags.json"), names);
         assertTrue(Files.readString(loot.resolve("pubb_interference.json")).contains("\"rims:pubb/interference\""));
         assertTrue(Files.readString(loot.resolve("pubb_interference.json")).contains("\"schemaVersion\": 2"));
+        assertTrue(Files.readString(loot.resolve("demo_colors.json")).contains("\"rims:pubb/demo\""));
+        assertTrue(Files.readString(loot.resolve("demo_colors.json")).contains("\"schemaVersion\": 2"));
     }
 
     @Test void existingDirectoryIsNeverRewrittenMergedOrRepaired() throws IOException {
@@ -62,16 +64,18 @@ class StarterLootPackTest {
         assertTrue(LootStarterPack.ensureInstalled(loot));
         LootPackLoader.LoadResult loaded = LootPackLoader.load(loot);
         assertTrue(loaded.isClean(), () -> loaded.problems().toString());
-        assertEquals(1, loaded.filesRead());
+        assertEquals(3, loaded.filesRead());
         LootCatalogHost host = new LootCatalogHost(() ->
                 new LootCatalogHost.LoadReport(loaded.pools(), loaded.counts(), List.of(), loaded.filesRead()));
         LootCatalogHost.ReloadResult published = host.reload();
         assertTrue(published.accepted(), () -> published.diagnostics().toString());
         assertEquals(1, published.activeGeneration());
-        assertEquals(1, published.activePools());
+        assertEquals(3, published.activePools());
         LootTable table = host.current().orElseThrow();
         LootCatalog catalogue = table.catalog();
-        assertEquals(List.of("rims:pubb/interference"), List.copyOf(catalogue.pools().keySet()));
+        assertEquals(List.of("rims:pubb/demo", "rims:pubb/draw", "rims:pubb/interference"),
+                List.copyOf(catalogue.pools().keySet()));
+        assertEquals(List.of("rims:pubb/draw"), table.roots());
         List<LootEntry> entries = catalogue.pools().get("rims:pubb/interference").entries();
         // The single tag entry is spliced in place, so entry order is the tag declaration order.
         assertEquals(List.of(

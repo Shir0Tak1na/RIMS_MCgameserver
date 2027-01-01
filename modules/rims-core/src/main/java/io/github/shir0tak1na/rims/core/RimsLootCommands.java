@@ -6,13 +6,24 @@ import static net.minecraft.commands.Commands.literal;
 import io.github.shir0tak1na.rims.api.loot.LootTable;
 import io.github.shir0tak1na.rims.api.runtime.LootPool;
 import io.github.shir0tak1na.rims.services.loot.LootCatalogHost;
+import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
+import java.util.random.RandomGenerator;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.IdentifierArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.Permissions;
+import net.minecraft.util.Prediction;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
-/** Operator diagnostics for the authored loot table; no draws or gameplay effects yet. */
+/** Operator diagnostics for the authored loot table plus the weighted draw command that consumes it. */
 final class RimsLootCommands {
     private RimsLootCommands() {}
 
@@ -25,13 +36,97 @@ final class RimsLootCommands {
                                 .then(argument("pool", IdentifierArgument.id())
                                         .executes(context -> show(host, context.getSource(),
                                                 IdentifierArgument.getId(context, "pool").toString()))))
+                        .then(literal("draw")
+                                .executes(context -> draw(host, context.getSource(), 1))
+                                .then(argument("count", IntegerArgument.integer(1, DRAW_MAX))
+                                        .executes(context -> draw(host, context.getSource(),
+                                                IntegerArgument.getInteger(context, "count")))))
                         .then(literal("reload").executes(context -> reload(host, context.getSource())))));
     }
 
     private static int help(CommandSourceStack source) {
-        source.sendSuccess(() -> Component.literal("[RIMS] /rimsloot list | show <pool> | reload (op level 2)"),
-                false);
+        source.sendSuccess(() -> Component.literal(
+                "[RIMS] /rimsloot list | show <pool> | draw [count] | reload (op level 2)"), false);
         return 1;
+    }
+
+    /** Largest accepted value of {@code /rimsloot draw <count>}. */
+    static final int DRAW_MAX = 64;
+    /** Conventional demo root pool; when it is declared every other root is ignored. */
+    static final String DRAW_ROOT_POOL = "rims:pubb/draw";
+
+    /** Root a draw starts from: the conventional demo pool, else the single root the table declares. */
+    private static String drawRoot(LootTable table) {
+        if (table.catalog().pools().containsKey(DRAW_ROOT_POOL)) return DRAW_ROOT_POOL;
+        List<String> roots = table.roots();
+        return roots.size() == 1 ? roots.getFirst() : null;
+    }
+
+    /**
+     * Runs {@code draws} weighted draws from the resolved root. A player receives the items (inventory first,
+     * drop second) and one chat line per draw; the console and RCON receive the same lines but no items.
+     */
+    private static int draw(LootCatalogHost host, CommandSourceStack source, int draws) {
+        LootTable table = host.current().orElse(null);
+        if (table == null) {
+            source.sendFailure(Component.literal(RimsLootFormat.noActiveTable()));
+            return 0;
+        }
+        String root = drawRoot(table);
+        if (root == null) {
+            source.sendFailure(Component.literal(RimsLootFormat.drawRootUnresolved(table.roots())));
+            return 0;
+        }
+        ServerPlayer player = source.getPlayer();
+        RandomGenerator random = ThreadLocalRandom.current();
+        for (int index = 1; index <= draws; index++) {
+            int ordinal = index;
+            LootTable.DrawResult result;
+            try {
+                result = table.draw(random, root);
+            } catch (IllegalArgumentException | IllegalStateException rejected) {
+                source.sendFailure(Component.literal(
+                        RimsLootFormat.drawFailedLine(ordinal, String.valueOf(rejected.getMessage()))));
+                return 0;
+            }
+            if (player == null) {
+                // Console and RCON never receive items: the draw is reported, nothing is granted.
+                source.sendSuccess(() -> Component.literal(
+                        RimsLootFormat.drawLine(ordinal, result.itemId(), result.count())), false);
+                continue;
+            }
+            Identifier itemId = Identifier.tryParse(result.itemId());
+            Item item = itemId == null ? null : BuiltInRegistries.ITEM.getValue(itemId);
+            if (item == null || item == Items.AIR) {
+                source.sendFailure(Component.literal(RimsLootFormat.drawUnknownItem(result.itemId())));
+                return 0;
+            }
+            boolean dropped = grant(player, item, result.count());
+            player.sendSystemMessage(Component.literal(
+                    RimsLootFormat.drawLine(ordinal, result.itemId(), result.count())));
+            if (dropped) {
+                player.sendSystemMessage(Component.literal(
+                        RimsLootFormat.drawDroppedLine(result.itemId(), result.count())));
+            }
+        }
+        return draws;
+    }
+
+    /** Adds every stack that fits to the real inventory and drops the remainder as an item entity. */
+    private static boolean grant(ServerPlayer player, Item item, int count) {
+        int chunkSize = Math.max(1, item.getDefaultMaxStackSize());
+        int remaining = count;
+        boolean droppedAny = false;
+        while (remaining > 0) {
+            int chunk = Math.min(remaining, chunkSize);
+            ItemStack stack = new ItemStack(item, chunk);
+            if (!player.getInventory().add(stack)) {
+                player.drop(stack.copy(), false, Prediction.SERVER_ONLY);
+                droppedAny = true;
+            }
+            remaining -= chunk;
+        }
+        return droppedAny;
     }
 
     private static int list(LootCatalogHost host, CommandSourceStack source) {

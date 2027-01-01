@@ -73,4 +73,29 @@ class RimsLootFormatTest {
         assertEquals("[RIMS] No loot catalogue is active. Check the server log or ask an operator to run"
                 + " /rimsloot reload.", RimsLootFormat.noActiveTable());
     }
+
+    @Test void drawLineIsIdenticalForTheConsoleAndForAPlayerChat() {
+        // The console/RCON copy of one draw is exactly this line; a player receives the same text in chat.
+        assertEquals("[RIMS] draw #1 -> minecraft:white_concrete x3",
+                RimsLootFormat.drawLine(1, "minecraft:white_concrete", 3));
+        assertEquals("[RIMS] draw #64 -> rims:pubb/demo x1",
+                RimsLootFormat.drawLine(64, "rims:pubb/demo", 1));
+    }
+
+    @Test void playerDropNoticeIsReservedForAFullInventory() {
+        assertEquals("[RIMS]   inventory full; dropped minecraft:white_concrete x3",
+                RimsLootFormat.drawDroppedLine("minecraft:white_concrete", 3));
+    }
+
+    @Test void drawRefusalLinesAreStable() {
+        assertEquals("[RIMS] Cannot draw: declare a rims:pubb/draw pool, or keep exactly one root pool."
+                + " Roots (2): rims:pubb/demo, rims:pubb/interference",
+                RimsLootFormat.drawRootUnresolved(List.of("rims:pubb/demo", "rims:pubb/interference")));
+        assertEquals("[RIMS] Cannot draw: every declared pool is referenced by another pool.",
+                RimsLootFormat.drawRootUnresolved(List.of()));
+        assertEquals("[RIMS] Drawn item rims:absent is not a registered item; nothing was granted.",
+                RimsLootFormat.drawUnknownItem("rims:absent"));
+        assertEquals("[RIMS] draw #2 failed: unknown loot pool rims:pubb/absent",
+                RimsLootFormat.drawFailedLine(2, "unknown loot pool rims:pubb/absent"));
+    }
 }

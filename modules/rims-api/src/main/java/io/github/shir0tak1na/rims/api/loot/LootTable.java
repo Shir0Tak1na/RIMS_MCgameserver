@@ -3,6 +3,7 @@ package io.github.shir0tak1na.rims.api.loot;
 import io.github.shir0tak1na.rims.api.runtime.DataValidationError;
 import io.github.shir0tak1na.rims.api.runtime.DataValidationException;
 import io.github.shir0tak1na.rims.api.runtime.LootCatalog;
+import io.github.shir0tak1na.rims.api.runtime.LootEntry;
 import io.github.shir0tak1na.rims.api.runtime.LootPool;
 import java.io.ByteArrayOutputStream;
 import java.io.DataOutputStream;
@@ -12,12 +13,15 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.SortedMap;
 import java.util.TreeMap;
+import java.util.random.RandomGenerator;
 
 /**
  * Validated loot table v2: the frozen {@link LootCatalog} graph plus one stack-size range per entry.
@@ -122,6 +126,105 @@ public final class LootTable {
         Objects.requireNonNull(poolId, "poolId");
         List<CountRange> ranges = counts.get(poolId);
         return ranges == null ? List.of() : ranges;
+    }
+
+    /**
+     * Draws one weighted entry from {@code rootPoolId}, descending through pool references until an item
+     * entry is hit.
+     *
+     * <p>Each level makes one uniform roll over the cumulative weights of the current pool, so an entry
+     * with weight {@code w} is selected with probability {@code w / total}. A pool reference is followed
+     * as written and never re-weighted: the reference chooses the next pool, and that pool's own weights
+     * choose again. A hit item entry yields a stack size drawn uniformly from its {@link CountRange} on
+     * the closed interval {@code [min, max]}; an exact range consumes no randomness. Termination is
+     * guaranteed by {@link LootCatalog}, which rejects cycles and bounds every reference path.
+     *
+     * <p>{@code random} is the only source of randomness, so two generators with the same seed always
+     * yield the same draw sequence. The caller owns seeding and threading.
+     *
+     * @param random source of randomness; never replaced by a fresh generator inside this table
+     * @param rootPoolId declared pool the draw starts from
+     * @return the hit item, its stack size and the root-to-hit pool id chain
+     * @throws NullPointerException if {@code random} or {@code rootPoolId} is null
+     * @throws IllegalArgumentException if {@code rootPoolId} is not a declared pool
+     */
+    public DrawResult draw(RandomGenerator random, String rootPoolId) {
+        Objects.requireNonNull(random, "random");
+        Objects.requireNonNull(rootPoolId, "rootPoolId");
+        if (!catalog.pools().containsKey(rootPoolId)) {
+            throw new IllegalArgumentException("unknown loot pool " + rootPoolId);
+        }
+        List<String> path = new ArrayList<>();
+        String poolId = rootPoolId;
+        while (true) {
+            // Unreachable through a compiled catalog; the guard only stops a broken invariant from spinning.
+            if (path.size() > LootCatalog.MAX_NESTING_DEPTH) {
+                throw new IllegalStateException("loot pool references from " + rootPoolId
+                        + " exceed " + LootCatalog.MAX_NESTING_DEPTH + " edges");
+            }
+            path.add(poolId);
+            List<LootEntry> entries = catalog.pools().get(poolId).entries();
+            long total = 0L;
+            for (LootEntry entry : entries) total += entry.weight();
+            long roll = random.nextLong(total);
+            int index = 0;
+            while (index < entries.size() - 1) {
+                roll -= entries.get(index).weight();
+                if (roll < 0L) break;
+                index++;
+            }
+            LootEntry hit = entries.get(index);
+            if (hit instanceof LootEntry.ItemEntry item) {
+                CountRange range = counts(poolId).get(index);
+                int count = range.isExact() ? range.min()
+                        : random.nextInt(range.max() - range.min() + 1) + range.min();
+                return new DrawResult(item.itemId(), count, path);
+            }
+            poolId = ((LootEntry.PoolReference) hit).poolId();
+        }
+    }
+
+    /**
+     * Pool ids that no declared pool references, in ascending id order.
+     *
+     * <p>These are the pools a draw can start from: nothing in the table points at them. A table without
+     * any pool reference has all of its pools as roots; a table that references pools excludes every
+     * referenced one, however many references point at it.
+     *
+     * @return immutable ascending list of unreferenced pool ids
+     */
+    public List<String> roots() {
+        Set<String> referenced = new HashSet<>();
+        for (LootPool pool : catalog.pools().values()) {
+            for (LootEntry entry : pool.entries()) {
+                if (entry instanceof LootEntry.PoolReference reference) referenced.add(reference.poolId());
+            }
+        }
+        List<String> roots = new ArrayList<>();
+        for (String poolId : catalog.pools().keySet()) {
+            if (!referenced.contains(poolId)) roots.add(poolId);
+        }
+        return List.copyOf(roots);
+    }
+
+    /**
+     * One weighted draw: the item that was hit, how many of it and the pool chain that produced it.
+     *
+     * @param itemId lowercase namespaced id of the drawn item
+     * @param count stack size drawn from the hit entry's count range
+     * @param path pool ids from the start pool to the pool that declared the hit item, in order
+     */
+    public record DrawResult(String itemId, int count, List<String> path) {
+        public DrawResult {
+            Objects.requireNonNull(itemId, "itemId");
+            Objects.requireNonNull(path, "path");
+            if (path.isEmpty()) throw new IllegalArgumentException("path must name at least the start pool");
+            if (count < CountRange.MIN_COUNT || count > CountRange.MAX_COUNT) {
+                throw new IllegalArgumentException("count " + count + " outside [" + CountRange.MIN_COUNT
+                        + ", " + CountRange.MAX_COUNT + "]");
+            }
+            path = List.copyOf(path);
+        }
     }
 
     /** Number of pools described by this table. */
