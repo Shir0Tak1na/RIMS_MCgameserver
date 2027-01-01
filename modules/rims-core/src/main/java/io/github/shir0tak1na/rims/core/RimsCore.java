@@ -2,6 +2,8 @@ package io.github.shir0tak1na.rims.core;
 
 import io.github.shir0tak1na.rims.api.RimsApiModule;
 import io.github.shir0tak1na.rims.api.RimsIdentity;
+import io.github.shir0tak1na.rims.api.match.MatchRosterView;
+import io.github.shir0tak1na.rims.api.match.PubbAttackGate;
 import io.github.shir0tak1na.rims.data.RimsDataModule;
 import io.github.shir0tak1na.rims.api.item.RimsItemIdentification;
 import io.github.shir0tak1na.rims.games.pubb.items.PubbInterferenceRules;
@@ -11,6 +13,7 @@ import io.github.shir0tak1na.rims.data.item.AuthoringProblem;
 import io.github.shir0tak1na.rims.data.loot.LootPackLoader;
 import io.github.shir0tak1na.rims.services.item.RimsItemService;
 import io.github.shir0tak1na.rims.services.loot.LootCatalogHost;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import java.util.ArrayList;
 import java.util.Optional;
@@ -83,7 +86,12 @@ public final class RimsCore implements ModInitializer {
         LOGGER.info("[RIMS] /pubbgame mounted (join|leave|start|go|build|rebuild|stop|eliminate|status); roster and mapgen v0 are command-driven only");
         LOGGER.info("[RIMS] death -> elimination mounted on ServerLivingEntityEvents.AFTER_DEATH,"
                 + " respawn re-enforcement on ServerPlayerEvents.AFTER_RESPAWN");
-        PubbInterferenceAdapter.install(stack -> resolvePubbTool(host, stack));
+        // The six interference weapons only fire between two alive participants standing in rims:arena
+        // during a playing phase (state >= 4): the resolver checks the attacker, whose main hand is the
+        // only thing it sees, and the predicate checks the victim the adapter was handed.
+        PubbInterferenceAdapter.install(
+                (attacker, stack) -> resolvePubbTool(host, tickHost, attacker, stack),
+                target -> targetAllowed(tickHost, target));
         // Vanilla item components are bound by the time SERVER_STARTED fires; never compile during onInitialize.
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
             // Enchantments are a data-driven registry, so it only exists once the server is running.
@@ -129,11 +137,48 @@ public final class RimsCore implements ModInitializer {
                 loaded.filesRead());
     }
 
-    private static Optional<Tool> resolvePubbTool(RimsItemHost host, ItemStack stack) {
+    /**
+     * Attacker half of the interference gate: a tool is only recognised when the swing happens inside a
+     * running round, by a participant the roster still counts alive, inside {@code rims:arena}.
+     *
+     * <p>Every other case answers {@link Optional#empty()}: a lobby swing, a hit from an eliminated
+     * spectator and a hit in any other dimension are plain hits, never an interference effect. The
+     * refusal is silent - the item keeps working as an ordinary sword or bow.</p>
+     *
+     * @param host the item service that maps a stack to an authored RIMS item
+     * @param tickHost the tick host that owns the round flow and the roster
+     * @param attacker the player that swung
+     * @param stack the attacker main hand
+     * @return the weapon to apply, or empty when the gate or the item table refuses
+     */
+    private static Optional<Tool> resolvePubbTool(RimsItemHost host, RimsTickHost tickHost,
+            ServerPlayer attacker, ItemStack stack) {
+        String id = RimsParticipantIds.of(attacker);
+        MatchRosterView roster = tickHost.matchOffice().roster();
+        if (!PubbAttackGate.attackerAllowed(tickHost.matchOffice().flow().state(),
+                roster.isParticipant(id), roster.isAlive(id), RimsArenaService.inArena(attacker))) {
+            return Optional.empty();
+        }
         Optional<RimsItemService> service = host.current();
         if (service.isEmpty()) return Optional.empty();
         RimsItemIdentification identification = service.get().identify(stack);
         if (!(identification instanceof RimsItemIdentification.Valid valid)) return Optional.empty();
         return PubbInterferenceRules.fromItemId(valid.item().id().asString());
+    }
+
+    /**
+     * Victim half of the same gate: only a live participant inside {@code rims:arena} during a playing
+     * phase may be polluted, eroded, shuffled, disarmed or corrupted.
+     *
+     * @param tickHost the tick host that owns the round flow and the roster
+     * @param target the player that was hit
+     * @return {@code true} when the adapter may apply a tool to that victim
+     */
+    private static boolean targetAllowed(RimsTickHost tickHost, ServerPlayer target) {
+        String id = RimsParticipantIds.of(target);
+        RimsMatchOffice office = tickHost.matchOffice();
+        MatchRosterView roster = office.roster();
+        return PubbAttackGate.targetAllowed(office.flow().state(),
+                roster.isParticipant(id), roster.isAlive(id), RimsArenaService.inArena(target));
     }
 }

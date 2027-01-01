@@ -5,6 +5,7 @@ import io.github.shir0tak1na.rims.games.pubb.items.PubbInterferenceTools;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Predicate;
 import java.util.random.RandomGenerator;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.core.component.DataComponents;
@@ -30,22 +31,44 @@ public final class PubbInterferenceAdapter {
     private static final int STORAGE_SLOTS = 36;
     private static final int ARMORY_SLOTS = 40;
 
-    @FunctionalInterface public interface ToolResolver { Optional<Tool> resolve(ItemStack attackerMainhand); }
+    /**
+     * Resolves the attacker's main hand to a weapon, when that hit may use one at all.
+     *
+     * <p>The attacker half of the round gate lives behind this port: the resolver sees the attacker -
+     * and nothing else - so it can refuse a lobby swing, an eliminated participant or a hit outside
+     * {@code rims:arena} before any inventory is touched. The composition root installs the real gate;
+     * the item tables stay here.</p>
+     */
+    @FunctionalInterface public interface ToolResolver { Optional<Tool> resolve(ServerPlayer attacker, ItemStack attackerMainhand); }
     public record Applied(boolean changed, String effect, List<ItemStack> drops) { public Applied { drops = List.copyOf(drops); } }
 
     private PubbInterferenceAdapter() {}
 
-    /** Must be called once during server mod initialization; callbacks run on the server thread. */
-    public static void install(ToolResolver resolver) {
-        ServerLivingEntityEvents.AFTER_DAMAGE.register((victim, source, baseDamage, damageTaken, blocked) -> onAfterDamage(resolver, victim, source, damageTaken, blocked));
-        LOGGER.info("PUBB interference adapter installed: pollution/erosion/shuffler/qilin/corruption/disarm active");
+    /**
+     * Must be called once during server mod initialization; callbacks run on the server thread.
+     *
+     * <p>{@code targetFilter} is the victim half of the round gate: the adapter sees the victim, so the
+     * composition root hands in the rule that decides whether that victim may be interfered with at
+     * all. A refused victim is silent - the hit stays a plain hit - and the tool is never applied.</p>
+     *
+     * @param resolver attacker-side tool resolution, already gated by the round
+     * @param targetFilter whether one victim may be interfered with right now
+     */
+    public static void install(ToolResolver resolver, Predicate<ServerPlayer> targetFilter) {
+        ServerLivingEntityEvents.AFTER_DAMAGE.register((victim, source, baseDamage, damageTaken, blocked) -> onAfterDamage(resolver, targetFilter, victim, source, damageTaken, blocked));
+        LOGGER.info("PUBB interference adapter installed: pollution/erosion/shuffler/qilin/corruption/disarm active,"
+                + " gated to alive participants inside the arena during a running round");
     }
 
-    static void onAfterDamage(ToolResolver resolver, LivingEntity victim, DamageSource source, float damageTaken, boolean blocked) {
+    static void onAfterDamage(ToolResolver resolver, Predicate<ServerPlayer> targetFilter, LivingEntity victim,
+            DamageSource source, float damageTaken, boolean blocked) {
         if (blocked || damageTaken <= 0f || !(victim instanceof ServerPlayer target)) return;
         if (!(source.getEntity() instanceof ServerPlayer attacker) || attacker == target) return;
-        Optional<Tool> tool = resolver.resolve(attacker.getMainHandItem());
+        Optional<Tool> tool = resolver.resolve(attacker, attacker.getMainHandItem());
         if (tool.isEmpty()) return;
+        // Victim half of the same gate: a lobby player, an operator or an eliminated spectator is never
+        // polluted, eroded, shuffled, disarmed or corrupted.
+        if (!targetFilter.test(target)) return;
         if (tool.get() == Tool.QILIN_BOW && !(source.getDirectEntity() instanceof Projectile)) return;
         Applied result = apply(tool.get(), attacker, target, java.util.concurrent.ThreadLocalRandom.current());
         if (result.changed()) {

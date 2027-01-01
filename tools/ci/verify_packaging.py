@@ -229,6 +229,18 @@ REQUIRED_CLASSES = {
     'io/github/shir0tak1na/rims/games/pubb/runtime/PubbInterferenceAdapter$ToolResolver.class': 'rims-pubb',
     'io/github/shir0tak1na/rims/games/pubb/runtime/PubbInterferenceAdapter$Applied.class': 'rims-pubb',
     'io/github/shir0tak1na/rims/games/pubb/runtime/PubbInterferenceAdapter$1.class': 'rims-pubb',
+    # Interference round gate: the weapons only fire between two alive participants inside rims:arena
+    # while the round is playing, so the pure gate lives in rims-api next to EliminationRules.
+    'io/github/shir0tak1na/rims/api/match/PubbAttackGate.class': 'rims-api',
+    # Arena round trip: pre-arena snapshot store, ordered restore and their server-side port.
+    'io/github/shir0tak1na/rims/core/RimsArenaSnapshotStore.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsArenaSnapshotStore$Snapshot.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsArenaSnapshotStore$ItemPlacement.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsArenaRestore.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsArenaRestore$Effects.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsArenaRestore$Step.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsArenaRestore$Outcome.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsArenaService$ArenaRestoreEffects.class': 'rims-core',
 }
 
 # Only these first-party resources may accompany classes in the installable Mod JAR.

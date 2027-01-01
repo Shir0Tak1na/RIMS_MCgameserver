@@ -1,0 +1,115 @@
+package io.github.shir0tak1na.rims.core;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.List;
+import org.junit.jupiter.api.Test;
+
+/**
+ * Locks the memory half of the arena round trip: one snapshot per player, first one wins, removal
+ * consumes it, and the placement rule that decides between the original slot, any free slot and a
+ * drop.
+ */
+class RimsArenaSnapshotStoreTest {
+    private static RimsArenaSnapshotStore.Snapshot<String> snapshot(String dimensionId, double x) {
+        return new RimsArenaSnapshotStore.Snapshot<>(dimensionId, x, 64.0D, 12.5D, 90.0F, 12.0F,
+                "SURVIVAL", "items@" + x);
+    }
+
+    /** A real inventory image is 36 storage + 4 armour + 1 off-hand slots. */
+    @Test
+    void aSnapshotCoversTheWholePlayerInventory() {
+        assertEquals(41, RimsArenaSnapshotStore.TOTAL_SLOTS);
+        assertEquals(36, RimsArenaSnapshotStore.STORAGE_SLOTS);
+        assertEquals(4, RimsArenaSnapshotStore.ARMOR_SLOTS);
+        assertEquals(1, RimsArenaSnapshotStore.OFFHAND_SLOTS);
+    }
+
+    /** {@code join} records once: the first capture succeeds and the store remembers the player. */
+    @Test
+    void aJoinRecordsExactlyOneSnapshot() {
+        RimsArenaSnapshotStore<String> store = new RimsArenaSnapshotStore<>();
+
+        assertTrue(store.captureIfAbsent("alice", snapshot("minecraft:overworld", 10.0D)));
+
+        assertEquals(1, store.size());
+        assertTrue(store.contains("alice"));
+        assertEquals(List.of("alice"), store.ids());
+        assertEquals("minecraft:overworld", store.snapshot("alice").orElseThrow().dimensionId());
+        assertEquals("items@10.0", store.snapshot("alice").orElseThrow().payload());
+    }
+
+    /** A repeated {@code join} - or a {@code go} that moves an already-recorded participant - never overwrites the origin. */
+    @Test
+    void aRepeatedJoinNeverOverwritesTheOrigin() {
+        RimsArenaSnapshotStore<String> store = new RimsArenaSnapshotStore<>();
+        store.captureIfAbsent("alice", snapshot("minecraft:overworld", 10.0D));
+
+        assertFalse(store.captureIfAbsent("alice", snapshot("rims:arena", 0.0D)));
+
+        assertEquals(1, store.size());
+        assertEquals("minecraft:overworld", store.snapshot("alice").orElseThrow().dimensionId());
+        assertEquals(10.0D, store.snapshot("alice").orElseThrow().x());
+    }
+
+    /** A restore takes the snapshot out, so a second {@code leave} cannot re-apply an old inventory. */
+    @Test
+    void removingASnapshotConsumesIt() {
+        RimsArenaSnapshotStore<String> store = new RimsArenaSnapshotStore<>();
+        store.captureIfAbsent("alice", snapshot("minecraft:overworld", 10.0D));
+
+        assertEquals("items@10.0", store.remove("alice").orElseThrow().payload());
+
+        assertTrue(store.remove("alice").isEmpty());
+        assertFalse(store.contains("alice"));
+        assertEquals(0, store.size());
+    }
+
+    /** Several players keep their capture order, so a stop restores them in roster order. */
+    @Test
+    void idsFollowCaptureOrderAndClearForgetsEverything() {
+        RimsArenaSnapshotStore<String> store = new RimsArenaSnapshotStore<>();
+        store.captureIfAbsent("bob", snapshot("minecraft:overworld", 1.0D));
+        store.captureIfAbsent("alice", snapshot("minecraft:the_nether", 2.0D));
+
+        assertEquals(List.of("bob", "alice"), store.ids());
+
+        store.clear();
+
+        assertEquals(List.of(), store.ids());
+        assertEquals(0, store.size());
+    }
+
+    /** A free original slot wins, then any free slot, and only a full inventory drops the stack. */
+    @Test
+    void thePlacementRulePrefersTheOriginalSlotThenAnyFreeSlotThenADrop() {
+        assertEquals(RimsArenaSnapshotStore.ItemPlacement.ORIGINAL_SLOT,
+                RimsArenaSnapshotStore.placementFor(true, true));
+        assertEquals(RimsArenaSnapshotStore.ItemPlacement.ORIGINAL_SLOT,
+                RimsArenaSnapshotStore.placementFor(true, false));
+        assertEquals(RimsArenaSnapshotStore.ItemPlacement.OTHER_SLOT,
+                RimsArenaSnapshotStore.placementFor(false, true));
+        // The inventory is full: the saved stack is dropped into the world and the restore warns.
+        assertEquals(RimsArenaSnapshotStore.ItemPlacement.DROP,
+                RimsArenaSnapshotStore.placementFor(false, false));
+    }
+
+    @Test
+    void badInputIsRejected() {
+        RimsArenaSnapshotStore<String> store = new RimsArenaSnapshotStore<>();
+        RimsArenaSnapshotStore.Snapshot<String> held = snapshot("minecraft:overworld", 10.0D);
+
+        assertThrows(NullPointerException.class, () -> store.captureIfAbsent(null, held));
+        assertThrows(NullPointerException.class, () -> store.captureIfAbsent("alice", null));
+        assertThrows(IllegalArgumentException.class, () -> store.captureIfAbsent(" ", held));
+        assertThrows(IllegalArgumentException.class,
+                () -> new RimsArenaSnapshotStore.Snapshot<>(" ", 0.0D, 0.0D, 0.0D, 0.0F, 0.0F, "SURVIVAL", "x"));
+        assertThrows(IllegalArgumentException.class,
+                () -> new RimsArenaSnapshotStore.Snapshot<>("minecraft:overworld", Double.NaN, 0.0D, 0.0D,
+                        0.0F, 0.0F, "SURVIVAL", "x"));
+        assertEquals(0, store.size());
+    }
+}

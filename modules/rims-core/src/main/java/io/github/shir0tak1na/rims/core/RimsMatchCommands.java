@@ -5,6 +5,7 @@ import static net.minecraft.commands.Commands.literal;
 
 import io.github.shir0tak1na.rims.api.match.MatchRosterView;
 import io.github.shir0tak1na.rims.api.match.MatchState;
+import java.util.List;
 import java.util.Optional;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
@@ -128,6 +129,14 @@ final class RimsMatchCommands {
                     RimsMatchFormat.leftAsEliminated(id, result.alive())), false);
             return 1;
         }
+        // The participant is back in the lobby: hand them the state the arena took away.
+        RimsArenaRestore.Outcome restore = RimsArenaService.restoreParticipant(source.getServer(), player);
+        if (restore.snapshotMissing()) {
+            LOGGER.debug("[RIMS] /pubbgame leave: {} had no pre-arena snapshot; nothing to restore", id);
+        } else if (!restore.restored()) {
+            LOGGER.warn("[RIMS] /pubbgame leave: pre-arena state of {} was not fully restored ({})",
+                    id, restore);
+        }
         source.sendSuccess(() -> RimsFeedback.success(RimsMatchFormat.left(id, result.players())), false);
         return 1;
     }
@@ -197,9 +206,16 @@ final class RimsMatchCommands {
         if (!requireGamemaster(source, "stop")) {
             return 0;
         }
-        int cleared = host.matchOffice().roster().matchPlayers();
-        host.matchOffice().stop();
+        RimsMatchOffice office = host.matchOffice();
+        // Read the participants before the roster is cleared: every one of them - survivors and the
+        // spectators parked by an elimination alike - goes back to their pre-arena state.
+        List<String> participants = office.roster().ids();
+        int cleared = participants.size();
+        int restored = RimsArenaService.restoreParticipants(source.getServer(), participants);
+        office.stop();
         source.sendSuccess(() -> RimsFeedback.success(RimsMatchFormat.stopped(cleared)), true);
+        LOGGER.info("[RIMS] /pubbgame stop: {} of {} participant(s) restored to their pre-arena state",
+                restored, cleared);
         // The office stays pure Java: the world-side clean-up runs here, outside it.
         ResetReport reset = RimsArenaService.resetArena(source.getServer());
         source.sendSuccess(() -> RimsFeedback.detail(RimsMatchFormat.arenaResetLine(reset)), false);
