@@ -144,6 +144,12 @@ REQUIRED_CLASSES = {
     'io/github/shir0tak1na/rims/core/RimsEliminationChain.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsEliminationEffects.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsEliminationService$ServerEffects.class': 'rims-core',
+    # Respawn correction (live-server bug): an eliminated participant is re-hidden and re-parked at
+    # the arena spectator spawn instead of staying where the respawn screen put them.
+    'io/github/shir0tak1na/rims/core/RimsEliminationService$PlayerRespawnEffects.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsRespawnEffects.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsRespawnRecovery.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsRespawnRecovery$Outcome.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsParticipantIds.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsMatchCommands.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsMatchFormat.class': 'rims-core',

@@ -8,6 +8,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import io.github.shir0tak1na.rims.api.match.MatchFlow;
 import java.util.List;
 import java.util.Optional;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextColor;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -43,6 +46,24 @@ class RimsEliminationChainTest {
         assertEquals(1, office.eliminatedCount());
         assertEquals(List.of("bob"), effects.spectators());
         assertEquals(List.of("[PUBB] bob 被淘汰"), effects.broadcasts());
+    }
+
+    /**
+     * The announcement is player-visible chat: red, and not one character different. A bare
+     * {@code Component.literal} rendered white on the live client, which is the reported bug.
+     */
+    @Test
+    void theEliminationAnnouncementIsRedAndKeepsItsWording() {
+        RimsMatchOffice office = running("alice", "bob");
+        RecordingEliminationEffects effects = new RecordingEliminationEffects("alice", "bob");
+
+        RimsEliminationChain.eliminate(office, "bob", effects);
+
+        List<Component> announcements = effects.broadcastComponents();
+        assertEquals(1, announcements.size(), () -> announcements.toString());
+        Component line = announcements.getFirst();
+        assertEquals("[PUBB] bob 被淘汰", line.getString());
+        assertEquals(TextColor.fromLegacyFormat(ChatFormatting.RED), line.getStyle().getColor());
     }
 
     @Test

@@ -6,7 +6,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
 /**
- * Colour vocabulary of the operator chat feedback.
+ * Colour vocabulary of the chat the mod writes: the operator feedback and the public round
+ * announcements.
  *
  * <p>The wording stays in the {@code Rims*Format} classes: every renderer here takes the exact string
  * such a format produced, so the text of a chat line is unchanged and the format tests keep pinning
@@ -23,6 +24,11 @@ import net.minecraft.network.chat.MutableComponent;
  * <p>A line that is one success plus one failure detail - a draw that landed but skipped a modifier -
  * keeps a green head and renders its trailing {@code [!...]} suffix red through
  * {@link #successWithFailureSuffix(String, String)}.</p>
+ *
+ * <p>The public round chat - the {@code [PUBB]} announcements - uses the same palette instead of the
+ * client's default white: an elimination is red, because the round just lost a participant. The
+ * other announcements follow the same rule when they are added (a victory and a join green, a
+ * leave during the round yellow); only {@link #eliminationAnnouncement(String)} exists today.</p>
  */
 final class RimsFeedback {
     /** One meaning per colour, so the mapping lives in one place instead of at every call site. */
@@ -71,6 +77,21 @@ final class RimsFeedback {
     /** The usage line of a command. */
     static Component help(String text) {
         return of(text, Tone.HELP);
+    }
+
+    /**
+     * A public round announcement: one elimination, red.
+     *
+     * <p>{@code [PUBB]} lines are round chat rather than command replies, but they are read in the
+     * same chat window, so they carry their own colour: a bare literal renders white on the client,
+     * and a white elimination is what the live server showed. The text - including the legacy
+     * {@code [PUBB]} prefix and wording - is exactly the string {@link RimsMatchFormat} produced.</p>
+     *
+     * @param text the complete announcement line
+     * @return the same text in the elimination colour
+     */
+    static Component eliminationAnnouncement(String text) {
+        return of(text, Tone.FAILURE);
     }
 
     /**

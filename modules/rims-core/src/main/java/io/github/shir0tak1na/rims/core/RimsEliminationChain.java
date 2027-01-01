@@ -89,7 +89,7 @@ final class RimsEliminationChain {
             LOGGER.warn("[RIMS] {} eliminated {} but could not park them in the arena;"
                     + " the participant is SPECTATOR and stays where they are", RimsCore.MOD_ID, id);
         }
-        effects.broadcast(RimsMatchFormat.eliminationBroadcast(id));
+        effects.announceElimination(RimsMatchFormat.eliminationBroadcast(id));
         LOGGER.info("[RIMS] {} eliminated {}: state={} alive={}", RimsCore.MOD_ID, id,
                 RimsFlowFormat.stateLabel(state), alive);
         return new EliminationOutcome(EliminationOutcome.Kind.ELIMINATED, id, alive);

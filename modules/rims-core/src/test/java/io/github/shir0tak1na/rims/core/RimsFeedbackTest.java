@@ -58,6 +58,18 @@ class RimsFeedbackTest {
         }
     }
 
+    /**
+     * The public {@code [PUBB]} elimination line is player-visible chat, so it carries its own
+     * colour: red, with the wording - including the legacy prefix - untouched.
+     */
+    @Test void eliminationAnnouncementIsRedAndKeepsItsWording() {
+        String line = RimsMatchFormat.eliminationBroadcast("RyuTak1");
+        assertEquals("[PUBB] RyuTak1 被淘汰", line);
+        Component rendered = RimsFeedback.eliminationAnnouncement(line);
+        assertEquals(line, rendered.getString());
+        assertEquals(TextColor.fromLegacyFormat(ChatFormatting.RED), rendered.getStyle().getColor());
+    }
+
     /** A usage line is help: gold, wording untouched. */
     @Test void helpLineIsGold() {
         String line = RimsTickFormat.helpLine();

@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import net.minecraft.network.chat.Component;
 
 /**
  * Test double for {@link RimsEliminationEffects}: records every effect and answers the online
@@ -16,7 +17,7 @@ import java.util.Set;
 final class RecordingEliminationEffects implements RimsEliminationEffects {
     private final Set<String> online = new LinkedHashSet<>();
     private final List<String> spectators = new ArrayList<>();
-    private final List<String> broadcasts = new ArrayList<>();
+    private final List<Component> broadcasts = new ArrayList<>();
     private boolean arenaAvailable = true;
 
     RecordingEliminationEffects(String... onlineIds) {
@@ -46,8 +47,10 @@ final class RecordingEliminationEffects implements RimsEliminationEffects {
     }
 
     @Override
-    public void broadcast(String line) {
-        broadcasts.add(line);
+    public void announceElimination(String line) {
+        // The production adapter sends RimsFeedback.eliminationAnnouncement(line); rendering through
+        // the same method keeps the recorded component the one the server would broadcast.
+        broadcasts.add(RimsFeedback.eliminationAnnouncement(line));
     }
 
     /** Participants the chain asked to park as arena spectators, in call order. */
@@ -55,8 +58,17 @@ final class RecordingEliminationEffects implements RimsEliminationEffects {
         return List.copyOf(spectators);
     }
 
-    /** Announcements the chain broadcast, in call order. */
+    /** Announcements the chain broadcast, as the text the client would receive. */
     List<String> broadcasts() {
+        List<String> lines = new ArrayList<>();
+        for (Component line : broadcasts) {
+            lines.add(line.getString());
+        }
+        return List.copyOf(lines);
+    }
+
+    /** Announcements the chain broadcast, rendered: pins the colour as well as the wording. */
+    List<Component> broadcastComponents() {
         return List.copyOf(broadcasts);
     }
 }

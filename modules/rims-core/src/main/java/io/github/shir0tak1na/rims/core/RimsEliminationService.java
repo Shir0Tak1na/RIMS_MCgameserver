@@ -3,7 +3,6 @@ package io.github.shir0tak1na.rims.core;
 import io.github.shir0tak1na.rims.api.match.EliminationRules;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
@@ -39,10 +38,12 @@ import org.slf4j.LoggerFactory;
  *       <em>not</em> fired for fatal damage.</li>
  *   <li>{@code ServerPlayerEvents.AFTER_RESPAWN} -
  *       {@code void afterRespawn(ServerPlayer oldPlayer, ServerPlayer newPlayer, boolean alive)}.
- *       Re-applies the spectator game mode after the respawn screen, which is the mod-side
- *       replacement for the legacy every-tick already-eliminated correction. The event runs after
- *       the new player exists and is added, so the game mode cannot be overwritten by the respawn
- *       bookkeeping that follows {@code COPY_FROM}.</li>
+ *       Repeats the elimination's two player-visible effects after the respawn screen: the
+ *       spectator game mode and the arena spectator spawn. Re-applying the game mode alone was not
+ *       enough - the live server put the respawned player back at the overworld spawn - so the
+ *       correction now also calls the same {@code sendToSpectatorSpawn} the elimination path uses.
+ *       The event runs after the new player exists and is added, so neither effect can be
+ *       overwritten by the respawn bookkeeping that follows {@code COPY_FROM}.</li>
  * </ul>
  * <p>Both signatures were verified against the pinned Fabric API
  * {@code fabric-entity-events-v1 6.0.12+d014d2f6ed} shipped with {@code fabric-api 0.170.1+26.4.1}
@@ -72,7 +73,7 @@ final class RimsEliminationService {
             }
         });
         ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) ->
-                reapplySpectator(host, newPlayer));
+                reapplyAfterRespawn(host, newPlayer));
     }
 
     /**
@@ -135,22 +136,19 @@ final class RimsEliminationService {
     }
 
     /**
-     * Respawn fallback: an eliminated participant stays a spectator.
+     * Respawn correction: an eliminated participant stays a spectator <em>and</em> is sent back to
+     * the arena spectator spawn, exactly like the elimination that made them one.
+     *
+     * <p>The decision lives in {@link RimsRespawnRecovery}, which is pure Java and tested without a
+     * server; this method only adapts the player to its port.</p>
      *
      * @param host the tick host that owns the round
      * @param player the player that just respawned
      */
-    private static void reapplySpectator(RimsTickHost host, ServerPlayer player) {
+    private static void reapplyAfterRespawn(RimsTickHost host, ServerPlayer player) {
         RimsMatchOffice office = host.matchOffice();
         String id = RimsParticipantIds.of(player);
-        if (!office.isEliminated(id)) {
-            return;
-        }
-        if (player.gameMode() != GameType.SPECTATOR) {
-            player.setGameMode(GameType.SPECTATOR);
-            LOGGER.info("[RIMS] {} re-applied SPECTATOR to eliminated participant {} after respawn",
-                    RimsCore.MOD_ID, id);
-        }
+        RimsRespawnRecovery.recover(office, id, new PlayerRespawnEffects(player));
     }
 
     /**
@@ -182,14 +180,47 @@ final class RimsEliminationService {
         }
 
         @Override
-        public void broadcast(String line) {
+        public void announceElimination(String line) {
             if (server != null) {
-                server.getPlayerList().broadcastSystemMessage(Component.literal(line), false);
+                // PlayerList#broadcastSystemMessage(Component, boolean) hands the very component it
+                // was given to every player's sendSystemMessage (the identity lambda in the pinned
+                // 26.4.1 classes), so the colour survives the broadcast; the bare literal it used to
+                // send rendered white, which is what the live server showed.
+                server.getPlayerList().broadcastSystemMessage(
+                        RimsFeedback.eliminationAnnouncement(line), false);
             }
         }
 
         private ServerPlayer player(String id) {
             return server == null ? null : server.getPlayerList().getPlayerByName(id);
+        }
+    }
+
+    /**
+     * {@link RimsRespawnEffects} over the player that just respawned.
+     *
+     * <p>Both methods are the same calls the elimination path makes: the game mode through
+     * {@link ServerPlayer#setGameMode(GameType)} and the teleport through
+     * {@link RimsArenaService#sendToSpectatorSpawn(ServerPlayer)}, which itself re-applies
+     * {@code SPECTATOR} so a refused teleport never leaves the player able to keep fighting.</p>
+     */
+    private static final class PlayerRespawnEffects implements RimsRespawnEffects {
+        private final ServerPlayer player;
+
+        PlayerRespawnEffects(ServerPlayer player) {
+            this.player = player;
+        }
+
+        @Override
+        public void toSpectator(String id) {
+            if (player.gameMode() != GameType.SPECTATOR) {
+                player.setGameMode(GameType.SPECTATOR);
+            }
+        }
+
+        @Override
+        public boolean sendToSpectatorSpawn(String id) {
+            return RimsArenaService.sendToSpectatorSpawn(player);
         }
     }
 }

@@ -39,9 +39,14 @@ interface RimsEliminationEffects {
     boolean toSpectator(String id);
 
     /**
-     * Announces one elimination to every player on the server.
+     * Announces one elimination to every player on the server, in the elimination colour.
+     *
+     * <p>The implementation renders the line and must not change its text: the announcement is
+     * player-visible round chat, and a bare {@code Component.literal} reaches the client white.
+     * The method names the meaning instead of taking a colour, so a future victory, join or leave
+     * announcement gets its own colour instead of reusing this one.</p>
      *
      * @param line the complete chat line, already formatted
      */
-    void broadcast(String line);
+    void announceElimination(String line);
 }
