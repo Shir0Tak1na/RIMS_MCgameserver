@@ -16,9 +16,10 @@ import net.minecraft.world.BossEvent;
  * {@code pubb:hud/tick}. This slice reproduces that contract:</p>
  *
  * <ul>
- *   <li>the title is {@code R.I.M.S. | 清场 | 12.3s}: the Chinese state name plus the ticks spent in
- *       that state divided by twenty, rounded to one decimal; the idle state carries no timer because
- *       no round is being played;</li>
+ *   <li>the title is {@code R.I.M.S. | 对局 | 4.9s | 3/8}: the Chinese state name, the ticks spent in
+ *       that state divided by twenty rounded to one decimal, and the legacy {@code alive} /
+ *       {@code #match_players} counters; the idle state carries neither because no round is being
+ *       played;</li>
  *   <li>the colour follows the state - clearing and building yellow, the airdrop blue, the running
  *       round green, final and deathmatch red, settle white;</li>
  *   <li>the progress stays at {@code 1.0}: this slice shows neither health nor zone, so the bar is a
@@ -76,15 +77,24 @@ final class RimsHudFormat {
     }
 
     /**
-     * The full boss-bar title: {@code R.I.M.S. | 清场 | 12.3s} while a round is active and
+     * The full boss-bar title: {@code R.I.M.S. | 对局 | 4.9s | 3/8} while a round is active and
      * {@code R.I.M.S. | 空闲} while the flow is idle.
+     *
+     * <p>The trailing {@code alive/players} segment reports the legacy {@code alive} and
+     * {@code #match_players} objectives, so an operator sees the round size and how many participants
+     * are left without running {@code /pubbgame status}.</p>
+     *
+     * @param state state the flow is in
+     * @param timer ticks spent in that state
+     * @param alive participants still alive, the legacy {@code alive}
+     * @param players registered participants, the legacy {@code #match_players}
      */
-    static String title(MatchState state, long timer) {
+    static String title(MatchState state, long timer, int alive, int players) {
         String name = stateName(state);
         if (!visible(state)) {
             return TITLE_PREFIX + name;
         }
-        return TITLE_PREFIX + name + " | " + seconds(timer) + "s";
+        return TITLE_PREFIX + name + " | " + seconds(timer) + "s | " + alive + "/" + players;
     }
 
     /** Boss-bar colour of one state. */

@@ -72,6 +72,10 @@ public final class RimsTickHost {
     private final TickScheduler scheduler = new TickScheduler();
     private final Map<String, long[]> chainRuns = new LinkedHashMap<>();
     private final MatchFlow matchFlow = new MatchFlow();
+
+    /** Round orchestration mounted on the same chain, right after {@link MatchFlow#tick()}. */
+    private final RimsMatchOffice matchOffice = new RimsMatchOffice(matchFlow);
+
     private MatchAlert lastMatchAlert;
     private RimsHudHost hud;
 
@@ -117,6 +121,10 @@ public final class RimsTickHost {
         for (MatchAlert alert : matchFlow.tick()) {
             lastMatchAlert = alert;
             LOGGER.warn(RimsFlowFormat.alertLogLine(alert));
+        }
+        // After the watchdog, the roster decides the round exactly once per round (legacy check.mcfunction).
+        if (matchOffice.tick()) {
+            matchOffice.lastOutcome().ifPresent(result -> LOGGER.info(RimsMatchFormat.outcomeLogLine(result)));
         }
     }
 
@@ -168,6 +176,11 @@ public final class RimsTickHost {
     /** The PUBB match flow driven by the {@code pubb:game/flow} chain; server thread only. */
     public MatchFlow matchFlow() {
         return matchFlow;
+    }
+
+    /** Round orchestration (roster, start/go/stop, one-shot decision) on the same chain; server thread only. */
+    public RimsMatchOffice matchOffice() {
+        return matchOffice;
     }
 
     /**

@@ -96,7 +96,7 @@ class RimsTickHostTest {
 
         MatchFlow flow = host.matchFlow();
         flow.setState(MatchState.RUNNING);
-        RimsHudHost hud = new RimsHudHost(flow, List::of);
+        RimsHudHost hud = new RimsHudHost(flow, host.matchOffice().roster(), List::of);
         host.mountHud(hud);
 
         assertTrue(host.hud().isPresent());

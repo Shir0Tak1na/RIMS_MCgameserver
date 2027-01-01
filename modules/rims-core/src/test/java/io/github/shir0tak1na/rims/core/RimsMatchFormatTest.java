@@ -1,0 +1,80 @@
+package io.github.shir0tak1na.rims.core;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import io.github.shir0tak1na.rims.api.match.MatchRoster;
+import io.github.shir0tak1na.rims.api.match.MatchState;
+import java.util.Optional;
+import org.junit.jupiter.api.Test;
+
+/** Locks the operator-visible /pubbgame wording without invoking a Minecraft command. */
+class RimsMatchFormatTest {
+    @Test
+    void statusLinePinsStateTimerCountsAndTheLastOutcome() {
+        assertEquals("[RIMS] pubbgame status: state=RUNNING(4) timer=200 players=2 alive=1"
+                + " last=VICTORY winner=alice",
+                RimsMatchFormat.statusLine(MatchState.RUNNING, 200L, 2, 1,
+                        Optional.of(new RimsMatchOffice.Result(MatchRoster.Outcome.VICTORY, "alice"))));
+        assertEquals("[RIMS] pubbgame status: state=IDLE(0) timer=0 players=0 alive=0 last=none",
+                RimsMatchFormat.statusLine(MatchState.IDLE, 0L, 0, 0, Optional.empty()));
+        assertEquals("[RIMS] pubbgame status: state=SETTLE(6) timer=0 players=3 alive=0 last=DRAW",
+                RimsMatchFormat.statusLine(MatchState.SETTLE, 0L, 3, 0,
+                        Optional.of(new RimsMatchOffice.Result(MatchRoster.Outcome.DRAW, null))));
+    }
+
+    @Test
+    void outcomeLabelPinsTheThreePossibleLastValues() {
+        assertEquals("none", RimsMatchFormat.outcomeLabel(Optional.empty()));
+        assertEquals("VICTORY winner=alice", RimsMatchFormat.outcomeLabel(Optional.of(
+                new RimsMatchOffice.Result(MatchRoster.Outcome.VICTORY, "alice"))));
+        assertEquals("DRAW", RimsMatchFormat.outcomeLabel(Optional.of(
+                new RimsMatchOffice.Result(MatchRoster.Outcome.DRAW, null))));
+    }
+
+    @Test
+    void joinAndLeaveFeedbackPinTheRosterSize() {
+        assertEquals("[RIMS] 已加入对局：alice；当前参赛 2 人", RimsMatchFormat.joined("alice", 2));
+        assertEquals("[RIMS] 已退出对局：alice；当前参赛 1 人", RimsMatchFormat.left("alice", 1));
+        assertEquals("[RIMS] 你不在参赛名单中：alice；当前参赛 1 人",
+                RimsMatchFormat.notInRoster("alice", 1));
+    }
+
+    @Test
+    void transitionFeedbackPinsTheLegacyStateCodes() {
+        assertEquals("[RIMS] 对局开始：IDLE(0) -> AIRDROP(3)",
+                RimsMatchFormat.transitioned("对局开始", MatchState.IDLE, MatchState.AIRDROP));
+        assertEquals("[RIMS] 进入对局：AIRDROP(3) -> RUNNING(4)",
+                RimsMatchFormat.transitioned("进入对局", MatchState.AIRDROP, MatchState.RUNNING));
+        assertEquals("[RIMS] 对局已停止：参赛名单清空 3 人；state=IDLE(0)", RimsMatchFormat.stopped(3));
+    }
+
+    @Test
+    void rejectionsPinTheReasonAndThePermissionHint() {
+        assertEquals("[RIMS] 无法开始对局：当前 state=RUNNING(4)，只有 IDLE 可以开始新对局",
+                RimsMatchFormat.startRejected("当前 state=RUNNING(4)，只有 IDLE 可以开始新对局"));
+        assertEquals("[RIMS] 无法进入对局：当前 state=SETTLE(6)，只有 IDLE 或 AIRDROP 可以进入对局",
+                RimsMatchFormat.runningRejected(
+                        "当前 state=SETTLE(6)，只有 IDLE 或 AIRDROP 可以进入对局"));
+        assertEquals("[RIMS] /pubbgame start requires gamemaster command permission (op level 2).",
+                RimsMatchFormat.permissionDenied("start"));
+        assertEquals("[RIMS] /pubbgame join 与 /pubbgame leave 只能由玩家执行。",
+                RimsMatchFormat.notPlayer());
+    }
+
+    @Test
+    void eliminateFeedbackPinsTheSurvivorCount() {
+        assertEquals("[RIMS] 已淘汰 bob；存活 1 人", RimsMatchFormat.eliminated("bob", 1));
+        assertEquals("[RIMS] 无法淘汰 bob：不在参赛名单中或已被淘汰",
+                RimsMatchFormat.eliminateRejected("bob"));
+    }
+
+    @Test
+    void outcomeLogLinePinsTheDecidedRound() {
+        assertEquals("[RIMS] match decided: VICTORY winner=alice; state=SETTLE(6)",
+                RimsMatchFormat.outcomeLogLine(
+                        new RimsMatchOffice.Result(MatchRoster.Outcome.VICTORY, "alice")));
+        assertEquals("[RIMS] match decided: DRAW; state=SETTLE(6)",
+                RimsMatchFormat.outcomeLogLine(
+                        new RimsMatchOffice.Result(MatchRoster.Outcome.DRAW, null)));
+    }
+}

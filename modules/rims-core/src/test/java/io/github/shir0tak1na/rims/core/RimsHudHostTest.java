@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import io.github.shir0tak1na.rims.api.match.MatchFlow;
+import io.github.shir0tak1na.rims.api.match.MatchRoster;
 import io.github.shir0tak1na.rims.api.match.MatchState;
 import java.util.List;
 import net.minecraft.world.BossEvent;
@@ -19,7 +20,7 @@ import org.junit.jupiter.api.Test;
 class RimsHudHostTest {
     @Test
     void freshBarIsHiddenWithNoMembersAndNoRefresh() {
-        RimsHudHost hud = new RimsHudHost(new MatchFlow(), List::of);
+        RimsHudHost hud = new RimsHudHost(new MatchFlow(), new MatchRoster(), List::of);
 
         assertEquals("R.I.M.S. | 空闲", hud.title());
         assertEquals(BossEvent.BossBarColor.WHITE, hud.color());
@@ -31,7 +32,7 @@ class RimsHudHostTest {
 
     @Test
     void idleRefreshKeepsTheBarHiddenAndAddsNobody() {
-        RimsHudHost hud = new RimsHudHost(new MatchFlow(), List::of);
+        RimsHudHost hud = new RimsHudHost(new MatchFlow(), new MatchRoster(), List::of);
 
         hud.refresh(40L);
 
@@ -45,13 +46,12 @@ class RimsHudHostTest {
     void liveRefreshShowsTheTimerStateAndTheFixedProgress() {
         MatchFlow flow = new MatchFlow();
         flow.setState(MatchState.RUNNING);
-        RimsHudHost hud = new RimsHudHost(flow, List::of);
+        RimsHudHost hud = new RimsHudHost(flow, new MatchRoster(), List::of);
 
         hud.refresh(10L);
 
         assertTrue(hud.visible());
-        assertTrue(hud.title().startsWith("R.I.M.S. | 对局 | "));
-        assertTrue(hud.title().endsWith("s"));
+        assertEquals("R.I.M.S. | 对局 | 0.0s | 0/0", hud.title());
         assertEquals(BossEvent.BossBarColor.GREEN, hud.color());
         assertEquals(RimsHudFormat.BAR_PROGRESS, hud.progress());
         assertEquals(10L, hud.lastRefreshTick());
@@ -61,7 +61,7 @@ class RimsHudHostTest {
     void settlingAndGoingIdleAreAppliedOnTheNextRefresh() {
         MatchFlow flow = new MatchFlow();
         flow.setState(MatchState.RUNNING);
-        RimsHudHost hud = new RimsHudHost(flow, List::of);
+        RimsHudHost hud = new RimsHudHost(flow, new MatchRoster(), List::of);
         hud.refresh(0L);
 
         flow.setState(MatchState.SETTLE);
@@ -82,7 +82,7 @@ class RimsHudHostTest {
     void shutdownHidesTheBarAndForgetsTheRefresh() {
         MatchFlow flow = new MatchFlow();
         flow.setState(MatchState.FINAL);
-        RimsHudHost hud = new RimsHudHost(flow, List::of);
+        RimsHudHost hud = new RimsHudHost(flow, new MatchRoster(), List::of);
         hud.refresh(10L);
 
         hud.shutdown();
@@ -90,5 +90,21 @@ class RimsHudHostTest {
         assertFalse(hud.visible());
         assertEquals(0, hud.memberCount());
         assertEquals(-1L, hud.lastRefreshTick());
+    }
+
+    @Test
+    void theTitleReportsTheLiveRosterCounts() {
+        MatchFlow flow = new MatchFlow();
+        MatchRoster roster = new MatchRoster();
+        roster.join("alice");
+        roster.join("bob");
+        roster.eliminate("bob");
+        roster.join("carol");
+        flow.setState(MatchState.RUNNING);
+        RimsHudHost hud = new RimsHudHost(flow, roster, List::of);
+
+        hud.refresh(10L);
+
+        assertEquals("R.I.M.S. | 对局 | 0.0s | 2/3", hud.title());
     }
 }

@@ -121,6 +121,13 @@ REQUIRED_CLASSES = {
     'io/github/shir0tak1na/rims/api/match/MatchState.class': 'rims-api',
     'io/github/shir0tak1na/rims/core/RimsFlowCommands.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsFlowFormat.class': 'rims-core',
+    # PUBB minimal round orchestration v1: pure-Java roster, office and the /pubbgame command.
+    'io/github/shir0tak1na/rims/api/match/MatchRoster.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/match/MatchRoster$Outcome.class': 'rims-api',
+    'io/github/shir0tak1na/rims/core/RimsMatchCommands.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsMatchFormat.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsMatchOffice.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsMatchOffice$Result.class': 'rims-core',
     # PUBB HUD v1 (slice B): boss-bar presentation, membership sync and /pubbhud.
     'io/github/shir0tak1na/rims/core/RimsHudCommands.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsHudFormat.class': 'rims-core',

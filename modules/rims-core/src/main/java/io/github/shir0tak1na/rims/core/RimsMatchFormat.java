@@ -1,0 +1,110 @@
+package io.github.shir0tak1na.rims.core;
+
+import io.github.shir0tak1na.rims.api.match.MatchState;
+import java.util.Optional;
+
+/**
+ * Pure formatting of the {@code /pubbgame} feedback and of the round-decision log line, split out so
+ * the operator-visible wording is locked by a plain unit test instead of a command invocation.
+ *
+ * <p>Every method returns one complete chat line including the {@code [RIMS] } prefix; the command
+ * sends them verbatim.</p>
+ */
+final class RimsMatchFormat {
+    private static final String PREFIX = "[RIMS] ";
+
+    private RimsMatchFormat() {
+    }
+
+    /**
+     * {@code /pubbgame status}: state, timer, participants, survivors and the last decided outcome.
+     *
+     * @param state current match state
+     * @param timer ticks spent in that state
+     * @param players registered participants, the legacy {@code #match_players}
+     * @param alive participants still alive, the legacy {@code alive}
+     * @param last last decided outcome of this server run, empty until a round was decided
+     */
+    static String statusLine(MatchState state, long timer, int players, int alive,
+            Optional<RimsMatchOffice.Result> last) {
+        return PREFIX + "pubbgame status: state=" + RimsFlowFormat.stateLabel(state)
+                + " timer=" + timer + " players=" + players + " alive=" + alive
+                + " last=" + outcomeLabel(last);
+    }
+
+    /** {@code VICTORY winner=<id>}, {@code DRAW} or {@code none}. */
+    static String outcomeLabel(Optional<RimsMatchOffice.Result> last) {
+        if (last == null || last.isEmpty()) {
+            return "none";
+        }
+        RimsMatchOffice.Result result = last.get();
+        Optional<String> winner = result.winner();
+        return winner.isEmpty()
+                ? result.outcome().name()
+                : result.outcome().name() + " winner=" + winner.get();
+    }
+
+    /** Feedback of {@code /pubbgame join}. */
+    static String joined(String id, int players) {
+        return PREFIX + "已加入对局：" + id + "；当前参赛 " + players + " 人";
+    }
+
+    /** Feedback of {@code /pubbgame leave}. */
+    static String left(String id, int players) {
+        return PREFIX + "已退出对局：" + id + "；当前参赛 " + players + " 人";
+    }
+
+    /** Feedback of {@code /pubbgame leave} for an id that was not registered. */
+    static String notInRoster(String id, int players) {
+        return PREFIX + "你不在参赛名单中：" + id + "；当前参赛 " + players + " 人";
+    }
+
+    /** Feedback of a rejected {@code /pubbgame start}. */
+    static String startRejected(String reason) {
+        return PREFIX + "无法开始对局：" + reason;
+    }
+
+    /** Feedback of a rejected {@code /pubbgame go}. */
+    static String runningRejected(String reason) {
+        return PREFIX + "无法进入对局：" + reason;
+    }
+
+    /** Feedback of an accepted round transition, for example {@code 对局开始：IDLE(0) -> AIRDROP(3)}. */
+    static String transitioned(String action, MatchState from, MatchState to) {
+        return PREFIX + action + "：" + RimsFlowFormat.stateLabel(from) + " -> "
+                + RimsFlowFormat.stateLabel(to);
+    }
+
+    /** Feedback of {@code /pubbgame stop}: the roster is gone and the flow is back to idle. */
+    static String stopped(int clearedPlayers) {
+        return PREFIX + "对局已停止：参赛名单清空 " + clearedPlayers + " 人；state="
+                + RimsFlowFormat.stateLabel(MatchState.IDLE);
+    }
+
+    /** Feedback of {@code /pubbgame eliminate} when the participant was alive. */
+    static String eliminated(String id, int alive) {
+        return PREFIX + "已淘汰 " + id + "；存活 " + alive + " 人";
+    }
+
+    /** Feedback of {@code /pubbgame eliminate} for an id that is not a surviving participant. */
+    static String eliminateRejected(String id) {
+        return PREFIX + "无法淘汰 " + id + "：不在参赛名单中或已被淘汰";
+    }
+
+    /** Feedback of a player-only subcommand executed by a non-player source. */
+    static String notPlayer() {
+        return PREFIX + "/pubbgame join 与 /pubbgame leave 只能由玩家执行。";
+    }
+
+    /** Feedback of an operator subcommand executed without gamemaster permission. */
+    static String permissionDenied(String action) {
+        return PREFIX + "/pubbgame " + action
+                + " requires gamemaster command permission (op level 2).";
+    }
+
+    /** Log line emitted on the tick the roster decided the round. */
+    static String outcomeLogLine(RimsMatchOffice.Result result) {
+        return PREFIX + "match decided: " + outcomeLabel(Optional.of(result)) + "; state="
+                + RimsFlowFormat.stateLabel(MatchState.SETTLE);
+    }
+}

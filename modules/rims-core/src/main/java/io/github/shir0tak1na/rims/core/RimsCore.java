@@ -71,12 +71,14 @@ public final class RimsCore implements ModInitializer {
         ServerTickEvents.END_SERVER_TICK.register(server -> tickHost.advance());
         RimsTickCommands.register(tickHost);
         RimsFlowCommands.register(tickHost);
+        RimsMatchCommands.register(tickHost);
         RimsHudCommands.register(tickHost);
         LOGGER.info("[RIMS] tick scheduler mounted {} legacy chain(s) at interval 1, phase 0; {} at interval {}",
                 RimsTickHost.CHAIN_IDS.size() - 1, RimsTickHost.HUD_CHAIN_ID, RimsTickHost.HUD_INTERVAL_TICKS);
         LOGGER.info("[RIMS] match flow state machine mounted on {}: state={} code={}",
                 RimsTickHost.MATCH_FLOW_CHAIN_ID, tickHost.matchFlow().state(),
                 tickHost.matchFlow().state().code());
+        LOGGER.info("[RIMS] /pubbgame mounted (join|leave|start|go|stop|eliminate|status); roster is command-driven only");
         PubbInterferenceAdapter.install(stack -> resolvePubbTool(host, stack));
         // Vanilla item components are bound by the time SERVER_STARTED fires; never compile during onInitialize.
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
@@ -92,7 +94,7 @@ public final class RimsCore implements ModInitializer {
                         loot.activeGeneration(), loot.activePools(), loot.diagnostics());
             }
             // The bar belongs to one server run, so it is created here and refreshed by pubb:hud/tick.
-            RimsHudHost hud = new RimsHudHost(tickHost.matchFlow(),
+            RimsHudHost hud = new RimsHudHost(tickHost.matchFlow(), tickHost.matchOffice().roster(),
                     () -> server.getPlayerList().getPlayers());
             tickHost.mountHud(hud);
             LOGGER.info("[RIMS] pubb HUD mounted on {}: interval={} phase={} title={}",

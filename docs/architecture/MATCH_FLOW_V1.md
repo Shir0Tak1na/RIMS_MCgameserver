@@ -1,8 +1,9 @@
-# PUBB 对局状态机 v1（A 切片：flow 看门狗；B 切片：HUD）
+# PUBB 对局状态机 v1（A 切片：flow 看门狗；B 切片：HUD；C 切片：最小对局编排）
 
 > 更新日期：2027-01-01（Asia/Shanghai）　分支：`feat/pubb-migration`
-> 范围：旧数据包 `pubb:game/flow` 的看门狗语义（A），加上 `pubb:hud/tick` 展示层（B，见 §6）。
-> 开场/空投保险、存活胜负判定仍不在本切片。
+> 范围：旧数据包 `pubb:game/flow` 的看门狗语义（A）、`pubb:hud/tick` 展示层（B，见 §6），
+> 以及命令驱动的最小对局编排（C：`MatchRoster` + `RimsMatchOffice` + `/pubbgame`，见 §9）。
+> 开场/空投保险、mapgen 与 arena 维度仍不在本切片。
 
 ## 1. 状态码（旧 `rims_game` objective）
 
@@ -60,7 +61,8 @@
 ## 6. HUD（B 切片 v1）
 
 - 服务端 BossBar（`ServerBossEvent`）由 `rims-core` 的 `RimsHudHost` 持有；标题为
-  `R.I.M.S. | <状态中文名> | <timer/20 保留 1 位>s`，`IDLE` 没有计时段，只有 `R.I.M.S. | 空闲`。
+  `R.I.M.S. | <状态中文名> | <timer/20 保留 1 位>s | <存活>/<参赛>`（C 切片追加人数段，见 §9.4），
+  `IDLE` 没有计时段也没有人数段，只有 `R.I.M.S. | 空闲`。
 - 颜色：清场/建图 黄、空投 蓝、对局 绿、终局/死斗 红、结算 白（`IDLE` 用白，但此时隐藏）。
   进度条固定 `1.0`，本版不显示血量/圈。
 - 可见性：`IDLE` → `setVisible(false)` 且清空成员；非 `IDLE` → 对所有在线玩家 `addPlayer`
@@ -77,7 +79,7 @@
 
 ## 7. 未做（诚实记录）
 
-- `check.mcfunction` 的开场判定、空投保险、存活胜负判定；
+- `check.mcfunction` 的开场判定与空投保险（存活胜负判定已由 §9 的最小实现接管）；
 - 状态机的持久化（服务器重启后从 `IDLE` 重新开始）；
 - 实机验证：只跑过单元测试与打包门禁，尚未在隔离服里用 `/pubbflow set` 走一遍四条看门狗，
   也没有在真客户端上观察 BossBar 的颜色/计时刷新与玩家上下线同步。
@@ -89,3 +91,52 @@
   阈值告警被记住、`pubb:hud/tick` 注册为 interval 10/phase 0 且每 10 tick 才刷新 HUD）、
   `RimsHudFormatTest`（标题/中文名/秒数/颜色/可见性/成员/`/pubbhud` 文案）、`RimsHudHostTest`
   （隐藏起步、IDLE 与对局刷新、进度固定 1.0、shutdown）。
+- `rims-api`（C 切片）：`MatchRosterTest`（join 幂等、淘汰/退出、清空、不可变视图、`null`/空 id、
+  胜利与平局阈值、`state 4..` 开区间）。
+- `rims-core`（C 切片）：`RimsMatchOfficeTest`（start 仅 IDLE、go 与 stop、一次性判定、链上接线）、
+  `RimsMatchFormatTest`（`/pubbgame` 文案）。
+
+## 9. 最小对局编排 v1（C 切片：`/pubbgame`）
+
+旧数据包的 `check.mcfunction` 用 `alive` / `#match_players` 两个计分板决定胜负。mapgen、空投、
+arena 维度都还没移植，所以这一版用**命令驱动**跑完一整局，不依赖它们。
+
+### 9.1 `MatchRoster`（rims-api，纯 Java，不 import Minecraft）
+
+- `join(id)` 幂等：重复 join 不改变参赛人数，也不复活已淘汰玩家；`leave(id)` 整条移除；
+  `eliminate(id)` 只把存活数减一（参赛人数不变）；`clear()` 清空两边。
+- `aliveCount()` / `matchPlayers()`；`ids()` / `aliveIds()` 返回**不可变副本**（插入序）。
+- `null` id → `NullPointerException`；空/纯空白 id → `IllegalArgumentException`。
+- `evaluate(state, timer)`：名单非空且 `state.code() >= 4`（旧 `state matches 4..`）时，
+  `matchPlayers >= 2 && alive == 1` → `VICTORY`；`timer >= 200 && alive == 0` → `DRAW`；否则 `empty`。
+  单人局（`matchPlayers == 1`）永远不判胜。
+
+### 9.2 `RimsMatchOffice`（rims-core）
+
+- 持有一个 `MatchFlow` 和它的 `MatchRoster`；参与者**只来自命令登记**，不扫描世界。
+- `start()`：仅 `IDLE` 可开始 → `AIRDROP`，否则返回中文原因；`beginRunning()`：`AIRDROP`（或
+  `IDLE`，即跳过空投）→ `RUNNING`；`stop()`：`SETTLE` → `IDLE` 并清空名单。
+- `pubb:game/flow` 链在 `MatchFlow.tick()` **之后**调用 `office.tick()`：命中判定 → 记录
+  `Result(outcome, winnerId)`（平局 `winnerId == null`）并把 state 置 6。
+- **一局只判定一次**：记录后不再评估（`state 6` 仍满足 `matches 4..`），`start()` / `beginRunning()`
+  才重新激活；`stop()` 保留最近结果供 `status` 查看。
+
+### 9.3 `/pubbgame`
+
+| 子命令 | 权限 | 行为 |
+|---|---|---|
+| `join` / `leave` | 任何玩家 | 登记 / 退出，回显当前参赛人数 |
+| `start` | op 2 | `IDLE → AIRDROP`，非 IDLE 回显原因 |
+| `go` | op 2 | `AIRDROP`/`IDLE → RUNNING` |
+| `stop` | op 2 | `SETTLE → IDLE` 并清空名单 |
+| `eliminate <player>` | op 2 | 淘汰指定在线玩家 |
+| `status`（裸 `/pubbgame` 同此） | 任何人 | state / timer / 参赛 / 存活 / 最近结果 |
+
+参数只用原版注册类型（`EntityArgument.player()`），不使用 `StringArgumentType`；权限检查放在
+handler 内并检查 `Permissions.COMMANDS_GAMEMASTER`（照 `RimsItemCommands.reload`）。
+
+### 9.4 HUD
+
+标题追加存活/参赛人数：`R.I.M.S. | 对局 | 4.9s | 3/8`；`IDLE` 仍只有 `R.I.M.S. | 空闲`（无计时、
+无人数）。
+

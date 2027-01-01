@@ -13,17 +13,21 @@ import org.junit.jupiter.api.Test;
 /** Locks the PUBB HUD wording, colours and membership rules without a server or a real boss bar. */
 class RimsHudFormatTest {
     @Test
-    void titlePinsTheChineseStateNameAndTheTimerInSeconds() {
-        assertEquals("R.I.M.S. | 清场 | 12.3s", RimsHudFormat.title(MatchState.CLEARING, 246L));
-        assertEquals("R.I.M.S. | 建图 | 90.0s", RimsHudFormat.title(MatchState.BUILDING, 1800L));
-        assertEquals("R.I.M.S. | 对局 | 0.0s", RimsHudFormat.title(MatchState.RUNNING, 0L));
-        assertEquals("R.I.M.S. | 死斗 | 4.0s", RimsHudFormat.title(MatchState.DEATHMATCH, 80L));
+    void titlePinsTheChineseStateNameTheTimerAndTheRosterCounts() {
+        assertEquals("R.I.M.S. | 清场 | 12.3s | 1/2",
+                RimsHudFormat.title(MatchState.CLEARING, 246L, 1, 2));
+        assertEquals("R.I.M.S. | 建图 | 90.0s | 0/0",
+                RimsHudFormat.title(MatchState.BUILDING, 1800L, 0, 0));
+        assertEquals("R.I.M.S. | 对局 | 0.0s | 3/8",
+                RimsHudFormat.title(MatchState.RUNNING, 0L, 3, 8));
+        assertEquals("R.I.M.S. | 死斗 | 4.0s | 2/2",
+                RimsHudFormat.title(MatchState.DEATHMATCH, 80L, 2, 2));
     }
 
     @Test
-    void idleTitleCarriesNoTimer() {
-        assertEquals("R.I.M.S. | 空闲", RimsHudFormat.title(MatchState.IDLE, 0L));
-        assertEquals("R.I.M.S. | 空闲", RimsHudFormat.title(MatchState.IDLE, 456L));
+    void idleTitleCarriesNoTimerAndNoCounts() {
+        assertEquals("R.I.M.S. | 空闲", RimsHudFormat.title(MatchState.IDLE, 0L, 0, 0));
+        assertEquals("R.I.M.S. | 空闲", RimsHudFormat.title(MatchState.IDLE, 456L, 3, 8));
     }
 
     @Test
@@ -82,13 +86,13 @@ class RimsHudFormatTest {
 
     @Test
     void statusLinePinsEveryDiagnosticField() {
-        assertEquals("[RIMS] pubbhud: title=R.I.M.S. | 清场 | 12.3s color=YELLOW visible=true"
+        assertEquals("[RIMS] pubbhud: title=R.I.M.S. | 清场 | 12.3s | 1/2 color=YELLOW visible=true"
                 + " members=2 lastRefreshTick=240",
-                RimsHudFormat.statusLine("R.I.M.S. | 清场 | 12.3s", BossEvent.BossBarColor.YELLOW,
+                RimsHudFormat.statusLine("R.I.M.S. | 清场 | 12.3s | 1/2", BossEvent.BossBarColor.YELLOW,
                         true, 2, 240L));
         assertEquals("[RIMS] pubbhud: title=R.I.M.S. | 空闲 color=WHITE visible=false members=0"
                 + " lastRefreshTick=never",
-                RimsHudFormat.statusLine(RimsHudFormat.title(MatchState.IDLE, 0L),
+                RimsHudFormat.statusLine(RimsHudFormat.title(MatchState.IDLE, 0L, 0, 0),
                         BossEvent.BossBarColor.WHITE, false, 0, -1L));
         assertEquals("[RIMS] pubbhud: HUD 未挂载（服务器尚未完成 SERVER_STARTED）",
                 RimsHudFormat.notMountedLine());
