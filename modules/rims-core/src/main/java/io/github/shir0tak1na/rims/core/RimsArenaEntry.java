@@ -20,6 +20,11 @@ import java.util.Objects;
  *       the items instead of rolling the record back.</li>
  * </ul>
  *
+ * <h2>The isolated image is 41 slots</h2>
+ * <p>The isolation step empties the same image the snapshot holds - 36 storage slots, 4 armour
+ * slots, 1 off-hand - and not a slot more, so what is taken away can always be handed back. The
+ * slot model and the three steps over it live in {@link RimsArenaInventory}.</p>
+ *
  * <h2>Round state</h2>
  * <p>A participant who joins as a {@code SPECTATOR} - an eliminated player of the previous round, an
  * operator in spectator mode - cannot fight, which is exactly how one real round ended with
@@ -65,7 +70,16 @@ final class RimsArenaEntry {
         /** Clears what the lobby left behind: potion effects, fire. */
         void clearResidue();
 
-        /** Empties the whole backpack for the round. */
+        /**
+         * Empties all {@link RimsArenaInventory#TOTAL_SLOTS} slots for the round: the 36 storage
+         * slots and the hotbar, the 4 armour slots and the one off-hand slot.
+         *
+         * <p>Armour and off-hand belong to the isolation. A participant who keeps a chest plate
+         * into the round fights with gear the round never handed out, and because the snapshot
+         * always held all 41 slots, {@code /pubbgame stop} would hand that same plate back a second
+         * time. An implementation that stops at the storage slots is a bug the entry cannot see,
+         * which is why {@link RimsArenaInventory} owns the slot count.</p>
+         */
         void clearInventory();
 
         /** Marks the held snapshot as 'items are in the record, not in the backpack'. */

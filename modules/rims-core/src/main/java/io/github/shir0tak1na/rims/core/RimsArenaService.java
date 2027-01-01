@@ -470,11 +470,8 @@ final class RimsArenaService {
             return false;
         }
         Inventory inventory = player.getInventory();
-        ItemStack[] items = new ItemStack[RimsArenaSnapshotStore.TOTAL_SLOTS];
-        int slots = Math.min(items.length, inventory.getContainerSize());
-        for (int slot = 0; slot < slots; slot++) {
-            items[slot] = inventory.getItem(slot).copy();
-        }
+        ItemStack[] items = RimsArenaInventory.capture(new LiveInventory(inventory), ItemStack[]::new);
+        int slots = items.length;
         RimsArenaSnapshotStore.Snapshot<ItemStack[]> snapshot = new RimsArenaSnapshotStore.Snapshot<>(
                 dimensionId(player), player.getX(), player.getY(), player.getZ(),
                 player.getYRot(), player.getXRot(), player.gameMode().name(), items, false);
@@ -493,19 +490,60 @@ final class RimsArenaService {
     }
 
     /**
-     * Empties the whole player inventory for the round; called once per fresh snapshot, after the
-     * teleport succeeded.
+     * Empties all {@link RimsArenaInventory#TOTAL_SLOTS} slots for the round - the 36 storage slots,
+     * the 4 armour slots and the off-hand - called once per fresh snapshot, after the teleport
+     * succeeded.
      *
      * @param player the participant who just entered the arena
      */
     private static void clearInventory(ServerPlayer player) {
         Inventory inventory = player.getInventory();
-        for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
-            inventory.setItem(slot, ItemStack.EMPTY);
-        }
+        int cleared = RimsArenaInventory.clear(new LiveInventory(inventory));
         inventory.setSelectedItem(ItemStack.EMPTY);
-        LOGGER.info("[RIMS] arena backpack isolation: cleared {} slot(s) for {}",
-                inventory.getContainerSize(), RimsParticipantIds.of(player));
+        LOGGER.info("[RIMS] arena backpack isolation: cleared {} slot(s) for {}"
+                + " (36 storage + 4 armour + 1 off-hand)", cleared, RimsParticipantIds.of(player));
+    }
+
+    /**
+     * The live inventory of one player, viewed through the 41 slot numbers the image uses.
+     *
+     * <p>Nothing here asks the inventory for a slot count: {@code Inventory#getContainerSize()}
+     * answers {@code 36} storage slots plus every equipment slot this server version maps - seven of
+     * them, so {@code 43} - and a count that drifts is exactly what left the armour on a participant
+     * who joined the arena. The pure {@link RimsArenaInventory} walks
+     * {@link RimsArenaInventory#TOTAL_SLOTS} and this view only resolves those numbers.</p>
+     */
+    private record LiveInventory(Inventory inventory)
+            implements RimsArenaInventory.Slots<ItemStack> {
+        @Override
+        public ItemStack get(int slot) {
+            return inventory.getItem(slot);
+        }
+
+        @Override
+        public ItemStack copy(int slot) {
+            return inventory.getItem(slot).copy();
+        }
+
+        @Override
+        public void set(int slot, ItemStack value) {
+            inventory.setItem(slot, value);
+        }
+
+        @Override
+        public boolean isEmpty(ItemStack value) {
+            return value.isEmpty();
+        }
+
+        @Override
+        public ItemStack empty() {
+            return ItemStack.EMPTY;
+        }
+
+        @Override
+        public boolean addElsewhere(ItemStack value) {
+            return inventory.add(value);
+        }
     }
 
     /**
@@ -538,32 +576,14 @@ final class RimsArenaService {
             if (player == null) {
                 return false;
             }
-            Inventory inventory = player.getInventory();
-            int dropped = 0;
-            for (int slot = 0; slot < items.length; slot++) {
-                ItemStack stack = items[slot];
-                if (stack == null || stack.isEmpty()) {
-                    continue;
-                }
-                boolean ownSlotFree = slot < inventory.getContainerSize()
-                        && inventory.getItem(slot).isEmpty();
-                RimsArenaSnapshotStore.ItemPlacement placement =
-                        RimsArenaSnapshotStore.placementFor(ownSlotFree, hasFreeSlot(inventory));
-                if (placement == RimsArenaSnapshotStore.ItemPlacement.ORIGINAL_SLOT) {
-                    inventory.setItem(slot, stack);
-                    continue;
-                }
-                if (placement == RimsArenaSnapshotStore.ItemPlacement.OTHER_SLOT
-                        && inventory.add(stack)) {
-                    continue;
-                }
-                // The inventory is full: the saved stack goes back into the world instead of vanishing.
-                player.drop(stack, false, Prediction.SERVER_ONLY);
-                dropped++;
-            }
-            if (dropped > 0) {
-                LOGGER.warn("[RIMS] arena restore: {} saved stack(s) of {} no longer fit and were dropped",
-                        dropped, id);
+            // Every saved slot is walked, armour and off-hand included, so the gear comes back on
+            // the body instead of being crowded into a free storage slot.
+            RimsArenaInventory.Restored restored = RimsArenaInventory.restore(
+                    new LiveInventory(player.getInventory()), items,
+                    stack -> player.drop(stack, false, Prediction.SERVER_ONLY));
+            if (restored.dropped() > 0) {
+                LOGGER.warn("[RIMS] arena restore: {} saved stack(s) of {} no longer fit and were dropped ({})",
+                        restored.dropped(), id, restored.describe());
             }
             return true;
         }
@@ -607,14 +627,6 @@ final class RimsArenaService {
             return server == null ? null : server.getPlayerList().getPlayerByName(id);
         }
 
-        private static boolean hasFreeSlot(Inventory inventory) {
-            for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
-                if (inventory.getItem(slot).isEmpty()) {
-                    return true;
-                }
-            }
-            return false;
-        }
     }
 
     /**

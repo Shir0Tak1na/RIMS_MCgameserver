@@ -253,6 +253,12 @@ REQUIRED_CLASSES = {
     'io/github/shir0tak1na/rims/core/RimsArenaTeleport$Outcome.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsArenaService$ArenaMover.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsArenaService$LiveEntry.class': 'rims-core',
+    # Inventory image v2 (armour/off-hand isolation): the 41 slot round trip - capture all 41,
+    # empty all 41, hand all 41 back - and the two types that describe where a stack went.
+    'io/github/shir0tak1na/rims/core/RimsArenaInventory.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsArenaInventory$Slots.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsArenaInventory$Restored.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsArenaService$LiveInventory.class': 'rims-core',
 }
 
 # Only these first-party resources may accompany classes in the installable Mod JAR.
