@@ -35,10 +35,27 @@
 - 边界：`RFM-006 OK: 17 declared project dependency edges checked.`
 - 打包：`Packaging verification PASSED`，产物 `modules/rims-core/build/libs/rims-0.1.0-m0.jar`。
 
+### 3.1 双人实机验证（2027-01-01）
+
+两名真实玩家（Sh1noMio、RyuTak1）在同一隔离服实战，六件武器全部至少触发一次：
+
+| 武器 | 触发次数 | 观察 |
+|---|---:|---|
+| 侵蚀 | 27 | `effect=erode` |
+| 整理大师 | 7 | `effect=tidy_master` |
+| 腐化 | 5 | `effect=corrupt`，受害背包出现 2 灵魂沙 + 1 灵魂土（3 次命中） |
+| 麒麟弓 | 5 | `effect=qilin_disarm`，销毁 5 个可缴械整叠 |
+| 污染之剑 | 3 | `effect=pollute`，受害背包出现 3 片 `light_gray_stained_glass_pane` 且 `max_stack_size: 1` |
+| 除你武器 | 1 | `effect=disarm` |
+
+v1.1 组件在实机 NBT 中确认：`minecraft:enchantments` 有 sharpness 1 / sharpness 3 / knockback 3，`minecraft:unbreakable` 5 件，麒麟弓 `minecraft:max_damage: 8` 且射击后 `minecraft:damage: 2`（原版弓射击自动扣耐久，因此“命中未扣耐久”不成立）。
+
+原始日志摘录：[pubb-interference-live-20270101.log](evidence/pubb-interference-live-20270101.log)。
+
 ## 4. 已知缺口（诚实记录）
 
 1. ~~作者格式 v1 无法表达附魔、不可破坏、最大耐久~~ → **已由 Item Authoring v1.1 解决**（`enchantments` / `unbreakable` / `maxDamage`，见 [ITEM_AUTHORING_V1](ITEM_AUTHORING_V1.md)）；六件干扰武器定义已补齐附魔与耐久。
-2. 麒麟弓命中**未扣自身耐久**（数据包靠原版弓射击扣耐久与 `max_damage=8` 共同表现）。
+2. ~~麒麟弓命中未扣自身耐久~~ → **实机已证明由原版弓射击扣耐久**（`damage: 2` / `max_damage: 8`）；无需额外代码。
 3. 战利品管线未移植：`tools/build_loot.py` → `loot_source/pubb` → 543 张 `loot_table` 的生成语义仍在旧 tag 里。
 4. 未移植：tick 调度器（`rims:tick` 的 8 个挂载点、`/schedule` 链）、killfeed/stats/hud/rank、zone/mapgen、projectile/trap/bomb/drop、cfg 按钮。
 5. **未做双人实机 PvP 验证**：需要两名真实 26.4.1 客户端同服；当前只有单元测试与打包门禁。

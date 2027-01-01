@@ -1,0 +1,34 @@
+# PUBB interference live evidence (2027-01-01, Asia/Shanghai)
+# Mod: rims-0.1.0-m0.jar sha256=f9cb6673ef8aca22cc01ccad26b7d4875a449433dd8d74fa854d447c2093747a
+# Server: isolated Fabric 26.4.1 dedicated server on 127.0.0.1:25579 (server-side mod only, vanilla clients)
+# Players: Sh1noMio, RyuTak1 (real gameplay, not scripted)
+
+[15:04:04] [Server thread/INFO]: RIMS item catalogue published: generation=1, definitions=9, filesRead=9
+
+# Every interference weapon fired at least once during the session:
+#   27 x tool=EROSION_SWORD  effect=erode
+#    7 x tool=TIDY_MASTER    effect=tidy_master
+#    5 x tool=CORRUPTION_SWORD effect=corrupt
+#    5 x tool=QILIN_BOW      effect=qilin_disarm
+#    3 x tool=POLLUTION_SWORD effect=pollute
+#    1 x tool=DISARM_ROD     effect=disarm
+
+# First occurrence per tool:
+[15:11:44] PUBB interference tool=TIDY_MASTER attacker=Sh1noMio target=RyuTak1 effect=tidy_master drops=0
+[15:13:52] PUBB interference tool=DISARM_ROD attacker=RyuTak1 target=Sh1noMio effect=disarm drops=0
+[15:13:57] PUBB interference tool=QILIN_BOW attacker=RyuTak1 target=Sh1noMio effect=qilin_disarm drops=0
+[15:14:31] PUBB interference tool=CORRUPTION_SWORD attacker=RyuTak1 target=Sh1noMio effect=corrupt drops=0
+[15:14:37] PUBB interference tool=POLLUTION_SWORD attacker=RyuTak1 target=Sh1noMio effect=pollute drops=0
+[15:14:58] PUBB interference tool=EROSION_SWORD attacker=RyuTak1 target=Sh1noMio effect=erode drops=0
+
+# Inventory observations read back with `data get entity <player> Inventory`:
+# - victim carried 3 x minecraft:light_gray_stained_glass_pane with minecraft:max_stack_size: 1 (pollution)
+# - victim carried 2 x soul_sand + 1 x soul_soil after 3 corruption hits (50/50 split visible)
+# - qilin bow carried minecraft:max_damage: 8 and minecraft:damage: 2 (vanilla bow firing consumes durability)
+# - qilin removed 5 disarmable stacks from the victim (weapon/armour ids match #pubb:qilin_disarmable)
+# - v1.1 components present on the authored items: sharpness 1 / sharpness 3 / knockback 3, unbreakable x5
+
+# Limitations:
+# - Counts come from live play, not a scripted harness; players moved items between slots mid-session, so a
+#   per-hit inventory diff was not reconstructed except for the pane/soul/durability observations above.
+# - No client resources are shipped (environment=server); honesty: this proves server-side behaviour only.

@@ -4,7 +4,7 @@ R.I.M.S 的 Fabric 服务端模组工作树。旧 Datapack 已冻结为历史基
 
 ## 当前状态（2026-12-31，v3.2 审查稿入库；生产证据仍为物品 v1 快照）
 - **治理基线（v3.2 Review Candidate，非正式归档完成）**：负责人提供的三份 v3.2 修订文件已原文入库：[治理索引](docs/governance/README.md)、[实施规格 v3.2](docs/governance/RIMS_Fabric_Implementation_Specification_v3.2.md)、[路线图 v3.2](docs/governance/RIMS_Fabric_Migration_ADR_Roadmap_v3.2.md)、[Phase 0–2 状态矩阵 v3.2](docs/governance/RIMS_Fabric_Phase_0-2_Status_Matrix_v3.2.md)。**正式归档阻塞：v2.3 实施规格原文、v2.3 路线图原文与 Engineering Plan v1.1 尚未提供；v3.2 是增量修订，不替代 v2.3 全文，不能宣称完整规范基线已入库。**
-- **PUBB 干扰武器 6/6 已移植（开发分支 `feat/pubb-migration`，未 push）**：污染/侵蚀/整理大师/麒麟弓/腐化/除你武器已统一为 `rims:interfere_*`，并按冻结数据包恢复单件语义、淡灰色玻璃板、12 次随机单对交换与 40 格麒麟扫描；六份作者定义随 starter pack 首次落盘。全量门禁 114/114 测试通过、打包验证 PASS。缺口（麒麟弓命中未扣自身耐久、战利品池与 tick 调度器）见 [PUBB 迁移状态](docs/architecture/PUBB_MIGRATION_STATUS.md)。
+- **PUBB 干扰武器 6/6 已移植（开发分支 `feat/pubb-migration`，未 push）**：污染/侵蚀/整理大师/麒麟弓/腐化/除你武器已统一为 `rims:interfere_*`，并按冻结数据包恢复单件语义、淡灰色玻璃板、12 次随机单对交换与 40 格麒麟扫描；六份作者定义随 starter pack 首次落盘。全量门禁通过、打包验证 PASS；两名真实玩家已实机验证六件武器全部触发（含 v1.1 附魔/不可破坏/耐久组件）。缺口（战利品池与 tick 调度器）见 [PUBB 迁移状态](docs/architecture/PUBB_MIGRATION_STATUS.md)。
 - **模块化游戏骨架（开发分支 `feat/game-module-structure`）**：新增 9 个独立 Gradle 游戏模块（bridge/colorparty/duel/fbo/opencase/pit/pubb/swon/trace），每个只依赖 `rims-api`，玩法作者可独立编译、写代码与测试；当前仅为边界 marker，不改变正式 JAR，也尚不是可玩游戏运行时。详见 [游戏模块结构](docs/architecture/GAME_MODULE_STRUCTURE.md)。
 - **当前门禁判断**：Phase 3 继续 **CLOSED**。按状态矩阵，报告自评与独立复核、正式 Issue 状态分离：RFM-007/013 自评限定范围通过待复核；RFM-008 因 Chat 缺测不能完整结项；RFM-009 原 per-instance lease 被否定、替代方案待 Spike 级验证；RFM-010 `Inconclusive`；RFM-011 仅 `Scoped Validated` 且依赖 010；RFM-012 限定假设已验证但未完整结项；RFM-014 未开始。生产分支保留 Runtime Data Contracts v1 与 Item Authoring v1，但不视为 RFM-012/013 完整通过，也不继续扩张未验证依赖的生产功能。下方条目为既有生产验证证据，不覆盖状态矩阵。
 
