@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
 import java.util.random.RandomGenerator;
 import net.minecraft.core.Holder;
@@ -41,8 +42,8 @@ import org.slf4j.LoggerFactory;
  * <ul>
  *   <li><b>Global curse set.</b> The curse definition is the server's own {@code minecraft:curse}
  *       enchantment tag ({@link EnchantmentTags#CURSE}), not the groups this entry happens to declare.
- *       The authored {@code #rims:curse} group is only the fallback used, with one warning, when that
- *       tag is missing or empty. Ordinary enchantment modifiers ({@code enchant_randomly},
+ *       The authored {@code #rims:curse} group is only the fallback used, with one warning per
+ *       process, when that tag is missing or empty. Ordinary enchantment modifiers ({@code enchant_randomly},
  *       {@code set_enchantments}) run first and {@code enchant_curse} runs last, so the curse rule
  *       observes the entry's final enchantment set: an entry that already carries any curse of the
  *       global set never gains a second one ({@link LootModifier#MAX_CURSES_PER_ENTRY}).</li>
@@ -68,8 +69,22 @@ final class LootModifierApplier {
     private static final TagKey<Enchantment> FALLBACK_CURSE_TAG =
             tagOf(LootModifier.DEFAULT_CURSE_GROUP);
     private static final Logger LOGGER = LoggerFactory.getLogger("rims");
+    /**
+     * Set once the authored {@code #rims:curse} fallback has been announced, so a server that never
+     * binds {@code minecraft:curse} logs the misconfiguration once per process instead of once per draw.
+     */
+    private static final AtomicBoolean FALLBACK_WARNING_EMITTED = new AtomicBoolean();
 
     private LootModifierApplier() {}
+
+    /**
+     * Clears the once-per-process fallback warning, so a test can prove that it is emitted again after
+     * the reset. Production code never calls this: the warning is supposed to stay silent for the rest
+     * of the process.
+     */
+    static void resetFallbackWarningForTests() {
+        FALLBACK_WARNING_EMITTED.set(false);
+    }
 
     /**
      * One enchantment modifier that changed nothing, with the reason it changed nothing.
@@ -154,7 +169,7 @@ final class LootModifierApplier {
     /**
      * Same as {@link #apply(ItemStack, List, HolderLookup.Provider, RandomGenerator)}, with the fallback
      * curse warning routed to {@code warnings}: a test can then pin the wording and prove the fallback
-     * warns once per draw instead of once per modifier.
+     * warns once per process instead of once per modifier or once per draw.
      */
     static Applied apply(ItemStack stack, List<LootModifier> modifiers, HolderLookup.Provider registries,
             RandomGenerator random, Consumer<String> warnings) {
@@ -275,7 +290,8 @@ final class LootModifierApplier {
     /**
      * Resolves the global curse set of one draw: the server's {@code minecraft:curse} tag first, the
      * authored {@code #rims:curse} group only when that tag is missing or empty. The fallback warns once
-     * per draw, not once per modifier, so a misconfigured registry cannot flood the log.
+     * per process ({@link #FALLBACK_WARNING_EMITTED}) - not once per modifier and not once per draw - so a
+     * misconfigured registry cannot flood the log no matter how often the table is drawn.
      *
      * <p>The set is resolved once and then reused for every modifier, so a curse written earlier in the
      * same entry is judged by exactly the same definition as a curse the item already carried.
@@ -288,9 +304,11 @@ final class LootModifierApplier {
         HolderSet.Named<Enchantment> fallback = namedGroup(enchantments, FALLBACK_CURSE_TAG);
         Set<Holder<Enchantment>> fallbackMembers = fallback == null ? Set.of()
                 : new LinkedHashSet<>(members(fallback));
-        warnings.accept("RIMS loot: enchantment tag " + GLOBAL_CURSE_TAG.location()
-                + " is missing or empty; the one-curse rule falls back to " + LootModifier.DEFAULT_CURSE_GROUP
-                + " (" + fallbackMembers.size() + " member(s))");
+        if (FALLBACK_WARNING_EMITTED.compareAndSet(false, true)) {
+            warnings.accept("RIMS loot: enchantment tag " + GLOBAL_CURSE_TAG.location()
+                    + " is missing or empty; the one-curse rule falls back to "
+                    + LootModifier.DEFAULT_CURSE_GROUP + " (" + fallbackMembers.size() + " member(s))");
+        }
         return new CurseSet(fallbackMembers, false);
     }
 

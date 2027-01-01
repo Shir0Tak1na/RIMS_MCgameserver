@@ -108,6 +108,9 @@ REQUIRED_CLASSES = {
     'io/github/shir0tak1na/rims/core/LootStarterPack.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsLootCommands.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsLootFormat.class': 'rims-core',
+    # P3 feedback colour layer: the tone -> vanilla colour mapping shared by the command surface.
+    'io/github/shir0tak1na/rims/core/RimsFeedback.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsFeedback$Tone.class': 'rims-core',
     # Tick scheduler v1: pure-Java deterministic tick chain plus the core mount points and /rimsticks.
     'io/github/shir0tak1na/rims/api/schedule/TickContext.class': 'rims-api',
     'io/github/shir0tak1na/rims/api/schedule/TickHandle.class': 'rims-api',

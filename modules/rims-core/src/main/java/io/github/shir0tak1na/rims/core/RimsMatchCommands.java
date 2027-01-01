@@ -9,7 +9,6 @@ import java.util.Optional;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.EntityArgument;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -92,13 +91,13 @@ final class RimsMatchCommands {
     private static int join(RimsTickHost host, CommandSourceStack source) {
         ServerPlayer player = source.getPlayer();
         if (player == null) {
-            source.sendFailure(Component.literal(RimsMatchFormat.notPlayer()));
+            source.sendFailure(RimsFeedback.failure(RimsMatchFormat.notPlayer()));
             return 0;
         }
         RimsMatchOffice office = host.matchOffice();
         String id = RimsParticipantIds.of(player);
         office.join(id);
-        source.sendSuccess(() -> Component.literal(
+        source.sendSuccess(() -> RimsFeedback.success(
                 RimsMatchFormat.joined(id, office.roster().matchPlayers())), false);
         // A registered participant is dropped into the arena right away; a missing arena only warns.
         RimsArenaService.sendToArena(player);
@@ -108,7 +107,7 @@ final class RimsMatchCommands {
     private static int leave(RimsTickHost host, CommandSourceStack source) {
         ServerPlayer player = source.getPlayer();
         if (player == null) {
-            source.sendFailure(Component.literal(RimsMatchFormat.notPlayer()));
+            source.sendFailure(RimsFeedback.failure(RimsMatchFormat.notPlayer()));
             return 0;
         }
         // The office decides whether this is a pre-round leave or an in-round elimination, so the
@@ -117,19 +116,19 @@ final class RimsMatchCommands {
         RimsMatchOffice.LeaveResult result = host.matchOffice().leave(id,
                 RimsEliminationService.effects(source.getServer()));
         if (result.kind() == RimsMatchOffice.LeaveKind.NOT_IN_ROSTER) {
-            source.sendFailure(Component.literal(RimsMatchFormat.notInRoster(id, result.players())));
+            source.sendFailure(RimsFeedback.failure(RimsMatchFormat.notInRoster(id, result.players())));
             return 0;
         }
         if (result.kind() == RimsMatchOffice.LeaveKind.ALREADY_ELIMINATED) {
-            source.sendFailure(Component.literal(RimsMatchFormat.alreadyEliminated(id, result.alive())));
+            source.sendFailure(RimsFeedback.failure(RimsMatchFormat.alreadyEliminated(id, result.alive())));
             return 0;
         }
         if (result.eliminated()) {
-            source.sendSuccess(() -> Component.literal(
+            source.sendSuccess(() -> RimsFeedback.warning(
                     RimsMatchFormat.leftAsEliminated(id, result.alive())), false);
             return 1;
         }
-        source.sendSuccess(() -> Component.literal(RimsMatchFormat.left(id, result.players())), false);
+        source.sendSuccess(() -> RimsFeedback.success(RimsMatchFormat.left(id, result.players())), false);
         return 1;
     }
 
@@ -141,11 +140,11 @@ final class RimsMatchCommands {
         MatchState before = office.flow().state();
         Optional<String> rejected = office.start();
         if (rejected.isPresent()) {
-            source.sendFailure(Component.literal(RimsMatchFormat.startRejected(rejected.get())));
+            source.sendFailure(RimsFeedback.failure(RimsMatchFormat.startRejected(rejected.get())));
             return 0;
         }
         MatchState after = office.flow().state();
-        source.sendSuccess(() -> Component.literal(
+        source.sendSuccess(() -> RimsFeedback.success(
                 RimsMatchFormat.transitioned("对局开始", before, after)), true);
         return 1;
     }
@@ -158,11 +157,11 @@ final class RimsMatchCommands {
         MatchState before = office.flow().state();
         Optional<String> rejected = office.beginRunning();
         if (rejected.isPresent()) {
-            source.sendFailure(Component.literal(RimsMatchFormat.runningRejected(rejected.get())));
+            source.sendFailure(RimsFeedback.failure(RimsMatchFormat.runningRejected(rejected.get())));
             return 0;
         }
         MatchState after = office.flow().state();
-        source.sendSuccess(() -> Component.literal(
+        source.sendSuccess(() -> RimsFeedback.success(
                 RimsMatchFormat.transitioned("进入对局", before, after)), true);
         // The round now runs in the arena: every still-alive participant is moved there.
         sendAliveToArena(office, source.getServer());
@@ -200,10 +199,10 @@ final class RimsMatchCommands {
         }
         int cleared = host.matchOffice().roster().matchPlayers();
         host.matchOffice().stop();
-        source.sendSuccess(() -> Component.literal(RimsMatchFormat.stopped(cleared)), true);
+        source.sendSuccess(() -> RimsFeedback.success(RimsMatchFormat.stopped(cleared)), true);
         // The office stays pure Java: the world-side clean-up runs here, outside it.
         ResetReport reset = RimsArenaService.resetArena(source.getServer());
-        source.sendSuccess(() -> Component.literal(RimsMatchFormat.arenaResetLine(reset)), false);
+        source.sendSuccess(() -> RimsFeedback.detail(RimsMatchFormat.arenaResetLine(reset)), false);
         return 1;
     }
 
@@ -243,15 +242,17 @@ final class RimsMatchCommands {
         }
         Optional<ServerLevel> arena = RimsArenaService.arena(source.getServer());
         if (arena.isEmpty()) {
-            source.sendFailure(Component.literal(RimsMapgenFormat.arenaMissing()));
+            source.sendFailure(RimsFeedback.failure(RimsMapgenFormat.arenaMissing()));
             return 0;
         }
         BuildReport report = rebuild
                 ? RimsMapgenService.rebuild(arena.get())
                 : RimsMapgenService.build(arena.get());
-        source.sendSuccess(() -> Component.literal(RimsMapgenFormat.builtLine(report)), true);
+        source.sendSuccess(() -> report.built()
+                ? RimsFeedback.success(RimsMapgenFormat.builtLine(report))
+                : RimsFeedback.warning(RimsMapgenFormat.builtLine(report)), true);
         for (String line : RimsMapgenFormat.failureLines(report)) {
-            source.sendFailure(Component.literal(line));
+            source.sendFailure(RimsFeedback.failure(line));
         }
         return report.built() ? 1 : 0;
     }
@@ -265,16 +266,16 @@ final class RimsMatchCommands {
         EliminationOutcome outcome = RimsEliminationService.eliminate(host.matchOffice(), id,
                 source.getServer());
         if (!outcome.eliminated()) {
-            source.sendFailure(Component.literal(RimsMatchFormat.eliminateRejected(id)));
+            source.sendFailure(RimsFeedback.failure(RimsMatchFormat.eliminateRejected(id)));
             return 0;
         }
         if (outcome.kind() == EliminationOutcome.Kind.ELIMINATED_OFFLINE) {
             // The selector only names online players, so this is a guard, not a reachable path today.
-            source.sendSuccess(() -> Component.literal(
+            source.sendSuccess(() -> RimsFeedback.warning(
                     RimsMatchFormat.eliminatedOffline(id, outcome.alive())), true);
             return 1;
         }
-        source.sendSuccess(() -> Component.literal(
+        source.sendSuccess(() -> RimsFeedback.success(
                 RimsMatchFormat.eliminated(id, outcome.alive())), true);
         return 1;
     }
@@ -282,15 +283,15 @@ final class RimsMatchCommands {
     private static int status(RimsTickHost host, CommandSourceStack source) {
         RimsMatchOffice office = host.matchOffice();
         MatchRosterView roster = office.roster();
-        source.sendSuccess(() -> Component.literal(RimsMatchFormat.statusLine(office.flow().state(),
+        source.sendSuccess(() -> RimsFeedback.success(RimsMatchFormat.statusLine(office.flow().state(),
                 office.flow().timer(), roster.matchPlayers(), roster.aliveCount(),
                 office.eliminatedCount(), office.lastEliminated(), office.lastOutcome())), false);
         MinecraftServer server = source.getServer();
-        source.sendSuccess(() -> Component.literal(RimsMatchFormat.arenaStatusLine(
+        source.sendSuccess(() -> RimsFeedback.detail(RimsMatchFormat.arenaStatusLine(
                 RimsArenaService.loaded(server), RimsArenaService.arenaPlayers(server, roster))), false);
-        source.sendSuccess(() -> Component.literal(RimsMatchFormat.arenaResetLine(
+        source.sendSuccess(() -> RimsFeedback.detail(RimsMatchFormat.arenaResetLine(
                 RimsArenaService.lastReset().orElse(null))), false);
-        source.sendSuccess(() -> Component.literal(RimsMapgenFormat.statusLine(
+        source.sendSuccess(() -> RimsFeedback.detail(RimsMapgenFormat.statusLine(
                 RimsMapgenService.lastBuild().orElse(null))), false);
         return 1;
     }
@@ -300,7 +301,7 @@ final class RimsMatchCommands {
         if (source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER)) {
             return true;
         }
-        source.sendFailure(Component.literal(RimsMatchFormat.permissionDenied(action)));
+        source.sendFailure(RimsFeedback.failure(RimsMatchFormat.permissionDenied(action)));
         return false;
     }
 }

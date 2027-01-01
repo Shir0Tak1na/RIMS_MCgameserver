@@ -15,7 +15,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.commands.arguments.IdentifierArgument;
 import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.Permissions;
@@ -46,7 +45,7 @@ final class RimsLootCommands {
     }
 
     private static int help(CommandSourceStack source) {
-        source.sendSuccess(() -> Component.literal(
+        source.sendSuccess(() -> RimsFeedback.help(
                 "[RIMS] /rimsloot list | show <pool> | draw [count] | reload (op level 2)"), false);
         return 1;
     }
@@ -70,12 +69,12 @@ final class RimsLootCommands {
     private static int draw(LootCatalogHost host, CommandSourceStack source, int draws) {
         LootTable table = host.current().orElse(null);
         if (table == null) {
-            source.sendFailure(Component.literal(RimsLootFormat.noActiveTable()));
+            source.sendFailure(RimsFeedback.failure(RimsLootFormat.noActiveTable()));
             return 0;
         }
         String root = drawRoot(table);
         if (root == null) {
-            source.sendFailure(Component.literal(RimsLootFormat.drawRootUnresolved(table.roots())));
+            source.sendFailure(RimsFeedback.failure(RimsLootFormat.drawRootUnresolved(table.roots())));
             return 0;
         }
         ServerPlayer player = source.getPlayer();
@@ -88,7 +87,7 @@ final class RimsLootCommands {
             try {
                 result = table.draw(random, root);
             } catch (IllegalArgumentException | IllegalStateException rejected) {
-                source.sendFailure(Component.literal(
+                source.sendFailure(RimsFeedback.failure(
                         RimsLootFormat.drawFailedLine(ordinal, String.valueOf(rejected.getMessage()))));
                 return 0;
             }
@@ -106,12 +105,13 @@ final class RimsLootCommands {
                 }
                 List<String> reportedSummary = summary;
                 List<LootModifierApplier.Skip> reportedSkips = skips;
-                source.sendSuccess(() -> Component.literal(RimsLootFormat.drawLine(ordinal, result.itemId(),
-                        result.count(), reportedSummary, reportedSkips)), false);
+                source.sendSuccess(() -> RimsFeedback.successWithFailureSuffix(
+                        RimsLootFormat.drawLine(ordinal, result.itemId(), result.count(), reportedSummary),
+                        RimsLootFormat.skipSuffix(reportedSkips)), false);
                 continue;
             }
             if (item == null || item == Items.AIR) {
-                source.sendFailure(Component.literal(RimsLootFormat.drawUnknownItem(result.itemId())));
+                source.sendFailure(RimsFeedback.failure(RimsLootFormat.drawUnknownItem(result.itemId())));
                 return 0;
             }
             // A drawn stack is enriched before it reaches the inventory, so a partial grant still carries
@@ -119,10 +119,11 @@ final class RimsLootCommands {
             LootModifierApplier.Applied enriched = LootModifierApplier.apply(new ItemStack(item, result.count()),
                     result.modifiers(), registries, random);
             boolean dropped = grant(player, enriched.stack());
-            player.sendSystemMessage(Component.literal(RimsLootFormat.drawLine(ordinal, result.itemId(),
-                    result.count(), enriched.descriptions(), enriched.skips())));
+            player.sendSystemMessage(RimsFeedback.successWithFailureSuffix(
+                    RimsLootFormat.drawLine(ordinal, result.itemId(), result.count(), enriched.descriptions()),
+                    RimsLootFormat.skipSuffix(enriched.skips())));
             if (dropped) {
-                player.sendSystemMessage(Component.literal(
+                player.sendSystemMessage(RimsFeedback.warning(
                         RimsLootFormat.drawDroppedLine(result.itemId(), result.count())));
             }
         }
@@ -149,14 +150,14 @@ final class RimsLootCommands {
     private static int list(LootCatalogHost host, CommandSourceStack source) {
         LootTable table = host.current().orElse(null);
         if (table == null) {
-            source.sendFailure(Component.literal(RimsLootFormat.noActiveTable()));
+            source.sendFailure(RimsFeedback.failure(RimsLootFormat.noActiveTable()));
             return 0;
         }
-        source.sendSuccess(() -> Component.literal(RimsLootFormat.listHeader(host.generation(),
+        source.sendSuccess(() -> RimsFeedback.success(RimsLootFormat.listHeader(host.generation(),
                 table.poolCount(), table.contentHash())), false);
         for (LootPool pool : table.catalog().pools().values()) {
-            source.sendSuccess(() -> Component.literal(RimsLootFormat.listPool(pool, table.counts(pool.id()))),
-                    false);
+            source.sendSuccess(() -> RimsFeedback.detail(
+                    RimsLootFormat.listPool(pool, table.counts(pool.id()))), false);
         }
         return 1;
     }
@@ -164,17 +165,18 @@ final class RimsLootCommands {
     private static int show(LootCatalogHost host, CommandSourceStack source, String poolId) {
         LootTable table = host.current().orElse(null);
         if (table == null) {
-            source.sendFailure(Component.literal(RimsLootFormat.noActiveTable()));
+            source.sendFailure(RimsFeedback.failure(RimsLootFormat.noActiveTable()));
             return 0;
         }
         LootPool pool = table.catalog().pool(poolId).orElse(null);
         if (pool == null) {
-            source.sendFailure(Component.literal(RimsLootFormat.unknownPool(poolId)));
+            source.sendFailure(RimsFeedback.failure(RimsLootFormat.unknownPool(poolId)));
             return 0;
         }
-        source.sendSuccess(() -> Component.literal(RimsLootFormat.showHeader(pool, table.counts(poolId))), false);
+        source.sendSuccess(() -> RimsFeedback.success(
+                RimsLootFormat.showHeader(pool, table.counts(poolId))), false);
         for (String line : RimsLootFormat.showEntries(pool, table.counts(poolId), table.modifiers(poolId))) {
-            source.sendSuccess(() -> Component.literal(line), false);
+            source.sendSuccess(() -> RimsFeedback.detail(line), false);
         }
         return 1;
     }
@@ -182,21 +184,23 @@ final class RimsLootCommands {
     private static int reload(LootCatalogHost host, CommandSourceStack source) {
         // Check in the handler: MC 26.4/Fabric command metadata accepts only vanilla permission checks here.
         if (!source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER)) {
-            source.sendFailure(Component.literal("[RIMS] Reload requires gamemaster command permission (op level 2)."));
+            source.sendFailure(RimsFeedback.failure(
+                    "[RIMS] Reload requires gamemaster command permission (op level 2)."));
             return 0;
         }
         LootCatalogHost.ReloadResult result = host.reload();
         if (result.accepted()) {
-            source.sendSuccess(() -> Component.literal("[RIMS] Loaded " + result.activePools() + " loot pool(s) from "
-                    + result.filesRead() + " file(s); generation " + result.activeGeneration() + ", hash "
-                    + result.contentHash() + "."), true);
+            source.sendSuccess(() -> RimsFeedback.success("[RIMS] Loaded " + result.activePools()
+                    + " loot pool(s) from " + result.filesRead() + " file(s); generation "
+                    + result.activeGeneration() + ", hash " + result.contentHash() + "."), true);
             return 1;
         }
-        source.sendFailure(Component.literal("[RIMS] Reload rejected; generation " + result.activeGeneration()
-                + " with " + result.activePools() + " pool(s) remains active. Issues: " + result.diagnostics().size()
+        source.sendFailure(RimsFeedback.failure("[RIMS] Reload rejected; generation "
+                + result.activeGeneration() + " with " + result.activePools()
+                + " pool(s) remains active. Issues: " + result.diagnostics().size()
                 + " (full details in server log)."));
         for (String diagnostic : result.diagnostics()) {
-            source.sendFailure(Component.literal("[RIMS]   " + diagnostic));
+            source.sendFailure(RimsFeedback.detail("[RIMS]   " + diagnostic));
         }
         return 0;
     }

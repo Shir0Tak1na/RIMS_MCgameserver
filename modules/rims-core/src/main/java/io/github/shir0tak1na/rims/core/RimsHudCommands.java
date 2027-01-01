@@ -5,7 +5,6 @@ import static net.minecraft.commands.Commands.literal;
 import java.util.Optional;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.network.chat.Component;
 
 /**
  * Operator diagnostics for the PUBB HUD: {@code /pubbhud} prints the live title, colour, visibility,
@@ -28,11 +27,11 @@ final class RimsHudCommands {
     private static int show(RimsTickHost host, CommandSourceStack source) {
         Optional<RimsHudHost> hud = host.hud();
         if (hud.isEmpty()) {
-            source.sendFailure(Component.literal(RimsHudFormat.notMountedLine()));
+            source.sendFailure(RimsFeedback.failure(RimsHudFormat.notMountedLine()));
             return 0;
         }
         RimsHudHost bar = hud.get();
-        source.sendSuccess(() -> Component.literal(RimsHudFormat.statusLine(bar.title(), bar.color(),
+        source.sendSuccess(() -> RimsFeedback.success(RimsHudFormat.statusLine(bar.title(), bar.color(),
                 bar.visible(), bar.memberCount(), bar.lastRefreshTick())), false);
         return 1;
     }

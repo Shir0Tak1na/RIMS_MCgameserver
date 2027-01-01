@@ -102,15 +102,25 @@ final class RimsLootFormat {
      */
     static String drawLine(int ordinal, String itemId, int count, List<String> modifiers,
             List<LootModifierApplier.Skip> skips) {
-        StringBuilder line = new StringBuilder(drawLine(ordinal, itemId, count, modifiers));
-        if (skips == null || skips.isEmpty()) return line.toString();
-        line.append(" [!");
+        return drawLine(ordinal, itemId, count, modifiers) + skipSuffix(skips);
+    }
+
+    /**
+     * The {@code [!modifier -> reason, ...]} tail of a draw line, or the empty string when the entry
+     * had no skipped modifier.
+     *
+     * <p>Split out so the command can render the success part green and this tail red while the text
+     * of the whole line stays exactly {@link #drawLine(int, String, int, List, List)}.</p>
+     */
+    static String skipSuffix(List<LootModifierApplier.Skip> skips) {
+        if (skips == null || skips.isEmpty()) return "";
+        StringBuilder suffix = new StringBuilder(" [!");
         for (int index = 0; index < skips.size(); index++) {
-            if (index > 0) line.append(", ");
+            if (index > 0) suffix.append(", ");
             LootModifierApplier.Skip skip = skips.get(index);
-            line.append(skip.modifier()).append(" -> ").append(skip.outcome().label());
+            suffix.append(skip.modifier()).append(" -> ").append(skip.outcome().label());
         }
-        return line.append(']').toString();
+        return suffix.append(']').toString();
     }
 
     /** Extra player-only line when the drawn stack did not fit and was dropped instead. */

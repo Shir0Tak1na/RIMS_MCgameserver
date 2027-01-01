@@ -6,7 +6,6 @@ import io.github.shir0tak1na.rims.api.schedule.TickTaskStatus;
 import java.util.List;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.network.chat.Component;
 
 /**
  * Operator diagnostics for the mod-side tick scheduler: {@code /rimsticks list} prints every mounted
@@ -28,16 +27,16 @@ final class RimsTickCommands {
     }
 
     private static int help(CommandSourceStack source) {
-        source.sendSuccess(() -> Component.literal(RimsTickFormat.helpLine()), false);
+        source.sendSuccess(() -> RimsFeedback.help(RimsTickFormat.helpLine()), false);
         return 1;
     }
 
     private static int list(RimsTickHost host, CommandSourceStack source) {
         List<TickTaskStatus> statuses = host.statuses();
-        source.sendSuccess(() -> Component.literal(RimsTickFormat.listHeader(host.tick(),
+        source.sendSuccess(() -> RimsFeedback.success(RimsTickFormat.listHeader(host.tick(),
                 statuses.size(), host.pendingOnceTasks())), false);
         for (String line : RimsTickFormat.listTasks(statuses)) {
-            source.sendSuccess(() -> Component.literal(line), false);
+            source.sendSuccess(() -> RimsFeedback.detail(line), false);
         }
         return 1;
     }

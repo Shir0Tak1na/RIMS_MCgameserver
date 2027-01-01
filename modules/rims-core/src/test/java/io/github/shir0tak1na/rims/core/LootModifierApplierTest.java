@@ -408,9 +408,11 @@ class LootModifierApplierTest {
 
     /**
      * L-02: without {@code minecraft:curse} the authored {@code #rims:curse} group stands in, and the
-     * fallback warns exactly once per draw instead of once per modifier.
+     * fallback warns exactly once per draw instead of once per modifier. The warning is a process-wide
+     * notice, so the test starts from a clean flag.
      */
     @Test void theAuthoredGroupIsOnlyAFallbackAndWarnsOncePerDraw() {
+        LootModifierApplier.resetFallbackWarningForTests();
         ItemStack sword = new ItemStack(Items.IRON_SWORD);
         seed(sword, registries, BINDING_CURSE);
         LootModifier certain = new LootModifier.EnchantCurse("#rims:curse", 1, 1, 1.0d);
@@ -423,6 +425,27 @@ class LootModifierApplierTest {
         assertEquals(1, warnings.size(), () -> warnings.toString());
         assertTrue(warnings.getFirst().contains("minecraft:curse"), () -> warnings.getFirst());
         assertTrue(warnings.getFirst().contains("#rims:curse"), () -> warnings.getFirst());
+    }
+
+    /**
+     * The fallback is a process-wide misconfiguration notice: repeated draws log it once, and the
+     * test-only reset makes it observable again.
+     */
+    @Test void theFallbackWarningIsLoggedOncePerProcess() {
+        LootModifierApplier.resetFallbackWarningForTests();
+        List<String> warnings = new ArrayList<>();
+        LootModifier curse = new LootModifier.EnchantCurse("#rims:curse", 1, 1, 1.0d);
+        for (int draw = 0; draw < 3; draw++) {
+            LootModifierApplier.apply(new ItemStack(Items.IRON_SWORD), List.of(curse), registries,
+                    new SplittableRandom(draw + 1L), warnings::add);
+        }
+        assertEquals(1, warnings.size(), () -> warnings.toString());
+        assertTrue(warnings.getFirst().contains("minecraft:curse"), () -> warnings.getFirst());
+
+        LootModifierApplier.resetFallbackWarningForTests();
+        LootModifierApplier.apply(new ItemStack(Items.IRON_SWORD), List.of(curse), registries,
+                new SplittableRandom(9L), warnings::add);
+        assertEquals(2, warnings.size(), () -> warnings.toString());
     }
 
     @Test void anIncompatibleCurseGroupWritesNothingAndDoesNotThrow() {
