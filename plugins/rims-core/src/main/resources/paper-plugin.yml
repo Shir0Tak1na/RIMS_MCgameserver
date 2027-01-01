@@ -2,5 +2,11 @@ name: RIMSCore
 version: '${version}'
 main: cn.rims.core.RimsCorePlugin
 api-version: '${apiVersion}'
-description: R.I.M.S. Core Framework (Plan, Signup, Dimensions, Music, Sidebar, GameRule, Transfer, Probe)
+description: R.I.M.S. Core Framework (Plan, Signup, Multiverse Dimensions, Music, Sidebar, GameRule, Transfer, Probe)
 authors: [Shir0Tak1na, RIMS Studios]
+dependencies:
+  server:
+    Multiverse-Core:
+      load: BEFORE
+      required: true
+      join-classpath: true

@@ -22,6 +22,8 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.event.world.WorldUnloadEvent;
+import org.bukkit.generator.BiomeProvider;
+import org.bukkit.generator.ChunkGenerator;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
 
@@ -118,6 +120,16 @@ public final class RimsCorePlugin extends JavaPlugin implements Listener {
     public void onWorldUnload(WorldUnloadEvent event) {
         gameRuleManager.clearWorld(event.getWorld().getUID());
         dimensionManager.forgetArenaWorld(event.getWorld().getName());
+    }
+
+    @Override
+    public ChunkGenerator getDefaultWorldGenerator(String worldName, String id) {
+        return DimensionManager.createGenerator(id);
+    }
+
+    @Override
+    public BiomeProvider getDefaultBiomeProvider(String worldName, String id) {
+        return DimensionManager.createBiomeProvider();
     }
 
     public GameRegistry games() { return gameRegistry; }

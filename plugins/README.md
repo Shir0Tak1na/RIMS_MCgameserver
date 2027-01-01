@@ -6,7 +6,7 @@
 
 | 插件 Jar | 类型 | 依赖 | 状态 |
 |---|---|---|---|
-| `rims-core` | 核心前置 | 无 | ✅ 已实现（Plan / Signup / LobbyBar / Dim / Music / Sidebar / GameRule / Transfer / Structure / Probe） |
+| `rims-core` | 核心前置 | `Multiverse-Core` (5.9+) | ✅ 已实现（Plan / Signup / LobbyBar / Multiverse 多世界 / Music / Sidebar / GameRule / Transfer / Structure / Probe） |
 | `rims-trace` | 可选前置 | `rims-core` | ✅ 已实现（通用伤害追溯、ActionBar、淘汰公示、排行榜） |
 | `rims-colorparty` | 独立玩法 | `rims-core` | ✅ 已实现（色盲派对） |
 | `rims-pit` | 独立玩法 | `rims-core` | ✅ 已实现（天坑随时直入 + YAML 档案 + 商店 + 转生 + 自动退坑挂点） |

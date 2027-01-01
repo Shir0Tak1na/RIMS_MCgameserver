@@ -15,11 +15,13 @@ import org.bukkit.generator.WorldInfo;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Random;
 
 /**
- * 维度/世界管理器与撤离服务（已固定温带群系防海洋结冰、修复 autoSave 时机与 teleport 返回值）。
+ * 基于 Multiverse-Core 硬依赖的多世界管理器。
+ * 所有 RIMS 场地世界均通过 Multiverse 创建/纳管，使用 RIMSCore 提供的无结冰温带海洋/纯虚空生成器。
  */
 public final class DimensionManager {
     private final RimsCorePlugin core;
@@ -29,24 +31,55 @@ public final class DimensionManager {
         this.core = core;
     }
 
+    public static ChunkGenerator createGenerator(String id) {
+        if (id != null && id.toLowerCase(Locale.ROOT).contains("void")) {
+            return new VoidChunkGenerator();
+        }
+        return new OceanBedrockChunkGenerator();
+    }
+
+    public static BiomeProvider createBiomeProvider() {
+        return new FixedTemperateBiomeProvider();
+    }
+
+    /**
+     * 通过 Multiverse-Core 确保独立场地世界存在并已纳入 MV 管理（/mv list、/mv tp 可直接访问）。
+     */
     public World ensureArenaWorld(String worldName, ArenaWorldType type) {
-        World existing = Bukkit.getWorld(worldName);
-        if (existing != null) {
-            existing.setAutoSave(false);
-            managedArenas.put(worldName, type);
-            return existing;
+        String genId = (type == ArenaWorldType.VOID) ? "void" : "ocean_bedrock";
+        World world = Bukkit.getWorld(worldName);
+
+        if (world == null) {
+            // 优先交由 Multiverse-Core 创建并登记到 worlds.yml
+            String mvCmd = "mv create " + worldName + " normal -g RIMSCore:" + genId;
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), mvCmd);
+            world = Bukkit.getWorld(worldName);
+
+            // 若磁盘已有旧世界目录导致 create 跳过，尝试 mv import
+            if (world == null) {
+                Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "mv import " + worldName + " normal -g RIMSCore:" + genId);
+                world = Bukkit.getWorld(worldName);
+            }
+
+            // 最终兜底：防止 MV 异步/版本语法差异导致 null
+            if (world == null) {
+                WorldCreator creator = new WorldCreator(worldName)
+                    .environment(World.Environment.NORMAL)
+                    .generateStructures(false)
+                    .biomeProvider(createBiomeProvider())
+                    .generator(createGenerator(genId));
+                world = creator.createWorld();
+                if (world != null) {
+                    Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "mv import " + worldName + " normal -g RIMSCore:" + genId);
+                }
+            }
         }
-        WorldCreator creator = new WorldCreator(worldName)
-            .environment(World.Environment.NORMAL)
-            .generateStructures(false)
-            .biomeProvider(new FixedTemperateBiomeProvider())
-            .generator(type == ArenaWorldType.VOID ? new VoidChunkGenerator() : new OceanBedrockChunkGenerator());
-        World created = creator.createWorld();
-        if (created != null) {
-            created.setAutoSave(false);
+
+        if (world != null) {
+            world.setAutoSave(false);
             managedArenas.put(worldName, type);
         }
-        return created;
+        return world;
     }
 
     public void forgetArenaWorld(String worldName) {
