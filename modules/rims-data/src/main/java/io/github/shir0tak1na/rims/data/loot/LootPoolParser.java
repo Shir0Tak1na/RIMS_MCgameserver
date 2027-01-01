@@ -1,5 +1,6 @@
 package io.github.shir0tak1na.rims.data.loot;
 
+import io.github.shir0tak1na.rims.api.loot.CountRange;
 import io.github.shir0tak1na.rims.api.runtime.LootCatalog;
 import io.github.shir0tak1na.rims.api.runtime.LootEntry;
 import io.github.shir0tak1na.rims.api.runtime.LootPool;
@@ -8,42 +9,114 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.regex.Pattern;
 
 /**
- * Strict, dependency-free parser for one handwritten loot pool file (authoring schema 1).
+ * Strict, dependency-free parser for one handwritten loot pool file (authoring schemas 1 and 2).
  *
- * <p>Syntax errors stop at the first problem; semantic checks collect every problem in that
- * document. One file declares exactly one pool, so the file itself is the unit of atomicity: a
- * document with any problem never yields a pool. Cross-file concerns (duplicate ids, dangling
- * references and the frozen {@link LootCatalog} graph rules) belong to {@link LootPackLoader} and
+ * <p>Syntax errors stop at the first problem; semantic checks collect every problem in that document.
+ * One file declares exactly one pool, so the file itself is the unit of atomicity: a document with any
+ * problem never yields a draft. Cross-file concerns (duplicate ids, tag expansion, dangling references
+ * and the frozen {@link LootCatalog} graph rules) belong to {@link LootPackLoader} and
  * {@code LootCatalog.compile} and are deliberately not checked here.
+ *
+ * <p>Schema 1 is the weighted-pool format: every entry declares one of {@code item}/{@code pool} and a
+ * mandatory {@code weight}. Schema 2 adds category-independent structure that was agreed for v2:
+ * file-level {@code defaults} (weight and count), per-entry {@code count}, {@code tag} expansion
+ * requests, a plain item-id string shorthand, and the optional {@code tier}/{@code category} pair.
+ * Schema-1 documents that mention any of those fields are rejected with a message that asks for
+ * schemaVersion 2 instead of being silently reinterpreted.
+ *
+ * <p>Tags are not resolved here because one file cannot know what {@code tags.json} declares; the
+ * parser keeps {@link EntryDraft.Tag} in place and the loader expands it in entry order.
  */
 public final class LootPoolParser {
-    /** Authoring schema accepted by this parser. */
-    public static final int AUTHORING_SCHEMA = 1;
+    /** Oldest authoring schema accepted by this parser: weighted pools without counts or tags. */
+    public static final int AUTHORING_SCHEMA_V1 = 1;
+    /** Newest authoring schema accepted by this parser: defaults, counts and tags. */
+    public static final int AUTHORING_SCHEMA_V2 = 2;
+    /** Highest authoring schema accepted by this parser. */
+    public static final int AUTHORING_SCHEMA = AUTHORING_SCHEMA_V2;
     /** Maximum entries in one pool, shared with the frozen catalog contract. */
     public static final int MAX_ENTRIES = LootCatalog.MAX_ENTRIES_PER_POOL;
     private static final int MAX_NESTING = 16;
     private static final int MAX_ID_LENGTH = 256;
+    private static final char TAG_MARKER = '#';
     private static final Pattern NAMESPACED_ID = Pattern.compile("[a-z0-9_.-]+:[a-z0-9_./-]+");
-    private static final Set<String> POOL_FIELDS = Set.of("schemaVersion", "id", "entries");
-    private static final Set<String> ENTRY_FIELDS = Set.of("item", "pool", "weight");
+    private static final Set<String> POOL_FIELDS_V1 = Set.of("schemaVersion", "id", "entries");
+    private static final Set<String> POOL_FIELDS_V2 =
+            Set.of("schemaVersion", "id", "entries", "defaults", "tier", "category");
+    private static final List<String> V2_POOL_FIELDS = List.of("defaults", "tier", "category");
+    private static final Set<String> ENTRY_FIELDS_V1 = Set.of("item", "pool", "weight");
+    private static final Set<String> ENTRY_FIELDS_V2 = Set.of("item", "tag", "pool", "weight", "count");
+    private static final List<String> V2_ENTRY_FIELDS = List.of("tag", "count");
+    private static final Set<String> DEFAULTS_FIELDS = Set.of("weight", "count");
 
     private LootPoolParser() {}
 
-    /** Parsed pool plus every diagnostic found in the document. A pool is offered only when problems is empty. */
-    public record ParseResult(Optional<LootPool> pool, List<AuthoringProblem> problems) {
+    /** One authored entry before tag expansion; {@code count} is the already-resolved stack range. */
+    public sealed interface EntryDraft permits EntryDraft.Item, EntryDraft.Tag, EntryDraft.Pool {
+        /** Resolved weight: entry value, else file defaults, else 1. */
+        int weight();
+
+        /** Resolved stack-size range: entry value, else file defaults, else {@code [1,1]}. */
+        CountRange count();
+
+        /** Leaf that names a concrete item id. */
+        record Item(String itemId, int weight, CountRange count) implements EntryDraft {}
+
+        /** Request to splice every item of a declared tag in place, keeping weight and count. */
+        record Tag(String tagId, int weight, CountRange count) implements EntryDraft {}
+
+        /** Weighted reference to another pool declared in the same loot directory. */
+        record Pool(String poolId, int weight, CountRange count) implements EntryDraft {}
+    }
+
+    /**
+     * One parsed pool plus its authoring metadata. Entries keep declaration order; the optional
+     * {@code tier}/{@code category} are the validated words, or null when the file omits them.
+     */
+    public record PoolDraft(String id, String tier, String category, List<EntryDraft> entries) {
+        public PoolDraft {
+            Objects.requireNonNull(id, "id");
+            entries = List.copyOf(entries);
+        }
+    }
+
+    /** Parsed draft plus every diagnostic found in the document. A draft is offered only when problems is empty. */
+    public record ParseResult(Optional<PoolDraft> draft, List<AuthoringProblem> problems) {
         public ParseResult {
-            pool = Optional.ofNullable(pool).orElse(Optional.empty());
+            draft = Optional.ofNullable(draft).orElse(Optional.empty());
             problems = List.copyOf(problems);
         }
 
         public boolean valid() {
-            return pool.isPresent() && problems.isEmpty();
+            return draft.isPresent() && problems.isEmpty();
+        }
+
+        /**
+         * Compact view of a draft that needs no tag expansion, for callers that only see weighted pools.
+         * Returns empty when no draft exists or when the draft still contains tag entries, because only
+         * the directory loader can splice those into concrete items.
+         */
+        public Optional<LootPool> pool() {
+            PoolDraft present = draft.orElse(null);
+            if (present == null) return Optional.empty();
+            List<LootEntry> resolved = new ArrayList<>(present.entries().size());
+            for (EntryDraft entry : present.entries()) {
+                if (entry instanceof EntryDraft.Item item) {
+                    resolved.add(new LootEntry.ItemEntry(item.itemId(), item.weight()));
+                } else if (entry instanceof EntryDraft.Pool reference) {
+                    resolved.add(new LootEntry.PoolReference(reference.poolId(), reference.weight()));
+                } else {
+                    return Optional.empty();
+                }
+            }
+            return Optional.of(new LootPool(present.id(), List.copyOf(resolved)));
         }
     }
 
@@ -63,11 +136,15 @@ public final class LootPoolParser {
                     "document root must be a JSON object with schemaVersion, id and entries"));
         }
         List<AuthoringProblem> problems = new ArrayList<>();
+        int schema = schemaVersion(file, object, problems);
+        boolean schema1 = schema == AUTHORING_SCHEMA_V1;
+        Set<String> poolFields = schema1 ? POOL_FIELDS_V1 : POOL_FIELDS_V2;
         for (Map.Entry<String, JsonValue> member : object.fields().entrySet()) {
-            if (!POOL_FIELDS.contains(member.getKey())) {
-                problems.add(problem(file, "INVALID_POOL_FILE", "$." + member.getKey(), member.getValue(),
-                        "unknown field; allowed fields are " + new TreeSet<>(POOL_FIELDS)));
-            }
+            if (poolFields.contains(member.getKey())) continue;
+            // A schema-1 document that mentions a v2 field gets exactly one message: "needs schemaVersion 2".
+            if (schema1 && V2_POOL_FIELDS.contains(member.getKey())) continue;
+            problems.add(problem(file, "INVALID_POOL_FILE", "$." + member.getKey(), member.getValue(),
+                    "unknown field; allowed fields are " + new TreeSet<>(poolFields)));
         }
         for (String required : List.of("schemaVersion", "id", "entries")) {
             if (!object.fields().containsKey(required)) {
@@ -75,13 +152,13 @@ public final class LootPoolParser {
                         "MISSING_FIELD", "required field is missing"));
             }
         }
-
-        JsonValue schemaValue = object.fields().get("schemaVersion");
-        if (schemaValue != null) {
-            Long version = integral(schemaValue);
-            if (version == null || version != AUTHORING_SCHEMA) {
-                problems.add(problem(file, "INVALID_SCHEMA_VERSION", "$.schemaVersion", schemaValue,
-                        "schemaVersion must be the integer " + AUTHORING_SCHEMA));
+        if (schema1) {
+            for (String field : V2_POOL_FIELDS) {
+                JsonValue value = object.fields().get(field);
+                if (value != null) {
+                    problems.add(problem(file, "INVALID_POOL_FILE", "$." + field, value,
+                            "field requires schemaVersion 2; this document declares schemaVersion 1"));
+                }
             }
         }
 
@@ -91,26 +168,92 @@ public final class LootPoolParser {
             if (idValue instanceof JString text && namespacedId(text.value())) id = text.value();
             if (id == null) {
                 problems.add(problem(file, "INVALID_POOL_ID", "$.id", idValue,
-                        "id must be lowercase namespace:path, e.g. rims:pubb/weapon_roll, at most " + MAX_ID_LENGTH
+                        "id must be lowercase namespace:path, e.g. rims:pubb/rare/weapon, at most " + MAX_ID_LENGTH
                                 + " characters"));
             }
         }
 
-        List<LootEntry> entries = new ArrayList<>();
+        Integer defaultWeight = null;
+        CountRange defaultCount = null;
+        JsonValue defaultsValue = object.fields().get("defaults");
+        if (defaultsValue != null && !schema1) {
+            if (!(defaultsValue instanceof JObject defaults)) {
+                problems.add(problem(file, "INVALID_POOL_FILE", "$.defaults", defaultsValue,
+                        "defaults must be an object with an optional weight and count"));
+            } else {
+                for (Map.Entry<String, JsonValue> member : defaults.fields().entrySet()) {
+                    if (!DEFAULTS_FIELDS.contains(member.getKey())) {
+                        problems.add(problem(file, "INVALID_POOL_FILE", "$.defaults." + member.getKey(),
+                                member.getValue(), "unknown field; allowed fields are "
+                                        + new TreeSet<>(DEFAULTS_FIELDS)));
+                    }
+                }
+                JsonValue weightValue = defaults.fields().get("weight");
+                if (weightValue != null) {
+                    defaultWeight = weight(weightValue);
+                    if (defaultWeight == null) {
+                        problems.add(problem(file, "INVALID_WEIGHT", "$.defaults.weight", weightValue,
+                                weightMessage()));
+                    }
+                }
+                JsonValue countValue = defaults.fields().get("count");
+                if (countValue != null) {
+                    defaultCount = count(countValue);
+                    if (defaultCount == null) {
+                        problems.add(problem(file, "INVALID_COUNT", "$.defaults.count", countValue, countMessage()));
+                    }
+                }
+            }
+        }
+
+        String tier = null;
+        String category = null;
+        JsonValue tierValue = object.fields().get("tier");
+        JsonValue categoryValue = object.fields().get("category");
+        if (!schema1 && tierValue != null) {
+            if (tierValue instanceof JString text && LootTier.from(text.value()).isPresent()) tier = text.value();
+            if (tier == null) {
+                problems.add(problem(file, "INVALID_TIER", "$.tier", tierValue,
+                        "tier must be one of " + LootTier.ids()));
+            }
+        }
+        if (!schema1 && categoryValue != null) {
+            if (categoryValue instanceof JString text && LootCategory.from(text.value()).isPresent()) {
+                category = text.value();
+            }
+            if (category == null) {
+                problems.add(problem(file, "INVALID_CATEGORY", "$.category", categoryValue,
+                        "category must be one of " + LootCategory.ids()));
+            }
+        }
+        if (!schema1 && categoryValue != null && tierValue == null) {
+            problems.add(new AuthoringProblem(file, "$", object.line(), object.column(), "INVALID_POOL_FILE",
+                    "category requires tier; declare both for a category pool, or tier alone for a tier pool"));
+        } else if (!schema1 && tier != null && id != null && (categoryValue == null || category != null)) {
+            boolean matches = category != null ? tierPathMatches(id, tier, category) : tierIdMatches(id, tier);
+            if (!matches) {
+                problems.add(new AuthoringProblem(file, "$.id", object.line(), object.column(), "TIER_ID_MISMATCH",
+                        "id must read <namespace>/" + tier + (category != null ? "/" + category : "")
+                                + " when tier" + (category != null ? "/category are" : " is") + " declared, got " + id));
+            }
+        }
+
+        List<EntryDraft> entries = new ArrayList<>();
         JsonValue entriesValue = object.fields().get("entries");
         if (entriesValue != null) {
             if (!(entriesValue instanceof JArray array)) {
                 problems.add(problem(file, "INVALID_POOL_FILE", "$.entries", entriesValue,
-                        "entries must be an array of entry objects"));
+                        "entries must be an array of entries"));
             } else if (array.items().isEmpty()) {
                 problems.add(problem(file, "EMPTY_POOL", "$.entries", entriesValue,
-                        "entries must declare at least one item or pool reference"));
+                        "entries must declare at least one item, tag or pool reference"));
             } else if (array.items().size() > MAX_ENTRIES) {
                 problems.add(problem(file, "TOO_MANY_ENTRIES", "$.entries", entriesValue,
                         "entry count " + array.items().size() + " exceeds " + MAX_ENTRIES));
             } else {
                 for (int index = 0; index < array.items().size(); index++) {
-                    LootEntry entry = parseEntry(file, "$.entries[" + index + "]", array.items().get(index), problems);
+                    EntryDraft entry = parseEntry(file, "$.entries[" + index + "]", array.items().get(index),
+                            schema, defaultWeight, defaultCount, problems);
                     if (entry != null) entries.add(entry);
                 }
             }
@@ -118,69 +261,128 @@ public final class LootPoolParser {
 
         if (!problems.isEmpty()) return new ParseResult(Optional.empty(), problems);
         try {
-            return new ParseResult(Optional.of(new LootPool(id, List.copyOf(entries))), List.of());
+            return new ParseResult(Optional.of(new PoolDraft(id, tier, category, List.copyOf(entries))), List.of());
         } catch (RuntimeException unexpected) {
             return invalid(file, new AuthoringProblem(file, "$", object.line(), object.column(), "INVALID_POOL_FILE",
                     "pool could not be built: " + String.valueOf(unexpected.getMessage())));
         }
     }
 
-    private static LootEntry parseEntry(String file, String path, JsonValue value, List<AuthoringProblem> problems) {
+    /* Schema selection is a document-level decision: a wrong version is reported once, then the rest of the
+       document is checked with the newest grammar so the operator does not get cascading "needs v2" noise. */
+    private static int schemaVersion(String file, JObject object, List<AuthoringProblem> problems) {
+        JsonValue value = object.fields().get("schemaVersion");
+        if (value == null) return AUTHORING_SCHEMA_V2;
+        Long parsed = integral(value);
+        if (parsed != null && parsed == AUTHORING_SCHEMA_V1) return AUTHORING_SCHEMA_V1;
+        if (parsed == null || parsed != AUTHORING_SCHEMA_V2) {
+            problems.add(problem(file, "INVALID_SCHEMA_VERSION", "$.schemaVersion", value,
+                    "schemaVersion must be the integer 1 or 2"));
+        }
+        return AUTHORING_SCHEMA_V2;
+    }
+
+    private static EntryDraft parseEntry(String file, String path, JsonValue value, int schema,
+            Integer defaultWeight, CountRange defaultCount, List<AuthoringProblem> problems) {
+        boolean schema1 = schema == AUTHORING_SCHEMA_V1;
+        if (value instanceof JString shorthand) {
+            if (schema1) {
+                problems.add(problem(file, "INVALID_POOL_FILE", path, shorthand,
+                        "string entries require schemaVersion 2; this document declares schemaVersion 1"));
+                return null;
+            }
+            if (!namespacedId(shorthand.value())) {
+                problems.add(problem(file, "INVALID_ITEM_ID", path, shorthand,
+                        "string entry must be a lowercase namespaced item id such as rims:pubb/emt_launcher"));
+                return null;
+            }
+            return new EntryDraft.Item(shorthand.value(), defaultWeight == null ? 1 : defaultWeight,
+                    defaultCount == null ? CountRange.exact(1) : defaultCount);
+        }
         if (!(value instanceof JObject entry)) {
             problems.add(problem(file, "INVALID_POOL_FILE", path, value,
-                    "entry must be an object with exactly one of item or pool and an integer weight"));
+                    "entry must be an item id string or an object with exactly one of item, tag or pool"));
             return null;
         }
+        Set<String> entryFields = schema1 ? ENTRY_FIELDS_V1 : ENTRY_FIELDS_V2;
         for (Map.Entry<String, JsonValue> member : entry.fields().entrySet()) {
-            if (!ENTRY_FIELDS.contains(member.getKey())) {
-                problems.add(problem(file, "INVALID_POOL_FILE", path + "." + member.getKey(), member.getValue(),
-                        "unknown field; allowed fields are " + new TreeSet<>(ENTRY_FIELDS)));
+            if (entryFields.contains(member.getKey())) continue;
+            if (schema1 && V2_ENTRY_FIELDS.contains(member.getKey())) continue;
+            problems.add(problem(file, "INVALID_POOL_FILE", path + "." + member.getKey(), member.getValue(),
+                    "unknown field; allowed fields are " + new TreeSet<>(entryFields)));
+        }
+        if (schema1) {
+            for (String field : V2_ENTRY_FIELDS) {
+                JsonValue extra = entry.fields().get(field);
+                if (extra != null) {
+                    problems.add(problem(file, "INVALID_POOL_FILE", path + "." + field, extra,
+                            "field requires schemaVersion 2; this document declares schemaVersion 1"));
+                }
             }
         }
         JsonValue itemValue = entry.fields().get("item");
+        JsonValue tagValue = entry.fields().get("tag");
         JsonValue poolValue = entry.fields().get("pool");
-        boolean leaf = itemValue != null;
-        boolean nested = poolValue != null;
+        int bindings = (itemValue == null ? 0 : 1) + (tagValue == null ? 0 : 1) + (poolValue == null ? 0 : 1);
         boolean rejected = false;
-        if (leaf == nested) {
-            problems.add(problem(file, "INVALID_ENTRY_BINDING", path, entry, leaf
-                    ? "entry must declare only one of item or pool, not both"
-                    : "entry must declare exactly one of item or pool"));
+        if (bindings != 1) {
+            problems.add(problem(file, "INVALID_ENTRY_BINDING", path, entry, bindings == 0
+                    ? "entry must declare exactly one of item, tag or pool"
+                    : "entry must declare only one of item, tag or pool, not " + bindings));
             rejected = true;
         }
         Integer weight = null;
         JsonValue weightValue = entry.fields().get("weight");
         if (weightValue == null) {
-            problems.add(new AuthoringProblem(file, path + ".weight", entry.line(), entry.column(),
-                    "MISSING_FIELD", "weight is required"));
-            rejected = true;
+            if (schema1) {
+                problems.add(new AuthoringProblem(file, path + ".weight", entry.line(), entry.column(),
+                        "MISSING_FIELD", "weight is required"));
+                rejected = true;
+            }
         } else {
             weight = weight(weightValue);
             if (weight == null) {
-                problems.add(problem(file, "INVALID_WEIGHT", path + ".weight", weightValue,
-                        "weight must be an integer in " + LootCatalog.MIN_WEIGHT + ".." + LootCatalog.MAX_WEIGHT
-                                + "; fractions, exponents and quoted numbers are rejected"));
+                problems.add(problem(file, "INVALID_WEIGHT", path + ".weight", weightValue, weightMessage()));
                 rejected = true;
             }
         }
-        if (leaf) {
-            String itemId = null;
-            if (itemValue instanceof JString text && namespacedId(text.value())) itemId = text.value();
+        CountRange count = null;
+        JsonValue countValue = entry.fields().get("count");
+        if (countValue != null && !schema1) {
+            count = count(countValue);
+            if (count == null) {
+                problems.add(problem(file, "INVALID_COUNT", path + ".count", countValue, countMessage()));
+                rejected = true;
+            }
+        }
+        int resolvedWeight = weight == null ? (defaultWeight == null ? 1 : defaultWeight) : weight;
+        CountRange resolvedCount = count != null ? count : (defaultCount == null ? CountRange.exact(1) : defaultCount);
+        if (itemValue != null) {
+            String itemId = itemValue instanceof JString text && namespacedId(text.value()) ? text.value() : null;
             if (itemId == null) {
                 problems.add(problem(file, "INVALID_ITEM_ID", path + ".item", itemValue,
                         "item must be a lowercase namespaced item id such as rims:pubb/emt_launcher"));
-            } else if (!rejected) {
-                return new LootEntry.ItemEntry(itemId, weight);
+                return null;
             }
-        } else if (nested) {
-            String poolId = null;
-            if (poolValue instanceof JString text && namespacedId(text.value())) poolId = text.value();
+            return rejected ? null : new EntryDraft.Item(itemId, resolvedWeight, resolvedCount);
+        }
+        if (tagValue != null) {
+            String tagId = tagValue instanceof JString text ? tagId(text.value()) : null;
+            if (tagId == null) {
+                problems.add(problem(file, "INVALID_TAG_ID", path + ".tag", tagValue,
+                        "tag must be written as #namespace:path, e.g. #rims:pubb/swords"));
+                return null;
+            }
+            return rejected ? null : new EntryDraft.Tag(tagId, resolvedWeight, resolvedCount);
+        }
+        if (poolValue != null) {
+            String poolId = poolValue instanceof JString text && namespacedId(text.value()) ? text.value() : null;
             if (poolId == null) {
                 problems.add(problem(file, "INVALID_REFERENCE_ID", path + ".pool", poolValue,
                         "pool must be a lowercase namespaced pool id declared in another loot file"));
-            } else if (!rejected) {
-                return new LootEntry.PoolReference(poolId, weight);
+                return null;
             }
+            return rejected ? null : new EntryDraft.Pool(poolId, resolvedWeight, resolvedCount);
         }
         return null;
     }
@@ -193,9 +395,30 @@ public final class LootPoolParser {
         return new AuthoringProblem(file, path, at.line(), at.column(), code, message);
     }
 
-    private static boolean namespacedId(String value) {
+    /** True when {@code value} is a lowercase {@code namespace:path} id; shared with the tags-file reader. */
+    static boolean namespacedId(String value) {
         return value != null && !value.isEmpty() && value.length() <= MAX_ID_LENGTH
                 && NAMESPACED_ID.matcher(value).matches();
+    }
+
+    /* Tiered ids read <namespace>/<tier>/<category>; the namespace prefix itself must be a namespaced id. */
+    private static boolean tierIdMatches(String id, String tier) {
+        String suffix = "/" + tier;
+        if (!id.endsWith(suffix)) return false;
+        return namespacedId(id.substring(0, id.length() - suffix.length()));
+    }
+
+    private static boolean tierPathMatches(String id, String tier, String category) {
+        String suffix = "/" + tier + "/" + category;
+        if (!id.endsWith(suffix)) return false;
+        return namespacedId(id.substring(0, id.length() - suffix.length()));
+    }
+
+    /* A tag entry is written with a leading '#'; the declared tag id itself never carries it. */
+    private static String tagId(String raw) {
+        if (raw == null || raw.length() < 2 || raw.charAt(0) != TAG_MARKER) return null;
+        String id = raw.substring(1);
+        return namespacedId(id) ? id : null;
     }
 
     private static Integer weight(JsonValue value) {
@@ -205,8 +428,40 @@ public final class LootPoolParser {
         return parsed.intValue();
     }
 
-    /** Accepts only a plain JSON integer with no fraction or exponent; anything else is not a weight. */
-    private static Long integral(JsonValue value) {
+    private static String weightMessage() {
+        return "weight must be an integer in " + LootCatalog.MIN_WEIGHT + ".." + LootCatalog.MAX_WEIGHT
+                + "; fractions, exponents and quoted numbers are rejected";
+    }
+
+    private static String countMessage() {
+        return "count must be an integer in " + CountRange.MIN_COUNT + ".." + CountRange.MAX_COUNT
+                + " or [min,max] with min<=max, e.g. 1 or [16, 32]";
+    }
+
+    /* Count accepts both spellings: the integer n and the two-element array [min, max]. */
+    private static CountRange count(JsonValue value) {
+        if (value instanceof JNumber) {
+            Long exact = integral(value);
+            return exact == null ? null : range(exact, exact);
+        }
+        if (value instanceof JArray array && array.items().size() == 2) {
+            Long min = integral(array.items().get(0));
+            Long max = integral(array.items().get(1));
+            if (min == null || max == null) return null;
+            return range(min, max);
+        }
+        return null;
+    }
+
+    private static CountRange range(long min, long max) {
+        if (min < CountRange.MIN_COUNT || min > CountRange.MAX_COUNT) return null;
+        if (max < CountRange.MIN_COUNT || max > CountRange.MAX_COUNT) return null;
+        if (min > max) return null;
+        return new CountRange((int) min, (int) max);
+    }
+
+    /** Accepts only a plain JSON integer with no fraction or exponent; anything else is not a number here. */
+    static Long integral(JsonValue value) {
         if (!(value instanceof JNumber number)) return null;
         String raw = number.raw();
         if (!raw.matches("-?(0|[1-9][0-9]*)")) return null;
@@ -229,28 +484,27 @@ public final class LootPoolParser {
         }
         return true;
     }
-
-    private sealed interface JsonValue permits JObject, JArray, JString, JNumber, JLiteral {
+    sealed interface JsonValue permits JObject, JArray, JString, JNumber, JLiteral {
         int line();
 
         int column();
     }
 
-    private record JObject(Map<String, JsonValue> fields, int line, int column) implements JsonValue {}
+    record JObject(Map<String, JsonValue> fields, int line, int column) implements JsonValue {}
 
-    private record JArray(List<JsonValue> items, int line, int column) implements JsonValue {}
+    record JArray(List<JsonValue> items, int line, int column) implements JsonValue {}
 
-    private record JString(String value, int line, int column) implements JsonValue {}
+    record JString(String value, int line, int column) implements JsonValue {}
 
-    private record JNumber(String raw, int line, int column) implements JsonValue {}
+    record JNumber(String raw, int line, int column) implements JsonValue {}
 
     /** {@code true}, {@code false} and {@code null}: values that are never valid at any position here. */
-    private record JLiteral(String raw, int line, int column) implements JsonValue {}
+    record JLiteral(String raw, int line, int column) implements JsonValue {}
 
-    private static final class SyntaxError extends RuntimeException {
-        private final int line;
-        private final int column;
-        private final String code;
+    static final class SyntaxError extends RuntimeException {
+        final int line;
+        final int column;
+        final String code;
 
         SyntaxError(String code, int line, int column, String message) {
             super(message);
@@ -260,7 +514,7 @@ public final class LootPoolParser {
         }
     }
 
-    private static final class JsonReader {
+    static final class JsonReader {
         private final String input;
         private int position;
         private int line = 1;

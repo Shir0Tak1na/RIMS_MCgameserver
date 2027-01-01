@@ -1,20 +1,26 @@
 package io.github.shir0tak1na.rims.services.loot;
 
+import io.github.shir0tak1na.rims.api.loot.CountRange;
+import io.github.shir0tak1na.rims.api.loot.LootTable;
 import io.github.shir0tak1na.rims.api.runtime.DataValidationException;
 import io.github.shir0tak1na.rims.api.runtime.LootCatalog;
 import io.github.shir0tak1na.rims.api.runtime.LootPool;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Server-independent owner of the active loot catalogue.
+ * Server-independent owner of the active loot table.
  *
- * <p>Publication is all-or-nothing: authoring diagnostics from the {@link Source} and frozen
- * {@code LootCatalog.compile} rejections are collected into one report, and a rejected attempt never
- * touches the last good catalogue or advances the generation. The host touches Minecraft types not at
- * all, so it runs unchanged in a plain JVM test; the server thread rule is a caller obligation.
+ * <p>Publication is all-or-nothing: authoring diagnostics from the {@link Source}, frozen
+ * {@code LootCatalog.compile} rejections and the v2 count checks of {@link LootTable#compile} are
+ * collected into one report, and a rejected attempt never touches the last good table or advances the
+ * generation. The host touches Minecraft types not at all, so it runs unchanged in a plain JVM test;
+ * the server thread rule is a caller obligation.
  */
 public final class LootCatalogHost {
     /** Supplies a fresh authoring report for every reload; the host never caches file contents. */
@@ -24,14 +30,25 @@ public final class LootCatalogHost {
     }
 
     /**
-     * One authoring attempt: the candidate drafts, already formatted diagnostics, and the number of
-     * files the source inspected for operator feedback.
+     * One authoring attempt: the candidate drafts, their stack-size ranges, the already formatted
+     * diagnostics, and the number of files the source inspected for operator feedback.
      */
-    public record LoadReport(List<LootPool> pools, List<String> diagnostics, int filesRead) {
+    public record LoadReport(List<LootPool> pools, Map<String, List<CountRange>> counts,
+                             List<String> diagnostics, int filesRead) {
         public LoadReport {
             pools = List.copyOf(pools);
+            LinkedHashMap<String, List<CountRange>> countCopy = new LinkedHashMap<>();
+            for (Map.Entry<String, List<CountRange>> member : counts.entrySet()) {
+                countCopy.put(member.getKey(), List.copyOf(member.getValue()));
+            }
+            counts = Collections.unmodifiableMap(countCopy);
             diagnostics = List.copyOf(diagnostics);
             if (filesRead < 0) throw new IllegalArgumentException("filesRead must be non-negative");
+        }
+
+        /** A report whose pools all use the default {@code [1,1]} counts, i.e. a plain weighted pool set. */
+        public LoadReport(List<LootPool> pools, List<String> diagnostics, int filesRead) {
+            this(pools, Map.of(), diagnostics, filesRead);
         }
     }
 
@@ -44,22 +61,22 @@ public final class LootCatalogHost {
     }
 
     private final Source source;
-    private volatile LootCatalog active;
+    private volatile LootTable active;
     private volatile long generation;
 
     public LootCatalogHost(Source source) {
         this.source = Objects.requireNonNull(source, "source");
     }
 
-    /** Returns the last fully validated catalogue, or empty before the first successful publication. */
-    public Optional<LootCatalog> current() {
+    /** Returns the last fully validated table, or empty before the first successful publication. */
+    public Optional<LootTable> current() {
         return Optional.ofNullable(active);
     }
 
-    /** Identity of the active catalogue, or empty before the first successful publication. */
+    /** Identity of the active table (catalog + counts), or empty before the first successful publication. */
     public Optional<String> contentHash() {
-        LootCatalog catalogue = active;
-        return catalogue == null ? Optional.empty() : Optional.of(catalogue.contentHash());
+        LootTable table = active;
+        return table == null ? Optional.empty() : Optional.of(table.contentHash());
     }
 
     /** Number of successful publications so far; 0 means nothing was ever published. */
@@ -67,20 +84,21 @@ public final class LootCatalogHost {
         return generation;
     }
 
-    /** Pool count of the active catalogue, or 0 before the first publication. */
+    /** Pool count of the active table, or 0 before the first publication. */
     public int poolCount() {
-        LootCatalog catalogue = active;
-        return catalogue == null ? 0 : catalogue.poolCount();
+        LootTable table = active;
+        return table == null ? 0 : table.poolCount();
     }
 
-    /** Must be called on the server thread. A failed attempt is observational only and keeps the active catalogue. */
+    /** Must be called on the server thread. A failed attempt is observational only and keeps the active table. */
     public synchronized ReloadResult reload() {
         LoadReport report = source.load();
         List<String> diagnostics = new ArrayList<>(report.diagnostics());
-        LootCatalog candidate = null;
+        LootTable candidate = null;
         if (diagnostics.isEmpty()) {
             try {
-                candidate = LootCatalog.compile(report.pools());
+                LootCatalog catalogue = LootCatalog.compile(report.pools());
+                candidate = LootTable.compile(catalogue, report.counts());
             } catch (DataValidationException rejected) {
                 diagnostics.add("<runtime> [" + rejected.code() + "] " + rejected.path() + ": " + rejected.getMessage());
             }

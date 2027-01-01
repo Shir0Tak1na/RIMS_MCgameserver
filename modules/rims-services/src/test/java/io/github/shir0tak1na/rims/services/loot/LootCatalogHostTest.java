@@ -8,6 +8,8 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import io.github.shir0tak1na.rims.api.loot.CountRange;
+import io.github.shir0tak1na.rims.api.loot.LootTable;
 import io.github.shir0tak1na.rims.api.runtime.LootCatalog;
 import io.github.shir0tak1na.rims.api.runtime.LootEntry;
 import io.github.shir0tak1na.rims.api.runtime.LootPool;
@@ -15,6 +17,7 @@ import io.github.shir0tak1na.rims.services.loot.LootCatalogHost.LoadReport;
 import io.github.shir0tak1na.rims.services.loot.LootCatalogHost.ReloadResult;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
@@ -66,16 +69,16 @@ class LootCatalogHostTest {
         assertEquals(2, first.activePools());
         assertEquals(2, first.filesRead());
         assertTrue(first.diagnostics().isEmpty());
-        LootCatalog catalogue = host.current().orElseThrow();
-        assertEquals(catalogue.contentHash(), first.contentHash());
-        assertEquals(catalogue.contentHash(), host.contentHash().orElseThrow());
+        LootTable table = host.current().orElseThrow();
+        assertEquals(table.contentHash(), first.contentHash());
+        assertEquals(table.contentHash(), host.contentHash().orElseThrow());
         assertEquals(2, host.poolCount());
 
         ReloadResult second = host.reload();
         assertTrue(second.accepted());
         assertEquals(2, second.activeGeneration());
         assertEquals(first.contentHash(), second.contentHash());
-        assertNotSame(catalogue, host.current().orElseThrow());
+        assertNotSame(table, host.current().orElseThrow());
     }
 
     @Test void rejectedAuthoringReportKeepsTheLastGoodCatalogueAndGeneration() {
@@ -84,7 +87,7 @@ class LootCatalogHostTest {
         LootCatalogHost host = new LootCatalogHost(source);
         ReloadResult accepted = host.reload();
         assertTrue(accepted.accepted());
-        LootCatalog good = host.current().orElseThrow();
+        LootTable good = host.current().orElseThrow();
 
         source.next = new LoadReport(List.of(pool("rims:pubb/broken", item("rims:a/coin", 1))),
                 List.of("broken.json:1:1 $ [INVALID_JSON] unexpected end of input"), 1);
@@ -130,7 +133,7 @@ class LootCatalogHostTest {
     @Test void concurrentReadersAlwaysSeeThePublishedCatalogue() throws Exception {
         LootCatalogHost host = new LootCatalogHost(() -> report(1, pool("rims:pubb/a", item("rims:a/coin", 3))));
         assertTrue(host.reload().accepted());
-        LootCatalog published = host.current().orElseThrow();
+        LootTable published = host.current().orElseThrow();
         int threads = 8;
         int perThread = 25;
         ExecutorService readers = Executors.newFixedThreadPool(threads);
@@ -166,10 +169,61 @@ class LootCatalogHostTest {
         assertTrue(result.accepted());
         assertEquals(0, result.activePools());
         assertEquals(1, result.activeGeneration());
-        assertEquals(LootCatalog.compile(List.of()).contentHash(), result.contentHash());
+        assertEquals(LootTable.compile(LootCatalog.compile(List.of()), Map.of()).contentHash(),
+                result.contentHash());
     }
 
     @Test void requiresASource() {
         assertThrows(NullPointerException.class, () -> new LootCatalogHost(null));
+    }
+
+    @Test void publishesTheCountRangesOfEveryPoolAndPadsTheRest() {
+        LootCatalogHost host = new LootCatalogHost(() -> new LoadReport(
+                List.of(pool("rims:pubb/a", item("rims:a/coin", 3)), pool("rims:pubb/b", item("rims:a/gem", 1))),
+                Map.of("rims:pubb/a", List.of(new CountRange(2, 16))), List.of(), 2));
+        ReloadResult result = host.reload();
+        assertTrue(result.accepted(), () -> result.diagnostics().toString());
+        LootTable table = host.current().orElseThrow();
+        assertEquals(List.of(new CountRange(2, 16)), table.counts("rims:pubb/a"));
+        assertEquals(List.of(CountRange.exact(1)), table.counts("rims:pubb/b"));
+        assertEquals(2, host.poolCount());
+        assertEquals(2, table.catalog().poolCount());
+    }
+
+    @Test void misalignedCountsAreRejectedAndKeepThePreviousTable() {
+        MutableSource source = new MutableSource();
+        source.next = new LoadReport(List.of(pool("rims:pubb/a", item("rims:a/coin", 3))),
+                Map.of("rims:pubb/a", List.of(new CountRange(2, 4))), List.of(), 1);
+        LootCatalogHost host = new LootCatalogHost(source);
+        assertTrue(host.reload().accepted());
+        LootTable good = host.current().orElseThrow();
+
+        source.next = new LoadReport(List.of(pool("rims:pubb/a", item("rims:a/coin", 3))),
+                Map.of("rims:pubb/a", List.of(CountRange.exact(1), CountRange.exact(1))), List.of(), 1);
+        ReloadResult rejected = host.reload();
+        assertFalse(rejected.accepted());
+        assertEquals(1, rejected.activeGeneration());
+        assertEquals(1, rejected.activePools());
+        assertEquals(1, rejected.diagnostics().size());
+        assertTrue(rejected.diagnostics().getFirst().contains("[TOO_MANY_ENTRIES]"),
+                () -> rejected.diagnostics().toString());
+        assertEquals(good.contentHash(), rejected.contentHash());
+        assertSame(good, host.current().orElseThrow());
+        assertEquals(1, host.generation());
+        assertEquals(List.of(new CountRange(2, 4)), host.current().orElseThrow().counts("rims:pubb/a"));
+    }
+
+    @Test void contentHashTracksCountsNotOnlyTheCatalog() {
+        LootCatalogHost tiny = new LootCatalogHost(() -> new LoadReport(
+                List.of(pool("rims:pubb/a", item("rims:a/coin", 3))),
+                Map.of("rims:pubb/a", List.of(CountRange.exact(1))), List.of(), 1));
+        LootCatalogHost big = new LootCatalogHost(() -> new LoadReport(
+                List.of(pool("rims:pubb/a", item("rims:a/coin", 3))),
+                Map.of("rims:pubb/a", List.of(new CountRange(16, 32))), List.of(), 1));
+        assertTrue(tiny.reload().accepted());
+        assertTrue(big.reload().accepted());
+        assertEquals(tiny.current().orElseThrow().catalog().contentHash(),
+                big.current().orElseThrow().catalog().contentHash());
+        assertNotEquals(tiny.contentHash(), big.contentHash());
     }
 }

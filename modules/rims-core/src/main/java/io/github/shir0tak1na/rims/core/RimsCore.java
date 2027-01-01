@@ -86,7 +86,7 @@ public final class RimsCore implements ModInitializer {
         LootPackLoader.LoadResult loaded = LootPackLoader.load(lootDirectory);
         List<String> diagnostics = new ArrayList<>();
         for (AuthoringProblem problem : loaded.problems()) diagnostics.add(problem.format());
-        return new LootCatalogHost.LoadReport(loaded.pools(), diagnostics, loaded.filesRead());
+        return new LootCatalogHost.LoadReport(loaded.pools(), loaded.counts(), diagnostics, loaded.filesRead());
     }
 
     private static Optional<Tool> resolvePubbTool(RimsItemHost host, ItemStack stack) {

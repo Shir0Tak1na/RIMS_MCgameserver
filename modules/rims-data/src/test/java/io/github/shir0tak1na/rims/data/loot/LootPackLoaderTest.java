@@ -5,10 +5,13 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import io.github.shir0tak1na.rims.api.loot.CountRange;
+import io.github.shir0tak1na.rims.api.runtime.LootEntry;
 import io.github.shir0tak1na.rims.api.runtime.LootPool;
 import io.github.shir0tak1na.rims.data.item.AuthoringProblem;
 import io.github.shir0tak1na.rims.data.loot.LootPackLoader.LoadResult;
 import java.io.IOException;
+import java.util.Arrays;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -39,7 +42,7 @@ class LootPackLoaderTest {
         Files.writeString(dir.resolve(name), text, StandardCharsets.UTF_8);
     }
 
-    @Test void loadsEveryImmediateJsonFileSortedByFilename() throws IOException {
+    @Test void loadsEveryJsonFileRecursivelySortedByRelativePath() throws IOException {
         write("b_common.json", pool("rims:pubb/common", item("rims:a/coin", 4)));
         write("a_roll.json", pool("rims:pubb/roll", item("rims:a/coin", 1) + "," + reference("rims:pubb/common", 5)));
         write("notes.txt", "not json");
@@ -48,8 +51,9 @@ class LootPackLoaderTest {
         LoadResult result = LootPackLoader.load(dir);
         assertTrue(result.isClean(), () -> result.problems().toString());
         assertFalse(result.missingDirectory());
-        assertEquals(2, result.filesRead());
-        assertEquals(List.of("rims:pubb/roll", "rims:pubb/common"), result.pools().stream().map(LootPool::id).toList());
+        assertEquals(3, result.filesRead());
+        assertEquals(List.of("rims:pubb/roll", "rims:pubb/common", "rims:ignored/nested"),
+                result.pools().stream().map(LootPool::id).toList());
         assertEquals(2, result.pools().getFirst().entries().size());
         assertThrows(UnsupportedOperationException.class, () -> result.pools().add(result.pools().getFirst()));
     }
@@ -144,5 +148,87 @@ class LootPackLoaderTest {
 
     @Test void requiresANonNullDirectory() {
         assertThrows(NullPointerException.class, () -> LootPackLoader.load(null));
+    }
+
+    /* --- authoring schema 2: tags.json, in-place expansion and aligned count vectors --- */
+
+    private static String pool2(String id, String defaults, String entries) {
+        return "{\"schemaVersion\":2,\"id\":\"" + id + "\"," + (defaults.isEmpty() ? "" : defaults + ",")
+                + "\"entries\":[" + entries + "]}";
+    }
+
+    private static String tags(String tagId, String... items) {
+        return "{\"schemaVersion\":1,\"tags\":{\"" + tagId + "\":["
+                + String.join(",", Arrays.stream(items).map(item -> "\"" + item + "\"").toList())
+                + "]}}";
+    }
+
+    @Test void expandsTagsInPlaceAndKeepsEntryWeightAndCount() throws IOException {
+        write("tags.json", tags("rims:pubb/swords", "minecraft:iron_sword", "minecraft:diamond_sword"));
+        write("a_pool.json", pool2("rims:pubb/rare/weapon", "\"defaults\":{\"weight\":10,\"count\":[2,4]}",
+                "\"rims:interfere_pollution\","
+                        + "{\"tag\":\"#rims:pubb/swords\",\"weight\":5},"
+                        + "{\"item\":\"minecraft:arrow\",\"count\":[16,32]}"));
+        LoadResult result = LootPackLoader.load(dir);
+        assertTrue(result.isClean(), () -> result.problems().toString());
+        assertEquals(1, result.filesRead());
+        assertEquals(List.of("rims:pubb/rare/weapon"), result.pools().stream().map(LootPool::id).toList());
+        LootPool pool = result.pools().getFirst();
+        assertEquals(List.of("rims:interfere_pollution", "minecraft:iron_sword", "minecraft:diamond_sword",
+                "minecraft:arrow"),
+                pool.entries().stream().map(entry -> ((LootEntry.ItemEntry) entry).itemId()).toList());
+        assertEquals(List.of(10, 5, 5, 10), pool.entries().stream().map(entry -> entry.weight()).toList());
+        assertEquals(List.of(new CountRange(2, 4), new CountRange(2, 4), new CountRange(2, 4),
+                new CountRange(16, 32)),
+                result.counts("rims:pubb/rare/weapon"));
+        assertEquals(pool.entries().size(), result.counts("rims:pubb/rare/weapon").size());
+        assertEquals(List.of(), result.counts("rims:pubb/unknown"));
+    }
+
+    @Test void unknownTagsAreReportedAtTheAuthoringEntryIndex() throws IOException {
+        write("a_pool.json", pool2("rims:pubb/rare/weapon", "",
+                "\"rims:a/x\",{\"tag\":\"#rims:pubb/missing\"}"));
+        LoadResult result = LootPackLoader.load(dir);
+        assertFalse(result.isClean());
+        assertEquals(List.of("UNKNOWN_TAG"), codes(result));
+        assertEquals("$.entries[1].tag", result.problems().getFirst().path());
+        assertEquals("a_pool.json", result.problems().getFirst().file());
+    }
+
+    @Test void tagsFileIsNeverLoadedAsAPool() throws IOException {
+        write("tags.json", tags("rims:pubb/swords", "minecraft:iron_sword"));
+        LoadResult onlyTags = LootPackLoader.load(dir);
+        assertFalse(onlyTags.isClean());
+        assertEquals(List.of("LOOT_DIRECTORY_EMPTY"), codes(onlyTags));
+        assertEquals(0, onlyTags.filesRead());
+
+        write("a_pool.json", pool("rims:pubb/common", item("rims:a/coin", 1)));
+        LoadResult withPool = LootPackLoader.load(dir);
+        assertTrue(withPool.isClean(), () -> withPool.problems().toString());
+        assertEquals(1, withPool.filesRead());
+        assertEquals(List.of("rims:pubb/common"), withPool.pools().stream().map(LootPool::id).toList());
+    }
+
+    @Test void invalidTagDeclarationsRejectTheWholeDirectory() throws IOException {
+        write("a_pool.json", pool2("rims:pubb/rare/weapon", "", "{\"tag\":\"#rims:pubb/swords\"}"));
+        write("tags.json", "{\"schemaVersion\":1,\"tags\":{\"rims:pubb/swords\":[]}}");
+        LoadResult emptyTag = LootPackLoader.load(dir);
+        assertEquals(List.of("EMPTY_TAG"), codes(emptyTag));
+        assertEquals("tags.json", emptyTag.problems().getFirst().file());
+
+        write("tags.json", "{ not json");
+        LoadResult broken = LootPackLoader.load(dir);
+        assertEquals(List.of("INVALID_TAGS_FILE"), codes(broken));
+        assertEquals("tags.json", broken.problems().getFirst().file());
+
+        write("tags.json", tags("rims:pubb/swords", "minecraft:iron_sword", "minecraft:iron_sword"));
+        assertEquals(List.of("DUPLICATE_TAG_ITEM"), codes(LootPackLoader.load(dir)));
+    }
+
+    @Test void versionOnePoolsAreAlignedWithTheDefaultCount() throws IOException {
+        write("a_pool.json", pool("rims:pubb/common", item("rims:a/coin", 4) + "," + item("rims:a/gem", 2)));
+        LoadResult result = LootPackLoader.load(dir);
+        assertTrue(result.isClean(), () -> result.problems().toString());
+        assertEquals(List.of(CountRange.exact(1), CountRange.exact(1)), result.counts("rims:pubb/common"));
     }
 }

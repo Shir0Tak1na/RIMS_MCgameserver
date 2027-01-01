@@ -84,12 +84,26 @@ REQUIRED_CLASSES = {
     'io/github/shir0tak1na/rims/services/item/RimsItemRegistry.class': 'rims-services',
     'io/github/shir0tak1na/rims/services/item/RimsItemRegistry$CompiledItem.class': 'rims-services',
     'io/github/shir0tak1na/rims/services/item/RimsItemService.class': 'rims-services',
-    # Loot pool authoring v1: strict parser, directory loader, publish host and starter pack.
+    # Loot table v2 contracts: stack-size ranges and the catalog + counts identity.
+    'io/github/shir0tak1na/rims/api/loot/CountRange.class': 'rims-api',
+    'io/github/shir0tak1na/rims/api/loot/LootTable.class': 'rims-api',
+    # Loot pool authoring v1/v2: strict parser, tags, directory loader, publish host and starter pack.
     'io/github/shir0tak1na/rims/core/LootStarterPack.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsLootCommands.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsLootFormat.class': 'rims-core',
+    'io/github/shir0tak1na/rims/data/loot/LootCategory.class': 'rims-data',
     'io/github/shir0tak1na/rims/data/loot/LootPackLoader.class': 'rims-data',
+    'io/github/shir0tak1na/rims/data/loot/LootPackLoader$Expanded.class': 'rims-data',
     'io/github/shir0tak1na/rims/data/loot/LootPackLoader$LoadResult.class': 'rims-data',
     'io/github/shir0tak1na/rims/data/loot/LootPoolParser.class': 'rims-data',
+    'io/github/shir0tak1na/rims/data/loot/LootPoolParser$EntryDraft.class': 'rims-data',
+    'io/github/shir0tak1na/rims/data/loot/LootPoolParser$EntryDraft$Item.class': 'rims-data',
+    'io/github/shir0tak1na/rims/data/loot/LootPoolParser$EntryDraft$Pool.class': 'rims-data',
+    'io/github/shir0tak1na/rims/data/loot/LootPoolParser$EntryDraft$Tag.class': 'rims-data',
+    'io/github/shir0tak1na/rims/data/loot/LootPoolParser$PoolDraft.class': 'rims-data',
+    'io/github/shir0tak1na/rims/data/loot/LootTags.class': 'rims-data',
+    'io/github/shir0tak1na/rims/data/loot/LootTags$Result.class': 'rims-data',
+    'io/github/shir0tak1na/rims/data/loot/LootTier.class': 'rims-data',
     'io/github/shir0tak1na/rims/data/loot/LootPoolParser$JArray.class': 'rims-data',
     'io/github/shir0tak1na/rims/data/loot/LootPoolParser$JLiteral.class': 'rims-data',
     'io/github/shir0tak1na/rims/data/loot/LootPoolParser$JNumber.class': 'rims-data',
@@ -135,6 +149,7 @@ REQUIRED_RESOURCES = {
     'io/github/shir0tak1na/rims/core/starter-items/qilin_bow.json': 'rims-core',
     'io/github/shir0tak1na/rims/core/starter-items/disarm_rod.json': 'rims-core',
     'io/github/shir0tak1na/rims/core/starter-loot/pubb_interference.json': 'rims-core',
+    'io/github/shir0tak1na/rims/core/starter-loot/tags.json': 'rims-core',
 }
 
 

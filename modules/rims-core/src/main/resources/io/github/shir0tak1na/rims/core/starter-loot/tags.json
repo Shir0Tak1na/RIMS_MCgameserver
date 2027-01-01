@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "tags": {
+    "rims:pubb/interference_weapons": [
+      "rims:interfere_pollution",
+      "rims:interfere_erosion",
+      "rims:interfere_shuffler",
+      "rims:interfere_corruption",
+      "rims:interfere_qilin",
+      "rims:interfere_disarm"
+    ]
+  }
+}

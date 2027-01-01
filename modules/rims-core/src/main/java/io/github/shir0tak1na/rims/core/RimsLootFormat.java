@@ -1,0 +1,98 @@
+package io.github.shir0tak1na.rims.core;
+
+import io.github.shir0tak1na.rims.api.loot.CountRange;
+import io.github.shir0tak1na.rims.api.runtime.LootEntry;
+import io.github.shir0tak1na.rims.api.runtime.LootPool;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * Pure formatting of the {@code /rimsloot} diagnostics, split out so the operator-visible wording is
+ * locked by a plain unit test instead of a Minecraft command invocation.
+ *
+ * <p>Every method returns complete chat lines including the {@code [RIMS] } prefix; the command sends
+ * them verbatim. Wording is deliberately stable: operators grep it and tests pin it.
+ */
+final class RimsLootFormat {
+    private static final String PREFIX = "[RIMS] ";
+
+    private RimsLootFormat() {}
+
+    /** One-line status of the active table. */
+    static String listHeader(long generation, int poolCount, String contentHash) {
+        return PREFIX + "Loot catalogue: generation " + generation + ", pools " + poolCount
+                + ", hash " + contentHash;
+    }
+
+    /** One pool of {@code /rimsloot list}: id, entry count and the summary of its count ranges. */
+    static String listPool(LootPool pool, List<CountRange> counts) {
+        return PREFIX + "  " + pool.id() + " (" + entryCount(pool.entries().size()) + ", "
+                + countSummary(counts) + ")";
+    }
+
+    /** Header line of {@code /rimsloot show <pool>}. */
+    static String showHeader(LootPool pool, List<CountRange> counts) {
+        return PREFIX + "pool " + pool.id() + " (" + entryCount(pool.entries().size()) + ", "
+                + countSummary(counts) + ")";
+    }
+
+    /** One line per entry, in declaration order, with the resolved weight and count range. */
+    static List<String> showEntries(LootPool pool, List<CountRange> counts) {
+        List<LootEntry> entries = pool.entries();
+        List<String> lines = new ArrayList<>(entries.size());
+        for (int index = 0; index < entries.size(); index++) {
+            LootEntry entry = entries.get(index);
+            String kind;
+            String id;
+            if (entry instanceof LootEntry.ItemEntry item) {
+                kind = "item";
+                id = item.itemId();
+            } else {
+                kind = "pool";
+                id = ((LootEntry.PoolReference) entry).poolId();
+            }
+            lines.add(PREFIX + "  " + (index + 1) + ". " + kind + " " + id + " weight " + entry.weight()
+                    + " count " + range(counts, index));
+        }
+        return Collections.unmodifiableList(lines);
+    }
+
+    /** Failure line for a pool id that the active table does not declare. */
+    static String unknownPool(String poolId) {
+        return PREFIX + "Unknown loot pool " + poolId + ". Use /rimsloot list to see the declared pool ids.";
+    }
+
+    /** Failure line when nothing was ever published. */
+    static String noActiveTable() {
+        return PREFIX + "No loot catalogue is active. Check the server log or ask an operator to run"
+                + " /rimsloot reload.";
+    }
+
+    /**
+     * Compact summary of a count vector: the single range when all entries agree, otherwise every
+     * distinct range in order of first appearance, so a mixed pool is visible without opening the file.
+     */
+    static String countSummary(List<CountRange> counts) {
+        if (counts.isEmpty()) return "count " + CountRange.exact(1);
+        List<CountRange> distinct = new ArrayList<>();
+        for (CountRange range : counts) {
+            if (!distinct.contains(range)) distinct.add(range);
+        }
+        if (distinct.size() == 1) return "count " + distinct.getFirst();
+        StringBuilder summary = new StringBuilder("counts ");
+        for (int index = 0; index < distinct.size(); index++) {
+            if (index > 0) summary.append(", ");
+            summary.append(distinct.get(index));
+        }
+        return summary.toString();
+    }
+
+    private static CountRange range(List<CountRange> counts, int index) {
+        return index < counts.size() ? counts.get(index) : CountRange.exact(1);
+    }
+
+    private static String entryCount(int entries) {
+        return entries + (entries == 1 ? " entry" : " entries");
+    }
+}
