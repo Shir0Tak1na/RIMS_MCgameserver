@@ -85,8 +85,17 @@ public final class RimsCore implements ModInitializer {
         // offline participant is picked up again the moment they reconnect.
         ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) ->
                 retryPendingRestore(tickHost, newPlayer));
-        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) ->
-                retryPendingRestore(tickHost, handler.player));
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+            ServerPlayer joining = handler.player;
+            if (joining == null) {
+                return;
+            }
+            // JOIN fires while the player is being placed, before they are reachable through
+            // PlayerList#getPlayerByName: a synchronous restore answered "offline" for a player who was
+            // standing right there, kept the record and never tried again. One tick later the player is
+            // registered and can be teleported and handed their items.
+            server.execute(() -> retryPendingRestore(tickHost, joining));
+        });
         // D-03: a participant who leaves the server during a live round is eliminated. The round must
         // not keep counting somebody who is not there, or the win rule waits for a player who will
         // never come back. Reconnecting does not undo it: the elimination is the round's verdict.
@@ -190,7 +199,7 @@ public final class RimsCore implements ModInitializer {
         if (state == MatchState.RUNNING || state == MatchState.DEATHMATCH) {
             return;
         }
-        if (!RimsArenaService.hasSnapshot(RimsParticipantIds.of(player))) {
+        if (!RimsArenaService.hasSnapshot(player)) {
             return;
         }
         RimsArenaService.restoreIfPending(player.level().getServer(), player);

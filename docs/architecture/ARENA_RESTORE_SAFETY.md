@@ -139,3 +139,8 @@ jar `084089ae…`（D-01 实现），两名 OP 玩家 `Sh1noMio` / `RyuTak1`，�
 顺带修掉一处日志占位符错位（`disconnected during {} and was eliminated` 传了 4 个参数却只有 3 个 `{}`，SLF4J 打 WARN 且把状态印进了名字位）。
 
 仍需实机：ABORT 分支的**回滚**（需要一名「在名单但离线」的参赛者，即两人上线后踢掉一人再 `go`）、以及崩溃后玩家重连时的交还（档案已 `loaded=1`，等玩家上线）。
+
+实机第二轮又抓到一个真 bug：`ServerPlayConnectionEvents.JOIN` 在玩家被加入 `PlayerList` **之前**触发，
+按名字查玩家的恢复因此回答 `OFFLINE`，记录被保留却没有任何后续重试（日志 `cannot restore participant
+RyuTak1: the player is offline; the pre-arena snapshot is kept`）。已改为把重试排到下一 tick
+（`server.execute`），并按 UUID 兜底判断是否持有记录；这样重连时的交还才会真正发生。

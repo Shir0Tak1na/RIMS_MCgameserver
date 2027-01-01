@@ -310,6 +310,20 @@ final class RimsArenaService {
     }
 
     /**
+     * Whether this server run holds a pre-arena snapshot for this player, by name or by UUID.
+     *
+     * <p>A record captured before a rename is filed under the old name, so the name alone is not a
+     * reliable answer; the UUID is (A-06).</p>
+     *
+     * @param player the player to test, never {@code null}
+     * @return {@code true} when a record is held under the current name or under their UUID
+     */
+    static boolean hasSnapshot(ServerPlayer player) {
+        return hasSnapshot(RimsParticipantIds.of(player))
+                || SNAPSHOTS.idForUuid(player.getUUID().toString()).isPresent();
+    }
+
+    /**
      * Whether this server run still holds a pre-arena snapshot for the participant.
      *
      * @param id participant id
