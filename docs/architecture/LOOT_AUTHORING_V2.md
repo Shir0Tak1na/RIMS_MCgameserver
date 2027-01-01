@@ -128,7 +128,24 @@ config/rims/loot/
 - 数据测试直接读取 classpath 上的 13 个 tag 文件：`pickaxe`/`shovel`/`hoe` 含 `efficiency`+`silk_touch`+`fortune`+`sharpness`+`fire_aspect`+`knockback`，`weapon` **不含 `looting`**，`curse.json` 恰为 `binding_curse`/`vanishing_curse`，`armor`/`helmet`/`boots` 不含任何诅咒。
 - 应用测试用假注册表注册 8 个附魔并绑定 `#rims:weapon`/`#rims:pickaxe`/`#rims:curse`：剑只出 weapon 组；镐只出 tool 组且 400 次抽取内到齐 efficiency/silk_touch/fortune；`set_damage` 落到 `DAMAGE`（1561 耐久的镐 0.5→781）；`set_components` 的 lore 生效；`enchant_curse` 100,000 次抽取命中率落在 0.20±0.002、`chance=0` 命中 0 次；两个 `enchant_curse`、以及 `enchant_curse`+`set_enchantments`(诅咒) 都只留 1 个诅咒；不兼容诅咒组 32 次重试后跳过且不抛异常；同种子可复现。
 
-## 8. 已知缺口
+
+## 8. 旧数据转写（loot_source → v2）
+
+`tools/loot/convert_legacy_offers.py` 把冻结数据包的 `loot_source/pubb/offers` 转成 v2 池：
+
+```bash
+python tools/loot/convert_legacy_offers.py \
+  --source <legacy>/loot_source/pubb/offers \
+  --out <dir>            # 生成 pubb/<tier>/<category>.json、pubb/<tier>.json、pubb/draw.json 与 conversion-report.json
+```
+
+- `ammo` 并入 `material`；`recipe` 形态折成 item + count；权重按池缩放进 1..1000000。
+- 修饰映射：`set_count`→`count`、`set_damage`→`set_damage`、`set_enchantments`→`set_enchantments`、`set_components.minecraft:lore`→`set_components.lore`、`enchant_randomly`→按 tag 映射（`#rims:sword`/`#rims:melee_spear`→`#rims:weapon`，`#rims:shield`→`#rims:armor`）。
+- 覆盖：**1465 条目 / 3202 个修饰实例**，已映射 3184；未映射 18 = `set_attributes` 16（神器属性修饰，v1 未支持）+ `toggle_tooltips` 1 + `#rims:fishing_rod` 1（模组暂无该附魔组）。
+
+实机核对：转写结果在隔离服装载为 **40 个池**（`generation=1 pools=40`），控制台抽取输出形如 `draw #2 -> minecraft:coal x7`、`draw #4 -> minecraft:cobblestone_slab x16 [+lore[2]]`，说明 count 与修饰都生效。
+
+## 9. 已知缺口
 
 1. 档位/类别的概率编排（档位→类别→条目）仍由作者用池引用手工表达，无独立 `LootService`。
 2. `set_components` v1 只支持 `lore`；自定义名称、属性修饰等尚未开放。
