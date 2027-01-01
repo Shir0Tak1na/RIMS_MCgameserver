@@ -1,121 +1,94 @@
 package io.github.shir0tak1na.rims.core;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
 /**
- * Locks the operator-visible {@code mapgen v0} wording and the {@link BuildReport} counters without
- * invoking a Minecraft command or placing a block.
+ * Locks the operator-visible {@code mapgen v0} wording without invoking a Minecraft command or
+ * placing a block.
  */
 class RimsMapgenFormatTest {
-    /** Four placed templates, each the legacy {@code 5x3x5} colour pad: 75 blocks of volume each. */
-    private static BuildReport allPlaced() {
-        return new BuildReport(4200L, List.of(
-                new BuildReport.Placement("rims:blue", 5, 3, 5, -16, 64, -16, null),
-                new BuildReport.Placement("rims:green", 5, 3, 5, 16, 64, -16, null),
-                new BuildReport.Placement("rims:red", 5, 3, 5, -16, 64, 16, null),
-                new BuildReport.Placement("rims:yellow", 5, 3, 5, 16, 64, 16, null)));
+    /** Size of the legacy colour pad, {@code 5x3x5 = 75} blocks of volume. */
+    private static final TemplateSize PAD = new TemplateSize(5, 3, 5);
+
+    private static SlotOutcome placed(String templateId) {
+        return SlotOutcome.placed(templateId, PAD);
+    }
+
+    private static SlotOutcome skipped(String templateId) {
+        return SlotOutcome.skipped(templateId, PAD);
+    }
+
+    /** The first build of a fresh server run: all four pads land. */
+    private static BuildReport complete() {
+        return new BuildReport(4200L, List.of(placed("rims:blue"), placed("rims:green"),
+                placed("rims:red"), placed("rims:yellow")));
+    }
+
+    /** The three-of-four pass of the P0 defect: one pad never reaches the arena. */
+    private static BuildReport oneMissing() {
+        return new BuildReport(77L, List.of(placed("rims:blue"),
+                SlotOutcome.failed("rims:green", SlotOutcome.Stage.LOAD, "template not found",
+                        TemplateSize.ZERO),
+                placed("rims:red"), placed("rims:yellow")));
+    }
+
+    /** The retry that follows: one pad placed, three already there. */
+    private static BuildReport retried() {
+        return new BuildReport(99L, List.of(skipped("rims:blue"), placed("rims:green"),
+                skipped("rims:red"), skipped("rims:yellow")));
     }
 
     @Test
-    void buildFeedbackPinsThePlacedCountTheVolumeAndTheHeight() {
-        assertEquals("[RIMS] mapgen v0: placed=4/4 blocks=300 at y=64",
-                RimsMapgenFormat.builtLine(allPlaced()));
-        assertEquals("[RIMS] mapgen v0: placed=0/0 blocks=0 at y=64",
+    void buildFeedbackPinsStateCountersAndVolume() {
+        assertEquals("[RIMS] mapgen: state=built placed=4 skipped=0 failed=0 blocks=300",
+                RimsMapgenFormat.builtLine(complete()));
+        assertEquals("[RIMS] mapgen: state=degraded placed=3 skipped=0 failed=1 blocks=225",
+                RimsMapgenFormat.builtLine(oneMissing()));
+        assertEquals("[RIMS] mapgen: state=built placed=1 skipped=3 failed=0 blocks=75",
+                RimsMapgenFormat.builtLine(retried()));
+        assertEquals("[RIMS] mapgen: state=built placed=0 skipped=0 failed=0 blocks=0",
                 RimsMapgenFormat.builtLine(new BuildReport(0L, List.of())));
     }
 
     @Test
-    void aFailedSlotIsNamedOnAnExtraLineAndCountedOut() {
-        BuildReport oneMissing = new BuildReport(77L, List.of(
-                new BuildReport.Placement("rims:blue", 0, 0, 0, -16, 64, -16, "template missing"),
-                new BuildReport.Placement("rims:green", 5, 3, 5, 16, 64, -16, null),
-                new BuildReport.Placement("rims:red", 5, 3, 5, -16, 64, 16, null),
-                new BuildReport.Placement("rims:yellow", 5, 3, 5, 16, 64, 16, null)));
-        assertEquals("[RIMS] mapgen v0: placed=3/4 blocks=225 at y=64",
-                RimsMapgenFormat.builtLine(oneMissing));
-        assertEquals(Optional.of("[RIMS] mapgen v0: failed=1 missing=rims:blue"),
-                RimsMapgenFormat.failureLine(oneMissing));
-        assertEquals(List.of("rims:blue"), oneMissing.failedTemplateIds());
-        assertFalse(oneMissing.allPlaced());
-    }
-
-    @Test
-    void aFullyPlacedReportHasNoFailureLine() {
-        assertEquals(Optional.empty(), RimsMapgenFormat.failureLine(allPlaced()));
-        assertEquals(List.of(), allPlaced().failedTemplateIds());
-        assertTrue(allPlaced().allPlaced());
+    void oneFailureLinePerFailedSlotNamesTheStageAndTheReason() {
+        assertEquals(List.of("[RIMS] mapgen: failed rims:green stage=load message=template not found"),
+                RimsMapgenFormat.failureLines(oneMissing()));
+        assertEquals(List.of(), RimsMapgenFormat.failureLines(complete()));
+        assertEquals(List.of(), RimsMapgenFormat.failureLines(retried()));
     }
 
     @Test
     void everyFailedSlotIsListedInPlacementOrder() {
-        BuildReport twoMissing = new BuildReport(9L, List.of(
-                new BuildReport.Placement("rims:blue", 5, 3, 5, -16, 64, -16, null),
-                new BuildReport.Placement("rims:green", 5, 3, 5, 16, 64, -16, "placement refused"),
-                new BuildReport.Placement("rims:red", 5, 3, 5, -16, 64, 16, null),
-                new BuildReport.Placement("rims:yellow", 5, 3, 5, 16, 64, 16, "placement threw: boom")));
-        assertEquals(Optional.of("[RIMS] mapgen v0: failed=2 missing=rims:green,rims:yellow"),
-                RimsMapgenFormat.failureLine(twoMissing));
-        assertEquals(2, twoMissing.failedCount());
-        assertEquals(150, twoMissing.blocksTotal());
+        BuildReport twoMissing = new BuildReport(9L, List.of(placed("rims:blue"),
+                SlotOutcome.failed("rims:green", SlotOutcome.Stage.PLACE, "placement refused", PAD),
+                placed("rims:red"),
+                SlotOutcome.failed("rims:yellow", SlotOutcome.Stage.RESOLVE, "boom", TemplateSize.ZERO)));
+
+        assertEquals(List.of(
+                "[RIMS] mapgen: failed rims:green stage=place message=placement refused",
+                "[RIMS] mapgen: failed rims:yellow stage=resolve message=boom"),
+                RimsMapgenFormat.failureLines(twoMissing));
+        assertEquals("[RIMS] mapgen: state=degraded placed=2 skipped=0 failed=2 blocks=150",
+                RimsMapgenFormat.builtLine(twoMissing));
     }
 
     @Test
-    void theStatusLinePinsIdleAndTheTickOfTheBuiltMap() {
-        assertEquals("[RIMS] pubbgame mapgen=idle", RimsMapgenFormat.statusLine(null));
-        assertEquals("[RIMS] pubbgame mapgen=built @tick=4200",
-                RimsMapgenFormat.statusLine(allPlaced()));
-        assertEquals("[RIMS] pubbgame mapgen=built @tick=0",
-                RimsMapgenFormat.statusLine(new BuildReport(0L, List.of())));
+    void theStatusLinePinsTheStateAndTheInWorldCount() {
+        assertEquals("[RIMS] pubbgame mapgen=idle (0/4)", RimsMapgenFormat.statusLine(null));
+        assertEquals("[RIMS] pubbgame mapgen=built (4/4)", RimsMapgenFormat.statusLine(complete()));
+        assertEquals("[RIMS] pubbgame mapgen=degraded (3/4)",
+                RimsMapgenFormat.statusLine(oneMissing()));
+        assertEquals("[RIMS] pubbgame mapgen=built (4/4)", RimsMapgenFormat.statusLine(retried()),
+                "a retried map is in the world even though only one slot was placed by that pass");
     }
 
     @Test
     void aMissingArenaRefusesTheBuildWithTheDimensionId() {
         assertEquals("[RIMS] mapgen v0: rims:arena 未加载，未摆放任何模板。",
                 RimsMapgenFormat.arenaMissing());
-    }
-
-    @Test
-    void onePlacementDescribesItsSizeAndOrigin() {
-        assertEquals("rims:blue size=5x3x5 at -16, 64, -16",
-                new BuildReport.Placement("rims:blue", 5, 3, 5, -16, 64, -16, null).describe());
-        assertEquals("rims:blue size=0x0x0 at -16, 64, -16 (template missing)",
-                new BuildReport.Placement("rims:blue", 0, 0, 0, -16, 64, -16, "template missing")
-                        .describe());
-        assertEquals(75, new BuildReport.Placement("rims:blue", 5, 3, 5, 0, 64, 0, null).volume());
-        assertEquals(75, new BuildReport.Placement("rims:blue", 5, 3, 5, 0, 64, 0, "x").volume(),
-                "a failed slot still reports the template size it read");
-    }
-
-    @Test
-    void theReportCountersAreDerivedFromThePlacementsOnly() {
-        BuildReport report = allPlaced();
-        assertEquals(4, report.requested());
-        assertEquals(4, report.placedCount());
-        assertEquals(0, report.failedCount());
-        assertEquals(300, report.blocksTotal());
-    }
-
-    @Test
-    void aReportRejectsNegativeInputAndCopiesItsPlacements() {
-        List<BuildReport.Placement> mutable = new ArrayList<>();
-        mutable.add(new BuildReport.Placement("rims:blue", 5, 3, 5, -16, 64, -16, null));
-        BuildReport report = new BuildReport(1L, mutable);
-        mutable.add(new BuildReport.Placement("rims:red", 5, 3, 5, -16, 64, 16, null));
-        assertEquals(1, report.requested());
-        assertThrows(UnsupportedOperationException.class, () -> report.placements().clear());
-        assertThrows(IllegalArgumentException.class, () -> new BuildReport(-1L, List.of()));
-        assertThrows(IllegalArgumentException.class, () -> new BuildReport(0L, null));
-        assertThrows(IllegalArgumentException.class,
-                () -> new BuildReport.Placement("rims:blue", -5, 3, 5, 0, 64, 0, null));
-        assertThrows(IllegalArgumentException.class,
-                () -> new BuildReport.Placement("", 5, 3, 5, 0, 64, 0, null));
     }
 }

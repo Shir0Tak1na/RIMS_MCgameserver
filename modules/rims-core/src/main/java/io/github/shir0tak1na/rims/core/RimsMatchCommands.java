@@ -33,11 +33,14 @@ import org.slf4j.LoggerFactory;
  * clean-up. {@code stop} also runs the clean-up, so a round ends on the same world state it started
  * from.</p>
  *
- * <p>{@code build} is the mapgen v0 entry point: it drops the four legacy colour templates into
- * the arena through {@link RimsMapgenService} and echoes the counters; {@code status} also reports
- * {@code mapgen=idle|built @tick=<n>} on its own line.</p>
+ * <p>{@code build} is the mapgen v0 entry point: it drops whatever the four legacy colour templates
+ * still need into the arena through {@link RimsMapgenService} and echoes
+ * {@code state= placed= skipped= failed= blocks=}; after a degraded pass it retries only the failed
+ * slots. {@code rebuild} places all four again and overwrites what is already there. {@code status}
+ * also reports {@code mapgen=<idle|built|degraded> (<placed>/4)} on its own line.</p>
  *
- * <p>Subcommands that change the round - {@code start}, {@code go}, {@code stop}, {@code eliminate} -
+ * <p>Subcommands that change the round or the world - {@code start}, {@code go}, {@code stop},
+ * {@code eliminate}, {@code build}, {@code rebuild} -
  * check {@link Permissions#COMMANDS_GAMEMASTER} inside the handler, exactly like
  * {@link RimsItemCommands#reload}: the dispatcher metadata of this Minecraft version accepts only
  * vanilla permission checks, so no Brigadier requirement is declared. {@code join}, {@code leave},
@@ -70,6 +73,8 @@ final class RimsMatchCommands {
                                 .executes(context -> go(host, context.getSource())))
                         .then(literal("build")
                                 .executes(context -> build(context.getSource())))
+                        .then(literal("rebuild")
+                                .executes(context -> rebuild(context.getSource())))
                         .then(literal("stop")
                                 .executes(context -> stop(host, context.getSource())))
                         .then(literal("status")
@@ -187,18 +192,37 @@ final class RimsMatchCommands {
     }
 
     /**
-     * {@code /pubbgame build}: places the four legacy colour templates with mapgen v0.
+     * {@code /pubbgame build}: places whatever mapgen v0 still has to place.
      *
      * <p>Resolves {@code rims:arena} first and refuses with a chat line when the dimension is not
-     * loaded, because {@link RimsMapgenService#build(ServerLevel)} needs a level. The service never
-     * throws: a missing template or a refused placement becomes a counter and a warning, and this
-     * handler still prints the {@code placed=<n>/<requested>} line plus the ids that did not land.</p>
+     * loaded, because the service needs a level. The service never throws: a missing template or a
+     * refused placement becomes one failed slot, the remaining slots are still attempted, and this
+     * handler prints the {@code state=} counters plus one line per failed slot. After a
+     * {@link MapgenState#DEGRADED} pass a plain build retries only the failed slots, so restoring a
+     * template and building again picks it up without re-placing the slots that already landed.</p>
      *
      * @param source the command source that asked for the build
-     * @return {@code 1} when all four templates landed, {@code 0} otherwise
+     * @return {@code 1} when the map is complete afterwards, {@code 0} otherwise
      */
     private static int build(CommandSourceStack source) {
-        if (!requireGamemaster(source, "build")) {
+        return build(source, false);
+    }
+
+    /**
+     * {@code /pubbgame rebuild}: places all four colour templates again.
+     *
+     * <p>The forced counterpart of {@code build}: it skips no slot, so it <strong>overwrites the
+     * structures that are already in the arena</strong>. Same permission, same feedback shape.</p>
+     *
+     * @param source the command source that asked for the rebuild
+     * @return {@code 1} when the map is complete afterwards, {@code 0} otherwise
+     */
+    private static int rebuild(CommandSourceStack source) {
+        return build(source, true);
+    }
+
+    private static int build(CommandSourceStack source, boolean rebuild) {
+        if (!requireGamemaster(source, rebuild ? "rebuild" : "build")) {
             return 0;
         }
         Optional<ServerLevel> arena = RimsArenaService.arena(source.getServer());
@@ -206,11 +230,14 @@ final class RimsMatchCommands {
             source.sendFailure(Component.literal(RimsMapgenFormat.arenaMissing()));
             return 0;
         }
-        BuildReport report = RimsMapgenService.build(arena.get());
+        BuildReport report = rebuild
+                ? RimsMapgenService.rebuild(arena.get())
+                : RimsMapgenService.build(arena.get());
         source.sendSuccess(() -> Component.literal(RimsMapgenFormat.builtLine(report)), true);
-        RimsMapgenFormat.failureLine(report)
-                .ifPresent(line -> source.sendFailure(Component.literal(line)));
-        return report.allPlaced() ? 1 : 0;
+        for (String line : RimsMapgenFormat.failureLines(report)) {
+            source.sendFailure(Component.literal(line));
+        }
+        return report.built() ? 1 : 0;
     }
 
     private static int eliminate(RimsTickHost host, CommandSourceStack source, ServerPlayer target) {

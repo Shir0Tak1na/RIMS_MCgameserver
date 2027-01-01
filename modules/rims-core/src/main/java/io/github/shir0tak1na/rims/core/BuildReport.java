@@ -4,123 +4,121 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Outcome of one {@code mapgen v0} pass: what was placed, where, and what failed.
+ * Outcome of one {@code mapgen v0} pass: one {@link SlotOutcome} per layout slot plus the counters
+ * and the state derived from them.
  *
  * <p>{@link RimsMapgenService#build(net.minecraft.server.level.ServerLevel)} returns one and
- * remembers it for {@code /pubbgame status} and for the idempotency check of the next call, so an
- * operator sees the same counters in chat that the log recorded.</p>
+ * remembers it for {@code /pubbgame status}, for the retry decision of the next call and for the
+ * idempotent answer of a second call after a complete pass. An operator therefore sees the same
+ * counters in chat that the log recorded.</p>
  *
- * <p>A missing template or a refused placement is a per-slot failure, never an exception: the
- * remaining slots are still attempted and the report says which ids did not end up in the world.
- *</p>
+ * <h2>What the counters mean</h2>
+ * <ul>
+ *   <li>{@link #placedCount()} - slots this pass wrote;</li>
+ *   <li>{@link #skippedCount()} - slots an earlier pass wrote and this pass left untouched;</li>
+ *   <li>{@link #failedCount()} - slots this pass could not write;</li>
+ *   <li>{@link #blocksTotal()} - volume of the slots this pass actually placed, so a retry that
+ *       places one template reports that one template's volume, not the whole arena;</li>
+ *   <li>{@link #state()} - {@link MapgenState#BUILT} when every slot settled, otherwise
+ *       {@link MapgenState#DEGRADED}.</li>
+ * </ul>
  *
- * <p>Immutable: the placements are copied and a report is never updated after the pass ended.</p>
+ * <p>Immutable: the outcomes are copied and a report is never updated after the pass ended. Pure
+ * Java: no Minecraft type is imported, so a unit test can build any report it needs.</p>
  *
  * @param tick server tick the pass ran at, {@code 0} when no server was attached
- * @param placements one entry per requested slot, in placement order
+ * @param slots one outcome per requested slot, in placement order
  */
-record BuildReport(long tick, List<Placement> placements) {
-    /**
-     * One attempted template: its size as read from the template and the origin it was placed at.
-     *
-     * @param templateId registry id, e.g. {@code rims:blue}
-     * @param sizeX template width in blocks, {@code 0} when the template could not be read
-     * @param sizeY template height in blocks, {@code 0} when the template could not be read
-     * @param sizeZ template depth in blocks, {@code 0} when the template could not be read
-     * @param x x of the origin the template was placed at
-     * @param y y of the origin the template was placed at
-     * @param z z of the origin the template was placed at
-     * @param failure why this slot did not land in the world, {@code null} when it did
-     */
-    record Placement(String templateId, int sizeX, int sizeY, int sizeZ, int x, int y, int z,
-            String failure) {
-        Placement {
-            if (templateId == null || templateId.isBlank()) {
-                throw new IllegalArgumentException("templateId must not be blank");
-            }
-            if (sizeX < 0 || sizeY < 0 || sizeZ < 0) {
-                throw new IllegalArgumentException("a template size must not be negative, got "
-                        + sizeX + "x" + sizeY + "x" + sizeZ);
-            }
-        }
-
-        /** Whether the template actually landed in the world. */
-        boolean placed() {
-            return failure == null;
-        }
-
-        /**
-         * Volume of the template in blocks, {@code sizeX * sizeY * sizeZ}; {@code 0} for a failed slot.
-         *
-         * <p>The legacy structures carry air as well as coloured concrete, so this is the volume the
-         * template covers, not the number of non-air blocks it contains.</p>
-         */
-        int volume() {
-            return sizeX * sizeY * sizeZ;
-        }
-
-        /** {@code rims:blue size=5x3x5 at -16, 64, -16}, or the same with the failure appended. */
-        String describe() {
-            String placed = templateId + " size=" + sizeX + "x" + sizeY + "x" + sizeZ
-                    + " at " + x + ", " + y + ", " + z;
-            return failure == null ? placed : placed + " (" + failure + ")";
-        }
-    }
-
+record BuildReport(long tick, List<SlotOutcome> slots) {
     BuildReport {
         if (tick < 0L) {
             throw new IllegalArgumentException("tick must not be negative, got " + tick);
         }
-        if (placements == null) {
-            throw new IllegalArgumentException("placements must not be null");
+        if (slots == null) {
+            throw new IllegalArgumentException("slots must not be null");
         }
-        placements = List.copyOf(placements);
+        slots = List.copyOf(slots);
     }
 
     /** How many slots were requested, i.e. the denominator of {@code placed=<n>/<requested>}. */
     int requested() {
-        return placements.size();
+        return slots.size();
     }
 
-    /** How many slots actually landed in the world. */
+    /** How many slots this pass wrote into the world. */
     int placedCount() {
         int placed = 0;
-        for (Placement placement : placements) {
-            if (placement.placed()) {
+        for (SlotOutcome outcome : slots) {
+            if (outcome.placed()) {
                 placed++;
             }
         }
         return placed;
     }
 
-    /** How many slots failed, either because the template was missing or because placement failed. */
-    int failedCount() {
-        return requested() - placedCount();
+    /** How many slots an earlier pass wrote and this pass left untouched. */
+    int skippedCount() {
+        int skipped = 0;
+        for (SlotOutcome outcome : slots) {
+            if (outcome.skipped()) {
+                skipped++;
+            }
+        }
+        return skipped;
     }
 
-    /** Summed volume of the placed templates, {@code 0} when none landed. */
+    /** How many slots this pass could not write, at whatever stage they failed. */
+    int failedCount() {
+        return requested() - placedCount() - skippedCount();
+    }
+
+    /** How many slots are in the world now: placed by this pass plus already placed earlier. */
+    int settledCount() {
+        return placedCount() + skippedCount();
+    }
+
+    /**
+     * Summed volume of the templates this pass placed, {@code 0} when none landed.
+     *
+     * <p>Skipped slots are excluded on purpose: their blocks were counted by the pass that placed
+     * them, and counting them again would make a one-slot retry look like a four-slot pass.</p>
+     */
     int blocksTotal() {
         int blocks = 0;
-        for (Placement placement : placements) {
-            if (placement.placed()) {
-                blocks += placement.volume();
+        for (SlotOutcome outcome : slots) {
+            if (outcome.placed()) {
+                blocks += outcome.size().volume();
             }
         }
         return blocks;
     }
 
-    /** Whether every requested slot landed, i.e. {@code /pubbgame build} fully succeeded. */
-    boolean allPlaced() {
-        return failedCount() == 0;
+    /** {@link MapgenState#BUILT} when every slot settled, else {@link MapgenState#DEGRADED}. */
+    MapgenState state() {
+        return failedCount() == 0 ? MapgenState.BUILT : MapgenState.DEGRADED;
     }
 
-    /** Registry ids of the slots that did not land, in placement order; empty when all placed. */
+    /** Whether the arena now holds every requested template. */
+    boolean built() {
+        return state() == MapgenState.BUILT;
+    }
+
+    /** The failed slots, in placement order; empty when all of them settled. */
+    List<SlotOutcome> failedOutcomes() {
+        List<SlotOutcome> failed = new ArrayList<>();
+        for (SlotOutcome outcome : slots) {
+            if (outcome.failed()) {
+                failed.add(outcome);
+            }
+        }
+        return List.copyOf(failed);
+    }
+
+    /** Registry ids of the slots that did not settle, in placement order. */
     List<String> failedTemplateIds() {
         List<String> ids = new ArrayList<>();
-        for (Placement placement : placements) {
-            if (!placement.placed()) {
-                ids.add(placement.templateId());
-            }
+        for (SlotOutcome outcome : failedOutcomes()) {
+            ids.add(outcome.templateId());
         }
         return List.copyOf(ids);
     }

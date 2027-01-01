@@ -80,7 +80,7 @@ public final class RimsCore implements ModInitializer {
         LOGGER.info("[RIMS] match flow state machine mounted on {}: state={} code={}",
                 RimsTickHost.MATCH_FLOW_CHAIN_ID, tickHost.matchFlow().state(),
                 tickHost.matchFlow().state().code());
-        LOGGER.info("[RIMS] /pubbgame mounted (join|leave|start|go|build|stop|eliminate|status); roster and mapgen v0 are command-driven only");
+        LOGGER.info("[RIMS] /pubbgame mounted (join|leave|start|go|build|rebuild|stop|eliminate|status); roster and mapgen v0 are command-driven only");
         LOGGER.info("[RIMS] death -> elimination mounted on ServerLivingEntityEvents.AFTER_DEATH,"
                 + " respawn re-enforcement on ServerPlayerEvents.AFTER_RESPAWN");
         PubbInterferenceAdapter.install(stack -> resolvePubbTool(host, stack));
