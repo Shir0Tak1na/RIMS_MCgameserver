@@ -83,6 +83,26 @@ class RimsArenaSnapshotStoreTest {
         assertEquals(0, store.size());
     }
 
+    /**
+     * The isolation flag records what happened, not what was intended: a fresh capture has the
+     * backpack on the player, and only an explicit mark says the items are safely in the record.
+     */
+    @Test
+    void aFreshSnapshotIsNotIsolatedUntilItIsMarked() {
+        RimsArenaSnapshotStore<String> store = new RimsArenaSnapshotStore<>();
+        // The live capture hands over the whole backpack, so its record starts out not isolated.
+        store.captureIfAbsent("alice", snapshot("minecraft:overworld", 10.0D).withItemsIsolated(false));
+
+        assertFalse(store.itemsIsolated("alice"));
+        assertTrue(store.markItemsIsolated("alice"));
+        assertTrue(store.itemsIsolated("alice"));
+        assertTrue(store.contains("alice"));
+        // A second mark changes nothing and a player without a snapshot is never 'isolated'.
+        assertFalse(store.markItemsIsolated("alice"));
+        assertFalse(store.markItemsIsolated("bob"));
+        assertFalse(store.itemsIsolated("bob"));
+    }
+
     /** A free original slot wins, then any free slot, and only a full inventory drops the stack. */
     @Test
     void thePlacementRulePrefersTheOriginalSlotThenAnyFreeSlotThenADrop() {

@@ -82,10 +82,13 @@ final class RimsArenaSnapshotStore<P> {
      * @param pitch origin pitch, degrees
      * @param gameMode origin game mode name, e.g. {@code SURVIVAL}
      * @param payload the inventory image, opaque to this store
+     * @param itemsIsolated whether the backpack was actually emptied for this snapshot; a teleport
+     *        that never happened leaves it {@code false}, and the restore then must not hand the
+     *        same items over a second time
      * @param <P> payload type
      */
     record Snapshot<P>(String dimensionId, double x, double y, double z, float yaw, float pitch,
-            String gameMode, P payload) {
+            String gameMode, P payload, boolean itemsIsolated) {
         Snapshot {
             Objects.requireNonNull(dimensionId, "dimensionId");
             Objects.requireNonNull(gameMode, "gameMode");
@@ -100,6 +103,37 @@ final class RimsArenaSnapshotStore<P> {
                     || !Float.isFinite(yaw) || !Float.isFinite(pitch)) {
                 throw new IllegalArgumentException("a snapshot position must be finite");
             }
+        }
+
+        /**
+         * A snapshot whose backpack was taken, the ordinary case.
+         *
+         * @param dimensionId origin dimension id
+         * @param x origin x
+         * @param y origin y
+         * @param z origin z
+         * @param yaw origin yaw
+         * @param pitch origin pitch
+         * @param gameMode origin game mode name
+         * @param payload the inventory image
+         */
+        Snapshot(String dimensionId, double x, double y, double z, float yaw, float pitch,
+                String gameMode, P payload) {
+            this(dimensionId, x, y, z, yaw, pitch, gameMode, payload, true);
+        }
+
+        /**
+         * The same record with a different isolation flag; a refused teleport keeps the record but
+         * leaves the backpack on the player.
+         *
+         * @param isolated whether the backpack of the snapshot is empty in the world
+         * @return a copy carrying that flag
+         */
+        Snapshot<P> withItemsIsolated(boolean isolated) {
+            if (isolated == itemsIsolated) {
+                return this;
+            }
+            return new Snapshot<>(dimensionId, x, y, z, yaw, pitch, gameMode, payload, isolated);
         }
 
         /** {@code dimension at x, y, z yaw=.. pitch=.. mode=..}, the shape every restore log line uses. */
@@ -173,6 +207,42 @@ final class RimsArenaSnapshotStore<P> {
      */
     Optional<Snapshot<P>> remove(String id) {
         return Optional.ofNullable(snapshots.remove(requireId(id)));
+    }
+
+    /**
+     * Whether the backpack of a participant was actually emptied for the held snapshot.
+     *
+     * <p>{@code false} both for a participant without a snapshot and for one whose teleport never
+     * happened: in either case a restore must not hand the saved items back, because the player
+     * still has them.</p>
+     *
+     * @param id participant id
+     * @return {@code true} only when a snapshot is held and its backpack was taken
+     * @throws NullPointerException when {@code id} is {@code null}
+     * @throws IllegalArgumentException when {@code id} is blank
+     */
+    boolean itemsIsolated(String id) {
+        Snapshot<P> held = snapshots.get(requireId(id));
+        return held != null && held.itemsIsolated();
+    }
+
+    /**
+     * Marks the held snapshot as isolated once the backpack was emptied.
+     *
+     * @param id participant id
+     * @return {@code true} when a snapshot was held and is now marked isolated, {@code false} when the
+     *         participant has no snapshot or was already marked
+     * @throws NullPointerException when {@code id} is {@code null}
+     * @throws IllegalArgumentException when {@code id} is blank
+     */
+    boolean markItemsIsolated(String id) {
+        String checked = requireId(id);
+        Snapshot<P> held = snapshots.get(checked);
+        if (held == null || held.itemsIsolated()) {
+            return false;
+        }
+        snapshots.put(checked, held.withItemsIsolated(true));
+        return true;
     }
 
     /** Participant ids in capture order: a copy of the map keys. */

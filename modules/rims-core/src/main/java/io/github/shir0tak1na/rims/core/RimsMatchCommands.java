@@ -137,6 +137,8 @@ final class RimsMatchCommands {
             LOGGER.warn("[RIMS] /pubbgame leave: pre-arena state of {} was not fully restored ({})",
                     id, restore);
         }
+        LOGGER.info("[RIMS] /pubbgame leave: restored={}/1 participant={} outcome={}",
+                restore.restored() ? 1 : 0, id, restore);
         source.sendSuccess(() -> RimsFeedback.success(RimsMatchFormat.left(id, result.players())), false);
         return 1;
     }
@@ -211,11 +213,16 @@ final class RimsMatchCommands {
         // spectators parked by an elimination alike - goes back to their pre-arena state.
         List<String> participants = office.roster().ids();
         int cleared = participants.size();
-        int restored = RimsArenaService.restoreParticipants(source.getServer(), participants);
+        RimsArenaRestore.Summary summary =
+                RimsArenaService.restoreParticipants(source.getServer(), participants);
         office.stop();
         source.sendSuccess(() -> RimsFeedback.success(RimsMatchFormat.stopped(cleared)), true);
-        LOGGER.info("[RIMS] /pubbgame stop: {} of {} participant(s) restored to their pre-arena state",
-                restored, cleared);
+        LOGGER.info("[RIMS] /pubbgame stop: {} of {} participant(s) restored to their pre-arena state"
+                + " ({})", summary.restored(), cleared, summary.describe());
+        if (!summary.complete()) {
+            LOGGER.warn("[RIMS] /pubbgame stop: the pre-arena state of {} participant(s) is still in the"
+                    + " store: {}", summary.skipped().size(), summary.skipList());
+        }
         // The office stays pure Java: the world-side clean-up runs here, outside it.
         ResetReport reset = RimsArenaService.resetArena(source.getServer());
         source.sendSuccess(() -> RimsFeedback.detail(RimsMatchFormat.arenaResetLine(reset)), false);

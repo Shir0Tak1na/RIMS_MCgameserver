@@ -59,7 +59,8 @@ import org.slf4j.LoggerFactory;
  * and only then teleports and empties the backpack; {@link #restoreParticipant} and
  * {@link #restoreParticipants} hand that state back, items before position and game mode. The records
  * are the memory-only {@link RimsArenaSnapshotStore}: a crash loses them, which is documented in
- * {@code KNOWN_LIMITS.md}.</p>
+ * {@code KNOWN_LIMITS.md}. The order itself, including what a refused teleport must leave behind, is
+ * {@link RimsArenaEntry}; the teleport verdict and its log line are {@link RimsArenaTeleport}.</p>
  *
  * <h2>Threading</h2>
  * <p>Every method runs on the server thread: they are called from the {@code /pubbgame} handlers, from
@@ -135,33 +136,37 @@ final class RimsArenaService {
      *   <li>record the origin - dimension, coordinates, rotation, game mode and the whole inventory
      *       image - before anything is moved, because the pre-teleport state is the only thing a later
      *       restore can return to;</li>
-     *   <li>teleport to the arena spawn;</li>
-     *   <li>empty the inventory, but only when the teleport happened: a refused teleport leaves the
-     *       player in the world they were in and must not take their gear away.</li>
+     *   <li>teleport to the arena spawn and keep the verdict of the server;</li>
+     *   <li>switch the participant to {@code SURVIVAL}, clear what the lobby left behind and empty the
+     *       backpack, but only when the teleport happened: a refused teleport leaves the player in the
+     *       world they were in and must not take their gear away.</li>
      * </ol>
+     *
+     * <p>A refused teleport keeps the snapshot: the player is still where the record says they are, so
+     * the record is still true and the next join or {@code /pubbgame stop} can use it. The record
+     * carries whether its backpack was actually taken, so the restore never hands the same items back
+     * twice.</p>
      *
      * <p>A repeated join of the same participant, or a {@code /pubbgame go} that moves somebody who is
      * already inside the arena, keeps the first snapshot and never empties the inventory again, so the
      * lobby state cannot be overwritten by an arena state. A player who is already standing in the
-     * arena without a snapshot - an operator teleport, for instance - is not recorded either.</p>
+     * arena without a snapshot - an operator teleport, for instance - is recorded as well, with a
+     * warning, because a record that only restores their position is still better than none.</p>
      *
      * @param player the player to move
      * @return {@code true} when the server moved the player into the arena
      */
     static boolean sendToArena(ServerPlayer player) {
-        boolean recorded = capture(player);
-        boolean moved = teleport(player, RimsArenaPlacement.ARENA_SPAWN, false);
-        if (!moved) {
-            if (recorded) {
-                // Nothing was isolated, so nothing may be restored later; a kept snapshot would
-                // hand the player a second copy of the inventory on the next leave.
-                SNAPSHOTS.remove(RimsParticipantIds.of(player));
-            }
+        String id = RimsParticipantIds.of(player);
+        RimsArenaEntry.Result result = RimsArenaEntry.enter(new LiveEntry(player));
+        if (!result.moved()) {
+            // Warn with the state that matters: the record survives and the backpack was untouched.
+            LOGGER.warn("[RIMS] arena entry aborted for {}: the teleport did not happen;"
+                    + " pre-arena snapshot held={}, backpack untouched={}", id, result.snapshotHeld(),
+                    !result.cleared());
             return false;
         }
-        if (recorded) {
-            clearInventory(player);
-        }
+        LOGGER.info("[RIMS] arena entry done for {}: {}", id, result.describe());
         return true;
     }
 
@@ -176,7 +181,7 @@ final class RimsArenaService {
      * @return {@code true} when the server moved the player into the arena
      */
     static boolean sendToSpectatorSpawn(ServerPlayer player) {
-        return teleport(player, RimsArenaPlacement.SPECTATOR_SPAWN, true);
+        return teleport(player, RimsArenaPlacement.SPECTATOR_SPAWN, true).moved();
     }
 
     /**
@@ -218,9 +223,9 @@ final class RimsArenaService {
      *
      * @param server the running server, {@code null} only while it is shutting down
      * @param ids participant ids to restore, in roster order
-     * @return how many participants were fully restored
+     * @return how many participants were fully restored, and which ones were not
      */
-    static int restoreParticipants(MinecraftServer server, List<String> ids) {
+    static RimsArenaRestore.Summary restoreParticipants(MinecraftServer server, List<String> ids) {
         return RimsArenaRestore.restoreAll(SNAPSHOTS, ids, new ArenaRestoreEffects(server));
     }
 
@@ -360,36 +365,74 @@ final class RimsArenaService {
         return written;
     }
 
-    private static boolean teleport(ServerPlayer player, RimsArenaPlacement.Spawn spawn, boolean spectator) {
+    /**
+     * Moves one player to an arena spawn and reports the server's verdict with the coordinates that
+     * were measured <em>after</em> the attempt.
+     *
+     * <p>{@code teleportTo} returns whether the server accepted the move; that answer is the only
+     * success signal used here. The {@code done} line then reads the player's own level and position
+     * instead of repeating the spawn, because a real run showed a level change that had not been
+     * followed by the coordinates yet - a log that repeats the target cannot show that, and one that
+     * reads the player can say it out loud.</p>
+     *
+     * @param player the player to move
+     * @param spawn the arena target, absolute coordinates plus rotation
+     * @param spectator whether to switch the player to spectator afterwards
+     * @return what the teleport did, never {@code null}
+     */
+    private static RimsArenaTeleport.Outcome teleport(ServerPlayer player,
+            RimsArenaPlacement.Spawn spawn, boolean spectator) {
         String id = RimsParticipantIds.of(player);
+        RimsArenaTeleport.Place requested = new RimsArenaTeleport.Place(
+                RimsArenaPlacement.ARENA_DIMENSION_ID, spawn.x(), spawn.y(), spawn.z());
         LOGGER.info("[RIMS] arena teleport requested: player={} from={} at {} -> {} at {}",
-                id, dimensionId(player), position(player), RimsArenaPlacement.ARENA_DIMENSION_ID,
-                spawn.describe());
+                id, dimensionId(player), position(player), requested.dimensionId(), spawn.describe());
         Optional<ServerLevel> target = arena(player.level().getServer());
-        boolean moved = false;
-        if (target.isPresent()) {
-            try {
-                moved = player.teleportTo(target.get(), spawn.x(), spawn.y(), spawn.z(), Set.of(),
-                        spawn.yaw(), spawn.pitch(), true);
-            } catch (RuntimeException failed) {
-                // A teleport that throws must not take the round down with it: warn and stay put.
-                LOGGER.warn("[RIMS] arena teleport threw for player={} target={}: {}",
-                        id, RimsArenaPlacement.ARENA_DIMENSION_ID, failed.toString());
-                moved = false;
-            }
+        RimsArenaTeleport.Outcome outcome;
+        if (target.isEmpty()) {
+            outcome = RimsArenaTeleport.notAttempted(id, requested, where(player),
+                    "the arena dimension is not loaded");
+        } else {
+            outcome = RimsArenaTeleport.attempt(id, requested, spawn.yaw(), spawn.pitch(),
+                    new ArenaMover(player, target.get()));
         }
         if (spectator) {
             player.setGameMode(GameType.SPECTATOR);
         }
-        if (moved) {
-            LOGGER.info("[RIMS] arena teleport done: player={} now={} at {}",
-                    id, dimensionId(player), position(player));
-        } else if (target.isPresent()) {
-            LOGGER.warn("[RIMS] arena teleport refused: player={} target={} at {}; player stays at {} {}",
-                    id, RimsArenaPlacement.ARENA_DIMENSION_ID, spawn.describe(), dimensionId(player),
-                    position(player));
+        if (outcome.moved()) {
+            LOGGER.info("[RIMS] arena teleport done: {}", outcome.doneLine());
+        } else {
+            LOGGER.warn("[RIMS] arena teleport refused: {}", outcome.refusedLine());
         }
-        return moved;
+        return outcome;
+    }
+
+    /** The dimension and position of one player, for the teleport read-back. */
+    private static RimsArenaTeleport.Place where(ServerPlayer player) {
+        return new RimsArenaTeleport.Place(dimensionId(player), player.getX(), player.getY(),
+                player.getZ());
+    }
+
+    /** The {@link RimsArenaTeleport.Mover} over one resolved arena level and the player to move. */
+    private static final class ArenaMover implements RimsArenaTeleport.Mover {
+        private final ServerPlayer player;
+        private final ServerLevel target;
+
+        ArenaMover(ServerPlayer player, ServerLevel target) {
+            this.player = player;
+            this.target = target;
+        }
+
+        @Override
+        public boolean moveTo(RimsArenaTeleport.Place requested, float yaw, float pitch) {
+            return player.teleportTo(target, requested.x(), requested.y(), requested.z(), Set.of(),
+                    yaw, pitch, true);
+        }
+
+        @Override
+        public RimsArenaTeleport.Place where() {
+            return RimsArenaService.where(player);
+        }
     }
 
     /** The dimension id of one player, for the arena log lines and the arena player count. */
@@ -421,12 +464,9 @@ final class RimsArenaService {
     private static boolean capture(ServerPlayer player) {
         String id = RimsParticipantIds.of(player);
         if (SNAPSHOTS.contains(id)) {
-            LOGGER.debug("[RIMS] arena snapshot kept for {}: a pre-arena record already exists", id);
-            return false;
-        }
-        if (inArena(player)) {
-            LOGGER.debug("[RIMS] arena snapshot not recorded for {}: already inside {}",
-                    id, RimsArenaPlacement.ARENA_DIMENSION_ID);
+            RimsArenaSnapshotStore.Snapshot<ItemStack[]> held = SNAPSHOTS.snapshot(id).orElse(null);
+            LOGGER.info("[RIMS] arena snapshot kept for {}: a pre-arena record already exists (origin"
+                    + " {})", id, held == null ? "unknown" : held.describe());
             return false;
         }
         Inventory inventory = player.getInventory();
@@ -437,12 +477,18 @@ final class RimsArenaService {
         }
         RimsArenaSnapshotStore.Snapshot<ItemStack[]> snapshot = new RimsArenaSnapshotStore.Snapshot<>(
                 dimensionId(player), player.getX(), player.getY(), player.getZ(),
-                player.getYRot(), player.getXRot(), player.gameMode().name(), items);
+                player.getYRot(), player.getXRot(), player.gameMode().name(), items, false);
         if (!SNAPSHOTS.captureIfAbsent(id, snapshot)) {
             return false;
         }
-        LOGGER.info("[RIMS] arena snapshot recorded for {}: origin {} ({} inventory slot(s))",
-                id, snapshot.describe(), slots);
+        // The one line an operator greps for when a round loses its snapshots.
+        LOGGER.info("[RIMS] arena snapshot captured: player={} slots={} dim={} at {} mode={}",
+                id, slots, snapshot.dimensionId(), position(player), snapshot.gameMode());
+        if (inArena(player)) {
+            LOGGER.warn("[RIMS] arena snapshot captured for {} although the player is already inside {}:"
+                    + " that arena position is the origin this restore can return to", id,
+                    RimsArenaPlacement.ARENA_DIMENSION_ID);
+        }
         return true;
     }
 
@@ -569,16 +615,94 @@ final class RimsArenaService {
             }
             return false;
         }
+    }
 
-        /** The recorded mode name back to the enum; an unknown name falls back to SURVIVAL. */
-        private static GameType gameType(String name) {
-            for (GameType type : GameType.values()) {
-                if (type.name().equals(name)) {
-                    return type;
-                }
-            }
-            LOGGER.warn("[RIMS] arena restore: unknown game mode {}; falling back to SURVIVAL", name);
-            return GameType.SURVIVAL;
+    /**
+     * The {@link RimsArenaEntry.Participant} over one live {@link ServerPlayer}.
+     *
+     * <p>Every read and write goes through {@link #SNAPSHOTS} and the player at call time, so the
+     * snapshot, the backpack and the game mode always describe the same participant.</p>
+     */
+    private static final class LiveEntry implements RimsArenaEntry.Participant {
+        private final ServerPlayer player;
+        private final String id;
+
+        LiveEntry(ServerPlayer player) {
+            this.player = player;
+            this.id = RimsParticipantIds.of(player);
         }
+
+        @Override
+        public String dimensionId() {
+            return RimsArenaService.dimensionId(player);
+        }
+
+        @Override
+        public String gameMode() {
+            return player.gameMode().name();
+        }
+
+        @Override
+        public boolean hasSnapshot() {
+            return SNAPSHOTS.contains(id);
+        }
+
+        @Override
+        public boolean itemsIsolated() {
+            return SNAPSHOTS.itemsIsolated(id);
+        }
+
+        @Override
+        public void capture() {
+            RimsArenaService.capture(player);
+        }
+
+        @Override
+        public boolean moveToArena() {
+            return teleport(player, RimsArenaPlacement.ARENA_SPAWN, false).moved();
+        }
+
+        @Override
+        public void setGameMode(String mode) {
+            GameType target = gameType(mode);
+            LOGGER.info("[RIMS] arena entry: participant {} arrives as {} and fights as {}", id,
+                    player.gameMode().name(), target.name());
+            player.setGameMode(target);
+        }
+
+        @Override
+        public void clearResidue() {
+            int effects = player.getActiveEffects().size();
+            if (effects > 0) {
+                player.removeAllEffects();
+                LOGGER.info("[RIMS] arena entry: removed {} lingering potion effect(s) from {}", effects,
+                        id);
+            }
+            if (player.isOnFire()) {
+                player.clearFire();
+                LOGGER.info("[RIMS] arena entry: extinguished {}", id);
+            }
+        }
+
+        @Override
+        public void clearInventory() {
+            RimsArenaService.clearInventory(player);
+        }
+
+        @Override
+        public void markIsolated() {
+            SNAPSHOTS.markItemsIsolated(id);
+        }
+    }
+
+    /** The recorded mode name back to the enum; an unknown name falls back to SURVIVAL. */
+    private static GameType gameType(String name) {
+        for (GameType type : GameType.values()) {
+            if (type.name().equals(name)) {
+                return type;
+            }
+        }
+        LOGGER.warn("[RIMS] arena restore: unknown game mode {}; falling back to SURVIVAL", name);
+        return GameType.SURVIVAL;
     }
 }

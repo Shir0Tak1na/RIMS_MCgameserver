@@ -1,5 +1,6 @@
 package io.github.shir0tak1na.rims.core;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
@@ -78,6 +79,39 @@ final class RimsArenaRestore {
     }
 
     /**
+     * What one {@link #restoreAll} did, so {@code /pubbgame stop} can log a count and name the
+     * participants it could not put back.
+     *
+     * @param restored participants fully restored by this call
+     * @param total participants the caller asked for
+     * @param skipped participants that were not fully restored, in roster order
+     */
+    record Summary(int restored, int total, List<String> skipped) {
+        Summary {
+            if (restored < 0 || total < 0 || restored > total) {
+                throw new IllegalArgumentException("restored must be between 0 and total, got "
+                        + restored + " of " + total);
+            }
+            skipped = List.copyOf(skipped);
+        }
+
+        /** Whether every requested participant is back at their origin. */
+        boolean complete() {
+            return restored == total;
+        }
+
+        /** The skipped ids as {@code a,b}, or {@code none}. */
+        String skipList() {
+            return skipped.isEmpty() ? "none" : String.join(",", skipped);
+        }
+
+        /** {@code restored=1/2 skipped=bob}, the shape a live-server log line can be grepped for. */
+        String describe() {
+            return "restored=" + restored + "/" + total + " skipped=" + skipList();
+        }
+    }
+
+    /**
      * The server-side half of one restore.
      *
      * <p>Every method reports whether its step happened, so the orchestration can warn about the
@@ -134,7 +168,7 @@ final class RimsArenaRestore {
         boolean failed = false;
         for (Step step : RESTORE_ORDER) {
             boolean applied = switch (step) {
-                case ITEMS -> effects.restoreItems(id, snapshot.payload());
+                case ITEMS -> itemsStep(id, snapshot, effects);
                 case POSITION -> effects.restorePosition(id, snapshot.dimensionId(), snapshot.x(),
                         snapshot.y(), snapshot.z(), snapshot.yaw(), snapshot.pitch());
                 case GAME_MODE -> effects.restoreGameMode(id, snapshot.gameMode());
@@ -156,6 +190,29 @@ final class RimsArenaRestore {
     }
 
     /**
+     * The inventory step, skipped when the backpack was never emptied.
+     *
+     * <p>A refused arena teleport keeps the snapshot and leaves the items on the player, so restoring
+     * the saved image here would hand out a second copy of every stack. The snapshot flag is the
+     * record of what actually happened, not of what was intended.</p>
+     *
+     * @param id participant id
+     * @param snapshot the consumed pre-arena record
+     * @param effects the server-side half of the restore
+     * @param <P> inventory image type
+     * @return {@code true} when the items are back or never had to be given back
+     */
+    private static <P> boolean itemsStep(String id, RimsArenaSnapshotStore.Snapshot<P> snapshot,
+            Effects<P> effects) {
+        if (!snapshot.itemsIsolated()) {
+            LOGGER.info("[RIMS] {} pre-arena restore: the backpack of {} was never taken, so the"
+                    + " inventory step is skipped", RimsCore.MOD_ID, id);
+            return true;
+        }
+        return effects.restoreItems(id, snapshot.payload());
+    }
+
+    /**
      * Restores every id in order, for {@code /pubbgame stop}: the roster is about to be cleared, so
      * the caller passes the ids it read before clearing.
      *
@@ -166,22 +223,26 @@ final class RimsArenaRestore {
      * @param ids participant ids, in roster order
      * @param effects the server-side half of the restore
      * @param <P> inventory image type
-     * @return how many participants were fully restored
+     * @return how many participants were fully restored plus the ones that were not
      * @throws NullPointerException when any argument is {@code null}
      */
-    static <P> int restoreAll(RimsArenaSnapshotStore<P> store, Collection<String> ids,
+    static <P> Summary restoreAll(RimsArenaSnapshotStore<P> store, Collection<String> ids,
             Effects<P> effects) {
         Objects.requireNonNull(store, "store");
         Objects.requireNonNull(ids, "ids");
         Objects.requireNonNull(effects, "effects");
         int restored = 0;
+        List<String> skipped = new ArrayList<>();
         for (String id : ids) {
             if (restore(store, id, effects).restored()) {
                 restored++;
+            } else {
+                skipped.add(id);
             }
         }
-        LOGGER.info("[RIMS] {} pre-arena restore finished for {} of {} participant(s)",
-                RimsCore.MOD_ID, restored, ids.size());
-        return restored;
+        Summary summary = new Summary(restored, ids.size(), skipped);
+        LOGGER.info("[RIMS] {} pre-arena restore finished for {} of {} participant(s): {}",
+                RimsCore.MOD_ID, restored, ids.size(), summary.describe());
+        return summary;
     }
 }

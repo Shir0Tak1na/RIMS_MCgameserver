@@ -57,9 +57,12 @@ class RimsArenaRestoreTest {
         RecordingArenaRestoreEffects effects = new RecordingArenaRestoreEffects()
                 .withOnline("alice", "bob", "carol");
 
-        int restored = RimsArenaRestore.restoreAll(store, List.of("alice", "bob", "carol"), effects);
+        RimsArenaRestore.Summary summary =
+                RimsArenaRestore.restoreAll(store, List.of("alice", "bob", "carol"), effects);
 
-        assertEquals(3, restored);
+        assertEquals(3, summary.restored());
+        assertEquals(3, summary.total());
+        assertTrue(summary.complete());
         assertEquals(0, store.size());
         assertEquals(9, effects.calls().size());
         assertEquals(List.of(
@@ -83,10 +86,10 @@ class RimsArenaRestoreTest {
         assertTrue(outcome.snapshotMissing());
         assertFalse(outcome.restored());
         assertEquals(List.of(), effects.calls());
-        assertEquals(0, restoreAllCount(store, effects));
+        assertEquals(0, restoreAllCount(store, effects).restored());
     }
 
-    private static int restoreAllCount(RimsArenaSnapshotStore<String> store,
+    private static RimsArenaRestore.Summary restoreAllCount(RimsArenaSnapshotStore<String> store,
             RecordingArenaRestoreEffects effects) {
         return RimsArenaRestore.restoreAll(store, List.of("alice", "bob"), effects);
     }
@@ -127,10 +130,50 @@ class RimsArenaRestoreTest {
         RimsArenaSnapshotStore<String> store = storeWith("alice", "bob");
         RecordingArenaRestoreEffects effects = new RecordingArenaRestoreEffects().withOnline("alice");
 
-        int restored = RimsArenaRestore.restoreAll(store, List.of("alice", "bob"), effects);
+        RimsArenaRestore.Summary summary =
+                RimsArenaRestore.restoreAll(store, List.of("alice", "bob"), effects);
 
-        assertEquals(1, restored);
+        assertEquals(1, summary.restored());
+        assertEquals(2, summary.total());
+        assertEquals(List.of("bob"), summary.skipped());
+        assertFalse(summary.complete());
+        assertEquals("restored=1/2 skipped=bob", summary.describe());
         assertEquals(List.of("bob"), store.ids());
+    }
+
+    /**
+     * A refused arena teleport keeps the snapshot but never empties the backpack, so the saved image is
+     * not a second copy: the inventory step must be skipped instead of handing every stack back twice.
+     */
+    @Test
+    void itemsThatWereNeverTakenAreNotRestoredAgain() {
+        RimsArenaSnapshotStore<String> store = new RimsArenaSnapshotStore<>();
+        store.captureIfAbsent("alice", snapshot("items-of-alice").withItemsIsolated(false));
+        RecordingArenaRestoreEffects effects = new RecordingArenaRestoreEffects().withOnline("alice");
+
+        RimsArenaRestore.Outcome outcome = RimsArenaRestore.restore(store, "alice", effects);
+
+        assertEquals(RimsArenaRestore.Outcome.RESTORED, outcome);
+        assertEquals(List.of(
+                "position:alice:minecraft:overworld:10.0,64.0,-3.0",
+                "mode:alice:SURVIVAL"), effects.calls());
+        assertEquals(0, store.size());
+    }
+
+    /** A summary of two participants restored is {@code restored=2/2 skipped=none}. */
+    @Test
+    void aCompleteSummaryNamesNoSkippedParticipant() {
+        RimsArenaSnapshotStore<String> store = storeWith("alice", "bob");
+        RecordingArenaRestoreEffects effects = new RecordingArenaRestoreEffects()
+                .withOnline("alice", "bob");
+
+        RimsArenaRestore.Summary summary =
+                RimsArenaRestore.restoreAll(store, List.of("alice", "bob"), effects);
+
+        assertTrue(summary.complete());
+        assertEquals(List.of(), summary.skipped());
+        assertEquals("restored=2/2 skipped=none", summary.describe());
+        assertEquals("none", summary.skipList());
     }
 
     @Test

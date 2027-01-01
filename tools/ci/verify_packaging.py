@@ -241,6 +241,18 @@ REQUIRED_CLASSES = {
     'io/github/shir0tak1na/rims/core/RimsArenaRestore$Step.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsArenaRestore$Outcome.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsArenaService$ArenaRestoreEffects.class': 'rims-core',
+    # Arena entry v1 (live-server defects): the order of one entry with its own verdict record, the
+    # teleport outcome that logs the place read back afterwards, and the two server-side adapters.
+    'io/github/shir0tak1na/rims/core/RimsArenaRestore$Summary.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsArenaEntry.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsArenaEntry$Participant.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsArenaEntry$Result.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsArenaTeleport.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsArenaTeleport$Place.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsArenaTeleport$Mover.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsArenaTeleport$Outcome.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsArenaService$ArenaMover.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsArenaService$LiveEntry.class': 'rims-core',
 }
 
 # Only these first-party resources may accompany classes in the installable Mod JAR.
