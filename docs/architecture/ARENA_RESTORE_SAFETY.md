@@ -141,6 +141,25 @@ jar `084089ae…`（D-01 实现），两名 OP 玩家 `Sh1noMio` / `RyuTak1`，�
 仍需实机：ABORT 分支的**回滚**（需要一名「在名单但离线」的参赛者，即两人上线后踢掉一人再 `go`）、以及崩溃后玩家重连时的交还（档案已 `loaded=1`，等玩家上线）。
 
 实机第二轮又抓到一个真 bug：`ServerPlayConnectionEvents.JOIN` 在玩家被加入 `PlayerList` **之前**触发，
-按名字查玩家的恢复因此回答 `OFFLINE`，记录被保留却没有任何后续重试（日志 `cannot restore participant
-RyuTak1: the player is offline; the pre-arena snapshot is kept`）。已改为把重试排到下一 tick
-（`server.execute`），并按 UUID 兜底判断是否持有记录；这样重连时的交还才会真正发生。
+按名字查玩家的恢复因此回答 `OFFLINE`，记录被保留却没有任何后续重试：
+
+```
+[00:42:38] [Server thread/WARN] [RIMS] cannot restore participant RyuTak1: the player is offline;
+                              the pre-arena snapshot is kept
+[00:42:38] [Server thread/INFO] System chat: RyuTak1 joined the game      <- 同一秒，晚于恢复
+```
+
+第一次修（`MinecraftServer#execute` 延迟一 tick）**无效**：它在服务端线程上是就地执行的，而 JOIN 就在
+服务端线程上，日志显示恢复仍早于 `joined the game`。最终改为把登录的玩家放进并发的 `LOGIN_RETRIES`
+队列，在 `ServerTickEvents.END_SERVER_TICK` 排空——那一刻玩家已经注册，传送与发还都能生效；
+持有记录的判断也改为按 UUID 兜底。
+
+### 4.3 崩溃闭环（2026-01-02 00:46，修好 JOIN 之后）
+
+| 步骤 | 证据 |
+|---|---|
+| 玩家 `join`（隔离，背包清空），记录落盘 | 档案 481 B，含 `Sh1noMio` 与 41 槽 |
+| `kill -9` 服务器（exit 137，无保存） | 档案字节未变 |
+| 重启 | `pre-arena snapshot archive … loaded=1 skipped=0 quarantined=false` |
+| 玩家重连 | `pre-arena restore done for participant Sh1noMio: origin minecraft:overworld at -323.56, 69.0, 81.25`；`discarded 41 slot(s) of match loot`；`pre-arena state of Sh1noMio restored by the retry after respawn or reconnect` |
+| 结果 | 玩家回到 `minecraft:overworld` 原点，背包为其原始物品；档案缩回 51 B（记录已消费） |

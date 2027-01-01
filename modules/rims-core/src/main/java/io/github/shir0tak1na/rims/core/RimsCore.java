@@ -37,6 +37,15 @@ public final class RimsCore implements ModInitializer {
     public static final String MOD_ID = RimsIdentity.MOD_ID;
     private static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
+    /**
+     * Players whose login happened during this tick, drained at its end.
+     *
+     * <p>Concurrent because {@code JOIN} can be delivered on the network thread while the drain runs on
+     * the server thread; the player object is only read through the server on the server thread.</p>
+     */
+    private static final java.util.Queue<ServerPlayer> LOGIN_RETRIES =
+            new java.util.concurrent.ConcurrentLinkedQueue<>();
+
     /** Lists packaged module markers. */
     public static List<String> moduleIds() {
         return List.of(
@@ -85,16 +94,21 @@ public final class RimsCore implements ModInitializer {
         // offline participant is picked up again the moment they reconnect.
         ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) ->
                 retryPendingRestore(tickHost, newPlayer));
+        // JOIN fires while the player is being placed, before they are reachable through
+        // PlayerList#getPlayerByName: a restore inside it answered "offline" for a player who was
+        // standing right there, kept the record and never tried again. Scheduling is not enough either
+        // - MinecraftServer#execute runs inline when it is already on the server thread, which JOIN is -
+        // so the join is queued here and drained at the end of the tick, once the player is registered.
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
-            ServerPlayer joining = handler.player;
-            if (joining == null) {
-                return;
+            if (handler.player != null) {
+                LOGIN_RETRIES.add(handler.player);
             }
-            // JOIN fires while the player is being placed, before they are reachable through
-            // PlayerList#getPlayerByName: a synchronous restore answered "offline" for a player who was
-            // standing right there, kept the record and never tried again. One tick later the player is
-            // registered and can be teleported and handed their items.
-            server.execute(() -> retryPendingRestore(tickHost, joining));
+        });
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            ServerPlayer joining;
+            while ((joining = LOGIN_RETRIES.poll()) != null) {
+                retryPendingRestore(tickHost, joining);
+            }
         });
         // D-03: a participant who leaves the server during a live round is eliminated. The round must
         // not keep counting somebody who is not there, or the win rule waits for a player who will
