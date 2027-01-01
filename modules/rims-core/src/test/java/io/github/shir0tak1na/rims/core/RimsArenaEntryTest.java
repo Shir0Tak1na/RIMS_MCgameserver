@@ -28,6 +28,7 @@ class RimsArenaEntryTest {
         private String currentGameMode = "SURVIVAL";
         private boolean accepts = true;
         private boolean captureWorks = true;
+        private boolean pendingRestore;
         private int items = 3;
 
         FakeParticipant withSnapshot(boolean held) {
@@ -55,6 +56,11 @@ class RimsArenaEntryTest {
             return this;
         }
 
+        FakeParticipant withPendingRestore() {
+            pendingRestore = true;
+            return this;
+        }
+
         int items() {
             return items;
         }
@@ -77,6 +83,11 @@ class RimsArenaEntryTest {
         @Override
         public boolean itemsIsolated() {
             return isolated;
+        }
+
+        @Override
+        public boolean pendingRestore() {
+            return pendingRestore;
         }
 
         @Override
@@ -205,6 +216,28 @@ class RimsArenaEntryTest {
         assertFalse(participant.calls.contains("clear"), participant.calls.toString());
     }
 
+    /**
+     * An interrupted restore owns the participant: the record and the player may both hold part of
+     * the same state, so the entry is refused before anything is captured, moved or cleared.
+     */
+    @Test
+    void aParticipantWithAPendingRestoreIsNotLetIn() {
+        FakeParticipant participant = new FakeParticipant().withSnapshot(true)
+                .withPendingRestore();
+
+        RimsArenaEntry.Result result = RimsArenaEntry.enter(participant);
+
+        assertTrue(result.pendingRestore());
+        assertFalse(result.captured());
+        assertFalse(result.moved());
+        assertFalse(result.cleared());
+        assertFalse(result.gameModeReset());
+        assertTrue(result.snapshotHeld());
+        assertEquals(List.of(), participant.calls);
+        assertEquals(3, participant.items());
+        assertTrue(result.describe().contains("pendingRestore=true"), result.describe());
+    }
+
     /** The result record refuses states that could only come from a bug. */
     @Test
     void impossibleResultsAreRejected() {
@@ -214,6 +247,8 @@ class RimsArenaEntryTest {
                 () -> new RimsArenaEntry.Result(true, false, false, true, true));
         assertThrows(IllegalArgumentException.class,
                 () -> new RimsArenaEntry.Result(true, true, true, false, false));
+        assertThrows(IllegalArgumentException.class,
+                () -> new RimsArenaEntry.Result(true, false, false, false, true, true));
         assertThrows(NullPointerException.class, () -> RimsArenaEntry.enter(null));
     }
 }

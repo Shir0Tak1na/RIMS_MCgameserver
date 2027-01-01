@@ -35,6 +35,10 @@ import java.util.Optional;
  *       {@code join} or a {@code go} that moves an already-recorded participant again cannot replace
  *       the origin with an arena position;</li>
  *   <li>a snapshot is removed when it is restored, so the record cannot outlive the state it holds;</li>
+ *   <li>but only once that restore actually finished: each of the four restore steps - position, purge,
+ *       items, game mode - is marked on the record when it succeeds, so an interrupted restore leaves
+ *       a record a retry can resume instead of an inventory that was handed out twice or lost half
+ *       way;</li>
  *   <li>insertion order is preserved, which keeps {@link #ids()} and every log line deterministic.</li>
  * </ul>
  *
@@ -72,6 +76,25 @@ final class RimsArenaSnapshotStore<P> {
     }
 
     /**
+     * Where one held record is in the round trip, derived from its four progress flags.
+     *
+     * <p>The flags are written one step at a time, after that step reported success, so this phase is
+     * a fact about the player and not an intention: a record that still exists in
+     * {@link #RESTORING} means at least one step was applied and at least one was not, which is
+     * exactly the state a retry has to resume from instead of starting over.</p>
+     */
+    enum Phase {
+        /** Nothing was applied yet, and the backpack may still be on the player (a refused teleport). */
+        CAPTURED,
+        /** The backpack was taken into this record and no restore step has run. */
+        ISOLATED,
+        /** At least one restore step succeeded and at least one did not: the record must be resumed. */
+        RESTORING,
+        /** Every step succeeded; the record is only kept for the one call that removes it. */
+        RESTORED
+    }
+
+    /**
      * One player state captured before the arena teleport.
      *
      * @param dimensionId origin dimension id, e.g. {@code minecraft:overworld}
@@ -85,10 +108,17 @@ final class RimsArenaSnapshotStore<P> {
      * @param itemsIsolated whether the backpack was actually emptied for this snapshot; a teleport
      *        that never happened leaves it {@code false}, and the restore then must not hand the
      *        same items over a second time
+     * @param itemsPurged whether the match backpack was already discarded before the saved image came
+     *        back; the D-01 decision is full isolation, so whatever a participant carries out of the
+     *        arena is match loot and must not leave with them. A record whose backpack was never taken
+     *        is never purged, because that backpack is the participant's own
+     * @param positionRestored whether the participant is already back at the recorded origin
+     * @param gameModeRestored whether the recorded game mode was already re-applied
      * @param <P> payload type
      */
     record Snapshot<P>(String dimensionId, double x, double y, double z, float yaw, float pitch,
-            String gameMode, P payload, boolean itemsIsolated) {
+            String gameMode, P payload, boolean itemsIsolated, boolean itemsPurged,
+            boolean positionRestored, boolean gameModeRestored) {
         Snapshot {
             Objects.requireNonNull(dimensionId, "dimensionId");
             Objects.requireNonNull(gameMode, "gameMode");
@@ -106,7 +136,7 @@ final class RimsArenaSnapshotStore<P> {
         }
 
         /**
-         * A snapshot whose backpack was taken, the ordinary case.
+         * A snapshot whose backpack was taken and whose restore has not started, the ordinary case.
          *
          * @param dimensionId origin dimension id
          * @param x origin x
@@ -119,7 +149,27 @@ final class RimsArenaSnapshotStore<P> {
          */
         Snapshot(String dimensionId, double x, double y, double z, float yaw, float pitch,
                 String gameMode, P payload) {
-            this(dimensionId, x, y, z, yaw, pitch, gameMode, payload, true);
+            this(dimensionId, x, y, z, yaw, pitch, gameMode, payload, true, false, false, false);
+        }
+
+        /**
+         * A snapshot of a known isolation state and with no restore step applied yet; a refused
+         * teleport records {@code itemsIsolated=false} because the backpack stayed on the player.
+         *
+         * @param dimensionId origin dimension id
+         * @param x origin x
+         * @param y origin y
+         * @param z origin z
+         * @param yaw origin yaw
+         * @param pitch origin pitch
+         * @param gameMode origin game mode name
+         * @param payload the inventory image
+         * @param itemsIsolated whether the backpack of the snapshot is empty in the world
+         */
+        Snapshot(String dimensionId, double x, double y, double z, float yaw, float pitch,
+                String gameMode, P payload, boolean itemsIsolated) {
+            this(dimensionId, x, y, z, yaw, pitch, gameMode, payload, itemsIsolated, false, false,
+                    false);
         }
 
         /**
@@ -133,13 +183,97 @@ final class RimsArenaSnapshotStore<P> {
             if (isolated == itemsIsolated) {
                 return this;
             }
-            return new Snapshot<>(dimensionId, x, y, z, yaw, pitch, gameMode, payload, isolated);
+            return new Snapshot<>(dimensionId, x, y, z, yaw, pitch, gameMode, payload, isolated,
+                    itemsPurged, positionRestored, gameModeRestored);
+        }
+
+        /**
+         * The same record with the purge step marked done; the match backpack has been discarded and
+         * the saved image may now come back without leaving round loot behind.
+         *
+         * @param purged whether the match backpack was already discarded
+         * @return a copy carrying that flag
+         */
+        Snapshot<P> withItemsPurged(boolean purged) {
+            if (purged == itemsPurged) {
+                return this;
+            }
+            return new Snapshot<>(dimensionId, x, y, z, yaw, pitch, gameMode, payload, itemsIsolated,
+                    purged, positionRestored, gameModeRestored);
+        }
+
+        /**
+         * The same record with the position step marked done or undone.
+         *
+         * @param restored whether the participant already stands at the recorded origin
+         * @return a copy carrying that flag
+         */
+        Snapshot<P> withPositionRestored(boolean restored) {
+            if (restored == positionRestored) {
+                return this;
+            }
+            return new Snapshot<>(dimensionId, x, y, z, yaw, pitch, gameMode, payload, itemsIsolated,
+                    itemsPurged, restored, gameModeRestored);
+        }
+
+        /**
+         * The same record with the game mode step marked done or undone.
+         *
+         * @param restored whether the recorded game mode was already re-applied
+         * @return a copy carrying that flag
+         */
+        Snapshot<P> withGameModeRestored(boolean restored) {
+            if (restored == gameModeRestored) {
+                return this;
+            }
+            return new Snapshot<>(dimensionId, x, y, z, yaw, pitch, gameMode, payload, itemsIsolated,
+                    itemsPurged, positionRestored, restored);
+        }
+
+        /**
+         * Where this record is in the round trip, derived from its three progress flags.
+         *
+         * <p>The flags are only ever written in restore order - position, purge, items, game mode - so
+         * the combination that means "everything is back" cannot be reached by a half-done step.</p>
+         *
+         * @return the phase of this record
+         */
+        Phase phase() {
+            if (!itemsIsolated && positionRestored && gameModeRestored) {
+                return Phase.RESTORED;
+            }
+            if (itemsPurged || positionRestored || gameModeRestored) {
+                return Phase.RESTORING;
+            }
+            return itemsIsolated ? Phase.ISOLATED : Phase.CAPTURED;
+        }
+
+        /**
+         * Whether a restore already applied part of this record, so the player and the record may
+         * both hold part of the same state.
+         *
+         * <p>That is the one state in which the record must neither be dropped nor re-applied from
+         * the beginning: a second arena entry would empty the backpack again and a second restore
+         * would hand the already restored stacks out twice.</p>
+         *
+         * @return {@code true} only for {@link Phase#RESTORING}
+         */
+        boolean partiallyRestored() {
+            return phase() == Phase.RESTORING;
         }
 
         /** {@code dimension at x, y, z yaw=.. pitch=.. mode=..}, the shape every restore log line uses. */
         String describe() {
             return dimensionId + " at " + x + ", " + y + ", " + z
                     + " yaw=" + yaw + " pitch=" + pitch + " mode=" + gameMode;
+        }
+
+        /** {@code phase=.. itemsIsolated=.. itemsPurged=.. positionRestored=.. gameModeRestored=..}. */
+        String describeProgress() {
+            return "phase=" + phase() + " itemsIsolated=" + itemsIsolated
+                    + " itemsPurged=" + itemsPurged
+                    + " positionRestored=" + positionRestored
+                    + " gameModeRestored=" + gameModeRestored;
         }
     }
 
@@ -243,6 +377,120 @@ final class RimsArenaSnapshotStore<P> {
         }
         snapshots.put(checked, held.withItemsIsolated(true));
         return true;
+    }
+
+    /**
+     * Marks the held snapshot as 'the saved items are back on the player'.
+     *
+     * <p>This is the completion half of {@link #markItemsIsolated}: the inventory step of a restore
+     * runs once, so the flag has to flip back as soon as the stacks are on the player and before the
+     * remaining steps run. A retry then sees a record whose items are closed and only finishes the
+     * position and the game mode.</p>
+     *
+     * @param id participant id
+     * @return {@code true} when a snapshot was held with its items isolated, {@code false} when the
+     *         participant has no snapshot or its items were never taken
+     * @throws NullPointerException when {@code id} is {@code null}
+     * @throws IllegalArgumentException when {@code id} is blank
+     */
+    boolean markItemsRestored(String id) {
+        String checked = requireId(id);
+        Snapshot<P> held = snapshots.get(checked);
+        if (held == null || !held.itemsIsolated()) {
+            return false;
+        }
+        snapshots.put(checked, held.withItemsIsolated(false));
+        return true;
+    }
+
+    /**
+     * Marks the held snapshot as 'the match backpack was discarded'.
+     *
+     * <p>D-01 wants the round's loot to stay in the round: the purge runs before the saved image comes
+     * back, and the mark is what keeps a retry from discarding what the participant picked up at the
+     * origin in between.</p>
+     *
+     * @param id participant id
+     * @return {@code true} when a snapshot was held and is now marked, {@code false} when the
+     *         participant has no snapshot or was already marked
+     * @throws NullPointerException when {@code id} is {@code null}
+     * @throws IllegalArgumentException when {@code id} is blank
+     */
+    boolean markItemsPurged(String id) {
+        String checked = requireId(id);
+        Snapshot<P> held = snapshots.get(checked);
+        if (held == null || held.itemsPurged()) {
+            return false;
+        }
+        snapshots.put(checked, held.withItemsPurged(true));
+        return true;
+    }
+
+    /**
+     * Marks the held snapshot as 'the participant is already back at the origin'.
+     *
+     * @param id participant id
+     * @return {@code true} when a snapshot was held and is now marked, {@code false} when the
+     *         participant has no snapshot or was already marked
+     * @throws NullPointerException when {@code id} is {@code null}
+     * @throws IllegalArgumentException when {@code id} is blank
+     */
+    boolean markPositionRestored(String id) {
+        String checked = requireId(id);
+        Snapshot<P> held = snapshots.get(checked);
+        if (held == null || held.positionRestored()) {
+            return false;
+        }
+        snapshots.put(checked, held.withPositionRestored(true));
+        return true;
+    }
+
+    /**
+     * Marks the held snapshot as 'the recorded game mode was already re-applied'.
+     *
+     * @param id participant id
+     * @return {@code true} when a snapshot was held and is now marked, {@code false} when the
+     *         participant has no snapshot or was already marked
+     * @throws NullPointerException when {@code id} is {@code null}
+     * @throws IllegalArgumentException when {@code id} is blank
+     */
+    boolean markGameModeRestored(String id) {
+        String checked = requireId(id);
+        Snapshot<P> held = snapshots.get(checked);
+        if (held == null || held.gameModeRestored()) {
+            return false;
+        }
+        snapshots.put(checked, held.withGameModeRestored(true));
+        return true;
+    }
+
+    /**
+     * The phase of the held record, for {@code /pubbgame status} and the restore log lines.
+     *
+     * @param id participant id
+     * @return the phase, empty when the participant has no snapshot
+     * @throws NullPointerException when {@code id} is {@code null}
+     * @throws IllegalArgumentException when {@code id} is blank
+     */
+    Optional<Phase> phase(String id) {
+        Snapshot<P> held = snapshots.get(requireId(id));
+        return held == null ? Optional.empty() : Optional.of(held.phase());
+    }
+
+    /**
+     * Whether a restore of this participant was interrupted after at least one step.
+     *
+     * <p>Such a participant must not enter the arena again: the record no longer describes the whole
+     * backpack, so emptying it would take away stacks the record will hand back a second time.</p>
+     *
+     * @param id participant id
+     * @return {@code true} only when a snapshot is held in {@link Phase#RESTORING}
+     * @throws NullPointerException when {@code id} is {@code null}
+     * @throws IllegalArgumentException when {@code id} is blank
+     */
+    boolean restorePending(String id) {
+        Snapshot<P> held = snapshots.get(requireId(id));
+        return held != null && held.partiallyRestored();
     }
 
     /** Participant ids in capture order: a copy of the map keys. */

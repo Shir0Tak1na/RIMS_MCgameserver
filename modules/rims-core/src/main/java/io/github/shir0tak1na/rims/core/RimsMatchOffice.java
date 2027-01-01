@@ -190,13 +190,30 @@ final class RimsMatchOffice {
         if (!roster.isParticipant(id)) {
             return new LeaveResult(LeaveKind.NOT_IN_ROSTER, id, roster.matchPlayers(), roster.aliveCount());
         }
-        if (flow.state().code() >= MatchState.RUNNING.code()) {
+        if (isLiveRound(flow.state())) {
             EliminationOutcome outcome = RimsEliminationChain.eliminate(this, id, effects);
             LeaveKind kind = outcome.eliminated() ? LeaveKind.ELIMINATED : LeaveKind.ALREADY_ELIMINATED;
             return new LeaveResult(kind, id, roster.matchPlayers(), roster.aliveCount());
         }
         roster.leave(id);
         return new LeaveResult(LeaveKind.PRE_MATCH_LEFT, id, roster.matchPlayers(), roster.aliveCount());
+    }
+
+    /**
+     * The phases in which leaving a round is a forfeit: the fight is on.
+     *
+     * <p>The legacy gate was {@code state matches 4..}, an open-ended range that also covered
+     * {@link MatchState#FINAL} and {@link MatchState#SETTLE}. Once the outcome is recorded those are
+     * the settling phases, not the fight, and treating a {@code leave} there as an elimination marked
+     * the winner dead and left them a spectator until an operator ran {@code /pubbgame stop}. A leave
+     * in those phases is therefore a plain leave, which the caller follows with the pre-arena restore,
+     * so an eliminated participant can also walk out of a decided round and get their state back.</p>
+     *
+     * @param state the state the flow is in
+     * @return {@code true} for {@link MatchState#RUNNING} and {@link MatchState#DEATHMATCH}
+     */
+    private static boolean isLiveRound(MatchState state) {
+        return state == MatchState.RUNNING || state == MatchState.DEATHMATCH;
     }
 
     /** The outcome of the most recent round, empty while no round has been decided. */

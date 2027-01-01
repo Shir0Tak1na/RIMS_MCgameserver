@@ -123,6 +123,31 @@ final class RimsMatchFormat {
         return PREFIX + "你已被淘汰，无需重复退出：" + id + "；存活 " + alive + " 人";
     }
 
+    /**
+     * Feedback of a rejected {@code /pubbgame join}: sign-up is closed once the fight started.
+     *
+     * <p>The wording names the phases that do accept a sign-up, because the player has no other way
+     * to learn the rule.</p>
+     */
+    static String joinClosed(MatchState state) {
+        return PREFIX + "对局已经开始（" + RimsFlowFormat.stateLabel(state)
+                + "），只有 IDLE / AIRDROP 阶段可以报名；请等待下一局";
+    }
+
+    /** Feedback of a rejected {@code /pubbgame join} for a participant the round eliminated. */
+    static String joinEliminated(String id, int alive) {
+        return PREFIX + "你已被本局淘汰，不能重新报名：" + id + "；存活 " + alive + " 人";
+    }
+
+    /**
+     * Feedback of a rejected {@code /pubbgame join} because an interrupted restore still owns the
+     * participant's pre-arena state.
+     */
+    static String joinRestorePending(String id, RimsArenaRestore.Outcome outcome) {
+        return PREFIX + "你的进场前状态尚未恢复（" + outcome + "），暂时不能加入：" + id
+                + "；请稍后重试，或让管理员执行 /pubbgame stop";
+    }
+
     /** Feedback of a rejected {@code /pubbgame start}. */
     static String startRejected(String reason) {
         return PREFIX + "无法开始对局：" + reason;

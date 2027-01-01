@@ -3,6 +3,7 @@ package io.github.shir0tak1na.rims.core;
 import io.github.shir0tak1na.rims.api.RimsApiModule;
 import io.github.shir0tak1na.rims.api.RimsIdentity;
 import io.github.shir0tak1na.rims.api.match.MatchRosterView;
+import io.github.shir0tak1na.rims.api.match.MatchState;
 import io.github.shir0tak1na.rims.api.match.PubbAttackGate;
 import io.github.shir0tak1na.rims.data.RimsDataModule;
 import io.github.shir0tak1na.rims.api.item.RimsItemIdentification;
@@ -25,6 +26,8 @@ import java.util.List;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -77,6 +80,13 @@ public final class RimsCore implements ModInitializer {
         RimsMatchCommands.register(tickHost);
         // Death -> elimination: the legacy pubb:game/check.mcfunction rims_death branch, event driven.
         RimsEliminationService.install(tickHost);
+        // Retry points for a restore a death or a reconnect interrupted: a dead participant cannot take
+        // the saved state back, so the snapshot waits for the respawn, and a record left behind by an
+        // offline participant is picked up again the moment they reconnect.
+        ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) ->
+                retryPendingRestore(tickHost, newPlayer));
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) ->
+                retryPendingRestore(tickHost, handler.player));
         RimsHudCommands.register(tickHost);
         LOGGER.info("[RIMS] tick scheduler mounted {} legacy chain(s) at interval 1, phase 0; {} at interval {}",
                 RimsTickHost.CHAIN_IDS.size() - 1, RimsTickHost.HUD_CHAIN_ID, RimsTickHost.HUD_INTERVAL_TICKS);
@@ -125,6 +135,11 @@ public final class RimsCore implements ModInitializer {
                 stopped.shutdown();
                 LOGGER.info("[RIMS] pubb HUD removed from all players and unmounted");
             }
+            // Nothing else gives a snapshot back once this process is gone: hand back what the store
+            // still holds while the players are online and the levels still exist. This is a
+            // mitigation for an ordinary stop, not persistence - an offline participant and a killed
+            // process stay lost, which is what KNOWN_LIMITS.md records.
+            RimsArenaService.restoreAllOnShutdown(server);
         });
     }
 
@@ -135,6 +150,33 @@ public final class RimsCore implements ModInitializer {
         for (AuthoringProblem problem : loaded.problems()) diagnostics.add(problem.format());
         return new LootCatalogHost.LoadReport(loaded.pools(), loaded.counts(), loaded.modifiers(), diagnostics,
                 loaded.filesRead());
+    }
+
+    /**
+     * Hands a held pre-arena snapshot back after a respawn or a reconnect, while the round is not
+     * being fought.
+     *
+     * <p>The round owns its participants: restoring one during {@link MatchState#RUNNING} or
+     * {@link MatchState#DEATHMATCH} would pull a live participant out of the arena, so those phases
+     * leave the record to the {@code /pubbgame stop} restore. Every other phase is idle or a
+     * preparation, where a participant should not be holding arena state at all - which is exactly
+     * the case a death screen blocked at {@code stop} and a reconnect left behind.</p>
+     *
+     * @param tickHost the tick host that owns the round flow and the roster
+     * @param player the participant that just respawned or reconnected
+     */
+    private static void retryPendingRestore(RimsTickHost tickHost, ServerPlayer player) {
+        if (player == null) {
+            return;
+        }
+        MatchState state = tickHost.matchOffice().flow().state();
+        if (state == MatchState.RUNNING || state == MatchState.DEATHMATCH) {
+            return;
+        }
+        if (!RimsArenaService.hasSnapshot(RimsParticipantIds.of(player))) {
+            return;
+        }
+        RimsArenaService.restoreIfPending(player.level().getServer(), player);
     }
 
     /**

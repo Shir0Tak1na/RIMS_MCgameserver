@@ -236,6 +236,9 @@ REQUIRED_CLASSES = {
     'io/github/shir0tak1na/rims/core/RimsArenaSnapshotStore.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsArenaSnapshotStore$Snapshot.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsArenaSnapshotStore$ItemPlacement.class': 'rims-core',
+    # Restore progress (inventory safety review C-01/C-10): the four phases a held record can be in,
+    # which is what makes an interrupted restore resumable instead of lost.
+    'io/github/shir0tak1na/rims/core/RimsArenaSnapshotStore$Phase.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsArenaRestore.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsArenaRestore$Effects.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsArenaRestore$Step.class': 'rims-core',

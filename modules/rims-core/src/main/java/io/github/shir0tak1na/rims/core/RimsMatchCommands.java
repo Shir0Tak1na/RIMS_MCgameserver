@@ -97,12 +97,46 @@ final class RimsMatchCommands {
         }
         RimsMatchOffice office = host.matchOffice();
         String id = RimsParticipantIds.of(player);
+        MatchState state = office.flow().state();
+        // An eliminated participant never regains a place in the round: the roster keeps them in the
+        // match as a spectator, and a join must not turn that spectator back into a survivor.
+        if (office.isEliminated(id)) {
+            source.sendFailure(RimsFeedback.failure(
+                    RimsMatchFormat.joinEliminated(id, office.roster().aliveCount())));
+            return 0;
+        }
+        // Sign-up is only open before the fight: a mid-round join would add a survivor the round never
+        // counted, which no HUD, broadcast or win rule ever saw.
+        if (!office.isParticipant(id) && !joinOpen(state)) {
+            source.sendFailure(RimsFeedback.failure(RimsMatchFormat.joinClosed(state)));
+            return 0;
+        }
+        // A record an interrupted restore still owns must be finished first: it no longer covers the
+        // whole backpack, so isolating the player again would hand the saved stacks out twice later.
+        if (RimsArenaService.restorePending(id)) {
+            RimsArenaRestore.Outcome retried =
+                    RimsArenaService.restoreParticipant(source.getServer(), player);
+            if (!retried.restored()) {
+                source.sendFailure(RimsFeedback.failure(RimsMatchFormat.joinRestorePending(id, retried)));
+                return 0;
+            }
+        }
         office.join(id);
         source.sendSuccess(() -> RimsFeedback.success(
                 RimsMatchFormat.joined(id, office.roster().matchPlayers())), false);
         // A registered participant is dropped into the arena right away; a missing arena only warns.
         RimsArenaService.sendToArena(player);
         return 1;
+    }
+
+    /**
+     * Whether a new participant may register in this phase, the legacy sign-up window.
+     *
+     * @param state the state the flow is in
+     * @return {@code true} for {@link MatchState#IDLE} and {@link MatchState#AIRDROP}
+     */
+    private static boolean joinOpen(MatchState state) {
+        return state == MatchState.IDLE || state == MatchState.AIRDROP;
     }
 
     private static int leave(RimsTickHost host, CommandSourceStack source) {
@@ -219,9 +253,21 @@ final class RimsMatchCommands {
         source.sendSuccess(() -> RimsFeedback.success(RimsMatchFormat.stopped(cleared)), true);
         LOGGER.info("[RIMS] /pubbgame stop: {} of {} participant(s) restored to their pre-arena state"
                 + " ({})", summary.restored(), cleared, summary.describe());
-        if (!summary.complete()) {
-            LOGGER.warn("[RIMS] /pubbgame stop: the pre-arena state of {} participant(s) is still in the"
-                    + " store: {}", summary.skipped().size(), summary.skipList());
+        // "skipped" is every participant this call did not fully restore, and that includes the ones a
+        // respawn or reconnect retry already handed back - the record is gone by then. Only the ids the
+        // store still holds are actually outstanding, and naming the others as "still in the store" was
+        // the misleading half of a live run: a participant restored on respawn was reported as stuck.
+        List<String> stillHeld = summary.skipped().stream()
+                .filter(RimsArenaService::hasSnapshot)
+                .toList();
+        if (!stillHeld.isEmpty()) {
+            LOGGER.warn("[RIMS] /pubbgame stop: the pre-arena state of {} participant(s) is still held:"
+                    + " {} (a retry runs on respawn and on reconnect, or the next /pubbgame stop)",
+                    stillHeld.size(), String.join(",", stillHeld));
+        } else if (!summary.complete()) {
+            LOGGER.info("[RIMS] /pubbgame stop: every participant the store still knew about is back;"
+                    + " the skipped ones had already been restored by an earlier retry ({})",
+                    summary.skipList());
         }
         // The office stays pure Java: the world-side clean-up runs here, outside it.
         ResetReport reset = RimsArenaService.resetArena(source.getServer());

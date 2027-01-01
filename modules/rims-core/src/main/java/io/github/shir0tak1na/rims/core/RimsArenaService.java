@@ -57,10 +57,16 @@ import org.slf4j.LoggerFactory;
  * <p>Entering and leaving the arena is not a one-way door. {@link #sendToArena(ServerPlayer)} records the
  * pre-arena state first - dimension, coordinates, rotation, game mode and the whole inventory image -
  * and only then teleports and empties the backpack; {@link #restoreParticipant} and
- * {@link #restoreParticipants} hand that state back, items before position and game mode. The records
- * are the memory-only {@link RimsArenaSnapshotStore}: a crash loses them, which is documented in
- * {@code KNOWN_LIMITS.md}. The order itself, including what a refused teleport must leave behind, is
- * {@link RimsArenaEntry}; the teleport verdict and its log line are {@link RimsArenaTeleport}.</p>
+ * {@link #restoreParticipants} hand that state back, position first, then the purge of the match
+ * backpack, then the items, then the game mode - so the round's loot stays in the round (D-01) and
+ * any stack that still does not fit is dropped at the origin instead of in an arena that
+ * {@link #resetArena(MinecraftServer)} is about to sweep. Each successful step is marked on the
+ * record, so an interrupted restore resumes instead of handing stacks out twice. The records are the
+ * memory-only {@link RimsArenaSnapshotStore}: a crash loses them, which is documented in
+ * {@code KNOWN_LIMITS.md}; {@link #restoreAllOnShutdown(MinecraftServer)} is the mitigation that
+ * hands back everything still held while the server can still do it. The order itself, including what
+ * a refused teleport must leave behind, is {@link RimsArenaEntry}; the teleport verdict and its log
+ * line are {@link RimsArenaTeleport}.</p>
  *
  * <h2>Threading</h2>
  * <p>Every method runs on the server thread: they are called from the {@code /pubbgame} handlers, from
@@ -160,6 +166,12 @@ final class RimsArenaService {
         String id = RimsParticipantIds.of(player);
         RimsArenaEntry.Result result = RimsArenaEntry.enter(new LiveEntry(player));
         if (!result.moved()) {
+            if (result.pendingRestore()) {
+                LOGGER.warn("[RIMS] arena entry refused for {}: an interrupted pre-arena restore still"
+                        + " owns the saved state; finish it (a retry runs on respawn and on reconnect)"
+                        + " before the participant can enter again", id);
+                return false;
+            }
             // Warn with the state that matters: the record survives and the backpack was untouched.
             LOGGER.warn("[RIMS] arena entry aborted for {}: the teleport did not happen;"
                     + " pre-arena snapshot held={}, backpack untouched={}", id, result.snapshotHeld(),
@@ -227,6 +239,112 @@ final class RimsArenaService {
      */
     static RimsArenaRestore.Summary restoreParticipants(MinecraftServer server, List<String> ids) {
         return RimsArenaRestore.restoreAll(SNAPSHOTS, ids, new ArenaRestoreEffects(server));
+    }
+
+    /**
+     * Every participant this server run still holds a pre-arena snapshot for, in capture order.
+     *
+     * @return the participant ids, a copy
+     */
+    static List<String> pendingSnapshotIds() {
+        return SNAPSHOTS.ids();
+    }
+
+    /**
+     * Whether a restore of this participant was interrupted after at least one step.
+     *
+     * <p>The {@code /pubbgame join} gate asks this: a participant whose position or items are already
+     * partly back must not be isolated again, because the record no longer covers the whole backpack
+     * and the retry would hand the same stacks out twice.</p>
+     *
+     * @param id participant id
+     * @return {@code true} when the held record is in
+     *         {@link RimsArenaSnapshotStore.Phase#RESTORING}
+     */
+    static boolean restorePending(String id) {
+        return SNAPSHOTS.restorePending(id);
+    }
+
+    /**
+     * Whether this server run still holds a pre-arena snapshot for the participant.
+     *
+     * @param id participant id
+     * @return {@code true} when a record is held, whether it is intact or half restored
+     */
+    static boolean hasSnapshot(String id) {
+        return SNAPSHOTS.contains(id);
+    }
+
+    /**
+     * The phase of the held record, for {@code /pubbgame status} and the retry log lines.
+     *
+     * @param id participant id
+     * @return the phase, empty when the participant has no snapshot
+     */
+    static Optional<RimsArenaSnapshotStore.Phase> snapshotPhase(String id) {
+        return SNAPSHOTS.phase(id);
+    }
+
+    /**
+     * Hands every held snapshot back while the server can still do it, from {@code SERVER_STOPPING}.
+     *
+     * <p>This is a mitigation, not persistence: it covers an ordinary {@code stop} for the players who
+     * are online at that moment, and it cannot cover an offline participant or a killed process. The
+     * event is not a guarantee either - a shutdown that never reaches this hook restores nothing - so
+     * the memory-only store stays a documented limitation. The call never throws: a broken shutdown is
+     * worse than a lost restore, and every snapshot that could not be handed back is logged.</p>
+     *
+     * @param server the server that is stopping, {@code null} while none is attached
+     * @return how many participants were restored, and which ones were not
+     */
+    static RimsArenaRestore.Summary restoreAllOnShutdown(MinecraftServer server) {
+        List<String> ids = pendingSnapshotIds();
+        if (ids.isEmpty()) {
+            return new RimsArenaRestore.Summary(0, 0, List.of());
+        }
+        try {
+            RimsArenaRestore.Summary summary =
+                    RimsArenaRestore.restoreAll(SNAPSHOTS, ids, new ArenaRestoreEffects(server));
+            if (summary.complete()) {
+                LOGGER.info("[RIMS] shutdown restore handed back every pre-arena snapshot held at stop"
+                        + ": {}", summary.describe());
+            } else {
+                LOGGER.warn("[RIMS] shutdown restore could not hand back every pre-arena snapshot: {};"
+                        + " the remaining records die with this process", summary.describe());
+            }
+            return summary;
+        } catch (RuntimeException failed) {
+            LOGGER.warn("[RIMS] shutdown restore aborted: {}; {} pre-arena snapshot(s) stay unrestored",
+                    failed.toString(), SNAPSHOTS.size());
+            return new RimsArenaRestore.Summary(0, ids.size(), ids);
+        }
+    }
+
+    /**
+     * Retries a restore that a death, a death screen or a reconnect left behind.
+     *
+     * <p>The caller decides whether a retry is safe - the round owns the player while it is running -
+     * and this method only answers what happened to the held record. A participant without a snapshot
+     * is reported as {@link RimsArenaRestore.Outcome#NO_SNAPSHOT} and never touched.</p>
+     *
+     * @param server the running server, {@code null} while none is attached
+     * @param player the participant that just respawned or reconnected
+     * @return what the retry did
+     */
+    static RimsArenaRestore.Outcome restoreIfPending(MinecraftServer server, ServerPlayer player) {
+        String id = RimsParticipantIds.of(player);
+        if (!hasSnapshot(id)) {
+            return RimsArenaRestore.Outcome.NO_SNAPSHOT;
+        }
+        RimsArenaRestore.Outcome outcome = restoreParticipant(server, player);
+        if (outcome.restored()) {
+            LOGGER.info("[RIMS] pre-arena state of {} restored by the retry after respawn or reconnect",
+                    id);
+        } else {
+            LOGGER.warn("[RIMS] pre-arena state of {} is still held after the retry: {} ({})",
+                    id, outcome, SNAPSHOTS.phase(id).orElse(null));
+        }
+        return outcome;
     }
 
     /**
@@ -497,11 +615,25 @@ final class RimsArenaService {
      * @param player the participant who just entered the arena
      */
     private static void clearInventory(ServerPlayer player) {
+        int cleared = clearSlots(player);
+        LOGGER.info("[RIMS] arena backpack isolation: cleared {} slot(s) for {}"
+                + " (36 storage + 4 armour + 1 off-hand)", cleared, RimsParticipantIds.of(player));
+    }
+
+    /**
+     * Empties the {@link RimsArenaInventory#TOTAL_SLOTS} slots of one player without deciding why.
+     *
+     * <p>Both the isolation of an entry and the D-01 purge of a restore clear exactly this range, so
+     * what a round takes away and what it refuses to hand back are the same slots.</p>
+     *
+     * @param player the player whose backpack is emptied
+     * @return how many slots were written
+     */
+    private static int clearSlots(ServerPlayer player) {
         Inventory inventory = player.getInventory();
         int cleared = RimsArenaInventory.clear(new LiveInventory(inventory));
         inventory.setSelectedItem(ItemStack.EMPTY);
-        LOGGER.info("[RIMS] arena backpack isolation: cleared {} slot(s) for {}"
-                + " (36 storage + 4 armour + 1 off-hand)", cleared, RimsParticipantIds.of(player));
+        return cleared;
     }
 
     /**
@@ -554,9 +686,12 @@ final class RimsArenaService {
      * {@code null} server (shutdown) reports nobody online, which keeps a stop during shutdown a
      * warning instead of a crash.</p>
      *
-     * <p>Item restore follows {@link RimsArenaSnapshotStore#placementFor}: a saved stack goes back into
-     * its own slot when that slot is free again, moves to any free slot when the participant filled it
-     * up during the round, and is dropped into the world - with a warning - when the inventory is full.</p>
+     * <p>The purge runs before the item restore and empties exactly the {@code 41} slots the record
+     * covers, so a participant leaves with nothing the round handed out. Item restore then follows
+     * {@link RimsArenaSnapshotStore#placementFor}: a saved stack goes back into its own slot - the
+     * ordinary case now that the backpack was purged, armour and off-hand included - moves to any
+     * free slot when something else occupies it, and is dropped into the world at the origin, with a
+     * warning, only when the inventory is full anyway.</p>
      */
     private static final class ArenaRestoreEffects implements RimsArenaRestore.Effects<ItemStack[]> {
         private final MinecraftServer server;
@@ -571,6 +706,34 @@ final class RimsArenaService {
         }
 
         @Override
+        public boolean restorable(String id) {
+            ServerPlayer player = player(id);
+            // A dead player is still online: their inventory is replaced by the respawn bookkeeping,
+            // so writing the saved stacks into that body would lose exactly what a restore is for.
+            return player != null && player.isAlive() && !player.isRemoved()
+                    && player.getHealth() > 0.0F;
+        }
+
+        @Override
+        public boolean purgeItems(String id) {
+            ServerPlayer player = player(id);
+            if (player == null) {
+                return false;
+            }
+            try {
+                int cleared = clearSlots(player);
+                LOGGER.info("[RIMS] arena restore: discarded {} slot(s) of match loot for {} before the"
+                        + " pre-arena image is handed back (the round's loot stays in the round)",
+                        cleared, id);
+                return true;
+            } catch (RuntimeException failed) {
+                LOGGER.warn("[RIMS] arena restore: discarding the match backpack threw for {}: {}",
+                        id, failed.toString());
+                return false;
+            }
+        }
+
+        @Override
         public boolean restoreItems(String id, ItemStack[] items) {
             ServerPlayer player = player(id);
             if (player == null) {
@@ -578,14 +741,22 @@ final class RimsArenaService {
             }
             // Every saved slot is walked, armour and off-hand included, so the gear comes back on
             // the body instead of being crowded into a free storage slot.
-            RimsArenaInventory.Restored restored = RimsArenaInventory.restore(
-                    new LiveInventory(player.getInventory()), items,
-                    stack -> player.drop(stack, false, Prediction.SERVER_ONLY));
-            if (restored.dropped() > 0) {
-                LOGGER.warn("[RIMS] arena restore: {} saved stack(s) of {} no longer fit and were dropped ({})",
-                        restored.dropped(), id, restored.describe());
+            try {
+                RimsArenaInventory.Restored restored = RimsArenaInventory.restore(
+                        new LiveInventory(player.getInventory()), items,
+                        stack -> player.drop(stack, false, Prediction.SERVER_ONLY));
+                if (restored.dropped() > 0) {
+                    // The position step already ran, so these stacks land at the origin, not in an arena
+                    // the next resetArena would sweep.
+                    LOGGER.warn("[RIMS] arena restore: {} saved stack(s) of {} no longer fit and were"
+                            + " dropped at the origin ({})", restored.dropped(), id, restored.describe());
+                }
+                return true;
+            } catch (RuntimeException failed) {
+                LOGGER.warn("[RIMS] arena restore: handing the saved inventory back threw for {}: {}",
+                        id, failed.toString());
+                return false;
             }
-            return true;
         }
 
         @Override
@@ -619,8 +790,14 @@ final class RimsArenaService {
             if (player == null) {
                 return false;
             }
-            player.setGameMode(gameType(gameMode));
-            return true;
+            try {
+                player.setGameMode(gameType(gameMode));
+                return true;
+            } catch (RuntimeException failed) {
+                LOGGER.warn("[RIMS] arena restore: re-applying game mode {} threw for {}: {}",
+                        gameMode, id, failed.toString());
+                return false;
+            }
         }
 
         private ServerPlayer player(String id) {
@@ -662,6 +839,11 @@ final class RimsArenaService {
         @Override
         public boolean itemsIsolated() {
             return SNAPSHOTS.itemsIsolated(id);
+        }
+
+        @Override
+        public boolean pendingRestore() {
+            return SNAPSHOTS.restorePending(id);
         }
 
         @Override

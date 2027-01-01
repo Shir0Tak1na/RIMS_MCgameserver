@@ -322,12 +322,9 @@ class RimsMatchOfficeTest {
         assertEquals(1, office.eliminatedCount());
         assertEquals(List.of("bob"), effects.spectators());
         assertEquals(List.of("[PUBB] bob 被淘汰"), effects.broadcasts());
-        // The leave alone does not decide the round: the mounted one-shot decision still runs.
-        assertEquals(MatchState.RUNNING, flow.state());
-        assertTrue(office.tick());
-        assertEquals(MatchRoster.Outcome.VICTORY, office.lastOutcome().orElseThrow().outcome());
 
-        // Idempotent: a repeated leave announces nothing and does not drop a second survivor.
+        // Idempotent while the round is still being fought: a repeated leave announces nothing and
+        // does not drop a second survivor.
         RimsMatchOffice.LeaveResult again = office.leave("bob", effects);
 
         assertEquals(RimsMatchOffice.LeaveKind.ALREADY_ELIMINATED, again.kind());
@@ -338,6 +335,42 @@ class RimsMatchOfficeTest {
         assertEquals(1, office.roster().aliveCount());
         assertEquals(List.of("bob"), effects.spectators());
         assertEquals(List.of("[PUBB] bob 被淘汰"), effects.broadcasts());
+
+        // The leave alone does not decide the round: the mounted one-shot decision still runs.
+        assertEquals(MatchState.RUNNING, flow.state());
+        assertTrue(office.tick());
+        assertEquals(MatchRoster.Outcome.VICTORY, office.lastOutcome().orElseThrow().outcome());
+    }
+
+    /**
+     * A decided round is no longer a fight: a {@code leave} in {@code FINAL} or {@code SETTLE} is a
+     * plain leave, so the winner is not marked dead and an eliminated participant can walk out and be
+     * restored instead of waiting for an operator to run {@code /pubbgame stop}.
+     */
+    @Test
+    void leaveAfterTheRoundWasDecidedIsAPlainLeave() {
+        MatchFlow flow = new MatchFlow();
+        RimsMatchOffice office = new RimsMatchOffice(flow);
+        office.join("alice");
+        office.join("bob");
+        assertTrue(office.beginRunning().isEmpty());
+        office.eliminate("bob");
+        RecordingEliminationEffects effects = new RecordingEliminationEffects("alice", "bob");
+        assertTrue(office.tick());
+        assertEquals(MatchState.SETTLE, flow.state());
+
+        RimsMatchOffice.LeaveResult winner = office.leave("alice", effects);
+
+        assertEquals(RimsMatchOffice.LeaveKind.PRE_MATCH_LEFT, winner.kind());
+        assertFalse(winner.eliminated());
+        assertEquals(1, winner.players());
+        assertEquals(List.of(), effects.spectators());
+        assertEquals(List.of(), effects.broadcasts());
+        // The eliminated participant can leave the decided round too.
+        RimsMatchOffice.LeaveResult eliminated = office.leave("bob", effects);
+        assertEquals(RimsMatchOffice.LeaveKind.PRE_MATCH_LEFT, eliminated.kind());
+        assertEquals(0, office.roster().matchPlayers());
+        assertEquals(List.of(), effects.spectators());
     }
 
     @Test

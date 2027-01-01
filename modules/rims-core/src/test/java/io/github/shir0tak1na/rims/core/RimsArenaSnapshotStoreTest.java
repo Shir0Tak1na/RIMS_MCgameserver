@@ -117,6 +117,54 @@ class RimsArenaSnapshotStoreTest {
                 RimsArenaSnapshotStore.placementFor(false, false));
     }
 
+    /**
+     * Restore progress is the resume contract: each step is marked when it succeeds, the item flag
+     * flips back when the saved stacks are on the player, and the phase names what is left to do.
+     */
+    @Test
+    void eachRestoreStepIsMarkedOnTheHeldRecord() {
+        RimsArenaSnapshotStore<String> store = new RimsArenaSnapshotStore<>();
+        store.captureIfAbsent("alice", snapshot("minecraft:overworld", 10.0D));
+
+        assertEquals(RimsArenaSnapshotStore.Phase.ISOLATED, store.phase("alice").orElseThrow());
+        assertFalse(store.restorePending("alice"));
+
+        assertTrue(store.markPositionRestored("alice"));
+        assertEquals(RimsArenaSnapshotStore.Phase.RESTORING, store.phase("alice").orElseThrow());
+        assertTrue(store.restorePending("alice"));
+        // A second mark of the same step changes nothing and reports it.
+        assertFalse(store.markPositionRestored("alice"));
+
+        // D-01: the match backpack is discarded before the saved image comes back.
+        assertTrue(store.markItemsPurged("alice"));
+        assertFalse(store.markItemsPurged("alice"));
+        assertEquals(RimsArenaSnapshotStore.Phase.RESTORING, store.phase("alice").orElseThrow());
+        assertTrue(store.snapshot("alice").orElseThrow().itemsPurged());
+
+        assertTrue(store.markItemsRestored("alice"));
+        assertFalse(store.itemsIsolated("alice"));
+        assertEquals(RimsArenaSnapshotStore.Phase.RESTORING, store.phase("alice").orElseThrow());
+
+        assertTrue(store.markGameModeRestored("alice"));
+        assertEquals(RimsArenaSnapshotStore.Phase.RESTORED, store.phase("alice").orElseThrow());
+        assertFalse(store.restorePending("alice"));
+        assertTrue(store.contains("alice"));
+    }
+
+    /** A record whose backpack was never taken is captured, not isolated, and has nothing to resume. */
+    @Test
+    void aRecordThatNeverTookTheBackpackIsCaptured() {
+        RimsArenaSnapshotStore<String> store = new RimsArenaSnapshotStore<>();
+        store.captureIfAbsent("alice", snapshot("minecraft:overworld", 10.0D).withItemsIsolated(false));
+
+        assertEquals(RimsArenaSnapshotStore.Phase.CAPTURED, store.phase("alice").orElseThrow());
+        assertFalse(store.restorePending("alice"));
+        assertFalse(store.markItemsRestored("alice"));
+        assertFalse(store.snapshot("alice").orElseThrow().itemsPurged());
+        // A participant without a record has no phase at all.
+        assertEquals(java.util.Optional.empty(), store.phase("bob"));
+    }
+
     @Test
     void badInputIsRejected() {
         RimsArenaSnapshotStore<String> store = new RimsArenaSnapshotStore<>();

@@ -162,7 +162,14 @@ class RimsArenaInventoryTest {
         assertEquals(List.of(), dropped);
     }
 
-    /** Loot in the armour slot is never overwritten: the saved piece moves to a free slot instead. */
+    /**
+     * Loot in the armour slot is never overwritten: the saved piece moves to a free slot instead.
+     *
+     * <p>Since D-01 the restore orchestration purges the match backpack before this step, so the
+     * ordinary restore finds an empty inventory and every stack returns to its own slot. This path
+     * stays tested because it is the fallback for a record whose purge was skipped, and the rule it
+     * pins is the one that matters either way: nothing the round left behind may be overwritten.</p>
+     */
     @Test
     void aSavedPieceMovesWhenTheRoundFilledTheArmourSlot() {
         FakeInventory inventory = new FakeInventory().with(38, "chestplate");
@@ -174,7 +181,8 @@ class RimsArenaInventoryTest {
         RimsArenaInventory.Restored restored =
                 RimsArenaInventory.restore(inventory, image, dropped::add);
 
-        assertEquals("loot", inventory.at(38), "the round loot keeps the slot it was put in");
+        assertEquals("loot", inventory.at(38),
+                "without a purge the round loot keeps its slot; the caller clears it first (D-01)");
         assertTrue(anySlotHolds(inventory, "chestplate"), "the saved chest plate was dropped");
         assertEquals(0, restored.ownSlot());
         assertEquals(1, restored.otherSlot());

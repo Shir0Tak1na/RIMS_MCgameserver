@@ -58,6 +58,16 @@ final class RimsArenaEntry {
         /** Whether the backpack of this participant was already emptied for this snapshot. */
         boolean itemsIsolated();
 
+        /**
+         * Whether a restore of this participant was interrupted after at least one step.
+         *
+         * <p>That is the one state in which the record no longer describes the whole backpack: the
+         * position or part of the items are already back on the player. Entering the arena then would
+         * empty that backpack again without the record holding it, and the next restore would hand the
+         * same stacks out a second time.</p>
+         */
+        boolean pendingRestore();
+
         /** Records the pre-arena state; must be a no-op when one is already held. */
         void capture();
 
@@ -94,9 +104,11 @@ final class RimsArenaEntry {
      * @param cleared whether this call emptied the backpack
      * @param gameModeReset whether the participant had to be switched to {@link #ROUND_GAME_MODE}
      * @param snapshotHeld whether a snapshot is held for the participant after the call
+     * @param pendingRestore whether the entry was refused because an interrupted restore still owns
+     *        the participant's pre-arena state
      */
     record Result(boolean captured, boolean moved, boolean cleared, boolean gameModeReset,
-            boolean snapshotHeld) {
+            boolean snapshotHeld, boolean pendingRestore) {
         Result {
             if (!moved && (cleared || gameModeReset)) {
                 throw new IllegalArgumentException(
@@ -106,12 +118,31 @@ final class RimsArenaEntry {
                 throw new IllegalArgumentException(
                         "an emptied backpack requires a snapshot that can give it back");
             }
+            if (pendingRestore && (captured || moved || cleared || gameModeReset)) {
+                throw new IllegalArgumentException(
+                        "a pending restore refuses the entry before anything is captured or moved");
+            }
         }
 
-        /** {@code captured=.. moved=.. cleared=.. gameModeReset=.. snapshotHeld=..}. */
+        /**
+         * The same result without the pending-restore flag, the ordinary case.
+         *
+         * @param captured whether a new snapshot was recorded by this call
+         * @param moved whether the server accepted the teleport into the arena
+         * @param cleared whether this call emptied the backpack
+         * @param gameModeReset whether the participant had to be switched to {@link #ROUND_GAME_MODE}
+         * @param snapshotHeld whether a snapshot is held for the participant after the call
+         */
+        Result(boolean captured, boolean moved, boolean cleared, boolean gameModeReset,
+                boolean snapshotHeld) {
+            this(captured, moved, cleared, gameModeReset, snapshotHeld, false);
+        }
+
+        /** {@code captured=.. moved=.. cleared=.. gameModeReset=.. snapshotHeld=.. pendingRestore=..}. */
         String describe() {
             return "captured=" + captured + " moved=" + moved + " cleared=" + cleared
-                    + " gameModeReset=" + gameModeReset + " snapshotHeld=" + snapshotHeld;
+                    + " gameModeReset=" + gameModeReset + " snapshotHeld=" + snapshotHeld
+                    + " pendingRestore=" + pendingRestore;
         }
     }
 
@@ -125,12 +156,21 @@ final class RimsArenaEntry {
      * the snapshot left in place - the player is still where they were, so the record is still the
      * truth and must survive for the next attempt or for {@code /pubbgame stop}.</p>
      *
+     * <p>A participant whose restore was interrupted after at least one step is refused before
+     * anything happens: the record no longer covers the whole backpack, so isolating them again would
+     * hand the same stacks out twice on the next restore.</p>
+     *
      * @param participant the participant entering the arena
      * @return what the entry did, never {@code null}
      * @throws NullPointerException when {@code participant} is {@code null}
      */
     static Result enter(Participant participant) {
         Objects.requireNonNull(participant, "participant");
+        if (participant.pendingRestore()) {
+            // The record and the player may both hold part of the same state: finish the restore before
+            // this participant can be isolated again.
+            return new Result(false, false, false, false, participant.hasSnapshot(), true);
+        }
         boolean captured = false;
         if (!participant.hasSnapshot()) {
             participant.capture();

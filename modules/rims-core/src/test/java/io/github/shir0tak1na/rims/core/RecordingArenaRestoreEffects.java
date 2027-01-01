@@ -11,13 +11,31 @@ import java.util.Set;
  */
 final class RecordingArenaRestoreEffects implements RimsArenaRestore.Effects<String> {
     private final Set<String> onlineIds = new LinkedHashSet<>();
+    private final Set<String> unrestorableIds = new LinkedHashSet<>();
     private final List<String> calls = new ArrayList<>();
     private boolean itemsSucceed = true;
     private boolean positionSucceeds = true;
     private boolean gameModeSucceeds = true;
+    private boolean purgeSucceeds = true;
 
     RecordingArenaRestoreEffects withOnline(String... ids) {
         onlineIds.addAll(List.of(ids));
+        return this;
+    }
+
+    /** Marks ids that are online but cannot take the state back, e.g. a player on the death screen. */
+    RecordingArenaRestoreEffects withUnrestorable(String... ids) {
+        unrestorableIds.addAll(List.of(ids));
+        return this;
+    }
+
+    RecordingArenaRestoreEffects withItemsFailing() {
+        itemsSucceed = false;
+        return this;
+    }
+
+    RecordingArenaRestoreEffects withPurgeFailing() {
+        purgeSucceeds = false;
         return this;
     }
 
@@ -39,6 +57,17 @@ final class RecordingArenaRestoreEffects implements RimsArenaRestore.Effects<Str
     @Override
     public boolean online(String id) {
         return onlineIds.contains(id);
+    }
+
+    @Override
+    public boolean restorable(String id) {
+        return !unrestorableIds.contains(id);
+    }
+
+    @Override
+    public boolean purgeItems(String id) {
+        calls.add("purge:" + id);
+        return purgeSucceeds;
     }
 
     @Override

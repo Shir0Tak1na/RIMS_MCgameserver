@@ -62,6 +62,17 @@ class RimsMatchFormatTest {
                 RimsMatchFormat.alreadyEliminated("alice", 1));
     }
 
+    /** A refused join names the phases that still accept a sign-up, a rejected elimination does not. */
+    @Test
+    void rejectedJoinFeedbackNamesThePhaseAndTheReason() {
+        assertEquals("[RIMS] 对局已经开始（RUNNING(4)），只有 IDLE / AIRDROP 阶段可以报名；请等待下一局",
+                RimsMatchFormat.joinClosed(MatchState.RUNNING));
+        assertEquals("[RIMS] 你已被本局淘汰，不能重新报名：alice；存活 1 人",
+                RimsMatchFormat.joinEliminated("alice", 1));
+        assertEquals("[RIMS] 你的进场前状态尚未恢复（PARTIAL），暂时不能加入：alice；请稍后重试，或让管理员执行 /pubbgame stop",
+                RimsMatchFormat.joinRestorePending("alice", RimsArenaRestore.Outcome.PARTIAL));
+    }
+
     @Test
     void transitionFeedbackPinsTheLegacyStateCodes() {
         assertEquals("[RIMS] 对局开始：IDLE(0) -> AIRDROP(3)",
