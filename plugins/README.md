@@ -7,7 +7,7 @@
 | 插件 Jar | 类型 | 依赖 | 状态 |
 |---|---|---|---|
 | `rims-core` | 核心前置 | `Multiverse-Core` (5.9+) | ✅ 已实现（Plan / Signup / LobbyBar / Multiverse 多世界 / Music / Sidebar / GameRule / Transfer / Structure / Probe） |
-| `rims-trace` | 可选前置 | `rims-core` | ✅ 已实现（通用伤害追溯、ActionBar、淘汰公示、排行榜） |
+| `rims-trace` | 独立模块 | 无（可选被各玩法接入） | ✅ 已实现（通用伤害追溯、ActionBar、淘汰公示、排行榜） |
 | `rims-colorparty` | 独立玩法 | `rims-core` | ✅ 已实现（色盲派对） |
 | `rims-pit` | 独立玩法 | `rims-core` | ✅ 已实现（天坑随时直入 + YAML 档案 + 商店 + 转生 + 自动退坑挂点） |
 | `rims-bridge` | 独立玩法 | `rims-core`（可选 `rims-trace`） | ✅ 已实现（战桥 5 段 NBT 结构拼接 + 红蓝分队 + 阶梯补箭 + 加时赛） |
@@ -31,13 +31,16 @@ Windows PowerShell：
 .\gradlew.bat build collectJars
 ```
 
-构建完成后，全部 9 个独立 `.jar` 会统一汇总到 `plugins/build/dist/`，按需复制到 Paper 服务端的 `plugins/` 目录即可。
+构建完成后，全部 10 个独立 `.jar` 会统一汇总到 `plugins/build/dist/`，按需复制到 Paper 服务端的 `plugins/` 目录即可。
+
+> **服务端前置插件**：运行 `rims-core` 需同时安装 `Multiverse-Core`（5.9+）；推荐搭配 `WorldEdit` 与 `WorldEditSelectionVisualizer` 用于地图选区与可视化编辑。
 
 ## 命令速查
 
 - **综合配置面板 (`rims-gui`)**：
   - `/rgui`（别名 `/rimsgui`、`/rims-gui`）：打开综合控制总面板（左键编辑任意插件 `config.yml`，右键快捷控制玩法）
   - `/rgui item`：领取「R.I.M.S. 综合配置终端」下界之星（右键打开面板）
+- **核心框架 (`rims-core`)**：
   - `/rims signup join|leave|status`
   - `/rims plan status|cancel`
   - `/rims music status|stop|lobby`
