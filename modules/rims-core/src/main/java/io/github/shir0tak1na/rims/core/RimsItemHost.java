@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import net.minecraft.core.HolderLookup;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -21,6 +22,7 @@ public final class RimsItemHost {
     private static final Logger LOGGER = LoggerFactory.getLogger("rims");
 
     private final Path itemsDirectory;
+    private volatile HolderLookup.Provider registries;
     private RimsItemService active;
     private long generation;
 
@@ -35,6 +37,14 @@ public final class RimsItemHost {
 
     public long generation() { return generation; }
 
+    /**
+     * Binds the running server's dynamic registries so enchantment ids in handwritten files can be resolved.
+     * Called from {@code SERVER_STARTED}; a host without registries rejects enchantment declarations.
+     */
+    public void attachRegistries(HolderLookup.Provider registries) {
+        this.registries = Objects.requireNonNull(registries, "registries");
+    }
+
     /** Must be called on the server thread. A failed attempt is observational only and keeps active intact. */
     public synchronized RimsItemReloadResult reload() {
         ItemPackLoader.LoadResult loaded = ItemPackLoader.load(itemsDirectory);
@@ -46,7 +56,7 @@ public final class RimsItemHost {
         RimsItemService candidate = null;
         if (diagnostics.isEmpty()) {
             try {
-                RimsItemRegistry registry = RimsItemRegistry.compile(loaded.definitions());
+                RimsItemRegistry registry = RimsItemRegistry.compile(loaded.definitions(), registries);
                 candidate = new RimsItemService(registry);
             } catch (ItemDefinitionRejectedException rejected) {
                 diagnostics.add("<runtime> [" + rejected.code() + "] item " + rejected.itemId() + ": " + rejected.getMessage());

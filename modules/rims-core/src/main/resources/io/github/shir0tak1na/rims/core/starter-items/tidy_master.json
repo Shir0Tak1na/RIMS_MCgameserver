@@ -9,6 +9,8 @@
     "只交换位置，不增减也不改组件"
   ],
   "maxStackSize": 1,
+  "unbreakable": true,
+  "enchantments": {"minecraft:knockback": 3},
   "behavior": "none",
   "allowedAttributes": [
     "tier"

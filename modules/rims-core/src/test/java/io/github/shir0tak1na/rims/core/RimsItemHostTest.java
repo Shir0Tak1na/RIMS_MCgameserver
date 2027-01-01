@@ -15,14 +15,27 @@ import io.github.shir0tak1na.rims.services.item.RimsItemService;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Stream;
+import com.mojang.serialization.Lifecycle;
 import net.minecraft.SharedConstants;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.MappedRegistry;
+import net.minecraft.core.RegistrationInfo;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.Bootstrap;
+import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantment;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -51,14 +64,35 @@ class RimsItemHostTest {
         bindCarrier("stone_sword", 1);
         bindCarrier("golden_sword", 1);
         bindCarrier("stick", 64);
-        bindCarrier("bow", 1);
+        bindCarrier("bow", 1, 384);
         bindCarrier("breeze_rod", 1);
     }
 
+    static HolderLookup.Provider enchantments() {
+        // A standalone JUnit JVM has no server datapack registries; bind the two vanilla enchantment ids used
+        // by the bundled starter files so runtime resolution behaves exactly like a dedicated server.
+        MappedRegistry<Enchantment> registry = new MappedRegistry<>(Registries.ENCHANTMENT, Lifecycle.stable());
+        for (String id : List.of("sharpness", "knockback")) {
+            registry.register(ResourceKey.create(Registries.ENCHANTMENT, Identifier.withDefaultNamespace(id)),
+                    new Enchantment(Component.literal(id),
+                            Enchantment.definition(HolderSet.direct(Items.IRON_SWORD.builtInRegistryHolder()), 10, 5,
+                                    Enchantment.constantCost(1), Enchantment.constantCost(21), 1, EquipmentSlotGroup.MAINHAND),
+                            HolderSet.<Enchantment>empty(), DataComponentMap.EMPTY),
+                    RegistrationInfo.BUILT_IN);
+        }
+        registry.freeze();
+        return HolderLookup.Provider.create(Stream.<HolderLookup.RegistryLookup<?>>of(registry));
+    }
+
     static void bindCarrier(String carrier, int maxStack) {
+        bindCarrier(carrier, maxStack, null);
+    }
+
+    static void bindCarrier(String carrier, int maxStack, Integer maxDamage) {
         var item = BuiltInRegistries.ITEM.getValue(Identifier.withDefaultNamespace(carrier));
-        var components = DataComponentMap.builder().set(DataComponents.MAX_STACK_SIZE, maxStack).build();
-        item.builtInRegistryHolder().bindComponents(components);
+        var builder = DataComponentMap.builder().set(DataComponents.MAX_STACK_SIZE, maxStack);
+        if (maxDamage != null) builder.set(DataComponents.MAX_DAMAGE, maxDamage);
+        item.builtInRegistryHolder().bindComponents(builder.build());
     }
 
     @Test
@@ -66,6 +100,7 @@ class RimsItemHostTest {
         Path items = temporary.resolve("config/rims/items");
         assertTrue(StarterItemPack.ensureInstalled(items));
         RimsItemHost host = new RimsItemHost(items);
+        host.attachRegistries(enchantments());
         assertEquals(Optional.empty(), host.current());
         assertEquals(0, host.generation());
         RimsItemReloadResult result = host.reload();
@@ -94,6 +129,7 @@ class RimsItemHostTest {
         Path items = temporary.resolve("config/rims/items");
         assertTrue(StarterItemPack.ensureInstalled(items));
         RimsItemHost host = new RimsItemHost(items);
+        host.attachRegistries(enchantments());
         assertTrue(host.reload().accepted());
         RimsItemService first = host.current().orElseThrow();
         Path coin = items.resolve("coin.json");

@@ -37,7 +37,7 @@
 
 ## 4. 已知缺口（诚实记录）
 
-1. **作者格式 v1 无法表达附魔、不可破坏、最大耐久**：麒麟弓的 `max_damage=8`、锋利/击退附魔、`unbreakable` 目前都落不了地。需要 Item Authoring v1.1。
+1. ~~作者格式 v1 无法表达附魔、不可破坏、最大耐久~~ → **已由 Item Authoring v1.1 解决**（`enchantments` / `unbreakable` / `maxDamage`，见 [ITEM_AUTHORING_V1](ITEM_AUTHORING_V1.md)）；六件干扰武器定义已补齐附魔与耐久。
 2. 麒麟弓命中**未扣自身耐久**（数据包靠原版弓射击扣耐久与 `max_damage=8` 共同表现）。
 3. 战利品管线未移植：`tools/build_loot.py` → `loot_source/pubb` → 543 张 `loot_table` 的生成语义仍在旧 tag 里。
 4. 未移植：tick 调度器（`rims:tick` 的 8 个挂载点、`/schedule` 链）、killfeed/stats/hud/rank、zone/mapgen、projectile/trap/bomb/drop、cfg 按钮。

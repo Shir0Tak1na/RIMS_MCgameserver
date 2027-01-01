@@ -2,6 +2,7 @@ package io.github.shir0tak1na.rims.services.item;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import com.mojang.serialization.Lifecycle;
 import io.github.shir0tak1na.rims.api.item.InvalidReason;
 import io.github.shir0tak1na.rims.api.item.RimsItemData;
 import io.github.shir0tak1na.rims.api.item.RimsItemDefinition;
@@ -20,20 +21,32 @@ import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.function.Consumer;
+import java.util.stream.Stream;
 import net.minecraft.SharedConstants;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.MappedRegistry;
+import net.minecraft.core.RegistrationInfo;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.Bootstrap;
+import net.minecraft.util.Unit;
+import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.ItemLore;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.function.Executable;
@@ -62,9 +75,44 @@ class RimsItemServiceTest {
     }
 
     static void bindCarrier(String carrier, int maxStack) {
+        bindCarrier(carrier, maxStack, null);
+    }
+
+    static void bindCarrier(String carrier, int maxStack, Integer maxDamage) {
         var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(Identifier.withDefaultNamespace(carrier));
-        var components = DataComponentMap.builder().set(DataComponents.MAX_STACK_SIZE, maxStack).build();
-        item.builtInRegistryHolder().bindComponents(components);
+        var builder = DataComponentMap.builder().set(DataComponents.MAX_STACK_SIZE, maxStack);
+        if (maxDamage != null) builder.set(DataComponents.MAX_DAMAGE, maxDamage);
+        item.builtInRegistryHolder().bindComponents(builder.build());
+    }
+
+    /** Standalone stand-in for the server datapack enchantment registry; ids mirror the vanilla ones used by tests. */
+    static MappedRegistry<Enchantment> testEnchantments() {
+        MappedRegistry<Enchantment> registry = new MappedRegistry<>(Registries.ENCHANTMENT, Lifecycle.stable());
+        for (String id : List.of("sharpness", "knockback")) {
+            registry.register(ResourceKey.create(Registries.ENCHANTMENT, Identifier.withDefaultNamespace(id)),
+                    new Enchantment(Component.literal(id),
+                            Enchantment.definition(HolderSet.direct(Items.IRON_SWORD.builtInRegistryHolder()), 10, 5,
+                                    Enchantment.constantCost(1), Enchantment.constantCost(21), 1, EquipmentSlotGroup.MAINHAND),
+                            HolderSet.<Enchantment>empty(), DataComponentMap.EMPTY),
+                    RegistrationInfo.BUILT_IN);
+        }
+        registry.freeze();
+        return registry;
+    }
+
+    static HolderLookup.Provider provider(MappedRegistry<Enchantment> registry) {
+        return HolderLookup.Provider.create(Stream.<HolderLookup.RegistryLookup<?>>of(registry));
+    }
+
+    static Holder.Reference<Enchantment> enchantment(MappedRegistry<Enchantment> registry, String id) {
+        return registry.get(ResourceKey.create(Registries.ENCHANTMENT, Identifier.withDefaultNamespace(id))).orElseThrow();
+    }
+
+    static RimsItemDefinition v11(RimsItemId id, String carrier, Map<String, Integer> enchantments,
+            boolean unbreakable, Integer maxDamage) {
+        return new RimsItemDefinition(id, carrier, RimsItemData.CURRENT_SCHEMA, "V11 Item", List.of(), Optional.empty(),
+                OptionalInt.of(1), "none", new TreeSet<>(), new TreeMap<>(), new TreeMap<>(enchantments), unbreakable,
+                maxDamage);
     }
 
     static RimsItemDefinition def(RimsItemId id, String carrier, Integer maxStack, String displayName, List<String> lore,
@@ -350,5 +398,49 @@ class RimsItemServiceTest {
         assertThrows(IllegalArgumentException.class, () -> new RimsItemData(COIN, 1, new TreeMap<>(Map.of("value", String.valueOf((char) 0xD800)))));
         assertThrows(IllegalArgumentException.class, () -> new RimsItemData(COIN, 2, new TreeMap<>()));
         assertThrows(IllegalArgumentException.class, () -> def(COIN, "minecraft:paper", 1, "A", List.of(), null, "none", Set.of("BadKey"), Map.of()));
+    }
+
+    @Test
+    void v11AuthoredComponentsAreMaterializedOnlyWhenDeclared() {
+        bindCarrier("iron_sword", 1, 250);
+        MappedRegistry<Enchantment> enchantments = testEnchantments();
+        RimsItemId blade = new RimsItemId("rims", "test/v11_blade");
+        RimsItemService local = new RimsItemService(RimsItemRegistry.compile(List.of(
+                v11(blade, "minecraft:iron_sword", Map.of("minecraft:sharpness", 3), true, 42)), provider(enchantments)));
+        ItemStack stack = local.create(blade);
+        assertEquals(42, stack.get(DataComponents.MAX_DAMAGE));
+        assertEquals(Unit.INSTANCE, stack.get(DataComponents.UNBREAKABLE));
+        ItemEnchantments applied = stack.get(DataComponents.ENCHANTMENTS);
+        assertNotNull(applied);
+        assertEquals(1, applied.size());
+        assertEquals(3, applied.getLevel(enchantment(enchantments, "sharpness")));
+        assertInstanceOf(RimsItemIdentification.Valid.class, local.identify(stack));
+
+        RimsItemId plain = new RimsItemId("rims", "test/v11_plain");
+        RimsItemService bare = new RimsItemService(RimsItemRegistry.compile(List.of(
+                v11(plain, "minecraft:iron_sword", Map.of(), false, null)), provider(enchantments)));
+        ItemStack untouched = bare.create(plain);
+        assertNull(untouched.get(DataComponents.ENCHANTMENTS));
+        assertNull(untouched.get(DataComponents.UNBREAKABLE));
+        assertEquals(250, untouched.get(DataComponents.MAX_DAMAGE));
+        assertEquals(1, untouched.getMaxStackSize());
+    }
+
+    @Test
+    void v11RuntimeChecksRejectUnknownEnchantmentsAndImpossibleDamage() {
+        bindCarrier("iron_sword", 1, 250);
+        MappedRegistry<Enchantment> enchantments = testEnchantments();
+        HolderLookup.Provider registries = provider(enchantments);
+        RimsItemId blade = new RimsItemId("rims", "test/v11_rejected");
+        rejectedCode(blade, "UNSUPPORTED_ENCHANTMENT", () -> RimsItemRegistry.compile(List.of(
+                v11(blade, "minecraft:iron_sword", Map.of("minecraft:not_real", 1), false, null)), registries));
+        rejectedCode(blade, "UNSUPPORTED_ENCHANTMENT", () -> RimsItemRegistry.compile(List.of(
+                v11(blade, "minecraft:iron_sword", Map.of("minecraft:sharpness", 1), false, null))));
+        rejectedCode(blade, "MAX_DAMAGE_NOT_DAMAGEABLE", () -> RimsItemRegistry.compile(List.of(
+                v11(blade, "minecraft:paper", Map.of(), false, 8)), registries));
+        rejectedCode(blade, "MAX_DAMAGE_EXCEEDS_CARRIER", () -> RimsItemRegistry.compile(List.of(
+                v11(blade, "minecraft:iron_sword", Map.of(), false, 251)), registries));
+        assertEquals(1, RimsItemRegistry.compile(List.of(
+                v11(blade, "minecraft:iron_sword", Map.of(), false, 250)), registries).size());
     }
 }

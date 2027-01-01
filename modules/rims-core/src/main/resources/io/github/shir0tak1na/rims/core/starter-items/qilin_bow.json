@@ -9,6 +9,7 @@
     "耐久仅 8 点"
   ],
   "maxStackSize": 1,
+  "maxDamage": 8,
   "behavior": "none",
   "allowedAttributes": [
     "tier"

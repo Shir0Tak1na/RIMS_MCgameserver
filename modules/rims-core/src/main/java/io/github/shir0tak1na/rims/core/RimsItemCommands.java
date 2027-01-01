@@ -3,6 +3,7 @@ package io.github.shir0tak1na.rims.core;
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
 
+import io.github.shir0tak1na.rims.api.item.RimsItemDefinition;
 import io.github.shir0tak1na.rims.api.item.RimsItemId;
 import io.github.shir0tak1na.rims.api.item.RimsItemIdentification;
 import io.github.shir0tak1na.rims.services.item.RimsItemService;
@@ -53,10 +54,15 @@ final class RimsItemCommands {
         RimsItemIdentification result = service.identify(stack);
         String message;
         if (result instanceof RimsItemIdentification.Valid valid) {
-            message = "[RIMS] Item VALID: id=" + valid.item().id() + ", name=" + valid.item().definition().displayName()
+            RimsItemDefinition definition = valid.item().definition();
+            StringBuilder authored = new StringBuilder();
+            if (!definition.enchantments().isEmpty()) authored.append(", enchantments=").append(definition.enchantments());
+            if (definition.unbreakable()) authored.append(", unbreakable=true");
+            if (definition.maxDamage() != null) authored.append(", maxDamage=").append(definition.maxDamage());
+            message = "[RIMS] Item VALID: id=" + valid.item().id() + ", name=" + definition.displayName()
                     + ", schema=" + valid.item().data().schemaVersion() + ", attributes=" + valid.item().data().attributes()
-                    + ", carrier=" + valid.item().definition().carrier() + ", count=" + stack.getCount()
-                    + ", maxStack=" + stack.getMaxStackSize();
+                    + ", carrier=" + definition.carrier() + ", count=" + stack.getCount()
+                    + ", maxStack=" + stack.getMaxStackSize() + authored;
         } else if (result instanceof RimsItemIdentification.Invalid invalid) {
             message = "[RIMS] Item INVALID: claimed=" + invalid.claimedId().map(RimsItemId::asString).orElse("unknown")
                     + ", reason=" + invalid.reason() + ", count=" + stack.getCount();

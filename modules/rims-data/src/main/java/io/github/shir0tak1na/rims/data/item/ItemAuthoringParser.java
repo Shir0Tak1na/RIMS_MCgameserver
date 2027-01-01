@@ -25,7 +25,8 @@ public final class ItemAuthoringParser {
     private static final Pattern BEHAVIOR = Pattern.compile("[a-z][a-z0-9_.-]*");
     private static final Set<String> FIELDS = Set.of(
             "schemaVersion", "id", "carrier", "displayName", "lore", "itemModel",
-            "maxStackSize", "behavior", "allowedAttributes", "attributes");
+            "maxStackSize", "behavior", "allowedAttributes", "attributes",
+            "enchantments", "unbreakable", "maxDamage");
 
     private ItemAuthoringParser() {}
 
@@ -242,11 +243,69 @@ public final class ItemAuthoringParser {
                     "defaults plus allowedAttributes exceed " + RimsItemData.MAX_ATTRIBUTES + " unique keys"));
         }
 
+        TreeMap<String, Integer> enchantments = new TreeMap<>();
+        JsonValue enchantmentsValue = object.fields.get("enchantments");
+        if (enchantmentsValue != null) {
+            if (!(enchantmentsValue instanceof JObject enchanted)) {
+                problems.add(problem(file, "INVALID_ENCHANTMENTS", "$.enchantments", enchantmentsValue,
+                        "enchantments must be an object mapping namespaced enchantment ids to integer levels "
+                                + RimsItemDefinition.MIN_ENCHANTMENT_LEVEL + ".."
+                                + RimsItemDefinition.MAX_ENCHANTMENT_LEVEL));
+            } else {
+                if (enchanted.fields.size() > RimsItemDefinition.MAX_ENCHANTMENTS) {
+                    problems.add(problem(file, "INVALID_ENCHANTMENTS", "$.enchantments", enchantmentsValue,
+                            "at most " + RimsItemDefinition.MAX_ENCHANTMENTS + " enchantments are allowed"));
+                }
+                for (Map.Entry<String, JsonValue> member : enchanted.fields.entrySet()) {
+                    String key = member.getKey();
+                    JsonValue value = member.getValue();
+                    String path = "$.enchantments." + key;
+                    if (RimsItemId.parse(key).isEmpty()) {
+                        problems.add(problem(file, "INVALID_ENCHANTMENTS", path, value,
+                                "enchantment id must be a lowercase namespaced id such as minecraft:sharpness"));
+                        continue;
+                    }
+                    Long level = integral(value);
+                    if (level == null || level < RimsItemDefinition.MIN_ENCHANTMENT_LEVEL
+                            || level > RimsItemDefinition.MAX_ENCHANTMENT_LEVEL) {
+                        problems.add(problem(file, "INVALID_ENCHANTMENTS", path, value,
+                                "enchantment level must be an integer in " + RimsItemDefinition.MIN_ENCHANTMENT_LEVEL
+                                        + ".." + RimsItemDefinition.MAX_ENCHANTMENT_LEVEL));
+                    } else {
+                        enchantments.put(key, level.intValue());
+                    }
+                }
+            }
+        }
+
+        boolean unbreakable = false;
+        JsonValue unbreakableValue = object.fields.get("unbreakable");
+        if (unbreakableValue != null) {
+            if (unbreakableValue instanceof JBool flag) {
+                unbreakable = flag.value;
+            } else {
+                problems.add(problem(file, "INVALID_UNBREAKABLE", "$.unbreakable", unbreakableValue,
+                        "unbreakable must be the JSON boolean true or false"));
+            }
+        }
+
+        Integer maxDamage = null;
+        JsonValue maxDamageValue = object.fields.get("maxDamage");
+        if (maxDamageValue != null) {
+            Long parsedMaxDamage = integral(maxDamageValue);
+            if (parsedMaxDamage != null && parsedMaxDamage >= 1 && parsedMaxDamage <= RimsItemDefinition.MAX_DAMAGE_LIMIT) {
+                maxDamage = parsedMaxDamage.intValue();
+            } else {
+                problems.add(problem(file, "INVALID_MAX_DAMAGE", "$.maxDamage", maxDamageValue,
+                        "maxDamage must be an integer in 1.." + RimsItemDefinition.MAX_DAMAGE_LIMIT));
+            }
+        }
+
         if (!problems.isEmpty()) return new ParseResult(Optional.empty(), problems);
         try {
             RimsItemDefinition definition = new RimsItemDefinition(id, carrier, AUTHORING_SCHEMA, displayName,
                     List.copyOf(lore), itemModel, hasMaxStack ? OptionalInt.of(maxStack) : OptionalInt.empty(),
-                    behavior, allowed, defaults);
+                    behavior, allowed, defaults, enchantments, unbreakable, maxDamage);
             return new ParseResult(Optional.of(definition), List.of());
         } catch (RuntimeException unexpected) {
             return invalid(file, new AuthoringProblem(file, "$", 1, 1, "INVALID_DEFINITION",

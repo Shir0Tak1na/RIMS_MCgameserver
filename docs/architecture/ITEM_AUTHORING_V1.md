@@ -1,11 +1,14 @@
-# RIMS 手写物品定义与身份契约 v1（Item Authoring v1）
+# RIMS 手写物品定义与身份契约 v1（Item Authoring v1，含 v1.1 增量）
 
 > 状态：2026-12-30 本地实现、自动验证与首轮真实客户端实机演示完成；当时仅本地提交，其后 `fabric/rewrite` 已推送供远程审查，无远端 tag。**2026-12-31 按 [v3.2 状态矩阵](../governance/RIMS_Fabric_Phase_0-2_Status_Matrix_v3.2.md) §6 与 ADR-REV-001：本项是保留的生产子集，不关闭 RFM-012，也不继续扩张依赖未验证风险的生产功能。**
 > 范围：`rims-api` 物品值契约、`rims-data` 严格 JSON 解析与目录读取、`rims-services` Minecraft 物品身份与工厂、`rims-core` 启动/重载与命令。
+> v1.1 增量：手写 JSON 增加三个可选字段 `enchantments` / `unbreakable` / `maxDamage`，只在声明时写入对应的原版组件；`schemaVersion` 仍为 `1`，旧文件与旧构造器保持兼容。
 
 ## 1. 目标与边界
 
 v1 让服务器负责人用手写 UTF-8 JSON 声明自定义物品：选择原版载体、设置展示名/描述、允许的属性字符串及其默认值、堆叠上限，并在 Dedicated Server 中生成可识别、可校验的物品堆。它是正式生产契约，不是 RFM-012 实验包；实验包仍在独立分支 `spike/rfm-012-item-identity`，其源码未复制进本实现。
+
+v1.1 在此基础上追加三个可选组件（附魔/不可破坏/最大耐久），只做“定义→原版组件”的映射，不改变本文档其余边界。
 
 已完成：每次启动从服务端配置目录读取扁平物品包；首次无目录时落盘三个可编辑示例；全量校验后发布不可变目录；失败重载保留旧目录；`/rimsitem` 提供检查、列表、发放、重载诊断。
 
@@ -65,6 +68,11 @@ v1 让服务器负责人用手写 UTF-8 JSON 声明自定义物品：选择原�
 | `behavior` | 可选，默认 `"none"` | 小写 token `[a-z][a-z0-9_.-]*`、长 ≤64；v1 仅接受 `none`，其他词先报不支持。 | `INVALID_BEHAVIOR`、`UNSUPPORTED_BEHAVIOR` |
 | `attributes` | 可选，默认 `{}` | 键到字符串值的对象；是默认属性，不是类型化 JSON 数字。键 `[a-z][a-z0-9_.-]*` 长 ≤64；值为配对良好的 JSON 字符串，长 ≤256 UTF-16 单元；最多 32 项。数字/布尔/空值等需加引号，否则 `INVALID_ATTRIBUTES`。 | `INVALID_ATTRIBUTES` |
 | `allowedAttributes` | 可选，默认 `[]` | 字符串数组，每项一个合法属性键；与默认属性的键取并集（因此在其中重复列出已有默认键合法且被去重）；显式列出同一键两次仍报重复。最终并集最多 32 个唯一键。 | `INVALID_ALLOWED_ATTRIBUTES` |
+| `enchantments` | 可选，默认 `{}`（v1.1 新增） | 对象；键为 `minecraft:<enchantment>` 命名空间 id（`[a-z0-9_.-]+:[a-z0-9_./-]+`），值为整数等级 1..255；最多 16 项；重复键由 JSON 层以 `DUPLICATE_KEY` 拒绝。运行时按 id 查动态附魔注册表，未知 id 报 `UNSUPPORTED_ENCHANTMENT`。 | `INVALID_ENCHANTMENTS`；运行时 `UNSUPPORTED_ENCHANTMENT` |
+| `unbreakable` | 可选，默认 `false`（v1.1 新增） | JSON 布尔；`true` 时写原版 `UNBREAKABLE`。字符串 `"true"`、数字 `1` 均被拒绝。 | `INVALID_UNBREAKABLE` |
+| `maxDamage` | 可选，默认不覆盖（v1.1 新增） | 整数 1..10000；写原版 `MAX_DAMAGE`。运行时要求载体本身带 `MAX_DAMAGE` 组件（即可耐久物品），且不得超过载体默认最大耐久。 | `INVALID_MAX_DAMAGE`；运行时 `MAX_DAMAGE_NOT_DAMAGEABLE`、`MAX_DAMAGE_EXCEEDS_CARRIER` |
+
+v1.1 是向后兼容的增量：`schemaVersion` 仍为 `1`，三个新字段全部可选，旧文件无需修改即可继续加载；省略时不写入任何新组件。字段顺序无关，未知字段仍按 `UNKNOWN_FIELD` 拒绝。本版只写原版物品组件，不打包附魔/物品的客户端资源、模型或图标，也不新增自定义附魔数据。
 
 解析后构造不可变 `RimsItemDefinition`：洛雷/允许集均复制/排序；默认属性键必须属于允许集（解析器自动合并），否则末级防护返回 `INVALID_DEFINITION`（`$` 1:1）。语义诊断路径为 `$.字段` 或 `$.lore[i]`/`$.allowedAttributes[i]`/`$.attributes.键`。
 
@@ -87,6 +95,11 @@ v1 让服务器负责人用手写 UTF-8 JSON 声明自定义物品：选择原�
 2. `UNSUPPORTED_BEHAVIOR`：行为非 `none`。
 3. `UNKNOWN_CARRIER`：`BuiltInRegistries.ITEM` 找不到载体或为空气。
 4. `MAX_STACK_EXCEEDS_CARRIER`：显式上限高于载体真实默认上限（上限本身已受 1..99 防护）。
+5. `MAX_DAMAGE_NOT_DAMAGEABLE`：声明了 `maxDamage`，但载体组件中没有 `MAX_DAMAGE`（例如纸之类的不可耐久物品）。
+6. `MAX_DAMAGE_EXCEEDS_CARRIER`：`maxDamage` 大于载体组件的 `MAX_DAMAGE` 默认值。
+7. `UNSUPPORTED_ENCHANTMENT`：`enchantments` 的 id 不在动态附魔注册表（`Registries.ENCHANTMENT`）中，或编译时没有绑定任何动态注册表。
+
+`compile(Collection)` 在无动态注册表时仍可用（含附魔的定义会按第 7 条拒绝）；`compile(Collection, HolderLookup.Provider)` 由 `RimsItemHost.attachRegistries(server.registryAccess())` 在 `SERVER_STARTED` 注入，`/rimsitem reload` 复用同一份注册表。
 
 有效上限 `effectiveMaxStackSize` = 显式值，或省略时的载体真实默认值，绝不低于/高于声明允许范围。查询 API：`find(id)`、`maxStackSize(id)`（空 id 返回空）、`definitions()` 不可变列表、`size()`。每成功发布创建全新不可变 `RimsItemService`，旧引用保持自洽但不会自动看到新定义。
 
@@ -96,7 +109,9 @@ v1 让服务器负责人用手写 UTF-8 JSON 声明自定义物品：选择原�
 
 - 以解析后的原版载体和数量 `1..effectiveMaxStackSize` 构造新 `ItemStack`，不改写任何全局物品对象。
 - 有效上限与载体默认不同时设置 `MAX_STACK_SIZE` 为有效值；相同（如省略且继承）不额外设置，读取到的 `getMaxStackSize()` 仍是该有效值。
-- `CUSTOM_NAME` 为字面量显示名；非空 lore 写 `LORE`；有 `itemModel` 写 `ITEM_MODEL`；不自动添加附魔、属性修饰、配方、耐久等。
+- `CUSTOM_NAME` 为字面量显示名；非空 lore 写 `LORE`；有 `itemModel` 写 `ITEM_MODEL`。
+- v1.1：只有声明了字段才写组件。非空 `enchantments` 写 `ENCHANTMENTS`（`ItemEnchantments`，按编译期解析出的 `Holder<Enchantment>` 逐项 `set` 后 `toImmutable()`）；`unbreakable: true` 写 `UNBREAKABLE`（`Unit.INSTANCE`）；`maxDamage` 写 `MAX_DAMAGE`。省略时保留载体原值，不写入空 `ENCHANTMENTS`，也不添加属性修饰、配方或自定义耐久逻辑。
+- 附魔的实际效果由原版附魔数据驱动；本模组只写组件，不新增附魔定义，也不打包客户端资源、模型或图标。
 - 将逻辑身份写入原版 `CUSTOM_DATA` 中的 `rims:item` 根：`id`（精确字符串）、`schema`（仅 1）、`attributes`（字符串映射）。使用 `CustomData.update`，保留同一物品堆其他自定义数据键。
 
 原版复制、拆分、合并等仍由原版组件语义驱动；工厂没有给每堆分配实例 UUID，也没有 owner/绑定玩家等持久字段。
@@ -129,7 +144,7 @@ v1 让服务器负责人用手写 UTF-8 JSON 声明自定义物品：选择原�
 | 用法 | 权限/主体 | 行为 |
 | --- | --- | --- |
 | `/rimsitem` | 任意命令源 | 输出帮助摘要。 |
-| `/rimsitem inspect` | 玩家（主手） | 输出 `VALID`（id、显示名、schema、属性映射、载体、数量、有效上限）、`INVALID`（声称 id/原因/数量）或 `NOT A RIMS ITEM`；无活动目录提示检查日志或重载。 |
+| `/rimsitem inspect` | 玩家（主手） | 输出 `VALID`（id、显示名、schema、属性映射、载体、数量、有效上限，以及有值时才追加的 v1.1 `enchantments=`/`unbreakable=true`/`maxDamage=`）、`INVALID`（声称 id/原因/数量）或 `NOT A RIMS ITEM`；无活动目录提示检查日志或重载。 |
 | `/rimsitem list` | 任意命令源含控制台 | 按冻结顺序列出活动 id、数量与发布 generation；未发布则报无活动目录。 |
 | `/rimsitem give <id> [count]` | 玩家自身 | 使用该堆默认属性创建；count 默认 1，参数范围 1..99，再受该物品有效上限约束；未知 id/构造拒绝/背包插入失败给出提示。 |
 | `/rimsitem reload` | 任意命令源，但处理函数检查 `Permissions.COMMANDS_GAMEMASTER`（op 等级 2） | 调用 `host.reload()`；成功反馈定义/文件数与 generation 并广播给有权限者；失败列出诊断数量与逐条诊断，返回 0。权限检查刻意放在 handler 内：MC 26.4 的 Fabric 命令元数据不接受此自定义 `.requires(...)` 条件（服务端启动实测会 `Invalid argument type`/序列化失败）。 |
@@ -143,3 +158,5 @@ v1 让服务器负责人用手写 UTF-8 JSON 声明自定义物品：选择原�
 - 生产 92/92 测试、0 失败/错误/跳过：rims-api 46（既有 3 + 运行时契约 43）；rims-data 30（解析 19 + 目录加载 11）；rims-services 9；rims-core 7（既有 RimsCoreTest 1 + Host 3 + Starter 3）。合计 46+30+9+7=92。测试使用真实映射的 Minecraft 类与小规模 bootstrap，不启动完整服务端替代集成烟雾。
 - 最终 JAR 装入隔离 `_rims_fabric_m0_server`，Java25 `run_dedicated_smoke.py` PASS：ready 12.197s、协议 779、MC26.4.1、状态无玩家、11 项检查通过、exit 0；Loader 确认 RIMS，日志首次自动落盘三个示例并发布 `generation=1, definitions=3, filesRead=3`。随后同目录独立控制台驱动执行 `rimsitem list`（3 个 id、generation1）、`rimsitem reload`（generation2、3 定义）、`rimsitem` 帮助，正常 `stop` exit 0。原始摘要与日志见 [证据摘要](evidence/item-authoring-v1-evidence.txt)。
 - 同最终 JAR 的真实客户端实机记录：[实机证据](evidence/item-authoring-v1-live-client-evidence.txt)、[原始日志](evidence/item-authoring-v1-live-client-console.log)。测得的是登录/物品送达/关闭流程及生产组件的实际呈现，不替代未覆盖分支的自动测试或控制台回归；早期 `110ee387…` 构建的登录证据仍只作历史。RFM-012 风险是否正式关闭由架构验收决定；其他 Phase 2 风险与 Phase 3 门禁不变。
+
+- v1.1 增量验证（本次，最终工作树）：门禁命令同上，`clean build verifyModuleBoundaries verifyPackaging` exit 0，`BUILD SUCCESSFUL in 20s`，RFM-006 OK 17 条声明边，输出 `Packaging verification PASSED`。生产 JAR `modules/rims-core/build/libs/rims-0.1.0-m0.jar`，145,278 bytes，SHA-256 `f9cb6673ef8aca22cc01ccad26b7d4875a449433dd8d74fa854d447c2093747a`，92 个文件条目。测试 100/100 通过、0 失败/错误/跳过（api 46、data 36（解析 25 + 目录 11）、services 11、core 7）。三个新字段的解析诊断、工厂组件写入、未知附魔/不可耐久载体/超载体耐久的拒绝均由自动测试覆盖；没有新增 class 或资源文件，打包白名单未改动。

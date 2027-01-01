@@ -9,6 +9,8 @@
     "每次命中最多转化 1 件"
   ],
   "maxStackSize": 1,
+  "unbreakable": true,
+  "enchantments": {"minecraft:sharpness": 3},
   "behavior": "none",
   "allowedAttributes": [
     "tier"

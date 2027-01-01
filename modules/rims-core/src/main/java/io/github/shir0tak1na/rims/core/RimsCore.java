@@ -52,7 +52,11 @@ public final class RimsCore implements ModInitializer {
         RimsItemCommands.register(host);
         PubbInterferenceAdapter.install(stack -> resolvePubbTool(host, stack));
         // Vanilla item components are bound by the time SERVER_STARTED fires; never compile during onInitialize.
-        ServerLifecycleEvents.SERVER_STARTED.register(server -> host.reload());
+        ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+            // Enchantments are a data-driven registry, so it only exists once the server is running.
+            host.attachRegistries(server.registryAccess());
+            host.reload();
+        });
     }
 
     private static Optional<Tool> resolvePubbTool(RimsItemHost host, ItemStack stack) {

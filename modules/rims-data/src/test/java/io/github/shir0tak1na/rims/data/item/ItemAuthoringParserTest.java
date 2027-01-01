@@ -3,9 +3,14 @@ package io.github.shir0tak1na.rims.data.item;
 import static org.junit.jupiter.api.Assertions.*;
 
 import io.github.shir0tak1na.rims.api.item.RimsItemDefinition;
+import io.github.shir0tak1na.rims.api.item.RimsItemId;
 import io.github.shir0tak1na.rims.data.item.ItemAuthoringParser.ParseResult;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 import java.util.OptionalInt;
+import java.util.TreeMap;
+import java.util.TreeSet;
 import org.junit.jupiter.api.Test;
 
 class ItemAuthoringParserTest {
@@ -207,5 +212,81 @@ class ItemAuthoringParserTest {
         assertEquals("x.json", ItemAuthoringParser.parse("x.json", "null").problems().getFirst().file());
         assertThrows(IllegalArgumentException.class, () -> ItemAuthoringParser.parse(" ", "{}"));
         assertThrows(NullPointerException.class, () -> ItemAuthoringParser.parse("x.json", null));
+    }
+
+    @Test void v11FieldsParseIntoTheDefinitionWithoutBeingDropped() {
+        ParseResult result = parse(item(",\"enchantments\":{\"minecraft:sharpness\":3,\"minecraft:knockback\":1},"
+                + "\"unbreakable\":true,\"maxDamage\":8"));
+        assertTrue(result.valid(), () -> result.problems().toString());
+        RimsItemDefinition def = result.definition().orElseThrow();
+        assertEquals(Map.of("minecraft:knockback", 1, "minecraft:sharpness", 3), def.enchantments());
+        assertEquals(List.of("minecraft:knockback", "minecraft:sharpness"), List.copyOf(def.enchantments().keySet()));
+        assertTrue(def.unbreakable());
+        assertEquals(8, def.maxDamage());
+        assertThrows(UnsupportedOperationException.class, () -> def.enchantments().put("rims:no", 1));
+    }
+
+    @Test void v11FieldsStayOptionalAndDefaultToEmptyFalseAndUnspecified() {
+        RimsItemDefinition def = parse(item("")).definition().orElseThrow();
+        assertTrue(def.enchantments().isEmpty());
+        assertFalse(def.unbreakable());
+        assertNull(def.maxDamage());
+        RimsItemDefinition explicitOff = parse(item(",\"unbreakable\":false")).definition().orElseThrow();
+        assertFalse(explicitOff.unbreakable());
+    }
+
+    @Test void enchantmentsRejectWrongShapeUnnamespacedIdsAndOutOfRangeLevels() {
+        assertCode(parse(item(",\"enchantments\":[]")), "INVALID_ENCHANTMENTS");
+        assertCode(parse(item(",\"enchantments\":\"sharpness\"")), "INVALID_ENCHANTMENTS");
+        assertCode(parse(item(",\"enchantments\":{\"sharpness\":1}")), "INVALID_ENCHANTMENTS");
+        assertCode(parse(item(",\"enchantments\":{\"minecraft:sharpness\":0}")), "INVALID_ENCHANTMENTS");
+        assertCode(parse(item(",\"enchantments\":{\"minecraft:sharpness\":256}")), "INVALID_ENCHANTMENTS");
+        assertCode(parse(item(",\"enchantments\":{\"minecraft:sharpness\":1.5}")), "INVALID_ENCHANTMENTS");
+        assertCode(parse(item(",\"enchantments\":{\"minecraft:sharpness\":\"3\"}")), "INVALID_ENCHANTMENTS");
+        assertCode(parse(item(",\"enchantments\":{\"minecraft:sharpness\":true}")), "INVALID_ENCHANTMENTS");
+        assertTrue(parse(item(",\"enchantments\":{\"minecraft:sharpness\":255}")).valid());
+        assertTrue(parse(item(",\"enchantments\":{\"minecraft:sharpness\":1}")).valid());
+        assertCode(parse(item(",\"enchantments\":{\"minecraft:sharpness\":1,\"minecraft:sharpness\":2}")), "DUPLICATE_KEY");
+        StringBuilder seventeen = new StringBuilder();
+        for (int i = 0; i < 17; i++) seventeen.append(i == 0 ? "" : ",").append("\"rims:e").append(i).append("\":1");
+        assertCode(parse(item(",\"enchantments\":{" + seventeen + "}")), "INVALID_ENCHANTMENTS");
+        StringBuilder sixteen = new StringBuilder();
+        for (int i = 0; i < 16; i++) sixteen.append(i == 0 ? "" : ",").append("\"rims:e").append(i).append("\":1");
+        assertTrue(parse(item(",\"enchantments\":{" + sixteen + "}")).valid());
+    }
+
+    @Test void unbreakableMustBeAJsonBoolean() {
+        for (String raw : List.of("\"true\"", "1", "null", "[]", "{}")) {
+            assertCode(parse(item(",\"unbreakable\":" + raw)), "INVALID_UNBREAKABLE");
+        }
+        assertTrue(parse(item(",\"unbreakable\":true")).valid());
+    }
+
+    @Test void maxDamageMustBeAnIntegerWithinTheAuthoringRange() {
+        for (String raw : List.of("0", "10001", "-1", "1.5", "\"8\"", "true", "null")) {
+            assertCode(parse(item(",\"maxDamage\":" + raw)), "INVALID_MAX_DAMAGE");
+        }
+        assertEquals(1, parse(item(",\"maxDamage\":1")).definition().orElseThrow().maxDamage());
+        assertEquals(10000, parse(item(",\"maxDamage\":10000")).definition().orElseThrow().maxDamage());
+    }
+
+    @Test void definitionRecordDefendsItsOwnV11Bounds() {
+        RimsItemId id = RimsItemId.parse("rims:demo/coin").orElseThrow();
+        for (Map<String, Integer> enchantments : List.of(
+                Map.of("sharpness", 1),
+                Map.of("minecraft:sharpness", 0),
+                Map.of("minecraft:sharpness", 256))) {
+            TreeMap<String, Integer> copy = new TreeMap<>(enchantments);
+            assertThrows(IllegalArgumentException.class, () -> definition(id, copy, false, null));
+        }
+        assertThrows(IllegalArgumentException.class, () -> definition(id, new TreeMap<>(), false, 0));
+        assertThrows(IllegalArgumentException.class, () -> definition(id, new TreeMap<>(), false, 10001));
+        assertEquals(8, definition(id, new TreeMap<>(Map.of("minecraft:sharpness", 255)), true, 8).maxDamage());
+    }
+
+    private static RimsItemDefinition definition(RimsItemId id, TreeMap<String, Integer> enchantments,
+            boolean unbreakable, Integer maxDamage) {
+        return new RimsItemDefinition(id, "minecraft:paper", 1, "A", List.of(), Optional.empty(), OptionalInt.empty(),
+                "none", new TreeSet<>(), new TreeMap<>(), enchantments, unbreakable, maxDamage);
     }
 }

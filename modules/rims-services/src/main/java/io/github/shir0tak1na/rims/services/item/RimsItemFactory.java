@@ -10,9 +10,11 @@ import java.util.TreeMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.Unit;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.ItemLore;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 
 /**
  * Creates a fresh vanilla ItemStack carrying RIMS type identity and presentation components.
@@ -67,6 +69,13 @@ public final class RimsItemFactory {
             RimsItemId model = RimsItemId.parse(def.itemModel().get()).orElseThrow();
             stack.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath(model.namespace(), model.path()));
         }
+        if (!resolved.enchantments().isEmpty()) {
+            ItemEnchantments.Mutable enchantments = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
+            resolved.enchantments().forEach(enchantments::set);
+            stack.set(DataComponents.ENCHANTMENTS, enchantments.toImmutable());
+        }
+        if (def.unbreakable()) stack.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+        if (def.maxDamage() != null) stack.set(DataComponents.MAX_DAMAGE, def.maxDamage());
         stack.set(DataComponents.CUSTOM_NAME, Component.literal(def.displayName()));
         CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> RimsItemIdentityCodec.write(tag, data));
         return stack;

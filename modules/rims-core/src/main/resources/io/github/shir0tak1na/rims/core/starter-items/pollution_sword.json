@@ -9,6 +9,8 @@
     "背包已满时掉落在附近"
   ],
   "maxStackSize": 1,
+  "unbreakable": true,
+  "enchantments": {"minecraft:sharpness": 1},
   "behavior": "none",
   "allowedAttributes": [
     "tier"

@@ -9,6 +9,7 @@
     "命中后自身也被消耗"
   ],
   "maxStackSize": 1,
+  "unbreakable": true,
   "behavior": "none",
   "allowedAttributes": [
     "tier"
