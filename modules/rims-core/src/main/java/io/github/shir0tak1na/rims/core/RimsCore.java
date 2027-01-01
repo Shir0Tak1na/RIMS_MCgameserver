@@ -21,6 +21,7 @@ import java.nio.file.Path;
 import java.util.List;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -64,6 +65,13 @@ public final class RimsCore implements ModInitializer {
         }
         RimsItemCommands.register(host);
         RimsLootCommands.register(lootHost);
+        // The legacy #minecraft:tick datapack chain is owned by the mod-side scheduler now: the
+        // chain ids stay identical, one ServerTickEvents.END_SERVER_TICK advances them all.
+        RimsTickHost tickHost = RimsTickHost.withLegacyChains();
+        ServerTickEvents.END_SERVER_TICK.register(server -> tickHost.advance());
+        RimsTickCommands.register(tickHost);
+        LOGGER.info("[RIMS] tick scheduler mounted {} legacy chain(s) at interval 1, phase 0",
+                RimsTickHost.CHAIN_IDS.size());
         PubbInterferenceAdapter.install(stack -> resolvePubbTool(host, stack));
         // Vanilla item components are bound by the time SERVER_STARTED fires; never compile during onInitialize.
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
