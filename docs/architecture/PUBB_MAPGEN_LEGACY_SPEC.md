@@ -162,8 +162,16 @@ git ls-tree -r --name-only main | grep '^data/pubb/structure/' # 31 个结构
 
 ### 11.1 执行层（D3-b）必须先决定的两件事
 
-1. **31 个结构模板怎么发**：`main:data/pubb/structure/*.nbt` 共 **8.2 MiB**（单个最大 328 KB），当前 jar 只带 4 个颜色 pad。
-   选项：打进 jar（jar 从 ~450 KB 涨到 ~8.7 MiB）或作为服务器侧 datapack 安装。**需要决策**。
+1. ~~31 个结构模板怎么发~~ → **已决定并落地（2027-01-02）：打进模组**。
+   `main:data/pubb/structure/*.nbt` 31 个文件（8,612,143 B）原样放进
+   `modules/games/pubb/src/main/resources/data/pubb/structure/`；`rims-core` 的 jar 任务
+   （`bundledModules` 合并各模块 `sourceSets.main.output`，含 resources）把它们带进最终 jar，
+   打包后 **2.39 MiB**（8.6 MB 未压缩）。
+   `verify_packaging.py` 两处随之调整：31 个条目登记进 `REQUIRED_DATA_RESOURCES`，
+   `data/pubb/` 加进「运行期文件只允许这些根」的允许列表，`no-unlisted-bundled-data-resources`
+   的检查面也从 `data/rims/` 扩到 `data/rims/` + `data/pubb/`（否则这 31 个文件不受登记约束）。
+   实机证据：`place template pubb:mushroom -120 68 -120` → `Loaded template "pubb:mushroom" at -120, 68, -120`；
+   `pubb:ocean` 同样成功；`pubb:nonexistent` → `There is no template with ID`（反例证明是真解析而不是静默放过）。
 2. **8 组室内点位的坐标表**：`indoor/*.mcfunction` 里的 `~` 相对坐标必须抄成数据（基准 = 模块最小角 + 底面 y）。
 
 其余执行层输入已在 §3/§9 明确：清空 65..319（225 柱 / 1 柱每 tick）、每格 12t、地基 `65..y-1` deepslate + 顶部 4 层 dirt、

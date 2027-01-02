@@ -339,6 +339,39 @@ REQUIRED_DATA_RESOURCES = {
     'data/rims/structure/green.nbt': 'rims-core',
     'data/rims/structure/red.nbt': 'rims-core',
     'data/rims/structure/yellow.nbt': 'rims-core',
+    # D3: the legacy 31-module map registry, copied byte for byte from main:data/pubb/structure/*.nbt
+    # so the executor can place pubb:<name> without an external datapack.
+    'data/pubb/structure/brich.nbt': 'rims-pubb',
+    'data/pubb/structure/cherry.nbt': 'rims-pubb',
+    'data/pubb/structure/desertld.nbt': 'rims-pubb',
+    'data/pubb/structure/desertlu.nbt': 'rims-pubb',
+    'data/pubb/structure/desertrd.nbt': 'rims-pubb',
+    'data/pubb/structure/desertru.nbt': 'rims-pubb',
+    'data/pubb/structure/dragon.nbt': 'rims-pubb',
+    'data/pubb/structure/endfield.nbt': 'rims-pubb',
+    'data/pubb/structure/glacierld.nbt': 'rims-pubb',
+    'data/pubb/structure/glacierlu.nbt': 'rims-pubb',
+    'data/pubb/structure/glacierrd.nbt': 'rims-pubb',
+    'data/pubb/structure/glacierru.nbt': 'rims-pubb',
+    'data/pubb/structure/iceground.nbt': 'rims-pubb',
+    'data/pubb/structure/jungle.nbt': 'rims-pubb',
+    'data/pubb/structure/kindom.nbt': 'rims-pubb',
+    'data/pubb/structure/mangrovelt.nbt': 'rims-pubb',
+    'data/pubb/structure/mangrovert.nbt': 'rims-pubb',
+    'data/pubb/structure/mountain.nbt': 'rims-pubb',
+    'data/pubb/structure/mushroom.nbt': 'rims-pubb',
+    'data/pubb/structure/ocean.nbt': 'rims-pubb',
+    'data/pubb/structure/pond.nbt': 'rims-pubb',
+    'data/pubb/structure/sand.nbt': 'rims-pubb',
+    'data/pubb/structure/snowdin.nbt': 'rims-pubb',
+    'data/pubb/structure/spruce.nbt': 'rims-pubb',
+    'data/pubb/structure/stoneshore1.nbt': 'rims-pubb',
+    'data/pubb/structure/swampld.nbt': 'rims-pubb',
+    'data/pubb/structure/swamplu.nbt': 'rims-pubb',
+    'data/pubb/structure/swamprd.nbt': 'rims-pubb',
+    'data/pubb/structure/swampru.nbt': 'rims-pubb',
+    'data/pubb/structure/volcano.nbt': 'rims-pubb',
+    'data/pubb/structure/white.nbt': 'rims-pubb',
 }
 
 
@@ -434,11 +467,14 @@ def main() -> int:
             own_resources = {n for n in files if n.startswith(own_prefix) and not n.endswith('.class')}
             unlisted_resources = sorted(own_resources - set(REQUIRED_RESOURCES))
             check('no-unlisted-first-party-resources', not unlisted_resources, f'unlisted: {unlisted_resources}')
-            bundled_data = {n for n in files if n.startswith('data/rims/')}
+            # Both data roots are pinned: rims/ carries the runtime data pack, pubb/ the frozen PUBB
+            # map structures the D3 executor places (decided 2027-01-02: ship them inside the jar).
+            bundled_data = {n for n in files if n.startswith(('data/rims/', 'data/pubb/'))}
             unlisted_data = sorted(bundled_data - set(REQUIRED_DATA_RESOURCES))
             check('no-unlisted-bundled-data-resources', not unlisted_data, f'unlisted: {unlisted_data}')
             check('bundled-first-party-classes', True, f'{len(files)} file entries inspected; {len(own_classes)} pinned classes, {len(own_resources)} pinned resources and {len(bundled_data)} pinned data resources')
-            allowed = ('io/github/shir0tak1na/rims/', 'data/rims/', 'META-INF/', 'fabric.mod.json')
+            allowed = ('io/github/shir0tak1na/rims/', 'data/rims/', 'data/pubb/', 'META-INF/',
+                       'fabric.mod.json')
             unexpected = [n for n in files if not n.startswith(allowed)]
             check('no-foreign-or-legacy-runtime-files', not unexpected, f'unexpected entries: {unexpected}')
             nested = [n for n in files if n.endswith('.jar')]
