@@ -317,6 +317,8 @@ REQUIRED_CLASSES = {
     'io/github/shir0tak1na/rims/core/RimsLootChestHost$Placed.class': 'rims-core',
     # Synthetic switch-map class for the tier switch.
     'io/github/shir0tak1na/rims/core/RimsLootChestHost$1.class': 'rims-core',
+    # D6: the world border of the arena, driven from the zone plan (visual of the ring).
+    'io/github/shir0tak1na/rims/core/PubbZoneBorder.class': 'rims-core',
     # Opening readiness (review A-05): PREPARE every participant, then COMMIT or ABORT with rollback.
     'io/github/shir0tak1na/rims/core/RimsMatchReadiness.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsMatchReadiness$Verdict.class': 'rims-core',

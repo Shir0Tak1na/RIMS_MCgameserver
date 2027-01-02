@@ -107,3 +107,21 @@
 **测试**（7 条）：五档尺寸与奇数约束、初始圈覆盖全图（含 `(200,200)`）、选址的确定性/圈内/场地内/种子敏感、死斗收敛到锚点、插值端点与中点、伤害与时长表、当前圈小于目标时拒绝。
 
 **尚未实现（D6-c）**：阶段计时与 bossbar、圈外伤害的 exposure 累积、死斗运行时、轰炸区状态机与实体。
+## 11. 世界边界（world border）作为毒圈贴图：验证结果（2027-01-02）
+
+**能做，而且比粒子便宜，但它同时是一堵墙。**
+
+| 结论 | 证据 |
+|---|---|
+| 按维度独立 | 26.4.1 的 `ServerLevel#getWorldBorder()` 走 `getChunkSource().getDataStorage()` → 每个维度自己的 `SavedDataStorage`；实测设 `rims:arena` 为 107 后，`minecraft:overworld` 仍是 59999968 |
+| 可编程 | `setCenter(double,double)`、`setSize(double)`、`setDamagePerBlock`、`setSafeZone`、`setWarningBlocks`；还有 `lerpSizeBetween(from,to,ticks,?)` 可以做平滑缩圈 |
+| 会自带伤害 | 已关掉：`damagePerBlock = 0`、`safeZone = size`，伤害仍由 `PubbZoneExposure` 决定 |
+| **同时也是墙** | `Entity.collectCollidersIgnoringWorldBorder` 会把 `WorldBorder#getCollisionShape()` 加进碰撞体：跨过边界会被挡住。实测把边界设为 11 后，边界外的物品停在 `x=12.5` 不会被自动推回，但**穿越会被阻挡** |
+
+**副作用**：旧版毒圈是纯表现，玩家可以走进雾里再走回来；换成世界边界后，被缩圈甩到外面的玩家**走不回来**（除非传送）。
+
+**原型**：`PubbZoneBorder`（core）+ `/pubbgame border1..border5` / `borderreset`，按 `PubbZonePlan` 的档位尺寸设置 arena 边界，实测生效。
+
+**待决策**：
+1. 接受「边界即墙」，把世界边界接进 D6-c 的运行时（每阶 `lerpSizeBetween` 平滑缩圈）；
+2. 或保留旧版粒子边框（`zone/display/*` 19 个函数）以免改变可走回圈内的规则。

@@ -148,6 +148,16 @@ final class RimsMatchFormat {
                 + "；请稍后重试，或让管理员执行 /pubbgame stop";
     }
 
+    /** Feedback of {@code /pubbgame border*}: the ring was pushed to the arena world border. */
+    static String borderSet(int tier, int size) {
+        return PREFIX + "世界边界已设为第 " + tier + " 阶：边长 " + size + " 格（仅 rims:arena）";
+    }
+
+    /** Feedback of {@code /pubbgame borderreset}. */
+    static String borderReset() {
+        return PREFIX + "世界边界已恢复默认（仅 rims:arena）";
+    }
+
     /** Feedback of {@code /pubbgame loot} and {@code /lootall}: the container that was placed. */
     static String lootPlaced(String describe) {
         return PREFIX + "已放置物资箱：" + describe;

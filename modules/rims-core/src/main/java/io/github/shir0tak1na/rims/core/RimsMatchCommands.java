@@ -7,6 +7,7 @@ import io.github.shir0tak1na.rims.api.match.MatchRosterView;
 import io.github.shir0tak1na.rims.api.match.MatchState;
 import io.github.shir0tak1na.rims.games.pubb.loot.PubbLootDistributor;
 import io.github.shir0tak1na.rims.games.pubb.loot.PubbLootRecipes;
+import io.github.shir0tak1na.rims.games.pubb.zone.PubbZonePlan;
 import java.util.List;
 import java.util.Optional;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
@@ -99,7 +100,19 @@ final class RimsMatchCommands {
                         .then(literal("loot")
                                 .executes(context -> loot(loot, context.getSource())))
                         .then(literal("lootall")
-                                .executes(context -> lootAll(loot, context.getSource())))));
+                                .executes(context -> lootAll(loot, context.getSource())))
+                        .then(literal("border")
+                                .executes(context -> border(context.getSource(), 1)))
+                        .then(literal("border2")
+                                .executes(context -> border(context.getSource(), 2)))
+                        .then(literal("border3")
+                                .executes(context -> border(context.getSource(), 3)))
+                        .then(literal("border4")
+                                .executes(context -> border(context.getSource(), 4)))
+                        .then(literal("border5")
+                                .executes(context -> border(context.getSource(), 5)))
+                        .then(literal("borderreset")
+                                .executes(context -> borderReset(context.getSource())))));
     }
 
     /**
@@ -137,6 +150,43 @@ final class RimsMatchCommands {
             placed += placeLoot(loot, source, index * 4, 0, tiers[index], 100L + index);
         }
         return placed == tiers.length ? 1 : 0;
+    }
+
+    /**
+     * {@code /pubbgame border..border5}: applies one zone tier's ring as the arena world border.
+     *
+     * @param source the command source
+     * @param tier the zone tier, 1..5
+     * @return {@code 1} when the border was set
+     */
+    private static int border(CommandSourceStack source, int tier) {
+        if (!requireGamemaster(source, "border")) {
+            return 0;
+        }
+        Optional<ServerLevel> arena = RimsArenaService.arena(source.getServer());
+        if (arena.isEmpty()) {
+            source.sendFailure(RimsFeedback.failure(RimsMatchFormat.mapArenaMissing()));
+            return 0;
+        }
+        PubbZoneBorder.applyTier(arena.get(), tier);
+        int size = PubbZonePlan.targetSizeMilli(tier) / PubbZonePlan.MILLI;
+        source.sendSuccess(() -> RimsFeedback.success(RimsMatchFormat.borderSet(tier, size)), true);
+        return 1;
+    }
+
+    /** {@code /pubbgame borderreset}: restores the vanilla border on the arena. */
+    private static int borderReset(CommandSourceStack source) {
+        if (!requireGamemaster(source, "borderreset")) {
+            return 0;
+        }
+        Optional<ServerLevel> arena = RimsArenaService.arena(source.getServer());
+        if (arena.isEmpty()) {
+            source.sendFailure(RimsFeedback.failure(RimsMatchFormat.mapArenaMissing()));
+            return 0;
+        }
+        PubbZoneBorder.reset(arena.get());
+        source.sendSuccess(() -> RimsFeedback.detail(RimsMatchFormat.borderReset()), true);
+        return 1;
     }
 
     /** Places one container and reports it. */
