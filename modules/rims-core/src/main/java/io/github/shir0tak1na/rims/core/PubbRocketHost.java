@@ -1,5 +1,6 @@
 package io.github.shir0tak1na.rims.core;
 
+import io.github.shir0tak1na.rims.games.pubb.rocket.PubbCobwebRules;
 import io.github.shir0tak1na.rims.games.pubb.rocket.PubbRocketRules;
 import java.util.HashSet;
 import java.util.Objects;
@@ -165,7 +166,23 @@ final class PubbRocketHost {
                             shooter.getXRot(), false);
                 }
             }
-            case COBWEB -> LOGGER.warn("[RIMS] cobweb rocket impact is still NEEDS SPEC");
+            case COBWEB -> {
+                // The legacy rolls a thirty percent chance for every offset of a radius-four sphere and
+                // skips the protected blocks (chests, spawners, command blocks).
+                java.util.Random random = new java.util.Random(arrow.getUUID().getLeastSignificantBits());
+                for (PubbCobwebRules.Offset offset : PubbCobwebRules.roll(random)) {
+                    net.minecraft.core.BlockPos at2 = new net.minecraft.core.BlockPos(
+                            (int) Math.floor(at.x) + offset.dx(),
+                            (int) Math.floor(at.y) + offset.dy(),
+                            (int) Math.floor(at.z) + offset.dz());
+                    String blockId = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(
+                            level.getBlockState(at2).getBlock()).toString();
+                    if (PubbCobwebRules.protectedBlock(blockId)) {
+                        continue;
+                    }
+                    level.setBlock(at2, net.minecraft.world.level.block.Blocks.COBWEB.defaultBlockState(), 3);
+                }
+            }
         }
     }
 

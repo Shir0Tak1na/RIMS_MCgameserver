@@ -332,6 +332,8 @@ REQUIRED_CLASSES = {
     'io/github/shir0tak1na/rims/games/pubb/rocket/PubbRocketRules.class': 'rims-pubb',
     'io/github/shir0tak1na/rims/games/pubb/rocket/PubbRocketRules$Type.class': 'rims-pubb',
     'io/github/shir0tak1na/rims/games/pubb/rocket/PubbRocketRules$Rule.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/rocket/PubbCobwebRules.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/rocket/PubbCobwebRules$Offset.class': 'rims-pubb',
     'io/github/shir0tak1na/rims/core/PubbRocketHost.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/PubbRocketHost$1.class': 'rims-core',
     # D7-d: the four traps - rules, field model and World host.
