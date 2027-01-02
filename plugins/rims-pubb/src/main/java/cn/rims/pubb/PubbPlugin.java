@@ -32,6 +32,10 @@ public final class PubbPlugin extends JavaPlugin {
             reloadConfig();
             game.reloadZoneParams();
         });
+        core.placeholders().register("pubb_state", p -> game.stateLabel());
+        core.placeholders().register("pubb_stage", p -> String.valueOf(game.zoneStage()));
+        core.placeholders().register("pubb_alive", p -> String.valueOf(game.aliveCount()));
+        core.placeholders().register("pubb_timer", p -> game.remainingSeconds() + "s");
         Bukkit.getPluginManager().registerEvents(itemSystem, this);
         Bukkit.getPluginManager().registerEvents(game, this);
         this.tickTask = Bukkit.getScheduler().runTaskTimer(this, game::tick, 1L, 1L);

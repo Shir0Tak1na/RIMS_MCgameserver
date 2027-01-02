@@ -536,7 +536,7 @@ public final class PubbGame implements RimsGame, Listener {
             p.getInventory().setChestplate(elytra);
             p.getInventory().setItem(0, rockets);
             p.getInventory().setItem(8, anvil);
-            p.addPotionEffect(new PotionEffect(PotionEffectType.SLOW_FALLING, 600, 0, false, false));
+            p.addPotionEffect(new PotionEffect(PotionEffectType.SLOW_FALLING, 240, 0, false, false));
             fallImmune.add(p.getUniqueId());
             p.updateInventory();
 
@@ -559,7 +559,8 @@ public final class PubbGame implements RimsGame, Listener {
     private static ItemStack createParachuteElytra() {
         ItemStack elytra = new ItemStack(Material.ELYTRA, 1);
         if (elytra.getItemMeta() instanceof Damageable dmg) {
-            dmg.setDamage(Math.max(0, Material.ELYTRA.getMaxDurability() - 3));
+            // 严格对齐原数据包 pubb:drop/equip：damage=300（432-300 = 剩余 132 耐久）
+            dmg.setDamage(300);
             elytra.setItemMeta(dmg);
         }
         return elytra;
@@ -632,6 +633,11 @@ public final class PubbGame implements RimsGame, Listener {
         for (Player p : Bukkit.getOnlinePlayers()) p.hideBossBar(zoneBar);
         zoneBar = null;
     }
+
+    public String stateLabel() { return state.label; }
+    public int zoneStage() { return zoneStage; }
+    public int aliveCount() { return alivePlayers.size(); }
+    public int remainingSeconds() { return Math.max(0, (timerTicks + 19) / 20); }
 
     @Override
     public String probeSummary() {

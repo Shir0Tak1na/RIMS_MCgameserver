@@ -94,7 +94,6 @@ public final class RimsArtifactListener implements Listener {
                 filled++;
             }
         }
-        box.update(true, false);
 
         Player player = event.getPlayer();
         player.playSound(block.getLocation(), Sound.BLOCK_SHULKER_BOX_OPEN, 0.8f, 1.3f);

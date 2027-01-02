@@ -130,8 +130,11 @@ public final class PubbLootEngine {
         if (block.getState() instanceof ShulkerBox box) {
             TextColor tc = TextColor.fromHexString(tier.hex);
             box.customName(Component.text(tier.label, tc != null ? tc : tier.color, TextDecoration.BOLD));
-            fillLoot(box.getInventory(), tier);
+            // 必须先 update 提交自定义名称，再向最新 BlockState 填充战利品，否则快照 update 会把箱子覆写为空！
             box.update(true, false);
+            if (block.getState() instanceof ShulkerBox liveBox) {
+                fillLoot(liveBox.getInventory(), tier);
+            }
             placedBoxes.add(block.getLocation());
             return true;
         }

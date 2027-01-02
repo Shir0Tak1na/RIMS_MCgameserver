@@ -120,6 +120,18 @@ public final class RimsCorePlugin extends JavaPlugin implements Listener {
             }
             return String.valueOf(total);
         });
+        placeholderRegistry.register("running_count", p -> {
+            int running = 0;
+            for (RimsGame g : gameRegistry.all()) {
+                if (g.isRunning()) running++;
+            }
+            return String.valueOf(running);
+        });
+        for (cn.rims.core.game.GameId gid : cn.rims.core.game.GameId.values()) {
+            placeholderRegistry.register(gid.key() + "_summary", p ->
+                gameRegistry.get(gid).map(RimsGame::probeSummary).orElse("未安装")
+            );
+        }
     }
 
     @Override
