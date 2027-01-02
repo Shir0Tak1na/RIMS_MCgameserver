@@ -202,8 +202,14 @@ final class RimsMatchCommands {
         }
         int size = PubbZonePlan.targetSizeMilli(tier) / PubbZonePlan.MILLI;
         PubbZonePlan.Ring drawn = new PubbZonePlan.Ring(500, 500, size * PubbZonePlan.MILLI);
-        int particles = PubbZoneVisual.draw(arena.get(), drawn);
-        source.sendSuccess(() -> RimsFeedback.success(RimsMatchFormat.ringDrawn(tier, size, particles)), true);
+        int drawnParticles = PubbZoneVisual.draw(arena.get(), drawn, PubbZoneVisual.Style.CURRENT);
+        for (net.minecraft.server.level.ServerPlayer player : arena.get().players()) {
+            drawnParticles += PubbZoneVisual.drawCentre(player, drawn);
+        }
+        int particles = drawnParticles;
+        int receivers = arena.get().players().size();
+        source.sendSuccess(() -> RimsFeedback.success(
+                RimsMatchFormat.ringDrawn(tier, size, receivers, particles)), true);
         return 1;
     }
 

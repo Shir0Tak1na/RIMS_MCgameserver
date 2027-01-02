@@ -154,8 +154,13 @@ final class RimsMatchFormat {
     }
 
     /** Feedback of {@code /pubbgame ring*}: the particle ring was drawn once. */
-    static String ringDrawn(int tier, int size, int particles) {
-        return PREFIX + "第 " + tier + " 阶毒圈已用粒子画出：边长 " + size + " 格，" + particles + " 个粒子点";
+    static String ringDrawn(int tier, int size, int receivers, int particles) {
+        if (receivers == 0) {
+            return PREFIX + "第 " + tier + " 阶毒圈：边长 " + size + " 格（粒子按玩家裁剪发送，"
+                    + "当前无玩家在场内，本次未发送）";
+        }
+        return PREFIX + "第 " + tier + " 阶毒圈已用粒子画出：边长 " + size + " 格，"
+                + receivers + " 名玩家，裁剪后 " + particles + " 个粒子点";
     }
 
     /** Feedback of {@code /pubbgame borderreset}. */

@@ -321,6 +321,7 @@ REQUIRED_CLASSES = {
     'io/github/shir0tak1na/rims/core/PubbZoneBorder.class': 'rims-core',
     # D6: the particle ring, the visual for vanilla clients that needs no wall.
     'io/github/shir0tak1na/rims/core/PubbZoneVisual.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/PubbZoneVisual$Style.class': 'rims-core',
     # Opening readiness (review A-05): PREPARE every participant, then COMMIT or ABORT with rollback.
     'io/github/shir0tak1na/rims/core/RimsMatchReadiness.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsMatchReadiness$Verdict.class': 'rims-core',
