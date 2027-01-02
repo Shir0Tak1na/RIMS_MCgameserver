@@ -157,8 +157,7 @@ public final class PubbPlugin extends JavaPlugin {
     }
 
     private void installNativeLootDatapack() {
-        if (Bukkit.getWorlds().isEmpty()) return;
-        File datapacksDir = new File(Bukkit.getWorlds().getFirst().getWorldFolder(), "datapacks");
+        File datapacksDir = resolvePrimaryDatapacksDir();
         File target = new File(datapacksDir, "rims_pubb_loot.zip");
         try (InputStream in = getResource("datapacks/rims_pubb_loot.zip")) {
             if (in == null) {
@@ -181,6 +180,29 @@ public final class PubbPlugin extends JavaPlugin {
         } catch (Throwable t) {
             getLogger().warning("释放原版 PUBB 战利品数据包失败: " + t.getMessage());
         }
+    }
+
+    /**
+     * Paper 26.4+ 中 getWorldFolder() 指向 world/dimensions/minecraft/overworld，
+     * 但服务端实际扫描数据包的目录位于根世界目录 world/datapacks/。
+     */
+    private static File resolvePrimaryDatapacksDir() {
+        File worldRoot = new File(Bukkit.getWorldContainer(), "world");
+        if (worldRoot.isDirectory()) {
+            return new File(worldRoot, "datapacks");
+        }
+        if (!Bukkit.getWorlds().isEmpty()) {
+            File wf = Bukkit.getWorlds().getFirst().getWorldFolder();
+            File cur = wf;
+            while (cur != null && cur.getParentFile() != null) {
+                if ("dimensions".equalsIgnoreCase(cur.getName())) {
+                    return new File(cur.getParentFile(), "datapacks");
+                }
+                cur = cur.getParentFile();
+            }
+            return new File(wf, "datapacks");
+        }
+        return new File(Bukkit.getWorldContainer(), "world/datapacks");
     }
 
     @Override
