@@ -293,6 +293,15 @@ REQUIRED_CLASSES = {
     'io/github/shir0tak1na/rims/games/pubb/map/PubbMapBuild.class': 'rims-pubb',
     'io/github/shir0tak1na/rims/games/pubb/map/PubbMapBuild$Phase.class': 'rims-pubb',
     'io/github/shir0tak1na/rims/games/pubb/map/PubbMapBuild$Sink.class': 'rims-pubb',
+    # D5: the container recipes transcribed from the legacy tier tables and the pure fill model.
+    'io/github/shir0tak1na/rims/games/pubb/loot/PubbLootRecipes.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/loot/PubbLootRecipes$Tier.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/loot/PubbLootRecipes$Metal.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/loot/PubbLootRecipes$Recipe.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/loot/PubbLootDistributor.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/loot/PubbLootDistributor$ItemDraw.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/loot/PubbLootDistributor$PoolDraw.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/loot/PubbLootDistributor$Fill.class': 'rims-pubb',
     # D3-c: the Minecraft half of the build and the host that owns it for one server run.
     'io/github/shir0tak1na/rims/games/pubb/runtime/PubbMapWorldSink.class': 'rims-pubb',
     # Synthetic switch-map class the compiler emits for the enum switch in rotationOf.

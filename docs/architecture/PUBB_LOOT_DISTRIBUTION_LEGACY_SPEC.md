@@ -91,3 +91,20 @@ D5 自己带上，不能从 v2 池推出来。
 3. `offer/*/metal` 的具体物品与权重（铜/铁/金锭三选？需逐档抄表）。
 4. `carepackage/drop` 的落点选择与触发频率（属 D6 的空投调度）。
 5. 容器槽位分配：原版 LootTable 填 27 格、装不下即丢；v2 是否要改为「装不下就掉落在容器旁」需要决策。
+## 8. D5-b 已实现：容器配方与纯填充模型（2027-01-02）
+
+| 类 | 职责 |
+|---|---|
+| `PubbLootRecipes` | 4 个容器配方（rare/epic/legendary/carepackage）逐条转写：件数 14/16/18、9 类权重、保证金属表（含每档的件数区间与权重）、空投的 3 个固定池；`mergedWeights()` 把 ammo 并进 material（19/17/25）；`itemTier(start, roll)` 复刻每件 90/9/1、90/10、100% |
+| `PubbLootDistributor` | `startTier(seed, 60, 90)` 抽起始档；`fill(recipe, tier, seed)` 用同一 seed 决定保证金属（物品+件数）与每件的类别/档位；输出 `Fill{guaranteed, rolls}`，`rolls` 是 `rims:pubb/<tier>/<category>` 池 id 列表；`CONTAINER_SLOTS = 27` 与 `fitsContainer()` |
+
+**测试**（7 条）：配方数值（14/16/18、100 权重、material 19/17/25、四档金属、空投 3 池）、
+20000 次类别分布贴合合并权重、起始档 60/30/10、同 seed 同 Fill、件数与容量（15/19/3）、
+保证金属落在件数区间、每件档位分布 90/9/1 与边界、非法输入。
+
+### 8.1 还没做（D5-c）
+
+1. **世界侧填充**：`Fill.rolls` 的每个池 id 调 `LootCatalog` 抽一件 → `ItemStack`（复用 `LootModifierApplier`）→ 放进潜影盒的 27 格；`guaranteed` 直接给物品。
+2. **容器放置**：潜影盒三色 + CustomName（§4），以及 `/pubbgame loot` 单点命令。
+3. **实机**：放 1~3 个容器开箱核对，再决定是否接 `loot/spawn` 的撒点链路。
+4. **决策**：装不下时的处理（原版丢、v2 可改为掉在容器旁）。
