@@ -287,6 +287,12 @@ REQUIRED_CLASSES = {
     'io/github/shir0tak1na/rims/games/pubb/map/PubbMapPlan.class': 'rims-pubb',
     'io/github/shir0tak1na/rims/games/pubb/map/PubbMapPlan$Slot.class': 'rims-pubb',
     'io/github/shir0tak1na/rims/games/pubb/map/PubbMapPlan$Rotation.class': 'rims-pubb',
+    # D3-b: the transcribed indoor loot points and the tick-budgeted build state machine.
+    'io/github/shir0tak1na/rims/games/pubb/map/PubbIndoorPoints.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/map/PubbIndoorPoints$Point.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/map/PubbMapBuild.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/map/PubbMapBuild$Phase.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/map/PubbMapBuild$Sink.class': 'rims-pubb',
     # Opening readiness (review A-05): PREPARE every participant, then COMMIT or ABORT with rollback.
     'io/github/shir0tak1na/rims/core/RimsMatchReadiness.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsMatchReadiness$Verdict.class': 'rims-core',

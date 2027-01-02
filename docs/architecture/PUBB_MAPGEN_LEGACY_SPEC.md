@@ -176,3 +176,28 @@ git ls-tree -r --name-only main | grep '^data/pubb/structure/' # 31 个结构
 
 其余执行层输入已在 §3/§9 明确：清空 65..319（225 柱 / 1 柱每 tick）、每格 12t、地基 `65..y-1` deepslate + 顶部 4 层 dirt、
 endfield 挖 48×48×33、失败即整局失败、令牌与 `#map_ready`。
+## 12. D3-b 纯逻辑部分已实现（2027-01-02）
+
+| 类 | 职责 |
+|---|---|
+| `PubbIndoorPoints` | 8 个模块的 **45 个室内物资点**逐条转写（`Point(dx,dy,dz)`，基准 = 模块最小角 + 底面 y）；`forModule` / `forFunction` 两种取法；坐标必须落在 48×48 内 |
+| `PubbMapBuild` | 按 tick 预算推进的状态机：CLEAR（225 柱、1 柱/tick）→ PLACE（25 格、间隔 12t，成功即 `fillModule` + 室内点位）→ 重试（1 条/tick，**只重试一次**）→ CARVE（1 个 pit/tick）→ DONE / FAILED |
+
+世界操作全部走 `PubbMapBuild.Sink`（`clearColumn` / `placeSlot` / `fillModule` / `carve` / `spawnIndoorPoints`），
+所以编排可以脱离服务器单测，Minecraft 侧只留一个适配器。
+
+**与旧版的差异（有意）**：
+
+1. `clear` 失败在旧版没有处理路径；这里记入 `failed`，建图最后判失败，但清空与放置仍会走完（不静默跳过）。
+2. 最后一次放置后不再空等 12 tick（旧版 `schedule ... 12t` 在最后一格之后还会排一次），直接进入挖空阶段。
+3. 挖空按 1 个 pit/tick 推进，而不是 `finish` 里一次性挖完。
+
+**测试**（12 条）：`PubbIndoorPointsTest`（8 模块 / 45 点 / 两种取法 / 越界拒绝）与 `PubbMapBuildTest`
+（清空先于放置、放置先于挖空、每格后紧跟 fill、相邻放置严格相隔 13 tick、首格落在第 226 tick、
+放置失败重试一次后成功、两次失败即整局失败且不挖空、clear 失败不阻断但最终判失败、DONE 后 tick 为空、非法输入）。
+
+### 12.1 还没做（D3-c）
+
+1. **世界实现**：`Sink` 的 Minecraft 侧——`place template`、`fill`（清空/地基/挖空）、`summon armor_stand`（室内点位）。
+2. **接线**：把 `PubbMapBuild` 挂到 tick 链（或 `PubbRuntime`）并给一个命令入口；当前 `/pubbgame build|rebuild` 仍是 v0。
+3. **实机**：完整 240×240 一局建图（225 tick 清空 + 25 格 + 挖空）与一次中途失败恢复。
