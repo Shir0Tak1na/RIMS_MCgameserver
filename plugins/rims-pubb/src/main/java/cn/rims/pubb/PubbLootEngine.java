@@ -6,12 +6,16 @@ import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
+import org.bukkit.Chunk;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.World;
+import org.bukkit.block.Barrel;
 import org.bukkit.block.Block;
+import org.bukkit.block.BlockState;
+import org.bukkit.block.Chest;
 import org.bukkit.block.ShulkerBox;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.Inventory;
@@ -170,6 +174,35 @@ public final class PubbLootEngine {
             }
         }
         return placed;
+    }
+
+    /**
+     * 扫描 240×240 地形模板内预埋的空箱子/木桶（Chunk -8..7），按相同品质比例自动填充 PUBB 战利品。
+     */
+    public int fillEmbeddedContainers(World world, int tier1Cutoff, int tier2Cutoff) {
+        ThreadLocalRandom rng = ThreadLocalRandom.current();
+        int filled = 0;
+        for (int cx = -8; cx <= 7; cx++) {
+            for (int cz = -8; cz <= 7; cz++) {
+                Chunk chunk = world.getChunkAt(cx, cz);
+                for (BlockState state : chunk.getTileEntities()) {
+                    Inventory inv;
+                    if (state instanceof Chest chest) {
+                        inv = chest.getInventory();
+                    } else if (state instanceof Barrel barrel) {
+                        inv = barrel.getInventory();
+                    } else {
+                        continue;
+                    }
+                    if (!inv.isEmpty()) continue;
+                    int roll = rng.nextInt(100);
+                    Tier tier = roll < tier1Cutoff ? Tier.RARE : (roll < tier2Cutoff ? Tier.EPIC : Tier.LEGENDARY);
+                    fillLoot(inv, tier);
+                    filled++;
+                }
+            }
+        }
+        return filled;
     }
 
     /**

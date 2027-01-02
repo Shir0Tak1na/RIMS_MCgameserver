@@ -18,18 +18,23 @@ import org.bukkit.GameMode;
 import org.bukkit.GameRules;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.block.Chest;
 import org.bukkit.entity.EntityType;
+import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.TNTPrimed;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.Action;
+import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.inventory.Inventory;
@@ -96,7 +101,7 @@ public final class PubbGame implements RimsGame, Listener {
     private final Set<UUID> alivePlayers = new HashSet<>();
     private final Set<UUID> fallImmune = new HashSet<>();
     private final Map<UUID, Location> deathLocations = new HashMap<>();
-    private final List<Location> corpseBoxes = new ArrayList<>();
+    private final Map<Location, Inventory> corpseInventories = new HashMap<>();
     private BossBar zoneBar;
 
     public PubbGame(PubbPlugin plugin, RimsCorePlugin core, PubbItemSystem itemSystem) {
@@ -234,6 +239,10 @@ public final class PubbGame implements RimsGame, Listener {
         int t1 = plugin.getConfig().getInt("tier1-cutoff", 60);
         int t2 = plugin.getConfig().getInt("tier2-cutoff", 90);
         lootEngine.spawnGroundLoot(world, lootCount, t1, t2);
+        int embedded = lootEngine.fillEmbeddedContainers(world, t1, t2);
+        if (embedded > 0) {
+            plugin.getLogger().info("[PUBB] 已为地图内预埋的 " + embedded + " 个箱子/木桶填充战利品。");
+        }
         itemSystem.clearAllTraps();
 
         participants.clear();
@@ -486,6 +495,13 @@ public final class PubbGame implements RimsGame, Listener {
         ));
     }
 
+    /**
+     * 6 排（54 格）尸体箱布局：
+     * - 第 1 排（0..8）：0~3 护甲（头/胸/腿/鞋），4 空一格，5 副手
+     * - 第 2 排（9..17）：快捷栏 0~8
+     * - 第 3 排（18..26）：空一排
+     * - 第 4~6 排（27..53）：主背包 9~35（完整 27 格）
+     */
     private void spawnCorpseBox(Player victim, Location deathLoc, PlayerDeathEvent event) {
         World w = deathLoc.getWorld();
         if (w == null || !w.getName().equals(PubbMapGenerator.WORLD_NAME) || deathLoc.getBlockY() < -50) {
@@ -496,62 +512,88 @@ public final class PubbGame implements RimsGame, Listener {
             return;
         }
         PlayerInventory inv = victim.getInventory();
-        ItemStack[] ordered = new ItemStack[41];
-        ordered[0] = inv.getHelmet();
-        ordered[1] = inv.getChestplate();
-        ordered[2] = inv.getLeggings();
-        ordered[3] = inv.getBoots();
-        ordered[4] = inv.getItemInOffHand();
-        for (int i = 0; i < 9; i++) ordered[5 + i] = inv.getItem(i);
-        for (int i = 9; i < 36; i++) ordered[5 + i] = inv.getItem(i);
+        Inventory corpseInv = Bukkit.createInventory(
+            null, 54,
+            Component.text("尸体箱 · " + victim.getName(), TextColor.color(0xFF6B6B), TextDecoration.BOLD)
+        );
 
         boolean hasAny = false;
-        for (ItemStack s : ordered) {
-            if (s != null && !s.getType().isAir()) {
-                hasAny = true;
-                break;
-            }
+        hasAny |= putIfPresent(corpseInv, 0, inv.getHelmet());
+        hasAny |= putIfPresent(corpseInv, 1, inv.getChestplate());
+        hasAny |= putIfPresent(corpseInv, 2, inv.getLeggings());
+        hasAny |= putIfPresent(corpseInv, 3, inv.getBoots());
+        // slot 4 空一格
+        hasAny |= putIfPresent(corpseInv, 5, inv.getItemInOffHand());
+        // 第 2 排（9..17）：快捷栏 0..8
+        for (int i = 0; i < 9; i++) {
+            hasAny |= putIfPresent(corpseInv, 9 + i, inv.getItem(i));
+        }
+        // 第 3 排（18..26）：空一排
+        // 第 4~6 排（27..53）：主背包 9..35
+        for (int i = 9; i < 36; i++) {
+            hasAny |= putIfPresent(corpseInv, 18 + i, inv.getItem(i));
         }
         if (!hasAny) return;
 
         block.setType(Material.CHEST, false);
         if (block.getState() instanceof Chest chest) {
             chest.customName(Component.text("尸体箱 · " + victim.getName(), TextColor.color(0xFF6B6B), TextDecoration.BOLD));
-            // 先 update 提交自定义名称，再向实时 BlockState 写入物品（避免快照覆盖）
             chest.update(true, false);
-            if (block.getState() instanceof Chest liveChest) {
-                Inventory boxInv = liveChest.getBlockInventory();
-                for (int i = 0; i < 27; i++) {
-                    ItemStack s = ordered[i];
-                    if (s != null && !s.getType().isAir()) {
-                        boxInv.setItem(i, s.clone());
-                    }
-                }
-            }
-            Location dropLoc = block.getLocation().add(0.5, 1.0, 0.5);
-            for (int i = 27; i < ordered.length; i++) {
-                ItemStack s = ordered[i];
-                if (s != null && !s.getType().isAir()) {
-                    w.dropItemNaturally(dropLoc, s.clone());
-                }
-            }
-            corpseBoxes.add(block.getLocation());
+            corpseInventories.put(block.getLocation(), corpseInv);
             event.getDrops().clear();
             inv.clear();
         }
     }
 
+    private static boolean putIfPresent(Inventory target, int slot, ItemStack item) {
+        if (item == null || item.getType().isAir()) return false;
+        target.setItem(slot, item.clone());
+        return true;
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onOpenCorpseBox(PlayerInteractEvent event) {
+        if (event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
+        Block b = event.getClickedBlock();
+        if (b == null || b.getType() != Material.CHEST) return;
+        Inventory corpseInv = corpseInventories.get(b.getLocation());
+        if (corpseInv == null) return;
+        event.setCancelled(true);
+        Player p = event.getPlayer();
+        p.openInventory(corpseInv);
+        p.playSound(b.getLocation(), Sound.BLOCK_CHEST_OPEN, 0.8f, 1.0f);
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onBreakCorpseBox(BlockBreakEvent event) {
+        Block b = event.getBlock();
+        Inventory corpseInv = corpseInventories.remove(b.getLocation());
+        if (corpseInv == null) return;
+        for (HumanEntity viewer : new ArrayList<>(corpseInv.getViewers())) {
+            viewer.closeInventory();
+        }
+        Location dropLoc = b.getLocation().add(0.5, 0.5, 0.5);
+        for (ItemStack item : corpseInv.getContents()) {
+            if (item != null && !item.getType().isAir()) {
+                b.getWorld().dropItemNaturally(dropLoc, item);
+            }
+        }
+        corpseInv.clear();
+    }
+
     private void clearCorpseBoxes() {
-        for (Location loc : corpseBoxes) {
-            Block b = loc.getBlock();
+        for (var entry : corpseInventories.entrySet()) {
+            Inventory inv = entry.getValue();
+            for (HumanEntity viewer : new ArrayList<>(inv.getViewers())) {
+                viewer.closeInventory();
+            }
+            inv.clear();
+            Block b = entry.getKey().getBlock();
             if (b.getType() == Material.CHEST) {
-                if (b.getState() instanceof Chest chest) {
-                    chest.getBlockInventory().clear();
-                }
                 b.setType(Material.AIR, false);
             }
         }
-        corpseBoxes.clear();
+        corpseInventories.clear();
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
