@@ -10,6 +10,7 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
+import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -147,22 +148,40 @@ public final class RimsGuiManager implements Listener {
     public void giveLobbyItemsIfInLobby(Player player) {
         if (player == null || !player.isOnline()) return;
         if (!plugin.getConfig().getBoolean("lobby-items.enabled", true)) return;
+        if (player.getGameMode() == GameMode.CREATIVE) return;
         String lobbyWorld = core.getConfig().getString("lobby.world", "lobby");
         if (!player.getWorld().getName().equals(lobbyWorld)) return;
 
-        int clockSlot = Math.clamp(plugin.getConfig().getInt("lobby-items.game-menu-slot", 0), 0, 8);
-        int adminSlot = Math.clamp(plugin.getConfig().getInt("lobby-items.admin-panel-slot", 8), 0, 8);
+        FileConfiguration cfg = plugin.getConfig();
+        boolean isAdmin = player.hasPermission("rims.admin");
 
-        ItemStack curClock = player.getInventory().getItem(clockSlot);
-        if (!isGameMenuClock(curClock)) {
+        // 优先使用通过 Kit 录制器保存的大厅 Kit（管理员优先匹配 lobby-kit.admin，否则匹配 lobby-kit.player）
+        if (isAdmin && KitStorage.applyToPlayer(cfg, "lobby-kit.admin", player)) {
+            player.updateInventory();
+            return;
+        }
+        if (KitStorage.applyToPlayer(cfg, "lobby-kit.player", player)) {
+            if (isAdmin) {
+                int adminSlot = Math.clamp(cfg.getInt("lobby-items.admin-panel-slot", 8), 0, 8);
+                if (!isAdminOpener(player.getInventory().getItem(adminSlot))) {
+                    player.getInventory().setItem(adminSlot, createMenuOpenerItem());
+                }
+            }
+            player.updateInventory();
+            return;
+        }
+
+        // 未录制自定义大厅 Kit 时，回退发放默认 1 号位钟表 + 管理员 9 号位附魔命令方块
+        int clockSlot = Math.clamp(cfg.getInt("lobby-items.game-menu-slot", 0), 0, 8);
+        int adminSlot = Math.clamp(cfg.getInt("lobby-items.admin-panel-slot", 8), 0, 8);
+
+        if (!isGameMenuClock(player.getInventory().getItem(clockSlot))) {
             player.getInventory().setItem(clockSlot, createGameMenuClock());
         }
-        if (player.hasPermission("rims.admin")) {
-            ItemStack curAdmin = player.getInventory().getItem(adminSlot);
-            if (!isAdminOpener(curAdmin)) {
-                player.getInventory().setItem(adminSlot, createMenuOpenerItem());
-            }
+        if (isAdmin && !isAdminOpener(player.getInventory().getItem(adminSlot))) {
+            player.getInventory().setItem(adminSlot, createMenuOpenerItem());
         }
+        player.updateInventory();
     }
 
     private boolean isAdminOpener(ItemStack item) {
@@ -363,9 +382,9 @@ public final class RimsGuiManager implements Listener {
                 Component.text("把你当前背包保存为天坑默认入场装备", NamedTextColor.GRAY),
                 Component.text("▸ 点击打开 Kit 录制面板", NamedTextColor.GREEN)
             )));
-        } else if ("RIMSBridge".equals(pluginName) || "RIMSDuel".equals(pluginName)) {
-            inv.setItem(47, makeItem(Material.CHEST, "装备 Kit 录制器", NamedTextColor.GOLD, List.of(
-                Component.text("把你当前背包保存为玩法预设装备", NamedTextColor.GRAY),
+        } else if ("RIMSBridge".equals(pluginName) || "RIMSDuel".equals(pluginName) || "RIMSGui".equals(pluginName)) {
+            inv.setItem(47, makeItem(Material.CHEST, "RIMSGui".equals(pluginName) ? "大厅默认 Kit 录制器" : "装备 Kit 录制器", NamedTextColor.GOLD, List.of(
+                Component.text("RIMSGui".equals(pluginName) ? "把你当前背包保存为玩家/管理员的大厅默认 Kit" : "把你当前背包保存为玩法预设装备", NamedTextColor.GRAY),
                 Component.text("▸ 点击打开 Kit 录制面板", NamedTextColor.GREEN)
             )));
         } else if ("RIMSSwon".equals(pluginName)) {
@@ -810,7 +829,7 @@ public final class RimsGuiManager implements Listener {
                 openSwonDisasters(player, 0);
                 return;
             }
-            if ("RIMSPit".equals(pluginName) || "RIMSBridge".equals(pluginName) || "RIMSDuel".equals(pluginName)) {
+            if ("RIMSPit".equals(pluginName) || "RIMSBridge".equals(pluginName) || "RIMSDuel".equals(pluginName) || "RIMSGui".equals(pluginName)) {
                 openKitEditor(player, pluginName);
                 return;
             }
@@ -1357,6 +1376,8 @@ public final class RimsGuiManager implements Listener {
             case "lobby-items.enabled" -> "进大厅时是否自动发放 1 号钟表与 9 号命令方块";
             case "lobby-items.game-menu-slot" -> "玩家游戏菜单钟表所在快捷栏槽位 (0~8)";
             case "lobby-items.admin-panel-slot" -> "管理员配置终端所在快捷栏槽位 (0~8)";
+            case "lobby-kit.player.enabled" -> "是否启用已录制的普通玩家大厅 Kit";
+            case "lobby-kit.admin.enabled" -> "是否启用已录制的管理员大厅 Kit";
             case "click-sound" -> "GUI 按钮点击反馈音效";
             case "allow-third-party-shortcuts" -> "是否允许运维页调用第三方插件快捷命令";
             case "custom-shortcuts" -> "运维页自定义快捷命令列表";
@@ -1518,6 +1539,10 @@ public final class RimsGuiManager implements Listener {
                 new KitTarget(14, "Archer 模式 Kit", "modes.archer.kit", Material.BOW),
                 new KitTarget(15, "Crossbow 模式 Kit", "modes.crossbow.kit", Material.CROSSBOW)
             );
+            case "RIMSGui" -> List.of(
+                new KitTarget(12, "普通玩家大厅 Kit (lobby-kit.player)", "lobby-kit.player", Material.CLOCK),
+                new KitTarget(14, "管理员大厅 Kit (lobby-kit.admin)", "lobby-kit.admin", Material.COMMAND_BLOCK)
+            );
             default -> List.of();
         };
     }
@@ -1576,6 +1601,10 @@ public final class RimsGuiManager implements Listener {
                 new ActionButton(11, Material.CROSSBOW, "打开特色武器图鉴", NamedTextColor.LIGHT_PURPLE, "rloot catalog", "浏览并左键领取全部 28+ 件神器武器"),
                 new ActionButton(13, Material.ENDER_CHEST, "打开战利品池编辑器", NamedTextColor.GOLD, "rloot pool", "可视化调节 PUBB / Opencase / Artifacts 池权重"),
                 new ActionButton(15, Material.REDSTONE_TORCH, "热重载武器库与池配置", NamedTextColor.GREEN, "rloot reload", "从磁盘重读 items.yml 与 pools.yml")
+            );
+            case "RIMSGui" -> List.of(
+                new ActionButton(12, Material.CLOCK, "领取游戏菜单钟表", NamedTextColor.GOLD, "rgui clock", "用于摆包录制大厅 Kit"),
+                new ActionButton(14, Material.COMMAND_BLOCK, "领取管理员命令方块", NamedTextColor.AQUA, "rgui item", "用于摆包录制管理员大厅 Kit")
             );
             default -> List.of();
         };

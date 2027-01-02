@@ -39,7 +39,15 @@ public final class RimsGuiPlugin extends JavaPlugin {
                         .executes(ctx -> {
                             if (ctx.getSource().getSender() instanceof Player p) {
                                 p.getInventory().addItem(guiManager.createMenuOpenerItem());
-                                p.sendMessage(Component.text("[RIMS-GUI] 已发放 R.I.M.S. 综合配置终端（右键打开）。", NamedTextColor.GREEN));
+                                p.sendMessage(Component.text("[RIMS-GUI] 已发放 R.I.M.S. 综合配置终端（附魔命令方块，右键打开）。", NamedTextColor.GREEN));
+                            }
+                            return Command.SINGLE_SUCCESS;
+                        }))
+                    .then(Commands.literal("clock")
+                        .executes(ctx -> {
+                            if (ctx.getSource().getSender() instanceof Player p) {
+                                p.getInventory().addItem(guiManager.createGameMenuClock());
+                                p.sendMessage(Component.text("[RIMS-GUI] 已发放 R.I.M.S. 游戏菜单钟表（右键打开）。", NamedTextColor.GREEN));
                             }
                             return Command.SINGLE_SUCCESS;
                         }))

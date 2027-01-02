@@ -6,6 +6,11 @@ lobby-items:
   enabled: true
   game-menu-slot: 0
   admin-panel-slot: 8
+lobby-kit:
+  player:
+    enabled: false
+  admin:
+    enabled: false
 click-sound: "UI_BUTTON_CLICK"
 allow-third-party-shortcuts: true
 custom-shortcuts:
