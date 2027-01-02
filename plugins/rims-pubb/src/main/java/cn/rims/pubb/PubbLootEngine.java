@@ -7,6 +7,8 @@ import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.Chunk;
+import org.bukkit.Color;
+import org.bukkit.FireworkEffect;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -20,18 +22,27 @@ import org.bukkit.block.Chest;
 import org.bukkit.block.Container;
 import org.bukkit.block.ShulkerBox;
 import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.ArmorStand;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Firework;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.FireworkMeta;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.PotionMeta;
 import org.bukkit.loot.LootTable;
 import org.bukkit.loot.Lootable;
+import org.bukkit.plugin.Plugin;
 import org.bukkit.potion.PotionType;
+import org.bukkit.scheduler.BukkitTask;
+import org.bukkit.scoreboard.Scoreboard;
+import org.bukkit.scoreboard.Team;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
+import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 
 /**
@@ -123,15 +134,29 @@ public final class PubbLootEngine {
         Material.APPLE, Material.MELON_SLICE, Material.HONEY_BOTTLE, Material.CHORUS_FRUIT
     };
 
+    private final Plugin plugin;
     private final List<Location> placedBoxes = new ArrayList<>();
+    private final List<UUID> activeGlowEntities = new ArrayList<>();
+    private final List<BukkitTask> activeTasks = new ArrayList<>();
 
-    public PubbLootEngine() {}
+    public PubbLootEngine(Plugin plugin) {
+        this.plugin = plugin;
+    }
 
     public int placedBoxCount() {
         return placedBoxes.size();
     }
 
     public void clearPlacedBoxes() {
+        for (BukkitTask task : activeTasks) {
+            if (task != null) task.cancel();
+        }
+        activeTasks.clear();
+        for (UUID id : activeGlowEntities) {
+            Entity e = Bukkit.getEntity(id);
+            if (e != null) e.remove();
+        }
+        activeGlowEntities.clear();
         for (Location loc : placedBoxes) {
             Block b = loc.getBlock();
             if (b.getState() instanceof ShulkerBox) {
@@ -139,6 +164,16 @@ public final class PubbLootEngine {
             }
         }
         placedBoxes.clear();
+    }
+
+    private static Team ensureGlowTeam(String name, NamedTextColor color) {
+        Scoreboard sb = Bukkit.getScoreboardManager().getMainScoreboard();
+        Team team = sb.getTeam(name);
+        if (team == null) {
+            team = sb.registerNewTeam(name);
+        }
+        team.color(color);
+        return team;
     }
 
     /**
@@ -175,6 +210,34 @@ public final class PubbLootEngine {
                 break;
             }
         }
+        // 原版地面箱开局 5 秒白色发光标记（loot_all）
+        if (!placedBoxes.isEmpty()) {
+            Team whiteTeam = ensureGlowTeam("loot_all", NamedTextColor.WHITE);
+            List<UUID> groundGlows = new ArrayList<>();
+            for (Location loc : placedBoxes) {
+                ArmorStand stand = world.spawn(loc.clone().add(0.5, 0.2, 0.5), ArmorStand.class, as -> {
+                    as.setInvisible(true);
+                    as.setGravity(false);
+                    as.setInvulnerable(true);
+                    as.setSilent(true);
+                    as.setSmall(true);
+                    as.setGlowing(true);
+                    as.addScoreboardTag("lootglow");
+                });
+                whiteTeam.addEntity(stand);
+                activeGlowEntities.add(stand.getUniqueId());
+                groundGlows.add(stand.getUniqueId());
+                world.spawnParticle(Particle.GLOW, loc.clone().add(0.5, 1.0, 0.5), 8, 0.3, 0.4, 0.3, 0.02);
+            }
+            BukkitTask clearTask = Bukkit.getScheduler().runTaskLater(plugin, () -> {
+                for (UUID id : groundGlows) {
+                    Entity e = Bukkit.getEntity(id);
+                    if (e != null) e.remove();
+                    activeGlowEntities.remove(id);
+                }
+            }, 100L);
+            activeTasks.add(clearTask);
+        }
         return placed;
     }
 
@@ -205,10 +268,12 @@ public final class PubbLootEngine {
                     LootTable nativeTable = resolveNativeTable(tier);
                     if (nativeTable != null && state instanceof Lootable lootable) {
                         lootable.setLootTable(nativeTable);
+                        state.update(true, false);
                     } else {
                         if (state instanceof Lootable lootable && lootable.getLootTable() != null) {
                             lootable.setLootTable(null);
                         }
+                        state.update(true, false);
                         fillLoot(inv, tier);
                     }
                     filled++;
@@ -223,7 +288,8 @@ public final class PubbLootEngine {
     }
 
     /**
-     * 在当前毒圈范围内空投一个红色空投补给箱。
+     * 在当前毒圈范围内空投一个红色空投补给箱，附带原版红色队伍发光轮廓（cp_red，30s）、
+     * 竖直 END_ROD 光柱与持续高空/近地烟花提醒。
      */
     public Location dropCarePackage(World world, double centerX, double centerZ, double radius) {
         ThreadLocalRandom rng = ThreadLocalRandom.current();
@@ -234,14 +300,77 @@ public final class PubbLootEngine {
         int y = Math.clamp(world.getHighestBlockYAt(x, z) + 1, -40, 100);
         placeBox(world, x, y, z, Tier.CAREPACKAGE);
 
+        Location boxLoc = new Location(world, x, y, z);
         Location loc = new Location(world, x + 0.5, y + 1.0, z + 0.5);
-        world.spawnParticle(Particle.FIREWORK, loc, 40, 1.0, 2.0, 1.0, 0.1);
+
+        // 1. 红色发光轮廓盔甲架（Invisible + Glowing + 非 Marker 保留发光碰撞箱 + cp_red 红色队伍）
+        Team redTeam = ensureGlowTeam("cp_red", NamedTextColor.RED);
+        ArmorStand glowStand = world.spawn(new Location(world, x + 0.5, y, z + 0.5), ArmorStand.class, as -> {
+            as.setInvisible(true);
+            as.setGravity(false);
+            as.setInvulnerable(true);
+            as.setSilent(true);
+            as.setGlowing(true);
+            as.addScoreboardTag("cp_glow");
+        });
+        redTeam.addEntity(glowStand);
+        UUID glowId = glowStand.getUniqueId();
+        activeGlowEntities.add(glowId);
+
+        // 2. 持续 30 秒的竖直 END_ROD 光柱 + 周期性高空/近地红白烟花（每 2.5 秒刷光柱、每 5 秒放烟花）
+        final int[] pulse = {0};
+        BukkitTask beaconTask = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
+            pulse[0]++;
+            Block cur = boxLoc.getBlock();
+            if (cur.getType() != Material.RED_SHULKER_BOX || pulse[0] > 12) {
+                Entity e = Bukkit.getEntity(glowId);
+                if (e != null) e.remove();
+                activeGlowEntities.remove(glowId);
+                return;
+            }
+            // 竖直光柱（从箱顶向上 90 格）
+            for (int dy = 1; dy <= 90; dy += 2) {
+                world.spawnParticle(Particle.END_ROD, x + 0.5, y + dy, z + 0.5, 2, 0.12, 0.4, 0.12, 0.01);
+            }
+            // 每 5 秒（每 2 次 pulse）发射近地 + 高空醒目红白烟花
+            if (pulse[0] % 2 == 1) {
+                spawnCarePackageFirework(world, new Location(world, x + 0.5, y + 3.0, z + 0.5), Color.ORANGE, Color.RED, 1);
+                spawnCarePackageFirework(world, new Location(world, x + 0.5, Math.min(240, y + 80.0), z + 0.5), Color.RED, Color.WHITE, 1);
+            }
+        }, 0L, 50L);
+        activeTasks.add(beaconTask);
+
+        // 30 秒后自动停止光柱任务与清理发光标记
+        BukkitTask endTask = Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            beaconTask.cancel();
+            activeTasks.remove(beaconTask);
+            Entity e = Bukkit.getEntity(glowId);
+            if (e != null) e.remove();
+            activeGlowEntities.remove(glowId);
+        }, 620L);
+        activeTasks.add(endTask);
+
         world.playSound(loc, Sound.ENTITY_FIREWORK_ROCKET_BLAST, 2.0f, 0.8f);
         Bukkit.broadcast(Component.text(
-            String.format("[PUBB 空投] 空投补给箱已降落于 (%d, %d, %d)！", x, y, z),
+            String.format("[PUBB 空投] 空投补给箱已降落于 (%d, %d, %d)！（红色发光 + 光柱持续 30 秒）", x, y, z),
             NamedTextColor.RED, TextDecoration.BOLD
         ));
         return loc;
+    }
+
+    private static void spawnCarePackageFirework(World world, Location loc, Color primary, Color fade, int power) {
+        world.spawn(loc, Firework.class, fw -> {
+            FireworkMeta fm = fw.getFireworkMeta();
+            fm.setPower(power);
+            fm.addEffect(FireworkEffect.builder()
+                .with(FireworkEffect.Type.BALL_LARGE)
+                .withColor(primary)
+                .withFade(fade)
+                .trail(true)
+                .flicker(true)
+                .build());
+            fw.setFireworkMeta(fm);
+        });
     }
 
     private boolean placeBox(World world, int x, int y, int z, Tier tier) {

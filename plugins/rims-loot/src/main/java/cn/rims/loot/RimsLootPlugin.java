@@ -203,12 +203,13 @@ public final class RimsLootPlugin extends JavaPlugin {
         for (RimsExtendedMechanics.TrapType t : RimsExtendedMechanics.TrapType.values()) {
             registry.registerExtraBuiltIn("trap_" + t.name().toLowerCase(), () -> extended.createTrap(t));
         }
-        for (String k : new String[]{"cobblestone", "water", "lava", "milk", "snow", "ladder", "web", "wind"}) {
+        for (String k : new String[]{"cobblestone", "water", "lava", "milk", "snow", "ladder", "web", "wind", "boat"}) {
             registry.registerExtraBuiltIn("infinite_" + k, () -> extended.createInfiniteUtility(k));
         }
         registry.registerExtraBuiltIn("tracking_pointer", extended::createTracker);
-        registry.registerExtraBuiltIn("rocket_panzer", () -> extended.createRocket(RimsExtendedMechanics.RocketType.PANZER));
-        registry.registerExtraBuiltIn("rocket_cluster", () -> extended.createRocket(RimsExtendedMechanics.RocketType.CLUSTER));
+        for (RimsExtendedMechanics.RocketType rt : RimsExtendedMechanics.RocketType.values()) {
+            registry.registerExtraBuiltIn("rocket_" + rt.name().toLowerCase(), () -> extended.createRocket(rt));
+        }
         for (RimsExtendedMechanics.InterfereType it : RimsExtendedMechanics.InterfereType.values()) {
             registry.registerExtraBuiltIn("interfere_" + it.name().toLowerCase(), () -> extended.createInterfere(it));
         }

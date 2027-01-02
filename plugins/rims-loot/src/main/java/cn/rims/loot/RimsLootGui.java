@@ -134,11 +134,11 @@ public final class RimsLootGui implements Listener {
             inv.setItem(slot++, item);
         }
 
-        // 第四行：PUBB 四品质「未生成战利品」动态空投/物资箱专属快捷栏
-        putDynamicBoxBtn(inv, 29, Material.LIGHT_BLUE_SHULKER_BOX, "PUBB 稀有物资箱 [动态]", NamedTextColor.AQUA, "pubb_rare", "4 抽 · 90:9:1 逐抽升档，每次放下内容不同");
-        putDynamicBoxBtn(inv, 30, Material.PURPLE_SHULKER_BOX, "PUBB 史诗物资箱 [动态]", NamedTextColor.LIGHT_PURPLE, "pubb_epic", "5 抽 · 9:1 逐抽升档，每次放下内容不同");
-        putDynamicBoxBtn(inv, 32, Material.YELLOW_SHULKER_BOX, "PUBB 传说物资箱 [动态]", NamedTextColor.GOLD, "pubb_legendary", "6 抽 · 传说神器池，每次放下内容不同");
-        putDynamicBoxBtn(inv, 33, Material.RED_SHULKER_BOX, "PUBB 空投补给箱 [动态]", NamedTextColor.RED, "pubb_carepackage", "8 抽 · 顶级空投补给，每次放下内容不同");
+        // 第四行：PUBB 四品质「未生成战利品」动态空投/物资箱专属快捷栏（挂载原版 1:1 战利品表）
+        putDynamicBoxBtn(inv, 29, Material.LIGHT_BLUE_SHULKER_BOX, "PUBB 稀有物资箱 [1:1 原版]", NamedTextColor.AQUA, "pubb_rare", "14 抽 + 金属 + 2% 遗物（pubb:draw/rare）");
+        putDynamicBoxBtn(inv, 30, Material.PURPLE_SHULKER_BOX, "PUBB 史诗物资箱 [1:1 原版]", NamedTextColor.LIGHT_PURPLE, "pubb_epic", "16 抽 + 金属 + 2% 遗物（pubb:draw/epic）");
+        putDynamicBoxBtn(inv, 32, Material.ORANGE_SHULKER_BOX, "PUBB 传说物资箱 [1:1 原版]", NamedTextColor.GOLD, "pubb_legendary", "18 抽 + 金属 + 2% 遗物（pubb:draw/legendary）");
+        putDynamicBoxBtn(inv, 33, Material.RED_SHULKER_BOX, "PUBB 空投补给箱 [1:1 原版]", NamedTextColor.RED, "pubb_carepackage", "1 神器/遗物 + 5 类传说补给 + 金属（pubb:draw/carepackage）");
 
         inv.setItem(49, btn(Material.ARROW, "返回武器图鉴", NamedTextColor.AQUA, List.of()));
         player.openInventory(inv);

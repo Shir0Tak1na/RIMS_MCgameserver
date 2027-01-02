@@ -108,7 +108,7 @@ public final class PubbGame implements RimsGame, Listener {
         this.plugin = plugin;
         this.core = core;
         this.mapGen = new PubbMapGenerator(plugin, core.structures());
-        this.lootEngine = new PubbLootEngine();
+        this.lootEngine = new PubbLootEngine(plugin);
         reloadZoneParams();
     }
 

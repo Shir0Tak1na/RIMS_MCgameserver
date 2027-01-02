@@ -70,6 +70,23 @@ public final class RimsArtifactListener implements Listener {
         Block block = event.getBlockPlaced();
         if (!(block.getState() instanceof ShulkerBox box)) return;
 
+        Player player = event.getPlayer();
+        // PUBB 四档动态箱优先挂载原生 1:1 战利品表（pubb:draw/*）
+        if (poolId.startsWith("pubb_")) {
+            String suffix = poolId.substring("pubb_".length());
+            org.bukkit.loot.LootTable nativeTable = Bukkit.getLootTable(new org.bukkit.NamespacedKey("pubb", "draw/" + suffix));
+            if (nativeTable != null) {
+                box.setLootTable(nativeTable);
+                box.update(true, false);
+                player.playSound(block.getLocation(), Sound.BLOCK_SHULKER_BOX_OPEN, 0.8f, 1.3f);
+                player.sendActionBar(Component.text(
+                    "动态物资箱 [" + poolId + "] 已挂载原版 1:1 战利品表（打开瞬间随机生成）！",
+                    NamedTextColor.GOLD
+                ));
+                return;
+            }
+        }
+
         int rolls = switch (poolId) {
             case "pubb_rare" -> 14;
             case "pubb_epic" -> 16;
@@ -95,7 +112,6 @@ public final class RimsArtifactListener implements Listener {
             }
         }
 
-        Player player = event.getPlayer();
         player.playSound(block.getLocation(), Sound.BLOCK_SHULKER_BOX_OPEN, 0.8f, 1.3f);
         player.sendActionBar(Component.text(
             "动态物资箱 [" + poolId + "] 已实时生成 " + filled + " 件随机战利品！",
@@ -270,12 +286,12 @@ public final class RimsArtifactListener implements Listener {
             case "grow_mushroom" -> {
                 event.setCancelled(true);
                 consumeOne(item);
-                applyTempScale(player, 1.35, 30);
+                applyTempScale(player, 1.5, 30);
             }
             case "shrink_mushroom" -> {
                 event.setCancelled(true);
                 consumeOne(item);
-                applyTempScale(player, 0.65, 30);
+                applyTempScale(player, 0.5, 30);
             }
             default -> {}
         }
@@ -293,11 +309,11 @@ public final class RimsArtifactListener implements Listener {
 
     private void spawnWall(Player player) {
         int width = Math.max(1, plugin.getConfig().getInt("wall-brick.width", 5));
-        int height = Math.max(1, plugin.getConfig().getInt("wall-brick.height", 3));
-        int dist = Math.max(2, plugin.getConfig().getInt("wall-brick.distance", 3));
-        String matName = plugin.getConfig().getString("wall-brick.material", "BRICKS").toUpperCase(Locale.ROOT);
+        int height = Math.max(1, plugin.getConfig().getInt("wall-brick.height", 4));
+        int dist = Math.max(2, plugin.getConfig().getInt("wall-brick.distance", 2));
+        String matName = plugin.getConfig().getString("wall-brick.material", "END_STONE").toUpperCase(Locale.ROOT);
         Material mat = Material.matchMaterial(matName);
-        if (mat == null || !mat.isBlock()) mat = Material.BRICKS;
+        if (mat == null || !mat.isBlock()) mat = Material.END_STONE;
 
         Location loc = player.getLocation();
         Vector fwd = loc.getDirection().setY(0);
@@ -344,6 +360,16 @@ public final class RimsArtifactListener implements Listener {
                 }
             }
         }
+        // 原版双层粘液平台：下层 3x3
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                Block b = w.getBlockAt(center.getBlockX() + dx, center.getBlockY() - 1, center.getBlockZ() + dz);
+                if (b.getType() == Material.AIR || b.isPassable()) {
+                    b.setType(mat, false);
+                    placed.add(b);
+                }
+            }
+        }
         player.setFallDistance(0f);
         w.playSound(center, Sound.BLOCK_SLIME_BLOCK_PLACE, 1.2f, 1.0f);
         Material placedMat = mat;
@@ -373,7 +399,7 @@ public final class RimsArtifactListener implements Listener {
                 Location loc = egg.getLocation().clone().add(0, -1.5, 0);
                 Block b = loc.getBlock();
                 if (b.getType() == Material.AIR) {
-                    b.setType(Material.WHITE_WOOL, false);
+                    b.setType(Material.BRICKS, false);
                 }
             }
         }.runTaskTimer(plugin, 1L, 1L);

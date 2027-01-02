@@ -88,7 +88,7 @@ public final class RimsArtifactRegistry {
                 color = NamedTextColor.LIGHT_PURPLE;
             }
             case "pubb_legendary" -> {
-                boxMat = Material.YELLOW_SHULKER_BOX;
+                boxMat = Material.ORANGE_SHULKER_BOX;
                 title = "PUBB 传说物资箱 [未生成]";
                 color = NamedTextColor.GOLD;
             }
@@ -487,10 +487,11 @@ public final class RimsArtifactRegistry {
         // 21. 回见！| Got to Go
         builtIns.put("got_to_go", () -> {
             ItemStack item = base("got_to_go", Material.BLAZE_ROD, "回见！ | Got to Go", "#ffca28",
-                List.of("右键瞬间高速脱离战场并获得短暂迅捷。", "Right-click to dash away with Speed II."));
+                List.of("超高击退烈焰棒（击退 X + 火焰附加 II）。", "Knockback X + Fire Aspect II."));
             ItemMeta meta = item.getItemMeta();
             if (meta != null) {
-                meta.setEnchantmentGlintOverride(true);
+                meta.addEnchant(Enchantment.KNOCKBACK, 10, true);
+                meta.addEnchant(Enchantment.FIRE_ASPECT, 2, true);
                 item.setItemMeta(meta);
             }
             return item;
@@ -561,10 +562,10 @@ public final class RimsArtifactRegistry {
             return item;
         });
 
-        // 27. 放大蘑菇 | Grow Mushroom
+        // 27. 膨大菇 | Grow Mushroom（原版为棕色蘑菇，1.5x）
         builtIns.put("grow_mushroom", () -> {
-            ItemStack item = base("grow_mushroom", Material.RED_MUSHROOM, "放大蘑菇 | Grow Mushroom", "#ff5252",
-                List.of("右键消耗：体型放大（1.35x）持续 30 秒。", "Right-click to grow larger (1.35x) for 30s."));
+            ItemStack item = base("grow_mushroom", Material.BROWN_MUSHROOM, "膨大菇 | Grow Mushroom", "#ff5252",
+                List.of("右键消耗：体型放大（1.5x）持续 30 秒。", "Right-click to grow larger (1.5x) for 30s."));
             ItemMeta meta = item.getItemMeta();
             if (meta != null) {
                 meta.setEnchantmentGlintOverride(true);
@@ -573,10 +574,10 @@ public final class RimsArtifactRegistry {
             return item;
         });
 
-        // 28. 缩小蘑菇 | Shrink Mushroom
+        // 28. 缩小菇 | Shrink Mushroom（原版为红色蘑菇，0.5x）
         builtIns.put("shrink_mushroom", () -> {
-            ItemStack item = base("shrink_mushroom", Material.BROWN_MUSHROOM, "缩小蘑菇 | Shrink Mushroom", "#bcaaa4",
-                List.of("右键消耗：体型缩小（0.65x）持续 30 秒。", "Right-click to shrink (0.65x) for 30s."));
+            ItemStack item = base("shrink_mushroom", Material.RED_MUSHROOM, "缩小菇 | Shrink Mushroom", "#bcaaa4",
+                List.of("右键消耗：体型缩小（0.5x）持续 30 秒。", "Right-click to shrink (0.5x) for 30s."));
             ItemMeta meta = item.getItemMeta();
             if (meta != null) {
                 meta.setEnchantmentGlintOverride(true);

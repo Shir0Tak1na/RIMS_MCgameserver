@@ -48,7 +48,7 @@ public final class PubbPlugin extends JavaPlugin {
 
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
             var giveRocket = Commands.literal("rocket");
-            for (String k : new String[]{"panzer", "flame", "frost", "gravity", "shock", "smoke", "cluster"}) {
+            for (String k : new String[]{"panzer", "cluster", "cobweb", "emt", "impact", "purifier", "shockwave", "warp"}) {
                 giveRocket.then(Commands.literal(k).executes(ctx -> {
                     giveFromLoot(ctx.getSource().getSender(), PubbLootBridge.createRocket(k));
                     return Command.SINGLE_SUCCESS;
@@ -62,14 +62,14 @@ public final class PubbPlugin extends JavaPlugin {
                 }));
             }
             var giveInterfere = Commands.literal("interfere");
-            for (String k : new String[]{"qilin", "erode", "sorter", "corrupt", "emt", "chain"}) {
+            for (String k : new String[]{"qilin", "disarm", "pollution", "corruption", "erosion", "shuffler"}) {
                 giveInterfere.then(Commands.literal(k).executes(ctx -> {
                     giveFromLoot(ctx.getSource().getSender(), PubbLootBridge.createInterfere(k));
                     return Command.SINGLE_SUCCESS;
                 }));
             }
             var giveInfinite = Commands.literal("infinite");
-            for (String k : new String[]{"cobblestone", "water", "lava", "milk", "snow", "ladder", "web", "wind", "random"}) {
+            for (String k : new String[]{"cobblestone", "water", "lava", "milk", "snow", "ladder", "web", "wind", "boat", "random"}) {
                 giveInfinite.then(Commands.literal(k).executes(ctx -> {
                     giveFromLoot(ctx.getSource().getSender(), PubbLootBridge.createInfinite(k));
                     return Command.SINGLE_SUCCESS;
@@ -165,21 +165,25 @@ public final class PubbPlugin extends JavaPlugin {
                 return;
             }
             byte[] bytes = in.readAllBytes();
-            boolean needWrite = !target.exists() || target.length() != bytes.length;
+            boolean needWrite = !target.exists() || !java.util.Arrays.equals(Files.readAllBytes(target.toPath()), bytes);
             if (needWrite) {
                 datapacksDir.mkdirs();
                 Files.write(target.toPath(), bytes);
                 getLogger().info("已释放原版 1:1 PUBB 战利品数据包至: " + target.getAbsolutePath());
             }
-            if (Bukkit.getLootTable(new NamespacedKey("pubb", "draw/rare")) == null) {
+            boolean hasRare = Bukkit.getLootTable(new NamespacedKey("pubb", "draw/rare")) != null;
+            boolean hasCp = Bukkit.getLootTable(new NamespacedKey("pubb", "draw/carepackage")) != null;
+            if (!hasRare || !hasCp) {
                 getLogger().info("检测到原版 pubb:draw/* 战利品表尚未载入，正在启用 file/rims_pubb_loot.zip 并重载数据包...");
                 Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "datapack enable \"file/rims_pubb_loot.zip\"");
-                if (Bukkit.getLootTable(new NamespacedKey("pubb", "draw/rare")) == null) {
+                if (Bukkit.getLootTable(new NamespacedKey("pubb", "draw/rare")) == null
+                    || Bukkit.getLootTable(new NamespacedKey("pubb", "draw/carepackage")) == null) {
                     Bukkit.reloadData();
                 }
             }
-            boolean loaded = Bukkit.getLootTable(new NamespacedKey("pubb", "draw/rare")) != null;
-            getLogger().info("PUBB 原生 1:1 战利品表引擎状态: " + (loaded ? "已就绪 (pubb:draw/*)" : "未就绪，回退纯原版引擎"));
+            boolean loaded = Bukkit.getLootTable(new NamespacedKey("pubb", "draw/rare")) != null
+                && Bukkit.getLootTable(new NamespacedKey("pubb", "draw/carepackage")) != null;
+            getLogger().info("PUBB 原生 1:1 战利品表引擎状态: " + (loaded ? "已就绪 (pubb:draw/* 含 carepackage)" : "未就绪，回退纯原版引擎"));
         } catch (Throwable t) {
             getLogger().warning("释放原版 PUBB 战利品数据包失败: " + t.getMessage());
         }

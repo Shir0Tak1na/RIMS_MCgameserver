@@ -7,6 +7,8 @@ import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
+import org.bukkit.Color;
+import org.bukkit.FireworkEffect;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -17,17 +19,27 @@ import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.block.data.type.PointedDripstone;
+import org.bukkit.entity.Arrow;
+import org.bukkit.entity.Boat;
 import org.bukkit.entity.EnderCrystal;
+import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Fireball;
 import org.bukkit.entity.Item;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.Projectile;
+import org.bukkit.entity.Snowball;
+import org.bukkit.entity.TNTPrimed;
 import org.bukkit.entity.WindCharge;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.entity.EntityShootBowEvent;
 import org.bukkit.event.entity.ProjectileHitEvent;
+import org.bukkit.event.inventory.CraftItemEvent;
 import org.bukkit.event.player.PlayerBucketEmptyEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
@@ -35,12 +47,17 @@ import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.bukkit.event.world.LootGenerateEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.inventory.RecipeChoice;
 import org.bukkit.inventory.ShapedRecipe;
+import org.bukkit.inventory.meta.CompassMeta;
+import org.bukkit.inventory.meta.CrossbowMeta;
+import org.bukkit.inventory.meta.FireworkMeta;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
+import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
 
 import java.util.ArrayList;
@@ -57,19 +74,19 @@ import java.util.concurrent.ThreadLocalRandom;
 
 /**
  * R.I.M.S. 统一非原版物品与机制扩展引擎（归属 RIMSLoot）：
- * - 4 种原版落地布置式陷阱（地雷 / 陷坑 / 迟滞陷阱 / 显形陷阱）+ 4 张原版工作台配方
- * - 63 种异色食物（迅食 / 丰食 / 奇食）
- * - 27 种异色无限方块 + 7 种异色无限工具（无限水/熔岩/牛奶/细雪桶、无限梯子、无限蜘蛛网、无限风弹）
- * - 6 种遗物干扰武器（麒麟弓 / 侵蚀 / 整理大师 / 腐化 / EMT / 锁链）
- * - 7 种火箭筒 + 追踪指针
- * - 原生 LootGenerateEvent 桥接（自动接管 pubb:draw/* 原生 503 份战利品表抽出的所有自定义物品）
- * 全服任意世界/玩法（PUBB / Duel / SWON / Pit / 自定义活动）均可直接复用。
+ * - 8 种原版火箭筒（铁拳 / 集束 / 盘丝 / EMT / 冲击 / 净化 / 震爆 / 传送）+ 拦截预装烟花
+ * - 4 种原版落地布置式陷阱（地雷 / 陷坑 / 迟滞陷阱 / 显形陷阱）+ 原版工作台配方
+ * - 63+ 种异色食物（迅食 fast / 丰食 hearty / 奇食 mystic）
+ * - 27 种异色无限方块 + 8 种异色无限工具（水/熔岩/牛奶/细雪桶、梯子、蜘蛛网、风弹、无限船）
+ * - 6 种遗物干扰武器（麒麟弓箭矢触发 / 除你武器 / 污染之剑 / 腐化 / 侵蚀 / 整理大师）
+ * - 4 把锭刀 / 通缉令 / 阿拉丁神灯 / 时不我待（背包任意格免死）/ 可投掷火焰弹 & TNT / 追踪指针
+ * - 基于 custom_data 的原生 LootGenerateEvent & CraftItemEvent 统一桥接
  */
 public final class RimsExtendedMechanics implements Listener {
     public enum FoodVariant {
-        SWIFT("迅食", NamedTextColor.AQUA),
+        FAST("迅食", NamedTextColor.AQUA),
         HEARTY("丰食", NamedTextColor.GOLD),
-        CURIOUS("奇食", NamedTextColor.LIGHT_PURPLE);
+        MYSTIC("奇食", NamedTextColor.LIGHT_PURPLE);
 
         public final String label;
         public final NamedTextColor color;
@@ -81,20 +98,23 @@ public final class RimsExtendedMechanics implements Listener {
     }
 
     public enum RocketType {
-        PANZER("铁拳火箭筒", NamedTextColor.RED),
-        FLAME("火焰火箭筒", NamedTextColor.GOLD),
-        FROST("冰霜火箭筒", NamedTextColor.AQUA),
-        GRAVITY("引力火箭筒", NamedTextColor.DARK_PURPLE),
-        SHOCK("震荡火箭筒", NamedTextColor.YELLOW),
-        SMOKE("烟雾火箭筒", NamedTextColor.GRAY),
-        CLUSTER("集束火箭筒", NamedTextColor.DARK_RED);
+        PANZER("铁拳火箭筒 | Panzerfaust", NamedTextColor.RED, "rims:panzerfaust"),
+        CLUSTER("集束火箭筒 | Cluster Launcher", NamedTextColor.DARK_RED, "rims:rocket_cluster"),
+        COBWEB("盘丝火箭筒 | Cobweb Launcher", NamedTextColor.WHITE, "rims:rocket_cobweb"),
+        EMT("EMT 火箭筒 | EMT Launcher", NamedTextColor.BLUE, "rims:rocket_emt"),
+        IMPACT("冲击火箭筒 | Impact Launcher", NamedTextColor.GOLD, "rims:rocket_impact"),
+        PURIFIER("净化火箭筒 | Purifier Launcher", NamedTextColor.AQUA, "rims:rocket_purifier"),
+        SHOCKWAVE("震爆火箭筒 | Shockwave Launcher", NamedTextColor.YELLOW, "rims:rocket_shockwave"),
+        WARP("传送火箭筒 | Warp Launcher", NamedTextColor.DARK_PURPLE, "rims:rocket_warp");
 
         public final String label;
         public final NamedTextColor color;
+        public final String nativeId;
 
-        RocketType(String label, NamedTextColor color) {
+        RocketType(String label, NamedTextColor color, String nativeId) {
             this.label = label;
             this.color = color;
+            this.nativeId = nativeId;
         }
     }
 
@@ -152,19 +172,21 @@ public final class RimsExtendedMechanics implements Listener {
     }
 
     public enum InterfereType {
-        QILIN("麒麟弓（夺取装备）", NamedTextColor.GOLD),
-        ERODE("侵蚀装置（随机破坏物品）", NamedTextColor.DARK_RED),
-        SORTER("整理大师（打乱背包）", NamedTextColor.AQUA),
-        CORRUPT("腐化核心（塞入垃圾）", NamedTextColor.DARK_PURPLE),
-        EMT("EMT 干扰器（全栏静音锁定）", NamedTextColor.BLUE),
-        CHAIN("锁链发射器（强制丢弃手持）", NamedTextColor.GRAY);
+        QILIN("麒麟弓 | Qilin Bow", NamedTextColor.GOLD, Material.BOW),
+        DISARM("除你武器 | Disarm", NamedTextColor.AQUA, Material.BREEZE_ROD),
+        POLLUTION("污染之剑 | Pollution Blade", NamedTextColor.GRAY, Material.IRON_SWORD),
+        CORRUPTION("腐化 | Corruption", NamedTextColor.DARK_PURPLE, Material.GOLDEN_SWORD),
+        EROSION("侵蚀 | Erosion", NamedTextColor.DARK_RED, Material.STONE_SWORD),
+        SHUFFLER("背包整理大师 | Inventory Shuffler", NamedTextColor.YELLOW, Material.STONE_SWORD);
 
         public final String label;
         public final NamedTextColor color;
+        public final Material baseMaterial;
 
-        InterfereType(String label, NamedTextColor color) {
+        InterfereType(String label, NamedTextColor color, Material baseMaterial) {
             this.label = label;
             this.color = color;
+            this.baseMaterial = baseMaterial;
         }
     }
 
@@ -236,18 +258,32 @@ public final class RimsExtendedMechanics implements Listener {
         }
     }
 
+    private static final class FlyingRocket {
+        final RocketType type;
+        final UUID shooterId;
+        Location lastSafeLoc;
+
+        FlyingRocket(RocketType type, UUID shooterId, Location initialLoc) {
+            this.type = type;
+            this.shooterId = shooterId;
+            this.lastSafeLoc = initialLoc;
+        }
+    }
+
     private final RimsLootPlugin plugin;
     private final NamespacedKey itemKindKey;
     private final NamespacedKey itemSubtypeKey;
+    private final NamespacedKey qilinArrowKey;
     private final List<DeployedTrap> traps = new ArrayList<>();
     private final Map<UUID, PendingTrapDrop> pendingTrapDrops = new ConcurrentHashMap<>();
-    private final Map<UUID, RocketType> flyingRockets = new ConcurrentHashMap<>();
+    private final Map<UUID, FlyingRocket> flyingRockets = new ConcurrentHashMap<>();
     private int trackerTickCounter = 0;
 
     public RimsExtendedMechanics(RimsLootPlugin plugin) {
         this.plugin = plugin;
         this.itemKindKey = new NamespacedKey(plugin, "ext_kind");
         this.itemSubtypeKey = new NamespacedKey(plugin, "ext_sub");
+        this.qilinArrowKey = new NamespacedKey(plugin, "qilin_arrow");
     }
 
     private static boolean isCombatAllowed(Player p) {
@@ -336,7 +372,21 @@ public final class RimsExtendedMechanics implements Listener {
         ItemMeta meta = stack.getItemMeta();
         if (meta != null) {
             meta.displayName(Component.text(type.label, type.color, TextDecoration.BOLD).decoration(TextDecoration.ITALIC, false));
-            meta.lore(List.of(Component.text("右键发射自定义弹头（一次性/高威）", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false)));
+            meta.setUnbreakable(true);
+            meta.setEnchantmentGlintOverride(true);
+            meta.lore(List.of(
+                Component.text("已装填特种弹头：右键发射（一次性消耗）", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false),
+                Component.text("Weapon | 武器", TextColor.color(0xFF7A7A)).decoration(TextDecoration.ITALIC, false)
+            ));
+            if (meta instanceof CrossbowMeta cm) {
+                ItemStack fw = new ItemStack(Material.FIREWORK_ROCKET, 1);
+                if (fw.getItemMeta() instanceof FireworkMeta fm) {
+                    fm.setPower(1);
+                    fm.addEffect(FireworkEffect.builder().with(FireworkEffect.Type.BALL_LARGE).withColor(Color.RED, Color.ORANGE).trail(true).build());
+                    fw.setItemMeta(fm);
+                }
+                cm.setChargedProjectiles(List.of(fw));
+            }
             bindPdc(stack, meta, "rocket", type.name());
         }
         return stack;
@@ -370,11 +420,18 @@ public final class RimsExtendedMechanics implements Listener {
     }
 
     public ItemStack createInterfere(InterfereType type) {
-        ItemStack stack = new ItemStack(Material.BLAZE_ROD, 1);
+        ItemStack stack = new ItemStack(type.baseMaterial, 1);
         ItemMeta meta = stack.getItemMeta();
         if (meta != null) {
             meta.displayName(Component.text(type.label, type.color, TextDecoration.BOLD).decoration(TextDecoration.ITALIC, false));
-            meta.lore(List.of(Component.text("攻击敌人触发背包干扰效果（消耗 1 次）", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false)));
+            meta.setEnchantmentGlintOverride(true);
+            if (type == InterfereType.POLLUTION || type == InterfereType.CORRUPTION || type == InterfereType.EROSION || type == InterfereType.SHUFFLER) {
+                meta.setUnbreakable(true);
+            }
+            meta.lore(List.of(
+                Component.text("LEGACY | 遗物", TextColor.color(0x00E5C7), TextDecoration.BOLD).decoration(TextDecoration.ITALIC, false),
+                Component.text("Weapon | 武器", TextColor.color(0xFF7A7A)).decoration(TextDecoration.ITALIC, false)
+            ));
             bindPdc(stack, meta, "interfere", type.name());
         }
         return stack;
@@ -413,6 +470,23 @@ public final class RimsExtendedMechanics implements Listener {
             case "lava" -> createInfiniteBucket(Material.LAVA_BUCKET, "无限熔岩桶", "Everlava", 0xFF7A1A, "熔流不竭，倾之不尽。", "An endless flow of lava.");
             case "milk" -> createInfiniteBucket(Material.MILK_BUCKET, "无限牛奶桶", "Evermilk", 0xF5F5DC, "喝完还有，永远新鲜。", "Always fresh, never empty.");
             case "snow" -> createInfiniteBucket(Material.POWDER_SNOW_BUCKET, "无限细雪桶", "Eversnow", 0xEAF6FF, "雪落无声，永不消融。", "Snow that stays soft, forever.");
+            case "boat" -> {
+                ItemStack stack = new ItemStack(Material.OAK_BOAT, 1);
+                ItemMeta meta = stack.getItemMeta();
+                if (meta != null) {
+                    TextColor tc = TextColor.color(0xC69A5B);
+                    meta.displayName(Component.text("无限船 | Everboat", tc, TextDecoration.BOLD).decoration(TextDecoration.ITALIC, false));
+                    meta.setMaxStackSize(1);
+                    meta.setEnchantmentGlintOverride(true);
+                    meta.lore(List.of(
+                        Component.text("右键放置橡木船，不会被消耗。", tc).decoration(TextDecoration.ITALIC, false),
+                        Component.text("IRIDESCENT | 异色", TextColor.color(0xED4B86), TextDecoration.BOLD).decoration(TextDecoration.ITALIC, false),
+                        Component.text("Infinite | 无限", TextColor.color(0xE0FF63)).decoration(TextDecoration.ITALIC, false)
+                    ));
+                    bindPdc(stack, meta, "infinite_boat", "BOAT");
+                }
+                yield stack;
+            }
             case "wind" -> {
                 ItemStack stack = new ItemStack(Material.WIND_CHARGE, 1);
                 ItemMeta meta = stack.getItemMeta();
@@ -479,6 +553,7 @@ public final class RimsExtendedMechanics implements Listener {
                 case "rocket" -> RocketType.valueOf(sub).label;
                 case "trap" -> TrapType.valueOf(sub).label;
                 case "interfere" -> InterfereType.valueOf(sub).label;
+                case "ingot_sword" -> "锭刀 (" + sub + ")";
                 default -> null;
             };
         } catch (IllegalArgumentException ex) {
@@ -555,7 +630,7 @@ public final class RimsExtendedMechanics implements Listener {
             }
         }
 
-        // 3. 追踪指针更新（每 10 tick 刷新）
+        // 3. 追踪指针更新（每 10 tick 刷新，同时更新 CompassMeta 磁石指向）
         trackerTickCounter++;
         if (trackerTickCounter % 10 != 0) return;
         for (Player p : Bukkit.getOnlinePlayers()) {
@@ -575,6 +650,11 @@ public final class RimsExtendedMechanics implements Listener {
             }
             if (nearest != null) {
                 p.setCompassTarget(nearest.getLocation());
+                if (hand.getItemMeta() instanceof CompassMeta cm) {
+                    cm.setLodestone(nearest.getLocation());
+                    cm.setLodestoneTracked(false);
+                    hand.setItemMeta(cm);
+                }
                 p.sendActionBar(Component.text(
                     String.format("追踪目标：%s（距离 %.1f 格）", nearest.getName(), Math.sqrt(bestDistSq)),
                     NamedTextColor.AQUA
@@ -583,10 +663,10 @@ public final class RimsExtendedMechanics implements Listener {
         }
     }
 
-    /**
-     * 原生 1:1 战利品表统一桥接：当玩家打开挂载了 pubb:* 的任意箱子时，
-     * 自动将原版 JSON 生成的所有非原版特色物品绑定到 RIMSLoot 运行时监听。
-     */
+    // =========================================================================
+    // 原生 1:1 战利品表 & 工作台配方统一桥接（优先基于 custom_data 精确识别）
+    // =========================================================================
+
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onNativeLootGenerate(LootGenerateEvent event) {
         if (!"pubb".equals(event.getLootTable().getKey().getNamespace())) return;
@@ -594,65 +674,460 @@ public final class RimsExtendedMechanics implements Listener {
         for (int i = 0; i < loot.size(); i++) {
             ItemStack item = loot.get(i);
             if (item == null || item.getType().isAir() || !item.hasItemMeta()) continue;
-            ItemMeta meta = item.getItemMeta();
-            String name = plainName(meta);
-            if (name.isEmpty()) continue;
-
-            if (name.contains("地雷 | Mine")) {
-                bindPdc(item, meta, "trap", TrapType.MINE.name());
-            } else if (name.contains("陷坑 | Pitfall")) {
-                bindPdc(item, meta, "trap", TrapType.PITFALL.name());
-            } else if (name.contains("迟滞陷阱 | Dread Mine")) {
-                bindPdc(item, meta, "trap", TrapType.DREAD.name());
-            } else if (name.contains("显形陷阱 | Reveal Mine")) {
-                bindPdc(item, meta, "trap", TrapType.REVEAL.name());
-            } else if (name.contains("追踪指针 | Tracking Pointer")) {
-                bindPdc(item, meta, "tracker", "TRACKER");
-            } else if (name.contains("无限水桶") || name.contains("无限熔岩桶") || name.contains("无限牛奶桶") || name.contains("无限细雪桶")) {
-                bindPdc(item, meta, "infinite_bucket", item.getType().name());
-            } else if (name.contains("无限风弹")) {
-                bindPdc(item, meta, "infinite_wind", "WIND");
-            } else if (hasLoreText(meta, "Infinite | 无限") && item.getType().isBlock()) {
-                bindPdc(item, meta, "infinite_block", item.getType().name());
-            } else if (name.contains("腐化 | Corruption")) {
-                bindPdc(item, meta, "interfere", InterfereType.CORRUPT.name());
-            } else if (name.contains("除你武器 | Disarm")) {
-                bindPdc(item, meta, "interfere", InterfereType.CHAIN.name());
-            } else if (name.contains("侵蚀 | Erosion")) {
-                bindPdc(item, meta, "interfere", InterfereType.ERODE.name());
-            } else if (name.contains("污染之剑 | Pollution Blade")) {
-                bindPdc(item, meta, "interfere", InterfereType.CORRUPT.name());
-            } else if (name.contains("麒麟弓 | Qilin Bow")) {
-                bindPdc(item, meta, "interfere", InterfereType.QILIN.name());
-            } else if (name.contains("背包整理大师 | Inventory Shuffler")) {
-                bindPdc(item, meta, "interfere", InterfereType.SORTER.name());
-            } else if (name.contains("诸葛连弩")) {
-                ItemStack bridged = plugin.createItem("repeater_crossbow");
-                if (bridged != null) loot.set(i, bridged);
-            } else if (name.contains("筑墙砖")) {
-                ItemStack bridged = plugin.createItem("wall_brick");
-                if (bridged != null) { bridged.setAmount(item.getAmount()); loot.set(i, bridged); }
-            } else if (name.contains("铺路鸡蛋")) {
-                ItemStack bridged = plugin.createItem("paving_egg");
-                if (bridged != null) { bridged.setAmount(item.getAmount()); loot.set(i, bridged); }
-            } else if (name.contains("救援平台")) {
-                ItemStack bridged = plugin.createItem("rescue_platform");
-                if (bridged != null) { bridged.setAmount(item.getAmount()); loot.set(i, bridged); }
-            } else if (name.contains("膨大菇")) {
-                ItemStack bridged = plugin.createItem("grow_mushroom");
-                if (bridged != null) loot.set(i, bridged);
-            } else if (name.contains("缩小菇")) {
-                ItemStack bridged = plugin.createItem("shrink_mushroom");
-                if (bridged != null) loot.set(i, bridged);
-            } else if (name.contains("回见！")) {
-                ItemStack bridged = plugin.createItem("got_to_go");
-                if (bridged != null) loot.set(i, bridged);
-            } else if (name.contains("C4")) {
-                ItemStack bridged = plugin.createItem("c4");
-                if (bridged != null) { bridged.setAmount(item.getAmount()); loot.set(i, bridged); }
+            ItemStack bridged = bridgeNativeItem(item);
+            if (bridged != item) {
+                loot.set(i, bridged);
             }
         }
     }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onCraftNativeItem(CraftItemEvent event) {
+        ItemStack result = event.getCurrentItem();
+        if (result == null || result.getType().isAir() || !result.hasItemMeta()) return;
+        ItemStack bridged = bridgeNativeItem(result);
+        if (bridged != result) {
+            event.setCurrentItem(bridged);
+        }
+    }
+
+    /**
+     * 读取原生 JSON 生成物品的 custom_data（通过 getAsComponentString() 零反射安全解析），
+     * 仅附加 PDC 标记，保留原版物品的全部外观、附魔、item_model、charged_projectiles 等组件。
+     */
+    public ItemStack bridgeNativeItem(ItemStack item) {
+        if (item == null || item.getType().isAir() || !item.hasItemMeta()) return item;
+        ItemMeta meta = item.getItemMeta();
+        String comp = safeComponentString(meta);
+        String name = plainName(meta);
+
+        // 1. 铁拳 & 全部 7 种扩展火箭筒（保留原版已装填烟花弩外观，射出时由 EntityShootBowEvent 拦截替换弹头）
+        RocketType rocket = detectNativeRocket(comp, name);
+        if (rocket != null) {
+            bindPdc(item, meta, "rocket", rocket.name());
+            return item;
+        }
+
+        // 2. 异色食物（rims_food: "fast" | "hearty" | "mystic"）
+        if (comp.contains("rims_food:\"fast\"") || comp.contains("rims_food: \"fast\"")) {
+            bindPdc(item, meta, "food", FoodVariant.FAST.name());
+            return item;
+        }
+        if (comp.contains("rims_food:\"hearty\"") || comp.contains("rims_food: \"hearty\"")) {
+            bindPdc(item, meta, "food", FoodVariant.HEARTY.name());
+            return item;
+        }
+        if (comp.contains("rims_food:\"mystic\"") || comp.contains("rims_food: \"mystic\"")) {
+            bindPdc(item, meta, "food", FoodVariant.MYSTIC.name());
+            return item;
+        }
+
+        // 3. 4 种原版落地陷阱
+        if (name.contains("地雷 | Mine") || comp.contains("rims:trap_mine")) {
+            bindPdc(item, meta, "trap", TrapType.MINE.name());
+            return item;
+        }
+        if (name.contains("陷坑 | Pitfall") || comp.contains("rims:trap_pitfall")) {
+            bindPdc(item, meta, "trap", TrapType.PITFALL.name());
+            return item;
+        }
+        if (name.contains("迟滞陷阱 | Dread Mine") || comp.contains("rims:trap_dread")) {
+            bindPdc(item, meta, "trap", TrapType.DREAD.name());
+            return item;
+        }
+        if (name.contains("显形陷阱 | Reveal Mine") || comp.contains("rims:trap_reveal")) {
+            bindPdc(item, meta, "trap", TrapType.REVEAL.name());
+            return item;
+        }
+
+        // 4. 追踪指针 / 通缉令 / 阿拉丁神灯 / 可投掷火焰弹 / 可投掷 TNT / 时不我待 / 四把锭刀
+        if (comp.contains("rims_tracker") || name.contains("追踪指针 | Tracking Pointer")) {
+            bindPdc(item, meta, "tracker", "TRACKER");
+            return item;
+        }
+        if (comp.contains("rims_wanted") || name.contains("通缉令 | Wanted Poster")) {
+            bindPdc(item, meta, "wanted", "WANTED");
+            return item;
+        }
+        if (comp.contains("rims_lamp") || name.contains("阿拉丁神灯")) {
+            bindPdc(item, meta, "lamp", "LAMP");
+            return item;
+        }
+        if (comp.contains("rims:throwable_fire_charge") || comp.contains("consume_trigger_fire_charge")) {
+            bindPdc(item, meta, "throwable_fire", "FIRE");
+            return item;
+        }
+        if (comp.contains("rims:throwable_tnt") || comp.contains("consume_trigger_throwable_tnt")) {
+            bindPdc(item, meta, "throwable_tnt", "TNT");
+            return item;
+        }
+        if (comp.contains("rims_not_today") || name.contains("时不我待 | Not Today")) {
+            bindPdc(item, meta, "not_today", "TOTEM");
+            return item;
+        }
+        if (comp.contains("rims_ingot_sword:\"copper\"")) {
+            bindPdc(item, meta, "ingot_sword", "COPPER");
+            return item;
+        }
+        if (comp.contains("rims_ingot_sword:\"iron\"")) {
+            bindPdc(item, meta, "ingot_sword", "IRON");
+            return item;
+        }
+        if (comp.contains("rims_ingot_sword:\"gold\"")) {
+            bindPdc(item, meta, "ingot_sword", "GOLD");
+            return item;
+        }
+        if (comp.contains("rims_ingot_sword:\"diamond\"")) {
+            bindPdc(item, meta, "ingot_sword", "DIAMOND");
+            return item;
+        }
+
+        // 5. 无限船 / 无限风弹 / 无限桶 / 27+2 种无限方块
+        if (comp.contains("rims_infinite:\"boat\"") || name.contains("无限船 | Everboat")) {
+            bindPdc(item, meta, "infinite_boat", "BOAT");
+            return item;
+        }
+        if (comp.contains("rims_infinite:\"wind_charge\"") || name.contains("无限风弹")) {
+            bindPdc(item, meta, "infinite_wind", "WIND");
+            return item;
+        }
+        if (name.contains("无限水桶") || name.contains("无限熔岩桶") || name.contains("无限牛奶桶") || name.contains("无限细雪桶")) {
+            bindPdc(item, meta, "infinite_bucket", item.getType().name());
+            return item;
+        }
+        if ((comp.contains("rims_infinite") || hasLoreText(meta, "Infinite | 无限")) && item.getType().isBlock()) {
+            bindPdc(item, meta, "infinite_block", item.getType().name());
+            return item;
+        }
+
+        // 6. 6 种原版遗物干扰武器（一一对应，绝不混用）
+        if (name.contains("麒麟弓 | Qilin Bow") || comp.contains("interfere_qilin")) {
+            bindPdc(item, meta, "interfere", InterfereType.QILIN.name());
+            return item;
+        }
+        if (name.contains("除你武器 | Disarm") || comp.contains("interfere_disarm")) {
+            bindPdc(item, meta, "interfere", InterfereType.DISARM.name());
+            return item;
+        }
+        if (name.contains("污染之剑 | Pollution Blade") || comp.contains("interfere_pollution")) {
+            bindPdc(item, meta, "interfere", InterfereType.POLLUTION.name());
+            return item;
+        }
+        if (name.contains("腐化 | Corruption") || comp.contains("interfere_corruption")) {
+            bindPdc(item, meta, "interfere", InterfereType.CORRUPTION.name());
+            return item;
+        }
+        if (name.contains("侵蚀 | Erosion") || comp.contains("interfere_erosion")) {
+            bindPdc(item, meta, "interfere", InterfereType.EROSION.name());
+            return item;
+        }
+        if (name.contains("背包整理大师 | Inventory Shuffler") || comp.contains("interfere_shuffler")) {
+            bindPdc(item, meta, "interfere", InterfereType.SHUFFLER.name());
+            return item;
+        }
+
+        // 7. 需要插件事件驱动的特色神器（仅附加 loot_id PDC，不覆盖原版材质/附魔；不触碰 C4 重生锚与 Got to Go 击退X烈焰棒）
+        if (name.contains("诸葛连弩")) {
+            ItemStack bridged = plugin.createItem("repeater_crossbow");
+            return bridged != null ? bridged : item;
+        }
+        if (name.contains("筑墙砖") || comp.contains("rims:wall_brick")) {
+            bindArtifactId(item, meta, "wall_brick");
+            return item;
+        }
+        if (name.contains("铺路鸡蛋") || comp.contains("rims:paving_egg")) {
+            bindArtifactId(item, meta, "paving_egg");
+            return item;
+        }
+        if (name.contains("救援平台") || comp.contains("rims:rescue_platform")) {
+            bindArtifactId(item, meta, "rescue_platform");
+            return item;
+        }
+        if (comp.contains("rims_mushroom:\"grow\"") || name.contains("膨大菇") || name.contains("放大蘑菇")) {
+            bindArtifactId(item, meta, "grow_mushroom");
+            return item;
+        }
+        if (comp.contains("rims_mushroom:\"shrink\"") || name.contains("缩小菇") || name.contains("缩小蘑菇")) {
+            bindArtifactId(item, meta, "shrink_mushroom");
+            return item;
+        }
+
+        return item;
+    }
+
+    private void bindArtifactId(ItemStack item, ItemMeta meta, String artifactId) {
+        meta.getPersistentDataContainer().set(plugin.registry().itemIdKey(), PersistentDataType.STRING, artifactId);
+        item.setItemMeta(meta);
+    }
+
+    private RocketType detectNativeRocket(String comp, String name) {
+        if (comp.contains("rims:panzerfaust") || name.contains("铁拳火箭筒") || name.contains("Panzerfaust")) {
+            return RocketType.PANZER;
+        }
+        if (comp.contains("rims:rocket_cluster") || name.contains("集束火箭筒") || name.contains("Cluster Launcher")) {
+            return RocketType.CLUSTER;
+        }
+        if (comp.contains("rims:rocket_cobweb") || name.contains("盘丝火箭筒") || name.contains("Cobweb Launcher")) {
+            return RocketType.COBWEB;
+        }
+        if (comp.contains("rims:rocket_emt") || name.contains("EMT火箭筒") || name.contains("EMT 火箭筒") || name.contains("EMT Launcher")) {
+            return RocketType.EMT;
+        }
+        if (comp.contains("rims:rocket_impact") || name.contains("冲击火箭筒") || name.contains("Impact Launcher")) {
+            return RocketType.IMPACT;
+        }
+        if (comp.contains("rims:rocket_purifier") || name.contains("净化火箭筒") || name.contains("Purifier Launcher")) {
+            return RocketType.PURIFIER;
+        }
+        if (comp.contains("rims:rocket_shockwave") || name.contains("震爆火箭筒") || name.contains("Shockwave Launcher")) {
+            return RocketType.SHOCKWAVE;
+        }
+        if (comp.contains("rims:rocket_warp") || name.contains("传送火箭筒") || name.contains("Warp Launcher")) {
+            return RocketType.WARP;
+        }
+        return null;
+    }
+
+    private RocketType resolveRocketFromItem(ItemStack item) {
+        if (item == null || item.getType() != Material.CROSSBOW || !item.hasItemMeta()) return null;
+        ItemMeta meta = item.getItemMeta();
+        if ("rocket".equals(meta.getPersistentDataContainer().get(itemKindKey, PersistentDataType.STRING))) {
+            String sub = meta.getPersistentDataContainer().get(itemSubtypeKey, PersistentDataType.STRING);
+            if (sub != null) {
+                try { return RocketType.valueOf(sub); } catch (IllegalArgumentException ignored) {}
+            }
+        }
+        return detectNativeRocket(safeComponentString(meta), plainName(meta));
+    }
+
+    // =========================================================================
+    // 弩发射拦截：彻底解决“铁拳发射出去是一般烟花” & 支持全部 8 种原版火箭筒 + 麒麟弓箭矢标记
+    // =========================================================================
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onShootCrossbowOrQilin(EntityShootBowEvent event) {
+        if (!(event.getEntity() instanceof Player p)) return;
+        if (!isCombatAllowed(p)) return;
+        ItemStack bow = event.getBow();
+        if (bow == null || !bow.hasItemMeta()) return;
+
+        // 1. 铁拳 / 7 种扩展火箭筒：立即销毁原版预装烟花并射出真正的特种弹头
+        RocketType rType = resolveRocketFromItem(bow);
+        if (rType != null) {
+            event.getProjectile().remove();
+            event.setConsumeItem(false);
+            launchRocketProjectile(p, rType);
+
+            EquipmentSlot hand = event.getHand();
+            int heldSlot = p.getInventory().getHeldItemSlot();
+            Bukkit.getScheduler().runTask(plugin, () -> {
+                if (!p.isOnline()) return;
+                ItemStack cur = hand == EquipmentSlot.OFF_HAND
+                    ? p.getInventory().getItemInOffHand()
+                    : p.getInventory().getItem(heldSlot);
+                if (resolveRocketFromItem(cur) == rType) {
+                    if (cur.getAmount() > 1) {
+                        cur.setAmount(cur.getAmount() - 1);
+                    } else if (hand == EquipmentSlot.OFF_HAND) {
+                        p.getInventory().setItemInOffHand(null);
+                    } else {
+                        p.getInventory().setItem(heldSlot, null);
+                    }
+                    p.updateInventory();
+                }
+            });
+            return;
+        }
+
+        // 2. 麒麟弓：给射出的箭矢打上 PDC 标记
+        if (bow.getType() == Material.BOW && isInterfereOf(bow, InterfereType.QILIN)) {
+            if (event.getProjectile() instanceof Arrow arrow) {
+                arrow.getPersistentDataContainer().set(qilinArrowKey, PersistentDataType.BYTE, (byte) 1);
+            }
+        }
+    }
+
+    private void launchRocketProjectile(Player p, RocketType type) {
+        Location eye = p.getEyeLocation();
+        Vector dir = eye.getDirection().normalize();
+        Projectile proj;
+        if (type == RocketType.WARP || type == RocketType.PURIFIER || type == RocketType.COBWEB || type == RocketType.EMT) {
+            Snowball sb = p.launchProjectile(Snowball.class, dir.clone().multiply(type == RocketType.WARP ? 2.4 : 1.9));
+            sb.setGravity(false);
+            sb.setShooter(p);
+            proj = sb;
+        } else {
+            Fireball fb = p.launchProjectile(Fireball.class, dir.clone().multiply(2.0));
+            fb.setYield(0.0f);
+            fb.setIsIncendiary(false);
+            fb.setShooter(p);
+            proj = fb;
+        }
+
+        FlyingRocket state = new FlyingRocket(type, p.getUniqueId(), p.getLocation().clone());
+        flyingRockets.put(proj.getUniqueId(), state);
+        p.playSound(eye, Sound.ENTITY_FIREWORK_ROCKET_LAUNCH, 1.2f, type == RocketType.PANZER ? 0.75f : 1.15f);
+
+        // 飞行尾迹与安全落点追踪（供 WARP 传送使用，同时防止无重力弹体永飞）
+        new BukkitRunnable() {
+            int ticks = 0;
+
+            @Override
+            public void run() {
+                ticks++;
+                if (proj.isDead() || !proj.isValid() || ticks > 120) {
+                    if (ticks > 120 && proj.isValid()) {
+                        flyingRockets.remove(proj.getUniqueId());
+                        proj.remove();
+                    }
+                    cancel();
+                    return;
+                }
+                Location cur = proj.getLocation();
+                if (cur.getBlock().isPassable() && cur.clone().add(0, 1, 0).getBlock().isPassable()) {
+                    state.lastSafeLoc = cur.clone();
+                }
+                Particle trail = switch (type) {
+                    case PANZER -> Particle.LARGE_SMOKE;
+                    case CLUSTER -> Particle.FLAME;
+                    case COBWEB -> Particle.CLOUD;
+                    case EMT -> Particle.ELECTRIC_SPARK;
+                    case IMPACT -> Particle.GUST;
+                    case PURIFIER -> Particle.END_ROD;
+                    case SHOCKWAVE -> Particle.SONIC_BOOM;
+                    case WARP -> Particle.PORTAL;
+                };
+                cur.getWorld().spawnParticle(trail, cur, type == RocketType.SHOCKWAVE ? 1 : 4, 0.08, 0.08, 0.08, 0.01);
+            }
+        }.runTaskTimer(plugin, 1L, 1L);
+    }
+
+    @EventHandler
+    public void onProjectileHit(ProjectileHitEvent event) {
+        FlyingRocket fr = flyingRockets.remove(event.getEntity().getUniqueId());
+        if (fr == null) return;
+        Location hit = event.getEntity().getLocation();
+        World w = hit.getWorld();
+        if (w == null || w.getName().equals("lobby")) return;
+        Player shooter = Bukkit.getPlayer(fr.shooterId);
+
+        switch (fr.type) {
+            case PANZER -> {
+                if (shooter != null) {
+                    w.createExplosion(shooter, hit, 5.0f, false, true);
+                } else {
+                    w.createExplosion(hit, 5.0f, false, true);
+                }
+            }
+            case CLUSTER -> {
+                w.spawnParticle(Particle.EXPLOSION, hit, 2);
+                w.playSound(hit, Sound.ENTITY_GENERIC_EXPLODE, 1.0f, 1.1f);
+                double[][] dirs = {{0.30, 0.30}, {-0.30, 0.30}, {0.30, -0.30}, {-0.30, -0.30}};
+                for (double[] d : dirs) {
+                    TNTPrimed tnt = (TNTPrimed) w.spawnEntity(hit.clone().add(0, 0.5, 0), EntityType.TNT);
+                    tnt.setFuseTicks(60);
+                    tnt.setVelocity(new Vector(d[0], 0.35, d[1]));
+                    if (shooter != null) tnt.setSource(shooter);
+                }
+            }
+            case COBWEB -> {
+                w.playSound(hit, Sound.BLOCK_COBWEB_PLACE, 1.4f, 0.8f);
+                int r = 4;
+                int bx = hit.getBlockX(), by = hit.getBlockY(), bz = hit.getBlockZ();
+                ThreadLocalRandom rng = ThreadLocalRandom.current();
+                for (int dx = -r; dx <= r; dx++) {
+                    for (int dy = -r; dy <= r; dy++) {
+                        for (int dz = -r; dz <= r; dz++) {
+                            if (dx * dx + dy * dy + dz * dz > r * r) continue;
+                            if (rng.nextDouble() >= 0.30) continue;
+                            Block b = w.getBlockAt(bx + dx, by + dy, bz + dz);
+                            if ((b.isPassable() || b.getType().isAir()) && !PITFALL_PROTECTED.contains(b.getType())) {
+                                b.setType(Material.COBWEB, false);
+                            }
+                        }
+                    }
+                }
+            }
+            case EMT -> {
+                w.spawnParticle(Particle.ELECTRIC_SPARK, hit, 60, 3.0, 2.0, 3.0, 0.2);
+                w.playSound(hit, Sound.ENTITY_LIGHTNING_BOLT_THUNDER, 1.0f, 1.6f);
+                for (Player victim : hit.getNearbyPlayers(7.0)) {
+                    if (victim.getGameMode() == GameMode.SPECTATOR) continue;
+                    Vector delta = victim.getLocation().toVector().subtract(hit.toVector());
+                    Vector knock = delta.lengthSquared() < 1e-6 ? new Vector(0, 0.8, 0) : delta.normalize().multiply(1.4).setY(0.6);
+                    victim.setVelocity(knock);
+                    PlayerInventory inv = victim.getInventory();
+                    for (int i = 0; i < inv.getSize(); i++) {
+                        ItemStack s = inv.getItem(i);
+                        if (s != null && !s.getType().isAir()) {
+                            w.dropItemNaturally(victim.getLocation(), s.clone());
+                            inv.setItem(i, null);
+                        }
+                    }
+                    victim.updateInventory();
+                    victim.sendMessage(Component.text("[EMT 火箭筒] 强电磁脉冲震落了你的全部物品！", NamedTextColor.BLUE, TextDecoration.BOLD));
+                }
+            }
+            case IMPACT -> {
+                w.spawnParticle(Particle.EXPLOSION_EMITTER, hit, 1);
+                w.playSound(hit, Sound.ENTITY_WIND_CHARGE_WIND_BURST, 2.0f, 0.6f);
+                for (LivingEntity ent : hit.getNearbyLivingEntities(8.0)) {
+                    if (ent instanceof Player p && p.getGameMode() == GameMode.SPECTATOR) continue;
+                    double dist = ent.getLocation().distance(hit);
+                    if (dist <= 6.0) {
+                        if (shooter != null) ent.damage(12.0, shooter);
+                        else ent.damage(12.0);
+                    }
+                    Vector delta = ent.getLocation().toVector().subtract(hit.toVector());
+                    Vector knock = delta.lengthSquared() < 1e-6 ? new Vector(0, 1.2, 0) : delta.normalize().multiply(2.0).setY(0.9);
+                    ent.setVelocity(knock);
+                }
+            }
+            case PURIFIER -> {
+                w.spawnParticle(Particle.END_ROD, hit, 60, 2.5, 1.5, 2.5, 0.1);
+                w.playSound(hit, Sound.BLOCK_BEACON_ACTIVATE, 1.2f, 1.5f);
+                for (LivingEntity ent : hit.getNearbyLivingEntities(6.0)) {
+                    if (ent instanceof Player p && p.getGameMode() == GameMode.SPECTATOR) continue;
+                    for (PotionEffect ef : new ArrayList<>(ent.getActivePotionEffects())) {
+                        ent.removePotionEffect(ef.getType());
+                    }
+                    if (ent instanceof Player p) {
+                        p.sendMessage(Component.text("[净化火箭筒] 你的所有状态效果已被清除！", NamedTextColor.AQUA));
+                    }
+                }
+            }
+            case SHOCKWAVE -> {
+                w.spawnParticle(Particle.SONIC_BOOM, hit, 3, 1.0, 1.0, 1.0, 0.0);
+                w.playSound(hit, Sound.ENTITY_WARDEN_SONIC_BOOM, 1.4f, 1.0f);
+                for (LivingEntity ent : hit.getNearbyLivingEntities(5.0)) {
+                    if (ent instanceof Player p && p.getGameMode() == GameMode.SPECTATOR) continue;
+                    if (shooter != null) ent.damage(6.0, shooter);
+                    else ent.damage(6.0);
+                    Vector delta = ent.getLocation().toVector().subtract(hit.toVector());
+                    Vector knock = delta.lengthSquared() < 1e-6 ? new Vector(0, 0.8, 0) : delta.normalize().multiply(1.4).setY(0.7);
+                    ent.setVelocity(knock);
+                    ent.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 280, 9, false, false));
+                    ent.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, 280, 0, false, false));
+                    ent.addPotionEffect(new PotionEffect(PotionEffectType.DARKNESS, 280, 0, false, false));
+                }
+            }
+            case WARP -> {
+                if (shooter != null && shooter.isOnline() && shooter.getWorld().equals(w)) {
+                    Location dest = fr.lastSafeLoc != null ? fr.lastSafeLoc.clone() : hit.clone().add(0, 1.0, 0);
+                    dest.setYaw(shooter.getLocation().getYaw());
+                    dest.setPitch(shooter.getLocation().getPitch());
+                    shooter.teleport(dest);
+                    shooter.setFallDistance(0f);
+                    w.spawnParticle(Particle.PORTAL, dest, 40, 0.5, 1.0, 0.5, 0.2);
+                    w.playSound(dest, Sound.ENTITY_ENDERMAN_TELEPORT, 1.2f, 1.0f);
+                }
+            }
+        }
+    }
+
+    // =========================================================================
+    // 消耗品：异色食物 / 无限牛奶桶 / 通缉令 / 阿拉丁神灯 / 可投掷火球&TNT
+    // =========================================================================
 
     @EventHandler(ignoreCancelled = true)
     public void onConsume(PlayerItemConsumeEvent event) {
@@ -661,27 +1136,80 @@ public final class RimsExtendedMechanics implements Listener {
         ItemStack item = event.getItem();
         if (!item.hasItemMeta()) return;
         String kind = item.getItemMeta().getPersistentDataContainer().get(itemKindKey, PersistentDataType.STRING);
-        if ("infinite_bucket".equals(kind)) {
-            event.setReplacement(item.clone());
-            return;
-        }
-        if (!"food".equals(kind)) return;
-        String sub = item.getItemMeta().getPersistentDataContainer().get(itemSubtypeKey, PersistentDataType.STRING);
-        if (sub == null) return;
-        FoodVariant variant;
-        try { variant = FoodVariant.valueOf(sub); } catch (IllegalArgumentException ex) { return; }
-        switch (variant) {
-            case SWIFT -> p.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 200, 1, false, false));
-            case HEARTY -> {
-                p.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 120, 1, false, false));
-                p.addPotionEffect(new PotionEffect(PotionEffectType.ABSORPTION, 400, 0, false, false));
+        if (kind == null) return;
+
+        switch (kind) {
+            case "infinite_bucket" -> event.setReplacement(item.clone());
+            case "wanted" -> triggerWantedPoster(p);
+            case "lamp" -> triggerAladdinsLamp(p);
+            case "throwable_fire" -> launchThrowableFireCharge(p);
+            case "throwable_tnt" -> launchThrowableTnt(p);
+            case "food" -> {
+                String sub = item.getItemMeta().getPersistentDataContainer().get(itemSubtypeKey, PersistentDataType.STRING);
+                if (sub == null) return;
+                FoodVariant variant;
+                try { variant = FoodVariant.valueOf(sub); } catch (IllegalArgumentException ex) { return; }
+                switch (variant) {
+                    case FAST -> p.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 60, 0, false, false));
+                    case HEARTY -> p.addPotionEffect(new PotionEffect(PotionEffectType.SATURATION, 20, 1, false, false));
+                    case MYSTIC -> {
+                        PotionEffectType[] pool = {
+                            PotionEffectType.SPEED, PotionEffectType.STRENGTH, PotionEffectType.JUMP_BOOST,
+                            PotionEffectType.REGENERATION, PotionEffectType.RESISTANCE, PotionEffectType.INVISIBILITY
+                        };
+                        int dur = ThreadLocalRandom.current().nextInt(10, 31) * 20;
+                        p.addPotionEffect(new PotionEffect(pool[ThreadLocalRandom.current().nextInt(pool.length)], dur, 0, false, false));
+                    }
+                }
             }
-            case CURIOUS -> {
-                PotionEffectType[] pool = {PotionEffectType.STRENGTH, PotionEffectType.JUMP_BOOST, PotionEffectType.RESISTANCE, PotionEffectType.INVISIBILITY};
-                p.addPotionEffect(new PotionEffect(pool[ThreadLocalRandom.current().nextInt(pool.length)], 200, 0, false, false));
-            }
+            default -> {}
         }
     }
+
+    private void triggerWantedPoster(Player p) {
+        int count = 0;
+        for (Player other : p.getWorld().getPlayers()) {
+            if (other.equals(p) || other.getGameMode() == GameMode.SPECTATOR) continue;
+            other.addPotionEffect(new PotionEffect(PotionEffectType.GLOWING, 100, 0, false, false));
+            count++;
+        }
+        p.playSound(p.getLocation(), Sound.UI_CARTOGRAPHY_TABLE_TAKE_RESULT, 1.0f, 1.0f);
+        p.sendActionBar(Component.text("通缉令：已高亮全图 " + count + " 名对手（5 秒）！", NamedTextColor.GOLD, TextDecoration.BOLD));
+    }
+
+    private void triggerAladdinsLamp(Player p) {
+        PlayerInventory inv = p.getInventory();
+        if (inv.getHelmet() == null) inv.setHelmet(new ItemStack(Material.DIAMOND_HELMET));
+        if (inv.getChestplate() == null) inv.setChestplate(new ItemStack(Material.DIAMOND_CHESTPLATE));
+        if (inv.getLeggings() == null) inv.setLeggings(new ItemStack(Material.DIAMOND_LEGGINGS));
+        if (inv.getBoots() == null) inv.setBoots(new ItemStack(Material.DIAMOND_BOOTS));
+        inv.addItem(new ItemStack(Material.GOLDEN_APPLE, 2));
+        p.getWorld().spawnParticle(Particle.TOTEM_OF_UNDYING, p.getLocation().add(0, 1, 0), 30, 0.5, 0.8, 0.5, 0.15);
+        p.playSound(p.getLocation(), Sound.BLOCK_AMETHYST_BLOCK_CHIME, 1.2f, 1.2f);
+        p.sendActionBar(Component.text("阿拉丁神灯：已为你补齐缺失护甲并赐予金苹果！", NamedTextColor.GOLD, TextDecoration.BOLD));
+    }
+
+    private void launchThrowableFireCharge(Player p) {
+        Location eye = p.getEyeLocation();
+        Fireball fb = p.launchProjectile(Fireball.class, eye.getDirection().normalize().multiply(1.5));
+        fb.setYield(2.0f);
+        fb.setIsIncendiary(true);
+        fb.setShooter(p);
+        p.playSound(eye, Sound.ITEM_FIRECHARGE_USE, 1.0f, 1.0f);
+    }
+
+    private void launchThrowableTnt(Player p) {
+        Location eye = p.getEyeLocation();
+        TNTPrimed tnt = (TNTPrimed) p.getWorld().spawnEntity(eye, EntityType.TNT);
+        tnt.setFuseTicks(45);
+        tnt.setVelocity(eye.getDirection().normalize().multiply(1.1));
+        tnt.setSource(p);
+        p.playSound(eye, Sound.ENTITY_TNT_PRIMED, 1.0f, 1.1f);
+    }
+
+    // =========================================================================
+    // 陷阱丢出布置 / 无限方块 / 无限桶 / 无限风弹 / 无限船
+    // =========================================================================
 
     @EventHandler(ignoreCancelled = true)
     public void onDropItem(PlayerDropItemEvent event) {
@@ -711,12 +1239,19 @@ public final class RimsExtendedMechanics implements Listener {
         restored.setAmount(1);
         EquipmentSlot hand = event.getHand();
         int slot = p.getInventory().getHeldItemSlot();
+        Material expectedMat = used.getType();
         Bukkit.getScheduler().runTask(plugin, () -> {
             if (!p.isOnline()) return;
             if (hand == EquipmentSlot.OFF_HAND) {
-                p.getInventory().setItemInOffHand(restored);
+                ItemStack cur = p.getInventory().getItemInOffHand();
+                if (cur.getType().isAir() || cur.getType() == expectedMat) {
+                    p.getInventory().setItemInOffHand(restored);
+                }
             } else {
-                p.getInventory().setItem(slot, restored);
+                ItemStack cur = p.getInventory().getItem(slot);
+                if (cur == null || cur.getType().isAir() || cur.getType() == expectedMat) {
+                    p.getInventory().setItem(slot, restored);
+                }
             }
             p.updateInventory();
         });
@@ -744,91 +1279,238 @@ public final class RimsExtendedMechanics implements Listener {
         ItemStack item = event.getItem();
         if (item == null || !item.hasItemMeta()) return;
         String kind = item.getItemMeta().getPersistentDataContainer().get(itemKindKey, PersistentDataType.STRING);
-        String sub = item.getItemMeta().getPersistentDataContainer().get(itemSubtypeKey, PersistentDataType.STRING);
-        if (kind == null || sub == null) return;
+        if (kind == null) return;
 
         if ("infinite_wind".equals(kind)) {
             event.setCancelled(true);
-            if (p.hasCooldown(Material.WIND_CHARGE)) return;
-            p.setCooldown(Material.WIND_CHARGE, 7);
+            Material cdMat = item.getType();
+            if (p.hasCooldown(cdMat)) return;
+            p.setCooldown(cdMat, 7);
             WindCharge wc = p.launchProjectile(WindCharge.class, p.getEyeLocation().getDirection().normalize().multiply(1.5));
             wc.setShooter(p);
             p.playSound(p.getLocation(), Sound.ENTITY_WIND_CHARGE_THROW, 1.0f, 1.0f);
             return;
         }
 
-        if ("rocket".equals(kind)) {
+        if ("infinite_boat".equals(kind)) {
             event.setCancelled(true);
-            RocketType type;
-            try { type = RocketType.valueOf(sub); } catch (IllegalArgumentException ex) { return; }
-            Fireball fb = p.launchProjectile(Fireball.class, p.getLocation().getDirection().multiply(1.8));
-            fb.setYield(0.0f);
-            flyingRockets.put(fb.getUniqueId(), type);
-            p.playSound(p.getLocation(), Sound.ENTITY_FIREWORK_ROCKET_LAUNCH, 1.0f, 1.0f);
-            item.setAmount(item.getAmount() - 1);
+            Material cdMat = item.getType();
+            if (p.hasCooldown(cdMat)) return;
+            Block clicked = event.getClickedBlock();
+            Location spawnLoc = clicked != null
+                ? clicked.getRelative(event.getBlockFace()).getLocation().add(0.5, 0.1, 0.5)
+                : p.getLocation().add(p.getLocation().getDirection().multiply(2.0));
+            spawnLoc.setYaw(p.getLocation().getYaw());
+            p.getWorld().spawn(spawnLoc, Boat.class);
+            p.setCooldown(cdMat, 10);
+            p.playSound(spawnLoc, Sound.BLOCK_WOOD_PLACE, 1.0f, 1.0f);
         }
     }
 
-    @EventHandler
-    public void onProjectileHit(ProjectileHitEvent event) {
-        RocketType rType = flyingRockets.remove(event.getEntity().getUniqueId());
-        if (rType == null) return;
-        Location hit = event.getEntity().getLocation();
-        World w = hit.getWorld();
-        if (w == null || w.getName().equals("lobby")) return;
-        switch (rType) {
-            case PANZER -> w.createExplosion(hit, 3.5f, false, true);
-            case FLAME -> w.createExplosion(hit, 2.5f, true, false);
-            case FROST -> {
-                w.spawnParticle(Particle.SNOWFLAKE, hit, 40, 2.5, 1.0, 2.5, 0.05);
-                for (Player p : hit.getNearbyPlayers(4.5)) {
-                    if (p.getGameMode() == GameMode.SPECTATOR) continue;
-                    p.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 100, 3));
-                    p.damage(4.0);
-                }
-            }
-            case GRAVITY -> {
-                w.spawnParticle(Particle.PORTAL, hit, 40, 2.0, 2.0, 2.0, 0.2);
-                for (Player p : hit.getNearbyPlayers(6.0)) {
-                    if (p.getGameMode() == GameMode.SPECTATOR) continue;
-                    Vector delta = hit.toVector().subtract(p.getLocation().toVector());
-                    if (delta.lengthSquared() < 1e-6) continue;
-                    p.setVelocity(delta.normalize().multiply(1.1));
-                }
-            }
-            case SHOCK -> {
-                w.spawnParticle(Particle.EXPLOSION, hit, 3);
-                for (Player p : hit.getNearbyPlayers(5.0)) {
-                    if (p.getGameMode() == GameMode.SPECTATOR) continue;
-                    Vector delta = p.getLocation().toVector().subtract(hit.toVector());
-                    Vector dir = delta.lengthSquared() < 1e-6 ? new Vector(0, 1, 0) : delta.normalize();
-                    p.setVelocity(dir.multiply(1.5).setY(0.8));
-                }
-            }
-            case SMOKE -> w.spawnParticle(Particle.CAMPFIRE_COSY_SMOKE, hit, 80, 3.0, 2.0, 3.0, 0.02);
-            case CLUSTER -> {
-                w.createExplosion(hit, 2.0f, false, false);
-                for (int i = 0; i < 4; i++) {
-                    Location subLoc = hit.clone().add(ThreadLocalRandom.current().nextDouble(-3, 3), 0.5, ThreadLocalRandom.current().nextDouble(-3, 3));
-                    Bukkit.getScheduler().runTaskLater(plugin, () -> w.createExplosion(subLoc, 1.8f, false, false), 10L);
-                }
-            }
-        }
-    }
+    // =========================================================================
+    // 6 种遗物干扰武器（含麒麟弓箭矢触发）+ 四把锭刀动态加攻 + 时不我待背包免死
+    // =========================================================================
 
-    @EventHandler(ignoreCancelled = true)
-    public void onInterfereHit(EntityDamageByEntityEvent event) {
-        if (!(event.getDamager() instanceof Player attacker) || !(event.getEntity() instanceof Player victim)) return;
-        if (!isCombatAllowed(attacker) || !isCombatAllowed(victim)) return;
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onCombatHit(EntityDamageByEntityEvent event) {
+        // 1. 麒麟弓：箭矢命中玩家，从 40 格销毁 1 件非手持装备/武器/工具
+        if (event.getDamager() instanceof Arrow arrow
+            && arrow.getPersistentDataContainer().has(qilinArrowKey, PersistentDataType.BYTE)
+            && event.getEntity() instanceof Player victim
+            && isCombatAllowed(victim)) {
+            Player attacker = arrow.getShooter() instanceof Player p ? p : null;
+            applyQilinArrow(attacker, victim);
+            return;
+        }
+
+        if (!(event.getDamager() instanceof Player attacker)) return;
+        if (!isCombatAllowed(attacker)) return;
         ItemStack hand = attacker.getInventory().getItemInMainHand();
         if (!hand.hasItemMeta()) return;
-        if (!"interfere".equals(hand.getItemMeta().getPersistentDataContainer().get(itemKindKey, PersistentDataType.STRING))) return;
+        String kind = hand.getItemMeta().getPersistentDataContainer().get(itemKindKey, PersistentDataType.STRING);
         String sub = hand.getItemMeta().getPersistentDataContainer().get(itemSubtypeKey, PersistentDataType.STRING);
-        if (sub == null) return;
-        InterfereType type;
-        try { type = InterfereType.valueOf(sub); } catch (IllegalArgumentException ex) { return; }
-        if (applyInterfere(type, attacker, victim)) {
-            hand.setAmount(hand.getAmount() - 1);
+        if (kind == null || sub == null) return;
+
+        // 2. 四把锭刀：按背包中对应金属锭数量附加伤害（上限 +20）
+        if ("ingot_sword".equals(kind)) {
+            Material ingotMat = switch (sub) {
+                case "COPPER" -> Material.COPPER_INGOT;
+                case "IRON" -> Material.IRON_INGOT;
+                case "GOLD" -> Material.GOLD_INGOT;
+                case "DIAMOND" -> Material.DIAMOND;
+                default -> null;
+            };
+            if (ingotMat != null) {
+                int ingots = 0;
+                for (ItemStack s : attacker.getInventory().getContents()) {
+                    if (s != null && s.getType() == ingotMat) ingots += s.getAmount();
+                }
+                double bonus = Math.min(20.0, ingots * 0.5);
+                if (bonus > 0) {
+                    event.setDamage(event.getDamage() + bonus);
+                }
+            }
+            return;
+        }
+
+        // 3. 近战干扰武器（除你武器 / 污染之剑 / 腐化 / 侵蚀 / 整理大师）
+        if ("interfere".equals(kind) && event.getEntity() instanceof Player victim && isCombatAllowed(victim)) {
+            InterfereType type;
+            try { type = InterfereType.valueOf(sub); } catch (IllegalArgumentException ex) { return; }
+            if (type == InterfereType.QILIN) return; // 麒麟弓仅箭矢触发
+            boolean triggered = applyMeleeInterfere(type, attacker, victim);
+            // 仅「除你武器」命中后消耗本体，其余 4 把干扰剑均为不可破坏无限次
+            if (triggered && type == InterfereType.DISARM) {
+                hand.setAmount(hand.getAmount() - 1);
+            }
+        }
+    }
+
+    /**
+     * 时不我待 | Not Today：放在背包任意格子即可免死一次。
+     */
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onLethalNotToday(EntityDamageEvent event) {
+        if (!(event.getEntity() instanceof Player p)) return;
+        if (!isCombatAllowed(p)) return;
+        if (p.getHealth() - event.getFinalDamage() > 0.0) return;
+
+        PlayerInventory inv = p.getInventory();
+        int foundSlot = -1;
+        for (int i = 0; i < inv.getSize(); i++) {
+            ItemStack s = inv.getItem(i);
+            if (s != null && s.hasItemMeta()
+                && "not_today".equals(s.getItemMeta().getPersistentDataContainer().get(itemKindKey, PersistentDataType.STRING))) {
+                foundSlot = i;
+                break;
+            }
+        }
+        if (foundSlot < 0) return;
+
+        event.setCancelled(true);
+        ItemStack totem = inv.getItem(foundSlot);
+        if (totem != null) {
+            if (totem.getAmount() > 1) totem.setAmount(totem.getAmount() - 1);
+            else inv.setItem(foundSlot, null);
+        }
+        p.setHealth(Math.min(p.getMaxHealth(), 4.0));
+        p.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 160, 1));
+        p.addPotionEffect(new PotionEffect(PotionEffectType.ABSORPTION, 100, 1));
+        p.addPotionEffect(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, 400, 0));
+        p.getWorld().spawnParticle(Particle.TOTEM_OF_UNDYING, p.getLocation().add(0, 1, 0), 40, 0.5, 0.8, 0.5, 0.25);
+        p.getWorld().playSound(p.getLocation(), Sound.ITEM_TOTEM_USE, 1.2f, 1.0f);
+        p.sendActionBar(Component.text("时不我待！触发背包免死！", NamedTextColor.GOLD, TextDecoration.BOLD));
+    }
+
+    private void applyQilinArrow(Player attacker, Player victim) {
+        PlayerInventory inv = victim.getInventory();
+        int held = inv.getHeldItemSlot();
+        List<Integer> candidates = new ArrayList<>();
+        for (int i = 0; i < 40; i++) {
+            if (i == held) continue;
+            ItemStack s = inv.getItem(i);
+            if (s == null || s.getType().isAir()) continue;
+            String n = s.getType().name();
+            if (n.endsWith("_HELMET") || n.endsWith("_CHESTPLATE") || n.endsWith("_LEGGINGS") || n.endsWith("_BOOTS")
+                || n.endsWith("_SWORD") || n.endsWith("_AXE") || n.endsWith("_PICKAXE") || n.endsWith("_SHOVEL")
+                || n.equals("BOW") || n.equals("CROSSBOW") || n.equals("SHIELD") || n.equals("TRIDENT") || n.equals("MACE")) {
+                candidates.add(i);
+            }
+        }
+        if (candidates.isEmpty()) return;
+        int targetSlot = candidates.get(ThreadLocalRandom.current().nextInt(candidates.size()));
+        inv.setItem(targetSlot, null);
+        victim.updateInventory();
+        victim.sendMessage(Component.text("[麒麟弓] 你的 1 件装备/武器被箭矢摧毁了！", NamedTextColor.GOLD));
+        if (attacker != null) {
+            attacker.sendMessage(Component.text("[麒麟弓] 成功摧毁了对方 1 件非手持装备！", NamedTextColor.GOLD));
+        }
+    }
+
+    private boolean applyMeleeInterfere(InterfereType type, Player attacker, Player victim) {
+        ThreadLocalRandom rng = ThreadLocalRandom.current();
+        PlayerInventory inv = victim.getInventory();
+        switch (type) {
+            case SHUFFLER -> {
+                List<ItemStack> bag = new ArrayList<>(36);
+                for (int i = 0; i < 36; i++) bag.add(inv.getItem(i));
+                Collections.shuffle(bag, rng);
+                for (int i = 0; i < 36; i++) inv.setItem(i, bag.get(i));
+                victim.updateInventory();
+                victim.sendMessage(Component.text("[干扰] 你的全部 36 格背包已被整理大师打乱！", NamedTextColor.YELLOW));
+                return true;
+            }
+            case EROSION -> {
+                List<Integer> occupied = new ArrayList<>();
+                for (int i = 0; i < 36; i++) {
+                    ItemStack s = inv.getItem(i);
+                    if (s != null && !s.getType().isAir()) occupied.add(i);
+                }
+                if (occupied.isEmpty()) return false;
+                int slot = occupied.get(rng.nextInt(occupied.size()));
+                ItemStack s = inv.getItem(slot);
+                if (s != null) {
+                    if (s.getAmount() > 1) s.setAmount(s.getAmount() - 1);
+                    else inv.setItem(slot, null);
+                }
+                victim.updateInventory();
+                victim.sendMessage(Component.text("[干扰] 侵蚀摧毁了你背包中的 1 个物品！", NamedTextColor.RED));
+                return true;
+            }
+            case CORRUPTION -> {
+                List<Integer> occupied = new ArrayList<>();
+                for (int i = 0; i < 36; i++) {
+                    ItemStack s = inv.getItem(i);
+                    if (s != null && !s.getType().isAir() && s.getType() != Material.SOUL_SAND && s.getType() != Material.SOUL_SOIL) {
+                        occupied.add(i);
+                    }
+                }
+                if (occupied.isEmpty()) return false;
+                int slot = occupied.get(rng.nextInt(occupied.size()));
+                ItemStack s = inv.getItem(slot);
+                Material soul = rng.nextBoolean() ? Material.SOUL_SAND : Material.SOUL_SOIL;
+                if (s != null) {
+                    if (s.getAmount() > 1) {
+                        s.setAmount(s.getAmount() - 1);
+                        inv.addItem(new ItemStack(soul, 1));
+                    } else {
+                        inv.setItem(slot, new ItemStack(soul, 1));
+                    }
+                }
+                victim.updateInventory();
+                victim.sendMessage(Component.text("[干扰] 腐化将你背包中的 1 件物品转化为了灵魂方块！", NamedTextColor.DARK_PURPLE));
+                return true;
+            }
+            case POLLUTION -> {
+                ItemStack junk = new ItemStack(Material.LIGHT_GRAY_STAINED_GLASS_PANE, 1);
+                ItemMeta jm = junk.getItemMeta();
+                if (jm != null) {
+                    jm.displayName(Component.text("污染物", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
+                    jm.setMaxStackSize(1);
+                    junk.setItemMeta(jm);
+                }
+                for (int i = 0; i < 36; i++) {
+                    ItemStack s = inv.getItem(i);
+                    if (s == null || s.getType().isAir()) {
+                        inv.setItem(i, junk);
+                        victim.updateInventory();
+                        victim.sendMessage(Component.text("[干扰] 污染之剑向你的背包塞入了不可堆叠污染物！", NamedTextColor.GRAY));
+                        return true;
+                    }
+                }
+                return false;
+            }
+            case DISARM -> {
+                boolean hadMain = !inv.getItemInMainHand().getType().isAir();
+                boolean hadOff = !inv.getItemInOffHand().getType().isAir();
+                if (!hadMain && !hadOff) return false;
+                inv.setItemInMainHand(null);
+                inv.setItemInOffHand(null);
+                victim.updateInventory();
+                victim.sendMessage(Component.text("[除你武器] 你的主手与副手物品已被彻底清除！", NamedTextColor.AQUA, TextDecoration.BOLD));
+                return true;
+            }
+            default -> { return false; }
         }
     }
 
@@ -894,79 +1576,30 @@ public final class RimsExtendedMechanics implements Listener {
         }
     }
 
-    private boolean applyInterfere(InterfereType type, Player attacker, Player victim) {
-        ThreadLocalRandom rng = ThreadLocalRandom.current();
-        switch (type) {
-            case SORTER -> {
-                List<ItemStack> bag = new ArrayList<>();
-                for (int i = 9; i < 36; i++) bag.add(victim.getInventory().getItem(i));
-                Collections.shuffle(bag);
-                for (int i = 9; i < 36; i++) victim.getInventory().setItem(i, bag.get(i - 9));
-                victim.sendMessage(Component.text("[干扰] 你的背包被整理大师打乱了！", NamedTextColor.AQUA));
-                return true;
-            }
-            case ERODE -> {
-                List<Integer> occupied = new ArrayList<>();
-                for (int i = 9; i < 36; i++) {
-                    ItemStack s = victim.getInventory().getItem(i);
-                    if (s != null && s.getType() != Material.AIR) occupied.add(i);
-                }
-                if (occupied.isEmpty()) return false;
-                victim.getInventory().setItem(occupied.get(rng.nextInt(occupied.size())), null);
-                victim.sendMessage(Component.text("[干扰] 侵蚀装置摧毁了你背包中的一个物品！", NamedTextColor.RED));
-                return true;
-            }
-            case CORRUPT -> {
-                int added = 0;
-                for (int i = 9; i < 36 && added < 3; i++) {
-                    ItemStack s = victim.getInventory().getItem(i);
-                    if (s == null || s.getType() == Material.AIR) {
-                        victim.getInventory().setItem(i, new ItemStack(Material.DEAD_BUSH, 1));
-                        added++;
-                    }
-                }
-                if (added > 0) victim.sendMessage(Component.text("[干扰] 腐化核心向你的背包塞入了杂物！", NamedTextColor.DARK_PURPLE));
-                return added > 0;
-            }
-            case CHAIN -> {
-                ItemStack held = victim.getInventory().getItemInMainHand();
-                if (held.getType() == Material.AIR) return false;
-                victim.getWorld().dropItemNaturally(victim.getLocation(), held.clone());
-                victim.getInventory().setItemInMainHand(null);
-                victim.sendMessage(Component.text("[干扰] 锁链震飞了你的主手物品！", NamedTextColor.GRAY));
-                return true;
-            }
-            case QILIN -> {
-                List<Integer> occupied = new ArrayList<>();
-                for (int i = 0; i < 36; i++) {
-                    ItemStack s = victim.getInventory().getItem(i);
-                    if (s != null && s.getType() != Material.AIR) occupied.add(i);
-                }
-                if (occupied.isEmpty()) return false;
-                int slot = occupied.get(rng.nextInt(occupied.size()));
-                ItemStack stolen = victim.getInventory().getItem(slot);
-                victim.getInventory().setItem(slot, null);
-                var overflow = attacker.getInventory().addItem(stolen);
-                for (ItemStack drop : overflow.values()) {
-                    attacker.getWorld().dropItemNaturally(attacker.getLocation(), drop);
-                }
-                attacker.sendMessage(Component.text("[麒麟弓] 成功夺取了对方一件物品！", NamedTextColor.GOLD));
-                return true;
-            }
-            case EMT -> {
-                victim.addPotionEffect(new PotionEffect(PotionEffectType.MINING_FATIGUE, 120, 2));
-                victim.addPotionEffect(new PotionEffect(PotionEffectType.WEAKNESS, 120, 1));
-                victim.sendMessage(Component.text("[干扰] 受到 EMT 电磁干扰！", NamedTextColor.BLUE));
-                return true;
-            }
+    private boolean isInterfereOf(ItemStack item, InterfereType type) {
+        if (item == null || !item.hasItemMeta()) return false;
+        ItemMeta meta = item.getItemMeta();
+        if ("interfere".equals(meta.getPersistentDataContainer().get(itemKindKey, PersistentDataType.STRING))
+            && type.name().equals(meta.getPersistentDataContainer().get(itemSubtypeKey, PersistentDataType.STRING))) {
+            return true;
         }
-        return false;
+        String comp = safeComponentString(meta);
+        String name = plainName(meta);
+        return type == InterfereType.QILIN && (name.contains("麒麟弓") || comp.contains("interfere_qilin"));
     }
 
     private void bindPdc(ItemStack item, ItemMeta meta, String kind, String sub) {
         meta.getPersistentDataContainer().set(itemKindKey, PersistentDataType.STRING, kind);
         meta.getPersistentDataContainer().set(itemSubtypeKey, PersistentDataType.STRING, sub);
         item.setItemMeta(meta);
+    }
+
+    private static String safeComponentString(ItemMeta meta) {
+        try {
+            return meta.getAsComponentString();
+        } catch (Throwable t) {
+            return "";
+        }
     }
 
     private static String plainName(ItemMeta meta) {
