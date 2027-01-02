@@ -88,7 +88,6 @@ public final class DuelModeGui implements Listener {
         inv.setItem(22, specBtn);
 
         player.openInventory(inv);
-        player.playSound(player.getLocation(), Sound.BLOCK_CHEST_OPEN, 0.7f, 1.2f);
     }
 
     private void putModeButton(Inventory inv, int slot, DuelMode mode, Material mat, NamedTextColor color, String line1, String line2) {

@@ -888,6 +888,11 @@ public final class RimsGuiManager implements Listener {
         if (!clicked.hasItemMeta()) return;
         String tag = clicked.getItemMeta().getPersistentDataContainer().get(actionCmdKey, PersistentDataType.STRING);
         if (tag == null) return;
+        if ("duel".equals(tag)) {
+            // 不先 closeInventory，直接下一 tick 切换界面避免菜单闪烁回主画面
+            Bukkit.getScheduler().runTask(plugin, () -> Bukkit.dispatchCommand(player, "duel mode"));
+            return;
+        }
         player.closeInventory();
         var console = Bukkit.getConsoleSender();
         switch (tag) {
@@ -907,7 +912,6 @@ public final class RimsGuiManager implements Listener {
                 Bukkit.dispatchCommand(console, "colorparty start");
                 Bukkit.dispatchCommand(player, "colorparty join");
             }
-            case "duel" -> Bukkit.dispatchCommand(player, "duel mode");
             case "fbo" -> {
                 Bukkit.dispatchCommand(console, "fbo start random");
                 Bukkit.dispatchCommand(player, "fbo join");
