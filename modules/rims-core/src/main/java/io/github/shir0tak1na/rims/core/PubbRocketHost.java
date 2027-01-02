@@ -158,8 +158,11 @@ final class PubbRocketHost {
                 }
             }
             case WARP -> {
+                // The warp is "where it hits, there you go": the shooter lands on the impact point, not
+                // on a remembered safe spot.
                 if (shooter != null) {
-                    shooter.teleportTo(level, 0.5D, 100.0D, 0.5D, Set.of(), shooter.getYRot(), shooter.getXRot(), false);
+                    shooter.teleportTo(level, at.x, at.y, at.z, Set.of(), shooter.getYRot(),
+                            shooter.getXRot(), false);
                 }
             }
             case COBWEB -> LOGGER.warn("[RIMS] cobweb rocket impact is still NEEDS SPEC");
