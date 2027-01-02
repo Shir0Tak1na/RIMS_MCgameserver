@@ -608,6 +608,8 @@ public final class PubbItemSystem implements Listener {
                 bindPdc(item, meta, "interfere", InterfereType.CHAIN.name());
             } else if (name.contains("侵蚀 | Erosion")) {
                 bindPdc(item, meta, "interfere", InterfereType.ERODE.name());
+            } else if (name.contains("污染之剑 | Pollution Blade")) {
+                bindPdc(item, meta, "interfere", InterfereType.CORRUPT.name());
             } else if (name.contains("麒麟弓 | Qilin Bow")) {
                 bindPdc(item, meta, "interfere", InterfereType.QILIN.name());
             } else if (name.contains("背包整理大师 | Inventory Shuffler")) {
@@ -635,6 +637,9 @@ public final class PubbItemSystem implements Listener {
             } else if (name.contains("回见！")) {
                 ItemStack bridged = PubbLootBridge.createArtifact("got_to_go");
                 if (bridged != null) loot.set(i, bridged);
+            } else if (name.contains("C4")) {
+                ItemStack bridged = PubbLootBridge.createArtifact("c4");
+                if (bridged != null) { bridged.setAmount(item.getAmount()); loot.set(i, bridged); }
             }
         }
     }
