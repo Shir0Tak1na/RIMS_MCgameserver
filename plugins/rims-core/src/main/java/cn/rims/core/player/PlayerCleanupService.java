@@ -56,6 +56,9 @@ public final class PlayerCleanupService {
         player.setFallDistance(0.0f);
         player.setArrowsInBody(0);
         player.setVelocity(new Vector(0, 0, 0));
+        player.setLevel(0);
+        player.setExp(0.0f);
+        player.setTotalExperience(0);
 
         AttributeInstance maxHp = player.getAttribute(Attribute.MAX_HEALTH);
         if (maxHp != null) maxHp.setBaseValue(20.0);
@@ -63,6 +66,8 @@ public final class PlayerCleanupService {
         if (grav != null) grav.setBaseValue(0.08);
         AttributeInstance jump = player.getAttribute(Attribute.JUMP_STRENGTH);
         if (jump != null) jump.setBaseValue(0.42);
+        AttributeInstance scale = player.getAttribute(Attribute.SCALE);
+        if (scale != null) scale.setBaseValue(1.0);
 
         double cap = maxHp == null ? 20.0 : maxHp.getValue();
         player.setHealth(Math.min(cap, 20.0));
