@@ -158,6 +158,11 @@ final class RimsMatchFormat {
         return PREFIX + "毒圈已开始：seed=" + seed + "（准备 200 tick 后进入第 1 阶缩圈）";
     }
 
+    /** Feedback of {@code /pubbgame trap*}. */
+    static String trapPlaced(String itemId) {
+        return PREFIX + "已放置 " + itemId + "（20 tick 后武装）";
+    }
+
     /** Feedback of {@code /pubbgame rocket*}. */
     static String rocketFired(String itemId) {
         return PREFIX + "已发射 " + itemId;

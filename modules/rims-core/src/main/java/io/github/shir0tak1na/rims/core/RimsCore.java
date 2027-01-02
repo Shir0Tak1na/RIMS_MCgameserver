@@ -142,6 +142,7 @@ public final class RimsCore implements ModInitializer {
             RimsMapBuildHost.tick(server);
             RimsZoneHost.tick(server);
             RimsBombHost.tick(server);
+            RimsTrapHost.tick(server);
             advanceRoundLifecycle(server, tickHost);
         });
         // D-03: a participant who leaves the server during a live round is eliminated. The round must
@@ -192,6 +193,7 @@ public final class RimsCore implements ModInitializer {
             LOGGER.info("[RIMS] PUBB runtime started: {}", pubbRuntime);
             // A map build belongs to one server run; a reloaded server never resumes the previous one.
             RimsMapBuildHost.cancel();
+            RimsTrapHost.clear();
             // A fresh server instance starts from a clean round: the in-memory roster, the flow and the
             // restore guard of a reloaded server belong to the previous world (A-03).
             RimsArenaRestore.forgetInFlight();

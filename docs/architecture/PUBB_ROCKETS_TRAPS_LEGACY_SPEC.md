@@ -137,3 +137,15 @@ cleanup_owner      发射者离开/结束时清弹体；finish_expire 超时收�
 命令：`/pubbgame rocket1..rocket7`（需玩家执行，控制台会拒绝）。
 
 **未实机**：命令要求玩家朝向，本批只过了门禁（79 suites / 619 tests）与编译；实机待玩家进服。
+## 9. D7-d 已实现：四种陷阱（2027-01-02）
+
+| 类 | 职责 |
+|---|---|
+| `PubbTrapRules`（纯） | 四种陷阱的 `legacyType`（1..4）、半径（2/3/3/14）、`ARM_TICKS = 20`、item id 映射 |
+| `PubbTrapField`（纯） | 放置/逐 tick 武装/按水平半径判定触发/**每陷阱只触发一次**/按放置者清理 |
+| `RimsTrapHost`（core） | 在玩家脚下放置；每 tick 收集 arena 内非旁观/非创造玩家作为触发者；触发后按类型生效：mine 爆炸、pitfall 挖 7×7×1 坑（跳过基岩）、dread 黑暗/失明/挖掘疲劳/反胃 42、reveal 发光/缓慢 40 |
+| 命令 | `/pubbgame trap1..trap4`（需玩家执行） |
+
+**测试**（5 条）：四项规则与 20 tick 武装、武装前不触发、半径边界（mine 2/3、reveal 13）、单次触发后移除、owner 清理、非法输入。
+
+**仍未做**：cobweb 火箭（515 行蛛网规则未抽，NEEDS SPEC）；陷阱的实机验证需要玩家。

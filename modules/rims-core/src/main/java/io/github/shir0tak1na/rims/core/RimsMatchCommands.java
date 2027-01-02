@@ -8,6 +8,7 @@ import io.github.shir0tak1na.rims.api.match.MatchState;
 import io.github.shir0tak1na.rims.games.pubb.loot.PubbLootDistributor;
 import io.github.shir0tak1na.rims.games.pubb.loot.PubbLootRecipes;
 import io.github.shir0tak1na.rims.games.pubb.rocket.PubbRocketRules;
+import io.github.shir0tak1na.rims.games.pubb.trap.PubbTrapRules;
 import io.github.shir0tak1na.rims.games.pubb.zone.PubbZonePlan;
 import java.util.List;
 import java.util.Optional;
@@ -149,7 +150,15 @@ final class RimsMatchCommands {
                         .then(literal("rocket6")
                                 .executes(context -> rocket(context.getSource(), 5)))
                         .then(literal("rocket7")
-                                .executes(context -> rocket(context.getSource(), 6)))));
+                                .executes(context -> rocket(context.getSource(), 6)))
+                        .then(literal("trap1")
+                                .executes(context -> trap(context.getSource(), 0)))
+                        .then(literal("trap2")
+                                .executes(context -> trap(context.getSource(), 1)))
+                        .then(literal("trap3")
+                                .executes(context -> trap(context.getSource(), 2)))
+                        .then(literal("trap4")
+                                .executes(context -> trap(context.getSource(), 3)))));
     }
 
     /**
@@ -232,6 +241,27 @@ final class RimsMatchCommands {
             return 0;
         }
         source.sendSuccess(() -> RimsFeedback.success(RimsMatchFormat.rocketFired(type.itemId())), true);
+        return 1;
+    }
+
+    /**
+     * {@code /pubbgame trap1..trap4}: places one trap at the calling player's feet.
+     *
+     * @param source the command source, which must be a player
+     * @param index the trap, in {@link PubbTrapRules.Type} order
+     * @return {@code 1} when the trap was placed
+     */
+    private static int trap(CommandSourceStack source, int index) {
+        if (!requireGamemaster(source, "trap")) {
+            return 0;
+        }
+        if (source.getPlayer() == null) {
+            source.sendFailure(RimsFeedback.failure(RimsMatchFormat.rocketNeedsPlayer()));
+            return 0;
+        }
+        PubbTrapRules.Type type = PubbTrapRules.Type.values()[index];
+        RimsTrapHost.place(source.getPlayer(), type);
+        source.sendSuccess(() -> RimsFeedback.success(RimsMatchFormat.trapPlaced(type.itemId())), true);
         return 1;
     }
 
