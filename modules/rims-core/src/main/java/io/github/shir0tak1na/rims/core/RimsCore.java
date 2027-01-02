@@ -129,6 +129,7 @@ public final class RimsCore implements ModInitializer {
         // only thing it sees, and the predicate checks the victim the adapter was handed.
         PubbInterferenceAdapter.install(
                 (attacker, stack) -> resolvePubbTool(host, tickHost, attacker, stack),
+                attacker -> attackerAllowed(tickHost, attacker),
                 target -> targetAllowed(tickHost, target));
         // Vanilla item components are bound by the time SERVER_STARTED fires; never compile during onInitialize.
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
@@ -235,10 +236,7 @@ public final class RimsCore implements ModInitializer {
      */
     private static Optional<Tool> resolvePubbTool(RimsItemHost host, RimsTickHost tickHost,
             ServerPlayer attacker, ItemStack stack) {
-        String id = RimsParticipantIds.of(attacker);
-        MatchRosterView roster = tickHost.matchOffice().roster();
-        if (!PubbAttackGate.attackerAllowed(tickHost.matchOffice().flow().state(),
-                roster.isParticipant(id), roster.isAlive(id), RimsArenaService.inArena(attacker))) {
+        if (!attackerAllowed(tickHost, attacker)) {
             return Optional.empty();
         }
         Optional<RimsItemService> service = host.current();
@@ -246,6 +244,25 @@ public final class RimsCore implements ModInitializer {
         RimsItemIdentification identification = service.get().identify(stack);
         if (!(identification instanceof RimsItemIdentification.Valid valid)) return Optional.empty();
         return PubbInterferenceRules.fromItemId(valid.item().id().asString());
+    }
+
+    /**
+     * Attacker half of the interference gate, in one place.
+     *
+     * <p>Asked twice per hit: before the tool is resolved (a lobby swing never becomes an effect, and a
+     * projectile is only recorded when its shooter was a live participant at fire time) and again when
+     * the damage lands, so an arrow whose shooter was eliminated, quit or left the arena in between is
+     * a plain hit.</p>
+     *
+     * @param tickHost the tick host that owns the round flow and the roster
+     * @param attacker the player that swung or fired
+     * @return {@code true} when that player may use an interference weapon right now
+     */
+    private static boolean attackerAllowed(RimsTickHost tickHost, ServerPlayer attacker) {
+        String id = RimsParticipantIds.of(attacker);
+        MatchRosterView roster = tickHost.matchOffice().roster();
+        return PubbAttackGate.attackerAllowed(tickHost.matchOffice().flow().state(),
+                roster.isParticipant(id), roster.isAlive(id), RimsArenaService.inArena(attacker));
     }
 
     /**

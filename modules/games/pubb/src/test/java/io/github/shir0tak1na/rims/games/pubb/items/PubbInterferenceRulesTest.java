@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 import java.util.Random;
 import org.junit.jupiter.api.Test;
 import io.github.shir0tak1na.rims.games.pubb.items.PubbInterferenceRules.*;
@@ -75,6 +76,34 @@ class PubbInterferenceRulesTest {
                 .filter(stack -> stack != null && (stack.itemId().equals(PubbInventory.SOUL_SAND) || stack.itemId().equals(PubbInventory.SOUL_SOIL)))
                 .findFirst().orElseThrow();
         assertEquals(PubbInventory.SOUL_SOIL, replaced.itemId());
+    }
+
+    /** R-001: the delivery decides, not the attacker's hand at hit time. */
+    @Test void aProjectileHitUsesTheShotAndAMeleeHitUsesTheHand() {
+        Optional<Tool> qilinShot = Optional.of(Tool.QILIN_BOW);
+        Optional<Tool> pollutionInHand = Optional.of(Tool.POLLUTION_SWORD);
+
+        // Qilin arrow, shooter swapped to a sword: still the qilin disarm.
+        assertEquals(Optional.of(Tool.QILIN_BOW),
+                PubbInterferenceRules.hitTool(true, qilinShot, pollutionInHand));
+        // Plain arrow, shooter swapped to the qilin bow: a plain hit.
+        assertEquals(Optional.empty(),
+                PubbInterferenceRules.hitTool(true, Optional.empty(), qilinShot));
+        // Untracked projectile with a melee tool in hand: still a plain hit.
+        assertEquals(Optional.empty(),
+                PubbInterferenceRules.hitTool(true, Optional.empty(), pollutionInHand));
+        // Melee keeps reading the hand, except for the projectile-only bow.
+        assertEquals(pollutionInHand,
+                PubbInterferenceRules.hitTool(false, Optional.empty(), pollutionInHand));
+        assertEquals(Optional.empty(),
+                PubbInterferenceRules.hitTool(false, Optional.empty(), qilinShot));
+        // A recorded shot that is not a projectile weapon never fires through an arrow.
+        assertEquals(Optional.empty(),
+                PubbInterferenceRules.hitTool(true, pollutionInHand, Optional.empty()));
+        assertThrows(NullPointerException.class,
+                () -> PubbInterferenceRules.hitTool(true, null, Optional.empty()));
+        assertThrows(NullPointerException.class,
+                () -> PubbInterferenceRules.hitTool(true, Optional.empty(), null));
     }
 
     @Test void meleeEntryPointRejectsQilinAndDisarm() {

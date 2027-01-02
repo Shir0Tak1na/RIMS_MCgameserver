@@ -269,6 +269,14 @@ REQUIRED_CLASSES = {
     'io/github/shir0tak1na/rims/core/RimsArenaSnapshotArchive$PayloadCodec.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsArenaSnapshotArchive$ItemImageCodec.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsArenaSnapshotArchive$StringImageCodec.class': 'rims-core',
+    # R-002 strict decoding: an image decode is either an image or a reason, a record is loaded,
+    # skipped or rejected, and a rejected record is preserved instead of being restored empty.
+    'io/github/shir0tak1na/rims/core/RimsArenaSnapshotArchive$Decoded.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsArenaSnapshotArchive$Admission.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsArenaSnapshotArchive$Decision.class': 'rims-core',
+    # R-001 projectile weapon attribution: the weapon that fired a projectile, recorded per shot.
+    'io/github/shir0tak1na/rims/games/pubb/items/PubbProjectileWeapons.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/items/PubbProjectileWeapons$Shot.class': 'rims-pubb',
     # Opening readiness (review A-05): PREPARE every participant, then COMMIT or ABORT with rollback.
     'io/github/shir0tak1na/rims/core/RimsMatchReadiness.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsMatchReadiness$Verdict.class': 'rims-core',
@@ -307,6 +315,9 @@ REQUIRED_DATA_RESOURCES = {
     'data/rims/tags/enchantment/armor.json': 'rims-core',
     'data/rims/tags/enchantment/helmet.json': 'rims-core',
     'data/rims/tags/enchantment/boots.json': 'rims-core',
+    # 2027-01-02: the legacy tables enchanted fishing rods through #rims:fishing_rod, which the frozen
+    # set did not have; shipping it clears the last unmapped enchant group (18 -> 17 unmapped).
+    'data/rims/tags/enchantment/fishing_rod.json': 'rims-core',
     'data/rims/tags/enchantment/curse.json': 'rims-core',
     # Arena dimension: the frozen datapack's rims:arena preset, its dimension type and its world clock.
     'data/rims/dimension/arena.json': 'rims-core',

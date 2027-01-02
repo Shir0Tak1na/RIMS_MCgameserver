@@ -76,6 +76,32 @@ public final class PubbInterferenceRules {
         return new QilinResult(target.clear(slot), slot, removed, "qilin_disarm");
     }
 
+    /**
+     * Which tool one landed hit may use, given what actually delivered it.
+     *
+     * <p>The hit is resolved from the delivery, not from the attacker's hand: a projectile carries the
+     * weapon that fired it (R-001), so swapping items while the arrow flies can neither move the qilin
+     * effect onto a plain arrow nor lose it from a qilin one. A melee swing keeps reading the hand,
+     * because a swing has no earlier moment to record - but the qilin bow is projectile-only, so a
+     * melee hit can never disarm.</p>
+     *
+     * @param projectile whether the damage came from a projectile
+     * @param shotTool the weapon recorded when that projectile was fired, empty when it has none
+     * @param handTool the weapon the attacker holds right now
+     * @return the tool this hit may apply, empty for a plain hit
+     * @throws NullPointerException when an optional is {@code null}
+     */
+    public static Optional<Tool> hitTool(boolean projectile, Optional<Tool> shotTool,
+            Optional<Tool> handTool) {
+        Objects.requireNonNull(shotTool, "shotTool");
+        Objects.requireNonNull(handTool, "handTool");
+        if (projectile) {
+            // Untracked projectile, plain arrow, recorder missed the spawn: a plain hit, never a guess.
+            return shotTool.filter(tool -> tool == Tool.QILIN_BOW);
+        }
+        return handTool.filter(tool -> tool != Tool.QILIN_BOW);
+    }
+
     /** Disarm: destroys the target mainhand and offhand; consuming the attacker item stays in the adapter. */
     public static DisarmResult onDisarm(PubbPlayerInventory target, int mainhandIndex) {
         Objects.checkIndex(mainhandIndex, PubbPlayerInventory.STORAGE_SLOTS);
