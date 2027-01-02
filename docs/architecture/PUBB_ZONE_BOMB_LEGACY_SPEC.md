@@ -228,3 +228,13 @@ kill @e[type=minecraft:tnt] → Killed 11 entities     ← 投放物确实在生
 ```
 
 **仍未做**：bossbar（26.x 无 `ServerBossBar`，需走 `CustomBossEvents`）、终局的两瓶药剂（`POTION` 带 `potion_contents`）。
+### 14.1 bossbar 与药剂补齐（2027-01-02）
+
+- **bossbar**：26.x 没有 `ServerBossBar`，改用 `server.getCustomBossEvents()` 的 `CustomBossEvent`（id `rims:zone`）；
+  开圈时创建/复用、每 tick 用当前阶段剩余比例刷新进度、停止或死斗结束时 `removeAllPlayers` + `remove`，
+  避免重载后堆积多个血条。
+- **药剂**：终局的两瓶药水改为 `SPLASH_POTION` 实体 + `minecraft:potion_contents` 组件——
+  伤害药水用 `Potions.HARMING`，漂浮药水用自定义 `MobEffectInstance(LEVITATION, 200, 0)`；同样从 y=320 下落。
+
+实机：`/pubbgame zone` 后血条创建无异常（`zone started` 正常打印），`/pubbgame final` 正常开始投放。
+（血条观感与药水命中需要玩家进服确认。）

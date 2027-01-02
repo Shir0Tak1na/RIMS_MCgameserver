@@ -6,8 +6,14 @@ import io.github.shir0tak1na.rims.games.pubb.zone.PubbZoneRun;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Random;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.bossevents.CustomBossEvent;
+import net.minecraft.server.bossevents.CustomBossEvents;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
 import net.minecraft.server.level.ServerPlayer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -28,8 +34,13 @@ final class RimsZoneHost {
     /** Ticks between two particle redraws; the legacy player display ran every ten ticks. */
     static final int REDRAW_INTERVAL_TICKS = 10;
 
+    /** The saved boss bar id, so a reloaded server reuses the same bar instead of piling up new ones. */
+    private static final Identifier BAR_ID = Identifier.fromNamespaceAndPath("rims", "zone");
+
     private static PubbZoneRun run;
     private static final PubbZoneDamage DAMAGE = new PubbZoneDamage();
+    private static CustomBossEvent bar;
+    private static CustomBossEvents barOwner;
     private static int ticksSinceRedraw;
 
     private RimsZoneHost() {
@@ -54,6 +65,13 @@ final class RimsZoneHost {
         DAMAGE.clear();
         ticksSinceRedraw = 0;
         run = PubbZoneRun.start(anchorX, anchorZ, seed);
+        CustomBossEvents events = server.getCustomBossEvents();
+        barOwner = events;
+        bar = events.get(BAR_ID);
+        if (bar == null) {
+            bar = events.create(RandomSource.create(), BAR_ID, Component.literal("毒圈"));
+        }
+        bar.setProgress(1.0F);
         LOGGER.info("[RIMS] zone started: anchor={},{} seed={}", anchorX, anchorZ, seed);
         return Optional.of(run);
     }
@@ -97,6 +115,9 @@ final class RimsZoneHost {
                 player.hurtServer(level, level.damageSources().magic(), (float) damage);
             }
         }
+        if (bar != null) {
+            bar.setProgress(Math.min(1.0F, Math.max(0.0F, (float) current.ticksLeft() / phaseTicks(current))));
+        }
         if (++ticksSinceRedraw >= REDRAW_INTERVAL_TICKS) {
             ticksSinceRedraw = 0;
             PubbZoneVisual.draw(level, ring, PubbZoneVisual.Style.CURRENT);
@@ -108,6 +129,7 @@ final class RimsZoneHost {
             LOGGER.info("[RIMS] zone finished: the deathmatch ring closed");
             run = null;
             DAMAGE.clear();
+            dropBar();
         }
     }
 
@@ -120,7 +142,27 @@ final class RimsZoneHost {
         boolean had = run != null;
         run = null;
         DAMAGE.clear();
+        dropBar();
         return had;
+    }
+
+    /** The full duration of the current phase, for the bar's progress. */
+    private static int phaseTicks(PubbZoneRun current) {
+        return current.phase() == PubbZoneRun.Phase.PREPARE
+                ? PubbZoneRun.PREPARE_TICKS
+                : PubbZonePlan.shrinkTicks(current.tier());
+    }
+
+    /** Removes the bar from the saved events, if any. */
+    private static void dropBar() {
+        if (bar != null) {
+            bar.removeAllPlayers();
+            if (barOwner != null) {
+                barOwner.remove(bar);
+            }
+            bar = null;
+            barOwner = null;
+        }
     }
 
     /** {@code tier=.. phase=.. left=.. size=..} for the status line. */

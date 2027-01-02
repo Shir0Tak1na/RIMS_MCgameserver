@@ -8,8 +8,18 @@ import java.util.Optional;
 import java.util.Random;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownSplashPotion;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.core.component.DataComponents;
+import java.util.List;
+import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -144,8 +154,26 @@ final class RimsBombHost {
             case DRAGON_FIREBALL -> spawnEntity(level, EntityTypes.DRAGON_FIREBALL, drop.x(), drop.z());
             case WITHER -> spawnEntity(level, EntityTypes.WITHER, drop.x(), drop.z());
             case GHAST -> spawnEntity(level, EntityTypes.GHAST, drop.x(), drop.z());
-            default -> LOGGER.warn("[RIMS] final drop {} is not implemented yet", drop.kind());
+            case HARMING_POTION -> spawnPotion(level, drop.x(), drop.z(),
+                    PotionContents.EMPTY.withPotion(Potions.HARMING));
+            case LEVITATION_POTION -> spawnPotion(level, drop.x(), drop.z(),
+                    new PotionContents(Optional.empty(), Optional.empty(),
+                            List.of(new MobEffectInstance(MobEffects.LEVITATION, 200, 0)), Optional.empty()));
         }
+    }
+
+    /** One splash potion of the given contents, falling from the drop height. */
+    private static void spawnPotion(ServerLevel level, int x, int z, PotionContents contents) {
+        ThrownSplashPotion potion = EntityTypes.SPLASH_POTION.create(level, EntitySpawnReason.COMMAND);
+        if (potion == null) {
+            return;
+        }
+        ItemStack stack = new ItemStack(Items.SPLASH_POTION);
+        stack.set(DataComponents.POTION_CONTENTS, contents);
+        potion.setItem(stack);
+        potion.setPos(x + 0.5D, DROP_HEIGHT, z + 0.5D);
+        potion.setDeltaMovement(0.0D, DROP_FALL, 0.0D);
+        level.addFreshEntity(potion);
     }
 
     /** One entity spawned at the drop height with the legacy downward motion. */
