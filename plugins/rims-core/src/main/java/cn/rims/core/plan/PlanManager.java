@@ -309,6 +309,7 @@ public final class PlanManager {
             activePlans.remove(gameId);
             core.lobbyBar().stop(gameId);
             core.music().stopFor(core.signup().getOnlinePending(gameId));
+            core.signup().removeAllForGame(gameId);
             this.lastResult = reason;
         }
         if (game != null) {

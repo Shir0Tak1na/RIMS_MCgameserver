@@ -263,16 +263,18 @@ public final class SignupManager {
         int min = game.minPlayers();
         int max = game.maxPlayers();
         if (count < min) {
+            removeAllForGame(gameId);
             Bukkit.broadcast(Component.text(
-                "[RIMS] " + gameId.displayName() + " 报名人数不足（当前 " + count + " 人，最少需要 " + min + " 人），取消本次发车（报名名单已保留）。",
+                "[RIMS] " + gameId.displayName() + " 报名人数不足（当前 " + count + " 人，最少需要 " + min + " 人），取消本次发车，已释放报名名单。",
                 NamedTextColor.YELLOW
             ));
             ctx.reject(true);
             return false;
         }
         if (count > max) {
+            removeAllForGame(gameId);
             Bukkit.broadcast(Component.text(
-                "[RIMS] " + gameId.displayName() + " 报名人数超过上限（当前 " + count + " 人，最多 " + max + " 人），取消本次发车（报名名单已保留）。",
+                "[RIMS] " + gameId.displayName() + " 报名人数超过上限（当前 " + count + " 人，最多 " + max + " 人），取消本次发车，已释放报名名单。",
                 NamedTextColor.YELLOW
             ));
             ctx.reject(true);

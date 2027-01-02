@@ -3,6 +3,7 @@ package cn.rims.duel;
 import cn.rims.core.RimsCorePlugin;
 import cn.rims.core.game.GameId;
 import com.mojang.brigadier.Command;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import net.kyori.adventure.text.Component;
@@ -14,6 +15,7 @@ import org.bukkit.scheduler.BukkitTask;
 
 public final class DuelPlugin extends JavaPlugin {
     private DuelGame game;
+    private DuelModeGui modeGui;
     private BukkitTask tickTask;
 
     @Override
@@ -21,16 +23,22 @@ public final class DuelPlugin extends JavaPlugin {
         saveDefaultConfig();
         RimsCorePlugin core = RimsCorePlugin.get();
         this.game = new DuelGame(this, core);
+        this.modeGui = new DuelModeGui(this, core, game);
         core.games().register(game);
         core.reloads().register("RIMSDuel", this::reloadConfig);
         Bukkit.getPluginManager().registerEvents(game, this);
+        Bukkit.getPluginManager().registerEvents(modeGui, this);
         this.tickTask = Bukkit.getScheduler().runTaskTimer(this, game::tick, 1L, 1L);
 
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
             var startCmd = Commands.literal("start")
                 .requires(src -> src.getSender().hasPermission("rims.admin"))
                 .executes(ctx -> {
-                    game.broadcastModeSelector();
+                    if (ctx.getSource().getSender() instanceof Player p) {
+                        modeGui.open(p);
+                    } else {
+                        game.broadcastModeSelector();
+                    }
                     return Command.SINGLE_SUCCESS;
                 });
             for (DuelMode m : DuelMode.values()) {
@@ -40,9 +48,29 @@ public final class DuelPlugin extends JavaPlugin {
                 }));
             }
 
+            var modeCmd = Commands.literal("mode")
+                .executes(ctx -> {
+                    if (ctx.getSource().getSender() instanceof Player p) {
+                        modeGui.open(p);
+                    } else {
+                        game.broadcastModeSelector();
+                    }
+                    return Command.SINGLE_SUCCESS;
+                })
+                .then(Commands.argument("player", StringArgumentType.word())
+                    .requires(src -> src.getSender().hasPermission("rims.admin"))
+                    .executes(ctx -> {
+                        Player target = Bukkit.getPlayerExact(StringArgumentType.getString(ctx, "player"));
+                        if (target != null) {
+                            modeGui.open(target);
+                        }
+                        return Command.SINGLE_SUCCESS;
+                    }));
+
             event.registrar().register(
                 Commands.literal("duel")
                     .then(startCmd)
+                    .then(modeCmd)
                     .then(Commands.literal("join")
                         .executes(ctx -> {
                             if (ctx.getSource().getSender() instanceof Player p) {

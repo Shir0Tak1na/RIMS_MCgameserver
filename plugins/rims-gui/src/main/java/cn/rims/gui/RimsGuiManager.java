@@ -907,7 +907,7 @@ public final class RimsGuiManager implements Listener {
                 Bukkit.dispatchCommand(console, "colorparty start");
                 Bukkit.dispatchCommand(player, "colorparty join");
             }
-            case "duel" -> Bukkit.dispatchCommand(console, "duel start");
+            case "duel" -> Bukkit.dispatchCommand(player, "duel mode");
             case "fbo" -> {
                 Bukkit.dispatchCommand(console, "fbo start random");
                 Bukkit.dispatchCommand(player, "fbo join");
