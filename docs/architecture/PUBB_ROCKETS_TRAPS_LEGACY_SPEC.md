@@ -69,3 +69,49 @@ cleanup_owner      发射者离开/结束时清弹体；finish_expire 超时收�
    以及四种陷阱的完整规则表。
 2. **D7-b**：`PubbProjectile` 纯模型（位置/速度/寿命/命中判定/每弹一次效果）+ MC 载体（复用或替换 `item_display` 方案）。
 3. **D7-c**：七种火箭筒逐个实现 + 测试；**D7-d**：四种陷阱。
+## 6. D7-a-2 完成：逐条规则（2027-01-02）
+
+### 6.1 `rx_type` 编号
+
+| 编号 | 名称 | 编号 | 名称 |
+|---:|---|---:|---|
+| 1 | emt | 5 | impact（击退） |
+| 2 | shockwave | 6 | warp |
+| 3 | purifier | 7 | cluster |
+| 4 | cobweb | | |
+
+### 6.2 命中效果（`impact/*`）
+
+| 类型 | 半径 | 伤害 | 效果 | 击退 |
+|---|---:|---|---|---|
+| emt | 7 | — | 范围内玩家**全背包掉落**、怪物掉落装备 | 有（cap x1400 / y450 / mult 1） |
+| shockwave | 5 | 6.0 爆炸伤 | 缓慢 14/9、失明 14/0、黑暗 14/0 | 有（cap 1300 / 450 / 1） |
+| purifier | 6 | — | **清除所有状态效果**（玩家与怪物） | — |
+| cobweb | — | — | **515 行**，蛛网铺设（细节未抽，见 §7） | — |
+| impact | 6（伤害）/ 8（击退） | 12.0 爆炸伤 | — | 有（cap 3000 / 900 / mult 5，风吹式） |
+| warp | — | — | 把**发射者**传送回 `last_safe` 坐标 | — |
+| cluster | — | — | 原地生成 4 个 TNT（fuse 60，向 ±0.3 x/z 分散、上抛 0.3） | — |
+
+命中通用：`impact/begin` 先清飞行标记 → `impact/fx`（爆炸 emitter + end_rod + 按类型着色的 dust）→ 按 `rx_type` 分派 → `finish_expire` 收尾；
+方块命中走 `impact/block_hit`（清飞行/直接命中标记后同样进 `begin`）。
+
+### 6.3 四种陷阱（`trap/*`）
+
+| id | 类型号 | 半径 | 效果 |
+|---|---:|---:|---|
+| mine | 1 | 2 | 生成末影水晶并立刻引爆（1 点 generic 伤害） |
+| pitfall | 2 | 3 | 在 `y-5` 挖 7×7 的坑（跳过 `#pubb:trap_pit_protected`） |
+| dread | 3 | 3 | 黑暗 42、失明 42、挖掘疲劳 42、反胃 42（均 amp 0） |
+| reveal | 4 | 14 | 发光 40、缓慢 40 |
+
+- 放置：`deploy/<type>` 分配 `#next rx_trap_id`，在落点 summon `marker`（标签 `rims_trap`、`rims_trap_unarmed`），
+  写 `rx_trap_type`/`rx_trap_radius`/`rx_trap_age=0`，并用 `deploy/owner/<type>` 记录放置者（bossbar 标签 + tag）。
+- 武装：`tick/unarmed` 每 tick `age++`，**20 tick** 后摘 `unarmed` 加 `armed`。
+- 触发：`tick/armed` 按半径选人（reveal 用 `select_reveal`，其余 `select_any`），选中即 `tick/trigger` → `apply/<type>` → `cleanup/triggered`（清 owner 标签与 bossbar、kill 标记）。
+
+## 7. 仍需抽取（NEEDS SPEC）
+
+1. `impact/cobweb`（515 行）：蛛网页数的范围、替换哪些方块、是否保护 Arena 边界。
+2. `warp` 的 `last_safe` 记账位置（每 tick 记？只在安全格记？）。
+3. `impulse_target` / `knockback_wind_target` 的速度计算（`rx_cap_*`/`rx_mult` 的实际公式）。
+4. `pitfall` 的 7×7 是水平范围还是含深度、`#pubb:trap_pit_protected` 标签内容。
