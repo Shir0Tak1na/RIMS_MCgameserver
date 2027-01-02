@@ -24,7 +24,7 @@ TAG_MAP = {
     '#rims:melee_spear': '#rims:weapon',
     '#rims:shield': '#rims:armor',
 }
-KNOWN_TAGS = {'#rims:weapon','#rims:pickaxe','#rims:shovel','#rims:hoe','#rims:axe','#rims:bow','#rims:crossbow','#rims:trident','#rims:mace','#rims:armor','#rims:helmet','#rims:boots','#rims:curse'}
+KNOWN_TAGS = {'#rims:weapon','#rims:pickaxe','#rims:shovel','#rims:hoe','#rims:axe','#rims:bow','#rims:crossbow','#rims:trident','#rims:mace','#rims:armor','#rims:helmet','#rims:boots','#rims:fishing_rod','#rims:curse'}
 
 stats = collections.Counter()
 unmapped = collections.Counter()
@@ -146,10 +146,21 @@ json.dump({'schemaVersion': 2, 'id': 'rims:pubb/draw', 'entries': [
     {'pool': 'rims:pubb/legendary', 'weight': 1}]},
     open(os.path.join(OUT, 'pubb', 'draw.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
 
-print('pools', len(rows))
-print('entries', sum(r[2] for r in rows), 'with modifiers', sum(r[3] for r in rows))
+report = {
+    'schemaVersion': 1,
+    'pools': len(rows),
+    'entries': sum(r[2] for r in rows),
+    'poolsWithModifiers': sum(1 for r in rows if r[3] > 0),
+    'rows': [{'tier': r[0], 'category': r[1], 'entries': r[2], 'withModifiers': r[3], 'withCount': r[4]}
+             for r in rows],
+    'stats': dict(stats),
+    'unmapped': dict(unmapped),
+    'tag_misses': dict(tag_misses),
+}
+print('pools', report['pools'])
+print('entries', report['entries'], 'with modifiers', sum(r[3] for r in rows))
 print('stats', dict(stats))
 print('unmapped', dict(unmapped))
 print('tag misses', dict(tag_misses))
-json.dump({'stats': stats, 'unmapped': unmapped, 'tag_misses': tag_misses},
-          open(os.path.join(OUT, 'conversion-report.json'),'w',encoding='utf-8'), ensure_ascii=False, indent=2)
+json.dump(report, open(os.path.join(OUT, 'conversion-report.json'),'w',encoding='utf-8'),
+          ensure_ascii=False, indent=2)

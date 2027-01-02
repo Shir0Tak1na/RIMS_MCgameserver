@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:lure",
+    "minecraft:luck_of_the_sea",
+    "minecraft:unbreaking",
+    "minecraft:mending"
+  ]
+}

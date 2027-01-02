@@ -48,6 +48,11 @@ class EnchantmentTagResourceTest {
         groups.put("armor", ARMOR);
         groups.put("helmet", append(ARMOR, "respiration", "aqua_affinity"));
         groups.put("boots", append(ARMOR, "feather_falling", "depth_strider", "soul_speed"));
+        // The legacy loot tables enchanted fishing rods through #rims:fishing_rod; the frozen
+        // enchantment set has no such group, so the conversion dropped the modifier (the 18th unmapped
+        // item). Shipping the group is the "add the tag" decision: the modifier now survives and the
+        // rod can take its own enchantments.
+        groups.put("fishing_rod", List.of("lure", "luck_of_the_sea", "unbreaking", "mending"));
         groups.put("curse", List.of("binding_curse", "vanishing_curse"));
         return groups;
     }
@@ -86,7 +91,8 @@ class EnchantmentTagResourceTest {
 
     @Test void everyDocumentedGroupShipsAsANonReplacingEnchantmentTag() throws IOException {
         assertEquals(List.of("weapon", "pickaxe", "shovel", "hoe", "axe", "bow", "crossbow", "trident",
-                "mace", "armor", "helmet", "boots", "curse"), List.copyOf(EXPECTED.keySet()));
+                "mace", "armor", "helmet", "boots", "fishing_rod", "curse"),
+                List.copyOf(EXPECTED.keySet()));
         for (Map.Entry<String, List<String>> group : EXPECTED.entrySet()) {
             String json = read(group.getKey());
             assertTrue(normalized(json).startsWith("{\"replace\":false,\"values\":["),
