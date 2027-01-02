@@ -125,6 +125,7 @@ public final class RimsCore implements ModInitializer {
             }
             // One tick of the D3 map build, when one is running. The host logs completion itself.
             RimsMapBuildHost.tick(server);
+            RimsZoneHost.tick(server);
             advanceRoundLifecycle(server, tickHost);
         });
         // D-03: a participant who leaves the server during a live round is eliminated. The round must

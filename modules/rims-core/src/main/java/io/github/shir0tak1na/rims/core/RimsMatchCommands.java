@@ -122,7 +122,13 @@ final class RimsMatchCommands {
                         .then(literal("ring4")
                                 .executes(context -> ring(context.getSource(), 4)))
                         .then(literal("ring5")
-                                .executes(context -> ring(context.getSource(), 5)))));
+                                .executes(context -> ring(context.getSource(), 5)))
+                        .then(literal("zone")
+                                .executes(context -> zone(context.getSource())))
+                        .then(literal("zonestop")
+                                .executes(context -> zoneStop(context.getSource())))
+                        .then(literal("zonestatus")
+                                .executes(context -> zoneStatus(context.getSource())))));
     }
 
     /**
@@ -182,6 +188,37 @@ final class RimsMatchCommands {
         int size = PubbZonePlan.targetSizeMilli(tier) / PubbZonePlan.MILLI;
         source.sendSuccess(() -> RimsFeedback.success(RimsMatchFormat.borderSet(tier, size)), true);
         return 1;
+    }
+
+    /** {@code /pubbgame zone}: starts the ring timeline, damage and particle display. */
+    private static int zone(CommandSourceStack source) {
+        if (!requireGamemaster(source, "zone")) {
+            return 0;
+        }
+        long seed = System.nanoTime() % 1_000_000L;
+        if (RimsZoneHost.start(source.getServer(), seed).isEmpty()) {
+            source.sendFailure(RimsFeedback.failure(RimsMatchFormat.mapArenaMissing()));
+            return 0;
+        }
+        source.sendSuccess(() -> RimsFeedback.success(RimsMatchFormat.zoneStarted(seed)), true);
+        return 1;
+    }
+
+    /** {@code /pubbgame zonestop}: drops the ring timeline. */
+    private static int zoneStop(CommandSourceStack source) {
+        if (!requireGamemaster(source, "zonestop")) {
+            return 0;
+        }
+        boolean stopped = RimsZoneHost.stop();
+        source.sendSuccess(() -> RimsFeedback.detail(RimsMatchFormat.zoneStopped(stopped)), false);
+        return stopped ? 1 : 0;
+    }
+
+    /** {@code /pubbgame zonestatus}: tier, phase and ring size of the current zone. */
+    private static int zoneStatus(CommandSourceStack source) {
+        String status = RimsZoneHost.status();
+        source.sendSuccess(() -> RimsFeedback.detail(RimsMatchFormat.mapStatus(status)), false);
+        return RimsZoneHost.active() ? 1 : 0;
     }
 
     /**

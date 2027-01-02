@@ -190,3 +190,22 @@
 
 **尚未实现**：MC 侧适配（挂 tick、给玩家扣血、每 10 tick 重画粒子圈并画目标圈、bossbar）、`/pubbgame zone` 入口、
 轰炸区状态机与实体、终局阶段（全图投放，无地形改动）。
+### 13.1 MC 适配已接入（2027-01-02）
+
+| 部件 | 实现 |
+|---|---|
+| `RimsZoneHost`（core） | `start/server tick/stop/status`：每 tick 推进 `PubbZoneRun`；对 arena 内每个玩家按 `Ring.containsBlock` 判内外、`distanceBeyond` 取距离、`PubbZoneDamage.observe` 结算，>0 时 `hurtServer(magic)`；每 10 tick 重画当前圈（SHRINK 时同时画目标圈）；结束自动清理 |
+| 命令 | `/pubbgame zone`（随机 anchor + seed）、`zonestop`、`zonestatus` |
+| 接线 | `ServerTickEvents.END_SERVER_TICK` 里在 map build 之后调用 |
+
+**实机（26.4.1，jar `ffba39e4…`）**：
+
+```
+[RIMS] 毒圈已开始：seed=13400（准备 200 tick 后进入第 1 阶缩圈）
+[RIMS] zone: tier=1 phase=PREPARE left=94 size=481
+[RIMS] zone: tier=1 phase=SHRINK left=709 size=422     ← 15 秒后，圈已在缩
+[RIMS] zone started: anchor=-34,-53 seed=13400
+zonestop → 毒圈已停止 / zone: none
+```
+
+**尚未做**：bossbar（26.x 的 `ServerBossBar` 类名待查，本批用 `zonestatus` 代替）、轰炸区、终局阶段。

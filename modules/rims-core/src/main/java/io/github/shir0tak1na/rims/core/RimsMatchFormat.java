@@ -153,6 +153,16 @@ final class RimsMatchFormat {
         return PREFIX + "世界边界已设为第 " + tier + " 阶：边长 " + size + " 格（仅 rims:arena）";
     }
 
+    /** Feedback of {@code /pubbgame zone}: the ring timeline started. */
+    static String zoneStarted(long seed) {
+        return PREFIX + "毒圈已开始：seed=" + seed + "（准备 200 tick 后进入第 1 阶缩圈）";
+    }
+
+    /** Feedback of {@code /pubbgame zonestop}. */
+    static String zoneStopped(boolean stopped) {
+        return PREFIX + (stopped ? "毒圈已停止。" : "当前没有毒圈在跑。");
+    }
+
     /** Feedback of {@code /pubbgame ring*}: the particle ring was drawn once. */
     static String ringDrawn(int tier, int size, int receivers, int particles) {
         if (receivers == 0) {
