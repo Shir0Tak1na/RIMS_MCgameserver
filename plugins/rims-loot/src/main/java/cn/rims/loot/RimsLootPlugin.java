@@ -145,6 +145,23 @@ public final class RimsLootPlugin extends JavaPlugin {
                                 }
                                 return Command.SINGLE_SUCCESS;
                             })))
+                    .then(Commands.literal("box")
+                        .then(Commands.argument("poolId", StringArgumentType.word())
+                            .suggests((ctx, builder) -> {
+                                String rem = builder.getRemainingLowerCase();
+                                for (String pid : pools.poolIds()) {
+                                    if (pid.startsWith(rem)) builder.suggest(pid);
+                                }
+                                return builder.buildFuture();
+                            })
+                            .executes(ctx -> {
+                                if (ctx.getSource().getSender() instanceof Player p) {
+                                    String pid = StringArgumentType.getString(ctx, "poolId");
+                                    p.getInventory().addItem(registry.createDynamicLootBox(pid));
+                                    p.sendMessage(Component.text("[RIMSLoot] 已发放动态战利品箱：" + pid + "（放置后随机生成）", NamedTextColor.GREEN));
+                                }
+                                return Command.SINGLE_SUCCESS;
+                            })))
                     .then(Commands.literal("reload")
                         .executes(ctx -> {
                             reloadConfig();

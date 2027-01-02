@@ -11,6 +11,7 @@ import org.bukkit.World;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.block.Block;
+import org.bukkit.block.ShulkerBox;
 import org.bukkit.entity.Egg;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
@@ -18,10 +19,12 @@ import org.bukkit.entity.TNTPrimed;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.entity.EntityShootBowEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.CrossbowMeta;
 import org.bukkit.persistence.PersistentDataType;
@@ -31,11 +34,13 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ThreadLocalRandom;
 
 /**
  * 特色武器运行时机制监听器：
@@ -59,72 +64,147 @@ public final class RimsArtifactListener implements Listener {
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onPlaceDynamicLootBox(BlockPlaceEvent event) {
+        String poolId = registry.getLootBoxPoolId(event.getItemInHand());
+        if (poolId == null) return;
+        Block block = event.getBlockPlaced();
+        if (!(block.getState() instanceof ShulkerBox box)) return;
+
+        int rolls = switch (poolId) {
+            case "pubb_rare" -> 4;
+            case "pubb_epic" -> 5;
+            case "pubb_legendary" -> 6;
+            case "pubb_carepackage" -> 8;
+            default -> 5;
+        };
+
+        Inventory inv = box.getInventory();
+        inv.clear();
+        List<Integer> slots = new ArrayList<>(inv.getSize());
+        for (int i = 0; i < inv.getSize(); i++) slots.add(i);
+        ThreadLocalRandom rng = ThreadLocalRandom.current();
+        Collections.shuffle(slots, rng);
+
+        int filled = 0;
+        for (int i = 0; i < rolls && i < slots.size(); i++) {
+            String effectivePool = upgradePubbPool(poolId, rng);
+            ItemStack rolled = plugin.pools().roll(effectivePool);
+            if (rolled != null) {
+                inv.setItem(slots.get(i), rolled);
+                filled++;
+            }
+        }
+        box.update(true, false);
+
+        Player player = event.getPlayer();
+        player.playSound(block.getLocation(), Sound.BLOCK_SHULKER_BOX_OPEN, 0.8f, 1.3f);
+        player.sendActionBar(Component.text(
+            "动态物资箱 [" + poolId + "] 已实时生成 " + filled + " 件随机战利品！",
+            NamedTextColor.GOLD
+        ));
+    }
+
+    private static String upgradePubbPool(String basePool, ThreadLocalRandom rng) {
+        if ("pubb_rare".equals(basePool)) {
+            int r = rng.nextInt(100);
+            if (r < 90) return "pubb_rare";
+            if (r < 99) return "pubb_epic";
+            return "pubb_legendary";
+        }
+        if ("pubb_epic".equals(basePool)) {
+            return rng.nextInt(10) < 9 ? "pubb_epic" : "pubb_legendary";
+        }
+        return basePool;
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onShootRepeater(EntityShootBowEvent event) {
         if (!(event.getEntity() instanceof Player player)) return;
         ItemStack bow = event.getBow();
         String id = registry.getArtifactId(bow);
         if (!"repeater_crossbow".equals(id)) return;
 
-        int cdTicks = Math.max(1, plugin.getConfig().getInt("repeater-crossbow.cooldown-ticks", 4));
-        long now = System.currentTimeMillis();
-        long minMs = cdTicks * 50L;
-        if (now - repeaterCd.getOrDefault(player.getUniqueId(), 0L) < minMs) {
+        int cdTicks = Math.max(2, plugin.getConfig().getInt("repeater-crossbow.cooldown-ticks", 4));
+        if (player.hasCooldown(Material.CROSSBOW)) {
             event.setCancelled(true);
             return;
         }
-        repeaterCd.put(player.getUniqueId(), now);
 
         int maxMag = Math.max(1, plugin.getConfig().getInt("repeater-crossbow.magazine-size", 32));
         int current = bow.getItemMeta().getPersistentDataContainer()
             .getOrDefault(registry.ammoKey(), PersistentDataType.INTEGER, maxMag);
 
         EquipmentSlot hand = event.getHand();
-        int nextAmmo;
+        int heldSlot = player.getInventory().getHeldItemSlot();
+
         if (current > 1) {
-            // 弹匣尚有余弹：扣除 1 发，下一 tick 立即瞬装下一发
-            nextAmmo = current - 1;
-            int finalAmmo = nextAmmo;
+            // 弹匣尚有余弹：使用客户端同步冷却防止连点错位，不额外消耗背包箭矢，下一 tick 瞬装并同步背包
+            event.setConsumeItem(false);
+            player.setCooldown(Material.CROSSBOW, cdTicks);
+            int finalAmmo = current - 1;
             Bukkit.getScheduler().runTask(plugin, () -> {
                 if (!player.isOnline()) return;
                 ItemStack held = hand == EquipmentSlot.OFF_HAND
                     ? player.getInventory().getItemInOffHand()
-                    : player.getInventory().getItemInMainHand();
+                    : player.getInventory().getItem(heldSlot);
                 if (!"repeater_crossbow".equals(registry.getArtifactId(held))) return;
                 if (held.getItemMeta() instanceof CrossbowMeta cm) {
                     cm.setChargedProjectiles(List.of(new ItemStack(Material.ARROW, 1)));
                     cm.getPersistentDataContainer().set(registry.ammoKey(), PersistentDataType.INTEGER, finalAmmo);
                     held.setItemMeta(cm);
+                    if (hand == EquipmentSlot.OFF_HAND) {
+                        player.getInventory().setItemInOffHand(held);
+                    } else {
+                        player.getInventory().setItem(heldSlot, held);
+                    }
+                    player.updateInventory();
                 }
             });
             player.sendActionBar(Component.text("诸葛连弩：剩余 " + finalAmmo + " / " + maxMag, NamedTextColor.AQUA));
         } else if (current == 1) {
-            // 打出最后一发：置为 0，需玩家手动拉弦上膛
+            // 打出最后一发：置为 0，进入手动拉弦补弹状态
+            event.setConsumeItem(false);
+            player.setCooldown(Material.CROSSBOW, cdTicks);
             Bukkit.getScheduler().runTask(plugin, () -> {
                 if (!player.isOnline()) return;
                 ItemStack held = hand == EquipmentSlot.OFF_HAND
                     ? player.getInventory().getItemInOffHand()
-                    : player.getInventory().getItemInMainHand();
+                    : player.getInventory().getItem(heldSlot);
                 if (!"repeater_crossbow".equals(registry.getArtifactId(held))) return;
                 if (held.getItemMeta() instanceof CrossbowMeta cm) {
+                    cm.setChargedProjectiles(List.of());
                     cm.getPersistentDataContainer().set(registry.ammoKey(), PersistentDataType.INTEGER, 0);
                     held.setItemMeta(cm);
+                    if (hand == EquipmentSlot.OFF_HAND) {
+                        player.getInventory().setItemInOffHand(held);
+                    } else {
+                        player.getInventory().setItem(heldSlot, held);
+                    }
+                    player.updateInventory();
                 }
             });
             player.sendActionBar(Component.text("诸葛连弩：弹匣已空！请按住右键手动上膛补弹", NamedTextColor.YELLOW));
         } else {
-            // current <= 0：玩家刚刚手动上膛并打出了补弹第一发，从背包最多抽取 maxMag-1 支箭补满弹匣
+            // current <= 0：玩家手动上膛打出补弹第一发，从背包抽取最多 maxMag-1 支箭补满弹匣
+            player.setCooldown(Material.CROSSBOW, cdTicks);
             int pulled = pullArrows(player, maxMag - 1);
             if (pulled > 0) {
                 Bukkit.getScheduler().runTask(plugin, () -> {
                     if (!player.isOnline()) return;
                     ItemStack held = hand == EquipmentSlot.OFF_HAND
                         ? player.getInventory().getItemInOffHand()
-                        : player.getInventory().getItemInMainHand();
+                        : player.getInventory().getItem(heldSlot);
                     if (!"repeater_crossbow".equals(registry.getArtifactId(held))) return;
                     if (held.getItemMeta() instanceof CrossbowMeta cm) {
                         cm.setChargedProjectiles(List.of(new ItemStack(Material.ARROW, 1)));
                         cm.getPersistentDataContainer().set(registry.ammoKey(), PersistentDataType.INTEGER, pulled);
                         held.setItemMeta(cm);
+                        if (hand == EquipmentSlot.OFF_HAND) {
+                            player.getInventory().setItemInOffHand(held);
+                        } else {
+                            player.getInventory().setItem(heldSlot, held);
+                        }
+                        player.updateInventory();
                     }
                 });
                 player.sendActionBar(Component.text("诸葛连弩：已自动补满 " + pulled + " / " + maxMag + " 发！", NamedTextColor.GREEN));

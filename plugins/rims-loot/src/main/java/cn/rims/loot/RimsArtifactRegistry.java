@@ -39,6 +39,7 @@ public final class RimsArtifactRegistry {
     private final RimsLootPlugin plugin;
     private final NamespacedKey itemIdKey;
     private final NamespacedKey ammoKey;
+    private final NamespacedKey lootBoxPoolKey;
     private final File customFile;
 
     private final Map<String, Supplier<ItemStack>> builtIns = new LinkedHashMap<>();
@@ -48,6 +49,7 @@ public final class RimsArtifactRegistry {
         this.plugin = plugin;
         this.itemIdKey = new NamespacedKey(plugin, "loot_id");
         this.ammoKey = new NamespacedKey(plugin, "repeater_ammo");
+        this.lootBoxPoolKey = new NamespacedKey(plugin, "loot_box_pool");
         this.customFile = new File(plugin.getDataFolder(), "items.yml");
         registerBuiltIns();
         loadCustomItems();
@@ -55,6 +57,63 @@ public final class RimsArtifactRegistry {
 
     public NamespacedKey itemIdKey() { return itemIdKey; }
     public NamespacedKey ammoKey() { return ammoKey; }
+    public NamespacedKey lootBoxPoolKey() { return lootBoxPoolKey; }
+
+    public String getLootBoxPoolId(ItemStack item) {
+        if (item == null || !item.hasItemMeta()) return null;
+        return item.getItemMeta().getPersistentDataContainer().get(lootBoxPoolKey, PersistentDataType.STRING);
+    }
+
+    /**
+     * 创建一个「未生成战利品」的动态物资潜影盒：每次放置到世界中都会按当前战利品池实时随机生成不同内容。
+     */
+    public ItemStack createDynamicLootBox(String poolId) {
+        String key = poolId.toLowerCase(Locale.ROOT);
+        Material boxMat;
+        String title;
+        NamedTextColor color;
+        switch (key) {
+            case "pubb_rare" -> {
+                boxMat = Material.LIGHT_BLUE_SHULKER_BOX;
+                title = "PUBB 稀有物资箱 [未生成]";
+                color = NamedTextColor.AQUA;
+            }
+            case "pubb_epic" -> {
+                boxMat = Material.PURPLE_SHULKER_BOX;
+                title = "PUBB 史诗物资箱 [未生成]";
+                color = NamedTextColor.LIGHT_PURPLE;
+            }
+            case "pubb_legendary" -> {
+                boxMat = Material.YELLOW_SHULKER_BOX;
+                title = "PUBB 传说物资箱 [未生成]";
+                color = NamedTextColor.GOLD;
+            }
+            case "pubb_carepackage" -> {
+                boxMat = Material.RED_SHULKER_BOX;
+                title = "PUBB 空投补给箱 [未生成]";
+                color = NamedTextColor.RED;
+            }
+            default -> {
+                boxMat = Material.ORANGE_SHULKER_BOX;
+                title = "动态战利品箱 · " + key + " [未生成]";
+                color = NamedTextColor.YELLOW;
+            }
+        }
+        ItemStack stack = new ItemStack(boxMat, 1);
+        ItemMeta meta = stack.getItemMeta();
+        if (meta != null) {
+            meta.displayName(Component.text(title, color, TextDecoration.BOLD).decoration(TextDecoration.ITALIC, false));
+            meta.lore(List.of(
+                Component.text("绑定战利品池：" + key, NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false),
+                Component.text("当前为空箱，放置后实时随机生成战利品", NamedTextColor.GREEN).decoration(TextDecoration.ITALIC, false),
+                Component.text("每次放下的箱子内容互不相同！", NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false)
+            ));
+            meta.setEnchantmentGlintOverride(true);
+            meta.getPersistentDataContainer().set(lootBoxPoolKey, PersistentDataType.STRING, key);
+            stack.setItemMeta(meta);
+        }
+        return stack;
+    }
 
     public String getArtifactId(ItemStack item) {
         if (item == null || !item.hasItemMeta()) return null;

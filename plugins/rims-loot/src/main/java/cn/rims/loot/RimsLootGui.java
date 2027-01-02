@@ -49,12 +49,14 @@ public final class RimsLootGui implements Listener {
     private final RimsArtifactRegistry registry;
     private final LootPoolManager pools;
     private final NamespacedKey slotIdKey;
+    private final NamespacedKey dynamicBoxKey;
 
     public RimsLootGui(RimsLootPlugin plugin, RimsArtifactRegistry registry, LootPoolManager pools) {
         this.plugin = plugin;
         this.registry = registry;
         this.pools = pools;
         this.slotIdKey = new NamespacedKey(plugin, "loot_gui_id");
+        this.dynamicBoxKey = new NamespacedKey(plugin, "loot_gui_box");
     }
 
     public void openCatalog(Player player, int page) {
@@ -105,12 +107,12 @@ public final class RimsLootGui implements Listener {
 
     public void openPoolList(Player player) {
         LootHolder holder = new LootHolder(LootHolder.Kind.POOL_LIST, null, 0);
-        Inventory inv = Bukkit.createInventory(holder, 36, Component.text(
-            "RIMS 战利品池列表", NamedTextColor.GOLD, TextDecoration.BOLD
+        Inventory inv = Bukkit.createInventory(holder, 54, Component.text(
+            "RIMS 战利品池 & PUBB 动态空投箱", NamedTextColor.GOLD, TextDecoration.BOLD
         ));
         holder.inv = inv;
 
-        for (int i = 0; i < 36; i++) inv.setItem(i, filler());
+        for (int i = 0; i < 54; i++) inv.setItem(i, filler());
 
         int slot = 10;
         for (String poolId : pools.poolIds()) {
@@ -121,7 +123,8 @@ public final class RimsLootGui implements Listener {
                 Component.text("包含物品条目：" + cnt + " 项", NamedTextColor.GRAY),
                 Component.empty(),
                 Component.text("▸ 左键：编辑该池权重与开关", NamedTextColor.GREEN),
-                Component.text("▸ 右键：立即测试抽取 1 次", NamedTextColor.GOLD)
+                Component.text("▸ 右键：立即测试抽取 1 件物品", NamedTextColor.GOLD),
+                Component.text("▸ Shift+左键：领取「未生成战利品」动态潜影盒", NamedTextColor.LIGHT_PURPLE)
             ));
             ItemMeta meta = item.getItemMeta();
             if (meta != null) {
@@ -131,8 +134,29 @@ public final class RimsLootGui implements Listener {
             inv.setItem(slot++, item);
         }
 
-        inv.setItem(31, btn(Material.ARROW, "返回武器图鉴", NamedTextColor.AQUA, List.of()));
+        // 第四行：PUBB 四品质「未生成战利品」动态空投/物资箱专属快捷栏
+        putDynamicBoxBtn(inv, 29, Material.LIGHT_BLUE_SHULKER_BOX, "PUBB 稀有物资箱 [动态]", NamedTextColor.AQUA, "pubb_rare", "4 抽 · 90:9:1 逐抽升档，每次放下内容不同");
+        putDynamicBoxBtn(inv, 30, Material.PURPLE_SHULKER_BOX, "PUBB 史诗物资箱 [动态]", NamedTextColor.LIGHT_PURPLE, "pubb_epic", "5 抽 · 9:1 逐抽升档，每次放下内容不同");
+        putDynamicBoxBtn(inv, 32, Material.YELLOW_SHULKER_BOX, "PUBB 传说物资箱 [动态]", NamedTextColor.GOLD, "pubb_legendary", "6 抽 · 传说神器池，每次放下内容不同");
+        putDynamicBoxBtn(inv, 33, Material.RED_SHULKER_BOX, "PUBB 空投补给箱 [动态]", NamedTextColor.RED, "pubb_carepackage", "8 抽 · 顶级空投补给，每次放下内容不同");
+
+        inv.setItem(49, btn(Material.ARROW, "返回武器图鉴", NamedTextColor.AQUA, List.of()));
         player.openInventory(inv);
+    }
+
+    private void putDynamicBoxBtn(Inventory inv, int slot, Material mat, String title, NamedTextColor color, String poolId, String desc) {
+        ItemStack item = btn(mat, title, color, List.of(
+            Component.text(desc, NamedTextColor.GRAY),
+            Component.text("拿到的是未生成战利品的空潜影盒，放置瞬间随机生成", NamedTextColor.YELLOW),
+            Component.empty(),
+            Component.text("▸ 点击领取 1 个动态物资箱", NamedTextColor.GREEN)
+        ));
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            meta.getPersistentDataContainer().set(dynamicBoxKey, PersistentDataType.STRING, poolId);
+            item.setItemMeta(meta);
+        }
+        inv.setItem(slot, item);
     }
 
     public void openPoolEditor(Player player, String poolId, int page) {
@@ -219,9 +243,20 @@ public final class RimsLootGui implements Listener {
                 }
             }
             case POOL_LIST -> {
-                if (slot == 31) { openCatalog(player, 0); return; }
+                if (slot == 49) { openCatalog(player, 0); return; }
+                String boxPool = clicked.hasItemMeta()
+                    ? clicked.getItemMeta().getPersistentDataContainer().get(dynamicBoxKey, PersistentDataType.STRING)
+                    : null;
+                if (boxPool != null) {
+                    player.getInventory().addItem(registry.createDynamicLootBox(boxPool));
+                    player.sendMessage(Component.text("[RIMSLoot] 已领取未生成战利品的动态箱：" + boxPool + "（放下后实时随机生成）", NamedTextColor.GREEN));
+                    return;
+                }
                 if (key == null) return;
-                if (click.isRightClick()) {
+                if (click == ClickType.SHIFT_LEFT) {
+                    player.getInventory().addItem(registry.createDynamicLootBox(key));
+                    player.sendMessage(Component.text("[RIMSLoot] 已领取池 " + key + " 的动态战利品箱（每次放下随机生成）", NamedTextColor.LIGHT_PURPLE));
+                } else if (click.isRightClick()) {
                     ItemStack rolled = pools.roll(key);
                     if (rolled != null) {
                         player.getInventory().addItem(rolled);
