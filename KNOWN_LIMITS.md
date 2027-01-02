@@ -22,3 +22,5 @@
 - 战利品未支持修饰：`set_attributes` 16 项、`toggle_tooltips` 1 项在 v2 没有对应表达，转换器显式记入 `unmapped`，不会静默丢弃。
 - 生产战利品池未入库：40 个池需要按 [LOOT_AUTHORING_V2](docs/architecture/LOOT_AUTHORING_V2.md) §8.1 从 `main` 的冻结数据生成并导入 `config/rims/loot`；仓库里只有 3 个 starter 示例池。
 - 概率验收未做：目前只核对「池/条目/修饰/tag 缺失」计数，尚未做档位与类别的分布 TVD 对照（计划案 §3.3）。
+- PUBB 运行时只有弹射物记录：`PubbRuntime` 当前只持有 `PubbProjectileWeapons`；Session、毒圈、轰炸、陷阱、火箭筒、统计的运行时对象尚未建立（见 docs/architecture/PUBB_IMPLEMENTATION_AUDIT.md）。
+- 14 条 tick 链只计数：除 `pubb:game/flow` 与 `pubb:hud/tick` 外，其余链体的旧版逻辑尚未迁移。

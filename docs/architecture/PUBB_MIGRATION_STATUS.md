@@ -90,3 +90,16 @@ v1.1 组件在实机 NBT 中确认：`minecraft:enchantments` 有 sharpness 1 / 
 **实机（2027-01-02，26.4.1 专用服）**：`RUNNING` 对局内 Sh1noMio 用麒麟弓射两箭并在飞行途中换手，日志两行
 `PUBB interference tool=QILIN_BOW attacker=Sh1noMio target=RyuTak1 effect=qilin_disarm drops=0`（14:58:26 / 14:58:33），
 RyuTak1 的武器被缴械。命中时主手已不是麒麟弓，效果只能来自发射时记录的身份。
+
+## 8. PUBB 运行时所有者（D2，2027-01-02）
+
+`PubbRuntime` 是 PUBB 每服务器 run 的唯一状态所有者：`SERVER_STARTED` 创建、`SERVER_STOPPING` 幂等关闭，
+当前持有 `PubbProjectileWeapons`（R-001 的每发记录）。`PubbInterferenceAdapter` 不再保存静态记录，
+三个 Fabric 回调通过 `Supplier<PubbRuntime>` 取当前 run 的实例；`install(...)` 用静态守卫拒绝重复安装
+（Fabric 无法注销监听，重复安装会让每次命中触发两遍）。
+
+依赖方向未变：`rims-core` → `games:pubb` → `rims-api`；pubb 不 import core。
+合同与静态状态清单见 [PUBB_RUNTIME_SPINE](PUBB_RUNTIME_SPINE.md)。
+
+仍未建立（`MISSING`）：Session、毒圈、轰炸区、陷阱、火箭筒、killfeed/stats 的运行时对象——按批次逐个加入，
+不为占位而建空类。
