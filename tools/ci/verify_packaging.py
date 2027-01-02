@@ -307,6 +307,10 @@ REQUIRED_CLASSES = {
     'io/github/shir0tak1na/rims/games/pubb/zone/PubbZonePlan$Ring.class': 'rims-pubb',
     # D6: the confirmed out-of-zone damage model (time + distance, both capped, total 400%).
     'io/github/shir0tak1na/rims/games/pubb/zone/PubbZoneExposure.class': 'rims-pubb',
+    # D6-c: the ring timeline and the per-player damage accumulation.
+    'io/github/shir0tak1na/rims/games/pubb/zone/PubbZoneRun.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/zone/PubbZoneRun$Phase.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/zone/PubbZoneDamage.class': 'rims-pubb',
     # D3-c: the Minecraft half of the build and the host that owns it for one server run.
     'io/github/shir0tak1na/rims/games/pubb/runtime/PubbMapWorldSink.class': 'rims-pubb',
     # Synthetic switch-map class the compiler emits for the enum switch in rotationOf.

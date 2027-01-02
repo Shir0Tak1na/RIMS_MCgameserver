@@ -112,6 +112,24 @@ public final class PubbZonePlan {
         }
 
         /**
+         * How far a position is beyond the nearest edge, in blocks; zero inside the ring.
+         *
+         * <p>The distance term of the damage model uses this: a position one block outside the line is
+         * one block beyond it, and a position at the centre is zero rather than the centre distance.</p>
+         *
+         * @param x the position x, in blocks (not a block index)
+         * @param z the position z
+         * @return the shortest distance from {@code (x, z)} to the ring, or zero when inside
+         */
+        public double distanceBeyond(double x, double z) {
+            double dx = Math.max(0.0D, Math.max(minXMilli() / (double) MILLI - x,
+                    x - maxXMilli() / (double) MILLI));
+            double dz = Math.max(0.0D, Math.max(minZMilli() / (double) MILLI - z,
+                    z - maxZMilli() / (double) MILLI));
+            return Math.hypot(dx, dz);
+        }
+
+        /**
          * Whether a block's centre is inside the ring.
          *
          * <p>The legacy tests the player position against the milli edges, so a block whose centre is
