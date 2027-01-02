@@ -87,3 +87,6 @@ v1.1 组件在实机 NBT 中确认：`minecraft:enchantments` 有 sharpness 1 / 
 - 详细盘点：[`_migration_reports/pubb_legacy_inventory.md`](../../_migration_reports/pubb_legacy_inventory.md)（工作区，未入库）
 - 设计需求：[`_migration_reports/pubb_design_requirements.md`](../../_migration_reports/pubb_design_requirements.md)（工作区，未入库）
 - 现有实现：[`_migration_reports/pubb_current_impl.md`](../../_migration_reports/pubb_current_impl.md)（工作区，未入库）
+**实机（2027-01-02，26.4.1 专用服）**：`RUNNING` 对局内 Sh1noMio 用麒麟弓射两箭并在飞行途中换手，日志两行
+`PUBB interference tool=QILIN_BOW attacker=Sh1noMio target=RyuTak1 effect=qilin_disarm drops=0`（14:58:26 / 14:58:33），
+RyuTak1 的武器被缴械。命中时主手已不是麒麟弓，效果只能来自发射时记录的身份。

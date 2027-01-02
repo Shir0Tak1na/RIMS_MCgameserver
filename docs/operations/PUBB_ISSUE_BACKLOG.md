@@ -7,16 +7,16 @@
 
 | 项 | 状态 | 证据 |
 |---|---|---|
-| R-001 弹射物归属 | 代码 + 单测 PASS；实机见下 | `PubbProjectileWeapons` + `hitTool` + 适配器射击时记录 |
-| R-002 快照严格解码 | 代码 + 单测 PASS | `RimsArenaSnapshotArchive$Decoded` + 隔离副本 |
+| R-001 弹射物归属 | 代码 + 单测 PASS；**实机 PASS** | `PubbProjectileWeapons` + `hitTool`，2027-01-02 两发缴械 |
+| R-002 快照严格解码 | 代码 + 单测 PASS；**实机 PASS** | `Decoded` + 隔离副本，2027-01-02 `rejected=1` |
 | `#rims:fishing_rod` 附魔组 | PASS | 未映射 18 → 17（3202 → 3203 修饰、3184 → 3186 已映射） |
 | Loot 转换可复现 | PASS | `tools/loot/verify_conversion.py` 断言 40 池 / 1465 条目 / 3203 修饰 / 17 未映射 / 0 tag 缺失 |
 | Loot 生产池实机加载 | PASS | 26.4.1 专用服 `loot catalogue published: pools=40` |
 
 ## P0 — 安全基线（剩余）
 
-1. **R-001 实机验证（换手后命中）** — `NOT RUN`。需要一名玩家用麒麟弓射击、飞行途中切换主手、命中另一名玩家；预期缴械仍生效。
-2. **R-002 实机验证（损坏记录）** — `NOT RUN`。计划：一名玩家 `join` 生成记录 → 停服 → 手工破坏一个非空槽 → 启动 → 期望 `rejected=1` 且生成 `.rejected-<millis>.nbt`，玩家不被恢复、数据保留。
+1. ~~**R-001 实机验证（换手后命中）**~~ — `PASS`（2027-01-02，两发 `qilin_disarm`）。
+2. ~~**R-002 实机验证（损坏记录）**~~ — `PASS`（2027-01-02，`rejected=1` + `.rejected-<millis>.nbt` 保留原始条目与原因；同档另一条记录正常恢复）。
 3. **`set_attributes`（16 项）的 v2 表达** — `NOT RUN`。需要先定属性叠加规则，再扩 `LootModifier`。
 4. **`toggle_tooltips`（1 项）** — `NOT RUN`。先确认 26.4.1 的 tooltip 组件语义。
 

@@ -177,3 +177,12 @@ jar `084089ae…`（D-01 实现），两名 OP 玩家 `Sh1noMio` / `RyuTak1`，�
 - 加载器从不碰在线玩家的背包：记录被拒绝时玩家保留当前物品，不存在「越恢复越少」。
 
 **测试**：`RimsArenaSnapshotArchiveTest` 覆盖合法空槽、非空槽解码失败、错误槽位数量、隔离文件内容与理由、一条坏记录不影响其它记录、重复加载不覆盖隔离副本、整档隔离命名唯一。
+
+### 6.1 实机（2027-01-02，26.4.1 专用服）
+
+| 场景 | 操作 | 结果 |
+|---|---|---|
+| 非空槽位解码失败 | 两名玩家 `join` 后 `kill -9`，把一条记录里的 `minecraft:golden_apple` 换成等长的非法 id `minecraft:golden_apxxy`，重启 | `loaded=1 skipped=0 rejected=1 quarantined=false`；日志 `1 record(s) could not be decoded and were kept in arena-snapshots.rejected-1798873411174.nbt … ([RyuTak1: slot 1 does not decode: {count:15,id:"minecraft:golden_apxxy"}])` |
+| 隔离副本内容 | 解压 `.rejected-*.nbt` | 含 `RyuTak1`、坏 id 与 `reasons` 字段 |
+| 健康记录不受影响 | 同档另一条记录 | `pre-arena restore done … Sh1noMio` + `restored by the retry after respawn or reconnect`，档案回到 51 B（记录已消费） |
+| 整档不可读 | 用改长度的字符串破坏 NBT（长度前缀不匹配） | `quarantined=true (unreadable: ReportedNbtException)`，改名为 `arena-snapshots.corrupt-1798873328976.nbt`，旧副本不被覆盖 |
