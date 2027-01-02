@@ -1,0 +1,92 @@
+# PUBB 毒圈与轰炸区旧版规格（D6 前置 · 只读抽取）
+
+> 批次：**D6 前置 — 毒圈/轰炸规则抽取**（只读）
+> 来源：`main` @ `4985a3e1` 的 `data/pubb/function/zone/*`（80 个函数）与 `data/pubb/function/bomb/*`（27 个）
+> 目的：把边界算法、档位、伤害与轰炸时序抽成可实现规格。
+
+## 1. 参数与档位
+
+| 项 | 旧版值 | 出处 |
+|---|---|---|
+| 缩圈时长 `cfg_s0..s4`（秒） | **45 / 45 / 45 / 60 / 60**（×20 = 900/900/900/1200/1200 tick） | `cfg/defaults.mcfunction` |
+| 基础伤害 `#z_d0`（档位 1..6） | **10 / 50 / 75 / 100 / 125 / 150** | `zone/damage/set_base` |
+| 目标尺寸比例 | **85% / 65% / 45% / 25% / 5%**（基于 240） | `zone/planner/calc_target` |
+| 死斗 | 尺寸 0、时长 **1200 tick** | `planner/calculate` / `shrink/start` |
+
+## 2. 几何（×1000 定点）
+
+- 圆心与边长都用 **×1000** 的定点整数（`#z_cx`、`#z_s`），避免小数除法误差。
+- **锚点**：`#z_anchor_x/z = random(-120..119)`；圆心 `= (anchor * 2 + 1) * 500`，即**方块中心**（`anchor + 0.5`）。
+  这条就是「偶数/奇数边界的统一修正」：圆心永远落在方块中心，边长永远取奇数。
+- 边界：`half = s / 2`，`min = c - half`、`max = c + half`（全在 ×1000 域，判定时再换算）。
+- **目标边长**：`pt = 240 * pct / 100`；若 `pt` 为偶数则 **-1**（`calc_target` 末两行），所以 85%→204 偶→203，
+  65%→156→155，45%→108→107，25%→60→59，5%→12→11。
+
+## 3. 目标圈选址
+
+1. 允许范围：`half = (cur - pt) / 2`，`lo = anchor - half`、`hi = anchor + half`（新圈必须整体落在旧圈内），
+   再按场地钳制：`maplo = -120 + (pt-1)/2`、`maphi = 119 - (pt-1)/2`（新圈不得越出 `-120..119`）。
+2. 随机采样 10 次：`cand_x/cand_z` 各在 `[lo,hi]` 内取整；`validate`：`|cand - anchor| <= half` 且 `cand` 在 `[maplo,maphi]`。
+3. 10 次都不合法 → `fallback`：**圆心不变，只缩边**（`z_plan_fb=1`）。
+4. 选中后 `accept` 写入 `#z_plan_bx/bz/s`，`#z_has_plan=1`。
+
+## 4. 缩圈动画
+
+- `shrink/start` 记录起点 `(sx, sz, ss)` 与目标 `(tx, tz, ts)`，时长 `#z_T` 由档位取 `cfg_sN*20`（tier 6 = 1200）。
+- `shrink/tick` 每 tick `#z_t++`，把四条边（left/right/bottom/top）从起点值线性插值到目标值；`#z_t >= #z_T` 时 `shrink/finish`。
+- 插值在 ×1000 域内做，边界再落回方块坐标；`phase0_time` 与 bossbar 共用 `#z_T`。
+
+## 5. 圈外伤害
+
+```
+tcap  = min(exposure, 8000) + 4000
+amount = z_d0 * tcap * 5 / 2 / 1_000_000      # double，×1e6 定点
+```
+
+`exposure` 由 `damage/exposure.mcfunction` 用玩家在圈外的位置/时间累积（本轮未逐行抽取，标 NEEDS SPEC）；
+`damage/apply` 对 `@s` 施加伤害，`damage/clean`、`damage/clear_all` 负责清掉中毒效果类状态。
+
+## 6. 死斗（tier 6）
+
+`planner/calculate` 直接令圆心 = 锚点、尺寸 0、`#z_has_plan=1`；`zone/deathmatch.mcfunction` 把 `state` 置 7、
+`final/start`、`zone/shrink/start`，并把 bossbar 设为 1200 tick；`zone/deathmatch/wait|wait_start|shrink` 处理倒计时。
+死斗地板被掏空后，`y <= -69` 的存活者直接淘汰（`game/check`，见对局规格 §3）。
+
+## 7. 轰炸区（`bomb/*`）
+
+| 状态 | 含义 | 触发 |
+|---|---|---|
+| 0 | 空闲 | `bomb/cancel` 或 `bomb/end` |
+| 1 | 计划中，倒计时到 `bomb/mark` | `bomb/plan`：**仅当圈边长 > 24**（`#z_s > 24000`）才排程，否则 `cancel` |
+| 2 | 即将开始，`cd` 从 60/20 报时，到 0 → `begin` | `bomb/mark` |
+| 3 | 投放中，每 `#bomb_dcd` tick 一次 `drop` | `bomb/begin`：`cd=300`、actionbar「空袭开始」 |
+
+- `bomb/plan`：`span = bomb_win - 700`（结束前留 700 tick）；`cd = random(0..1000) * span / 1000 + 20`。
+- `bomb/drop`：落点 = 轰炸中心 `±12`（x/z 各 `random(-12..12)`）；`kind = random(1..2)`，1=TNT、2=火球；`dcd = 7` tick。
+- `bomb/summon`：火球从 **y=320** 生成，`ExplosionPower:4`，`Motion:(0,-1.2,0)` 下落引爆。
+- `bomb/center` + `beam*`：投放中心的可视化光柱（y=180、s=3、count=80），纯表现。
+- `bomb/tick` 里 `#bomb_fb`（1800）是保险：空投/轰炸的 `plan` 没被排上时兜底重排。
+
+## 8. 与已确认设计的对照
+
+| 方案 §4.3 设计 | 旧版实现 | 结论 |
+|---|---|---|
+| 阶段比例 85/65/45/25/5 | `calc_target` 完全一致 | ✅ |
+| 偶数边界统一 -1 | `calc_target` 的偶数 -1 + 圆心落方块中心 | ✅ |
+| 初始地图完整在安全区 | 初始圈 = 全图 240，锚点在 -120..119 | ✅ |
+| 从地图外侧向内逼近 | 采样范围 = 旧圈内 + 场地钳制 | ✅ |
+| **最终安全区 5×5** | tier 5 = 240*5% = 12 → 偶 → **11**；死斗尺寸 **0** | ⚠️ **不一致，需决策** |
+
+**最终圈尺寸必须由维护者定**：要 5×5 就得把 tier 5 的 `pct` 从 5 改成约 2.1%（240*0.021=5.04→5），
+或改成「最终阶段直接用常量 5」。旧版是 11，方案写 5，两者不能同时成立。
+
+## 9. D6 的可实现输入与 NEEDS SPEC
+
+**已确定**：几何（定点/圆心/边长/偶数修正）、目标尺寸公式、选址与兜底、缩圈插值、伤害公式与基数、
+死斗尺寸与时长、轰炸状态机与落点/间隔/实体参数。
+
+**NEEDS SPEC**：
+1. `damage/exposure`（圈外暴露量如何累积：按 tick 还是按距离）。
+2. `bomb/mark` 的轰炸中心如何选（在圈内随机？跟随缩圈？）。
+3. 最终圈尺寸：11（旧版）还是 5（方案）——**必须由维护者拍板**。
+4. `display/*` 的粒子边框（19 个函数）是否要迁移，还是改用 bossbar/客户端渲染。
