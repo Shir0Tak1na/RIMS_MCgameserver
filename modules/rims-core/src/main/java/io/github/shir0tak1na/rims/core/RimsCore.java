@@ -10,6 +10,7 @@ import io.github.shir0tak1na.rims.api.item.RimsItemIdentification;
 import io.github.shir0tak1na.rims.games.pubb.items.PubbInterferenceRules;
 import io.github.shir0tak1na.rims.games.pubb.items.PubbInterferenceRules.Tool;
 import io.github.shir0tak1na.rims.games.pubb.runtime.PubbInterferenceAdapter;
+import io.github.shir0tak1na.rims.games.pubb.runtime.PubbRuntime;
 import io.github.shir0tak1na.rims.data.item.AuthoringProblem;
 import io.github.shir0tak1na.rims.data.loot.LootPackLoader;
 import io.github.shir0tak1na.rims.services.item.RimsItemService;
@@ -45,6 +46,16 @@ public final class RimsCore implements ModInitializer {
      */
     private static final java.util.Queue<ServerPlayer> LOGIN_RETRIES =
             new java.util.concurrent.ConcurrentLinkedQueue<>();
+
+    /**
+     * The PUBB runtime of the current server run, {@code null} outside a run.
+     *
+     * <p>Owned by the composition root: created at {@code SERVER_STARTED}, closed at
+     * {@code SERVER_STOPPING}. The interference adapter is registered once per JVM and reads this
+     * through a supplier, so a reloaded server starts with a fresh runtime instead of the previous
+     * world's projectile records (S2-B).</p>
+     */
+    private static PubbRuntime pubbRuntime;
 
     /** Lists packaged module markers. */
     public static List<String> moduleIds() {
@@ -130,7 +141,8 @@ public final class RimsCore implements ModInitializer {
         PubbInterferenceAdapter.install(
                 (attacker, stack) -> resolvePubbTool(host, tickHost, attacker, stack),
                 attacker -> attackerAllowed(tickHost, attacker),
-                target -> targetAllowed(tickHost, target));
+                target -> targetAllowed(tickHost, target),
+                () -> pubbRuntime);
         // Vanilla item components are bound by the time SERVER_STARTED fires; never compile during onInitialize.
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
             // Enchantments are a data-driven registry, so it only exists once the server is running.
@@ -151,6 +163,10 @@ public final class RimsCore implements ModInitializer {
             LOGGER.info("[RIMS] pubb HUD mounted on {}: interval={} phase={} title={}",
                     RimsTickHost.HUD_CHAIN_ID, RimsTickHost.HUD_INTERVAL_TICKS,
                     RimsTickHost.HUD_PHASE_OFFSET, hud.title());
+            // The PUBB runtime belongs to this server run: a reloaded server gets a new one, never the
+            // previous world's projectile records or session state (S2-B).
+            pubbRuntime = PubbRuntime.start();
+            LOGGER.info("[RIMS] PUBB runtime started: {}", pubbRuntime);
             // A fresh server instance starts from a clean round: the in-memory roster, the flow and the
             // restore guard of a reloaded server belong to the previous world (A-03).
             RimsArenaRestore.forgetInFlight();
@@ -181,6 +197,12 @@ public final class RimsCore implements ModInitializer {
             // Whatever could not be handed back is already rewritten to the archive by the store's
             // change listener; the binding goes away with the world it belonged to.
             RimsArenaService.closeArchive();
+            // Idempotent: a failed start may reach here without a runtime, and a second call is a no-op.
+            if (pubbRuntime != null) {
+                pubbRuntime.close();
+                LOGGER.info("[RIMS] PUBB runtime closed");
+                pubbRuntime = null;
+            }
         });
     }
 

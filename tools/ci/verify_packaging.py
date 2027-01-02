@@ -277,6 +277,9 @@ REQUIRED_CLASSES = {
     # R-001 projectile weapon attribution: the weapon that fired a projectile, recorded per shot.
     'io/github/shir0tak1na/rims/games/pubb/items/PubbProjectileWeapons.class': 'rims-pubb',
     'io/github/shir0tak1na/rims/games/pubb/items/PubbProjectileWeapons$Shot.class': 'rims-pubb',
+    # S2-B: the per-server PUBB runtime owner and its lifecycle (created at SERVER_STARTED, closed at
+    # SERVER_STOPPING, never inherited by a reloaded server).
+    'io/github/shir0tak1na/rims/games/pubb/runtime/PubbRuntime.class': 'rims-pubb',
     # Opening readiness (review A-05): PREPARE every participant, then COMMIT or ABORT with rollback.
     'io/github/shir0tak1na/rims/core/RimsMatchReadiness.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsMatchReadiness$Verdict.class': 'rims-core',

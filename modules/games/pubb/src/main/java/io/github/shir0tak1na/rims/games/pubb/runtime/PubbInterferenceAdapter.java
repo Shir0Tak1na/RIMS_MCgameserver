@@ -6,8 +6,10 @@ import io.github.shir0tak1na.rims.games.pubb.items.PubbInterferenceTools;
 import io.github.shir0tak1na.rims.games.pubb.items.PubbProjectileWeapons;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Predicate;
+import java.util.function.Supplier;
 import java.util.random.RandomGenerator;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
@@ -37,12 +39,13 @@ public final class PubbInterferenceAdapter {
     private static final int ARMORY_SLOTS = 40;
 
     /**
-     * The weapon each in-flight projectile was fired with (R-001).
+     * Whether the three Fabric listeners were already registered.
      *
-     * <p>The identity has to be recorded at fire time: an arrow flies for a second or two, and reading
-     * the shooter's hand when it lands attributed the hit to whatever they had swapped to.</p>
+     * <p>Fabric has no unregister for these events, so a second {@link #install} inside one JVM would
+     * double every callback - every hit would apply the tool twice. The flag makes the install
+     * one-shot and lets a reload log the refusal instead of corrupting the round.</p>
      */
-    private static final PubbProjectileWeapons SHOTS = new PubbProjectileWeapons();
+    private static boolean installed;
 
     /**
      * Resolves the attacker's main hand to a weapon, when that hit may use one at all.
@@ -67,16 +70,30 @@ public final class PubbInterferenceAdapter {
      * @param resolver attacker-side tool resolution, already gated by the round
      * @param targetFilter whether one victim may be interfered with right now
      */
-    public static void install(ToolResolver resolver, Predicate<ServerPlayer> attackerFilter,
-            Predicate<ServerPlayer> targetFilter) {
-        ServerLivingEntityEvents.AFTER_DAMAGE.register((victim, source, baseDamage, damageTaken, blocked) -> onAfterDamage(resolver, attackerFilter, targetFilter, victim, source, damageTaken, blocked));
+    public static boolean install(ToolResolver resolver, Predicate<ServerPlayer> attackerFilter,
+            Predicate<ServerPlayer> targetFilter, Supplier<PubbRuntime> runtime) {
+        Objects.requireNonNull(runtime, "runtime");
+        if (installed) {
+            LOGGER.warn("PUBB interference adapter is already installed; the repeated install is ignored"
+                    + " (Fabric cannot unregister these listeners, a second one would double every hit)");
+            return false;
+        }
+        installed = true;
+        ServerLivingEntityEvents.AFTER_DAMAGE.register((victim, source, baseDamage, damageTaken, blocked) -> onAfterDamage(resolver, attackerFilter, targetFilter, runtime, victim, source, damageTaken, blocked));
         // R-001: a projectile carries the weapon that fired it. The identity is captured when the
         // projectile appears and dropped when it unloads, so nothing survives the shot.
-        ServerEntityEvents.ENTITY_LOAD.register((entity, world) -> onProjectileSpawned(resolver, entity, world));
-        ServerEntityEvents.ENTITY_UNLOAD.register((entity, world) -> SHOTS.forgotten(entity.getUUID()));
+        ServerEntityEvents.ENTITY_LOAD.register((entity, world) -> onProjectileSpawned(resolver, runtime, entity, world));
+        ServerEntityEvents.ENTITY_UNLOAD.register((entity, world) -> {
+            PubbRuntime current = runtime.get();
+            if (current != null && !current.closed()) {
+                current.projectiles().forgotten(entity.getUUID());
+            }
+        });
         LOGGER.info("PUBB interference adapter installed: pollution/erosion/shuffler/qilin/corruption/disarm active,"
                 + " gated to alive participants inside the arena during a running round;"
-                + " projectile hits use the weapon recorded at fire time");
+                + " projectile hits use the weapon recorded at fire time;"
+                + " per-server state lives in PubbRuntime");
+        return true;
     }
 
     /**
@@ -90,35 +107,40 @@ public final class PubbInterferenceAdapter {
      * @param entity the entity that appeared
      * @param world the level it appeared in
      */
-    static void onProjectileSpawned(ToolResolver resolver, Entity entity, ServerLevel world) {
+    static void onProjectileSpawned(ToolResolver resolver, Supplier<PubbRuntime> runtime, Entity entity,
+            ServerLevel world) {
+        PubbRuntime current = runtime.get();
+        if (current == null || current.closed()) return;
         if (!(entity instanceof Projectile projectile) || projectile.tickCount > 1) return;
         if (!(projectile.getOwner() instanceof ServerPlayer shooter)) {
-            SHOTS.forgotten(projectile.getUUID());
+            current.projectiles().forgotten(projectile.getUUID());
             return;
         }
         Optional<Tool> tool = resolver.resolve(shooter, shooter.getMainHandItem());
         if (tool.isEmpty()) {
             // No RIMS weapon in hand: forget a stale record so a reused id cannot inherit one.
-            SHOTS.forgotten(projectile.getUUID());
+            current.projectiles().forgotten(projectile.getUUID());
             return;
         }
         long tick = world.getServer() == null ? 0L : world.getServer().getTickCount();
-        SHOTS.fired(projectile.getUUID(), shooter.getUUID(), tool.get(), tick);
+        current.projectiles().fired(projectile.getUUID(), shooter.getUUID(), tool.get(), tick);
         LOGGER.debug("PUBB projectile armed projectile={} shooter={} tool={}",
                 projectile.getUUID(), shooter.getScoreboardName(), tool.get());
     }
 
     static void onAfterDamage(ToolResolver resolver, Predicate<ServerPlayer> attackerFilter,
-            Predicate<ServerPlayer> targetFilter, LivingEntity victim, DamageSource source,
-            float damageTaken, boolean blocked) {
+            Predicate<ServerPlayer> targetFilter, Supplier<PubbRuntime> runtime, LivingEntity victim,
+            DamageSource source, float damageTaken, boolean blocked) {
         if (blocked || damageTaken <= 0f || !(victim instanceof ServerPlayer target)) return;
         if (!(source.getEntity() instanceof ServerPlayer attacker) || attacker == target) return;
+        PubbRuntime current = runtime.get();
+        if (current == null || current.closed()) return;
         // R-001: a projectile hit is resolved from the shot, a melee hit from the hand.
         Entity direct = source.getDirectEntity();
         boolean projectile = direct instanceof Projectile;
         long tick = attacker.level().getServer() == null ? 0L : attacker.level().getServer().getTickCount();
         Optional<Tool> shotTool = projectile && direct != null
-                ? SHOTS.toolOf(direct.getUUID(), tick)
+                ? current.projectiles().toolOf(direct.getUUID(), tick)
                 : Optional.empty();
         Optional<Tool> tool = PubbInterferenceRules.hitTool(projectile, shotTool,
                 resolver.resolve(attacker, attacker.getMainHandItem()));
