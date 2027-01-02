@@ -43,3 +43,21 @@
 
 - 强杀进程后的数据一致性：已由 2027-01-01 的崩溃闭环验证（`knock` 见 ARENA_RESTORE_SAFETY §4.3）。
 - 自动 CI：远端 Actions 无本轮运行记录，不得写成 CI PASS。
+
+## 已完成批次（2027-01-02，全部已推送）
+
+| 批次 | 内容 | 提交 |
+|---|---|---|
+| D0 | 实施审计 + 规则可追溯表 | `a13f706e` |
+| D1 | R-001 弹射物归属、R-002 快照严格解码（前置批次完成） | `483ae5fb`、`ce42291c` 等 |
+| D2 | `PubbRuntime` 每 run 所有者 + 依赖图/合同 | `957fedb1`、`2ec1cd8e` |
+| D3 前置 | 旧版 mapgen 规格 + 31 个结构入 jar | `db20bf57`、`95892679` |
+| D3-a | `PubbMapModules`（31 模块/2477 权重）+ `PubbMapPlan`（seed 决定论） | `49f74a00` |
+| D3-b | `PubbIndoorPoints`（45 点）+ `PubbMapBuild`（tick 预算状态机） | `18225506` |
+| D3-c | `PubbMapWorldSink` + `RimsMapBuildHost` + `/pubbgame map\|mapstatus\|mapcancel`，实机 540 tick 建完整图 | `fea0cf32` |
+| D4 前置 | 旧版对局状态机规格 | `8ede15f2` |
+| D4-b | `admit/beginBuild/lobbyGo/abort`、200 tick SETTLE、中途补登记，实机 `IDLE→BUILDING→AIRDROP` | `7d6ebc51` |
+
+当前门禁：**71 suites / 580 tests / 0 failures**，`verifyModuleBoundaries` + `verifyPackaging` PASS。
+
+下一批：**D5（Loot Distribution）**——现有 Loot v2 尚未实机验证，先搭好分发层再统一修改。
