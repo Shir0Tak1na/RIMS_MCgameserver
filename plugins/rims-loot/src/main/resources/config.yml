@@ -18,8 +18,5 @@ rescue-platform:
   radius: 2
   material: "SLIME_BLOCK"
   duration-seconds: 10
-pubb-artifact-chance-percent:
-  rare: 8
-  epic: 18
-  legendary: 35
-  carepackage: 60
+pubb-ground-legacy-chance-percent: 2.0
+pubb-carepackage-artifact-count: 1

@@ -4,6 +4,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.format.TextDecoration;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -16,13 +17,24 @@ import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.inventory.meta.PotionMeta;
+import org.bukkit.potion.PotionType;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
 /**
- * PUBB 四档战利品表引擎（RARE / EPIC / LEGENDARY / CAREPACKAGE）+ 逐抽升档（90:9:1 / 9:1）+ 地面撒点与空投箱。
+ * PUBB 战利品引擎（严格对齐原数据包 draw/*.json 与 tier/*.json 爆率与 9 大品类权重）：
+ * - 地面箱（RARE=14抽 / EPIC=16抽 / LEGENDARY=18抽）：
+ *   1) 必出 1 份金属锭（offer/<tier>/metal）
+ *   2) 按原版 9 大品类精准权重 + 逐抽升档（RARE 90:9:1 / EPIC 9:1）抽取常规装备、工具、战术、材料、方块、食物、弹药、药水
+ *   3) 地面箱【不出红字神器】，仅按箱有 2.0%（142857 / 7142857）概率额外出 1 件 LEGACY 遗物
+ * - 空投箱（CAREPACKAGE）：
+ *   1) 固定 1 件神器/遗物（offer/carepackage/artifact）
+ *   2) 从 9 大品类中随机抽取 5 个不同品类，每类出 2 件传说级补给（共 10 件）
+ *   3) 必出 1 份高阶金属锭（总计 12 格）
  */
 public final class PubbLootEngine {
     public enum Tier {
@@ -43,6 +55,64 @@ public final class PubbLootEngine {
             this.label = label;
         }
     }
+
+    private enum Category {
+        WEAPON("Weapon | 武器", "#FF7A7A"),
+        ARMOR("Armor | 护甲", "#7AC7FF"),
+        TOOL("Tool | 工具", "#8BE3B0"),
+        TACTIC("Tactic | 战术物品", "#FFD166"),
+        MATERIAL("Material | 原材料", "#D4D4D4"),
+        BLOCK("Block | 方块", "#E6C79C"),
+        FOOD("Food | 食物", "#FFD27A"),
+        AMMO("Ammo | 弹药", "#FFB38A"),
+        POTION("Potion | 药水", "#D8A2FF");
+
+        final String tagLabel;
+        final String tagHex;
+
+        Category(String tagLabel, String tagHex) {
+            this.tagLabel = tagLabel;
+            this.tagHex = tagHex;
+        }
+    }
+
+    // 严格对应 data/pubb/loot_table/tier/{rare,epic,legendary}.json 9 大品类权重（总和均为 100）
+    // 顺序：WEAPON, ARMOR, TOOL, TACTIC, MATERIAL, BLOCK, FOOD, AMMO, POTION
+    private static final int[] RARE_WEIGHTS      = {9, 10, 16, 11,  7, 12, 15, 12,  8};
+    private static final int[] EPIC_WEIGHTS      = {6, 13, 13, 16, 10, 10,  9,  7, 16};
+    private static final int[] LEGENDARY_WEIGHTS = {6, 11,  9, 16, 20, 16, 10,  5,  7};
+
+    private static final PotionType[] SPLASH_POTIONS = {
+        PotionType.HEALING, PotionType.STRONG_HEALING,
+        PotionType.SWIFTNESS, PotionType.STRONG_SWIFTNESS,
+        PotionType.STRENGTH, PotionType.LONG_STRENGTH,
+        PotionType.FIRE_RESISTANCE, PotionType.LONG_FIRE_RESISTANCE,
+        PotionType.INVISIBILITY, PotionType.LONG_INVISIBILITY,
+        PotionType.REGENERATION, PotionType.STRONG_REGENERATION,
+        PotionType.SLOW_FALLING, PotionType.LEAPING,
+        PotionType.POISON, PotionType.SLOWNESS, PotionType.HARMING,
+        PotionType.WEAKNESS, PotionType.TURTLE_MASTER
+    };
+
+    private static final Material[] COMMON_MATERIALS = {
+        Material.REDSTONE, Material.QUARTZ, Material.SLIME_BALL, Material.GUNPOWDER,
+        Material.FLINT, Material.STRING, Material.COAL, Material.CHARCOAL,
+        Material.STICK, Material.LEATHER, Material.FEATHER, Material.PAPER,
+        Material.BOOK, Material.AMETHYST_SHARD, Material.LAPIS_LAZULI
+    };
+
+    private static final Material[] BUILDING_BLOCKS = {
+        Material.COBBLESTONE, Material.OAK_PLANKS, Material.STONE_BRICKS,
+        Material.DEEPSLATE_BRICKS, Material.SCAFFOLDING, Material.HAY_BLOCK,
+        Material.PACKED_ICE, Material.SOUL_SAND, Material.BRICKS
+    };
+
+    private static final Material[] REGULAR_FOODS = {
+        Material.BREAD, Material.COOKED_BEEF, Material.COOKED_PORKCHOP,
+        Material.COOKED_CHICKEN, Material.COOKED_MUTTON, Material.COOKED_SALMON,
+        Material.BAKED_POTATO, Material.GOLDEN_CARROT, Material.PUMPKIN_PIE,
+        Material.APPLE, Material.MELON_SLICE, Material.HONEY_BOTTLE, Material.CHORUS_FRUIT
+    };
 
     private final PubbItemSystem items;
     private final List<Location> placedBoxes = new ArrayList<>();
@@ -130,7 +200,7 @@ public final class PubbLootEngine {
         if (block.getState() instanceof ShulkerBox box) {
             TextColor tc = TextColor.fromHexString(tier.hex);
             box.customName(Component.text(tier.label, tc != null ? tc : tier.color, TextDecoration.BOLD));
-            // 必须先 update 提交自定义名称，再向最新 BlockState 填充战利品，否则快照 update 会把箱子覆写为空！
+            // 必须先 update 提交自定义名称，再向实时 BlockState 写入战利品，否则快照会覆写为空
             box.update(true, false);
             if (block.getState() instanceof ShulkerBox liveBox) {
                 fillLoot(liveBox.getInventory(), tier);
@@ -141,76 +211,99 @@ public final class PubbLootEngine {
         return false;
     }
 
-    /**
-     * 严格对齐原数据包抽数与逐抽升档规则：
-     * RARE=14 抽 (90:9:1) / EPIC=16 抽 (9:1) / LEGENDARY=18 抽 / CAREPACKAGE=12 抽（保底 2 神器）。
-     */
     private void fillLoot(Inventory inv, Tier baseTier) {
         ThreadLocalRandom rng = ThreadLocalRandom.current();
-        int rolls = switch (baseTier) {
-            case RARE -> 14;
-            case EPIC -> 16;
-            case LEGENDARY -> 18;
-            case CAREPACKAGE -> 12;
-        };
-
         List<Integer> slots = new ArrayList<>(inv.getSize());
         for (int s = 0; s < inv.getSize(); s++) slots.add(s);
-        java.util.Collections.shuffle(slots, rng);
+        Collections.shuffle(slots, rng);
 
         int idx = 0;
-        // 空投箱保底 2 件高阶神器
         if (baseTier == Tier.CAREPACKAGE) {
-            for (int g = 0; g < 2 && idx < slots.size(); g++) {
-                ItemStack art = PubbLootBridge.tryRollArtifact(Tier.CAREPACKAGE);
+            // 1. 固定 1 件（可配置）神器/遗物（data/pubb/loot_table/offer/carepackage/artifact.json）
+            int artCount = PubbLootBridge.carePackageArtifactCount();
+            for (int a = 0; a < artCount && idx < slots.size(); a++) {
+                ItemStack art = PubbLootBridge.rollCarePackageArtifact();
                 if (art != null) {
                     inv.setItem(slots.get(idx++), art);
                 }
             }
+            // 2. 从 9 大品类中任选 5 个不同品类，每类出 2 件传说级补给
+            List<Category> cats = new ArrayList<>(List.of(Category.values()));
+            Collections.shuffle(cats, rng);
+            for (int c = 0; c < 5 && idx < slots.size(); c++) {
+                Category cat = cats.get(c);
+                for (int k = 0; k < 2 && idx < slots.size(); k++) {
+                    ItemStack item = rollCategoryItem(cat, Tier.LEGENDARY, rng);
+                    if (item != null) {
+                        inv.setItem(slots.get(idx++), appendTagsIfMissing(item, Tier.LEGENDARY, cat));
+                    }
+                }
+            }
+            // 3. 必出 1 份高阶金属锭
+            if (idx < slots.size()) {
+                inv.setItem(slots.get(idx++), appendTagsIfMissing(rollMetal(Tier.CAREPACKAGE, rng), Tier.LEGENDARY, Category.MATERIAL));
+            }
+            return;
         }
 
-        for (int i = idx; i < rolls && i < slots.size(); i++) {
+        // 地面箱（RARE / EPIC / LEGENDARY）：
+        // Pool 1: 必出 1 份金属锭（offer/<tier>/metal）
+        if (idx < slots.size()) {
+            inv.setItem(slots.get(idx++), appendTagsIfMissing(rollMetal(baseTier, rng), baseTier, Category.MATERIAL));
+        }
+
+        // Pool 2: 14 / 16 / 18 抽，严格按原版 9 类权重 + 逐抽升档（RARE 90:9:1 / EPIC 9:1）
+        int rolls = switch (baseTier) {
+            case RARE -> 14;
+            case EPIC -> 16;
+            case LEGENDARY -> 18;
+            default -> 14;
+        };
+        int[] weights = switch (baseTier) {
+            case RARE -> RARE_WEIGHTS;
+            case EPIC -> EPIC_WEIGHTS;
+            default -> LEGENDARY_WEIGHTS;
+        };
+        for (int i = 0; i < rolls && idx < slots.size(); i++) {
+            Category cat = pickWeightedCategory(weights, rng);
             Tier effective = upgradeTier(baseTier, rng);
-            ItemStack item = rollSingleItem(effective, rng);
+            ItemStack item = rollCategoryItem(cat, effective, rng);
             if (item != null) {
-                inv.setItem(slots.get(i), appendTierTagIfMissing(item, effective));
+                inv.setItem(slots.get(idx++), appendTagsIfMissing(item, effective, cat));
+            }
+        }
+
+        // Pool 3: 原版 draw/{rare,epic,legendary}.json 额外遗物池：按箱计算 2.0%（142857 / 7142857）概率出 1 件 LEGACY 遗物
+        double legacyChance = PubbLootBridge.groundLegacyChancePercent();
+        if (idx < slots.size() && legacyChance > 0 && rng.nextDouble(100.0) < legacyChance) {
+            ItemStack legacy = rollLegacyItem(rng);
+            if (legacy != null) {
+                inv.setItem(slots.get(idx), legacy);
             }
         }
     }
 
-    private static ItemStack appendTierTagIfMissing(ItemStack item, Tier tier) {
-        ItemMeta meta = item.getItemMeta();
-        if (meta == null) return item;
-        List<Component> lore = meta.lore() == null ? new ArrayList<>() : new ArrayList<>(meta.lore());
-        boolean hasTag = lore.stream().anyMatch(c -> {
-            String s = net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(c);
-            return s.contains("| 稀有") || s.contains("| 史诗") || s.contains("| 传说") || s.contains("| 神器") || s.contains("| 遗物");
-        });
-        if (!hasTag) {
-            TextColor tc = TextColor.fromHexString(tier.hex);
-            lore.add(Component.text(tier.label, tc != null ? tc : tier.color, TextDecoration.BOLD).decoration(TextDecoration.ITALIC, false));
-            lore.add(categoryTag(item.getType()));
-            meta.lore(lore);
-            item.setItemMeta(meta);
+    private ItemStack rollLegacyItem(ThreadLocalRandom rng) {
+        // 原版 11 件 LEGACY 遗物：优先从 RIMSLoot（如锭刀）或 PUBB 6 种干扰武器中等权抽取
+        int pick = rng.nextInt(7);
+        if (pick == 0) {
+            ItemStack ingotSword = PubbLootBridge.rollLegacyIngotSword();
+            if (ingotSword != null) return ingotSword;
         }
-        return item;
+        PubbItemSystem.InterfereType[] inf = PubbItemSystem.InterfereType.values();
+        ItemStack stack = items.createInterfere(inf[rng.nextInt(inf.length)]);
+        return appendLegacyTag(stack);
     }
 
-    private static Component categoryTag(Material m) {
-        String n = m.name();
-        if (n.endsWith("_SWORD") || n.endsWith("_AXE") || n.equals("BOW") || n.equals("CROSSBOW") || n.equals("TRIDENT") || n.equals("MACE")) {
-            return Component.text("Weapon | 武器", TextColor.fromHexString("#FF7A7A")).decoration(TextDecoration.ITALIC, false);
+    private static Category pickWeightedCategory(int[] weights, ThreadLocalRandom rng) {
+        int r = rng.nextInt(100);
+        int acc = 0;
+        Category[] cats = Category.values();
+        for (int i = 0; i < cats.length; i++) {
+            acc += weights[i];
+            if (r < acc) return cats[i];
         }
-        if (n.endsWith("_HELMET") || n.endsWith("_CHESTPLATE") || n.endsWith("_LEGGINGS") || n.endsWith("_BOOTS") || n.equals("SHIELD") || n.equals("ELYTRA")) {
-            return Component.text("Armor | 护甲", TextColor.fromHexString("#7AC7FF")).decoration(TextDecoration.ITALIC, false);
-        }
-        if (m.isEdible()) {
-            return Component.text("Food | 食物", TextColor.fromHexString("#FFD27A")).decoration(TextDecoration.ITALIC, false);
-        }
-        if (n.endsWith("_PICKAXE") || n.endsWith("_SHOVEL") || n.equals("SHEARS") || n.equals("COMPASS")) {
-            return Component.text("Tool | 工具", TextColor.fromHexString("#8BE3B0")).decoration(TextDecoration.ITALIC, false);
-        }
-        return Component.text("Supply | 补给", TextColor.fromHexString("#C5B3FF")).decoration(TextDecoration.ITALIC, false);
+        return Category.WEAPON;
     }
 
     private static Tier upgradeTier(Tier base, ThreadLocalRandom rng) {
@@ -226,57 +319,250 @@ public final class PubbLootEngine {
         return base;
     }
 
-    private ItemStack rollSingleItem(Tier tier, ThreadLocalRandom rng) {
-        ItemStack artifact = PubbLootBridge.tryRollArtifact(tier);
-        if (artifact != null) {
-            return artifact;
-        }
-        int cat = rng.nextInt(10);
-        return switch (cat) {
-            case 0 -> switch (tier) { // 武器
-                case RARE -> new ItemStack(Material.STONE_SWORD);
-                case EPIC -> new ItemStack(Material.IRON_SWORD);
-                case LEGENDARY -> enchanted(Material.DIAMOND_SWORD, Enchantment.SHARPNESS, 2);
-                case CAREPACKAGE -> enchanted(Material.NETHERITE_SWORD, Enchantment.SHARPNESS, 3);
-            };
-            case 1 -> switch (tier) { // 护甲
-                case RARE -> new ItemStack(Material.CHAINMAIL_CHESTPLATE);
-                case EPIC -> new ItemStack(Material.IRON_CHESTPLATE);
-                case LEGENDARY -> enchanted(Material.DIAMOND_CHESTPLATE, Enchantment.PROTECTION, 2);
-                case CAREPACKAGE -> enchanted(Material.NETHERITE_CHESTPLATE, Enchantment.PROTECTION, 3);
-            };
-            case 2 -> switch (tier) { // 远程与弹药
-                case RARE -> new ItemStack(Material.BOW);
-                case EPIC -> new ItemStack(Material.CROSSBOW);
-                case LEGENDARY -> enchanted(Material.BOW, Enchantment.POWER, 2);
-                case CAREPACKAGE -> enchanted(Material.CROSSBOW, Enchantment.QUICK_CHARGE, 3);
-            };
-            case 3 -> new ItemStack(Material.ARROW, rng.nextInt(8, 25)); // 弹药
-            case 4 -> { // 异色食物
-                Material food = PubbItemSystem.BASE_FOODS.get(rng.nextInt(PubbItemSystem.BASE_FOODS.size()));
-                PubbItemSystem.FoodVariant[] vars = PubbItemSystem.FoodVariant.values();
-                yield items.createTintedFood(food, vars[rng.nextInt(vars.length)]);
+    private static ItemStack rollMetal(Tier tier, ThreadLocalRandom rng) {
+        int r = rng.nextInt(10);
+        return switch (tier) {
+            case RARE -> {
+                if (r < 3) yield new ItemStack(Material.COPPER_INGOT, rng.nextInt(1, 9));
+                if (r < 6) yield new ItemStack(Material.IRON_INGOT, rng.nextInt(1, 9));
+                if (r < 8) yield new ItemStack(Material.GOLD_INGOT, rng.nextInt(1, 9));
+                yield new ItemStack(Material.DIAMOND, rng.nextInt(1, 5));
             }
-            case 5 -> new ItemStack(Material.GOLDEN_APPLE, tier == Tier.CAREPACKAGE ? 3 : 1); // 回复
-            case 6 -> new ItemStack(Material.COBBLESTONE, rng.nextInt(16, 49)); // 方块
-            case 7 -> new ItemStack(Material.ENDER_PEARL, rng.nextInt(1, 3)); // 战术
-            case 8 -> { // 火箭筒 / 陷阱
-                if (tier == Tier.LEGENDARY || tier == Tier.CAREPACKAGE) {
-                    PubbItemSystem.RocketType[] r = PubbItemSystem.RocketType.values();
-                    yield items.createRocket(r[rng.nextInt(r.length)]);
-                } else {
-                    PubbItemSystem.TrapType[] t = PubbItemSystem.TrapType.values();
-                    yield items.createTrap(t[rng.nextInt(t.length)]);
-                }
+            case EPIC -> {
+                if (r < 2) yield new ItemStack(Material.COPPER_INGOT, rng.nextInt(2, 10));
+                if (r < 5) yield new ItemStack(Material.IRON_INGOT, rng.nextInt(2, 10));
+                if (r < 8) yield new ItemStack(Material.GOLD_INGOT, rng.nextInt(2, 10));
+                yield new ItemStack(Material.DIAMOND, rng.nextInt(2, 7));
             }
-            default -> { // 背包干扰 / 追踪指针
-                if (rng.nextInt(3) == 0) {
-                    yield items.createTracker();
-                }
-                PubbItemSystem.InterfereType[] inf = PubbItemSystem.InterfereType.values();
-                yield items.createInterfere(inf[rng.nextInt(inf.length)]);
+            case LEGENDARY -> {
+                if (r < 3) yield new ItemStack(Material.IRON_INGOT, rng.nextInt(4, 13));
+                if (r < 6) yield new ItemStack(Material.GOLD_INGOT, rng.nextInt(4, 13));
+                if (r < 9) yield new ItemStack(Material.DIAMOND, rng.nextInt(3, 9));
+                yield new ItemStack(Material.NETHERITE_SCRAP, rng.nextInt(1, 3));
+            }
+            case CAREPACKAGE -> {
+                if (r < 5) yield new ItemStack(Material.DIAMOND, rng.nextInt(4, 10));
+                if (r < 8) yield new ItemStack(Material.GOLD_INGOT, rng.nextInt(8, 17));
+                yield new ItemStack(Material.NETHERITE_INGOT, rng.nextInt(1, 3));
             }
         };
+    }
+
+    private ItemStack rollCategoryItem(Category cat, Tier tier, ThreadLocalRandom rng) {
+        return switch (cat) {
+            case WEAPON -> rollWeapon(tier, rng);
+            case ARMOR -> rollArmor(tier, rng);
+            case TOOL -> rollTool(tier, rng);
+            case TACTIC -> rollTactic(tier, rng);
+            case MATERIAL -> rollMaterial(tier, rng);
+            case BLOCK -> rollBlock(tier, rng);
+            case FOOD -> rollFood(tier, rng);
+            case AMMO -> rollAmmo(tier, rng);
+            case POTION -> rollPotion(tier, rng);
+        };
+    }
+
+    private static ItemStack rollWeapon(Tier tier, ThreadLocalRandom rng) {
+        int r = rng.nextInt(6);
+        return switch (tier) {
+            case RARE -> switch (r) {
+                case 0 -> new ItemStack(Material.STONE_SWORD);
+                case 1 -> new ItemStack(Material.IRON_SWORD);
+                case 2 -> new ItemStack(Material.STONE_AXE);
+                case 3 -> new ItemStack(Material.IRON_AXE);
+                case 4 -> new ItemStack(Material.BOW);
+                default -> new ItemStack(Material.CROSSBOW);
+            };
+            case EPIC -> switch (r) {
+                case 0 -> enchanted(Material.IRON_SWORD, Enchantment.SHARPNESS, 1);
+                case 1 -> new ItemStack(Material.DIAMOND_SWORD);
+                case 2 -> enchanted(Material.IRON_AXE, Enchantment.SHARPNESS, 1);
+                case 3 -> new ItemStack(Material.DIAMOND_AXE);
+                case 4 -> enchanted(Material.BOW, Enchantment.POWER, 1);
+                default -> enchanted(Material.CROSSBOW, Enchantment.QUICK_CHARGE, 1);
+            };
+            default -> switch (r) {
+                case 0 -> enchanted(Material.DIAMOND_SWORD, Enchantment.SHARPNESS, 2);
+                case 1 -> enchanted(Material.NETHERITE_SWORD, Enchantment.SHARPNESS, 2);
+                case 2 -> enchanted(Material.DIAMOND_AXE, Enchantment.SHARPNESS, 2);
+                case 3 -> enchanted(Material.BOW, Enchantment.POWER, 3);
+                case 4 -> enchanted(Material.CROSSBOW, Enchantment.QUICK_CHARGE, 2);
+                default -> new ItemStack(Material.TRIDENT);
+            };
+        };
+    }
+
+    private static ItemStack rollArmor(Tier tier, ThreadLocalRandom rng) {
+        int piece = rng.nextInt(5);
+        if (piece == 4) return new ItemStack(Material.SHIELD);
+        return switch (tier) {
+            case RARE -> switch (piece) {
+                case 0 -> new ItemStack(rng.nextBoolean() ? Material.CHAINMAIL_HELMET : Material.IRON_HELMET);
+                case 1 -> new ItemStack(rng.nextBoolean() ? Material.CHAINMAIL_CHESTPLATE : Material.IRON_CHESTPLATE);
+                case 2 -> new ItemStack(rng.nextBoolean() ? Material.CHAINMAIL_LEGGINGS : Material.IRON_LEGGINGS);
+                default -> new ItemStack(rng.nextBoolean() ? Material.CHAINMAIL_BOOTS : Material.IRON_BOOTS);
+            };
+            case EPIC -> switch (piece) {
+                case 0 -> enchanted(Material.IRON_HELMET, Enchantment.PROTECTION, 1);
+                case 1 -> enchanted(Material.IRON_CHESTPLATE, Enchantment.PROTECTION, 2);
+                case 2 -> new ItemStack(Material.DIAMOND_LEGGINGS);
+                default -> new ItemStack(Material.DIAMOND_BOOTS);
+            };
+            default -> switch (piece) {
+                case 0 -> enchanted(Material.DIAMOND_HELMET, Enchantment.PROTECTION, 2);
+                case 1 -> enchanted(Material.DIAMOND_CHESTPLATE, Enchantment.PROTECTION, 2);
+                case 2 -> enchanted(Material.DIAMOND_LEGGINGS, Enchantment.PROTECTION, 2);
+                default -> enchanted(Material.NETHERITE_BOOTS, Enchantment.FEATHER_FALLING, 3);
+            };
+        };
+    }
+
+    private static ItemStack rollTool(Tier tier, ThreadLocalRandom rng) {
+        int r = rng.nextInt(5);
+        return switch (tier) {
+            case RARE -> switch (r) {
+                case 0 -> new ItemStack(Material.STONE_PICKAXE);
+                case 1 -> new ItemStack(Material.IRON_PICKAXE);
+                case 2 -> new ItemStack(Material.IRON_SHOVEL);
+                case 3 -> new ItemStack(Material.SHEARS);
+                default -> new ItemStack(Material.SPYGLASS);
+            };
+            case EPIC -> switch (r) {
+                case 0 -> enchanted(Material.IRON_PICKAXE, Enchantment.EFFICIENCY, 2);
+                case 1 -> new ItemStack(Material.DIAMOND_PICKAXE);
+                case 2 -> enchanted(Material.IRON_SHOVEL, Enchantment.EFFICIENCY, 2);
+                case 3 -> enchanted(Material.SHEARS, Enchantment.EFFICIENCY, 2);
+                default -> new ItemStack(Material.FLINT_AND_STEEL);
+            };
+            default -> switch (r) {
+                case 0 -> enchanted(Material.DIAMOND_PICKAXE, Enchantment.EFFICIENCY, 3);
+                case 1 -> enchanted(Material.NETHERITE_PICKAXE, Enchantment.EFFICIENCY, 2);
+                case 2 -> enchanted(Material.DIAMOND_SHOVEL, Enchantment.EFFICIENCY, 3);
+                case 3 -> new ItemStack(Material.FISHING_ROD);
+                default -> new ItemStack(Material.FLINT_AND_STEEL);
+            };
+        };
+    }
+
+    private ItemStack rollTactic(Tier tier, ThreadLocalRandom rng) {
+        // 对齐 data/pubb/loot_table/offer/*/tactic.json 的常规战术与特色战术比例
+        int r = rng.nextInt(100);
+        if (r < 18) return new ItemStack(Material.ENDER_PEARL, rng.nextInt(1, 5));
+        if (r < 30) {
+            Material[] buckets = {Material.WATER_BUCKET, Material.LAVA_BUCKET, Material.MILK_BUCKET, Material.POWDER_SNOW_BUCKET};
+            return new ItemStack(buckets[rng.nextInt(buckets.length)]);
+        }
+        if (r < 42) return new ItemStack(Material.TNT, rng.nextInt(1, tier == Tier.LEGENDARY ? 10 : 6));
+        if (r < 52) return new ItemStack(Material.LADDER, rng.nextInt(4, 17));
+        if (r < 60) return new ItemStack(Material.OAK_BOAT);
+        if (r < 68) return new ItemStack(Material.COBWEB, rng.nextInt(1, 5));
+        if (r < 76) return new ItemStack(Material.WIND_CHARGE, rng.nextInt(2, 7));
+        if (r < 84) {
+            // 原版 4 种落地式陷阱
+            PubbItemSystem.TrapType[] traps = PubbItemSystem.TrapType.values();
+            return items.createTrap(traps[rng.nextInt(traps.length)]);
+        }
+        if (r < 90) return items.createTracker();
+        if (r < 96) {
+            // 低权重特色战术道具（筑墙砖/铺路蛋/救援平台/蘑菇）
+            ItemStack tacticArtifact = PubbLootBridge.rollTacticItem();
+            if (tacticArtifact != null) return tacticArtifact;
+            return new ItemStack(Material.ENDER_PEARL, 2);
+        }
+        // 仅高阶战术小概率出火箭筒（4%）
+        if (tier == Tier.LEGENDARY || tier == Tier.EPIC) {
+            PubbItemSystem.RocketType[] rockets = PubbItemSystem.RocketType.values();
+            return items.createRocket(rockets[rng.nextInt(rockets.length)]);
+        }
+        return new ItemStack(Material.FLINT_AND_STEEL);
+    }
+
+    private static ItemStack rollMaterial(Tier tier, ThreadLocalRandom rng) {
+        Material m = COMMON_MATERIALS[rng.nextInt(COMMON_MATERIALS.length)];
+        int max = switch (tier) {
+            case RARE -> 6;
+            case EPIC -> 10;
+            default -> 16;
+        };
+        if (tier == Tier.LEGENDARY && rng.nextInt(5) == 0) {
+            return new ItemStack(Material.REDSTONE_BLOCK, rng.nextInt(1, 4));
+        }
+        return new ItemStack(m, rng.nextInt(1, max + 1));
+    }
+
+    private static ItemStack rollBlock(Tier tier, ThreadLocalRandom rng) {
+        if (tier == Tier.LEGENDARY && rng.nextInt(6) == 0) {
+            return new ItemStack(Material.OBSIDIAN, rng.nextInt(4, 13));
+        }
+        Material m = BUILDING_BLOCKS[rng.nextInt(BUILDING_BLOCKS.length)];
+        return new ItemStack(m, rng.nextInt(16, 49));
+    }
+
+    private ItemStack rollFood(Tier tier, ThreadLocalRandom rng) {
+        int r = rng.nextInt(100);
+        if (r < 12) {
+            // 异色食物（迅食/丰食/奇食）
+            Material base = PubbItemSystem.BASE_FOODS.get(rng.nextInt(PubbItemSystem.BASE_FOODS.size()));
+            PubbItemSystem.FoodVariant[] vars = PubbItemSystem.FoodVariant.values();
+            return items.createTintedFood(base, vars[rng.nextInt(vars.length)]);
+        }
+        if (r < (tier == Tier.LEGENDARY ? 32 : (tier == Tier.EPIC ? 22 : 16))) {
+            return new ItemStack(Material.GOLDEN_APPLE, tier == Tier.LEGENDARY ? rng.nextInt(1, 4) : 1);
+        }
+        Material food = REGULAR_FOODS[rng.nextInt(REGULAR_FOODS.length)];
+        int maxStack = Math.min(food.getMaxStackSize(), rng.nextInt(2, 9));
+        return new ItemStack(food, Math.max(1, maxStack));
+    }
+
+    private static ItemStack rollAmmo(Tier tier, ThreadLocalRandom rng) {
+        int r = rng.nextInt(10);
+        if (r < 6) return new ItemStack(Material.ARROW, rng.nextInt(8, tier == Tier.LEGENDARY ? 33 : 21));
+        if (r < 8) return new ItemStack(Material.SPECTRAL_ARROW, rng.nextInt(4, 13));
+        return new ItemStack(Material.FIREWORK_ROCKET, rng.nextInt(2, 7));
+    }
+
+    private static ItemStack rollPotion(Tier tier, ThreadLocalRandom rng) {
+        if (rng.nextInt(4) == 0) {
+            return new ItemStack(Material.EXPERIENCE_BOTTLE, rng.nextInt(1, tier == Tier.RARE ? 9 : 17));
+        }
+        boolean lingering = rng.nextInt(6) == 0;
+        ItemStack pot = new ItemStack(lingering ? Material.LINGERING_POTION : Material.SPLASH_POTION, 1);
+        if (pot.getItemMeta() instanceof PotionMeta pm) {
+            pm.setBasePotionType(SPLASH_POTIONS[rng.nextInt(SPLASH_POTIONS.length)]);
+            pot.setItemMeta(pm);
+        }
+        return pot;
+    }
+
+    private static ItemStack appendTagsIfMissing(ItemStack item, Tier tier, Category cat) {
+        ItemMeta meta = item.getItemMeta();
+        if (meta == null) return item;
+        List<Component> lore = meta.lore() == null ? new ArrayList<>() : new ArrayList<>(meta.lore());
+        boolean hasTier = lore.stream().anyMatch(c -> {
+            String s = PlainTextComponentSerializer.plainText().serialize(c);
+            return s.contains("| 稀有") || s.contains("| 史诗") || s.contains("| 传说")
+                || s.contains("| 神器") || s.contains("| 遗物") || s.contains("| 异色");
+        });
+        if (!hasTier) {
+            TextColor tc = TextColor.fromHexString(tier.hex);
+            lore.add(Component.text(tier.label, tc != null ? tc : tier.color, TextDecoration.BOLD).decoration(TextDecoration.ITALIC, false));
+            TextColor cc = TextColor.fromHexString(cat.tagHex);
+            lore.add(Component.text(cat.tagLabel, cc != null ? cc : NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
+            meta.lore(lore);
+            item.setItemMeta(meta);
+        }
+        return item;
+    }
+
+    private static ItemStack appendLegacyTag(ItemStack item) {
+        ItemMeta meta = item.getItemMeta();
+        if (meta == null) return item;
+        List<Component> lore = meta.lore() == null ? new ArrayList<>() : new ArrayList<>(meta.lore());
+        lore.add(Component.text("LEGACY | 遗物", TextColor.color(0x00E5C7), TextDecoration.BOLD).decoration(TextDecoration.ITALIC, false));
+        lore.add(Component.text("Weapon | 武器", TextColor.color(0xFF7A7A)).decoration(TextDecoration.ITALIC, false));
+        meta.lore(lore);
+        item.setItemMeta(meta);
+        return item;
     }
 
     private static ItemStack enchanted(Material mat, Enchantment ench, int level) {
