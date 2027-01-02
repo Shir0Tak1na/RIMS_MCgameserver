@@ -284,6 +284,17 @@ public final class BridgeGame implements RimsGame, Listener {
             return;
         }
 
+        if (state != State.GAME_OVER) {
+            boolean anyOnline = playerTeams.keySet().stream()
+                .map(Bukkit::getPlayer)
+                .anyMatch(p -> p != null && p.isOnline());
+            if (!anyOnline) {
+                Bukkit.broadcast(Component.text("[战桥] 房间内已无玩家，自动结束本局。", NamedTextColor.YELLOW));
+                stopGame(true);
+                return;
+            }
+        }
+
         if (state == State.GOAL_PAUSE) {
             pauseTicks--;
             if (pauseTicks <= 0) {

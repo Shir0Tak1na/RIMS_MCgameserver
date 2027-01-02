@@ -257,6 +257,14 @@ public final class FboGame implements RimsGame, Listener {
 
     public void tick() {
         if (state != State.PLAYING) return;
+        boolean anyOnline = participants.stream()
+            .map(Bukkit::getPlayer)
+            .anyMatch(p -> p != null && p.isOnline());
+        if (!anyOnline) {
+            Bukkit.broadcast(Component.text("[FBO] 房间内已无玩家，自动结束本局。", NamedTextColor.YELLOW));
+            stopGame(true);
+            return;
+        }
         elapsedTicks++;
 
         World world = arenaWorld();

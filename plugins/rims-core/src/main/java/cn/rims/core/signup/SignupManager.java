@@ -16,6 +16,7 @@ import org.bukkit.GameMode;
 import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -23,13 +24,13 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * 通用报名与候场管理器（对应 rims:signup）。
- * 每名玩家同时仅保留一个候场归属；人数不足/取消时保留名单；不限制报名维度。
+ * 通用报名与候场管理器（支持多玩法并行开房）：
+ * 每名玩家同一时间只能报名一个玩法；正在场地内对局中的玩家不可报名其他玩法。
  */
 public final class SignupManager {
     private final RimsCorePlugin core;
     private final Map<UUID, GameId> pending = new HashMap<>();
-    private int lastAnnouncedSecond = -1;
+    private final Map<GameId, Integer> lastAnnouncedSeconds = new EnumMap<>(GameId.class);
 
     public SignupManager(RimsCorePlugin core) {
         this.core = core;
@@ -86,14 +87,17 @@ public final class SignupManager {
         }
         RimsGame game = gameOpt.get();
 
-        // 若有计划正在进行，校验归属与模式
-        Optional<PlanContext> planOpt = core.plan().current();
+        // 若玩家正在某个游戏场地世界内（已参战），禁止同时报名其他玩法
+        String curWorld = player.getWorld().getName();
+        if (core.dimensions().managedArenas().containsKey(curWorld) && !curWorld.equals("pit_arena")) {
+            player.sendMessage(Component.text("[RIMS] 你当前正在其他玩法场地中，请先结束或返回大厅后再报名。", NamedTextColor.RED));
+            return false;
+        }
+
+        // 仅校验该玩法自身的计划状态（允许其他玩法并行开房）
+        Optional<PlanContext> planOpt = core.plan().planFor(gameId);
         if (planOpt.isPresent()) {
             PlanContext plan = planOpt.get();
-            if (plan.gameId() != gameId) {
-                player.sendMessage(Component.text("[RIMS] 当前正在进行 " + plan.gameId().displayName() + " 的开场计划，暂不能报名其他玩法。", NamedTextColor.RED));
-                return false;
-            }
             if (plan.mode() == PlanMode.DIRECT) {
                 player.sendMessage(Component.text("[RIMS] 当前为调试直开模式，无需报名。", NamedTextColor.YELLOW));
                 return false;
@@ -139,6 +143,9 @@ public final class SignupManager {
         pending.put(player.getUniqueId(), gameId);
         int after = currentCount + 1;
         player.sendMessage(Component.text("[RIMS] 已加入 " + gameId.displayName() + " 候场名单（" + after + "/" + game.maxPlayers() + "）。", NamedTextColor.GREEN));
+        if (core.plan().isActiveFor(gameId)) {
+            core.music().playLobbyFor(List.of(player));
+        }
         return true;
     }
 
@@ -148,6 +155,7 @@ public final class SignupManager {
             player.sendMessage(Component.text("[RIMS] 你当前没有报名任何玩法。", NamedTextColor.YELLOW));
             return false;
         }
+        core.music().stopFor(player);
         player.sendMessage(Component.text("[RIMS] 已退出 " + removed.displayName() + " 候场名单。", NamedTextColor.GRAY));
         return true;
     }
@@ -159,6 +167,7 @@ public final class SignupManager {
             return false;
         }
         pending.remove(player.getUniqueId());
+        core.music().stopFor(player);
         player.sendMessage(Component.text("[RIMS] 已退出 " + gameId.displayName() + " 候场名单。", NamedTextColor.GRAY));
         return true;
     }
@@ -195,8 +204,8 @@ public final class SignupManager {
     }
 
     public void announceStart(PlanContext ctx) {
-        this.lastAnnouncedSecond = -1;
         GameId gameId = ctx.gameId();
+        lastAnnouncedSeconds.put(gameId, -1);
         RimsGame game = core.games().get(gameId).orElse(null);
         int min = game == null ? 1 : game.minPlayers();
         int max = game == null ? 100 : game.maxPlayers();
@@ -204,10 +213,10 @@ public final class SignupManager {
         int sec = (ctx.remainingTicks() + 19) / 20;
 
         Component joinBtn = Component.text("[点击报名]", NamedTextColor.GREEN, TextDecoration.BOLD)
-            .clickEvent(ClickEvent.runCommand("/rims signup join"))
+            .clickEvent(ClickEvent.runCommand("/" + gameId.key() + " join"))
             .hoverEvent(HoverEvent.showText(Component.text("点击加入 " + gameId.displayName() + " 报名队列", NamedTextColor.GREEN)));
         Component leaveBtn = Component.text("[退出报名]", NamedTextColor.RED)
-            .clickEvent(ClickEvent.runCommand("/rims signup leave"))
+            .clickEvent(ClickEvent.runCommand("/" + gameId.key() + " leave"))
             .hoverEvent(HoverEvent.showText(Component.text("点击退出当前报名队列", NamedTextColor.RED)));
 
         Component msg = Component.text("[RIMS] ", NamedTextColor.AQUA)
@@ -226,14 +235,15 @@ public final class SignupManager {
             return;
         }
         int sec = ticks / 20;
-        if (sec == lastAnnouncedSecond) {
+        GameId gameId = ctx.gameId();
+        if (sec == lastAnnouncedSeconds.getOrDefault(gameId, -1)) {
             return;
         }
         if (sec == 30 || sec == 15 || sec == 10 || (sec >= 1 && sec <= 5)) {
-            lastAnnouncedSecond = sec;
-            int count = countOnlinePending(ctx.gameId());
+            lastAnnouncedSeconds.put(gameId, sec);
+            int count = countOnlinePending(gameId);
             Bukkit.broadcast(Component.text(
-                "[RIMS] " + ctx.gameId().displayName() + " 还有 " + sec + " 秒发车（当前已报名 " + count + " 人）",
+                "[RIMS] " + gameId.displayName() + " 还有 " + sec + " 秒发车（当前已报名 " + count + " 人）",
                 sec <= 5 ? NamedTextColor.GOLD : NamedTextColor.AQUA
             ));
         }

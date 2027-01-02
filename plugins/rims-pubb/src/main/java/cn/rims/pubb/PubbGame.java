@@ -22,11 +22,15 @@ import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.TNTPrimed;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.Damageable;
+import org.bukkit.inventory.meta.FireworkMeta;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
@@ -81,6 +85,7 @@ public final class PubbGame implements RimsGame, Listener {
 
     private final Set<UUID> participants = new HashSet<>();
     private final Set<UUID> alivePlayers = new HashSet<>();
+    private final Set<UUID> fallImmune = new HashSet<>();
     private BossBar zoneBar;
 
     public PubbGame(PubbPlugin plugin, RimsCorePlugin core, PubbItemSystem itemSystem) {
@@ -222,6 +227,7 @@ public final class PubbGame implements RimsGame, Listener {
 
         participants.clear();
         alivePlayers.clear();
+        fallImmune.clear();
         this.soloMode = players.size() == 1;
         this.dropElapsedTicks = 0;
         this.finalWaiting = false;
@@ -281,6 +287,7 @@ public final class PubbGame implements RimsGame, Listener {
         }
         participants.clear();
         alivePlayers.clear();
+        fallImmune.clear();
         core.dimensions().evacuateWorld(PubbMapGenerator.WORLD_NAME);
         core.music().stopAll();
 
@@ -293,6 +300,11 @@ public final class PubbGame implements RimsGame, Listener {
         if (state == State.IDLE || state == State.CLEARING || state == State.BUILDING) return;
 
         List<Player> alive = onlineAlive();
+        if (state != State.SETTLING && alive.isEmpty()) {
+            Bukkit.broadcast(Component.text("[PUBB] 房间内已无玩家，自动结束本局。", NamedTextColor.YELLOW));
+            stopGame(true);
+            return;
+        }
         itemSystem.tick(alive);
         if (state == State.PLAYING || state == State.FINAL || state == State.DEATHMATCH) {
             zoneEngine.tick(arenaWorld(), alive);
@@ -305,9 +317,7 @@ public final class PubbGame implements RimsGame, Listener {
                 if (dropElapsedTicks >= 15) {
                     for (Player p : alive) {
                         if ((p.isOnGround() && p.getLocation().getY() < 210.0) || p.isInWater()) {
-                            if (p.getInventory().getChestplate() != null && p.getInventory().getChestplate().getType() == Material.ELYTRA) {
-                                p.getInventory().setChestplate(null);
-                            }
+                            clearParachuteGear(p);
                         } else {
                             allLanded = false;
                         }
@@ -316,9 +326,7 @@ public final class PubbGame implements RimsGame, Listener {
                 timerTicks--;
                 if (allLanded || timerTicks <= 0) {
                     for (Player p : alive) {
-                        if (p.getInventory().getChestplate() != null && p.getInventory().getChestplate().getType() == Material.ELYTRA) {
-                            p.getInventory().setChestplate(null);
-                        }
+                        clearParachuteGear(p);
                     }
                     beginPreparationPhase();
                 }
@@ -453,11 +461,21 @@ public final class PubbGame implements RimsGame, Listener {
         ));
     }
 
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onLandingFallDamage(EntityDamageEvent event) {
+        if (event.getCause() != EntityDamageEvent.DamageCause.FALL) return;
+        if (!(event.getEntity() instanceof Player p)) return;
+        if (fallImmune.remove(p.getUniqueId())) {
+            event.setCancelled(true);
+        }
+    }
+
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         UUID id = event.getPlayer().getUniqueId();
         if (participants.contains(id)) {
             alivePlayers.remove(id);
+            fallImmune.remove(id);
             core.cleanup().markPendingReset(id);
         }
     }
@@ -511,11 +529,70 @@ public final class PubbGame implements RimsGame, Listener {
         p.setRespawnLocation(new Location(world, zoneCenterX, 140.0, zoneCenterZ), true);
         if (dropMode) {
             p.teleport(new Location(world, x, 220.0, z));
-            p.getInventory().setChestplate(new ItemStack(Material.ELYTRA));
-            p.addPotionEffect(new PotionEffect(PotionEffectType.RESISTANCE, 120, 4, false, false));
+            ItemStack elytra = createParachuteElytra();
+            ItemStack rockets = createParachuteRockets();
+            ItemStack anvil = new ItemStack(Material.ANVIL, 1);
+
+            p.getInventory().setChestplate(elytra);
+            p.getInventory().setItem(0, rockets);
+            p.getInventory().setItem(8, anvil);
+            p.addPotionEffect(new PotionEffect(PotionEffectType.SLOW_FALLING, 600, 0, false, false));
+            fallImmune.add(p.getUniqueId());
+            p.updateInventory();
+
+            // 跨世界传送后 2 tick 再次同步背包与胸甲，避免客户端隐藏鞘翅
+            Bukkit.getScheduler().runTaskLater(plugin, () -> {
+                if (!p.isOnline() || state != State.AIRDROP || !alivePlayers.contains(p.getUniqueId())) return;
+                if (p.getInventory().getChestplate() == null || p.getInventory().getChestplate().getType() != Material.ELYTRA) {
+                    p.getInventory().setChestplate(createParachuteElytra());
+                }
+                p.updateInventory();
+            }, 2L);
         } else {
             int y = world.getHighestBlockYAt((int) x, (int) z) + 1;
             p.teleport(new Location(world, x, Math.max(108, y), z));
+            p.getInventory().setItem(8, new ItemStack(Material.ANVIL, 1));
+            p.updateInventory();
+        }
+    }
+
+    private static ItemStack createParachuteElytra() {
+        ItemStack elytra = new ItemStack(Material.ELYTRA, 1);
+        if (elytra.getItemMeta() instanceof Damageable dmg) {
+            dmg.setDamage(Math.max(0, Material.ELYTRA.getMaxDurability() - 3));
+            elytra.setItemMeta(dmg);
+        }
+        return elytra;
+    }
+
+    private static ItemStack createParachuteRockets() {
+        ItemStack rockets = new ItemStack(Material.FIREWORK_ROCKET, 3);
+        if (rockets.getItemMeta() instanceof FireworkMeta fm) {
+            fm.setPower(2);
+            rockets.setItemMeta(fm);
+        }
+        return rockets;
+    }
+
+    private void clearParachuteGear(Player p) {
+        boolean changed = false;
+        if (p.getInventory().getChestplate() != null && p.getInventory().getChestplate().getType() == Material.ELYTRA) {
+            p.getInventory().setChestplate(null);
+            changed = true;
+        }
+        if (p.getInventory().contains(Material.ELYTRA)) {
+            p.getInventory().remove(Material.ELYTRA);
+            changed = true;
+        }
+        if (p.getInventory().contains(Material.FIREWORK_ROCKET)) {
+            p.getInventory().remove(Material.FIREWORK_ROCKET);
+            changed = true;
+        }
+        if (p.hasPotionEffect(PotionEffectType.SLOW_FALLING)) {
+            p.removePotionEffect(PotionEffectType.SLOW_FALLING);
+        }
+        if (changed) {
+            p.updateInventory();
         }
     }
 

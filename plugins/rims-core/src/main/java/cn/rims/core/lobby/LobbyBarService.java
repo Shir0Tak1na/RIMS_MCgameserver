@@ -1,6 +1,7 @@
 package cn.rims.core.lobby;
 
 import cn.rims.core.RimsCorePlugin;
+import cn.rims.core.game.GameId;
 import cn.rims.core.plan.PlanContext;
 import cn.rims.core.plan.PlanPhase;
 import net.kyori.adventure.bossbar.BossBar;
@@ -9,51 +10,64 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
+import java.util.EnumMap;
+import java.util.Map;
+
 /**
- * 统一大厅 BossBar（仅在文本/进度变化时刷新，玩家加入/退出走事件回调）。
+ * 并行大厅 BossBar 服务：每个正在报名/备场的玩法独立拥有一条 BossBar，互不覆盖。
  */
 public final class LobbyBarService {
+    private static final class BarState {
+        final BossBar bar;
+        String lastText = "";
+        float lastProgress = -1.0f;
+
+        BarState(BossBar bar) {
+            this.bar = bar;
+        }
+    }
+
     private final RimsCorePlugin core;
-    private BossBar activeBar;
-    private String lastRenderedText = "";
-    private float lastProgress = -1.0f;
+    private final Map<GameId, BarState> activeBars = new EnumMap<>(GameId.class);
 
     public LobbyBarService(RimsCorePlugin core) {
         this.core = core;
     }
 
     public void start(PlanContext ctx) {
-        stop();
-        activeBar = BossBar.bossBar(
-            Component.text(ctx.gameId().displayName() + " · 准备中…", NamedTextColor.AQUA),
+        GameId id = ctx.gameId();
+        stop(id);
+        BossBar bar = BossBar.bossBar(
+            Component.text(id.displayName() + " · 准备中…", NamedTextColor.AQUA),
             1.0f,
             BossBar.Color.BLUE,
             BossBar.Overlay.PROGRESS
         );
-        lastRenderedText = "";
-        lastProgress = -1.0f;
+        activeBars.put(id, new BarState(bar));
         update(ctx);
         for (Player player : Bukkit.getOnlinePlayers()) {
-            player.showBossBar(activeBar);
+            player.showBossBar(bar);
         }
     }
 
     public void applyTo(Player player) {
-        if (activeBar != null && player != null) {
-            player.showBossBar(activeBar);
+        if (player == null) return;
+        for (BarState state : activeBars.values()) {
+            player.showBossBar(state.bar);
         }
     }
 
     public void removeFrom(Player player) {
-        if (activeBar != null && player != null) {
-            player.hideBossBar(activeBar);
+        if (player == null) return;
+        for (BarState state : activeBars.values()) {
+            player.hideBossBar(state.bar);
         }
     }
 
     public void update(PlanContext ctx) {
-        if (activeBar == null) {
-            return;
-        }
+        BarState state = activeBars.get(ctx.gameId());
+        if (state == null) return;
+
         String text;
         NamedTextColor textColor;
         BossBar.Color barColor;
@@ -80,26 +94,31 @@ public final class LobbyBarService {
             }
         }
 
-        if (!text.equals(lastRenderedText)) {
-            activeBar.name(Component.text(text, textColor));
-            activeBar.color(barColor);
-            lastRenderedText = text;
+        if (!text.equals(state.lastText)) {
+            state.bar.name(Component.text(text, textColor));
+            state.bar.color(barColor);
+            state.lastText = text;
         }
-        if (Math.abs(progress - lastProgress) >= 0.005f) {
-            activeBar.progress(progress);
-            lastProgress = progress;
+        if (Math.abs(progress - state.lastProgress) >= 0.005f) {
+            state.bar.progress(progress);
+            state.lastProgress = progress;
+        }
+    }
+
+    public void stop(GameId gameId) {
+        BarState state = activeBars.remove(gameId);
+        if (state == null) return;
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            player.hideBossBar(state.bar);
         }
     }
 
     public void stop() {
-        if (activeBar == null) {
-            return;
+        for (BarState state : activeBars.values()) {
+            for (Player player : Bukkit.getOnlinePlayers()) {
+                player.hideBossBar(state.bar);
+            }
         }
-        for (Player player : Bukkit.getOnlinePlayers()) {
-            player.hideBossBar(activeBar);
-        }
-        activeBar = null;
-        lastRenderedText = "";
-        lastProgress = -1.0f;
+        activeBars.clear();
     }
 }

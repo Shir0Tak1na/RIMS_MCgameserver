@@ -162,15 +162,8 @@ public final class RimsCommands {
 
     private static void runProbeAnomalies(RimsCorePlugin core, CommandSender sender) {
         List<String> anomalies = new ArrayList<>();
-        int runningCount = 0;
         for (RimsGame game : core.games().all()) {
-            if (game.isRunning()) {
-                runningCount++;
-            }
             anomalies.addAll(game.probeAnomalies());
-        }
-        if (runningCount > 1) {
-            anomalies.add("检测到 " + runningCount + " 个报名玩法同时处于运行中！");
         }
         if (anomalies.isEmpty()) {
             sender.sendMessage(Component.text("✓ 异常自检：无异常。", NamedTextColor.GREEN));

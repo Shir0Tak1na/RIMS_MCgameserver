@@ -8,6 +8,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitTask;
 
+import java.util.Collection;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
@@ -42,8 +43,24 @@ public final class MusicService {
         playCue(MusicCue.LOBBY);
     }
 
+    public void playLobbyFor(Collection<Player> audience) {
+        playCueFor(MusicCue.LOBBY, audience);
+    }
+
     public void playCue(MusicCue cue) {
         stopAll();
+        String track = pickTrack(cue);
+        playTrackInternal(cue, track, Bukkit.getOnlinePlayers());
+    }
+
+    public void playCueFor(MusicCue cue, Collection<Player> audience) {
+        if (audience == null || audience.isEmpty()) return;
+        stopFor(audience);
+        String track = pickTrack(cue);
+        playTrackInternal(cue, track, audience);
+    }
+
+    private String pickTrack(MusicCue cue) {
         List<String> tracks = cue.tracks();
         if (cue == MusicCue.LOBBY) {
             List<String> custom = core.getConfig().getStringList("music.lobby-tracks");
@@ -51,8 +68,7 @@ public final class MusicService {
                 tracks = custom;
             }
         }
-        String track = tracks.get(ThreadLocalRandom.current().nextInt(tracks.size()));
-        playTrackInternal(cue, track);
+        return tracks.get(ThreadLocalRandom.current().nextInt(tracks.size()));
     }
 
     /**
@@ -68,14 +84,28 @@ public final class MusicService {
 
     public void stopAll() {
         cancelPending();
+        stopFor(Bukkit.getOnlinePlayers());
+        currentCue = null;
+        currentTrack = null;
+    }
+
+    public void stopFor(Player player) {
+        if (player == null || !player.isOnline()) return;
         Sound.Source source = resolveSoundSource();
-        for (Player player : Bukkit.getOnlinePlayers()) {
+        for (String track : ALL_TRACKS) {
+            player.stopSound(SoundStop.namedOnSource(Key.key(track), source));
+        }
+    }
+
+    public void stopFor(Collection<? extends Player> audience) {
+        if (audience == null || audience.isEmpty()) return;
+        Sound.Source source = resolveSoundSource();
+        for (Player player : audience) {
+            if (player == null || !player.isOnline()) continue;
             for (String track : ALL_TRACKS) {
                 player.stopSound(SoundStop.namedOnSource(Key.key(track), source));
             }
         }
-        currentCue = null;
-        currentTrack = null;
     }
 
     private void cancelPending() {
@@ -85,10 +115,12 @@ public final class MusicService {
         }
     }
 
-    private void playTrackInternal(MusicCue cue, String track) {
+    private void playTrackInternal(MusicCue cue, String track, Collection<? extends Player> audience) {
         Sound sound = Sound.sound(Key.key(track), resolveSoundSource(), 1.0f, 1.0f);
-        for (Player player : Bukkit.getOnlinePlayers()) {
-            player.playSound(sound, Sound.Emitter.self());
+        for (Player player : audience) {
+            if (player != null && player.isOnline()) {
+                player.playSound(sound, Sound.Emitter.self());
+            }
         }
         this.currentCue = cue;
         this.currentTrack = track;

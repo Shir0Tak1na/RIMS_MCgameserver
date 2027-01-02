@@ -243,8 +243,13 @@ public final class ColorPartyGame implements RimsGame, Listener {
             return;
         }
 
-        // 移除离线玩家
+        // 移除离线玩家；若房间内已无任何在线玩家则自动结束
         alivePlayers.removeIf(uuid -> Bukkit.getPlayer(uuid) == null);
+        if (alivePlayers.isEmpty()) {
+            Bukkit.broadcast(Component.text("[色盲派对] 房间内已无玩家，自动结束本局。", NamedTextColor.YELLOW));
+            stopGame(true);
+            return;
+        }
 
         switch (state) {
             case ROUND_WAIT -> {
