@@ -21,6 +21,8 @@ import cn.rims.core.ui.SidebarService;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
+import org.bukkit.GameRules;
+import org.bukkit.World;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -99,6 +101,10 @@ public final class RimsCorePlugin extends JavaPlugin implements Listener {
             } catch (Throwable t) {
                 getLogger().warning("PlaceholderAPI expansion registration failed: " + t.getMessage());
             }
+        }
+
+        for (World w : Bukkit.getWorlds()) {
+            w.setGameRule(GameRules.IMMEDIATE_RESPAWN, true);
         }
 
         musicService.stopAll();

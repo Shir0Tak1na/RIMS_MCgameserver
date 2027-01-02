@@ -93,6 +93,7 @@ public final class DimensionManager {
         world.setGameRule(GameRules.SPAWN_MOBS, false);
         world.setGameRule(GameRules.ADVANCE_TIME, false);
         world.setGameRule(GameRules.ADVANCE_WEATHER, false);
+        world.setGameRule(GameRules.IMMEDIATE_RESPAWN, true);
         world.setTime(6000L);
         world.setStorm(false);
         world.setThundering(false);
