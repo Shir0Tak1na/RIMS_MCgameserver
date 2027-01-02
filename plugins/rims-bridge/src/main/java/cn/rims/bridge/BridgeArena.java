@@ -36,8 +36,13 @@ public final class BridgeArena {
 
     public void clearRegion(World world) {
         for (int x = -20; x <= 20; x++) {
-            for (int y = 63; y <= 120; y++) {
-                for (int z = -58; z <= 58; z++) {
+            for (int z = -58; z <= 58; z++) {
+                // 还原海平面 y=63 水层，避免清场把场地正下方水面削低一格
+                var waterBlock = world.getBlockAt(x, 63, z);
+                if (waterBlock.getType() != Material.WATER) {
+                    waterBlock.setType(Material.WATER, false);
+                }
+                for (int y = 64; y <= 120; y++) {
                     var b = world.getBlockAt(x, y, z);
                     if (b.getType() != Material.AIR) {
                         b.setType(Material.AIR, false);
