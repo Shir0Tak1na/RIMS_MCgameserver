@@ -16,12 +16,14 @@ import org.bukkit.block.Barrel;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockState;
 import org.bukkit.block.Chest;
+import org.bukkit.block.Container;
 import org.bukkit.block.ShulkerBox;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.PotionMeta;
+import org.bukkit.loot.Lootable;
 import org.bukkit.potion.PotionType;
 
 import java.util.ArrayList;
@@ -177,23 +179,29 @@ public final class PubbLootEngine {
     }
 
     /**
-     * 扫描 240×240 地形模板内预埋的空箱子/木桶（Chunk -8..7），按相同品质比例自动填充 PUBB 战利品。
+     * 扫描 240×240 地形模板内预埋的空箱子/木桶/潜影盒（Chunk -9..8），使用 Paper 非快照 TileEntity 直接填充 PUBB 战利品。
      */
     public int fillEmbeddedContainers(World world, int tier1Cutoff, int tier2Cutoff) {
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         int filled = 0;
-        for (int cx = -8; cx <= 7; cx++) {
-            for (int cz = -8; cz <= 7; cz++) {
+        for (int cx = -9; cx <= 8; cx++) {
+            for (int cz = -9; cz <= 8; cz++) {
                 Chunk chunk = world.getChunkAt(cx, cz);
-                for (BlockState state : chunk.getTileEntities()) {
-                    Inventory inv;
-                    if (state instanceof Chest chest) {
-                        inv = chest.getInventory();
-                    } else if (state instanceof Barrel barrel) {
-                        inv = barrel.getInventory();
-                    } else {
+                // 必须传 false（禁用快照），否则写入快照 Inventory 不会真正落盘到世界里的箱子！
+                for (BlockState state : chunk.getTileEntities(false)) {
+                    if (!(state instanceof Chest) && !(state instanceof Barrel) && !(state instanceof ShulkerBox)) {
                         continue;
                     }
+                    if (placedBoxes.contains(state.getLocation())) {
+                        continue;
+                    }
+                    if (state instanceof Lootable lootable && lootable.getLootTable() != null) {
+                        lootable.setLootTable(null);
+                    }
+                    if (!(state instanceof Container container)) {
+                        continue;
+                    }
+                    Inventory inv = container.getInventory();
                     if (!inv.isEmpty()) continue;
                     int roll = rng.nextInt(100);
                     Tier tier = roll < tier1Cutoff ? Tier.RARE : (roll < tier2Cutoff ? Tier.EPIC : Tier.LEGENDARY);
