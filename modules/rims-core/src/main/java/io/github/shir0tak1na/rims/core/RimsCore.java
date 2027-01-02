@@ -100,7 +100,7 @@ public final class RimsCore implements ModInitializer {
         ServerTickEvents.END_SERVER_TICK.register(server -> tickHost.advance());
         RimsTickCommands.register(tickHost);
         RimsFlowCommands.register(tickHost);
-        RimsMatchCommands.register(tickHost);
+        RimsMatchCommands.register(tickHost, lootHost);
         // Death -> elimination: the legacy pubb:game/check.mcfunction rims_death branch, event driven.
         RimsEliminationService.install(tickHost);
         // Retry points for a restore a death or a reconnect interrupted: a dead participant cannot take

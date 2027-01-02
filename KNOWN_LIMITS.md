@@ -27,4 +27,5 @@
 - 模组内携带 31 个冻结地图结构：`data/pubb/structure/*.nbt` 共 8.6 MB（打包后 jar 2.39 MiB）；改动这些 nbt 会同时改变地图内容与 jar 体积，且它们现在被 packaging 门禁逐条登记。
 - `/pubbgame map` 会清空 arena 的 65..319（含 y=99 的 spawn 平台），建图后平地出生会踩空；命令不带 seed 参数（Fabric 拒绝非原版参数类型），seed 只在聊天与日志回显。
 - 建图不常驻 forceload：240×240 的 256 个区块按需加载，因此建图后无玩家区域会卸载（旧版全程 forceload）。- 建图会清掉 y=99 的 spawn 平台（服务启动时会重新铺；完整建图后不会自动补）：`mapcancel` 在清空早期取消时平台通常还在，完整建图后必须靠地图或跳伞。
-- `SETTLE` 展示期固定 200 tick（旧版同值），期间名单保留、不再判胜负；`/pubbgame stop` 仍立即清场。
+- `SETTLE` 展示期固定 200 tick（旧版同值），期间名单保留、不再判胜负；`/pubbgame stop` 仍立即清场。- 物资箱没有旧版的 `RARE | 稀有` 自定义名：26.x 的 `BaseContainerBlockEntity` 不提供公开 setter，目前只用颜色区分档位。
+- 物资箱装不下时直接丢弃（307 格容量 vs 15~19 件，实际不会触发），不做「掉在旁边」。

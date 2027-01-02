@@ -5,6 +5,8 @@ import static net.minecraft.commands.Commands.literal;
 
 import io.github.shir0tak1na.rims.api.match.MatchRosterView;
 import io.github.shir0tak1na.rims.api.match.MatchState;
+import io.github.shir0tak1na.rims.games.pubb.loot.PubbLootDistributor;
+import io.github.shir0tak1na.rims.games.pubb.loot.PubbLootRecipes;
 import java.util.List;
 import java.util.Optional;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
@@ -63,7 +65,7 @@ final class RimsMatchCommands {
     private RimsMatchCommands() {
     }
 
-    static void register(RimsTickHost host) {
+    static void register(RimsTickHost host, io.github.shir0tak1na.rims.services.loot.LootCatalogHost loot) {
         CommandRegistrationCallback.EVENT.register((dispatcher, registry, selection) ->
                 dispatcher.register(literal("pubbgame")
                         .executes(context -> status(host, context.getSource()))
@@ -93,7 +95,62 @@ final class RimsMatchCommands {
                         .then(literal("mapstatus")
                                 .executes(context -> mapStatus(context.getSource())))
                         .then(literal("mapcancel")
-                                .executes(context -> mapCancel(host, context.getSource())))));
+                                .executes(context -> mapCancel(host, context.getSource())))
+                        .then(literal("loot")
+                                .executes(context -> loot(loot, context.getSource())))
+                        .then(literal("lootall")
+                                .executes(context -> lootAll(loot, context.getSource())))));
+    }
+
+    /**
+     * {@code /pubbgame loot}: one random-tier container at the arena centre.
+     *
+     * @param loot the published catalogue the container draws from
+     * @param source the command source
+     * @return {@code 1} when a container was placed
+     */
+    private static int loot(io.github.shir0tak1na.rims.services.loot.LootCatalogHost loot,
+            CommandSourceStack source) {
+        if (!requireGamemaster(source, "loot")) {
+            return 0;
+        }
+        long seed = System.nanoTime() % 1_000_000L;
+        PubbLootRecipes.Tier tier = PubbLootDistributor.startTier(seed, 60, 90);
+        return placeLoot(loot, source, 0, 0, tier, seed);
+    }
+
+    /**
+     * {@code /pubbgame lootall}: one container of every ground tier, west to east.
+     *
+     * @param loot the published catalogue the containers draw from
+     * @param source the command source
+     * @return {@code 1} when all three were placed
+     */
+    private static int lootAll(io.github.shir0tak1na.rims.services.loot.LootCatalogHost loot,
+            CommandSourceStack source) {
+        if (!requireGamemaster(source, "lootall")) {
+            return 0;
+        }
+        int placed = 0;
+        PubbLootRecipes.Tier[] tiers = PubbLootRecipes.Tier.values();
+        for (int index = 0; index < tiers.length; index++) {
+            placed += placeLoot(loot, source, index * 4, 0, tiers[index], 100L + index);
+        }
+        return placed == tiers.length ? 1 : 0;
+    }
+
+    /** Places one container and reports it. */
+    private static int placeLoot(io.github.shir0tak1na.rims.services.loot.LootCatalogHost loot,
+            CommandSourceStack source, int x, int z, PubbLootRecipes.Tier tier, long seed) {
+        Optional<RimsLootChestHost.Placed> placed = RimsLootChestHost.place(source.getServer(), loot, x, z,
+                tier, seed);
+        if (placed.isEmpty()) {
+            source.sendFailure(RimsFeedback.failure(RimsMatchFormat.mapArenaMissing()));
+            return 0;
+        }
+        source.sendSuccess(() -> RimsFeedback.success(RimsMatchFormat.lootPlaced(placed.get().describe())),
+                true);
+        return 1;
     }
 
     private static int join(RimsTickHost host, CommandSourceStack source) {

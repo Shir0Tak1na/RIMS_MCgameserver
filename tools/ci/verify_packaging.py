@@ -307,6 +307,11 @@ REQUIRED_CLASSES = {
     # Synthetic switch-map class the compiler emits for the enum switch in rotationOf.
     'io/github/shir0tak1na/rims/games/pubb/runtime/PubbMapWorldSink$1.class': 'rims-pubb',
     'io/github/shir0tak1na/rims/core/RimsMapBuildHost.class': 'rims-core',
+    # D5-c: the world half of the loot fill (shulker box + drawn stacks) and its placement record.
+    'io/github/shir0tak1na/rims/core/RimsLootChestHost.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsLootChestHost$Placed.class': 'rims-core',
+    # Synthetic switch-map class for the tier switch.
+    'io/github/shir0tak1na/rims/core/RimsLootChestHost$1.class': 'rims-core',
     # Opening readiness (review A-05): PREPARE every participant, then COMMIT or ABORT with rollback.
     'io/github/shir0tak1na/rims/core/RimsMatchReadiness.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsMatchReadiness$Verdict.class': 'rims-core',

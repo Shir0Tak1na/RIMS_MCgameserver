@@ -108,3 +108,27 @@ D5 自己带上，不能从 v2 池推出来。
 2. **容器放置**：潜影盒三色 + CustomName（§4），以及 `/pubbgame loot` 单点命令。
 3. **实机**：放 1~3 个容器开箱核对，再决定是否接 `loot/spawn` 的撒点链路。
 4. **决策**：装不下时的处理（原版丢、v2 可改为掉在容器旁）。
+### 8.2 D5-c 已实现：世界侧放置与填充（2027-01-02）
+
+| 类 | 职责 |
+|---|---|
+| `RimsLootChestHost`（`rims-core`） | 在 `rims:arena` 的地表上放潜影盒并按 `Fill` 填充：保证金属直接给物品，`rolls` 的每个池 id 走 `LootTable.draw` + `LootModifierApplier` 变 `ItemStack`；`CONTAINER_SLOTS=27`，**装不下直接丢弃**（与原版一致，维护者决定）；返回 `Placed(x,y,z,tier,filled,overflow)` |
+| `/pubbgame loot` / `lootall` | 单箱（随机档，60/90 抽档）与三箱（rare/epic/legendary 各一，x=0/4/8） |
+
+**放在 core 而不是 pubb 的原因**：`games:pubb` 只能依赖 `rims-api`，而实例化物品需要 `LootModifierApplier`（core 内包级私有）与物品注册表。配方与纯模型仍在 pubb。
+
+**实机（2027-01-02，26.4.1，jar `83e19a28…`）**：
+
+```
+[RIMS] 已放置物资箱：RARE @ 0,100,0 filled=15 overflow=0
+[RIMS] 已放置物资箱：EPIC @ 4,100,0 filled=17 overflow=0
+[RIMS] 已放置物资箱：LEGENDARY @ 8,66,0 filled=19 overflow=0
+```
+
+- 件数与配方一致（1+14 / 1+16 / 1+18）；地表吸附在三种高度上都正确（y=100/100/66）；
+- 三色探针（`if block … light_blue|purple|orange_shulker_box`）全部命中；
+- `data get block` 读出真实内容：每箱 1 件保证金属 + 带 lore/组件的物品（如「迟滞陷阱。Dread Mine」），
+  说明 v2 池 → `LootCatalog` → `LootModifierApplier` 的整条链路**第一次真机开箱成功**。
+
+**已知差异**：26.x 的 `BaseContainerBlockEntity` 没有公开的 `setCustomName`，所以箱子没有旧版的
+`RARE | 稀有` 名称；颜色已经能区分档位，名称留待后续（或通过组件重写）。

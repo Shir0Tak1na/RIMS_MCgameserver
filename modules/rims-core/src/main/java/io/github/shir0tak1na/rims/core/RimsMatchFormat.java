@@ -148,6 +148,11 @@ final class RimsMatchFormat {
                 + "；请稍后重试，或让管理员执行 /pubbgame stop";
     }
 
+    /** Feedback of {@code /pubbgame loot} and {@code /lootall}: the container that was placed. */
+    static String lootPlaced(String describe) {
+        return PREFIX + "已放置物资箱：" + describe;
+    }
+
     /** Feedback of {@code /pubbgame map}: the build started, with the seed that decides its plan. */
     static String mapStarted(long seed) {
         return PREFIX + "建图开始：seed=" + seed + "（清空 225 柱 → 25 格放置 → 挖空，按 tick 推进）";
