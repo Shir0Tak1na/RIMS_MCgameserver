@@ -25,3 +25,5 @@
 - PUBB 运行时只有弹射物记录：`PubbRuntime` 当前只持有 `PubbProjectileWeapons`；Session、毒圈、轰炸、陷阱、火箭筒、统计的运行时对象尚未建立（见 docs/architecture/PUBB_IMPLEMENTATION_AUDIT.md）。
 - 14 条 tick 链只计数：除 `pubb:game/flow` 与 `pubb:hud/tick` 外，其余链体的旧版逻辑尚未迁移。
 - 模组内携带 31 个冻结地图结构：`data/pubb/structure/*.nbt` 共 8.6 MB（打包后 jar 2.39 MiB）；改动这些 nbt 会同时改变地图内容与 jar 体积，且它们现在被 packaging 门禁逐条登记。
+- `/pubbgame map` 会清空 arena 的 65..319（含 y=99 的 spawn 平台），建图后平地出生会踩空；命令不带 seed 参数（Fabric 拒绝非原版参数类型），seed 只在聊天与日志回显。
+- 建图不常驻 forceload：240×240 的 256 个区块按需加载，因此建图后无玩家区域会卸载（旧版全程 forceload）。

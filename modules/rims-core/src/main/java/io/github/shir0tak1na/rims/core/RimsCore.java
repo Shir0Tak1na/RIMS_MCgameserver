@@ -120,6 +120,8 @@ public final class RimsCore implements ModInitializer {
             while ((joining = LOGIN_RETRIES.poll()) != null) {
                 retryPendingRestore(tickHost, joining);
             }
+            // One tick of the D3 map build, when one is running. The host logs completion itself.
+            RimsMapBuildHost.tick(server);
         });
         // D-03: a participant who leaves the server during a live round is eliminated. The round must
         // not keep counting somebody who is not there, or the win rule waits for a player who will
@@ -167,6 +169,8 @@ public final class RimsCore implements ModInitializer {
             // previous world's projectile records or session state (S2-B).
             pubbRuntime = PubbRuntime.start();
             LOGGER.info("[RIMS] PUBB runtime started: {}", pubbRuntime);
+            // A map build belongs to one server run; a reloaded server never resumes the previous one.
+            RimsMapBuildHost.cancel();
             // A fresh server instance starts from a clean round: the in-memory roster, the flow and the
             // restore guard of a reloaded server belong to the previous world (A-03).
             RimsArenaRestore.forgetInFlight();
@@ -203,6 +207,7 @@ public final class RimsCore implements ModInitializer {
                 LOGGER.info("[RIMS] PUBB runtime closed");
                 pubbRuntime = null;
             }
+            RimsMapBuildHost.cancel();
         });
     }
 

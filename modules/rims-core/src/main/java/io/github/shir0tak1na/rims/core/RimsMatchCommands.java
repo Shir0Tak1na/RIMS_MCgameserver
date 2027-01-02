@@ -86,7 +86,14 @@ final class RimsMatchCommands {
                         .then(literal("eliminate")
                                 .then(argument("player", EntityArgument.player())
                                         .executes(context -> eliminate(host, context.getSource(),
-                                                EntityArgument.getPlayer(context, "player")))))));
+                                                EntityArgument.getPlayer(context, "player")))))
+                        .then(literal("map")
+                                .executes(context -> map(context.getSource(),
+                                        System.nanoTime() % 1_000_000L)))
+                        .then(literal("mapstatus")
+                                .executes(context -> mapStatus(context.getSource())))
+                        .then(literal("mapcancel")
+                                .executes(context -> mapCancel(context.getSource())))));
     }
 
     private static int join(RimsTickHost host, CommandSourceStack source) {
@@ -363,6 +370,50 @@ final class RimsMatchCommands {
             source.sendFailure(RimsFeedback.failure(RimsMapgenFormat.rebuildRequiredLine(report)));
         }
         return report.built() ? 1 : 0;
+    }
+
+    /**
+     * {@code /pubbgame map [seed]}: starts the D3 map build on the current arena.
+     *
+     * <p>One build at a time: starting again replaces the previous one, which is the operator's way to
+     * abandon a bad plan. The build itself is tick-budgeted, so the command returns immediately.</p>
+     *
+     * <p>No seed argument on purpose: Fabric 26.x rejects both Brigadier {@code longArg()} and
+     * {@code word()} at command registration time ("Invalid argument type"), and that exception takes
+     * the whole server boot down. The generated seed is echoed in chat and in the log so a build can
+     * still be identified; a seeded form needs a vanilla argument type and is a later change.</p>
+     *
+     * @param source the command source that asked for the build
+     * @param seed the plan seed, or a generated one
+     * @return {@code 1} when a build started, {@code 0} otherwise
+     */
+    private static int map(CommandSourceStack source, long seed) {
+        if (!requireGamemaster(source, "map")) {
+            return 0;
+        }
+        if (RimsMapBuildHost.start(source.getServer(), seed).isEmpty()) {
+            source.sendFailure(RimsFeedback.failure(RimsMatchFormat.mapArenaMissing()));
+            return 0;
+        }
+        source.sendSuccess(() -> RimsFeedback.success(RimsMatchFormat.mapStarted(seed)), true);
+        return 1;
+    }
+
+    /** {@code /pubbgame mapstatus}: the counters of the current build, or none. */
+    private static int mapStatus(CommandSourceStack source) {
+        String status = RimsMapBuildHost.status();
+        source.sendSuccess(() -> RimsFeedback.detail(RimsMatchFormat.mapStatus(status)), false);
+        return RimsMapBuildHost.active() ? 1 : 0;
+    }
+
+    /** {@code /pubbgame mapcancel}: drops the current build without waiting for it to fail. */
+    private static int mapCancel(CommandSourceStack source) {
+        if (!requireGamemaster(source, "mapcancel")) {
+            return 0;
+        }
+        boolean cancelled = RimsMapBuildHost.cancel();
+        source.sendSuccess(() -> RimsFeedback.detail(RimsMatchFormat.mapCancelled(cancelled)), false);
+        return cancelled ? 1 : 0;
     }
 
     private static int eliminate(RimsTickHost host, CommandSourceStack source, ServerPlayer target) {

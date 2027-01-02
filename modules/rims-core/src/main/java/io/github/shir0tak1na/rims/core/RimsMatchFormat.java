@@ -148,6 +148,31 @@ final class RimsMatchFormat {
                 + "；请稍后重试，或让管理员执行 /pubbgame stop";
     }
 
+    /** Feedback of {@code /pubbgame map}: the build started, with the seed that decides its plan. */
+    static String mapStarted(long seed) {
+        return PREFIX + "建图开始：seed=" + seed + "（清空 225 柱 → 25 格放置 → 挖空，按 tick 推进）";
+    }
+
+    /** Feedback of {@code /pubbgame map <seed>} when the seed is not a number. */
+    static String mapSeedInvalid(String rawSeed) {
+        return PREFIX + "建图失败：seed 必须是整数，收到 \"" + rawSeed + "\"。";
+    }
+
+    /** Feedback of {@code /pubbgame map} when the arena is not loaded. */
+    static String mapArenaMissing() {
+        return PREFIX + "建图失败：" + RimsArenaPlacement.ARENA_DIMENSION_ID + " 未加载。";
+    }
+
+    /** {@code /pubbgame mapstatus}: the counters line of the current build. */
+    static String mapStatus(String status) {
+        return PREFIX + status;
+    }
+
+    /** Feedback of {@code /pubbgame mapcancel}. */
+    static String mapCancelled(boolean cancelled) {
+        return PREFIX + (cancelled ? "建图已取消。" : "当前没有建图任务。");
+    }
+
     /**
      * Feedback of a refused {@code /pubbgame go}: the ready check did not pass, so the round did not
      * start and the participants that were already moved have been put back.

@@ -201,3 +201,30 @@ endfield 挖 48×48×33、失败即整局失败、令牌与 `#map_ready`。
 1. **世界实现**：`Sink` 的 Minecraft 侧——`place template`、`fill`（清空/地基/挖空）、`summon armor_stand`（室内点位）。
 2. **接线**：把 `PubbMapBuild` 挂到 tick 链（或 `PubbRuntime`）并给一个命令入口；当前 `/pubbgame build|rebuild` 仍是 v0。
 3. **实机**：完整 240×240 一局建图（225 tick 清空 + 25 格 + 挖空）与一次中途失败恢复。
+## 13. D3-c 已实现：世界实现与接线（2027-01-02）
+
+| 类 | 职责 |
+|---|---|
+| `PubbMapWorldSink`（`games:pubb/runtime`） | `Sink` 的 Minecraft 侧：`fill ... air`（清空列 / 挖空）、`place template`（按 plan 的模板与旋转）、地基 `fill`（65..y-1 深板岩 + 顶部 4 层泥土）、`summon armor_stand`（室内点位，`loot_indoor` + `loot_point`）；方块写入用 `Block.UPDATE_CLIENTS`，与平台/v0 一致 |
+| `RimsMapBuildHost`（`rims-core`） | 当前 run 的建图所有者：`start(server, seed)` 取 arena 并建 plan/sink，`tick(server)` 每 tick 推进一步（每 100 tick 记一行进度），完成/失败各记一行；`cancel()` 幂等；`SERVER_STARTED` 重置、`SERVER_STOPPING` 丢弃 |
+| `/pubbgame map` / `mapstatus` / `mapcancel` | 操作入口；`map` 用 `System.nanoTime()` 生成 seed 并在聊天与日志里回显 |
+
+### 13.1 实机（2027-01-02，26.4.1 专用服，jar `a95ec04e…`）
+
+```
+[RIMS] 建图开始：seed=917600（清空 225 柱 → 25 格放置 → 挖空，按 tick 推进）
+[RIMS] map build finished: seed=917600 phase=DONE tick=540 clear=225/225 placed=25/25 retried=0 failed=0
+```
+
+- **540 tick ≈ 27 秒**完成整图（清空 225 tick + 25 格 × 13 tick + 挖空），与旧版预算一致；
+- 探针（`forceload` 后）：`-120 200 -120` 是空气 ✅；`-120 70 -120` 是 **深板岩** ✅（地基生效）；
+- `kill @e[type=minecraft:armor_stand]` 报 **Killed 60 entities** → 室内点位标记确实生成了（25 格里重复抽到的 8 个室内模块共 60 个点）。
+
+### 13.2 实机抓到的问题（已修）
+
+1. **命令参数把服务器启动打挂**：`LongArgumentType.longArg()` 和 Brigadier 的 `StringArgumentType.word()` 都被 Fabric 的命令树校验拒绝（`Invalid argument type`），异常发生在 `ReloadableServerResources` 构造期 → 服务器直接起不来。两次连续踩坑后改为**不带参数**，seed 自动生成并回显；带 seed 的命令入口需要原版参数类型，留待后续。
+2. 建图不主动 `forceload`：写入会按需加载区块，探针要自己 `forceload` 才能读；旧版全程 forceload 240×240（256 区块，正好上限），新实现暂不占这 256 个常驻区块。
+
+### 13.3 已知影响
+
+- `/pubbgame map` 会清空 arena 的 **65..319**（旧版同样如此），**包括 y=99 的 spawn 平台**：建图后 `join` 仍会把人放到 (0,100,0)，那里现在是空气。正式玩法应改为「建图 → 跳伞/空投」而不是平地出生，属 D4 的范畴。

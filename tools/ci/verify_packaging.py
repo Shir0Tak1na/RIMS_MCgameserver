@@ -293,6 +293,11 @@ REQUIRED_CLASSES = {
     'io/github/shir0tak1na/rims/games/pubb/map/PubbMapBuild.class': 'rims-pubb',
     'io/github/shir0tak1na/rims/games/pubb/map/PubbMapBuild$Phase.class': 'rims-pubb',
     'io/github/shir0tak1na/rims/games/pubb/map/PubbMapBuild$Sink.class': 'rims-pubb',
+    # D3-c: the Minecraft half of the build and the host that owns it for one server run.
+    'io/github/shir0tak1na/rims/games/pubb/runtime/PubbMapWorldSink.class': 'rims-pubb',
+    # Synthetic switch-map class the compiler emits for the enum switch in rotationOf.
+    'io/github/shir0tak1na/rims/games/pubb/runtime/PubbMapWorldSink$1.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/core/RimsMapBuildHost.class': 'rims-core',
     # Opening readiness (review A-05): PREPARE every participant, then COMMIT or ABORT with rollback.
     'io/github/shir0tak1na/rims/core/RimsMatchReadiness.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsMatchReadiness$Verdict.class': 'rims-core',
