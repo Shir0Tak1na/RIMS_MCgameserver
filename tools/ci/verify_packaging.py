@@ -280,6 +280,13 @@ REQUIRED_CLASSES = {
     # S2-B: the per-server PUBB runtime owner and its lifecycle (created at SERVER_STARTED, closed at
     # SERVER_STOPPING, never inherited by a reloaded server).
     'io/github/shir0tak1na/rims/games/pubb/runtime/PubbRuntime.class': 'rims-pubb',
+    # S3 first layer: the legacy 31-module registry and the deterministic (seeded) build plan the
+    # executor will consume.
+    'io/github/shir0tak1na/rims/games/pubb/map/PubbMapModules.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/map/PubbMapModules$Module.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/map/PubbMapPlan.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/map/PubbMapPlan$Slot.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/map/PubbMapPlan$Rotation.class': 'rims-pubb',
     # Opening readiness (review A-05): PREPARE every participant, then COMMIT or ABORT with rollback.
     'io/github/shir0tak1na/rims/core/RimsMatchReadiness.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsMatchReadiness$Verdict.class': 'rims-core',

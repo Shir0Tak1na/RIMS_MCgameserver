@@ -141,3 +141,30 @@ git show main:data/pubb/function/mapgen/after_place.mcfunction # 收尾三步
 git show main:data/pubb/function/mapgen/finish.mcfunction    # 硬验收
 git ls-tree -r --name-only main | grep '^data/pubb/structure/' # 31 个结构
 ```
+
+## 11. D3-a 已实现：纯计划层（2027-01-02）
+
+`modules/games/pubb/.../map/` 两个类，纯 Java、无 Minecraft 类型：
+
+| 类 | 职责 |
+|---|---|
+| `PubbMapModules` | 把旧版 31 行 `modules append value` 逐字转成 `Module(id, templateId, baseY, weight, indoorFunction, pit)`，注册顺序即加权扫描顺序 |
+| `PubbMapPlan` | `generate(seed, modules, randomRotation)` → 25 个 `Slot(index, moduleId, templateId, x, y, z, rotation, indoorFunction, pit)`；`xFor/zFor` 复刻 `-120 + (i%5)*48` |
+
+**语义保真**：旧版用 `random value 1..totalWeight` 再按序递减 `w`，等价于「模块 M 占据 `w(M)` 个连续整数」；
+新实现用 `Random#nextInt(total)+1` 走同一顺序，**概率不变**，只把随机源换成带 seed 的 `Random`。
+旋转枚举按旧版映射 `1=none, 2=clockwise_90, 3=180, 4=counterclockwise_90`，默认 `NONE`（旧版 `mg_rot=0`）。
+
+**测试**（`PubbMapPlanTest`，8 条）：网格几何与 240 覆盖、同 seed 同计划、不同 seed 不同计划、
+20000 次抽取的频率落在 `w/total` 的容差内、旋转默认与随机、注册表 31 项/总权重 2477/只有 endfield 带 pit、非法输入。
+
+**本层尚未接入运行时**：没有任何 tick 或命令调用它，执行层（D3-b）才是消费者。这是刻意的分层，不是死代码。
+
+### 11.1 执行层（D3-b）必须先决定的两件事
+
+1. **31 个结构模板怎么发**：`main:data/pubb/structure/*.nbt` 共 **8.2 MiB**（单个最大 328 KB），当前 jar 只带 4 个颜色 pad。
+   选项：打进 jar（jar 从 ~450 KB 涨到 ~8.7 MiB）或作为服务器侧 datapack 安装。**需要决策**。
+2. **8 组室内点位的坐标表**：`indoor/*.mcfunction` 里的 `~` 相对坐标必须抄成数据（基准 = 模块最小角 + 底面 y）。
+
+其余执行层输入已在 §3/§9 明确：清空 65..319（225 柱 / 1 柱每 tick）、每格 12t、地基 `65..y-1` deepslate + 顶部 4 层 dirt、
+endfield 挖 48×48×33、失败即整局失败、令牌与 `#map_ready`。
