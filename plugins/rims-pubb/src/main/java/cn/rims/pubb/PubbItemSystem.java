@@ -20,13 +20,18 @@ import org.bukkit.entity.EnderCrystal;
 import org.bukkit.entity.Fireball;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.WindCharge;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.ProjectileHitEvent;
+import org.bukkit.event.player.PlayerBucketEmptyEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerItemConsumeEvent;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
@@ -316,6 +321,127 @@ public final class PubbItemSystem implements Listener {
         return stack;
     }
 
+    public record InfiniteBlockDef(Material material, String zh, String en, int rgb) {}
+
+    /** 原数据包全部 27 种无限方块 + 无限梯子 + 无限蜘蛛网（IRIDESCENT | 异色）。 */
+    public static final List<InfiniteBlockDef> INFINITE_BLOCKS = List.of(
+        new InfiniteBlockDef(Material.COBBLESTONE, "无限圆石", "Evercobblestone", 0x9A9A9A),
+        new InfiniteBlockDef(Material.OAK_PLANKS, "无限橡木木板", "Everplanks", 0xC69A5B),
+        new InfiniteBlockDef(Material.GLASS, "无限玻璃", "Everglass", 0xD8F2FF),
+        new InfiniteBlockDef(Material.DIRT, "无限泥土", "Everdirt", 0x9C6B43),
+        new InfiniteBlockDef(Material.SAND, "无限沙子", "Eversand", 0xE6D89A),
+        new InfiniteBlockDef(Material.OAK_LOG, "无限橡木原木", "Everlog", 0x8F683D),
+        new InfiniteBlockDef(Material.WHITE_WOOL, "无限白色羊毛", "Everwool", 0xF2F2F2),
+        new InfiniteBlockDef(Material.TORCH, "无限火把", "Evertorch", 0xFFD257),
+        new InfiniteBlockDef(Material.CRAFTING_TABLE, "无限工作台", "Everbench", 0xBA7E48),
+        new InfiniteBlockDef(Material.ANVIL, "无限铁砧", "Everanvil", 0x7A7A7A),
+        new InfiniteBlockDef(Material.END_STONE, "无限末地石", "Everendstone", 0xE5E8A8),
+        new InfiniteBlockDef(Material.ENCHANTING_TABLE, "无限附魔台", "Everenchanter", 0x9C55E8),
+        new InfiniteBlockDef(Material.CRYING_OBSIDIAN, "无限哭泣的黑曜石", "Evercrying", 0x7D42C7),
+        new InfiniteBlockDef(Material.OAK_STAIRS, "无限橡木楼梯", "Everoakstairs", 0xC69A5B),
+        new InfiniteBlockDef(Material.COBBLESTONE_STAIRS, "无限圆石楼梯", "Evercobblestairs", 0x9A9A9A),
+        new InfiniteBlockDef(Material.OAK_SLAB, "无限橡木台阶", "Everoakslab", 0xC69A5B),
+        new InfiniteBlockDef(Material.COBBLESTONE_SLAB, "无限圆石台阶", "Evercobbleslab", 0x9A9A9A),
+        new InfiniteBlockDef(Material.OAK_FENCE, "无限橡木栅栏", "Everfence", 0xC69A5B),
+        new InfiniteBlockDef(Material.COBBLESTONE_WALL, "无限圆石墙", "Everwall", 0x9A9A9A),
+        new InfiniteBlockDef(Material.OAK_DOOR, "无限橡木门", "Everdoor", 0xC69A5B),
+        new InfiniteBlockDef(Material.OAK_TRAPDOOR, "无限橡木活板门", "Evertrapdoor", 0xC69A5B),
+        new InfiniteBlockDef(Material.REDSTONE_BLOCK, "无限红石块", "Everredstone", 0xE63939),
+        new InfiniteBlockDef(Material.SOUL_SAND, "无限灵魂沙", "Eversoulsand", 0x6B5444),
+        new InfiniteBlockDef(Material.MAGMA_BLOCK, "无限岩浆块", "Evermagma", 0xE86A2C),
+        new InfiniteBlockDef(Material.GRAVEL, "无限沙砾", "Evergravel", 0xA8A3A3),
+        new InfiniteBlockDef(Material.WHITE_CONCRETE_POWDER, "无限白色混凝土粉末", "Everpowder", 0xECECEC),
+        new InfiniteBlockDef(Material.TNT, "无限 TNT", "Evertnt", 0xFF4D4D)
+    );
+
+    public ItemStack createRandomInfiniteBlock() {
+        InfiniteBlockDef def = INFINITE_BLOCKS.get(ThreadLocalRandom.current().nextInt(INFINITE_BLOCKS.size()));
+        return createInfiniteBlock(def.material(), def.zh(), def.en(), def.rgb());
+    }
+
+    public ItemStack createInfiniteBlock(Material mat, String zh, String en, int rgb) {
+        ItemStack stack = new ItemStack(mat, 1);
+        ItemMeta meta = stack.getItemMeta();
+        if (meta != null) {
+            TextColor tc = TextColor.color(rgb);
+            meta.displayName(Component.text(zh + " | " + en, tc, TextDecoration.BOLD).decoration(TextDecoration.ITALIC, false));
+            meta.setMaxStackSize(1);
+            meta.setEnchantmentGlintOverride(true);
+            meta.lore(List.of(
+                Component.text("放置后不会被消耗。", tc).decoration(TextDecoration.ITALIC, false),
+                Component.text("Not consumed when placed.", tc, TextDecoration.BOLD).decoration(TextDecoration.ITALIC, false),
+                Component.text("IRIDESCENT | 异色", TextColor.color(0xED4B86), TextDecoration.BOLD).decoration(TextDecoration.ITALIC, false),
+                Component.text("Infinite | 无限", TextColor.color(0xE0FF63)).decoration(TextDecoration.ITALIC, false)
+            ));
+            meta.getPersistentDataContainer().set(itemKindKey, PersistentDataType.STRING, "infinite_block");
+            meta.getPersistentDataContainer().set(itemSubtypeKey, PersistentDataType.STRING, mat.name());
+            stack.setItemMeta(meta);
+        }
+        return stack;
+    }
+
+    public ItemStack createRandomInfiniteUtility() {
+        String[] keys = {"water", "lava", "milk", "snow", "ladder", "web", "wind"};
+        return createInfiniteUtility(keys[ThreadLocalRandom.current().nextInt(keys.length)]);
+    }
+
+    public ItemStack createInfiniteUtility(String key) {
+        return switch (key.toLowerCase()) {
+            case "cobblestone" -> createInfiniteBlock(Material.COBBLESTONE, "无限圆石", "Evercobblestone", 0x9A9A9A);
+            case "ladder" -> createInfiniteBlock(Material.LADDER, "无限梯子", "Everladder", 0xC98B4B);
+            case "web" -> createInfiniteBlock(Material.COBWEB, "无限蜘蛛网", "Everweb", 0xD9D9D9);
+            case "water" -> createInfiniteBucket(Material.WATER_BUCKET, "无限水桶", "Everwater", 0x3AA0FF, "清水不竭，取之不尽。", "Water that never runs dry.");
+            case "lava" -> createInfiniteBucket(Material.LAVA_BUCKET, "无限熔岩桶", "Everlava", 0xFF7A1A, "熔流不竭，倾之不尽。", "An endless flow of lava.");
+            case "milk" -> createInfiniteBucket(Material.MILK_BUCKET, "无限牛奶桶", "Evermilk", 0xF5F5DC, "喝完还有，永远新鲜。", "Always fresh, never empty.");
+            case "snow" -> createInfiniteBucket(Material.POWDER_SNOW_BUCKET, "无限细雪桶", "Eversnow", 0xEAF6FF, "雪落无声，永不消融。", "Snow that stays soft, forever.");
+            case "wind" -> {
+                ItemStack stack = new ItemStack(Material.WIND_CHARGE, 1);
+                ItemMeta meta = stack.getItemMeta();
+                if (meta != null) {
+                    TextColor tc = TextColor.color(0xBFE6FF);
+                    meta.displayName(Component.text("无限风弹 | Everwind", tc, TextDecoration.BOLD).decoration(TextDecoration.ITALIC, false));
+                    meta.setMaxStackSize(1);
+                    meta.setEnchantmentGlintOverride(true);
+                    meta.lore(List.of(
+                        Component.text("掷之不尽的风。", tc).decoration(TextDecoration.ITALIC, false),
+                        Component.text("Wind without end.", tc, TextDecoration.BOLD).decoration(TextDecoration.ITALIC, false),
+                        Component.text("使用后不会被消耗（0.35s 冷却）。", tc).decoration(TextDecoration.ITALIC, false),
+                        Component.text("IRIDESCENT | 异色", TextColor.color(0xED4B86), TextDecoration.BOLD).decoration(TextDecoration.ITALIC, false),
+                        Component.text("Infinite | 无限", TextColor.color(0xE0FF63)).decoration(TextDecoration.ITALIC, false)
+                    ));
+                    meta.getPersistentDataContainer().set(itemKindKey, PersistentDataType.STRING, "infinite_wind");
+                    meta.getPersistentDataContainer().set(itemSubtypeKey, PersistentDataType.STRING, "WIND");
+                    stack.setItemMeta(meta);
+                }
+                yield stack;
+            }
+            default -> createRandomInfiniteBlock();
+        };
+    }
+
+    private ItemStack createInfiniteBucket(Material mat, String zh, String en, int rgb, String flavorZh, String flavorEn) {
+        ItemStack stack = new ItemStack(mat, 1);
+        ItemMeta meta = stack.getItemMeta();
+        if (meta != null) {
+            TextColor tc = TextColor.color(rgb);
+            meta.displayName(Component.text(zh + " | " + en, tc, TextDecoration.BOLD).decoration(TextDecoration.ITALIC, false));
+            meta.setMaxStackSize(1);
+            meta.setEnchantmentGlintOverride(true);
+            meta.lore(List.of(
+                Component.text(flavorZh, tc).decoration(TextDecoration.ITALIC, false),
+                Component.text(flavorEn, tc, TextDecoration.BOLD).decoration(TextDecoration.ITALIC, false),
+                Component.text("使用后不会被消耗。", tc).decoration(TextDecoration.ITALIC, false),
+                Component.text("Not consumed when used.", tc, TextDecoration.BOLD).decoration(TextDecoration.ITALIC, false),
+                Component.text("IRIDESCENT | 异色", TextColor.color(0xED4B86), TextDecoration.BOLD).decoration(TextDecoration.ITALIC, false),
+                Component.text("Infinite | 无限", TextColor.color(0xE0FF63)).decoration(TextDecoration.ITALIC, false)
+            ));
+            meta.getPersistentDataContainer().set(itemKindKey, PersistentDataType.STRING, "infinite_bucket");
+            meta.getPersistentDataContainer().set(itemSubtypeKey, PersistentDataType.STRING, mat.name());
+            stack.setItemMeta(meta);
+        }
+        return stack;
+    }
+
     public ItemStack createTracker() {
         ItemStack stack = new ItemStack(Material.COMPASS, 1);
         ItemMeta meta = stack.getItemMeta();
@@ -442,6 +568,10 @@ public final class PubbItemSystem implements Listener {
         ItemStack item = event.getItem();
         if (!item.hasItemMeta()) return;
         String kind = item.getItemMeta().getPersistentDataContainer().get(itemKindKey, PersistentDataType.STRING);
+        if ("infinite_bucket".equals(kind)) {
+            event.setReplacement(item.clone());
+            return;
+        }
         if (!"food".equals(kind)) return;
         String sub = item.getItemMeta().getPersistentDataContainer().get(itemSubtypeKey, PersistentDataType.STRING);
         if (sub == null) return;
@@ -486,6 +616,45 @@ public final class PubbItemSystem implements Listener {
         pendingTrapDrops.put(dropped.getUniqueId(), new PendingTrapDrop(dropped, p.getUniqueId(), type));
     }
 
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onPlaceInfiniteBlock(BlockPlaceEvent event) {
+        Player p = event.getPlayer();
+        if (!isAllowedPlayer(p)) return;
+        ItemStack used = event.getItemInHand();
+        if (!used.hasItemMeta()) return;
+        String kind = used.getItemMeta().getPersistentDataContainer().get(itemKindKey, PersistentDataType.STRING);
+        if (!"infinite_block".equals(kind)) return;
+        ItemStack restored = used.clone();
+        restored.setAmount(1);
+        EquipmentSlot hand = event.getHand();
+        int slot = p.getInventory().getHeldItemSlot();
+        Bukkit.getScheduler().runTask(plugin, () -> {
+            if (!p.isOnline() || !isAllowedPlayer(p)) return;
+            if (hand == EquipmentSlot.OFF_HAND) {
+                p.getInventory().setItemInOffHand(restored);
+            } else {
+                p.getInventory().setItem(slot, restored);
+            }
+            p.updateInventory();
+        });
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onEmptyInfiniteBucket(PlayerBucketEmptyEvent event) {
+        Player p = event.getPlayer();
+        if (!isAllowedPlayer(p)) return;
+        EquipmentSlot hand = event.getHand();
+        ItemStack used = hand == EquipmentSlot.OFF_HAND
+            ? p.getInventory().getItemInOffHand()
+            : p.getInventory().getItemInMainHand();
+        if (!used.hasItemMeta()) return;
+        String kind = used.getItemMeta().getPersistentDataContainer().get(itemKindKey, PersistentDataType.STRING);
+        if (!"infinite_bucket".equals(kind)) return;
+        ItemStack kept = used.clone();
+        kept.setAmount(1);
+        event.setItemStack(kept);
+    }
+
     @EventHandler
     public void onInteract(PlayerInteractEvent event) {
         if (!event.getAction().isRightClick()) return;
@@ -496,6 +665,16 @@ public final class PubbItemSystem implements Listener {
         String kind = item.getItemMeta().getPersistentDataContainer().get(itemKindKey, PersistentDataType.STRING);
         String sub = item.getItemMeta().getPersistentDataContainer().get(itemSubtypeKey, PersistentDataType.STRING);
         if (kind == null || sub == null) return;
+
+        if ("infinite_wind".equals(kind)) {
+            event.setCancelled(true);
+            if (p.hasCooldown(Material.WIND_CHARGE)) return;
+            p.setCooldown(Material.WIND_CHARGE, 7);
+            WindCharge wc = p.launchProjectile(WindCharge.class, p.getEyeLocation().getDirection().normalize().multiply(1.5));
+            wc.setShooter(p);
+            p.playSound(p.getLocation(), Sound.ENTITY_WIND_CHARGE_THROW, 1.0f, 1.0f);
+            return;
+        }
 
         if ("rocket".equals(kind)) {
             event.setCancelled(true);

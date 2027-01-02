@@ -504,11 +504,15 @@ public final class PubbLootEngine {
             return items.createTrap(traps[rng.nextInt(traps.length)]);
         }
         if (r < 90) return items.createTracker();
-        if (r < 96) {
+        if (r < 92) {
             // 低权重特色战术道具（筑墙砖/铺路蛋/救援平台/蘑菇）
             ItemStack tacticArtifact = PubbLootBridge.rollTacticItem();
             if (tacticArtifact != null) return tacticArtifact;
             return new ItemStack(Material.ENDER_PEARL, 2);
+        }
+        if (r < 96) {
+            // 异色无限战术物品（无限水/熔岩/牛奶/细雪/梯子/蜘蛛网/风弹）
+            return items.createRandomInfiniteUtility();
         }
         // 仅高阶战术小概率出火箭筒（4%）
         if (tier == Tier.LEGENDARY || tier == Tier.EPIC) {
@@ -531,7 +535,11 @@ public final class PubbLootEngine {
         return new ItemStack(m, rng.nextInt(1, max + 1));
     }
 
-    private static ItemStack rollBlock(Tier tier, ThreadLocalRandom rng) {
+    private ItemStack rollBlock(Tier tier, ThreadLocalRandom rng) {
+        // 4% 概率出原版 27 种异色无限方块（无限圆石、无限木板、无限玻璃、无限火把等）
+        if (rng.nextInt(100) < 4) {
+            return items.createRandomInfiniteBlock();
+        }
         if (tier == Tier.LEGENDARY && rng.nextInt(6) == 0) {
             return new ItemStack(Material.OBSIDIAN, rng.nextInt(4, 13));
         }

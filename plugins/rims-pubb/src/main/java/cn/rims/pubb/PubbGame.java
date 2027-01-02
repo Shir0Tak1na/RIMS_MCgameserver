@@ -94,6 +94,7 @@ public final class PubbGame implements RimsGame, Listener {
     private boolean finalWaiting = false;
     private double zoneCenterX = -1.0;
     private double zoneCenterZ = -1.0;
+    private Location lastAirDrop;
     private int dmThreatCd = 160;
     private boolean soloMode = false;
 
@@ -174,7 +175,7 @@ public final class PubbGame implements RimsGame, Listener {
 
     public void debugDropAirDrop() {
         World world = arenaWorld();
-        lootEngine.dropCarePackage(world, zoneEngine.curCenterX(), zoneEngine.curCenterZ(), zoneEngine.curHalf());
+        this.lastAirDrop = lootEngine.dropCarePackage(world, zoneEngine.curCenterX(), zoneEngine.curCenterZ(), zoneEngine.curHalf());
     }
 
     public void debugNextPhase() {
@@ -233,6 +234,7 @@ public final class PubbGame implements RimsGame, Listener {
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         this.zoneCenterX = rng.nextInt(-50, 51) + 0.5;
         this.zoneCenterZ = rng.nextInt(-50, 51) + 0.5;
+        this.lastAirDrop = null;
         zoneEngine.init(world, zoneCenterX, zoneCenterZ);
 
         int lootCount = plugin.getConfig().getInt("loot-count", 100);
@@ -292,6 +294,7 @@ public final class PubbGame implements RimsGame, Listener {
         boolean wasRunning = state != State.IDLE;
         state = State.IDLE;
         finalWaiting = false;
+        lastAirDrop = null;
         hideZoneBar();
         itemSystem.clearAllTraps();
         lootEngine.clearPlacedBoxes();
@@ -449,7 +452,7 @@ public final class PubbGame implements RimsGame, Listener {
             this.zoneStage++;
 
             if (plugin.getConfig().getBoolean("airdrop-enabled", true) && zoneStage <= 4) {
-                lootEngine.dropCarePackage(world, zoneEngine.curCenterX(), zoneEngine.curCenterZ(), zoneEngine.curHalf());
+                this.lastAirDrop = lootEngine.dropCarePackage(world, zoneEngine.curCenterX(), zoneEngine.curCenterZ(), zoneEngine.curHalf());
             }
 
             double nextSize = (zoneStage + 1) < sizes.size() ? sizes.get(zoneStage + 1) : 7.0;
@@ -797,6 +800,37 @@ public final class PubbGame implements RimsGame, Listener {
     public int zoneStage() { return zoneStage; }
     public int aliveCount() { return alivePlayers.size(); }
     public int remainingSeconds() { return Math.max(0, (timerTicks + 19) / 20); }
+
+    public String formatZoneCenterFor(org.bukkit.OfflinePlayer p) {
+        if (!isRunning()) return "-";
+        double tx = zoneEngine.curCenterX();
+        double tz = zoneEngine.curCenterZ();
+        return formatCoordWithArrow(p, tx, tz);
+    }
+
+    public String formatAirDropFor(org.bukkit.OfflinePlayer p) {
+        if (lastAirDrop == null) return "暂无";
+        return formatCoordWithArrow(p, lastAirDrop.getX(), lastAirDrop.getZ());
+    }
+
+    private static String formatCoordWithArrow(org.bukkit.OfflinePlayer op, double tx, double tz) {
+        int ix = (int) Math.round(tx);
+        int iz = (int) Math.round(tz);
+        if (op == null || !op.isOnline() || op.getPlayer() == null) {
+            return "(" + ix + ", " + iz + ")";
+        }
+        Location pl = op.getPlayer().getLocation();
+        double dx = tx - pl.getX();
+        double dz = tz - pl.getZ();
+        if (dx * dx + dz * dz <= 9.0) {
+            return "(" + ix + ", " + iz + ") ●";
+        }
+        double targetYaw = Math.toDegrees(Math.atan2(-dx, dz));
+        double rel = ((targetYaw - pl.getYaw()) % 360.0 + 360.0) % 360.0;
+        String[] arrows = {"↑", "↗", "→", "↘", "↓", "↙", "←", "↖"};
+        int idx = (int) Math.floor((rel + 22.5) / 45.0) % 8;
+        return "(" + ix + ", " + iz + ") " + arrows[idx];
+    }
 
     @Override
     public String probeSummary() {

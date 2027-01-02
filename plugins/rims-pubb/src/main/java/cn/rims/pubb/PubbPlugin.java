@@ -37,6 +37,8 @@ public final class PubbPlugin extends JavaPlugin {
         core.placeholders().register("pubb_stage", p -> String.valueOf(game.zoneStage()));
         core.placeholders().register("pubb_alive", p -> String.valueOf(game.aliveCount()));
         core.placeholders().register("pubb_timer", p -> game.remainingSeconds() + "s");
+        core.placeholders().register("pubb_center", game::formatZoneCenterFor);
+        core.placeholders().register("pubb_airdrop", game::formatAirDropFor);
         Bukkit.getPluginManager().registerEvents(itemSystem, this);
         Bukkit.getPluginManager().registerEvents(game, this);
         this.tickTask = Bukkit.getScheduler().runTaskTimer(this, game::tick, 1L, 1L);
@@ -66,6 +68,16 @@ public final class PubbPlugin extends JavaPlugin {
                 giveInterfere.then(Commands.literal(t.name().toLowerCase()).executes(ctx -> {
                     if (ctx.getSource().getSender() instanceof Player p) {
                         p.getInventory().addItem(itemSystem.createInterfere(t));
+                    }
+                    return Command.SINGLE_SUCCESS;
+                }));
+            }
+
+            var giveInfinite = Commands.literal("infinite");
+            for (String k : new String[]{"cobblestone", "water", "lava", "milk", "snow", "ladder", "web", "wind", "random"}) {
+                giveInfinite.then(Commands.literal(k).executes(ctx -> {
+                    if (ctx.getSource().getSender() instanceof Player p) {
+                        p.getInventory().addItem(itemSystem.createInfiniteUtility(k));
                     }
                     return Command.SINGLE_SUCCESS;
                 }));
@@ -115,6 +127,7 @@ public final class PubbPlugin extends JavaPlugin {
                         .then(giveRocket)
                         .then(giveTrap)
                         .then(giveInterfere)
+                        .then(giveInfinite)
                         .then(Commands.literal("tracker").executes(ctx -> {
                             if (ctx.getSource().getSender() instanceof Player p) {
                                 p.getInventory().addItem(itemSystem.createTracker());
