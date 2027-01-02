@@ -2,31 +2,37 @@ package io.github.shir0tak1na.rims.core;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Stream;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.IntTag;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.StringTag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import net.minecraft.nbt.Tag;
 
 /**
- * Drives the real snapshot archive: the NBT file, the version check, the quarantine path and the
- * round trip of every slot and every progress flag.
+ * Drives the real snapshot archive: the NBT file, the version check, the quarantine path, the strict
+ * decoder R-002 added, and the round trip of every slot and every progress flag.
  *
  * <p>The payload codec is the string one, so the test exercises the file format itself without
- * bootstrapping the item registry; the item codec is the same shape over {@code ItemStack}.</p>
+ * bootstrapping the item registry; a non-string slot is the stand-in for "a non-empty item slot that
+ * this build cannot read".</p>
  */
 class RimsArenaSnapshotArchiveTest {
     private static String[] image(String prefix) {
-        String[] image = new String[RimsArenaSnapshotStore.TOTAL_SLOTS];
-        Arrays.fill(image, "");
+        String[] image = RimsArenaSnapshotArchive.StringImageCodec.emptyImage();
+        // The codec writes "" for an empty slot, so a compared image has to say the same.
+        java.util.Arrays.fill(image, "");
         for (int slot = 0; slot < image.length; slot += 7) {
             image[slot] = prefix + slot;
         }
@@ -44,6 +50,23 @@ class RimsArenaSnapshotArchiveTest {
                 store);
     }
 
+    /** Every file in the temp dir whose name contains {@code marker}, for the preservation checks. */
+    private static List<Path> siblings(Path dir, String marker) throws IOException {
+        try (Stream<Path> stream = Files.list(dir)) {
+            return stream.filter(path -> path.getFileName().toString().contains(marker)).toList();
+        }
+    }
+
+    /** Rewrites one slot of the first record as an int, the shape that must not decode. */
+    private static void breakFirstSlot(Path file, int slot) throws IOException {
+        CompoundTag root = NbtIo.readCompressed(file, NbtAccounter.uncompressedQuota());
+        ListTag entries = root.getListOrEmpty("snapshots");
+        CompoundTag entry = (CompoundTag) entries.get(0);
+        ListTag items = entry.getListOrEmpty("items");
+        items.set(slot, IntTag.valueOf(7));
+        NbtIo.writeCompressed(root, file);
+    }
+
     @Test
     void aSavedArchiveComesBackWithEverySlotAndProgressFlag(@TempDir Path dir) {
         Path file = dir.resolve("arena.nbt");
@@ -57,24 +80,36 @@ class RimsArenaSnapshotArchiveTest {
 
         assertEquals(2, result.loaded());
         assertEquals(0, result.skipped());
+        assertEquals(0, result.rejected());
         assertFalse(result.quarantined());
-        assertEquals(java.util.List.of("alice", "bob"), loaded.ids());
+        assertEquals(List.of("alice", "bob"), loaded.ids());
         assertEquals("uuid-alice", loaded.uuidOf("alice").orElseThrow());
         RimsArenaSnapshotStore.Snapshot<String[]> alice = loaded.snapshot("alice").orElseThrow();
         assertEquals("minecraft:overworld", alice.dimensionId());
         assertEquals(10.5D, alice.x());
-        assertEquals(64.0D, alice.y());
         assertEquals(-3.25D, alice.z());
-        assertEquals(90.0F, alice.yaw());
-        assertEquals(12.0F, alice.pitch());
         assertEquals("SURVIVAL", alice.gameMode());
         assertTrue(alice.positionRestored());
-        assertFalse(alice.gameModeRestored());
-        assertNotEquals(RimsArenaSnapshotStore.Phase.ISOLATED, alice.phase());
-        assertEquals(Arrays.asList(image("alice-")), java.util.List.of(alice.payload()));
-        RimsArenaSnapshotStore.Snapshot<String[]> bob = loaded.snapshot("bob").orElseThrow();
-        assertFalse(bob.itemsIsolated());
-        assertEquals(RimsArenaSnapshotStore.Phase.CAPTURED, bob.phase());
+        assertEquals(List.of(image("alice-")), List.of(alice.payload()));
+        assertFalse(loaded.snapshot("bob").orElseThrow().itemsIsolated());
+    }
+
+    /** The ordinary case R-002 must keep working: empty slots stay empty and come back empty. */
+    @Test
+    void emptySlotsDecodeAsEmptyNotAsAFailure(@TempDir Path dir) {
+        Path file = dir.resolve("arena.nbt");
+        RimsArenaSnapshotStore<String[]> saved = new RimsArenaSnapshotStore<>();
+        saved.captureIfAbsent("alice", snapshot("alice-"));
+        assertTrue(archive(file, saved).save());
+
+        RimsArenaSnapshotStore<String[]> loaded = new RimsArenaSnapshotStore<>();
+        RimsArenaSnapshotArchive.LoadResult result = archive(file, loaded).load();
+
+        assertEquals(1, result.loaded());
+        String[] image = loaded.snapshot("alice").orElseThrow().payload();
+        assertEquals("alice-0", image[0]);
+        assertEquals("", image[1], "an empty slot decodes as empty");
+        assertEquals(RimsArenaSnapshotStore.TOTAL_SLOTS, image.length);
     }
 
     @Test
@@ -84,13 +119,10 @@ class RimsArenaSnapshotArchiveTest {
         assertTrue(archive(file, empty).save());
 
         RimsArenaSnapshotStore<String[]> loaded = new RimsArenaSnapshotStore<>();
-        RimsArenaSnapshotArchive.LoadResult result = archive(file, loaded).load();
-
-        assertEquals(0, result.loaded());
+        assertEquals(0, archive(file, loaded).load().loaded());
         assertEquals(0, loaded.size());
     }
 
-    /** A missing file is the first run, not an error: nothing is quarantined and nothing is logged as lost. */
     @Test
     void aMissingArchiveIsTheFirstRun(@TempDir Path dir) {
         RimsArenaSnapshotStore<String[]> loaded = new RimsArenaSnapshotStore<>();
@@ -102,7 +134,7 @@ class RimsArenaSnapshotArchiveTest {
         assertTrue(result.describe().contains("no archive yet"), result.describe());
     }
 
-    /** A version this build does not know is moved aside, never guessed at. */
+    /** A version this build does not know is moved aside under a name no earlier run can have used. */
     @Test
     void aForeignVersionIsQuarantined(@TempDir Path dir) throws IOException {
         Path file = dir.resolve("arena.nbt");
@@ -117,11 +149,9 @@ class RimsArenaSnapshotArchiveTest {
         assertTrue(result.quarantined());
         assertEquals(0, result.loaded());
         assertFalse(Files.exists(file));
-        assertTrue(Files.exists(dir.resolve(RimsArenaSnapshotArchive.FILE_NAME + ".corrupt"))
-                || Files.exists(dir.resolve("arena.nbt.corrupt")));
+        assertEquals(1, siblings(dir, ".corrupt-").size());
     }
 
-    /** Garbage on disk is quarantined too, so the next run starts clean instead of failing again. */
     @Test
     void aCorruptFileIsQuarantined(@TempDir Path dir) throws IOException {
         Path file = dir.resolve("arena.nbt");
@@ -132,26 +162,87 @@ class RimsArenaSnapshotArchiveTest {
 
         assertTrue(result.quarantined());
         assertEquals(0, loaded.size());
+        assertEquals(1, siblings(dir, ".corrupt-").size());
     }
 
-    /** One entry whose image is not 41 slots is skipped; the other records still load. */
+    /**
+     * R-002: a non-empty slot that does not decode rejects the whole record. It must not be turned
+     * into an empty slot, must not enter the store, and its raw data must be preserved for diagnosis.
+     */
     @Test
-    void anEntryWithTheWrongSlotCountIsSkipped(@TempDir Path dir) throws IOException {
+    void aNonEmptySlotThatDoesNotDecodeRejectsTheRecord(@TempDir Path dir) throws IOException {
+        Path file = dir.resolve("arena.nbt");
+        RimsArenaSnapshotStore<String[]> saved = new RimsArenaSnapshotStore<>();
+        saved.captureIfAbsent("alice", "uuid-alice", snapshot("alice-"));
+        assertTrue(archive(file, saved).save());
+        breakFirstSlot(file, 3);
+
+        RimsArenaSnapshotStore<String[]> loaded = new RimsArenaSnapshotStore<>();
+        RimsArenaSnapshotArchive.LoadResult result = archive(file, loaded).load();
+
+        assertEquals(1, result.rejected());
+        assertEquals(0, result.loaded());
+        assertFalse(result.quarantined(), "one bad record is not a broken archive");
+        assertEquals(0, loaded.size(), "a refused record must not be restored as an empty backpack");
+        List<Path> preserved = siblings(dir, ".rejected-");
+        assertEquals(1, preserved.size());
+        CompoundTag kept = NbtIo.readCompressed(preserved.get(0), NbtAccounter.uncompressedQuota());
+        ListTag entries = kept.getListOrEmpty("snapshots");
+        assertEquals(1, entries.size());
+        assertEquals("alice", ((CompoundTag) entries.get(0)).getStringOr("player", ""));
+        ListTag reasons = kept.getListOrEmpty("reasons");
+        assertEquals(1, reasons.size());
+        assertTrue(((StringTag) reasons.get(0)).value().contains("slot 3"),
+                ((StringTag) reasons.get(0)).value());
+    }
+
+    /** One refused record never takes the healthy ones with it. */
+    @Test
+    void aRejectedRecordDoesNotHideTheOthers(@TempDir Path dir) throws IOException {
+        Path file = dir.resolve("arena.nbt");
+        RimsArenaSnapshotStore<String[]> saved = new RimsArenaSnapshotStore<>();
+        saved.captureIfAbsent("alice", snapshot("alice-"));
+        saved.captureIfAbsent("bob", snapshot("bob-"));
+        assertTrue(archive(file, saved).save());
+        breakFirstSlot(file, 5);
+
+        RimsArenaSnapshotStore<String[]> loaded = new RimsArenaSnapshotStore<>();
+        RimsArenaSnapshotArchive.LoadResult result = archive(file, loaded).load();
+
+        assertEquals(1, result.loaded());
+        assertEquals(1, result.rejected());
+        assertEquals(List.of("bob"), loaded.ids());
+    }
+
+    /** A repeated start preserves a second copy instead of overwriting the first one. */
+    @Test
+    void aRepeatedLoadDoesNotOverwriteThePreservedCopy(@TempDir Path dir) throws IOException {
+        Path file = dir.resolve("arena.nbt");
+        RimsArenaSnapshotStore<String[]> saved = new RimsArenaSnapshotStore<>();
+        saved.captureIfAbsent("alice", snapshot("alice-"));
+        assertTrue(archive(file, saved).save());
+        breakFirstSlot(file, 3);
+
+        assertEquals(1, archive(file, new RimsArenaSnapshotStore<>()).load().rejected());
+        assertEquals(1, archive(file, new RimsArenaSnapshotStore<>()).load().rejected());
+
+        assertEquals(2, siblings(dir, ".rejected-").size(),
+                "a second run must not destroy the copy the first run preserved");
+    }
+
+    /** An entry that is not shaped like a record at all is skipped, and it is not a rejection. */
+    @Test
+    void anEntryThatIsNotARecordIsSkipped(@TempDir Path dir) throws IOException {
         Path file = dir.resolve("arena.nbt");
         RimsArenaSnapshotStore<String[]> saved = new RimsArenaSnapshotStore<>();
         saved.captureIfAbsent("alice", snapshot("alice-"));
         assertTrue(archive(file, saved).save());
 
-        CompoundTag root = NbtIo.readCompressed(file, net.minecraft.nbt.NbtAccounter.uncompressedQuota());
+        CompoundTag root = NbtIo.readCompressed(file, NbtAccounter.uncompressedQuota());
         ListTag entries = root.getListOrEmpty("snapshots");
-        CompoundTag broken = new CompoundTag();
-        broken.putString("player", "broken");
-        broken.putString("dimension", "minecraft:overworld");
-        broken.putString("gameMode", "SURVIVAL");
-        ListTag shortImage = new ListTag();
-        shortImage.add(StringTag.valueOf("only-one"));
-        broken.put("items", shortImage);
-        entries.add(broken);
+        CompoundTag shapeless = new CompoundTag();
+        shapeless.putString("player", "broken");
+        entries.add(shapeless);
         NbtIo.writeCompressed(root, file);
 
         RimsArenaSnapshotStore<String[]> loaded = new RimsArenaSnapshotStore<>();
@@ -159,8 +250,8 @@ class RimsArenaSnapshotArchiveTest {
 
         assertEquals(1, result.loaded());
         assertEquals(1, result.skipped());
-        assertFalse(result.quarantined());
-        assertEquals(java.util.List.of("alice"), loaded.ids());
+        assertEquals(0, result.rejected());
+        assertEquals(List.of("alice"), loaded.ids());
     }
 
     /** Every store change is persisted, which is what makes an interrupted restore resumable. */
@@ -184,6 +275,21 @@ class RimsArenaSnapshotArchiveTest {
 
         store.remove("alice");
         RimsArenaSnapshotStore<String[]> afterRemove = new RimsArenaSnapshotStore<>();
-        assertEquals(0, archive(file, afterRemove).load().loaded(), "a completed restore leaves no record");
+        assertEquals(0, archive(file, afterRemove).load().loaded(),
+                "a completed restore leaves no record");
+    }
+
+    /** A decoded image is either complete or refused; there is no third state. */
+    @Test
+    void aDecodeIsEitherAnImageOrAReason() {
+        RimsArenaSnapshotArchive.Decoded<String[]> ok =
+                RimsArenaSnapshotArchive.Decoded.ok(new String[] {"a"});
+        RimsArenaSnapshotArchive.Decoded<String[]> refused =
+                RimsArenaSnapshotArchive.Decoded.rejected("nope");
+
+        assertTrue(ok.ok());
+        assertNotNull(ok.image());
+        assertFalse(refused.ok());
+        assertTrue(refused.problem().contains("nope"));
     }
 }

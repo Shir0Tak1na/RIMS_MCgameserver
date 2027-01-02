@@ -5,7 +5,10 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtAccounter;
@@ -26,10 +29,9 @@ import org.slf4j.LoggerFactory;
  * <h2>Why this exists</h2>
  * <p>The review's N-01/C-02 found the real hole in the round trip: the snapshot lived in a static map,
  * so a stop or a crash took it with it and the participants stayed in the arena with an emptied
- * backpack. The {@code SERVER_STOPPING} restore softened an ordinary stop, but it cannot cover an
- * offline participant or a killed process. This class is the root fix: every capture and every
- * progress mark is written to {@code <world>/rims/arena-snapshots.nbt}, and the next server start
- * reads them back, so a participant who reconnects after a crash still gets their state returned.</p>
+ * backpack. This class is the root fix: every capture and every progress mark is written to
+ * {@code <world>/rims/arena-snapshots.nbt}, and the next server start reads them back, so a
+ * participant who reconnects after a crash still gets their state returned.</p>
  *
  * <h2>Format</h2>
  * <p>A {@code version} int plus a {@code snapshots} list; one entry per participant carries the
@@ -38,12 +40,29 @@ import org.slf4j.LoggerFactory;
  * {@link PayloadCodec}: the live composition root uses {@link ItemStack#CODEC}, a unit test uses a
  * value it can compare, and both drive the same file format.</p>
  *
+ * <h2>Nothing is lost silently (R-002)</h2>
+ * <ul>
+ *   <li>an empty slot is an empty slot: a zero-field compound is the encoding of nothing, and it
+ *       decodes as {@link ItemStack#EMPTY};</li>
+ *   <li>a non-empty slot that does not decode - an unknown item id, a component this version cannot
+ *       read - rejects the <em>whole record</em> instead of turning that slot into an empty one. The
+ *       record is written to {@code arena-snapshots.rejected-<millis>.nbt} with the reasons, so the
+ *       data survives for diagnosis instead of being laundered into a valid-looking backpack;</li>
+ *   <li>one rejected record never takes the other records with it: they still load, and the player
+ *       it belonged to is named in the log;</li>
+ *   <li>the record is not restored, so the participant keeps whatever they are carrying: the loader
+ *       never touches a live inventory;</li>
+ *   <li>every preserved copy carries a unique name, so a repeated start cannot overwrite the copy an
+ *       earlier run saved.</li>
+ * </ul>
+ *
  * <h2>Failure policy</h2>
  * <ul>
  *   <li>a file that cannot be read, or whose version is not {@link #FORMAT_VERSION}, is moved aside
- *       to {@code .corrupt} and reported - never guessed at, and never deleted;</li>
- *   <li>an entry whose shape does not match the slot model is skipped and counted, so one broken
- *       record cannot take the others with it;</li>
+ *       as {@code arena-snapshots.corrupt-<millis>.nbt} and reported - never guessed at, never deleted,
+ *       never overwriting an earlier copy;</li>
+ *   <li>an entry that is not even shaped like a record (no player, no dimension, no game mode, no
+ *       image) is skipped and counted;</li>
  *   <li>a save that cannot encode an image aborts before the file is replaced: a lossy archive is
  *       worse than an old one, because the old one still restores every slot;</li>
  *   <li>the write goes through a temporary file and a replace, so a crash during the save leaves the
@@ -84,21 +103,88 @@ final class RimsArenaSnapshotArchive<P> {
         Tag encode(P image);
 
         /**
-         * Decodes one whole image.
+         * Decodes one whole image, strictly.
          *
          * @param tag the tag {@link #encode(Object)} wrote
-         * @return the image, or {@code null} when the tag is not an image of
-         *         {@link RimsArenaSnapshotStore#TOTAL_SLOTS} slots
+         * @return the image, or the reason it was refused; never {@code null}
          */
-        P decode(Tag tag);
+        Decoded<P> decode(Tag tag);
     }
 
-    /** What one {@link #load()} found, so the composition root logs it once at server start. */
-    record LoadResult(int loaded, int skipped, boolean quarantined, String detail) {
-        /** {@code loaded=.. skipped=.. quarantined=..}. */
+    /**
+     * What decoding one image produced: the image, or why it was refused.
+     *
+     * <p>A refusal is not an empty image. R-002 is about the difference: a record whose item data
+     * cannot be read must be rejected and preserved, never quietly decoded into a backpack of
+     * nothing.</p>
+     *
+     * @param image the decoded image, {@code null} when the decode was refused
+     * @param problem why the image was refused, {@code null} when it decoded
+     * @param <P> the image type
+     */
+    record Decoded<P>(P image, String problem) {
+        Decoded {
+            if ((image == null) == (problem == null)) {
+                throw new IllegalArgumentException(
+                        "a decode either produced an image or a reason, never both and never neither");
+            }
+        }
+
+        /** An image that decoded. */
+        static <P> Decoded<P> ok(P image) {
+            return new Decoded<>(Objects.requireNonNull(image, "image"), null);
+        }
+
+        /** An image that was refused, with the reason. */
+        static <P> Decoded<P> rejected(String problem) {
+            return new Decoded<>(null, Objects.requireNonNull(problem, "problem"));
+        }
+
+        /** Whether the decode produced an image. */
+        boolean ok() {
+            return problem == null;
+        }
+    }
+
+    /**
+     * What one {@link #load()} found, so the composition root logs it once at server start.
+     *
+     * @param loaded records put back into the store
+     * @param skipped entries that were not shaped like a record, or duplicates
+     * @param rejected records whose item data refused to decode, preserved aside
+     * @param quarantined whether the whole file was moved aside
+     * @param detail one human-readable sentence
+     */
+    record LoadResult(int loaded, int skipped, int rejected, boolean quarantined, String detail) {
+        /** {@code loaded=.. skipped=.. rejected=.. quarantined=..}. */
         String describe() {
-            return "loaded=" + loaded + " skipped=" + skipped + " quarantined=" + quarantined
-                    + " (" + detail + ")";
+            return "loaded=" + loaded + " skipped=" + skipped + " rejected=" + rejected
+                    + " quarantined=" + quarantined + " (" + detail + ")";
+        }
+    }
+
+    /** What one entry turned out to be. */
+    private enum Admission {
+        /** The record went into the store. */
+        LOADED,
+        /** Not a record at all, or a duplicate id: nothing was lost. */
+        SKIPPED,
+        /** A record whose item data refused to decode: preserved aside, never restored. */
+        REJECTED
+    }
+
+    /** One admission decision plus the reason a rejection reports. */
+    private record Decision(Admission admission, String reason) {
+        static Decision loaded() {
+            return new Decision(Admission.LOADED, null);
+        }
+
+        static Decision skipped() {
+            return new Decision(Admission.SKIPPED, null);
+        }
+
+        static Decision rejected(String reason) {
+            return new Decision(Admission.REJECTED, reason);
         }
     }
 
@@ -151,7 +237,7 @@ final class RimsArenaSnapshotArchive<P> {
     LoadResult load() {
         store.clear();
         if (!Files.isRegularFile(file)) {
-            return new LoadResult(0, 0, false, "no archive yet");
+            return new LoadResult(0, 0, 0, false, "no archive yet");
         }
         CompoundTag root;
         try {
@@ -166,18 +252,32 @@ final class RimsArenaSnapshotArchive<P> {
         ListTag entries = root.getListOrEmpty("snapshots");
         int loaded = 0;
         int skipped = 0;
+        List<CompoundTag> rejected = new ArrayList<>();
+        List<String> reasons = new ArrayList<>();
         for (Tag element : entries) {
-            if (element instanceof CompoundTag entry && capture(entry)) {
-                loaded++;
-            } else {
+            if (!(element instanceof CompoundTag entry)) {
                 skipped++;
+                continue;
+            }
+            Decision decision = capture(entry);
+            switch (decision.admission()) {
+                case LOADED -> loaded++;
+                case SKIPPED -> skipped++;
+                case REJECTED -> {
+                    rejected.add(entry.copy());
+                    reasons.add(decision.reason());
+                }
             }
         }
-        if (skipped > 0) {
-            LOGGER.warn("[RIMS] pre-arena archive {}: {} entr(y/ies) did not match the {} slot model"
-                    + " and were skipped", file, skipped, RimsArenaSnapshotStore.TOTAL_SLOTS);
+        if (!rejected.isEmpty()) {
+            preserve(rejected, reasons);
         }
-        return new LoadResult(loaded, skipped, false, "read from " + file.getFileName());
+        if (skipped > 0) {
+            LOGGER.warn("[RIMS] pre-arena archive {}: {} entr(y/ies) were not shaped like a record and"
+                    + " were skipped", file, skipped);
+        }
+        return new LoadResult(loaded, skipped, rejected.size(), false,
+                "read from " + file.getFileName());
     }
 
     /**
@@ -240,41 +340,87 @@ final class RimsArenaSnapshotArchive<P> {
         return tag;
     }
 
-    /** One tag back into the store; {@code false} when the entry does not describe a whole image. */
-    private boolean capture(CompoundTag entry) {
+    /** One tag back into the store, or the reason it was refused. */
+    private Decision capture(CompoundTag entry) {
         String id = entry.getStringOr("player", "");
         String dimensionId = entry.getStringOr("dimension", "");
         String gameMode = entry.getStringOr("gameMode", "");
         Tag rawImage = entry.get("items");
         if (id.isBlank() || dimensionId.isBlank() || gameMode.isBlank() || rawImage == null) {
-            return false;
+            return Decision.skipped();
         }
-        P image = codec.decode(rawImage);
-        if (image == null) {
-            return false;
+        Decoded<P> decoded = codec.decode(rawImage);
+        if (!decoded.ok()) {
+            // R-002: a non-empty slot that does not decode rejects the whole record. Substituting an
+            // empty stack would turn corrupted item data into a valid-looking empty backpack.
+            return Decision.rejected(id + ": " + decoded.problem());
         }
-        RimsArenaSnapshotStore.Snapshot<P> snapshot = new RimsArenaSnapshotStore.Snapshot<>(
-                dimensionId, entry.getDoubleOr("x", 0.0D), entry.getDoubleOr("y", 0.0D),
-                entry.getDoubleOr("z", 0.0D), entry.getFloatOr("yaw", 0.0F),
-                entry.getFloatOr("pitch", 0.0F), gameMode, image,
-                entry.getBooleanOr("itemsIsolated", true),
-                entry.getBooleanOr("itemsPurged", false),
-                entry.getBooleanOr("positionRestored", false),
-                entry.getBooleanOr("gameModeRestored", false));
-        return store.captureIfAbsent(id, entry.getStringOr("uuid", ""), snapshot);
+        RimsArenaSnapshotStore.Snapshot<P> snapshot;
+        try {
+            snapshot = new RimsArenaSnapshotStore.Snapshot<>(
+                    dimensionId, entry.getDoubleOr("x", 0.0D), entry.getDoubleOr("y", 0.0D),
+                    entry.getDoubleOr("z", 0.0D), entry.getFloatOr("yaw", 0.0F),
+                    entry.getFloatOr("pitch", 0.0F), gameMode, decoded.image(),
+                    entry.getBooleanOr("itemsIsolated", true),
+                    entry.getBooleanOr("itemsPurged", false),
+                    entry.getBooleanOr("positionRestored", false),
+                    entry.getBooleanOr("gameModeRestored", false));
+        } catch (RuntimeException invalid) {
+            // A record with a NaN position or a blank field is not a record; keep the tag aside too.
+            return Decision.rejected(id + ": " + invalid.getMessage());
+        }
+        return store.captureIfAbsent(id, entry.getStringOr("uuid", ""), snapshot)
+                ? Decision.loaded()
+                : Decision.skipped();
     }
 
-    /** Moves an unusable archive aside so the next run starts empty instead of failing again. */
-    private LoadResult quarantine(String reason) {
-        Path aside = file.resolveSibling(FILE_NAME + ".corrupt");
+    /** Writes the refused records to a unique sibling file, with the reason for each. */
+    private void preserve(List<CompoundTag> entries, List<String> reasons) {
+        Path aside = sibling("rejected");
+        CompoundTag root = new CompoundTag();
+        root.putInt("version", FORMAT_VERSION);
+        ListTag snapshots = new ListTag();
+        entries.forEach(snapshots::add);
+        root.put("snapshots", snapshots);
+        ListTag why = new ListTag();
+        reasons.forEach(reason -> why.add(StringTag.valueOf(reason)));
+        root.put("reasons", why);
         try {
-            Files.move(file, aside, StandardCopyOption.REPLACE_EXISTING);
+            Files.createDirectories(file.getParent());
+            NbtIo.writeCompressed(root, aside);
+            LOGGER.warn("[RIMS] pre-arena archive {}: {} record(s) could not be decoded and were kept"
+                    + " in {} for diagnosis instead of being restored empty ({})",
+                    file, entries.size(), aside.getFileName(), reasons);
+        } catch (IOException | RuntimeException failed) {
+            LOGGER.warn("[RIMS] pre-arena archive {}: {} record(s) could not be decoded, and the copy"
+                    + " could not be written either: {} ({})",
+                    file, entries.size(), failed.toString(), reasons);
+        }
+    }
+
+    /** Moves an unusable archive aside, under a name no earlier run can have used. */
+    private LoadResult quarantine(String reason) {
+        Path aside = sibling("corrupt");
+        try {
+            Files.move(file, aside);
             LOGGER.warn("[RIMS] pre-arena archive {} was quarantined to {}: {}", file, aside, reason);
         } catch (IOException moveFailed) {
             LOGGER.warn("[RIMS] pre-arena archive {} is unusable ({}) and could not be moved aside: {}",
                     file, reason, moveFailed.toString());
         }
-        return new LoadResult(0, 0, true, reason);
+        return new LoadResult(0, 0, 0, true, reason);
+    }
+
+    /**
+     * A unique sibling of the archive file.
+     *
+     * <p>The epoch millis is the whole point: a second run must never overwrite the copy the first run
+     * preserved, or a repeated start would destroy the only evidence of the corruption.</p>
+     */
+    private Path sibling(String suffix) {
+        String name = String.valueOf(file.getFileName());
+        String base = name.endsWith(".nbt") ? name.substring(0, name.length() - ".nbt".length()) : name;
+        return file.resolveSibling(base + "." + suffix + "-" + System.currentTimeMillis() + ".nbt");
     }
 
     /** The item-stack image: one {@code 41} entry list through {@link ItemStack#CODEC}. */
@@ -297,19 +443,26 @@ final class RimsArenaSnapshotArchive<P> {
         }
 
         @Override
-        public ItemStack[] decode(Tag tag) {
+        public Decoded<ItemStack[]> decode(Tag tag) {
             if (!(tag instanceof ListTag slots) || slots.size() != RimsArenaSnapshotStore.TOTAL_SLOTS) {
-                return null;
+                return Decoded.rejected("the image is not a " + RimsArenaSnapshotStore.TOTAL_SLOTS
+                        + " slot list");
             }
             ItemStack[] image = new ItemStack[RimsArenaSnapshotStore.TOTAL_SLOTS];
             for (int slot = 0; slot < image.length; slot++) {
                 Tag element = slots.get(slot);
-                boolean blank = element instanceof CompoundTag empty && empty.size() == 0;
-                image[slot] = blank
-                        ? ItemStack.EMPTY
-                        : ItemStack.CODEC.parse(ops, element).result().orElse(ItemStack.EMPTY);
+                if (element instanceof CompoundTag empty && empty.size() == 0) {
+                    image[slot] = ItemStack.EMPTY;
+                    continue;
+                }
+                Optional<ItemStack> parsed = ItemStack.CODEC.parse(ops, element).result();
+                if (parsed.isEmpty()) {
+                    // R-002: never substituted with EMPTY - the caller rejects and preserves the record.
+                    return Decoded.rejected("slot " + slot + " does not decode: " + element);
+                }
+                image[slot] = parsed.get();
             }
-            return image;
+            return Decoded.ok(image);
         }
     }
 
@@ -317,9 +470,16 @@ final class RimsArenaSnapshotArchive<P> {
      * A {@link PayloadCodec} over plain strings, for the file-format test.
      *
      * <p>Not used by the server: it exists so a plain JUnit test can drive the real NBT file, the real
-     * version check and the real quarantine path without bootstrapping the item registry.</p>
+     * version check, the real rejection path and the real quarantine without bootstrapping the item
+     * registry. A slot that is not a string tag refuses the image, which is how a test produces the
+     * "non-empty but unreadable" slot that R-002 is about.</p>
      */
     record StringImageCodec() implements PayloadCodec<String[]> {
+        /** Every slot starts out empty; a test writes only the slots it cares about. */
+        static String[] emptyImage() {
+            return new String[RimsArenaSnapshotStore.TOTAL_SLOTS];
+        }
+
         @Override
         public Tag encode(String[] image) {
             ListTag slots = new ListTag();
@@ -330,16 +490,21 @@ final class RimsArenaSnapshotArchive<P> {
         }
 
         @Override
-        public String[] decode(Tag tag) {
+        public Decoded<String[]> decode(Tag tag) {
             if (!(tag instanceof ListTag slots) || slots.size() != RimsArenaSnapshotStore.TOTAL_SLOTS) {
-                return null;
+                return Decoded.rejected("the image is not a " + RimsArenaSnapshotStore.TOTAL_SLOTS
+                        + " slot list");
             }
             String[] image = new String[RimsArenaSnapshotStore.TOTAL_SLOTS];
             for (int slot = 0; slot < image.length; slot++) {
                 Tag element = slots.get(slot);
-                image[slot] = element instanceof StringTag text ? text.value() : "";
+                if (element instanceof StringTag text) {
+                    image[slot] = text.value();
+                    continue;
+                }
+                return Decoded.rejected("slot " + slot + " is not a string: " + element);
             }
-            return image;
+            return Decoded.ok(image);
         }
     }
 }
