@@ -163,3 +163,17 @@ jar `084089ae…`（D-01 实现），两名 OP 玩家 `Sh1noMio` / `RyuTak1`，�
 | 重启 | `pre-arena snapshot archive … loaded=1 skipped=0 quarantined=false` |
 | 玩家重连 | `pre-arena restore done for participant Sh1noMio: origin minecraft:overworld at -323.56, 69.0, 81.25`；`discarded 41 slot(s) of match loot`；`pre-arena state of Sh1noMio restored by the retry after respawn or reconnect` |
 | 结果 | 玩家回到 `minecraft:overworld` 原点，背包为其原始物品；档案缩回 51 B（记录已消费） |
+
+## 6. R-002 快照严格解码（2027-01-02）
+
+**问题**：`RimsArenaSnapshotArchive` 里 `ItemStack.CODEC` 解析失败时回退成 `ItemStack.EMPTY`——一条损坏或不兼容的记录会被伪装成「有效但空背包」，恢复后玩家的物品就静默消失了。
+
+**修复**：
+
+- `PayloadCodec.decode` 改为返回 `Decoded<P>`：要么是完整镜像，要么是拒绝原因（`slot N does not decode: ...`），没有第三种状态。
+- 合法空槽仍是空槽（零字段 compound → `ItemStack.EMPTY`）；**非空但读不出来**的槽位让整条记录被拒绝。
+- 拒绝的记录写入 `arena-snapshots.rejected-<millis>.nbt`（含原始条目与 `reasons`），文件名带时间戳，重复启动不会覆盖上一次的隔离副本。
+- 一条被拒绝的记录不影响其它记录；整档不可读或版本不符时改名为 `.corrupt-<millis>.nbt`。
+- 加载器从不碰在线玩家的背包：记录被拒绝时玩家保留当前物品，不存在「越恢复越少」。
+
+**测试**：`RimsArenaSnapshotArchiveTest` 覆盖合法空槽、非空槽解码失败、错误槽位数量、隔离文件内容与理由、一条坏记录不影响其它记录、重复加载不覆盖隔离副本、整档隔离命名唯一。

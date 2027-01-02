@@ -56,9 +56,22 @@ v1.1 组件在实机 NBT 中确认：`minecraft:enchantments` 有 sharpness 1 / 
 
 1. ~~作者格式 v1 无法表达附魔、不可破坏、最大耐久~~ → **已由 Item Authoring v1.1 解决**（`enchantments` / `unbreakable` / `maxDamage`，见 [ITEM_AUTHORING_V1](ITEM_AUTHORING_V1.md)）；六件干扰武器定义已补齐附魔与耐久。
 2. ~~麒麟弓命中未扣自身耐久~~ → **实机已证明由原版弓射击扣耐久**（`damage: 2` / `max_damage: 8`）；无需额外代码。
-3. 战利品管线未移植：`tools/build_loot.py` → `loot_source/pubb` → 543 张 `loot_table` 的生成语义仍在旧 tag 里。
+3. 战利品管线：转换器（`tools/loot/convert_legacy_offers.py`）可从 `main` 的冻结 `loot_source/pubb` 重复生成 40 个 v2 池，且 `tools/loot/verify_conversion.py` 会把数字与文档对齐（1465 条目 / 3203 修饰 / 3186 已映射 / 17 未映射 / 0 tag 缺失）；2027-01-02 专用服导入后 `pools=40` 加载成功。仍缺：`set_attributes` 16 项的 v2 表达、`toggle_tooltips` 1 项、以及 40 个池文件是否入库（当前走外部导入流程，见 [LOOT_AUTHORING_V2](LOOT_AUTHORING_V2.md) §8.1）。
 4. ~~未移植 tick 调度器~~ → 已落地 `api.schedule.TickScheduler`（确定性 `(phase,id)` 排序、一次性延迟、失败隔离、512/4096 上限），并按旧 `rims:tick` 顺序注册 **16 条链**为 interval 1 的骨架（其中 `pubb:game/flow` 已接对局状态机，其余只计数，玩法未接；状态机见 [MATCH_FLOW_V1](MATCH_FLOW_V1.md)）。仍未移植：`/schedule` 延迟链语义、killfeed/stats/hud/rank、zone/mapgen、projectile/trap/bomb/drop、cfg 按钮。
-5. **未做双人实机 PvP 验证**：需要两名真实 26.4.1 客户端同服；当前只有单元测试与打包门禁。
+5. ~~未做双人实机 PvP 验证~~ → **已完成**（2027-01-01，两名真实 26.4.1 客户端，六件武器各至少触发一次，见 §3）。仍未做的实机项：R-001 弹射物归属（发射后换手再命中）见 §7。
+
+## 7. R-001 弹射物归属（2027-01-02）
+
+**问题**：适配器在伤害落地时读攻击者主手，箭矢飞行 1–2 秒内换手会错判——麒麟箭失效，或普通箭命中时因为手上有麒麟弓而误触发缴械。
+
+**修复**：武器身份属于这一发，不属于命中时的手。
+
+- `PubbProjectileWeapons`（纯 Java）：按弹射物 UUID 记录 `{shooter, tool, tick}`，60 秒（1200 tick）后过期，弹射物卸载时删除，服务器重启后为空（弹射物本身也不跨重启）。
+- `PubbInterferenceAdapter` 在 `ServerEntityEvents.ENTITY_LOAD` 里只对「刚生成的、owner 是玩家」的弹射物记录武器；无 owner（发射器/骷髅）不记录。
+- 命中时 `PubbInterferenceRules.hitTool(projectile, shotTool, handTool)`：弹射物只用记录的武器（没有记录就是普通命中），近战读主手，但麒麟弓只能由弹射物触发。
+- 命中时再查一次攻击者门（存活/在场内/对局进行中），所以发射者中途被淘汰或离场后落地的箭是普通命中。
+
+**测试**：`PubbProjectileWeaponsTest`（记录、过期、卸载、并发双人、清理）与 `PubbInterferenceRulesTest` 的 `hitTool` 矩阵（麒麟箭换手仍缴械、普通箭换手不误触发、近战不触发麒麟、非法输入）。实机状态见 §8。
 
 ## 5. 下一批顺序
 

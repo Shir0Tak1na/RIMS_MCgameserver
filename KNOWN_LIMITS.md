@@ -17,3 +17,8 @@
 - 离线淘汰已实机覆盖：断线淘汰走的就是 `ELIMINATED_OFFLINE` 分支（名单变更 + 广播，无 spectator 切换），26.4.1 已用 `/kick` 验过。
 - mapgen 的 `rebuild_required` 只单测：没有在真机上注入过 PLACE 阶段失败，脏状态与「普通 build 拒绝重试」只有单元测试与格式测试覆盖。
 - 颜色需客户端确认：聊天/提示颜色在服务端按 tone 设定，实际渲染需要客户端确认。
+- 快照解码失败即拒绝（R-002）：非空槽位解码失败会整条记录拒绝，原始 NBT 另存为 `arena-snapshots.rejected-<millis>.nbt`（含 `reasons`）；该记录不会被恢复，玩家保持当前背包，需人工从隔离文件恢复。整档不可读时改名为 `.corrupt-<millis>.nbt`，不覆盖旧副本。
+- 弹射物归属不落盘（R-001）：记录只在内存，服务器重启后为空（弹射物本身也不跨重启）；只对「刚生成且 owner 是玩家」的弹射物记录，加载自磁盘的弹射物不记录；弹射物武器目前只认麒麟弓，其余五件仅近战触发。
+- 战利品未支持修饰：`set_attributes` 16 项、`toggle_tooltips` 1 项在 v2 没有对应表达，转换器显式记入 `unmapped`，不会静默丢弃。
+- 生产战利品池未入库：40 个池需要按 [LOOT_AUTHORING_V2](docs/architecture/LOOT_AUTHORING_V2.md) §8.1 从 `main` 的冻结数据生成并导入 `config/rims/loot`；仓库里只有 3 个 starter 示例池。
+- 概率验收未做：目前只核对「池/条目/修饰/tag 缺失」计数，尚未做档位与类别的分布 TVD 对照（计划案 §3.3）。

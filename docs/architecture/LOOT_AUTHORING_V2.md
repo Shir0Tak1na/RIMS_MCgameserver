@@ -143,9 +143,29 @@ python tools/loot/convert_legacy_offers.py \
 
 - `ammo` 并入 `material`；`recipe` 形态折成 item + count；权重按池缩放进 1..1000000。
 - 修饰映射：`set_count`→`count`、`set_damage`→`set_damage`、`set_enchantments`→`set_enchantments`、`set_components.minecraft:lore`→`set_components.lore`、`enchant_randomly`→按 tag 映射（`#rims:sword`/`#rims:melee_spear`→`#rims:weapon`，`#rims:shield`→`#rims:armor`）。
-- 覆盖：**1465 条目 / 3202 个修饰实例**，已映射 3184；未映射 18 = `set_attributes` 16（神器属性修饰，v1 未支持）+ `toggle_tooltips` 1 + `#rims:fishing_rod` 1（模组暂无该附魔组）。
+- 覆盖：**1465 条目 / 3203 个修饰实例**，已映射 3186；未映射 17 = `set_attributes` 16（神器属性修饰，v2 未支持，见 §9）+ `toggle_tooltips` 1。
+  （2027-01-02 复算：补上 `data/rims/tags/enchantment/fishing_rod.json` 后，原先的第 18 项 `#rims:fishing_rod` 已映射，故 3202/3184/18 变为 3203/3186/17。）
 
 实机核对：转写结果在隔离服装载为 **40 个池**（`generation=1 pools=40`），控制台抽取输出形如 `draw #2 -> minecraft:coal x7`、`draw #4 -> minecraft:cobblestone_slab x16 [+lore[2]]`，说明 count 与修饰都生效。
+
+### 8.1 复现与导入（2027-01-02）
+
+```bash
+# 1. 从冻结数据包（main 的 loot_source/pubb）重新生成，并断言上表数字
+python tools/loot/verify_conversion.py
+
+# 2. 生成到指定目录
+python tools/loot/convert_legacy_offers.py --source <legacy>/loot_source/pubb/offers --out <dir>
+
+# 3. 导入服务器：把整个 pubb/ 子树拷进 config/rims/loot/
+cp -r <dir>/pubb <server>/config/rims/loot/
+```
+
+- **源固定**：`main` 分支的 `loot_source/pubb`（与工作区里 `_tmp_lootsrc/loot_source/pubb` 逐字节相同）；`verify_conversion.py` 默认从 `git archive main` 取源，不依赖工作区副本。
+- **布局可用**：加载器用 `Files.walk(root, MAX_DEPTH=8)`，所以 `pubb/<tier>/<category>.json` 的嵌套目录会被读到；`LootStarterPack` 只在 `config/rims/loot` 不存在时播种示例池，目录已存在则原样加载。
+- **实机证据（2027-01-02，26.4.1 专用服）**：导入 40 个池后 `[RIMS] loot catalogue published: generation=1 pools=40 hash=771ede39…`，没有 rejected/problems 行。
+- **产物**：`conversion-report.json` 现在带 `pools`/`entries`/`poolsWithModifiers`/`rows`（每个 tier×category 的条目数、带修饰数、带 count 数）以及 `stats`/`unmapped`/`tag_misses`，可直接作为证据归档。
+- **仍未入库**：40 个生产池文件不入仓库，采用「外部导入流程 + 可复现脚本」；这对应计划案的 D-Loot 决策，切换为「仓库内置」只需把 `pubb/` 提交到固定路径并在构建时复制。
 
 ## 9. 已知缺口
 
