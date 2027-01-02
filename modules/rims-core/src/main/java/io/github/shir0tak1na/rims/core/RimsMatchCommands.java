@@ -112,7 +112,17 @@ final class RimsMatchCommands {
                         .then(literal("border5")
                                 .executes(context -> border(context.getSource(), 5)))
                         .then(literal("borderreset")
-                                .executes(context -> borderReset(context.getSource())))));
+                                .executes(context -> borderReset(context.getSource())))
+                        .then(literal("ring1")
+                                .executes(context -> ring(context.getSource(), 1)))
+                        .then(literal("ring2")
+                                .executes(context -> ring(context.getSource(), 2)))
+                        .then(literal("ring3")
+                                .executes(context -> ring(context.getSource(), 3)))
+                        .then(literal("ring4")
+                                .executes(context -> ring(context.getSource(), 4)))
+                        .then(literal("ring5")
+                                .executes(context -> ring(context.getSource(), 5)))));
     }
 
     /**
@@ -171,6 +181,29 @@ final class RimsMatchCommands {
         PubbZoneBorder.applyTier(arena.get(), tier);
         int size = PubbZonePlan.targetSizeMilli(tier) / PubbZonePlan.MILLI;
         source.sendSuccess(() -> RimsFeedback.success(RimsMatchFormat.borderSet(tier, size)), true);
+        return 1;
+    }
+
+    /**
+     * {@code /pubbgame ring1..ring5}: draws one zone tier's ring with particles (vanilla-client visual).
+     *
+     * @param source the command source
+     * @param tier the zone tier, 1..5
+     * @return {@code 1} when the ring was drawn
+     */
+    private static int ring(CommandSourceStack source, int tier) {
+        if (!requireGamemaster(source, "ring")) {
+            return 0;
+        }
+        Optional<ServerLevel> arena = RimsArenaService.arena(source.getServer());
+        if (arena.isEmpty()) {
+            source.sendFailure(RimsFeedback.failure(RimsMatchFormat.mapArenaMissing()));
+            return 0;
+        }
+        int size = PubbZonePlan.targetSizeMilli(tier) / PubbZonePlan.MILLI;
+        PubbZonePlan.Ring drawn = new PubbZonePlan.Ring(500, 500, size * PubbZonePlan.MILLI);
+        int particles = PubbZoneVisual.draw(arena.get(), drawn);
+        source.sendSuccess(() -> RimsFeedback.success(RimsMatchFormat.ringDrawn(tier, size, particles)), true);
         return 1;
     }
 

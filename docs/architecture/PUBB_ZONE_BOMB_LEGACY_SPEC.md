@@ -125,3 +125,11 @@
 **待决策**：
 1. 接受「边界即墙」，把世界边界接进 D6-c 的运行时（每阶 `lerpSizeBetween` 平滑缩圈）；
 2. 或保留旧版粒子边框（`zone/display/*` 19 个函数）以免改变可走回圈内的规则。
+### 11.1 结论：贴图与逻辑在原版客户端不可拆，纯视觉改用粒子
+
+- 客户端的 `WorldBorder` 同时供**渲染**与 `Entity.collectColliders`（碰撞）使用，服务端只能整体同步，
+  无法「只发视觉」；要 forcefield 贴图本体就得让玩家装客户端 mod。
+- 所以纯视觉走粒子：`PubbZoneVisual` 沿四条边每 2 格采样、在柱面高度与 +2 处各发一个红色 `dust` 粒子；
+  原版客户端可见、**没有任何碰撞**，伤害仍由 `PubbZoneExposure` 结算。
+- 命令：`/pubbgame ring1..ring5`（实测第 3 阶 107 格 → 432 个粒子点）。
+- `/pubbgame border1..border5` 原型保留：若哪天决定接受「边界即墙」，可直接改用它。

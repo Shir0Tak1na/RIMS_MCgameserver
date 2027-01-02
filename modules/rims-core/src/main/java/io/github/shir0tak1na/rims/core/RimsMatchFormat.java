@@ -153,6 +153,11 @@ final class RimsMatchFormat {
         return PREFIX + "世界边界已设为第 " + tier + " 阶：边长 " + size + " 格（仅 rims:arena）";
     }
 
+    /** Feedback of {@code /pubbgame ring*}: the particle ring was drawn once. */
+    static String ringDrawn(int tier, int size, int particles) {
+        return PREFIX + "第 " + tier + " 阶毒圈已用粒子画出：边长 " + size + " 格，" + particles + " 个粒子点";
+    }
+
     /** Feedback of {@code /pubbgame borderreset}. */
     static String borderReset() {
         return PREFIX + "世界边界已恢复默认（仅 rims:arena）";
