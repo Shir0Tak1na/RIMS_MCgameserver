@@ -30,6 +30,8 @@ import java.util.List;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.loader.api.FabricLoader;
@@ -116,6 +118,19 @@ public final class RimsCore implements ModInitializer {
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             if (handler.player != null) {
                 LOGIN_RETRIES.add(handler.player);
+            }
+        });
+        // Rockets are vanilla arrows carrying a type tag; the hit is resolved here, once per projectile.
+        ServerLivingEntityEvents.AFTER_DAMAGE.register((victim, source, baseDamage, damageTaken, blocked) -> {
+            if (source.getDirectEntity() instanceof net.minecraft.world.entity.projectile.arrow.Arrow arrow) {
+                PubbRocketHost.typeOf(arrow).ifPresent(type -> PubbRocketHost.impact(arrow, type,
+                        arrow.getOwner() instanceof ServerPlayer shooter ? shooter : null));
+            }
+        });
+        ServerEntityEvents.ENTITY_UNLOAD.register((entity, world) -> {
+            if (entity instanceof net.minecraft.world.entity.projectile.arrow.Arrow arrow) {
+                PubbRocketHost.typeOf(arrow).ifPresent(type -> PubbRocketHost.impact(arrow, type,
+                        arrow.getOwner() instanceof ServerPlayer shooter ? shooter : null));
             }
         });
         ServerTickEvents.END_SERVER_TICK.register(server -> {

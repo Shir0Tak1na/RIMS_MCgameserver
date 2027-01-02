@@ -328,6 +328,12 @@ REQUIRED_CLASSES = {
     'io/github/shir0tak1na/rims/games/pubb/zone/PubbFinalDrops$Drop.class': 'rims-pubb',
     'io/github/shir0tak1na/rims/core/RimsBombHost.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsBombHost$1.class': 'rims-core',
+    # D7: the seven rockets - rules, host and the vanilla-arrow carrier.
+    'io/github/shir0tak1na/rims/games/pubb/rocket/PubbRocketRules.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/rocket/PubbRocketRules$Type.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/rocket/PubbRocketRules$Rule.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/core/PubbRocketHost.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/PubbRocketHost$1.class': 'rims-core',
     # D5-c: the world half of the loot fill (shulker box + drawn stacks) and its placement record.
     'io/github/shir0tak1na/rims/core/RimsLootChestHost.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsLootChestHost$Placed.class': 'rims-core',

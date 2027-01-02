@@ -158,6 +158,16 @@ final class RimsMatchFormat {
         return PREFIX + "毒圈已开始：seed=" + seed + "（准备 200 tick 后进入第 1 阶缩圈）";
     }
 
+    /** Feedback of {@code /pubbgame rocket*}. */
+    static String rocketFired(String itemId) {
+        return PREFIX + "已发射 " + itemId;
+    }
+
+    /** Feedback of {@code /pubbgame rocket*} when the caller is not a player. */
+    static String rocketNeedsPlayer() {
+        return PREFIX + "火箭筒只能由玩家执行（需要朝向）。";
+    }
+
     /** Feedback of {@code /pubbgame bomb}. */
     static String bombPlanned(boolean planned) {
         return PREFIX + (planned ? "轰炸区已排程（圈够大，等待随机延迟后报时）。"

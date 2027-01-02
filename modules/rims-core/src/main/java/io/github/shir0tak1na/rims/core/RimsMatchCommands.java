@@ -7,6 +7,7 @@ import io.github.shir0tak1na.rims.api.match.MatchRosterView;
 import io.github.shir0tak1na.rims.api.match.MatchState;
 import io.github.shir0tak1na.rims.games.pubb.loot.PubbLootDistributor;
 import io.github.shir0tak1na.rims.games.pubb.loot.PubbLootRecipes;
+import io.github.shir0tak1na.rims.games.pubb.rocket.PubbRocketRules;
 import io.github.shir0tak1na.rims.games.pubb.zone.PubbZonePlan;
 import java.util.List;
 import java.util.Optional;
@@ -134,7 +135,21 @@ final class RimsMatchCommands {
                         .then(literal("final")
                                 .executes(context -> finalDrop(context.getSource())))
                         .then(literal("drops")
-                                .executes(context -> drops(context.getSource())))));
+                                .executes(context -> drops(context.getSource())))
+                        .then(literal("rocket1")
+                                .executes(context -> rocket(context.getSource(), 0)))
+                        .then(literal("rocket2")
+                                .executes(context -> rocket(context.getSource(), 1)))
+                        .then(literal("rocket3")
+                                .executes(context -> rocket(context.getSource(), 2)))
+                        .then(literal("rocket4")
+                                .executes(context -> rocket(context.getSource(), 3)))
+                        .then(literal("rocket5")
+                                .executes(context -> rocket(context.getSource(), 4)))
+                        .then(literal("rocket6")
+                                .executes(context -> rocket(context.getSource(), 5)))
+                        .then(literal("rocket7")
+                                .executes(context -> rocket(context.getSource(), 6)))));
     }
 
     /**
@@ -193,6 +208,30 @@ final class RimsMatchCommands {
         PubbZoneBorder.applyTier(arena.get(), tier);
         int size = PubbZonePlan.targetSizeMilli(tier) / PubbZonePlan.MILLI;
         source.sendSuccess(() -> RimsFeedback.success(RimsMatchFormat.borderSet(tier, size)), true);
+        return 1;
+    }
+
+    /**
+     * {@code /pubbgame rocket1..rocket7}: fires one rocket from the calling player.
+     *
+     * @param source the command source, which must be a player
+     * @param index the rocket, in {@link PubbRocketRules.Type} order
+     * @return {@code 1} when a rocket was fired
+     */
+    private static int rocket(CommandSourceStack source, int index) {
+        if (!requireGamemaster(source, "rocket")) {
+            return 0;
+        }
+        PubbRocketRules.Type type = PubbRocketRules.Type.values()[index];
+        if (source.getPlayer() == null) {
+            source.sendFailure(RimsFeedback.failure(RimsMatchFormat.rocketNeedsPlayer()));
+            return 0;
+        }
+        if (PubbRocketHost.fire(source.getPlayer(), type).isEmpty()) {
+            source.sendFailure(RimsFeedback.failure(RimsMatchFormat.rocketNeedsPlayer()));
+            return 0;
+        }
+        source.sendSuccess(() -> RimsFeedback.success(RimsMatchFormat.rocketFired(type.itemId())), true);
         return 1;
     }
 

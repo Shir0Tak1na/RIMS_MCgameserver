@@ -115,3 +115,25 @@ cleanup_owner      发射者离开/结束时清弹体；finish_expire 超时收�
 2. `warp` 的 `last_safe` 记账位置（每 tick 记？只在安全格记？）。
 3. `impulse_target` / `knockback_wind_target` 的速度计算（`rx_cap_*`/`rx_mult` 的实际公式）。
 4. `pitfall` 的 7×7 是水平范围还是含深度、`#pubb:trap_pit_protected` 标签内容。
+## 8. D7-b 已实现：原版投掷物底座 + 七种命中（2027-01-02）
+
+**载体改为原版投掷物**（维护者决定，替代旧版的 `item_display` 自绘）：
+
+- 每发一枚 `Arrow`：`setNoGravity(true)`、`pickup = DISALLOWED`、`baseDamage = 0.01`（只为让实体命中触发 `AFTER_DAMAGE`）、
+  `shootFromRotation(shooter, 2.5 格/tick)`、打标签 `rims_rocket_<type>`。
+- 命中：`ServerLivingEntityEvents.AFTER_DAMAGE`（实体命中）与 `ServerEntityEvents.ENTITY_UNLOAD`（方块命中/消逝）两处，
+  用 `RESOLVED` 集合保证**每发只结算一次**。
+
+| 火箭筒 | 命中实现 |
+|---|---|
+| emt | 半径 7：玩家背包逐格落地（`ItemEntity`）+ 清空背包，实体击退 |
+| shockwave | 半径 5：缓慢 14/**9**、失明 14、黑暗 14、6.0 爆炸伤、击退 |
+| purifier | 半径 6：`removeAllEffects()` |
+| impact | 半径 6 伤害 12.0 爆炸；半径 8 击退 |
+| cluster | 4 个 `PrimedTnt`（向上 0.3、±0.3 x/z 分散） |
+| warp | 发射者传送回 `(0.5,100,0.5)`（`last_safe` 仍是 NEEDS SPEC，暂用场地中心） |
+| cobweb | **未实现**（515 行规则未抽），只记日志 |
+
+命令：`/pubbgame rocket1..rocket7`（需玩家执行，控制台会拒绝）。
+
+**未实机**：命令要求玩家朝向，本批只过了门禁（79 suites / 619 tests）与编译；实机待玩家进服。
