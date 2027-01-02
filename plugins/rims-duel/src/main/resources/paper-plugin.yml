@@ -14,3 +14,7 @@ dependencies:
       load: BEFORE
       required: false
       join-classpath: true
+    RIMSLoot:
+      load: BEFORE
+      required: false
+      join-classpath: true

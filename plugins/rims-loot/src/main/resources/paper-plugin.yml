@@ -1,0 +1,12 @@
+name: RIMSLoot
+version: '${version}'
+main: cn.rims.loot.RimsLootPlugin
+api-version: '${apiVersion}'
+description: R.I.M.S. Specialty Weapons, Artifacts & Custom Loot Pool Repository
+authors: [Shir0Tak1na, RIMS Studios]
+dependencies:
+  server:
+    RIMSCore:
+      load: BEFORE
+      required: true
+      join-classpath: true

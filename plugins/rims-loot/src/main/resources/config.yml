@@ -1,0 +1,25 @@
+# R.I.M.S. Loot & Specialty Weapons Configuration
+repeater-crossbow:
+  magazine-size: 32
+  cooldown-ticks: 4
+wall-brick:
+  width: 5
+  height: 3
+  distance: 3
+  material: "BRICKS"
+got-to-go:
+  cooldown-seconds: 8
+  dash-power: 1.6
+c4:
+  fuse-ticks: 40
+  explosion-power: 3.5
+  break-blocks: false
+rescue-platform:
+  radius: 2
+  material: "SLIME_BLOCK"
+  duration-seconds: 10
+pubb-artifact-chance-percent:
+  rare: 8
+  epic: 18
+  legendary: 35
+  carepackage: 60

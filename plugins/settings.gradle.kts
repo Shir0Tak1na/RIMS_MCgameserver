@@ -11,4 +11,5 @@ include(
     "rims-swon",
     "rims-pubb",
     "rims-gui",
+    "rims-loot",
 )

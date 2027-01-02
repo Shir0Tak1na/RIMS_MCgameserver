@@ -169,6 +169,10 @@ public final class PubbLootEngine {
     }
 
     private ItemStack rollSingleItem(Tier tier, ThreadLocalRandom rng) {
+        ItemStack artifact = PubbLootBridge.tryRollArtifact(tier);
+        if (artifact != null) {
+            return artifact;
+        }
         int cat = rng.nextInt(10);
         return switch (cat) {
             case 0 -> switch (tier) { // 武器

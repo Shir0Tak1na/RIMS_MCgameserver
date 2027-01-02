@@ -488,22 +488,51 @@ public final class DuelGame implements RimsGame, Listener {
                 p.getInventory().addItem(bow, new ItemStack(Material.COOKED_BEEF, 16), new ItemStack(Material.ARROW, 1));
             }
             case CROSSBOW -> {
-                Color color = isRed ? Color.RED : Color.AQUA;
+                Color color = isRed ? Color.fromRGB(0xB02E26) : Color.fromRGB(0x3C44AA);
                 p.getInventory().setHelmet(dyed(Material.LEATHER_HELMET, color));
                 p.getInventory().setChestplate(dyed(Material.LEATHER_CHESTPLATE, color));
                 p.getInventory().setLeggings(dyed(Material.LEATHER_LEGGINGS, color));
                 p.getInventory().setBoots(dyed(Material.LEATHER_BOOTS, color));
-                ItemStack xbow = new ItemStack(Material.CROSSBOW);
-                ItemMeta xm = xbow.getItemMeta();
-                if (xm != null) {
-                    xm.addEnchant(Enchantment.QUICK_CHARGE, 3, true);
-                    xm.setUnbreakable(true);
-                    xbow.setItemMeta(xm);
+
+                // 优先从 RIMSLoot 获取原版诸葛连弩与筑墙砖，未安装时退化为快速装填连弩与砖块
+                ItemStack xbow = DuelLootBridge.createArtifact("repeater_crossbow");
+                if (xbow == null) {
+                    xbow = new ItemStack(Material.CROSSBOW);
+                    ItemMeta xm = xbow.getItemMeta();
+                    if (xm != null) {
+                        xm.addEnchant(Enchantment.QUICK_CHARGE, 3, true);
+                        xm.setUnbreakable(true);
+                        xbow.setItemMeta(xm);
+                    }
+                }
+                ItemStack sword = new ItemStack(Material.STONE_SWORD);
+                ItemMeta sm = sword.getItemMeta();
+                if (sm != null) {
+                    sm.addEnchant(Enchantment.SHARPNESS, 1, true);
+                    sm.setUnbreakable(true);
+                    sword.setItemMeta(sm);
+                }
+                ItemStack pick = new ItemStack(Material.STONE_PICKAXE);
+                ItemMeta pm = pick.getItemMeta();
+                if (pm != null) {
+                    pm.addEnchant(Enchantment.EFFICIENCY, 5, true);
+                    pm.setUnbreakable(true);
+                    pick.setItemMeta(pm);
+                }
+                ItemStack wallBrick = DuelLootBridge.createArtifact("wall_brick");
+                if (wallBrick != null) {
+                    wallBrick.setAmount(5);
+                } else {
+                    wallBrick = new ItemStack(Material.BRICKS, 64);
                 }
                 p.getInventory().addItem(
-                    xbow, new ItemStack(Material.STONE_SWORD), new ItemStack(Material.STONE_PICKAXE),
-                    new ItemStack(Material.BRICKS, 64), new ItemStack(Material.ENDER_PEARL, 2),
-                    new ItemStack(Material.GOLDEN_APPLE, 3), new ItemStack(Material.ARROW, 64)
+                    xbow, sword, pick,
+                    new ItemStack(Material.GOLDEN_APPLE, 3),
+                    new ItemStack(Material.ENDER_PEARL, 3),
+                    wallBrick,
+                    new ItemStack(Material.ARROW, 64),
+                    new ItemStack(Material.ARROW, 64),
+                    new ItemStack(Material.ARROW, 64)
                 );
             }
         }

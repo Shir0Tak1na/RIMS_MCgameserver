@@ -76,7 +76,8 @@ public final class RimsGuiManager implements Listener {
         new PluginCard("RIMSColorParty", "色盲派对 (ColorParty)", Material.MAGENTA_CONCRETE, GameId.COLORPARTY, 24),
         new PluginCard("RIMSDuel", "1v1 单挑 (Duel)", Material.IRON_SWORD, GameId.DUEL, 25),
         new PluginCard("RIMSFbo", "击退小游戏 (FBO)", Material.STICK, GameId.FBO, 29),
-        new PluginCard("RIMSPit", "天坑 (The Pit)", Material.GOLDEN_APPLE, null, 31),
+        new PluginCard("RIMSLoot", "特色武器与战利品库 (RIMSLoot)", Material.CROSSBOW, null, 30),
+        new PluginCard("RIMSPit", "天坑 (The Pit)", Material.GOLDEN_APPLE, null, 32),
         new PluginCard("RIMSGui", "面板设置 (RIMSGui)", Material.COMMAND_BLOCK, null, 33)
     );
 
@@ -1195,6 +1196,11 @@ public final class RimsGuiManager implements Listener {
                 new ActionButton(12, Material.EMERALD, "打开补给商店", NamedTextColor.GOLD, "pit shop", "在坑内购买金苹果/珍珠/箭"),
                 new ActionButton(14, Material.NETHER_STAR, "执行转生", NamedTextColor.LIGHT_PURPLE, "pit prestige", "满级后提升生命祝福"),
                 new ActionButton(15, Material.RED_DYE, "结束整场天坑", NamedTextColor.RED, "pit stop", "疏散全员并收尾")
+            );
+            case "RIMSLoot" -> List.of(
+                new ActionButton(11, Material.CROSSBOW, "打开特色武器图鉴", NamedTextColor.LIGHT_PURPLE, "rloot catalog", "浏览并左键领取全部 28+ 件神器武器"),
+                new ActionButton(13, Material.ENDER_CHEST, "打开战利品池编辑器", NamedTextColor.GOLD, "rloot pool", "可视化调节 PUBB / Opencase / Artifacts 池权重"),
+                new ActionButton(15, Material.REDSTONE_TORCH, "热重载武器库与池配置", NamedTextColor.GREEN, "rloot reload", "从磁盘重读 items.yml 与 pools.yml")
             );
             default -> List.of();
         };
