@@ -6,6 +6,7 @@ import org.bukkit.inventory.InventoryHolder;
 public final class GuiHolder implements InventoryHolder {
     public enum ViewType {
         DASHBOARD,
+        GAME_MENU,
         CONFIG_EDITOR,
         GAME_ACTIONS,
         LIST_EDITOR,

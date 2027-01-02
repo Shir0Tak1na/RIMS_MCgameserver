@@ -19,10 +19,15 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.player.PlayerChangedWorldEvent;
+import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -87,6 +92,7 @@ public final class RimsGuiManager implements Listener {
     private final RimsGuiPlugin plugin;
     private final RimsCorePlugin core;
     private final NamespacedKey menuItemKey;
+    private final NamespacedKey gameMenuKey;
     private final NamespacedKey configPathKey;
     private final NamespacedKey actionCmdKey;
     private final NamespacedKey metaIndexKey;
@@ -96,29 +102,129 @@ public final class RimsGuiManager implements Listener {
         this.plugin = plugin;
         this.core = core;
         this.menuItemKey = new NamespacedKey(plugin, "gui_opener");
+        this.gameMenuKey = new NamespacedKey(plugin, "game_menu_clock");
         this.configPathKey = new NamespacedKey(plugin, "cfg_path");
         this.actionCmdKey = new NamespacedKey(plugin, "action_cmd");
         this.metaIndexKey = new NamespacedKey(plugin, "meta_idx");
     }
 
     public ItemStack createMenuOpenerItem() {
-        String matName = plugin.getConfig().getString("opener-item.material", "NETHER_STAR").toUpperCase(Locale.ROOT);
+        String matName = plugin.getConfig().getString("opener-item.material", "COMMAND_BLOCK").toUpperCase(Locale.ROOT);
         Material mat = Material.matchMaterial(matName);
-        if (mat == null || mat == Material.AIR) mat = Material.NETHER_STAR;
+        if (mat == null || mat == Material.AIR) mat = Material.COMMAND_BLOCK;
         String display = plugin.getConfig().getString("opener-item.name", "R.I.M.S. 综合配置终端");
 
         ItemStack item = new ItemStack(mat, 1);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
-            meta.displayName(Component.text(display, NamedTextColor.AQUA, TextDecoration.BOLD));
+            meta.displayName(Component.text(display, NamedTextColor.AQUA, TextDecoration.BOLD).decoration(TextDecoration.ITALIC, false));
             meta.lore(List.of(
-                Component.text("右键打开 R.I.M.S. 综合配置与控制面板", NamedTextColor.GRAY),
-                Component.text("需要权限：rims.admin", NamedTextColor.DARK_GRAY)
+                Component.text("右键打开 R.I.M.S. 综合配置与控制面板", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false),
+                Component.text("无法放置 ｜ 需要权限：rims.admin", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false)
             ));
+            meta.setEnchantmentGlintOverride(true);
             meta.getPersistentDataContainer().set(menuItemKey, PersistentDataType.BYTE, (byte) 1);
             item.setItemMeta(meta);
         }
         return item;
+    }
+
+    public ItemStack createGameMenuClock() {
+        ItemStack item = new ItemStack(Material.CLOCK, 1);
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            meta.displayName(Component.text("R.I.M.S. 游戏菜单", NamedTextColor.GOLD, TextDecoration.BOLD).decoration(TextDecoration.ITALIC, false));
+            meta.lore(List.of(
+                Component.text("右键打开小游戏大厅菜单，快速开始/报名！", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false)
+            ));
+            meta.setEnchantmentGlintOverride(true);
+            meta.getPersistentDataContainer().set(gameMenuKey, PersistentDataType.BYTE, (byte) 1);
+            item.setItemMeta(meta);
+        }
+        return item;
+    }
+
+    public void giveLobbyItemsIfInLobby(Player player) {
+        if (player == null || !player.isOnline()) return;
+        if (!plugin.getConfig().getBoolean("lobby-items.enabled", true)) return;
+        String lobbyWorld = core.getConfig().getString("lobby.world", "lobby");
+        if (!player.getWorld().getName().equals(lobbyWorld)) return;
+
+        int clockSlot = Math.clamp(plugin.getConfig().getInt("lobby-items.game-menu-slot", 0), 0, 8);
+        int adminSlot = Math.clamp(plugin.getConfig().getInt("lobby-items.admin-panel-slot", 8), 0, 8);
+
+        ItemStack curClock = player.getInventory().getItem(clockSlot);
+        if (!isGameMenuClock(curClock)) {
+            player.getInventory().setItem(clockSlot, createGameMenuClock());
+        }
+        if (player.hasPermission("rims.admin")) {
+            ItemStack curAdmin = player.getInventory().getItem(adminSlot);
+            if (!isAdminOpener(curAdmin)) {
+                player.getInventory().setItem(adminSlot, createMenuOpenerItem());
+            }
+        }
+    }
+
+    private boolean isAdminOpener(ItemStack item) {
+        return item != null && item.hasItemMeta()
+            && item.getItemMeta().getPersistentDataContainer().has(menuItemKey, PersistentDataType.BYTE);
+    }
+
+    private boolean isGameMenuClock(ItemStack item) {
+        return item != null && item.hasItemMeta()
+            && item.getItemMeta().getPersistentDataContainer().has(gameMenuKey, PersistentDataType.BYTE);
+    }
+
+    private boolean isLobbyTool(ItemStack item) {
+        return isAdminOpener(item) || isGameMenuClock(item);
+    }
+
+    // ==================== 0. 全员玩家小游戏快速开始菜单 ====================
+
+    public void openGameMenu(Player player) {
+        GuiHolder holder = new GuiHolder(GuiHolder.ViewType.GAME_MENU, null, 0);
+        Inventory inv = Bukkit.createInventory(holder, 27, Component.text("R.I.M.S. 小游戏快速开始菜单", NamedTextColor.GOLD, TextDecoration.BOLD));
+        holder.bind(inv);
+
+        for (int i = 0; i < 27; i++) inv.setItem(i, fillerGlass());
+
+        putGameMenuBtn(inv, 10, Material.ELYTRA, "PUBB 大逃杀", NamedTextColor.GOLD, GameId.PUBB, "pubb", "240×240 战术大逃杀 · 跳伞 / 缩圈 / 神器空投");
+        putGameMenuBtn(inv, 11, Material.TNT, "天弃之子 (SWON)", NamedTextColor.RED, GameId.SWON, "swon", "40 种随机灾害生存 · 10 阶段 + 死斗");
+        putGameMenuBtn(inv, 12, Material.RED_WOOL, "战桥 (The Bridge)", NamedTextColor.AQUA, GameId.BRIDGE, "bridge", "红蓝团队对抗 · 率先 5 球获胜");
+        putGameMenuBtn(inv, 13, Material.MAGENTA_CONCRETE, "色盲派对 (ColorParty)", NamedTextColor.LIGHT_PURPLE, GameId.COLORPARTY, "colorparty", "60×60 动态色块棋盘 · 极限寻色生存");
+        putGameMenuBtn(inv, 14, Material.IRON_SWORD, "1v1 单挑 (Duel)", NamedTextColor.WHITE, GameId.DUEL, "duel", "Classic / Sumo / BuildUHC / Archer / 诸葛连弩");
+        putGameMenuBtn(inv, 15, Material.STICK, "击退小游戏 (FBO)", NamedTextColor.YELLOW, GameId.FBO, "fbo", "击退棒与弓箭高空擂台混战");
+        putGameMenuBtn(inv, 16, Material.GOLDEN_APPLE, "天坑 (The Pit)", NamedTextColor.GREEN, null, "pit", "随时直入 · 升级 / 商店 / 转生");
+
+        inv.setItem(22, makeItem(Material.BARRIER, "退出当前报名 / 关闭", NamedTextColor.RED, List.of(
+            Component.text("▸ 左键：退出当前候场报名", NamedTextColor.YELLOW),
+            Component.text("▸ 右键：关闭菜单", NamedTextColor.GRAY)
+        )));
+
+        player.openInventory(inv);
+    }
+
+    private void putGameMenuBtn(Inventory inv, int slot, Material icon, String title, NamedTextColor color, GameId gameId, String actionTag, String desc) {
+        List<Component> lore = new ArrayList<>();
+        lore.add(Component.text(desc, NamedTextColor.GRAY));
+        if (gameId != null) {
+            RimsGame game = core.games().get(gameId).orElse(null);
+            int pending = core.signup().countOnlinePending(gameId);
+            String stateText = (game != null && game.isRunning()) ? "进行中" : (pending > 0 ? "报名中 (" + pending + " 人)" : "空闲可开局");
+            lore.add(Component.text("状态：" + stateText, (game != null && game.isRunning()) ? NamedTextColor.YELLOW : NamedTextColor.GREEN));
+        } else {
+            lore.add(Component.text("状态：随时直入", NamedTextColor.GREEN));
+        }
+        lore.add(Component.empty());
+        lore.add(Component.text("▸ 点击快速开启并加入！", NamedTextColor.AQUA));
+
+        ItemStack item = makeItem(icon, title, color, lore);
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            meta.getPersistentDataContainer().set(actionCmdKey, PersistentDataType.STRING, actionTag);
+            item.setItemMeta(meta);
+        }
+        inv.setItem(slot, item);
     }
 
     // ==================== 1. 总控仪表盘 ====================
@@ -535,12 +641,53 @@ public final class RimsGuiManager implements Listener {
 
         switch (holder.viewType()) {
             case DASHBOARD -> handleDashboardClick(player, slot, click);
+            case GAME_MENU -> handleGameMenuClick(player, slot, clicked, click);
             case CONFIG_EDITOR -> handleConfigClick(player, holder, slot, clicked, click);
             case GAME_ACTIONS -> handleActionsClick(player, holder, slot, clicked);
             case LIST_EDITOR -> handleListClick(player, holder, slot, clicked, click);
             case SWON_DISASTERS -> handleSwonClick(player, holder, slot, clicked, click);
             case KIT_EDITOR -> handleKitClick(player, holder, slot, clicked, click);
             case SERVER_OPS -> handleOpsClick(player, slot, clicked);
+        }
+    }
+
+    private void handleGameMenuClick(Player player, int slot, ItemStack clicked, ClickType click) {
+        if (slot == 22) {
+            player.closeInventory();
+            if (!click.isRightClick()) {
+                Bukkit.dispatchCommand(player, "rims signup leave");
+            }
+            return;
+        }
+        if (!clicked.hasItemMeta()) return;
+        String tag = clicked.getItemMeta().getPersistentDataContainer().get(actionCmdKey, PersistentDataType.STRING);
+        if (tag == null) return;
+        player.closeInventory();
+        var console = Bukkit.getConsoleSender();
+        switch (tag) {
+            case "pubb" -> {
+                Bukkit.dispatchCommand(console, "pubb start");
+                Bukkit.dispatchCommand(player, "pubb join");
+            }
+            case "swon" -> {
+                Bukkit.dispatchCommand(console, "swon lobby");
+                Bukkit.dispatchCommand(player, "swon join");
+            }
+            case "bridge" -> {
+                Bukkit.dispatchCommand(console, "bridge start");
+                Bukkit.dispatchCommand(player, "bridge join");
+            }
+            case "colorparty" -> {
+                Bukkit.dispatchCommand(console, "colorparty start");
+                Bukkit.dispatchCommand(player, "colorparty join");
+            }
+            case "duel" -> Bukkit.dispatchCommand(console, "duel start");
+            case "fbo" -> {
+                Bukkit.dispatchCommand(console, "fbo start random");
+                Bukkit.dispatchCommand(player, "fbo join");
+            }
+            case "pit" -> Bukkit.dispatchCommand(player, "pit join");
+            default -> {}
         }
     }
 
@@ -1012,18 +1159,53 @@ public final class RimsGuiManager implements Listener {
     }
 
     @EventHandler
+    public void onJoin(PlayerJoinEvent event) {
+        Bukkit.getScheduler().runTaskLater(plugin, () -> giveLobbyItemsIfInLobby(event.getPlayer()), 2L);
+    }
+
+    @EventHandler
+    public void onWorldChange(PlayerChangedWorldEvent event) {
+        Bukkit.getScheduler().runTaskLater(plugin, () -> giveLobbyItemsIfInLobby(event.getPlayer()), 2L);
+    }
+
+    @EventHandler
+    public void onRespawn(PlayerRespawnEvent event) {
+        Bukkit.getScheduler().runTaskLater(plugin, () -> giveLobbyItemsIfInLobby(event.getPlayer()), 2L);
+    }
+
+    @EventHandler
+    public void onBlockPlace(BlockPlaceEvent event) {
+        if (isLobbyTool(event.getItemInHand())) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void onDrop(PlayerDropItemEvent event) {
+        if (isLobbyTool(event.getItemDrop().getItemStack())) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
     public void onInteract(PlayerInteractEvent event) {
         if (!event.getAction().isRightClick()) return;
         ItemStack item = event.getItem();
         if (item == null || !item.hasItemMeta()) return;
-        if (!item.getItemMeta().getPersistentDataContainer().has(menuItemKey, PersistentDataType.BYTE)) return;
-        event.setCancelled(true);
         Player p = event.getPlayer();
-        if (!p.hasPermission("rims.admin")) {
-            p.sendMessage(Component.text("[RIMS-GUI] 需要 rims.admin 权限才能打开综合配置面板。", NamedTextColor.RED));
+        if (isGameMenuClock(item)) {
+            event.setCancelled(true);
+            openGameMenu(p);
             return;
         }
-        openDashboard(p);
+        if (isAdminOpener(item)) {
+            event.setCancelled(true);
+            if (!p.hasPermission("rims.admin")) {
+                p.sendMessage(Component.text("[RIMS-GUI] 需要 rims.admin 权限才能打开综合配置面板。", NamedTextColor.RED));
+                return;
+            }
+            openDashboard(p);
+        }
     }
 
     @EventHandler

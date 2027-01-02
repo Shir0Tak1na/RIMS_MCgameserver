@@ -1,7 +1,11 @@
 # R.I.M.S. Comprehensive GUI Configuration
 opener-item:
-  material: "NETHER_STAR"
+  material: "COMMAND_BLOCK"
   name: "R.I.M.S. 综合配置终端"
+lobby-items:
+  enabled: true
+  game-menu-slot: 0
+  admin-panel-slot: 8
 click-sound: "UI_BUTTON_CLICK"
 allow-third-party-shortcuts: true
 custom-shortcuts:
