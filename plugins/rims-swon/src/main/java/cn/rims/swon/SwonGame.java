@@ -670,6 +670,12 @@ public final class SwonGame implements RimsGame, Listener {
         phaseBar = null;
     }
 
+    public String stateLabel() { return state.label; }
+    public int stageNumber() { return stage; }
+    public int aliveCount() { return alivePlayers.size(); }
+    public int remainingSeconds() { return Math.max(0, (timerTicks + 19) / 20); }
+    public int activeDisasterCount() { return activeDisasters.size(); }
+
     @Override
     public String probeSummary() {
         return String.format("天弃之子：状态=%s ｜ 阶段=%d ｜ 存活=%d/%d ｜ 活跃灾害=%d",

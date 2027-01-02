@@ -569,6 +569,18 @@ public final class DuelGame implements RimsGame, Listener {
         return list;
     }
 
+    public String stateLabel() { return state.label; }
+    public String modeLabel() { return mode.label(); }
+    public String mapLabel() { return arena.currentMap().label; }
+    public int fightSeconds() { return fightTicks / 20; }
+    public String opponentOf(org.bukkit.OfflinePlayer p) {
+        if (p == null) return "-";
+        UUID other = p.getUniqueId().equals(fighterA) ? fighterB : (p.getUniqueId().equals(fighterB) ? fighterA : null);
+        if (other == null) return "观战中";
+        Player op = Bukkit.getPlayer(other);
+        return op == null ? "-" : op.getName();
+    }
+
     @Override
     public String probeSummary() {
         return String.format("Duel：状态=%s ｜ 模式=%s ｜ 地图=%s", state.label, mode.label(), arena.currentMap().label);

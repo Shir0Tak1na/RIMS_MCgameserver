@@ -684,6 +684,16 @@ public final class BridgeGame implements RimsGame, Listener {
         return total;
     }
 
+    public String stateLabel() { return state.label; }
+    public int redScore() { return redScore; }
+    public int blueScore() { return blueScore; }
+    public int goalScore() { return plugin.getConfig().getInt("score-to-win", 5); }
+    public String teamOf(org.bukkit.OfflinePlayer p) {
+        if (p == null) return "-";
+        Team t = playerTeams.get(p.getUniqueId());
+        return t == null ? "观战" : t.label;
+    }
+
     @Override
     public String probeSummary() {
         return String.format("战桥：状态=%s ｜ 场地就绪=%s ｜ 比分 红%d:蓝%d ｜ 玩家=%d",

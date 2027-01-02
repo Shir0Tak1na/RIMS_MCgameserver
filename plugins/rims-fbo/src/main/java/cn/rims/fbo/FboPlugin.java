@@ -23,6 +23,11 @@ public final class FboPlugin extends JavaPlugin {
         this.game = new FboGame(this, core);
         core.games().register(game);
         core.reloads().register("RIMSFbo", this::reloadConfig);
+        core.placeholders().register("fbo_state", p -> game.stateLabel());
+        core.placeholders().register("fbo_mode", p -> game.modeLabel());
+        core.placeholders().register("fbo_map", p -> game.mapLabel());
+        core.placeholders().register("fbo_alive", p -> String.valueOf(game.aliveCount()));
+        core.placeholders().register("fbo_time", p -> game.remainingSeconds() + "s");
         Bukkit.getPluginManager().registerEvents(game, this);
         this.tickTask = Bukkit.getScheduler().runTaskTimer(this, game::tick, 1L, 1L);
 

@@ -534,6 +534,16 @@ public final class FboGame implements RimsGame, Listener {
         return p == null ? id.toString().substring(0, 8) : p.getName();
     }
 
+    public String stateLabel() { return state.label; }
+    public String modeLabel() { return activeMode.label; }
+    public String mapLabel() { return arena.currentVariant().label; }
+    public int aliveCount() { return alivePlayers.size(); }
+    public int remainingSeconds() {
+        return activeMode == Mode.TO_TOP
+            ? Math.max(0, (toTopRemainingTicks + 19) / 20)
+            : (elapsedTicks / 20);
+    }
+
     @Override
     public String probeSummary() {
         return String.format("FBO：状态=%s ｜ 模式=%s ｜ 地图=%s ｜ 存活=%d/%d",

@@ -23,6 +23,11 @@ public final class SwonPlugin extends JavaPlugin {
         this.game = new SwonGame(this, core);
         core.games().register(game);
         core.reloads().register("RIMSSwon", this::reloadConfig);
+        core.placeholders().register("swon_state", p -> game.stateLabel());
+        core.placeholders().register("swon_stage", p -> String.valueOf(game.stageNumber()));
+        core.placeholders().register("swon_alive", p -> String.valueOf(game.aliveCount()));
+        core.placeholders().register("swon_timer", p -> game.remainingSeconds() + "s");
+        core.placeholders().register("swon_disasters", p -> String.valueOf(game.activeDisasterCount()));
         Bukkit.getPluginManager().registerEvents(game, this);
         this.tickTask = Bukkit.getScheduler().runTaskTimer(this, game::tick, 1L, 1L);
 

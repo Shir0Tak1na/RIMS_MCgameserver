@@ -466,6 +466,11 @@ public final class ColorPartyGame implements RimsGame, Listener {
         roundBar = null;
     }
 
+    public String stateLabel() { return state.label; }
+    public int roundNumber() { return round; }
+    public int aliveCount() { return alivePlayers.size(); }
+    public String targetColorName() { return targetTile == null ? "-" : targetTile.displayName(); }
+
     @Override
     public String probeSummary() {
         return String.format("色盲派对：状态=%s ｜ 轮次=%d ｜ 存活=%d/%d ｜ 棋盘就绪=%s",

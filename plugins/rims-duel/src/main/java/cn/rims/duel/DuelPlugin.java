@@ -26,6 +26,11 @@ public final class DuelPlugin extends JavaPlugin {
         this.modeGui = new DuelModeGui(this, core, game);
         core.games().register(game);
         core.reloads().register("RIMSDuel", this::reloadConfig);
+        core.placeholders().register("duel_state", p -> game.stateLabel());
+        core.placeholders().register("duel_mode", p -> game.modeLabel());
+        core.placeholders().register("duel_map", p -> game.mapLabel());
+        core.placeholders().register("duel_time", p -> game.fightSeconds() + "s");
+        core.placeholders().register("duel_opponent", game::opponentOf);
         Bukkit.getPluginManager().registerEvents(game, this);
         Bukkit.getPluginManager().registerEvents(modeGui, this);
         this.tickTask = Bukkit.getScheduler().runTaskTimer(this, game::tick, 1L, 1L);

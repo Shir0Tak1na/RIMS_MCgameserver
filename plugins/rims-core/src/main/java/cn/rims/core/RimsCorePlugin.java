@@ -113,6 +113,7 @@ public final class RimsCorePlugin extends JavaPlugin implements Listener {
     }
 
     private void registerBuiltInPlaceholders() {
+        placeholderRegistry.register("world", p -> (p != null && p.isOnline() && p.getPlayer() != null) ? p.getPlayer().getWorld().getName() : "none");
         placeholderRegistry.register("plan_status", p -> planManager.statusSummary());
         placeholderRegistry.register("music_status", p -> musicService.statusSummary());
         placeholderRegistry.register("arenas_count", p -> String.valueOf(dimensionManager.managedArenas().size()));

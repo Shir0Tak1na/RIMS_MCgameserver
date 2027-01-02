@@ -23,6 +23,11 @@ public final class BridgePlugin extends JavaPlugin {
         this.game = new BridgeGame(this, core);
         core.games().register(game);
         core.reloads().register("RIMSBridge", this::reloadConfig);
+        core.placeholders().register("bridge_state", p -> game.stateLabel());
+        core.placeholders().register("bridge_red", p -> String.valueOf(game.redScore()));
+        core.placeholders().register("bridge_blue", p -> String.valueOf(game.blueScore()));
+        core.placeholders().register("bridge_goal", p -> String.valueOf(game.goalScore()));
+        core.placeholders().register("bridge_team", game::teamOf);
         Bukkit.getPluginManager().registerEvents(game, this);
         this.tickTask = Bukkit.getScheduler().runTaskTimer(this, game::tick, 1L, 1L);
 

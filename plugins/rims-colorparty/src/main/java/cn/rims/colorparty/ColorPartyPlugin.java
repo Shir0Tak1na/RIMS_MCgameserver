@@ -23,6 +23,10 @@ public final class ColorPartyPlugin extends JavaPlugin {
         this.game = new ColorPartyGame(this, core);
         core.games().register(game);
         core.reloads().register("RIMSColorParty", this::reloadConfig);
+        core.placeholders().register("cp_state", p -> game.stateLabel());
+        core.placeholders().register("cp_round", p -> String.valueOf(game.roundNumber()));
+        core.placeholders().register("cp_alive", p -> String.valueOf(game.aliveCount()));
+        core.placeholders().register("cp_color", p -> game.targetColorName());
         Bukkit.getPluginManager().registerEvents(game, this);
 
         this.tickTask = Bukkit.getScheduler().runTaskTimer(this, game::tick, 1L, 1L);
