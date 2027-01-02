@@ -172,8 +172,11 @@ public final class PubbPlugin extends JavaPlugin {
                 getLogger().info("已释放原版 1:1 PUBB 战利品数据包至: " + target.getAbsolutePath());
             }
             if (Bukkit.getLootTable(new NamespacedKey("pubb", "draw/rare")) == null) {
-                getLogger().info("检测到原版 pubb:draw/* 战利品表尚未载入，正在触发 Bukkit.reloadData() 加载...");
-                Bukkit.reloadData();
+                getLogger().info("检测到原版 pubb:draw/* 战利品表尚未载入，正在启用 file/rims_pubb_loot.zip 并重载数据包...");
+                Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "datapack enable \"file/rims_pubb_loot.zip\"");
+                if (Bukkit.getLootTable(new NamespacedKey("pubb", "draw/rare")) == null) {
+                    Bukkit.reloadData();
+                }
             }
             boolean loaded = Bukkit.getLootTable(new NamespacedKey("pubb", "draw/rare")) != null;
             getLogger().info("PUBB 原生 1:1 战利品表引擎状态: " + (loaded ? "已就绪 (pubb:draw/*)" : "未就绪，回退纯原版引擎"));

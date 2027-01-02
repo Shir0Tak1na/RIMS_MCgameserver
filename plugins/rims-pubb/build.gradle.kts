@@ -14,6 +14,9 @@ val packagePubbLootDatapack by tasks.registering(Zip::class) {
     from(File(repoRoot, "data/pubb/loot_table")) {
         into("data/pubb/loot_table")
     }
+    from(File(repoRoot, "data/pubb/item_modifier")) {
+        into("data/pubb/item_modifier")
+    }
 }
 
 tasks.named<ProcessResources>("processResources") {
