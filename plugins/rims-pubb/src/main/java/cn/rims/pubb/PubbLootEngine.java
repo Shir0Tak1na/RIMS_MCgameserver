@@ -85,7 +85,7 @@ public final class PubbLootEngine {
                 int z = -1 + dz;
                 int topY = world.getHighestBlockYAt(x, z);
                 int y = topY + 1;
-                if (y < 66 || y > 240) continue;
+                if (y < -40 || y > 100) continue;
                 Material ground = world.getBlockAt(x, topY, z).getType();
                 if (ground == Material.WATER || ground == Material.LAVA || ground.name().endsWith("_LEAVES")) {
                     continue;
@@ -111,7 +111,7 @@ public final class PubbLootEngine {
         double r = rng.nextDouble(0, Math.max(4.0, radius * 0.7));
         int x = Math.clamp((int) Math.round(centerX + Math.cos(angle) * r), -116, 116);
         int z = Math.clamp((int) Math.round(centerZ + Math.sin(angle) * r), -116, 116);
-        int y = Math.clamp(world.getHighestBlockYAt(x, z) + 1, 66, 240);
+        int y = Math.clamp(world.getHighestBlockYAt(x, z) + 1, -40, 100);
         placeBox(world, x, y, z, Tier.CAREPACKAGE);
 
         Location loc = new Location(world, x + 0.5, y + 1.0, z + 0.5);

@@ -134,7 +134,7 @@ public final class PubbGame implements RimsGame, Listener {
     }
 
     public World arenaWorld() {
-        return core.dimensions().ensureArenaWorld(PubbMapGenerator.WORLD_NAME, ArenaWorldType.OCEAN_BEDROCK);
+        return core.dimensions().ensureArenaWorld(PubbMapGenerator.WORLD_NAME, ArenaWorldType.VOID);
     }
 
     public PubbItemSystem items() { return itemSystem; }
@@ -316,7 +316,7 @@ public final class PubbGame implements RimsGame, Listener {
                 boolean allLanded = dropElapsedTicks >= 15;
                 if (dropElapsedTicks >= 15) {
                     for (Player p : alive) {
-                        if ((p.isOnGround() && p.getLocation().getY() < 210.0) || p.isInWater()) {
+                        if ((p.isOnGround() && p.getLocation().getY() < 110.0) || p.isInWater()) {
                             clearParachuteGear(p);
                         } else {
                             allLanded = false;
@@ -485,7 +485,7 @@ public final class PubbGame implements RimsGame, Listener {
         Player p = event.getPlayer();
         if (!isInCombatPhase() || !participants.contains(p.getUniqueId())) return;
         World world = arenaWorld();
-        event.setRespawnLocation(new Location(world, zoneCenterX, 140.0, zoneCenterZ));
+        event.setRespawnLocation(new Location(world, zoneCenterX, 45.0, zoneCenterZ));
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             if (p.isOnline() && isRunning() && !alivePlayers.contains(p.getUniqueId())) {
                 p.setGameMode(GameMode.SPECTATOR);
@@ -526,9 +526,9 @@ public final class PubbGame implements RimsGame, Listener {
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         double x = rng.nextInt(-80, 81) + 0.5;
         double z = rng.nextInt(-80, 81) + 0.5;
-        p.setRespawnLocation(new Location(world, zoneCenterX, 140.0, zoneCenterZ), true);
+        p.setRespawnLocation(new Location(world, zoneCenterX, 45.0, zoneCenterZ), true);
         if (dropMode) {
-            p.teleport(new Location(world, x, 220.0, z));
+            p.teleport(new Location(world, x, 120.0, z));
             ItemStack elytra = createParachuteElytra();
             ItemStack rockets = createParachuteRockets();
             ItemStack anvil = new ItemStack(Material.ANVIL, 1);
@@ -550,7 +550,7 @@ public final class PubbGame implements RimsGame, Listener {
             }, 2L);
         } else {
             int y = world.getHighestBlockYAt((int) x, (int) z) + 1;
-            p.teleport(new Location(world, x, Math.max(108, y), z));
+            p.teleport(new Location(world, x, Math.max(8, y), z));
             p.getInventory().setItem(8, new ItemStack(Material.ANVIL, 1));
             p.updateInventory();
         }
