@@ -154,8 +154,10 @@ public final class DuelModeGui implements Listener {
             player.sendMessage(Component.text("[Duel] 当前已有 1v1 正在进行，可使用 /duel spec 观战。", NamedTextColor.YELLOW));
             return;
         }
-        if (game.startSignup(mode)) {
-            core.signup().join(player, GameId.DUEL);
+        core.plan().setNextInitiator(GameId.DUEL, player.getName());
+        core.signup().join(player, GameId.DUEL);
+        if (!game.startSignup(mode)) {
+            core.signup().leaveGame(player, GameId.DUEL);
         }
     }
 }

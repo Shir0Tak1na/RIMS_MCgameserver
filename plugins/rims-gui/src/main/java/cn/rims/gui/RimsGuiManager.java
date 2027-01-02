@@ -894,31 +894,25 @@ public final class RimsGuiManager implements Listener {
             return;
         }
         player.closeInventory();
-        var console = Bukkit.getConsoleSender();
         switch (tag) {
-            case "pubb" -> {
-                Bukkit.dispatchCommand(console, "pubb start");
-                Bukkit.dispatchCommand(player, "pubb join");
-            }
-            case "swon" -> {
-                Bukkit.dispatchCommand(console, "swon lobby");
-                Bukkit.dispatchCommand(player, "swon join");
-            }
-            case "bridge" -> {
-                Bukkit.dispatchCommand(console, "bridge start");
-                Bukkit.dispatchCommand(player, "bridge join");
-            }
-            case "colorparty" -> {
-                Bukkit.dispatchCommand(console, "colorparty start");
-                Bukkit.dispatchCommand(player, "colorparty join");
-            }
-            case "fbo" -> {
-                Bukkit.dispatchCommand(console, "fbo start random");
-                Bukkit.dispatchCommand(player, "fbo join");
-            }
+            case "pubb" -> startAndJoinFromClock(player, GameId.PUBB, "pubb start");
+            case "swon" -> startAndJoinFromClock(player, GameId.SWON, "swon lobby");
+            case "bridge" -> startAndJoinFromClock(player, GameId.BRIDGE, "bridge start");
+            case "colorparty" -> startAndJoinFromClock(player, GameId.COLORPARTY, "colorparty start");
+            case "fbo" -> startAndJoinFromClock(player, GameId.FBO, "fbo start random");
             case "pit" -> Bukkit.dispatchCommand(player, "pit join");
             default -> {}
         }
+    }
+
+    private void startAndJoinFromClock(Player player, GameId gameId, String startCmd) {
+        if (core.plan().isActiveFor(gameId)) {
+            core.signup().join(player, gameId);
+            return;
+        }
+        core.plan().setNextInitiator(gameId, player.getName());
+        core.signup().join(player, gameId);
+        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), startCmd);
     }
 
     private void handleDashboardClick(Player player, int slot, ClickType click) {

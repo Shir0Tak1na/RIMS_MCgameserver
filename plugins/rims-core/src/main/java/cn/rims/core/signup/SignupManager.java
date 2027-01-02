@@ -13,7 +13,21 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
+import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.player.PlayerDropItemEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.scheduler.BukkitTask;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -25,15 +39,21 @@ import java.util.UUID;
 
 /**
  * 通用报名与候场管理器（支持多玩法并行开房）：
- * 每名玩家同一时间只能报名一个玩法；正在场地内对局中的玩家不可报名其他玩法。
+ * - 每名玩家同一时间只能报名一个玩法；正在场地内对局中的玩家不可报名其他玩法
+ * - 报名成功后自动将物品栏替换为第 9 格「退出报名」红床（右键 3 秒倒计时退出，3 秒内再次右键取消退出）
+ * - 退出报名或取消发车时自动恢复原大厅物品栏
  */
-public final class SignupManager {
+public final class SignupManager implements Listener {
     private final RimsCorePlugin core;
+    private final NamespacedKey leaveBedKey;
     private final Map<UUID, GameId> pending = new HashMap<>();
     private final Map<GameId, Integer> lastAnnouncedSeconds = new EnumMap<>(GameId.class);
+    private final Map<UUID, ItemStack[]> savedInventories = new HashMap<>();
+    private final Map<UUID, BukkitTask> leaveCountdowns = new HashMap<>();
 
     public SignupManager(RimsCorePlugin core) {
         this.core = core;
+        this.leaveBedKey = new NamespacedKey(core, "signup_leave_bed");
     }
 
     public Optional<GameId> getPendingGame(UUID uuid) {
@@ -64,9 +84,6 @@ public final class SignupManager {
         return count;
     }
 
-    /**
-     * 通用聊天按钮入口：按当前进行中的计划自动路由。
-     */
     public boolean joinCurrentPlan(Player player) {
         Optional<PlanContext> current = core.plan().current();
         if (current.isEmpty()) {
@@ -76,9 +93,6 @@ public final class SignupManager {
         return join(player, current.get().gameId());
     }
 
-    /**
-     * 玩家报名指定玩法（空闲时允许预报名；计划进行中时仅允许报名当前计划玩法）。
-     */
     public boolean join(Player player, GameId gameId) {
         Optional<RimsGame> gameOpt = core.games().get(gameId);
         if (gameOpt.isEmpty()) {
@@ -87,14 +101,12 @@ public final class SignupManager {
         }
         RimsGame game = gameOpt.get();
 
-        // 若玩家正在某个游戏场地世界内（已参战），禁止同时报名其他玩法
         String curWorld = player.getWorld().getName();
         if (core.dimensions().managedArenas().containsKey(curWorld) && !curWorld.equals("pit_arena")) {
             player.sendMessage(Component.text("[RIMS] 你当前正在其他玩法场地中，请先结束或返回大厅后再报名。", NamedTextColor.RED));
             return false;
         }
 
-        // 仅校验该玩法自身的计划状态（允许其他玩法并行开房）
         Optional<PlanContext> planOpt = core.plan().planFor(gameId);
         if (planOpt.isPresent()) {
             PlanContext plan = planOpt.get();
@@ -111,14 +123,12 @@ public final class SignupManager {
             return false;
         }
 
-        // 玩法自定义拦截（如对局中/清场中）
         String blocked = game.checkJoinBlockedReason(player);
         if (blocked != null) {
             player.sendMessage(Component.text("[RIMS] " + blocked, NamedTextColor.RED));
             return false;
         }
 
-        // 生存/冒险模式门槛（战桥、色盲派对）
         if (game.requiresSurvivalOrAdventure() && !isSurvivalOrAdventure(player)) {
             player.sendMessage(Component.text("[RIMS] " + gameId.displayName() + " 仅限生存或冒险模式玩家报名。", NamedTextColor.RED));
             return false;
@@ -141,8 +151,9 @@ public final class SignupManager {
         }
 
         pending.put(player.getUniqueId(), gameId);
+        equipWaitingBed(player);
         int after = currentCount + 1;
-        player.sendMessage(Component.text("[RIMS] 已加入 " + gameId.displayName() + " 候场名单（" + after + "/" + game.maxPlayers() + "）。", NamedTextColor.GREEN));
+        player.sendMessage(Component.text("[RIMS] 已加入 " + gameId.displayName() + " 候场名单（" + after + "/" + game.maxPlayers() + "），右键第 9 格红床可退出报名。", NamedTextColor.GREEN));
         if (core.plan().isActiveFor(gameId)) {
             core.music().playLobbyFor(List.of(player));
         }
@@ -150,46 +161,74 @@ public final class SignupManager {
     }
 
     public boolean leave(Player player) {
-        GameId removed = pending.remove(player.getUniqueId());
+        UUID id = player.getUniqueId();
+        cancelLeaveCountdown(id);
+        GameId removed = pending.remove(id);
         if (removed == null) {
             player.sendMessage(Component.text("[RIMS] 你当前没有报名任何玩法。", NamedTextColor.YELLOW));
             return false;
         }
         core.music().stopFor(player);
+        restoreLobbyInventory(player);
         player.sendMessage(Component.text("[RIMS] 已退出 " + removed.displayName() + " 候场名单。", NamedTextColor.GRAY));
         return true;
     }
 
     public boolean leaveGame(Player player, GameId gameId) {
-        GameId current = pending.get(player.getUniqueId());
+        UUID id = player.getUniqueId();
+        GameId current = pending.get(id);
         if (current != gameId) {
             player.sendMessage(Component.text("[RIMS] 你当前未报名 " + gameId.displayName() + "。", NamedTextColor.YELLOW));
             return false;
         }
-        pending.remove(player.getUniqueId());
+        cancelLeaveCountdown(id);
+        pending.remove(id);
         core.music().stopFor(player);
+        restoreLobbyInventory(player);
         player.sendMessage(Component.text("[RIMS] 已退出 " + gameId.displayName() + " 候场名单。", NamedTextColor.GRAY));
         return true;
     }
 
     /**
-     * 入场时消费报名身份（不碰玩法自身参赛身份）。
+     * 入场时消费报名身份（不恢复大厅物品栏，由玩法接管发装）。
      */
     public void consume(Player player) {
-        pending.remove(player.getUniqueId());
+        UUID id = player.getUniqueId();
+        cancelLeaveCountdown(id);
+        pending.remove(id);
+        savedInventories.remove(id);
     }
 
     public void removePlayer(UUID playerId) {
+        cancelLeaveCountdown(playerId);
         pending.remove(playerId);
+        Player p = Bukkit.getPlayer(playerId);
+        if (p != null && p.isOnline()) {
+            restoreLobbyInventory(p);
+        } else {
+            savedInventories.remove(playerId);
+        }
     }
 
     public void removeAllForGame(GameId gameId) {
-        pending.entrySet().removeIf(e -> e.getValue() == gameId);
+        List<UUID> targets = new ArrayList<>();
+        for (var e : pending.entrySet()) {
+            if (e.getValue() == gameId) {
+                targets.add(e.getKey());
+            }
+        }
+        for (UUID id : targets) {
+            cancelLeaveCountdown(id);
+            pending.remove(id);
+            Player p = Bukkit.getPlayer(id);
+            if (p != null && p.isOnline()) {
+                restoreLobbyInventory(p);
+            } else {
+                savedInventories.remove(id);
+            }
+        }
     }
 
-    /**
-     * 剔除报名后切为创造/旁观者等不符合资格的玩家。
-     */
     public void pruneIneligible(GameId gameId) {
         Optional<RimsGame> gameOpt = core.games().get(gameId);
         if (gameOpt.isEmpty() || !gameOpt.get().requiresSurvivalOrAdventure()) {
@@ -197,34 +236,37 @@ public final class SignupManager {
         }
         for (Player player : getOnlinePending(gameId)) {
             if (!isSurvivalOrAdventure(player)) {
-                pending.remove(player.getUniqueId());
+                UUID id = player.getUniqueId();
+                cancelLeaveCountdown(id);
+                pending.remove(id);
+                restoreLobbyInventory(player);
                 player.sendMessage(Component.text("[RIMS] 你已切换为创造/旁观模式，自动移出 " + gameId.displayName() + " 候场名单。", NamedTextColor.YELLOW));
             }
         }
     }
 
+    /**
+     * 公屏播报：xxx 发起了 xxx 倒计时 xx 秒 (x/x) [点击加入]
+     */
     public void announceStart(PlanContext ctx) {
         GameId gameId = ctx.gameId();
         lastAnnouncedSeconds.put(gameId, -1);
         RimsGame game = core.games().get(gameId).orElse(null);
-        int min = game == null ? 1 : game.minPlayers();
         int max = game == null ? 100 : game.maxPlayers();
         int count = countOnlinePending(gameId);
         int sec = (ctx.remainingTicks() + 19) / 20;
+        String initiator = core.plan().initiatorFor(gameId);
 
-        Component joinBtn = Component.text("[点击报名]", NamedTextColor.GREEN, TextDecoration.BOLD)
+        Component joinBtn = Component.text("[点击加入]", NamedTextColor.GREEN, TextDecoration.BOLD)
             .clickEvent(ClickEvent.runCommand("/" + gameId.key() + " join"))
             .hoverEvent(HoverEvent.showText(Component.text("点击加入 " + gameId.displayName() + " 报名队列", NamedTextColor.GREEN)));
-        Component leaveBtn = Component.text("[退出报名]", NamedTextColor.RED)
-            .clickEvent(ClickEvent.runCommand("/" + gameId.key() + " leave"))
-            .hoverEvent(HoverEvent.showText(Component.text("点击退出当前报名队列", NamedTextColor.RED)));
 
         Component msg = Component.text("[RIMS] ", NamedTextColor.AQUA)
-            .append(Component.text(gameId.displayName() + " 报名开始！", NamedTextColor.GOLD, TextDecoration.BOLD))
-            .append(Component.text(" 倒计时 " + sec + " 秒（人数 " + count + "，要求 " + min + "~" + max + "） ", NamedTextColor.WHITE))
-            .append(joinBtn)
-            .append(Component.space())
-            .append(leaveBtn);
+            .append(Component.text(initiator, NamedTextColor.YELLOW, TextDecoration.BOLD))
+            .append(Component.text(" 发起了 ", NamedTextColor.WHITE))
+            .append(Component.text(gameId.displayName(), NamedTextColor.GOLD, TextDecoration.BOLD))
+            .append(Component.text(" 倒计时 " + sec + " 秒 (" + count + "/" + max + ") ", NamedTextColor.WHITE))
+            .append(joinBtn);
 
         Bukkit.broadcast(msg);
     }
@@ -242,16 +284,15 @@ public final class SignupManager {
         if (sec == 30 || sec == 15 || sec == 10 || (sec >= 1 && sec <= 5)) {
             lastAnnouncedSeconds.put(gameId, sec);
             int count = countOnlinePending(gameId);
+            RimsGame game = core.games().get(gameId).orElse(null);
+            int max = game == null ? 100 : game.maxPlayers();
             Bukkit.broadcast(Component.text(
-                "[RIMS] " + gameId.displayName() + " 还有 " + sec + " 秒发车（当前已报名 " + count + " 人）",
+                "[RIMS] " + gameId.displayName() + " 还有 " + sec + " 秒发车 (" + count + "/" + max + ")",
                 sec <= 5 ? NamedTextColor.GOLD : NamedTextColor.AQUA
             ));
         }
     }
 
-    /**
-     * 入场前统一校验人数。不合格则置 plan_reject + abortSilent，保留报名名单。
-     */
     public boolean admitCheck(PlanContext ctx) {
         GameId gameId = ctx.gameId();
         RimsGame game = core.games().get(gameId).orElse(null);
@@ -281,6 +322,133 @@ public final class SignupManager {
             return false;
         }
         return true;
+    }
+
+    // ------------------------------------------------------------------
+    // 候场第 9 格「退出报名」红床（右键 3 秒倒计时退出，再次右键取消）
+    // ------------------------------------------------------------------
+
+    private void equipWaitingBed(Player player) {
+        if (player.getGameMode() == GameMode.CREATIVE) return;
+        String curWorld = player.getWorld().getName();
+        if (core.dimensions().managedArenas().containsKey(curWorld)) return;
+
+        UUID id = player.getUniqueId();
+        if (!savedInventories.containsKey(id)) {
+            ItemStack[] raw = player.getInventory().getContents();
+            ItemStack[] copy = new ItemStack[raw.length];
+            for (int i = 0; i < raw.length; i++) {
+                copy[i] = raw[i] == null ? null : raw[i].clone();
+            }
+            savedInventories.put(id, copy);
+        }
+        player.getInventory().clear();
+        player.getInventory().setItem(8, createLeaveBed());
+        player.updateInventory();
+    }
+
+    private void restoreLobbyInventory(Player player) {
+        ItemStack[] saved = savedInventories.remove(player.getUniqueId());
+        if (saved != null) {
+            player.getInventory().setContents(saved);
+            player.updateInventory();
+            return;
+        }
+        // 兜底：若未记录快照但身上有红床，仅清除红床
+        ItemStack slot8 = player.getInventory().getItem(8);
+        if (isLeaveBed(slot8)) {
+            player.getInventory().setItem(8, null);
+            player.updateInventory();
+        }
+    }
+
+    private ItemStack createLeaveBed() {
+        ItemStack bed = new ItemStack(Material.RED_BED, 1);
+        ItemMeta meta = bed.getItemMeta();
+        if (meta != null) {
+            meta.displayName(Component.text("退出报名", NamedTextColor.RED, TextDecoration.BOLD).decoration(TextDecoration.ITALIC, false));
+            meta.lore(List.of(
+                Component.text("右键：3 秒后退出当前报名", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false),
+                Component.text("3 秒内再次右键：取消退出", NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false)
+            ));
+            meta.getPersistentDataContainer().set(leaveBedKey, PersistentDataType.BYTE, (byte) 1);
+            bed.setItemMeta(meta);
+        }
+        return bed;
+    }
+
+    private boolean isLeaveBed(ItemStack item) {
+        if (item == null || item.getType() != Material.RED_BED || !item.hasItemMeta()) return false;
+        return item.getItemMeta().getPersistentDataContainer().has(leaveBedKey, PersistentDataType.BYTE);
+    }
+
+    private void cancelLeaveCountdown(UUID id) {
+        BukkitTask task = leaveCountdowns.remove(id);
+        if (task != null) {
+            task.cancel();
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onRightClickLeaveBed(PlayerInteractEvent event) {
+        if (event.getHand() != EquipmentSlot.HAND) return;
+        if (!event.getAction().isRightClick()) return;
+        ItemStack item = event.getItem();
+        if (!isLeaveBed(item)) return;
+        event.setCancelled(true);
+
+        Player player = event.getPlayer();
+        UUID id = player.getUniqueId();
+        if (!pending.containsKey(id)) {
+            restoreLobbyInventory(player);
+            return;
+        }
+
+        // 3 秒内再次右键 -> 取消退出
+        BukkitTask existing = leaveCountdowns.remove(id);
+        if (existing != null) {
+            existing.cancel();
+            player.sendActionBar(Component.text("已取消退出报名", NamedTextColor.GREEN, TextDecoration.BOLD));
+            player.sendMessage(Component.text("[RIMS] 已取消退出报名。", NamedTextColor.GREEN));
+            player.playSound(player.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.7f, 1.3f);
+            return;
+        }
+
+        // 开始 3 秒退出倒计时
+        final int[] left = {3};
+        BukkitTask task = Bukkit.getScheduler().runTaskTimer(core, () -> {
+            if (!player.isOnline() || !pending.containsKey(id)) {
+                cancelLeaveCountdown(id);
+                return;
+            }
+            if (left[0] > 0) {
+                player.sendActionBar(Component.text(
+                    "将在 " + left[0] + " 秒后退出报名（再次右键红床取消）",
+                    NamedTextColor.YELLOW, TextDecoration.BOLD
+                ));
+                player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_PLING, 0.6f, 0.8f + (3 - left[0]) * 0.2f);
+                left[0]--;
+                return;
+            }
+            cancelLeaveCountdown(id);
+            leave(player);
+            player.sendActionBar(Component.text("已退出报名", NamedTextColor.GRAY));
+        }, 0L, 20L);
+        leaveCountdowns.put(id, task);
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onDropLeaveBed(PlayerDropItemEvent event) {
+        if (isLeaveBed(event.getItemDrop().getItemStack())) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onClickLeaveBed(InventoryClickEvent event) {
+        if (isLeaveBed(event.getCurrentItem()) || isLeaveBed(event.getCursor())) {
+            event.setCancelled(true);
+        }
     }
 
     private static boolean isSurvivalOrAdventure(Player player) {

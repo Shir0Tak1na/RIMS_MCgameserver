@@ -22,6 +22,8 @@ import java.util.Optional;
 public final class PlanManager {
     private final RimsCorePlugin core;
     private final Map<GameId, PlanContext> activePlans = new EnumMap<>(GameId.class);
+    private final Map<GameId, String> nextInitiators = new EnumMap<>(GameId.class);
+    private final Map<GameId, String> activeInitiators = new EnumMap<>(GameId.class);
     private GameId lastGame;
     private String lastResult = "无";
     private int prepareTimeoutTicks = 2400;
@@ -29,6 +31,16 @@ public final class PlanManager {
     public PlanManager(RimsCorePlugin core) {
         this.core = core;
         reloadConfig();
+    }
+
+    public void setNextInitiator(GameId gameId, String playerName) {
+        if (gameId != null && playerName != null && !playerName.isBlank()) {
+            nextInitiators.put(gameId, playerName);
+        }
+    }
+
+    public String initiatorFor(GameId gameId) {
+        return activeInitiators.getOrDefault(gameId, "管理员");
     }
 
     public void reloadConfig() {
@@ -93,6 +105,12 @@ public final class PlanManager {
 
         PlanContext ctx = new PlanContext(request);
         activePlans.put(gameId, ctx);
+        String init = nextInitiators.remove(gameId);
+        if (init != null) {
+            activeInitiators.put(gameId, init);
+        } else {
+            activeInitiators.remove(gameId);
+        }
         this.lastGame = gameId;
 
         game.onPlanAdmit(ctx);
@@ -146,6 +164,7 @@ public final class PlanManager {
 
     public void release(GameId gameId) {
         PlanContext removed = activePlans.remove(gameId);
+        activeInitiators.remove(gameId);
         if (removed == null) return;
         core.lobbyBar().stop(gameId);
         if (activePlans.isEmpty()) {
@@ -287,6 +306,7 @@ public final class PlanManager {
         }
 
         activePlans.remove(gameId);
+        activeInitiators.remove(gameId);
         this.lastResult = "已入场";
 
         try {
@@ -307,6 +327,7 @@ public final class PlanManager {
         GameId gameId = ctx.gameId();
         if (activePlans.get(gameId) == ctx) {
             activePlans.remove(gameId);
+            activeInitiators.remove(gameId);
             core.lobbyBar().stop(gameId);
             core.music().stopFor(core.signup().getOnlinePending(gameId));
             core.signup().removeAllForGame(gameId);

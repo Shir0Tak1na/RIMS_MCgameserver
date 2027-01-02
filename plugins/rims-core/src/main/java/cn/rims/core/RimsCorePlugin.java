@@ -91,6 +91,7 @@ public final class RimsCorePlugin extends JavaPlugin implements Listener {
         });
 
         Bukkit.getPluginManager().registerEvents(this, this);
+        Bukkit.getPluginManager().registerEvents(signupManager, this);
         Bukkit.getPluginManager().registerEvents(new LobbyProtectionListener(this), this);
         this.planTickTask = Bukkit.getScheduler().runTaskTimer(this, planManager::tick, 1L, 1L);
 
