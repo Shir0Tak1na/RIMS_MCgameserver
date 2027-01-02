@@ -158,6 +158,17 @@ final class RimsMatchFormat {
         return PREFIX + "毒圈已开始：seed=" + seed + "（准备 200 tick 后进入第 1 阶缩圈）";
     }
 
+    /** Feedback of {@code /pubbgame bomb}. */
+    static String bombPlanned(boolean planned) {
+        return PREFIX + (planned ? "轰炸区已排程（圈够大，等待随机延迟后报时）。"
+                : "圈已不大于 24 格，轰炸区不会启用。");
+    }
+
+    /** Feedback of {@code /pubbgame final}. */
+    static String finalStarted() {
+        return PREFIX + "终局空投已开始：全图投放，间隔从 160 tick 递减至 20 tick。";
+    }
+
     /** Feedback of {@code /pubbgame zonestop}. */
     static String zoneStopped(boolean stopped) {
         return PREFIX + (stopped ? "毒圈已停止。" : "当前没有毒圈在跑。");

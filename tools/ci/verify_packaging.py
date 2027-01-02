@@ -318,6 +318,16 @@ REQUIRED_CLASSES = {
     'io/github/shir0tak1na/rims/core/RimsMapBuildHost.class': 'rims-core',
     # D6-c: the zone host (timeline tick, out-of-zone damage, particle redraw).
     'io/github/shir0tak1na/rims/core/RimsZoneHost.class': 'rims-core',
+    # D6: the bombardment and final-drop state machines plus their world host.
+    'io/github/shir0tak1na/rims/games/pubb/zone/PubbBombRun.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/zone/PubbBombRun$State.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/zone/PubbBombRun$Kind.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/zone/PubbBombRun$Drop.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/zone/PubbFinalDrops.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/zone/PubbFinalDrops$Kind.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/games/pubb/zone/PubbFinalDrops$Drop.class': 'rims-pubb',
+    'io/github/shir0tak1na/rims/core/RimsBombHost.class': 'rims-core',
+    'io/github/shir0tak1na/rims/core/RimsBombHost$1.class': 'rims-core',
     # D5-c: the world half of the loot fill (shulker box + drawn stacks) and its placement record.
     'io/github/shir0tak1na/rims/core/RimsLootChestHost.class': 'rims-core',
     'io/github/shir0tak1na/rims/core/RimsLootChestHost$Placed.class': 'rims-core',

@@ -209,3 +209,22 @@ zonestop → 毒圈已停止 / zone: none
 ```
 
 **尚未做**：bossbar（26.x 的 `ServerBossBar` 类名待查，本批用 `zonestatus` 代替）、轰炸区、终局阶段。
+## 14. D6-c 完成：轰炸区与终局空投（2027-01-02）
+
+| 类 | 职责 |
+|---|---|
+| `PubbBombRun`（纯） | 四态机 IDLE→PLANNING→WARNING→ACTIVE：圈 ≤24 格不排程；延迟 `random(0..1000)*(window-700)/1000+20`；警告 60 tick；投放 300 tick、每 7 tick 一发、落点 ±12、TNT/火球交替 |
+| `PubbFinalDrops`（纯） | 全图落点（`-120..119` 两轴独立）、8 档权重（TNT20/凋灵头28/龙火球20/凋灵8/恶魂8/伤害8/漂浮8）、间隔 160→20 tick 衰减 |
+| `RimsBombHost`（core） | 每 tick 推进两者并从 y=320 生成实体（TNT/火球/凋灵头/龙火球/凋灵/恶魂）；药剂两种尚未实现（日志提示） |
+| 命令 | `/pubbgame bomb`、`final`、`drops` |
+
+**实机（26.4.1，jar `83e32675…`）**：
+
+```
+[RIMS] 轰炸区已排程（圈够大，等待随机延迟后报时）。
+[RIMS] drops: bomb=ACTIVE/0 final=off
+[RIMS] 终局空投已开始：全图投放，间隔从 160 tick 递减至 20 tick。
+kill @e[type=minecraft:tnt] → Killed 11 entities     ← 投放物确实在生成
+```
+
+**仍未做**：bossbar（26.x 无 `ServerBossBar`，需走 `CustomBossEvents`）、终局的两瓶药剂（`POTION` 带 `potion_contents`）。

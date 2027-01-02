@@ -128,7 +128,13 @@ final class RimsMatchCommands {
                         .then(literal("zonestop")
                                 .executes(context -> zoneStop(context.getSource())))
                         .then(literal("zonestatus")
-                                .executes(context -> zoneStatus(context.getSource())))));
+                                .executes(context -> zoneStatus(context.getSource())))
+                        .then(literal("bomb")
+                                .executes(context -> bomb(context.getSource())))
+                        .then(literal("final")
+                                .executes(context -> finalDrop(context.getSource())))
+                        .then(literal("drops")
+                                .executes(context -> drops(context.getSource())))));
     }
 
     /**
@@ -187,6 +193,37 @@ final class RimsMatchCommands {
         PubbZoneBorder.applyTier(arena.get(), tier);
         int size = PubbZonePlan.targetSizeMilli(tier) / PubbZonePlan.MILLI;
         source.sendSuccess(() -> RimsFeedback.success(RimsMatchFormat.borderSet(tier, size)), true);
+        return 1;
+    }
+
+    /** {@code /pubbgame bomb}: plans one bombardment against the current ring. */
+    private static int bomb(CommandSourceStack source) {
+        if (!requireGamemaster(source, "bomb")) {
+            return 0;
+        }
+        long seed = System.nanoTime() % 1_000_000L;
+        boolean planned = RimsBombHost.startBomb(source.getServer(), seed);
+        source.sendSuccess(() -> RimsFeedback.success(RimsMatchFormat.bombPlanned(planned)), true);
+        return planned ? 1 : 0;
+    }
+
+    /** {@code /pubbgame final}: starts the whole-map final airdrop. */
+    private static int finalDrop(CommandSourceStack source) {
+        if (!requireGamemaster(source, "final")) {
+            return 0;
+        }
+        if (!RimsBombHost.startFinal(source.getServer(), System.nanoTime() % 1_000_000L)) {
+            source.sendFailure(RimsFeedback.failure(RimsMatchFormat.mapArenaMissing()));
+            return 0;
+        }
+        source.sendSuccess(() -> RimsFeedback.success(RimsMatchFormat.finalStarted()), true);
+        return 1;
+    }
+
+    /** {@code /pubbgame drops}: the status of both drop systems. */
+    private static int drops(CommandSourceStack source) {
+        String status = RimsBombHost.status();
+        source.sendSuccess(() -> RimsFeedback.detail(RimsMatchFormat.mapStatus(status)), false);
         return 1;
     }
 
