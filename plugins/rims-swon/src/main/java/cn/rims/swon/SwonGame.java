@@ -401,11 +401,14 @@ public final class SwonGame implements RimsGame, Listener {
 
     private void planDisastersForStage(int targetStage) {
         plannedNext.clear();
+        boolean allowStack = plugin.getConfig().getBoolean("allow-major-stack", false);
         boolean hasMajor = activeDisasters.stream().anyMatch(d -> d.type.category() == SwonDisasterType.Category.MAJOR);
         int majorDur = Math.max(1, plugin.getConfig().getInt("major-duration-stages", 2));
-        if (!hasMajor) {
+        if (!hasMajor || allowStack) {
             SwonDisasterType major = pickRandomByCategory(SwonDisasterType.Category.MAJOR);
-            plannedNext.add(new ActiveDisaster(major, rollTier(), targetStage + majorDur - 1));
+            if (major != null) {
+                plannedNext.add(new ActiveDisaster(major, rollTier(), targetStage + majorDur - 1));
+            }
         }
         int clauseChance = plugin.getConfig().getInt("clause-chance-percent", 50);
         SwonDisasterType.Category secondaryCat = ThreadLocalRandom.current().nextInt(100) < clauseChance
@@ -416,7 +419,9 @@ public final class SwonGame implements RimsGame, Listener {
             plannedNext.add(new ActiveDisaster(secondary, rollTier(), targetStage));
             if (secondary == SwonDisasterType.ITERATION) {
                 SwonDisasterType extraMajor = pickRandomByCategory(SwonDisasterType.Category.MAJOR);
-                plannedNext.add(new ActiveDisaster(extraMajor, rollTier(), targetStage));
+                if (extraMajor != null) {
+                    plannedNext.add(new ActiveDisaster(extraMajor, rollTier(), targetStage));
+                }
             }
         }
     }
@@ -435,15 +440,38 @@ public final class SwonGame implements RimsGame, Listener {
         List<SwonDisasterType> pool = Arrays.stream(SwonDisasterType.values())
             .filter(t -> t.category() == cat && !usedTypes.contains(t))
             .filter(t -> t.mutexGroup() == null || !usedMutex.contains(t.mutexGroup()))
+            .filter(this::isDisasterEnabled)
             .toList();
-        if (pool.isEmpty()) return null;
-        return pool.get(ThreadLocalRandom.current().nextInt(pool.size()));
+        return pickWeighted(pool);
     }
 
-    private static SwonDisasterType pickRandomByCategory(SwonDisasterType.Category cat) {
+    private SwonDisasterType pickRandomByCategory(SwonDisasterType.Category cat) {
         List<SwonDisasterType> pool = Arrays.stream(SwonDisasterType.values())
-            .filter(t -> t.category() == cat).toList();
-        return pool.get(ThreadLocalRandom.current().nextInt(pool.size()));
+            .filter(t -> t.category() == cat && isDisasterEnabled(t))
+            .toList();
+        return pickWeighted(pool);
+    }
+
+    private boolean isDisasterEnabled(SwonDisasterType type) {
+        return plugin.getConfig().getBoolean("disasters." + type.name().toLowerCase() + ".enabled", true);
+    }
+
+    private double disasterWeight(SwonDisasterType type) {
+        return Math.max(0.0, plugin.getConfig().getDouble("disasters." + type.name().toLowerCase() + ".weight", 1.0));
+    }
+
+    private SwonDisasterType pickWeighted(List<SwonDisasterType> pool) {
+        if (pool.isEmpty()) return null;
+        double total = 0.0;
+        for (SwonDisasterType t : pool) total += disasterWeight(t);
+        if (total <= 0.0) return pool.get(ThreadLocalRandom.current().nextInt(pool.size()));
+        double roll = ThreadLocalRandom.current().nextDouble(total);
+        double acc = 0.0;
+        for (SwonDisasterType t : pool) {
+            acc += disasterWeight(t);
+            if (roll <= acc) return t;
+        }
+        return pool.getLast();
     }
 
     private static int rollTier() {

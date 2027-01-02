@@ -11,5 +11,51 @@ deathmatch-seconds: 60
 game-mode: "COMPETITIVE"
 clause-chance-percent: 50
 major-duration-stages: 2
+allow-major-stack: false
+damage-multiplier: 1.0
 waterline-start-y: 100
 lava-start-y: 85
+flood:
+  max-y: 160
+# 40 种灾害独立开关与抽签权重（默认全部启用，权重 1.0；可在 /rgui 灾害矩阵中一键切换）
+disasters:
+  flood: { enabled: true, weight: 1.0 }
+  lava: { enabled: true, weight: 1.0 }
+  meteor_shower: { enabled: true, weight: 1.0 }
+  hurricane: { enabled: true, weight: 1.0 }
+  earthquake: { enabled: true, weight: 1.0 }
+  zombie_horde: { enabled: true, weight: 1.0 }
+  day_of_dead: { enabled: true, weight: 1.0 }
+  acid_rain: { enabled: true, weight: 1.0 }
+  hailstorm: { enabled: true, weight: 1.0 }
+  drought: { enabled: true, weight: 1.0 }
+  artifact_carnival: { enabled: true, weight: 1.0 }
+  death_star_laser: { enabled: true, weight: 1.0 }
+  hot_potato: { enabled: true, weight: 1.0 }
+  famine: { enabled: true, weight: 1.0 }
+  thunderstorm: { enabled: true, weight: 1.0 }
+  frailty: { enabled: true, weight: 1.0 }
+  blindness: { enabled: true, weight: 1.0 }
+  claustrophobia: { enabled: true, weight: 1.0 }
+  social_phobia: { enabled: true, weight: 1.0 }
+  suspension_bridge: { enabled: true, weight: 1.0 }
+  plague: { enabled: true, weight: 1.0 }
+  low_gravity: { enabled: true, weight: 1.0 }
+  pressure_disorder: { enabled: true, weight: 1.0 }
+  hunter: { enabled: true, weight: 1.0 }
+  soul_link: { enabled: true, weight: 1.0 }
+  necromancy_pact: { enabled: true, weight: 1.0 }
+  alliance_array: { enabled: true, weight: 1.0 }
+  lightless: { enabled: true, weight: 1.0 }
+  nyctophobia: { enabled: true, weight: 1.0 }
+  adhd: { enabled: true, weight: 1.0 }
+  brittle_bones: { enabled: true, weight: 1.0 }
+  iteration: { enabled: true, weight: 1.0 }
+  cannibalism: { enabled: true, weight: 1.0 }
+  water_of_life: { enabled: true, weight: 1.0 }
+  stimulant: { enabled: true, weight: 1.0 }
+  thorns: { enabled: true, weight: 1.0 }
+  peace_treaty: { enabled: true, weight: 1.0 }
+  seer: { enabled: true, weight: 1.0 }
+  hardened: { enabled: true, weight: 1.0 }
+  extinction: { enabled: true, weight: 1.0 }

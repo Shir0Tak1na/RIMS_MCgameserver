@@ -1,6 +1,7 @@
 package cn.rims.pit;
 
 import cn.rims.core.RimsCorePlugin;
+import cn.rims.core.config.KitStorage;
 import cn.rims.core.dim.ArenaWorldType;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
@@ -258,7 +259,8 @@ public final class PitSession implements Listener {
             if (streak > kProf.bestStreak) {
                 kProf.bestStreak = streak;
             }
-            int goldGain = plugin.getConfig().getInt("kill-gold", 15) + streak;
+            double mult = Math.max(0.1, plugin.getConfig().getDouble("prestige.gold-multiplier", 1.0));
+            int goldGain = (int) Math.round((plugin.getConfig().getInt("kill-gold", 15) + streak) * (1.0 + kProf.prestige * (mult - 1.0)));
             int xpGain = plugin.getConfig().getInt("kill-xp", 10) + streak;
             kProf.gold += goldGain;
 
@@ -274,9 +276,17 @@ public final class PitSession implements Listener {
                     killer.sendMessage(Component.text("[天坑] 升级！当前 Lv." + kProf.level + "（奖励 +" + levelReward + "G）", NamedTextColor.GOLD));
                 }
             }
-            var leftover = killer.getInventory().addItem(new ItemStack(Material.GOLDEN_APPLE, 1));
-            for (ItemStack drop : leftover.values()) {
-                killer.getWorld().dropItemNaturally(killer.getLocation(), drop);
+            int gappleAmt = Math.max(0, plugin.getConfig().getInt("kill-rewards.gapple-amount", 1));
+            if (gappleAmt > 0) {
+                var leftover = killer.getInventory().addItem(new ItemStack(Material.GOLDEN_APPLE, gappleAmt));
+                for (ItemStack drop : leftover.values()) {
+                    killer.getWorld().dropItemNaturally(killer.getLocation(), drop);
+                }
+            }
+            int spdSec = Math.max(0, plugin.getConfig().getInt("kill-rewards.speed-seconds", 5));
+            int spdLvl = Math.max(1, plugin.getConfig().getInt("kill-rewards.speed-level", 2));
+            if (spdSec > 0) {
+                killer.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, spdSec * 20, spdLvl - 1, false, false));
             }
             killer.sendMessage(Component.text("[天坑] 击杀 " + victim.getName() + "：+" + goldGain + "G  +" + xpGain + "XP  金苹果 ×1（" + streak + " 连杀）", NamedTextColor.GREEN));
             if (streak == 3 || streak == 5 || streak == 10) {
@@ -371,6 +381,9 @@ public final class PitSession implements Listener {
     }
 
     private void giveLoadout(Player player) {
+        if (KitStorage.applyToPlayer(plugin.getConfig(), "kit", player)) {
+            return;
+        }
         player.getInventory().clear();
         player.getInventory().addItem(
             unbreakableItem(Material.IRON_SWORD, Map.of(Enchantment.SHARPNESS, 1, Enchantment.UNBREAKING, 2)),

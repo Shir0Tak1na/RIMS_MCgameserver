@@ -22,6 +22,7 @@ public final class ColorPartyPlugin extends JavaPlugin {
         RimsCorePlugin core = RimsCorePlugin.get();
         this.game = new ColorPartyGame(this, core);
         core.games().register(game);
+        core.reloads().register("RIMSColorParty", this::reloadConfig);
         Bukkit.getPluginManager().registerEvents(game, this);
 
         this.tickTask = Bukkit.getScheduler().runTaskTimer(this, game::tick, 1L, 1L);
@@ -99,7 +100,9 @@ public final class ColorPartyPlugin extends JavaPlugin {
         }
         if (game != null) {
             game.stopGame(true);
-            RimsCorePlugin.get().games().unregister(GameId.COLORPARTY);
+            RimsCorePlugin core = RimsCorePlugin.get();
+            core.games().unregister(GameId.COLORPARTY);
+            core.reloads().unregister("RIMSColorParty");
         }
     }
 }

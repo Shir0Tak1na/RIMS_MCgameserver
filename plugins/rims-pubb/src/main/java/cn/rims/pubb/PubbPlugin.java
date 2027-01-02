@@ -28,6 +28,10 @@ public final class PubbPlugin extends JavaPlugin {
         this.game = new PubbGame(this, core, itemSystem);
         this.itemSystem.bindGuards(game::isInCombatPhase, game::isActiveParticipant);
         core.games().register(game);
+        core.reloads().register("RIMSPubb", () -> {
+            reloadConfig();
+            game.reloadZoneParams();
+        });
         Bukkit.getPluginManager().registerEvents(itemSystem, this);
         Bukkit.getPluginManager().registerEvents(game, this);
         this.tickTask = Bukkit.getScheduler().runTaskTimer(this, game::tick, 1L, 1L);
@@ -164,7 +168,9 @@ public final class PubbPlugin extends JavaPlugin {
         }
         if (game != null) {
             game.stopGame(true);
-            RimsCorePlugin.get().games().unregister(GameId.PUBB);
+            RimsCorePlugin core = RimsCorePlugin.get();
+            core.games().unregister(GameId.PUBB);
+            core.reloads().unregister("RIMSPubb");
         }
     }
 }

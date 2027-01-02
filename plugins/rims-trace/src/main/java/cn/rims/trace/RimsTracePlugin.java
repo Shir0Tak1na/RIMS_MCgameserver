@@ -20,7 +20,8 @@ public final class RimsTracePlugin extends JavaPlugin {
     @Override
     public void onEnable() {
         instance = this;
-        this.traceManager = new TraceManager();
+        saveDefaultConfig();
+        this.traceManager = new TraceManager(this);
         Bukkit.getPluginManager().registerEvents(traceManager, this);
 
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event ->

@@ -1,1 +1,7 @@
-// rims-core: 核心基础设施插件（无其他 RIMS 依赖）
+repositories {
+    maven("https://repo.extendedclip.com/content/repositories/placeholderapi/")
+}
+
+dependencies {
+    compileOnly("me.clip:placeholderapi:2.11.6")
+}

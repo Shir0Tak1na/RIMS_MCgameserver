@@ -22,6 +22,7 @@ public final class BridgePlugin extends JavaPlugin {
         RimsCorePlugin core = RimsCorePlugin.get();
         this.game = new BridgeGame(this, core);
         core.games().register(game);
+        core.reloads().register("RIMSBridge", this::reloadConfig);
         Bukkit.getPluginManager().registerEvents(game, this);
         this.tickTask = Bukkit.getScheduler().runTaskTimer(this, game::tick, 1L, 1L);
 
@@ -112,7 +113,9 @@ public final class BridgePlugin extends JavaPlugin {
         }
         if (game != null) {
             game.stopGame(true);
-            RimsCorePlugin.get().games().unregister(GameId.BRIDGE);
+            RimsCorePlugin core = RimsCorePlugin.get();
+            core.games().unregister(GameId.BRIDGE);
+            core.reloads().unregister("RIMSBridge");
         }
     }
 }

@@ -1,0 +1,8 @@
+# R.I.M.S. Damage Trace Configuration
+enabled: true
+expire-seconds: 15
+min-damage-threshold: 0.1
+actionbar:
+  enabled: true
+broadcast-elimination: true
+leaderboard-size: 5

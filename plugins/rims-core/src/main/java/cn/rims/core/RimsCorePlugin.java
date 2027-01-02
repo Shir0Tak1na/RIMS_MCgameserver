@@ -1,11 +1,16 @@
 package cn.rims.core;
 
 import cn.rims.core.command.RimsCommands;
+import cn.rims.core.config.ReloadRegistry;
 import cn.rims.core.dim.DimensionManager;
 import cn.rims.core.game.GameRegistry;
+import cn.rims.core.game.RimsGame;
 import cn.rims.core.gamerule.GameRuleManager;
 import cn.rims.core.lobby.LobbyBarService;
+import cn.rims.core.lobby.LobbyProtectionListener;
 import cn.rims.core.music.MusicService;
+import cn.rims.core.placeholder.PlaceholderRegistry;
+import cn.rims.core.placeholder.RimsPlaceholderBridge;
 import cn.rims.core.plan.PlanManager;
 import cn.rims.core.player.PlayerCleanupService;
 import cn.rims.core.signup.SignupManager;
@@ -41,6 +46,8 @@ public final class RimsCorePlugin extends JavaPlugin implements Listener {
     private TransferService transferService;
     private StructureService structureService;
     private PlayerCleanupService cleanupService;
+    private ReloadRegistry reloadRegistry;
+    private PlaceholderRegistry placeholderRegistry;
     private BukkitTask planTickTask;
 
     public static RimsCorePlugin get() {
@@ -66,16 +73,50 @@ public final class RimsCorePlugin extends JavaPlugin implements Listener {
         this.transferService = new TransferService();
         this.structureService = new StructureService();
         this.cleanupService = new PlayerCleanupService(this);
+        this.reloadRegistry = new ReloadRegistry();
+        this.placeholderRegistry = new PlaceholderRegistry();
+
+        registerBuiltInPlaceholders();
+        reloadRegistry.register("RIMSCore", this::reloadConfig);
 
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event ->
             event.registrar().register(RimsCommands.build(this), "R.I.M.S. Core commands")
         );
 
         Bukkit.getPluginManager().registerEvents(this, this);
+        Bukkit.getPluginManager().registerEvents(new LobbyProtectionListener(this), this);
         this.planTickTask = Bukkit.getScheduler().runTaskTimer(this, planManager::tick, 1L, 1L);
+
+        if (Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) {
+            try {
+                new RimsPlaceholderBridge(this).register();
+                getLogger().info("RIMSCore registered PlaceholderAPI expansion: %rims_*%");
+            } catch (Throwable t) {
+                getLogger().warning("PlaceholderAPI expansion registration failed: " + t.getMessage());
+            }
+        }
 
         musicService.stopAll();
         getLogger().info("RIMSCore v" + getPluginMeta().getVersion() + " enabled.");
+    }
+
+    private void registerBuiltInPlaceholders() {
+        placeholderRegistry.register("plan_status", p -> planManager.statusSummary());
+        placeholderRegistry.register("music_status", p -> musicService.statusSummary());
+        placeholderRegistry.register("arenas_count", p -> String.valueOf(dimensionManager.managedArenas().size()));
+        placeholderRegistry.register("game_current", p -> {
+            for (RimsGame g : gameRegistry.all()) {
+                if (g.isRunning()) return g.id().displayName();
+            }
+            return "空闲";
+        });
+        placeholderRegistry.register("signup_count", p -> {
+            int total = 0;
+            for (RimsGame g : gameRegistry.all()) {
+                total += signupManager.countOnlinePending(g.id());
+            }
+            return String.valueOf(total);
+        });
     }
 
     @Override
@@ -143,4 +184,6 @@ public final class RimsCorePlugin extends JavaPlugin implements Listener {
     public TransferService transfer() { return transferService; }
     public StructureService structures() { return structureService; }
     public PlayerCleanupService cleanup() { return cleanupService; }
+    public ReloadRegistry reloads() { return reloadRegistry; }
+    public PlaceholderRegistry placeholders() { return placeholderRegistry; }
 }

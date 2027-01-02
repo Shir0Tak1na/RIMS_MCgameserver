@@ -45,6 +45,12 @@ public final class MusicService {
     public void playCue(MusicCue cue) {
         stopAll();
         List<String> tracks = cue.tracks();
+        if (cue == MusicCue.LOBBY) {
+            List<String> custom = core.getConfig().getStringList("music.lobby-tracks");
+            if (custom != null && !custom.isEmpty()) {
+                tracks = custom;
+            }
+        }
         String track = tracks.get(ThreadLocalRandom.current().nextInt(tracks.size()));
         playTrackInternal(cue, track);
     }

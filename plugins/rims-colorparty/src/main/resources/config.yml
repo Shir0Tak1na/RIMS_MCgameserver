@@ -9,5 +9,11 @@ fall-delay-ticks: 40
 fall-buffer-blocks: 3
 round-gap-ticks: 20
 clump-start: 4
+clump-min: 1
+board:
+  size: 60
+  y: 64
+  tile-count: 32
+elimination-y: 54.0
 pvp: false
 regen-floor-each-round: true

@@ -3,6 +3,7 @@ package cn.rims.core.command;
 import cn.rims.core.RimsCorePlugin;
 import cn.rims.core.game.RimsGame;
 import com.mojang.brigadier.Command;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
@@ -124,6 +125,24 @@ public final class RimsCommands {
                 .then(Commands.literal("anomaly")
                     .executes(ctx -> {
                         runProbeAnomalies(core, ctx.getSource().getSender());
+                        return Command.SINGLE_SUCCESS;
+                    }))
+            )
+            .then(Commands.literal("reload")
+                .requires(src -> src.getSender().hasPermission("rims.admin"))
+                .executes(ctx -> {
+                    int n = core.reloads().reloadAll();
+                    ctx.getSource().getSender().sendMessage(Component.text("[RIMS] 已热重载全部已注册插件配置（共 " + n + " 个）。", NamedTextColor.GREEN));
+                    return Command.SINGLE_SUCCESS;
+                })
+                .then(Commands.argument("plugin", StringArgumentType.word())
+                    .executes(ctx -> {
+                        String target = StringArgumentType.getString(ctx, "plugin");
+                        boolean ok = core.reloads().reload(target);
+                        ctx.getSource().getSender().sendMessage(Component.text(
+                            ok ? "[RIMS] 已热重载插件配置：" + target : "[RIMS] 未找到已启用的插件：" + target,
+                            ok ? NamedTextColor.GREEN : NamedTextColor.RED
+                        ));
                         return Command.SINGLE_SUCCESS;
                     }))
             )

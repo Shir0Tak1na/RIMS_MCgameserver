@@ -7,3 +7,19 @@ arrow-interval-ticks: 100
 pearl-interval-ticks: 200
 refill-interval-ticks: 1200
 temp-wool-ticks: 100
+void-y: 50.0
+kill-score: 1
+knockback-stick:
+  level: 2
+bow:
+  punch-level: 2
+arena:
+  # AUTO | PILLARS | RINGS | CROSS
+  map-variant: "AUTO"
+modes:
+  random:
+    enabled: true
+  to_death:
+    enabled: true
+  to_top:
+    enabled: true

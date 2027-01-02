@@ -89,6 +89,15 @@ public final class PubbGame implements RimsGame, Listener {
         this.itemSystem = itemSystem;
         this.mapGen = new PubbMapGenerator(plugin, core.structures());
         this.lootEngine = new PubbLootEngine(itemSystem);
+        reloadZoneParams();
+    }
+
+    public void reloadZoneParams() {
+        zoneEngine.configureFormula(
+            plugin.getConfig().getDouble("zone.exposure-ramp-ticks", 4000.0),
+            plugin.getConfig().getDouble("zone.max-multiplier", 3.0),
+            plugin.getConfig().getDouble("zone.damage-scale", 1.0)
+        );
     }
 
     @Override

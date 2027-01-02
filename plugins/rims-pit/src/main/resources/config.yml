@@ -5,9 +5,24 @@ level-reward: 50
 kill-gold: 15
 kill-xp: 10
 prestige-max: 10
+prestige:
+  gold-multiplier: 1.0
+kill-rewards:
+  speed-level: 2
+  speed-seconds: 5
+  gapple-amount: 1
+arena:
+  world: "pit_arena"
+  center-x: 0.0
+  center-y: 100.0
+  center-z: 0.0
+  spawn-radius: 12.0
+  drop-y: 62.0
 prices:
   gapple: 60
   pearl: 30
   steak: 12
   arrows: 10
 map-id: 1
+kit:
+  enabled: false

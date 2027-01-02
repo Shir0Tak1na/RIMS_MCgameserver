@@ -40,9 +40,14 @@ import java.util.UUID;
 public final class TraceManager implements Listener {
     private static final long KILL_ATTRIBUTION_TTL_MS = 15_000L;
 
+    private final RimsTracePlugin plugin;
     private final Set<UUID> trackedPlayers = new HashSet<>();
     private final Map<UUID, PlayerTraceStats> statsMap = new HashMap<>();
     private TraceSessionConfig config = TraceSessionConfig.defaults();
+
+    public TraceManager(RimsTracePlugin plugin) {
+        this.plugin = plugin;
+    }
 
     public void configure(TraceSessionConfig config) {
         this.config = config == null ? TraceSessionConfig.defaults() : config;
@@ -105,6 +110,9 @@ public final class TraceManager implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onDamage(EntityDamageEvent event) {
+        if (!plugin.getConfig().getBoolean("enabled", true)) {
+            return;
+        }
         if (!(event.getEntity() instanceof Player victim)) {
             return;
         }
@@ -114,7 +122,8 @@ public final class TraceManager implements Listener {
 
         double rawDamage = finiteOrZero(event.getDamage());
         double finalDamage = finiteOrZero(event.getFinalDamage());
-        if (finalDamage <= 0.0 && rawDamage <= 0.0) {
+        double minThreshold = plugin.getConfig().getDouble("min-damage-threshold", 0.1);
+        if (finalDamage < minThreshold && rawDamage < minThreshold) {
             return;
         }
 

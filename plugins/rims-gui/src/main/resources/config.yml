@@ -1,0 +1,11 @@
+# R.I.M.S. Comprehensive GUI Configuration
+opener-item:
+  material: "NETHER_STAR"
+  name: "R.I.M.S. 综合配置终端"
+click-sound: "UI_BUTTON_CLICK"
+allow-third-party-shortcuts: true
+custom-shortcuts:
+  - "mv list"
+  - "minimotd reload"
+  - "tab reload"
+  - "papi reload"

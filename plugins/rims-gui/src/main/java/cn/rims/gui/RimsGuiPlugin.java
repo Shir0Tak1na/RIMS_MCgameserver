@@ -17,8 +17,10 @@ public final class RimsGuiPlugin extends JavaPlugin {
 
     @Override
     public void onEnable() {
+        saveDefaultConfig();
         RimsCorePlugin core = RimsCorePlugin.get();
         this.guiManager = new RimsGuiManager(this, core);
+        core.reloads().register("RIMSGui", this::reloadConfig);
         Bukkit.getPluginManager().registerEvents(guiManager, this);
 
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event ->
@@ -41,6 +43,13 @@ public final class RimsGuiPlugin extends JavaPlugin {
                             }
                             return Command.SINGLE_SUCCESS;
                         }))
+                    .then(Commands.literal("ops")
+                        .executes(ctx -> {
+                            if (ctx.getSource().getSender() instanceof Player p) {
+                                guiManager.openServerOps(p);
+                            }
+                            return Command.SINGLE_SUCCESS;
+                        }))
                     .build(),
                 "R.I.M.S. Comprehensive GUI Configuration & Control Panel",
                 List.of("rimsgui", "rims-gui")
@@ -48,5 +57,10 @@ public final class RimsGuiPlugin extends JavaPlugin {
         );
 
         getLogger().info("RIMSGui v" + getPluginMeta().getVersion() + " enabled.");
+    }
+
+    @Override
+    public void onDisable() {
+        RimsCorePlugin.get().reloads().unregister("RIMSGui");
     }
 }

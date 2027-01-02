@@ -2,3 +2,29 @@
 signup-time-seconds: 60
 freeze-countdown-seconds: 3
 match-timeout-seconds: 600
+heal-on-kill: true
+spectator-enabled: true
+default-map-pool: "STANDARD"
+crossbow:
+  upgrade-minutes: [1, 3, 5, 7]
+modes:
+  classic:
+    enabled: true
+    kit:
+      enabled: false
+  sumo:
+    enabled: true
+    kit:
+      enabled: false
+  builduhc:
+    enabled: true
+    kit:
+      enabled: false
+  archer:
+    enabled: true
+    kit:
+      enabled: false
+  crossbow:
+    enabled: true
+    kit:
+      enabled: false

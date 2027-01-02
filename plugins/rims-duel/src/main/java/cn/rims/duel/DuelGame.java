@@ -1,6 +1,7 @@
 package cn.rims.duel;
 
 import cn.rims.core.RimsCorePlugin;
+import cn.rims.core.config.KitStorage;
 import cn.rims.core.dim.ArenaWorldType;
 import cn.rims.core.game.GameId;
 import cn.rims.core.game.RimsGame;
@@ -114,6 +115,10 @@ public final class DuelGame implements RimsGame, Listener {
     }
 
     public boolean startSignup(DuelMode selectedMode) {
+        if (!plugin.getConfig().getBoolean("modes." + selectedMode.key() + ".enabled", true)) {
+            Bukkit.broadcast(Component.text("[Duel] 模式 " + selectedMode.label() + " 当前已在配置中禁用。", NamedTextColor.RED));
+            return false;
+        }
         this.pendingMode = selectedMode;
         int ticks = Math.max(1, plugin.getConfig().getInt("signup-time-seconds", 60)) * 20;
         return core.plan().open(PlanRequest.signup(GameId.DUEL, true, ticks, 0));
@@ -440,6 +445,9 @@ public final class DuelGame implements RimsGame, Listener {
     }
 
     private void equipKit(Player p, boolean isRed) {
+        if (KitStorage.applyToPlayer(plugin.getConfig(), "modes." + mode.key() + ".kit", p)) {
+            return;
+        }
         switch (mode) {
             case CLASSIC -> {
                 p.getInventory().setArmorContents(new ItemStack[]{

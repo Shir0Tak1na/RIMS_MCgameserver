@@ -22,6 +22,7 @@ public final class DuelPlugin extends JavaPlugin {
         RimsCorePlugin core = RimsCorePlugin.get();
         this.game = new DuelGame(this, core);
         core.games().register(game);
+        core.reloads().register("RIMSDuel", this::reloadConfig);
         Bukkit.getPluginManager().registerEvents(game, this);
         this.tickTask = Bukkit.getScheduler().runTaskTimer(this, game::tick, 1L, 1L);
 
@@ -93,7 +94,9 @@ public final class DuelPlugin extends JavaPlugin {
         }
         if (game != null) {
             game.stopGame(true);
-            RimsCorePlugin.get().games().unregister(GameId.DUEL);
+            RimsCorePlugin core = RimsCorePlugin.get();
+            core.games().unregister(GameId.DUEL);
+            core.reloads().unregister("RIMSDuel");
         }
     }
 }

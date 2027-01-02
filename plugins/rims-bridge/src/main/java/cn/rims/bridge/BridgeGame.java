@@ -1,6 +1,7 @@
 package cn.rims.bridge;
 
 import cn.rims.core.RimsCorePlugin;
+import cn.rims.core.config.KitStorage;
 import cn.rims.core.dim.ArenaWorldType;
 import cn.rims.core.game.GameId;
 import cn.rims.core.game.RimsGame;
@@ -492,7 +493,8 @@ public final class BridgeGame implements RimsGame, Listener {
             if (p == null || respawnTimers.containsKey(id) || !p.getWorld().equals(world)) continue;
 
             // 落水判定
-            if (p.getLocation().getY() <= 63.0) {
+            double voidY = plugin.getConfig().getDouble("void-y", 63.0);
+            if (p.getLocation().getY() <= voidY) {
                 startRespawn(p, team);
                 continue;
             }
@@ -544,6 +546,14 @@ public final class BridgeGame implements RimsGame, Listener {
         core.cleanup().resetToCleanState(player, GameMode.SURVIVAL, true);
         player.teleport(team == Team.RED ? arena.redSpawn(world) : arena.blueSpawn(world));
         player.setRespawnLocation(arena.spectatorSpawn(world), true);
+
+        if (KitStorage.applyToPlayer(plugin.getConfig(), "kit", player)) {
+            player.addPotionEffect(new PotionEffect(PotionEffectType.RESISTANCE, PotionEffect.INFINITE_DURATION, 0, false, false));
+            if (isRespawn) {
+                player.addPotionEffect(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, 60, 0, false, false));
+            }
+            return;
+        }
 
         // 战桥标准装备
         ItemStack sword = new ItemStack(Material.WOODEN_SWORD);

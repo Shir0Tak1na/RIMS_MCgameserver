@@ -6,11 +6,22 @@ lobby:
   z: -307.0
   yaw: 0.0
   pitch: 0.0
+  protect:
+    prevent-block-break: true
+    prevent-block-place: true
+    prevent-hunger: true
+    prevent-damage: true
+    void-rescue: true
+    void-y: 0.0
 
 music:
   # MUSIC | MASTER | UI | RECORDS
   sound-source: "MUSIC"
+  # 留空则使用默认内置大厅曲目池
+  lobby-tracks: []
 
 plan:
   # 备场最大兜底超时（tick，默认 2400 = 2 分钟）
   prepare-timeout-ticks: 2400
+  # 默认大厅报名倒计时（秒）
+  default-lobby-seconds: 60

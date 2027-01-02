@@ -15,3 +15,17 @@ final-bare-seconds: 60
 final-wait-seconds: 180
 deathmatch-seconds: 60
 airdrop-enabled: true
+airdrop:
+  interval-seconds: 90
+  loot-count: 12
+zone:
+  exposure-ramp-ticks: 4000.0
+  max-multiplier: 3.0
+  damage-scale: 1.0
+items:
+  rockets-enabled: true
+  traps-enabled: true
+  interfere-enabled: true
+  rocket-damage-multiplier: 1.0
+mapgen:
+  chunks-per-tick: 4

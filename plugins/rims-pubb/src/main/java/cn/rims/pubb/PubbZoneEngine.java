@@ -44,7 +44,16 @@ public final class PubbZoneEngine {
     private int shrinkElapsed = 0;
     private int shrinkDuration = 1;
     private double currentD0 = 0.1;
+    private double exposureRampTicks = 4000.0;
+    private double maxMultiplier = 3.0;
+    private double damageScale = 1.0;
     private int renderTick = 0;
+
+    public void configureFormula(double rampTicks, double maxMult, double scale) {
+        this.exposureRampTicks = Math.max(100.0, rampTicks);
+        this.maxMultiplier = Math.max(1.0, maxMult);
+        this.damageScale = Math.max(0.0, scale);
+    }
 
     private final Map<UUID, Integer> exposureTicks = new HashMap<>();
 
@@ -150,10 +159,12 @@ public final class PubbZoneEngine {
             if (isOutsideA(p.getLocation())) {
                 int exp = exposureTicks.merge(p.getUniqueId(), 1, Integer::sum);
                 if (exp % 20 == 0) {
-                    double mult = Math.min(3.0, 1.0 + exp / 4000.0);
-                    double dmg = currentD0 * mult;
-                    DamageSource src = DamageSource.builder(DamageType.OUT_OF_WORLD).build();
-                    p.damage(dmg, src);
+                    double mult = Math.min(maxMultiplier, 1.0 + exp / exposureRampTicks);
+                    double dmg = currentD0 * mult * damageScale;
+                    if (dmg > 0.0) {
+                        DamageSource src = DamageSource.builder(DamageType.OUT_OF_WORLD).build();
+                        p.damage(dmg, src);
+                    }
                 }
             } else {
                 exposureTicks.remove(p.getUniqueId());

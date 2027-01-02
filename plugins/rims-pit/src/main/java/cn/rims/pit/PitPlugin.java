@@ -25,6 +25,11 @@ public final class PitPlugin extends JavaPlugin {
 
         Bukkit.getPluginManager().registerEvents(session, this);
         core.transfer().registerPitLeaveHandler(session::leaveIfPresent);
+        core.reloads().register("RIMSPit", this::reloadConfig);
+        core.placeholders().register("pit_level", p -> p == null ? "0" : String.valueOf(profiles.get(p.getUniqueId()).level));
+        core.placeholders().register("pit_gold", p -> p == null ? "0" : String.valueOf(profiles.get(p.getUniqueId()).gold));
+        core.placeholders().register("pit_prestige", p -> p == null ? "0" : String.valueOf(profiles.get(p.getUniqueId()).prestige));
+        core.placeholders().register("pit_kills", p -> p == null ? "0" : String.valueOf(profiles.get(p.getUniqueId()).kills));
         this.tickTask = Bukkit.getScheduler().runTaskTimer(this, session::tick, 1L, 1L);
 
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event ->
@@ -103,6 +108,8 @@ public final class PitPlugin extends JavaPlugin {
         if (profiles != null) {
             profiles.save();
         }
-        RimsCorePlugin.get().transfer().unregisterPitLeaveHandler();
+        RimsCorePlugin core = RimsCorePlugin.get();
+        core.transfer().unregisterPitLeaveHandler();
+        core.reloads().unregister("RIMSPit");
     }
 }

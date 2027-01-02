@@ -22,6 +22,7 @@ public final class SwonPlugin extends JavaPlugin {
         RimsCorePlugin core = RimsCorePlugin.get();
         this.game = new SwonGame(this, core);
         core.games().register(game);
+        core.reloads().register("RIMSSwon", this::reloadConfig);
         Bukkit.getPluginManager().registerEvents(game, this);
         this.tickTask = Bukkit.getScheduler().runTaskTimer(this, game::tick, 1L, 1L);
 
@@ -93,7 +94,9 @@ public final class SwonPlugin extends JavaPlugin {
         }
         if (game != null) {
             game.stopGame(true);
-            RimsCorePlugin.get().games().unregister(GameId.SWON);
+            RimsCorePlugin core = RimsCorePlugin.get();
+            core.games().unregister(GameId.SWON);
+            core.reloads().unregister("RIMSSwon");
         }
     }
 }
