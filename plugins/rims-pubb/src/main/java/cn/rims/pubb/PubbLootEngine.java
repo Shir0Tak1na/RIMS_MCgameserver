@@ -2,6 +2,7 @@ package cn.rims.pubb;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -25,18 +26,20 @@ import java.util.concurrent.ThreadLocalRandom;
  */
 public final class PubbLootEngine {
     public enum Tier {
-        RARE(Material.LIGHT_BLUE_SHULKER_BOX, NamedTextColor.AQUA, "稀有"),
-        EPIC(Material.PURPLE_SHULKER_BOX, NamedTextColor.LIGHT_PURPLE, "史诗"),
-        LEGENDARY(Material.YELLOW_SHULKER_BOX, NamedTextColor.GOLD, "传说"),
-        CAREPACKAGE(Material.RED_SHULKER_BOX, NamedTextColor.RED, "空投补给");
+        RARE(Material.LIGHT_BLUE_SHULKER_BOX, NamedTextColor.AQUA, "#55FFFF", "RARE | 稀有"),
+        EPIC(Material.PURPLE_SHULKER_BOX, NamedTextColor.LIGHT_PURPLE, "#C86BFF", "EPIC | 史诗"),
+        LEGENDARY(Material.ORANGE_SHULKER_BOX, NamedTextColor.GOLD, "#FFAA00", "LEGENDARY | 传说"),
+        CAREPACKAGE(Material.RED_SHULKER_BOX, NamedTextColor.RED, "#FE5533", "CarePackage");
 
         public final Material boxMaterial;
         public final NamedTextColor color;
+        public final String hex;
         public final String label;
 
-        Tier(Material boxMaterial, NamedTextColor color, String label) {
+        Tier(Material boxMaterial, NamedTextColor color, String hex, String label) {
             this.boxMaterial = boxMaterial;
             this.color = color;
+            this.hex = hex;
             this.label = label;
         }
     }
@@ -125,7 +128,10 @@ public final class PubbLootEngine {
         Block block = world.getBlockAt(x, y, z);
         block.setType(tier.boxMaterial, false);
         if (block.getState() instanceof ShulkerBox box) {
+            TextColor tc = TextColor.fromHexString(tier.hex);
+            box.customName(Component.text(tier.label, tc != null ? tc : tier.color, TextDecoration.BOLD));
             fillLoot(box.getInventory(), tier);
+            box.update(true, false);
             placedBoxes.add(block.getLocation());
             return true;
         }
@@ -133,26 +139,75 @@ public final class PubbLootEngine {
     }
 
     /**
-     * 按逐抽升档规则填充箱子（RARE 90:9:1 / EPIC 9:1 / LEGENDARY & CAREPACKAGE 固定）。
+     * 严格对齐原数据包抽数与逐抽升档规则：
+     * RARE=14 抽 (90:9:1) / EPIC=16 抽 (9:1) / LEGENDARY=18 抽 / CAREPACKAGE=12 抽（保底 2 神器）。
      */
     private void fillLoot(Inventory inv, Tier baseTier) {
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         int rolls = switch (baseTier) {
-            case RARE -> 4;
-            case EPIC -> 5;
-            case LEGENDARY -> 6;
-            case CAREPACKAGE -> 8;
+            case RARE -> 14;
+            case EPIC -> 16;
+            case LEGENDARY -> 18;
+            case CAREPACKAGE -> 12;
         };
 
         List<Integer> slots = new ArrayList<>(inv.getSize());
         for (int s = 0; s < inv.getSize(); s++) slots.add(s);
         java.util.Collections.shuffle(slots, rng);
 
-        for (int i = 0; i < rolls && i < slots.size(); i++) {
+        int idx = 0;
+        // 空投箱保底 2 件高阶神器
+        if (baseTier == Tier.CAREPACKAGE) {
+            for (int g = 0; g < 2 && idx < slots.size(); g++) {
+                ItemStack art = PubbLootBridge.tryRollArtifact(Tier.CAREPACKAGE);
+                if (art != null) {
+                    inv.setItem(slots.get(idx++), art);
+                }
+            }
+        }
+
+        for (int i = idx; i < rolls && i < slots.size(); i++) {
             Tier effective = upgradeTier(baseTier, rng);
             ItemStack item = rollSingleItem(effective, rng);
-            inv.setItem(slots.get(i), item);
+            if (item != null) {
+                inv.setItem(slots.get(i), appendTierTagIfMissing(item, effective));
+            }
         }
+    }
+
+    private static ItemStack appendTierTagIfMissing(ItemStack item, Tier tier) {
+        ItemMeta meta = item.getItemMeta();
+        if (meta == null) return item;
+        List<Component> lore = meta.lore() == null ? new ArrayList<>() : new ArrayList<>(meta.lore());
+        boolean hasTag = lore.stream().anyMatch(c -> {
+            String s = net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(c);
+            return s.contains("| 稀有") || s.contains("| 史诗") || s.contains("| 传说") || s.contains("| 神器") || s.contains("| 遗物");
+        });
+        if (!hasTag) {
+            TextColor tc = TextColor.fromHexString(tier.hex);
+            lore.add(Component.text(tier.label, tc != null ? tc : tier.color, TextDecoration.BOLD).decoration(TextDecoration.ITALIC, false));
+            lore.add(categoryTag(item.getType()));
+            meta.lore(lore);
+            item.setItemMeta(meta);
+        }
+        return item;
+    }
+
+    private static Component categoryTag(Material m) {
+        String n = m.name();
+        if (n.endsWith("_SWORD") || n.endsWith("_AXE") || n.equals("BOW") || n.equals("CROSSBOW") || n.equals("TRIDENT") || n.equals("MACE")) {
+            return Component.text("Weapon | 武器", TextColor.fromHexString("#FF7A7A")).decoration(TextDecoration.ITALIC, false);
+        }
+        if (n.endsWith("_HELMET") || n.endsWith("_CHESTPLATE") || n.endsWith("_LEGGINGS") || n.endsWith("_BOOTS") || n.equals("SHIELD") || n.equals("ELYTRA")) {
+            return Component.text("Armor | 护甲", TextColor.fromHexString("#7AC7FF")).decoration(TextDecoration.ITALIC, false);
+        }
+        if (m.isEdible()) {
+            return Component.text("Food | 食物", TextColor.fromHexString("#FFD27A")).decoration(TextDecoration.ITALIC, false);
+        }
+        if (n.endsWith("_PICKAXE") || n.endsWith("_SHOVEL") || n.equals("SHEARS") || n.equals("COMPASS")) {
+            return Component.text("Tool | 工具", TextColor.fromHexString("#8BE3B0")).decoration(TextDecoration.ITALIC, false);
+        }
+        return Component.text("Supply | 补给", TextColor.fromHexString("#C5B3FF")).decoration(TextDecoration.ITALIC, false);
     }
 
     private static Tier upgradeTier(Tier base, ThreadLocalRandom rng) {

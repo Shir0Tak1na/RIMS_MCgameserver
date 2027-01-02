@@ -593,7 +593,16 @@ public final class RimsArtifactRegistry {
             for (String line : loreLines) {
                 lore.add(Component.text(line, NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
             }
-            lore.add(Component.text("RIMS Artifact · " + id, NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false));
+            lore.add(Component.text("ARTIFACT | 神器", TextColor.fromHexString("#FE5533"), TextDecoration.BOLD)
+                .decoration(TextDecoration.ITALIC, false));
+            String n = mat.name();
+            if (n.endsWith("_SWORD") || n.endsWith("_AXE") || n.equals("BOW") || n.equals("CROSSBOW") || n.equals("TRIDENT") || n.equals("MACE")) {
+                lore.add(Component.text("Weapon | 武器", TextColor.fromHexString("#FF7A7A")).decoration(TextDecoration.ITALIC, false));
+            } else if (n.endsWith("_HELMET") || n.endsWith("_CHESTPLATE") || n.endsWith("_LEGGINGS") || n.endsWith("_BOOTS") || n.equals("SHIELD") || n.equals("ELYTRA")) {
+                lore.add(Component.text("Armor | 护甲", TextColor.fromHexString("#7AC7FF")).decoration(TextDecoration.ITALIC, false));
+            } else {
+                lore.add(Component.text("Tool | 工具", TextColor.fromHexString("#8BE3B0")).decoration(TextDecoration.ITALIC, false));
+            }
             meta.lore(lore);
             meta.getPersistentDataContainer().set(itemIdKey, PersistentDataType.STRING, id);
             stack.setItemMeta(meta);

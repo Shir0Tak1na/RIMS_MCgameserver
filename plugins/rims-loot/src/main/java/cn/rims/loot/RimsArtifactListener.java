@@ -71,11 +71,11 @@ public final class RimsArtifactListener implements Listener {
         if (!(block.getState() instanceof ShulkerBox box)) return;
 
         int rolls = switch (poolId) {
-            case "pubb_rare" -> 4;
-            case "pubb_epic" -> 5;
-            case "pubb_legendary" -> 6;
-            case "pubb_carepackage" -> 8;
-            default -> 5;
+            case "pubb_rare" -> 14;
+            case "pubb_epic" -> 16;
+            case "pubb_legendary" -> 18;
+            case "pubb_carepackage" -> 12;
+            default -> 10;
         };
 
         Inventory inv = box.getInventory();
