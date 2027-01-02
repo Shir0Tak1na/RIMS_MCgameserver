@@ -81,7 +81,6 @@ public final class PubbGame implements RimsGame, Listener {
     private final PubbPlugin plugin;
     private final RimsCorePlugin core;
     private final PubbMapGenerator mapGen;
-    private final PubbItemSystem itemSystem;
     private final PubbLootEngine lootEngine;
     private final PubbZoneEngine zoneEngine = new PubbZoneEngine();
 
@@ -105,12 +104,11 @@ public final class PubbGame implements RimsGame, Listener {
     private final Map<Location, Inventory> corpseInventories = new HashMap<>();
     private BossBar zoneBar;
 
-    public PubbGame(PubbPlugin plugin, RimsCorePlugin core, PubbItemSystem itemSystem) {
+    public PubbGame(PubbPlugin plugin, RimsCorePlugin core) {
         this.plugin = plugin;
         this.core = core;
-        this.itemSystem = itemSystem;
         this.mapGen = new PubbMapGenerator(plugin, core.structures());
-        this.lootEngine = new PubbLootEngine(itemSystem);
+        this.lootEngine = new PubbLootEngine();
         reloadZoneParams();
     }
 
@@ -153,8 +151,6 @@ public final class PubbGame implements RimsGame, Listener {
     public World arenaWorld() {
         return core.dimensions().ensureArenaWorld(PubbMapGenerator.WORLD_NAME, ArenaWorldType.VOID);
     }
-
-    public PubbItemSystem items() { return itemSystem; }
 
     public boolean startSignup() {
         int ticks = core.plan().resolveLobbySeconds(plugin.getConfig().getInt("lobby-time-seconds", 0)) * 20;
@@ -245,7 +241,7 @@ public final class PubbGame implements RimsGame, Listener {
         if (embedded > 0) {
             plugin.getLogger().info("[PUBB] 已为地图内预埋的 " + embedded + " 个箱子/木桶填充战利品。");
         }
-        itemSystem.clearAllTraps();
+        PubbLootBridge.clearArenaTraps(PubbMapGenerator.WORLD_NAME);
 
         participants.clear();
         alivePlayers.clear();
@@ -256,7 +252,7 @@ public final class PubbGame implements RimsGame, Listener {
         this.dropElapsedTicks = 0;
         this.finalWaiting = false;
 
-        PubbTraceBridge.beginSession(itemSystem::resolveCustomWeaponName);
+        PubbTraceBridge.beginSession(PubbLootBridge::resolveCustomWeaponName);
 
         boolean dropMode = plugin.getConfig().getBoolean("drop-mode", true);
         for (Player p : players) {
@@ -296,7 +292,7 @@ public final class PubbGame implements RimsGame, Listener {
         finalWaiting = false;
         lastAirDrop = null;
         hideZoneBar();
-        itemSystem.clearAllTraps();
+        PubbLootBridge.clearArenaTraps(PubbMapGenerator.WORLD_NAME);
         lootEngine.clearPlacedBoxes();
         clearCorpseBoxes();
         zoneEngine.reset();
@@ -332,7 +328,6 @@ public final class PubbGame implements RimsGame, Listener {
             stopGame(true);
             return;
         }
-        itemSystem.tick(alive);
         if (state == State.PLAYING || state == State.FINAL || state == State.DEATHMATCH) {
             zoneEngine.tick(arenaWorld(), alive);
         }

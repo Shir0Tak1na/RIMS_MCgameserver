@@ -8,21 +8,21 @@ import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
-import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.RecipeChoice;
-import org.bukkit.inventory.ShapedRecipe;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
 
 import java.io.File;
 import java.io.InputStream;
 import java.nio.file.Files;
-import java.nio.file.StandardCopyOption;
 
+/**
+ * RIMSPubb：纯原版 PUBB 大逃杀玩法引擎（建图 / 跳伞 / 双边界毒圈 / 空投 / 原生 503 战利品表 / 6 排尸体箱 / 原地旁观结算）。
+ * 所有非原版物品与机制（陷阱/无限方块/异色食物/干扰武器/火箭筒/神器）均由 RIMSLoot 统一提供与扩展。
+ */
 public final class PubbPlugin extends JavaPlugin {
-    private PubbItemSystem itemSystem;
     private PubbGame game;
     private BukkitTask tickTask;
 
@@ -31,9 +31,7 @@ public final class PubbPlugin extends JavaPlugin {
         saveDefaultConfig();
         installNativeLootDatapack();
         RimsCorePlugin core = RimsCorePlugin.get();
-        this.itemSystem = new PubbItemSystem(this);
-        this.game = new PubbGame(this, core, itemSystem);
-        this.itemSystem.bindGuards(game::isInCombatPhase, game::isActiveParticipant);
+        this.game = new PubbGame(this, core);
         core.games().register(game);
         core.reloads().register("RIMSPubb", () -> {
             reloadConfig();
@@ -45,46 +43,35 @@ public final class PubbPlugin extends JavaPlugin {
         core.placeholders().register("pubb_timer", p -> game.remainingSeconds() + "s");
         core.placeholders().register("pubb_center", game::formatZoneCenterFor);
         core.placeholders().register("pubb_airdrop", game::formatAirDropFor);
-        Bukkit.getPluginManager().registerEvents(itemSystem, this);
         Bukkit.getPluginManager().registerEvents(game, this);
         this.tickTask = Bukkit.getScheduler().runTaskTimer(this, game::tick, 1L, 1L);
-        registerTacticRecipes();
 
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
             var giveRocket = Commands.literal("rocket");
-            for (PubbItemSystem.RocketType t : PubbItemSystem.RocketType.values()) {
-                giveRocket.then(Commands.literal(t.name().toLowerCase()).executes(ctx -> {
-                    if (ctx.getSource().getSender() instanceof Player p) {
-                        p.getInventory().addItem(itemSystem.createRocket(t));
-                    }
+            for (String k : new String[]{"panzer", "flame", "frost", "gravity", "shock", "smoke", "cluster"}) {
+                giveRocket.then(Commands.literal(k).executes(ctx -> {
+                    giveFromLoot(ctx.getSource().getSender(), PubbLootBridge.createRocket(k));
                     return Command.SINGLE_SUCCESS;
                 }));
             }
             var giveTrap = Commands.literal("trap");
-            for (PubbItemSystem.TrapType t : PubbItemSystem.TrapType.values()) {
-                giveTrap.then(Commands.literal(t.name().toLowerCase()).executes(ctx -> {
-                    if (ctx.getSource().getSender() instanceof Player p) {
-                        p.getInventory().addItem(itemSystem.createTrap(t));
-                    }
+            for (String k : new String[]{"mine", "pitfall", "dread", "reveal"}) {
+                giveTrap.then(Commands.literal(k).executes(ctx -> {
+                    giveFromLoot(ctx.getSource().getSender(), PubbLootBridge.createTrap(k));
                     return Command.SINGLE_SUCCESS;
                 }));
             }
             var giveInterfere = Commands.literal("interfere");
-            for (PubbItemSystem.InterfereType t : PubbItemSystem.InterfereType.values()) {
-                giveInterfere.then(Commands.literal(t.name().toLowerCase()).executes(ctx -> {
-                    if (ctx.getSource().getSender() instanceof Player p) {
-                        p.getInventory().addItem(itemSystem.createInterfere(t));
-                    }
+            for (String k : new String[]{"qilin", "erode", "sorter", "corrupt", "emt", "chain"}) {
+                giveInterfere.then(Commands.literal(k).executes(ctx -> {
+                    giveFromLoot(ctx.getSource().getSender(), PubbLootBridge.createInterfere(k));
                     return Command.SINGLE_SUCCESS;
                 }));
             }
-
             var giveInfinite = Commands.literal("infinite");
             for (String k : new String[]{"cobblestone", "water", "lava", "milk", "snow", "ladder", "web", "wind", "random"}) {
                 giveInfinite.then(Commands.literal(k).executes(ctx -> {
-                    if (ctx.getSource().getSender() instanceof Player p) {
-                        p.getInventory().addItem(itemSystem.createInfiniteUtility(k));
-                    }
+                    giveFromLoot(ctx.getSource().getSender(), PubbLootBridge.createInfinite(k));
                     return Command.SINGLE_SUCCESS;
                 }));
             }
@@ -135,9 +122,7 @@ public final class PubbPlugin extends JavaPlugin {
                         .then(giveInterfere)
                         .then(giveInfinite)
                         .then(Commands.literal("tracker").executes(ctx -> {
-                            if (ctx.getSource().getSender() instanceof Player p) {
-                                p.getInventory().addItem(itemSystem.createTracker());
-                            }
+                            giveFromLoot(ctx.getSource().getSender(), PubbLootBridge.createTracker());
                             return Command.SINGLE_SUCCESS;
                         })))
                     .then(Commands.literal("debug")
@@ -159,20 +144,25 @@ public final class PubbPlugin extends JavaPlugin {
             );
         });
 
-        getLogger().info("RIMSPubb v" + getPluginMeta().getVersion() + " enabled (31 terrain modules + custom zone engine + tactic recipes).");
+        getLogger().info("RIMSPubb v" + getPluginMeta().getVersion() + " enabled (pure BR engine + native 503 loot tables; extended items via RIMSLoot=" + PubbLootBridge.isAvailable() + ").");
     }
 
-    /**
-     * 将内置的 503 份原版纯 JSON 战利品表（零 mcfunction、零 tick 开销）自动释放到主世界 datapacks 目录，
-     * 供 Paper 原生 LootTable 懒加载引擎 1:1 直接调用。
-     */
+    private static void giveFromLoot(org.bukkit.command.CommandSender sender, ItemStack stack) {
+        if (!(sender instanceof Player p)) return;
+        if (stack == null) {
+            p.sendMessage(Component.text("[PUBB] 请安装并启用 RIMSLoot 插件以使用扩展特色物品。", NamedTextColor.RED));
+            return;
+        }
+        p.getInventory().addItem(stack);
+    }
+
     private void installNativeLootDatapack() {
         if (Bukkit.getWorlds().isEmpty()) return;
         File datapacksDir = new File(Bukkit.getWorlds().getFirst().getWorldFolder(), "datapacks");
         File target = new File(datapacksDir, "rims_pubb_loot.zip");
         try (InputStream in = getResource("datapacks/rims_pubb_loot.zip")) {
             if (in == null) {
-                getLogger().warning("未在 jar 内找到 datapacks/rims_pubb_loot.zip，将回退到 Java 战利品引擎。");
+                getLogger().warning("未在 jar 内找到 datapacks/rims_pubb_loot.zip，将回退到纯原版 Java 战利品引擎。");
                 return;
             }
             byte[] bytes = in.readAllBytes();
@@ -187,49 +177,10 @@ public final class PubbPlugin extends JavaPlugin {
                 Bukkit.reloadData();
             }
             boolean loaded = Bukkit.getLootTable(new NamespacedKey("pubb", "draw/rare")) != null;
-            getLogger().info("PUBB 原生 1:1 战利品表引擎状态: " + (loaded ? "已就绪 (pubb:draw/*)" : "未就绪，回退 Java 引擎"));
+            getLogger().info("PUBB 原生 1:1 战利品表引擎状态: " + (loaded ? "已就绪 (pubb:draw/*)" : "未就绪，回退纯原版引擎"));
         } catch (Throwable t) {
             getLogger().warning("释放原版 PUBB 战利品数据包失败: " + t.getMessage());
         }
-    }
-
-    private void registerTacticRecipes() {
-        registerRecipe("recipe_panzerfaust", itemSystem.createRocket(PubbItemSystem.RocketType.PANZER),
-            new String[]{"IGI", "CTC", "IGI"}, 'I', Material.IRON_INGOT, 'G', Material.GUNPOWDER, 'C', Material.COPPER_INGOT, 'T', Material.TNT);
-        registerRecipe("recipe_cluster", itemSystem.createRocket(PubbItemSystem.RocketType.CLUSTER),
-            new String[]{"GTG", "TCT", "GTG"}, 'G', Material.GUNPOWDER, 'T', Material.TNT, 'C', Material.CROSSBOW);
-        RecipeChoice.MaterialChoice coals = new RecipeChoice.MaterialChoice(Material.COAL, Material.CHARCOAL);
-        RecipeChoice.MaterialChoice pickaxes = new RecipeChoice.MaterialChoice(
-            Material.WOODEN_PICKAXE, Material.STONE_PICKAXE, Material.IRON_PICKAXE,
-            Material.GOLDEN_PICKAXE, Material.DIAMOND_PICKAXE, Material.NETHERITE_PICKAXE
-        );
-        registerRecipe("recipe_trap_mine", itemSystem.createTrap(PubbItemSystem.TrapType.MINE),
-            new String[]{"DED", "BAB", "CCC"}, 'A', Material.REDSTONE_BLOCK, 'B', Material.QUARTZ, 'C', Material.TNT, 'D', coals, 'E', Material.GUNPOWDER);
-        registerRecipe("recipe_trap_pitfall", itemSystem.createTrap(PubbItemSystem.TrapType.PITFALL),
-            new String[]{"DED", "BAB", "CCC"}, 'A', Material.REDSTONE_BLOCK, 'B', Material.QUARTZ, 'C', Material.FLINT, 'D', Material.REDSTONE_TORCH, 'E', pickaxes);
-        registerRecipe("recipe_trap_dread", itemSystem.createTrap(PubbItemSystem.TrapType.DREAD),
-            new String[]{"DED", "BAB", "CCC"}, 'A', Material.REDSTONE_BLOCK, 'B', Material.QUARTZ, 'C', Material.SLIME_BALL, 'D', Material.REDSTONE_TORCH, 'E', coals);
-        registerRecipe("recipe_trap_reveal", itemSystem.createTrap(PubbItemSystem.TrapType.REVEAL),
-            new String[]{"DDD", "BAB", "CCC"}, 'A', Material.REDSTONE_BLOCK, 'B', Material.REDSTONE_TORCH, 'C', Material.STRING, 'D', Material.QUARTZ);
-        registerRecipe("recipe_tracker", itemSystem.createTracker(),
-            new String[]{" R ", "RCR", " R "}, 'R', Material.REDSTONE, 'C', Material.COMPASS);
-    }
-
-    private void registerRecipe(String keyName, org.bukkit.inventory.ItemStack result, String[] shape, Object... ingredients) {
-        NamespacedKey key = new NamespacedKey(this, keyName);
-        Bukkit.removeRecipe(key);
-        ShapedRecipe recipe = new ShapedRecipe(key, result);
-        recipe.shape(shape);
-        for (int i = 0; i < ingredients.length; i += 2) {
-            char c = (Character) ingredients[i];
-            Object val = ingredients[i + 1];
-            if (val instanceof RecipeChoice choice) {
-                recipe.setIngredient(c, choice);
-            } else {
-                recipe.setIngredient(c, (Material) val);
-            }
-        }
-        Bukkit.addRecipe(recipe);
     }
 
     @Override

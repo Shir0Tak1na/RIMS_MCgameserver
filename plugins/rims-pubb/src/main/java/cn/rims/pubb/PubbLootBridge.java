@@ -1,24 +1,19 @@
 package cn.rims.pubb;
 
+import cn.rims.loot.RimsExtendedMechanics;
 import cn.rims.loot.RimsLootPlugin;
 import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.List;
-import java.util.concurrent.ThreadLocalRandom;
+import java.util.Locale;
 
 /**
  * 隔离的可选 RIMSLoot 桥接类：
- * 严格对齐原数据包规则：
- * - 地面箱（RARE/EPIC/LEGENDARY）不出红字神器，仅按箱有 2.0% 概率出 1 件 LEGACY 遗物
- * - 空投箱（CAREPACKAGE）固定出 1 件神器/遗物
- * - 战术品类低权重可抽到筑墙砖、铺路蛋、救援平台、放大/缩小蘑菇
+ * 当服务端安装 RIMSLoot 时，将非原版物品（陷阱/无限物品/异色食物/干扰武器/火箭筒/追踪指针/神器）全部交由 RIMSLoot 统一托管；
+ * 未安装 RIMSLoot 时，PUBB 仍可作为纯原版大逃杀独立运行。
  */
 final class PubbLootBridge {
-    private static final List<String> TACTIC_IDS = List.of(
-        "wall_brick", "paving_egg", "rescue_platform", "grow_mushroom", "shrink_mushroom"
-    );
-
     private PubbLootBridge() {}
 
     private static RimsLootPlugin loot() {
@@ -26,21 +21,65 @@ final class PubbLootBridge {
         return RimsLootPlugin.get();
     }
 
-    /** 地面箱每箱出现 LEGACY 遗物的概率（原数据包精准为 142857 / 7142857 = 2.0%）。 */
-    static double groundLegacyChancePercent() {
-        RimsLootPlugin l = loot();
-        if (l == null) return 2.0;
-        return l.getConfig().getDouble("pubb-ground-legacy-chance-percent", 2.0);
+    static boolean isAvailable() {
+        return loot() != null;
     }
 
-    /** 空投箱固定掉落神器件数（原数据包精准为 1 件）。 */
-    static int carePackageArtifactCount() {
+    static void clearArenaTraps(String worldName) {
         RimsLootPlugin l = loot();
-        if (l == null) return 1;
-        return Math.max(0, l.getConfig().getInt("pubb-carepackage-artifact-count", 1));
+        if (l != null && l.extended() != null) {
+            l.extended().clearWorldTraps(worldName);
+        }
     }
 
-    /** 从空投箱神器池抽取 1 件神器。 */
+    static String resolveCustomWeaponName(Player attacker, ItemStack item) {
+        RimsLootPlugin l = loot();
+        if (l == null || l.extended() == null) return null;
+        return l.extended().resolveCustomWeaponName(attacker, item);
+    }
+
+    static ItemStack createRocket(String key) {
+        RimsLootPlugin l = loot();
+        if (l == null) return null;
+        try {
+            return l.extended().createRocket(RimsExtendedMechanics.RocketType.valueOf(key.toUpperCase(Locale.ROOT)));
+        } catch (IllegalArgumentException ex) {
+            return null;
+        }
+    }
+
+    static ItemStack createTrap(String key) {
+        RimsLootPlugin l = loot();
+        if (l == null) return null;
+        try {
+            return l.extended().createTrap(RimsExtendedMechanics.TrapType.valueOf(key.toUpperCase(Locale.ROOT)));
+        } catch (IllegalArgumentException ex) {
+            return null;
+        }
+    }
+
+    static ItemStack createInterfere(String key) {
+        RimsLootPlugin l = loot();
+        if (l == null) return null;
+        try {
+            return l.extended().createInterfere(RimsExtendedMechanics.InterfereType.valueOf(key.toUpperCase(Locale.ROOT)));
+        } catch (IllegalArgumentException ex) {
+            return null;
+        }
+    }
+
+    static ItemStack createInfinite(String key) {
+        RimsLootPlugin l = loot();
+        if (l == null) return null;
+        return l.extended().createInfiniteUtility(key);
+    }
+
+    static ItemStack createTracker() {
+        RimsLootPlugin l = loot();
+        if (l == null) return null;
+        return l.extended().createTracker();
+    }
+
     static ItemStack rollCarePackageArtifact() {
         RimsLootPlugin l = loot();
         if (l == null) return null;
@@ -48,25 +87,9 @@ final class PubbLootBridge {
         return rolled != null ? rolled : l.rollPool("artifacts");
     }
 
-    /** 按 ID 创建 RIMSLoot 特色物品（供原生战利品表桥接调用）。 */
-    static ItemStack createArtifact(String id) {
+    static int carePackageArtifactCount() {
         RimsLootPlugin l = loot();
-        if (l == null) return null;
-        return l.createItem(id);
-    }
-
-    /** 抽取 1 件 LEGACY 锭刀。 */
-    static ItemStack rollLegacyIngotSword() {
-        RimsLootPlugin l = loot();
-        if (l == null) return null;
-        return l.createItem("ingot_sword");
-    }
-
-    /** 从原版战术特色道具中随机抽取 1 件（筑墙砖 / 铺路蛋 / 救援平台 / 蘑菇）。 */
-    static ItemStack rollTacticItem() {
-        RimsLootPlugin l = loot();
-        if (l == null) return null;
-        String id = TACTIC_IDS.get(ThreadLocalRandom.current().nextInt(TACTIC_IDS.size()));
-        return l.createItem(id);
+        if (l == null) return 1;
+        return Math.max(0, l.getConfig().getInt("pubb-carepackage-artifact-count", 1));
     }
 }

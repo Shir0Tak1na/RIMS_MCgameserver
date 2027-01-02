@@ -14,6 +14,7 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.scheduler.BukkitTask;
 
 import java.util.List;
 
@@ -25,9 +26,11 @@ public final class RimsLootPlugin extends JavaPlugin {
     private static RimsLootPlugin instance;
 
     private RimsArtifactRegistry registry;
+    private RimsExtendedMechanics extended;
     private LootPoolManager pools;
     private RimsArtifactListener listener;
     private RimsLootGui gui;
+    private BukkitTask extendedTickTask;
 
     public static RimsLootPlugin get() {
         return instance;
@@ -39,12 +42,17 @@ public final class RimsLootPlugin extends JavaPlugin {
         saveDefaultConfig();
 
         this.registry = new RimsArtifactRegistry(this);
+        this.extended = new RimsExtendedMechanics(this);
+        registerExtendedIntoCatalog();
         this.pools = new LootPoolManager(this, registry);
         this.listener = new RimsArtifactListener(this, registry);
         this.gui = new RimsLootGui(this, registry, pools);
 
         Bukkit.getPluginManager().registerEvents(listener, this);
+        Bukkit.getPluginManager().registerEvents(extended, this);
         Bukkit.getPluginManager().registerEvents(gui, this);
+        this.extended.registerRecipes();
+        this.extendedTickTask = Bukkit.getScheduler().runTaskTimer(this, extended::tick, 1L, 1L);
 
         RimsCorePlugin core = RimsCorePlugin.get();
         core.reloads().register("RIMSLoot", () -> {
@@ -191,13 +199,36 @@ public final class RimsLootPlugin extends JavaPlugin {
         p.sendMessage(Component.text("[RIMSLoot] 已发放 " + id + " ×" + stack.getAmount(), NamedTextColor.GREEN));
     }
 
+    private void registerExtendedIntoCatalog() {
+        for (RimsExtendedMechanics.TrapType t : RimsExtendedMechanics.TrapType.values()) {
+            registry.registerExtraBuiltIn("trap_" + t.name().toLowerCase(), () -> extended.createTrap(t));
+        }
+        for (String k : new String[]{"cobblestone", "water", "lava", "milk", "snow", "ladder", "web", "wind"}) {
+            registry.registerExtraBuiltIn("infinite_" + k, () -> extended.createInfiniteUtility(k));
+        }
+        registry.registerExtraBuiltIn("tracking_pointer", extended::createTracker);
+        registry.registerExtraBuiltIn("rocket_panzer", () -> extended.createRocket(RimsExtendedMechanics.RocketType.PANZER));
+        registry.registerExtraBuiltIn("rocket_cluster", () -> extended.createRocket(RimsExtendedMechanics.RocketType.CLUSTER));
+        for (RimsExtendedMechanics.InterfereType it : RimsExtendedMechanics.InterfereType.values()) {
+            registry.registerExtraBuiltIn("interfere_" + it.name().toLowerCase(), () -> extended.createInterfere(it));
+        }
+    }
+
     @Override
     public void onDisable() {
+        if (extendedTickTask != null) {
+            extendedTickTask.cancel();
+            extendedTickTask = null;
+        }
+        if (extended != null) {
+            extended.clearAllTraps();
+        }
         RimsCorePlugin.get().reloads().unregister("RIMSLoot");
         instance = null;
     }
 
     public RimsArtifactRegistry registry() { return registry; }
+    public RimsExtendedMechanics extended() { return extended; }
     public LootPoolManager pools() { return pools; }
     public RimsLootGui gui() { return gui; }
 

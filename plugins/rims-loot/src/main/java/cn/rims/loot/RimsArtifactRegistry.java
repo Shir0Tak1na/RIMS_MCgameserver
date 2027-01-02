@@ -55,6 +55,10 @@ public final class RimsArtifactRegistry {
         loadCustomItems();
     }
 
+    public void registerExtraBuiltIn(String id, Supplier<ItemStack> supplier) {
+        builtIns.put(id.toLowerCase(Locale.ROOT), supplier);
+    }
+
     public NamespacedKey itemIdKey() { return itemIdKey; }
     public NamespacedKey ammoKey() { return ammoKey; }
     public NamespacedKey lootBoxPoolKey() { return lootBoxPoolKey; }

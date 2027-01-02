@@ -123,12 +123,9 @@ public final class PubbLootEngine {
         Material.APPLE, Material.MELON_SLICE, Material.HONEY_BOTTLE, Material.CHORUS_FRUIT
     };
 
-    private final PubbItemSystem items;
     private final List<Location> placedBoxes = new ArrayList<>();
 
-    public PubbLootEngine(PubbItemSystem items) {
-        this.items = items;
-    }
+    public PubbLootEngine() {}
 
     public int placedBoxCount() {
         return placedBoxes.size();
@@ -305,13 +302,11 @@ public final class PubbLootEngine {
             return;
         }
 
-        // 地面箱（RARE / EPIC / LEGENDARY）：
-        // Pool 1: 必出 1 份金属锭（offer/<tier>/metal）
+        // 纯原版兜底回退（仅当原生 503 战利品表尚未加载时触发）
         if (idx < slots.size()) {
             inv.setItem(slots.get(idx++), appendTagsIfMissing(rollMetal(baseTier, rng), baseTier, Category.MATERIAL));
         }
 
-        // Pool 2: 14 / 16 / 18 抽，严格按原版 9 类权重 + 逐抽升档（RARE 90:9:1 / EPIC 9:1）
         int rolls = switch (baseTier) {
             case RARE -> 14;
             case EPIC -> 16;
@@ -331,27 +326,6 @@ public final class PubbLootEngine {
                 inv.setItem(slots.get(idx++), appendTagsIfMissing(item, effective, cat));
             }
         }
-
-        // Pool 3: 原版 draw/{rare,epic,legendary}.json 额外遗物池：按箱计算 2.0%（142857 / 7142857）概率出 1 件 LEGACY 遗物
-        double legacyChance = PubbLootBridge.groundLegacyChancePercent();
-        if (idx < slots.size() && legacyChance > 0 && rng.nextDouble(100.0) < legacyChance) {
-            ItemStack legacy = rollLegacyItem(rng);
-            if (legacy != null) {
-                inv.setItem(slots.get(idx), legacy);
-            }
-        }
-    }
-
-    private ItemStack rollLegacyItem(ThreadLocalRandom rng) {
-        // 原版 11 件 LEGACY 遗物：优先从 RIMSLoot（如锭刀）或 PUBB 6 种干扰武器中等权抽取
-        int pick = rng.nextInt(7);
-        if (pick == 0) {
-            ItemStack ingotSword = PubbLootBridge.rollLegacyIngotSword();
-            if (ingotSword != null) return ingotSword;
-        }
-        PubbItemSystem.InterfereType[] inf = PubbItemSystem.InterfereType.values();
-        ItemStack stack = items.createInterfere(inf[rng.nextInt(inf.length)]);
-        return appendLegacyTag(stack);
     }
 
     private static Category pickWeightedCategory(int[] weights, ThreadLocalRandom rng) {
@@ -503,40 +477,18 @@ public final class PubbLootEngine {
         };
     }
 
-    private ItemStack rollTactic(Tier tier, ThreadLocalRandom rng) {
-        // 对齐 data/pubb/loot_table/offer/*/tactic.json 的常规战术与特色战术比例
+    private static ItemStack rollTactic(Tier tier, ThreadLocalRandom rng) {
         int r = rng.nextInt(100);
-        if (r < 18) return new ItemStack(Material.ENDER_PEARL, rng.nextInt(1, 5));
-        if (r < 30) {
+        if (r < 22) return new ItemStack(Material.ENDER_PEARL, rng.nextInt(1, 5));
+        if (r < 38) {
             Material[] buckets = {Material.WATER_BUCKET, Material.LAVA_BUCKET, Material.MILK_BUCKET, Material.POWDER_SNOW_BUCKET};
             return new ItemStack(buckets[rng.nextInt(buckets.length)]);
         }
-        if (r < 42) return new ItemStack(Material.TNT, rng.nextInt(1, tier == Tier.LEGENDARY ? 10 : 6));
-        if (r < 52) return new ItemStack(Material.LADDER, rng.nextInt(4, 17));
-        if (r < 60) return new ItemStack(Material.OAK_BOAT);
-        if (r < 68) return new ItemStack(Material.COBWEB, rng.nextInt(1, 5));
-        if (r < 76) return new ItemStack(Material.WIND_CHARGE, rng.nextInt(2, 7));
-        if (r < 84) {
-            // 原版 4 种落地式陷阱
-            PubbItemSystem.TrapType[] traps = PubbItemSystem.TrapType.values();
-            return items.createTrap(traps[rng.nextInt(traps.length)]);
-        }
-        if (r < 90) return items.createTracker();
-        if (r < 92) {
-            // 低权重特色战术道具（筑墙砖/铺路蛋/救援平台/蘑菇）
-            ItemStack tacticArtifact = PubbLootBridge.rollTacticItem();
-            if (tacticArtifact != null) return tacticArtifact;
-            return new ItemStack(Material.ENDER_PEARL, 2);
-        }
-        if (r < 96) {
-            // 异色无限战术物品（无限水/熔岩/牛奶/细雪/梯子/蜘蛛网/风弹）
-            return items.createRandomInfiniteUtility();
-        }
-        // 仅高阶战术小概率出火箭筒（4%）
-        if (tier == Tier.LEGENDARY || tier == Tier.EPIC) {
-            PubbItemSystem.RocketType[] rockets = PubbItemSystem.RocketType.values();
-            return items.createRocket(rockets[rng.nextInt(rockets.length)]);
-        }
+        if (r < 52) return new ItemStack(Material.TNT, rng.nextInt(1, tier == Tier.LEGENDARY ? 10 : 6));
+        if (r < 64) return new ItemStack(Material.LADDER, rng.nextInt(4, 17));
+        if (r < 74) return new ItemStack(Material.OAK_BOAT);
+        if (r < 84) return new ItemStack(Material.COBWEB, rng.nextInt(1, 5));
+        if (r < 94) return new ItemStack(Material.WIND_CHARGE, rng.nextInt(2, 7));
         return new ItemStack(Material.FLINT_AND_STEEL);
     }
 
@@ -553,11 +505,7 @@ public final class PubbLootEngine {
         return new ItemStack(m, rng.nextInt(1, max + 1));
     }
 
-    private ItemStack rollBlock(Tier tier, ThreadLocalRandom rng) {
-        // 4% 概率出原版 27 种异色无限方块（无限圆石、无限木板、无限玻璃、无限火把等）
-        if (rng.nextInt(100) < 4) {
-            return items.createRandomInfiniteBlock();
-        }
+    private static ItemStack rollBlock(Tier tier, ThreadLocalRandom rng) {
         if (tier == Tier.LEGENDARY && rng.nextInt(6) == 0) {
             return new ItemStack(Material.OBSIDIAN, rng.nextInt(4, 13));
         }
@@ -565,15 +513,9 @@ public final class PubbLootEngine {
         return new ItemStack(m, rng.nextInt(16, 49));
     }
 
-    private ItemStack rollFood(Tier tier, ThreadLocalRandom rng) {
+    private static ItemStack rollFood(Tier tier, ThreadLocalRandom rng) {
         int r = rng.nextInt(100);
-        if (r < 12) {
-            // 异色食物（迅食/丰食/奇食）
-            Material base = PubbItemSystem.BASE_FOODS.get(rng.nextInt(PubbItemSystem.BASE_FOODS.size()));
-            PubbItemSystem.FoodVariant[] vars = PubbItemSystem.FoodVariant.values();
-            return items.createTintedFood(base, vars[rng.nextInt(vars.length)]);
-        }
-        if (r < (tier == Tier.LEGENDARY ? 32 : (tier == Tier.EPIC ? 22 : 16))) {
+        if (r < (tier == Tier.LEGENDARY ? 28 : (tier == Tier.EPIC ? 18 : 12))) {
             return new ItemStack(Material.GOLDEN_APPLE, tier == Tier.LEGENDARY ? rng.nextInt(1, 4) : 1);
         }
         Material food = REGULAR_FOODS[rng.nextInt(REGULAR_FOODS.length)];
