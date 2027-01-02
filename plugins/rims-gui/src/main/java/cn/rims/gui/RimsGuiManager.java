@@ -1258,6 +1258,10 @@ public final class RimsGuiManager implements Listener {
         Material icon;
         NamedTextColor color;
         List<Component> lore = new ArrayList<>();
+        String desc = describeConfigKey(path);
+        if (desc != null && !desc.isEmpty()) {
+            lore.add(Component.text(desc, NamedTextColor.GRAY));
+        }
         lore.add(Component.text("当前值：" + val, NamedTextColor.WHITE));
         lore.add(Component.empty());
 
@@ -1308,6 +1312,195 @@ public final class RimsGuiManager implements Listener {
         if ("arena.map-variant".equals(path)) return List.of("AUTO", "PILLARS", "RINGS", "CROSS");
         if ("default-map-pool".equals(path)) return List.of("STANDARD", "CLASSIC", "RANDOM");
         return null;
+    }
+
+    private static String describeConfigKey(String path) {
+        if (path == null) return null;
+        return switch (path) {
+            // RIMSCore
+            case "lobby.world" -> "主大厅所在的世界名";
+            case "lobby.x" -> "大厅出生点 X 坐标";
+            case "lobby.y" -> "大厅出生点 Y 坐标";
+            case "lobby.z" -> "大厅出生点 Z 坐标";
+            case "lobby.yaw" -> "大厅出生点水平朝向 (Yaw)";
+            case "lobby.pitch" -> "大厅出生点俯仰视角 (Pitch)";
+            case "lobby.protect.prevent-block-break" -> "大厅禁止非创造玩家破坏方块";
+            case "lobby.protect.prevent-block-place" -> "大厅禁止非创造玩家放置方块";
+            case "lobby.protect.prevent-hunger" -> "大厅禁止掉饥饿值";
+            case "lobby.protect.prevent-damage" -> "大厅免疫一切伤害（摔落/火焰/PvP等）";
+            case "lobby.protect.void-rescue" -> "大厅掉入虚空时自动传回出生点";
+            case "lobby.protect.void-y" -> "大厅触发虚空拉回的 Y 高度阈值";
+            case "music.sound-source" -> "RIMS 背景音乐使用的客户端音量通道";
+            case "music.lobby-tracks" -> "自定义大厅准备曲目池（留空用内置）";
+            case "plan.prepare-timeout-ticks" -> "备场建图最大兜底超时时间（tick，20t=1秒）";
+            case "plan.default-lobby-seconds" -> "默认报名倒计时时长（秒）";
+
+            // 通用玩法项
+            case "lobby-time-seconds" -> "开局前报名大厅倒计时时长（秒）";
+            case "signup-time-seconds" -> "1v1 单挑报名倒计时时长（秒）";
+            case "min-players" -> "本玩法最少开局人数";
+            case "max-players" -> "本玩法单局人数上限";
+            case "void-y" -> "掉落判负 / 判死的虚空 Y 高度";
+            case "kit.enabled" -> "是否启用通过 Kit 录制器保存的自定义装备";
+
+            // RIMSTrace
+            case "enabled" -> "是否启用伤害追溯系统";
+            case "expire-seconds" -> "击杀归因有效时间窗口（秒）";
+            case "min-damage-threshold" -> "记录伤害的最小阈值（低于此值忽略）";
+            case "actionbar.enabled" -> "是否在 ActionBar 实时显示承伤占比";
+            case "broadcast-elimination" -> "淘汰时是否在公屏播报伤害来源明细";
+            case "leaderboard-size" -> "赛后伤害排行榜展示前几名";
+
+            // RIMSGui
+            case "opener-item.material" -> "管理员面板终端物品材质";
+            case "opener-item.name" -> "管理员面板终端显示名称";
+            case "lobby-items.enabled" -> "进大厅时是否自动发放 1 号钟表与 9 号命令方块";
+            case "lobby-items.game-menu-slot" -> "玩家游戏菜单钟表所在快捷栏槽位 (0~8)";
+            case "lobby-items.admin-panel-slot" -> "管理员配置终端所在快捷栏槽位 (0~8)";
+            case "click-sound" -> "GUI 按钮点击反馈音效";
+            case "allow-third-party-shortcuts" -> "是否允许运维页调用第三方插件快捷命令";
+            case "custom-shortcuts" -> "运维页自定义快捷命令列表";
+
+            // RIMSPit
+            case "max-level" -> "天坑最高等级上限";
+            case "xp-per-level" -> "每升一级所需的基础经验系数";
+            case "level-reward" -> "每次升级赠送的金币数量";
+            case "kill-gold" -> "每次击杀获得的基础金币";
+            case "kill-xp" -> "每次击杀获得的基础经验";
+            case "prestige-max" -> "最高可转生次数";
+            case "prestige.gold-multiplier" -> "每次转生提供的金币收益倍率";
+            case "kill-rewards.speed-level" -> "击杀后获得的迅捷药水等级";
+            case "kill-rewards.speed-seconds" -> "击杀后迅捷效果持续秒数";
+            case "kill-rewards.gapple-amount" -> "击杀后奖励的金苹果数量";
+            case "arena.world" -> "天坑独立场地世界名";
+            case "arena.center-x" -> "天坑场地中心 X 坐标";
+            case "arena.center-y" -> "天坑场地中心 Y 坐标";
+            case "arena.center-z" -> "天坑场地中心 Z 坐标";
+            case "arena.spawn-radius" -> "天坑上方出生环随机半径（格）";
+            case "arena.drop-y" -> "天坑底部摔落/回收判定 Y 高度";
+            case "prices.gapple" -> "商店购买金苹果所需金币";
+            case "prices.pearl" -> "商店购买末影珍珠所需金币";
+            case "prices.steak" -> "商店购买牛排所需金币";
+            case "prices.arrows" -> "商店购买箭矢所需金币";
+            case "map-id" -> "天坑当前使用的地图编号";
+
+            // RIMSDuel
+            case "freeze-countdown-seconds" -> "单挑传进场地后的开战冻结倒计时（秒）";
+            case "match-timeout-seconds" -> "单挑单局最长超时判平时间（秒）";
+            case "heal-on-kill" -> "击杀后是否立即恢复胜者血量";
+            case "spectator-enabled" -> "是否允许其他玩家 /duel spec 观战";
+            case "default-map-pool" -> "默认抽取的竞技场地图池";
+            case "crossbow.upgrade-minutes" -> "连弩模式石剑自动升级的时间节点（分钟）";
+
+            // RIMSBridge
+            case "target-goals" -> "率先达到多少分直接获胜";
+            case "time-limit-seconds" -> "战桥常规赛限时（秒）";
+            case "respawn-delay-ticks" -> "落水/阵亡后的复活等待时间（tick）";
+            case "dc-grace-ticks" -> "玩家断线重连宽限保护时间（tick）";
+            case "restore-on-goal" -> "每次进球后是否重建清空桥面方块";
+            case "arrow-max" -> "玩家身上最多可持有的箭矢数量";
+            case "arrow-base-ticks" -> "缺箭时自动补箭的基础间隔（tick）";
+            case "arrow-step-ticks" -> "每多缺一支箭缩短的补箭间隔（tick）";
+            case "arrow-min-ticks" -> "自动补箭的最短间隔下限（tick）";
+            case "auto-balance" -> "开局时是否自动平衡红蓝两队人数";
+            case "overtime.enabled" -> "时间到平局时是否进入加时赛";
+            case "overtime.sudden-death" -> "加时赛是否一球绝杀";
+            case "team-prefix.red" -> "红队显示名称前缀";
+            case "team-prefix.blue" -> "蓝队显示名称前缀";
+
+            // RIMSColorParty
+            case "wait-start-ticks" -> "第 1 轮寻色初始等待时间（tick）";
+            case "wait-step-ticks" -> "每轮缩短的寻色等待时间（tick）";
+            case "wait-min-ticks" -> "寻色等待时间的最短下限（tick）";
+            case "fall-delay-ticks" -> "非目标色块坍塌后维持空洞的时长（tick）";
+            case "fall-buffer-blocks" -> "判定掉落淘汰的棋盘下方缓冲格数";
+            case "round-gap-ticks" -> "两轮之间的休息间隔（tick）";
+            case "clump-start" -> "棋盘初始色块聚簇尺寸（越大越简单）";
+            case "clump-min" -> "棋盘最小色块聚簇尺寸下限";
+            case "board.size" -> "棋盘边长（格，默认 60×60）";
+            case "board.y" -> "棋盘所在 Y 高度";
+            case "board.tile-count" -> "棋盘使用的色块种类数量";
+            case "elimination-y" -> "掉落淘汰的绝对 Y 高度";
+            case "pvp" -> "色盲派对对局内是否允许玩家互相攻击";
+            case "regen-floor-each-round" -> "每轮结束后是否重新生成随机色块棋盘";
+
+            // RIMSFbo
+            case "to-top-duration-seconds" -> "To Top 积分模式单局时长（秒）";
+            case "arrow-interval-ticks" -> "天空随机掉落箭矢的间隔（tick）";
+            case "pearl-interval-ticks" -> "天空随机掉落末影珍珠的间隔（tick）";
+            case "refill-interval-ticks" -> "定时补发方块/物资的间隔（tick）";
+            case "temp-wool-ticks" -> "玩家放置的临时羊毛自动消失时间（tick）";
+            case "kill-score" -> "To Top 模式下每次击落得分";
+            case "knockback-stick.level" -> "击退棒的击退附魔等级";
+            case "bow.punch-level" -> "弓箭的冲击附魔等级";
+            case "arena.map-variant" -> "擂台地图样式（AUTO 为随机）";
+
+            // RIMSSwon
+            case "transition-seconds" -> "每阶段开始前的灾害预告过渡时长（秒）";
+            case "stage-seconds" -> "每个灾害阶段的持续时长（秒）";
+            case "total-stages" -> "进入终局前的总灾害阶段数";
+            case "final-wait-seconds" -> "全部阶段结束后的终局对峙等待时长（秒）";
+            case "deathmatch-seconds" -> "终局死斗模式持续时长（秒）";
+            case "game-mode" -> "玩法模式（竞技 / 标准 / 街机）";
+            case "clause-chance-percent" -> "副灾害抽到条款（而非附加刑）的概率（%）";
+            case "major-duration-stages" -> "主刑灾害默认持续的阶段数";
+            case "allow-major-stack" -> "是否允许同时叠加多个主刑灾害";
+            case "damage-multiplier" -> "灾害伤害全局倍率";
+            case "waterline-start-y" -> "洪水灾害起始水位 Y 高度";
+            case "lava-start-y" -> "熔岩上涨灾害起始液面 Y 高度";
+            case "flood.max-y" -> "洪水/熔岩上涨的最高 Y 高度上限";
+
+            // RIMSPubb
+            case "prep-seconds" -> "落地后的和平搜刮准备阶段时长（秒）";
+            case "drop-mode" -> "开局是否启用高空鞘翅跳伞空投";
+            case "loot-count" -> "开局在地图上随机投放的物资潜影盒总数";
+            case "tier1-cutoff" -> "稀有（蓝箱）占比阈值（0~100）";
+            case "tier2-cutoff" -> "稀有+史诗累计占比阈值（超出为传说黄箱）";
+            case "phase-wait-seconds" -> "各阶段安全区等待缩圈时长列表（秒）";
+            case "shrink-seconds" -> "各阶段毒圈收缩耗时列表（秒）";
+            case "border-sizes" -> "各阶段安全区边长尺寸列表（格）";
+            case "border-damages" -> "各阶段毒圈基础每秒伤害列表";
+            case "final-bare-seconds" -> "缩至极小圈前的最后缓冲时长（秒）";
+            case "airdrop-enabled" -> "对局中是否启用红色空投补给箱";
+            case "airdrop.interval-seconds" -> "空投补给箱投放间隔（秒）";
+            case "airdrop.loot-count" -> "单个空投箱内随机生成的物品格数";
+            case "zone.exposure-ramp-ticks" -> "毒圈外暴露伤害递增爬坡周期（tick）";
+            case "zone.max-multiplier" -> "毒圈暴露伤害最高递增倍率上限";
+            case "zone.damage-scale" -> "毒圈伤害全局倍率系数";
+            case "items.rockets-enabled" -> "是否启用 PUBB 7 种特色火箭筒";
+            case "items.traps-enabled" -> "是否启用 PUBB 4 种投掷陷阱";
+            case "items.interfere-enabled" -> "是否启用 PUBB 6 种背包干扰器";
+            case "items.rocket-damage-multiplier" -> "火箭筒爆炸伤害倍率";
+            case "mapgen.chunks-per-tick" -> "异步建图每 tick 处理的地形块速率";
+
+            // RIMSLoot
+            case "repeater-crossbow.magazine-size" -> "诸葛连弩单个弹匣装弹量（发）";
+            case "repeater-crossbow.cooldown-ticks" -> "诸葛连弩连发射击冷却（tick，4t=0.2秒）";
+            case "wall-brick.width" -> "筑墙砖生成掩体墙的宽度（格）";
+            case "wall-brick.height" -> "筑墙砖生成掩体墙的高度（格）";
+            case "wall-brick.distance" -> "筑墙砖生成位置距玩家前方的距离（格）";
+            case "wall-brick.material" -> "筑墙砖生成的方块材质";
+            case "got-to-go.cooldown-seconds" -> "「回见！」闪避脱战冷却时间（秒）";
+            case "got-to-go.dash-power" -> "「回见！」后撤弹射力度";
+            case "c4.fuse-ticks" -> "C4 定时炸弹引信倒计时（tick）";
+            case "c4.explosion-power" -> "C4 爆炸威力系数";
+            case "c4.break-blocks" -> "C4 爆炸是否破坏地形方块";
+            case "rescue-platform.radius" -> "救援平台生成半径（2=5×5 平台）";
+            case "rescue-platform.material" -> "救援平台使用的方块材质";
+            case "rescue-platform.duration-seconds" -> "救援平台自动消失前的持续秒数";
+            default -> {
+                if (path.startsWith("modes.") && path.endsWith(".enabled")) {
+                    yield "是否启用 " + path.split("\\.")[1] + " 模式";
+                }
+                if (path.startsWith("modes.") && path.endsWith(".kit.enabled")) {
+                    yield "是否为 " + path.split("\\.")[1] + " 模式使用自定义录制 Kit";
+                }
+                if (path.startsWith("pubb-artifact-chance-percent.")) {
+                    yield "PUBB " + path.substring("pubb-artifact-chance-percent.".length()) + " 品质箱抽中 RIMSLoot 神器的概率（%）";
+                }
+                yield null;
+            }
+        };
     }
 
     private static List<KitTarget> kitTargetsFor(String pluginName) {
