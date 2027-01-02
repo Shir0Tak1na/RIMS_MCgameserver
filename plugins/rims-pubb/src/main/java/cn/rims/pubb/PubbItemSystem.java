@@ -5,6 +5,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.format.TextDecoration;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
@@ -31,6 +32,7 @@ import org.bukkit.event.player.PlayerBucketEmptyEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerItemConsumeEvent;
+import org.bukkit.event.world.LootGenerateEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -559,6 +561,101 @@ public final class PubbItemSystem implements Listener {
                 ));
             }
         }
+    }
+
+    /**
+     * 原生 1:1 战利品表桥接：当玩家打开挂载了 pubb:draw/* 的潜影盒或预埋箱时，
+     * 自动将原版 JSON 生成的自定义物品（4 种陷阱、无限方块/桶/风弹、追踪指针、干扰武器、连弩/筑墙砖等）
+     * 绑定到插件的运行时 PDC 标签，使其开箱即用且 100% 保留原版外观与属性。
+     */
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onNativeLootGenerate(LootGenerateEvent event) {
+        if (!"pubb".equals(event.getLootTable().getKey().getNamespace())) return;
+        List<ItemStack> loot = event.getLoot();
+        for (int i = 0; i < loot.size(); i++) {
+            ItemStack item = loot.get(i);
+            if (item == null || item.getType().isAir() || !item.hasItemMeta()) continue;
+            ItemMeta meta = item.getItemMeta();
+            String name = plainName(meta);
+            if (name.isEmpty()) continue;
+
+            // 1. 原版 4 种落地式陷阱
+            if (name.contains("地雷 | Mine")) {
+                bindPdc(item, meta, "trap", TrapType.MINE.name());
+            } else if (name.contains("陷坑 | Pitfall")) {
+                bindPdc(item, meta, "trap", TrapType.PITFALL.name());
+            } else if (name.contains("迟滞陷阱 | Dread Mine")) {
+                bindPdc(item, meta, "trap", TrapType.DREAD.name());
+            } else if (name.contains("显形陷阱 | Reveal Mine")) {
+                bindPdc(item, meta, "trap", TrapType.REVEAL.name());
+            }
+            // 2. 追踪指针
+            else if (name.contains("追踪指针 | Tracking Pointer")) {
+                bindPdc(item, meta, "tracker", "TRACKER");
+            }
+            // 3. 异色无限物品（无限桶 / 无限风弹 / 27 种无限方块 + 梯子 + 蜘蛛网）
+            else if (name.contains("无限水桶") || name.contains("无限熔岩桶") || name.contains("无限牛奶桶") || name.contains("无限细雪桶")) {
+                bindPdc(item, meta, "infinite_bucket", item.getType().name());
+            } else if (name.contains("无限风弹")) {
+                bindPdc(item, meta, "infinite_wind", "WIND");
+            } else if (hasLoreText(meta, "Infinite | 无限") && item.getType().isBlock()) {
+                bindPdc(item, meta, "infinite_block", item.getType().name());
+            }
+            // 4. 6 种 LEGACY 干扰武器
+            else if (name.contains("腐化 | Corruption")) {
+                bindPdc(item, meta, "interfere", InterfereType.CORRUPT.name());
+            } else if (name.contains("除你武器 | Disarm")) {
+                bindPdc(item, meta, "interfere", InterfereType.CHAIN.name());
+            } else if (name.contains("侵蚀 | Erosion")) {
+                bindPdc(item, meta, "interfere", InterfereType.ERODE.name());
+            } else if (name.contains("麒麟弓 | Qilin Bow")) {
+                bindPdc(item, meta, "interfere", InterfereType.QILIN.name());
+            } else if (name.contains("背包整理大师 | Inventory Shuffler")) {
+                bindPdc(item, meta, "interfere", InterfereType.SORTER.name());
+            }
+            // 5. RIMSLoot 运行时特色武器桥接（诸葛连弩 / 筑墙砖 / 铺路鸡蛋 / 救援平台 / 蘑菇 / 回见 / C4）
+            else if (name.contains("诸葛连弩")) {
+                ItemStack bridged = PubbLootBridge.createArtifact("repeater_crossbow");
+                if (bridged != null) loot.set(i, bridged);
+            } else if (name.contains("筑墙砖")) {
+                ItemStack bridged = PubbLootBridge.createArtifact("wall_brick");
+                if (bridged != null) { bridged.setAmount(item.getAmount()); loot.set(i, bridged); }
+            } else if (name.contains("铺路鸡蛋")) {
+                ItemStack bridged = PubbLootBridge.createArtifact("paving_egg");
+                if (bridged != null) { bridged.setAmount(item.getAmount()); loot.set(i, bridged); }
+            } else if (name.contains("救援平台")) {
+                ItemStack bridged = PubbLootBridge.createArtifact("rescue_platform");
+                if (bridged != null) { bridged.setAmount(item.getAmount()); loot.set(i, bridged); }
+            } else if (name.contains("膨大菇")) {
+                ItemStack bridged = PubbLootBridge.createArtifact("grow_mushroom");
+                if (bridged != null) loot.set(i, bridged);
+            } else if (name.contains("缩小菇")) {
+                ItemStack bridged = PubbLootBridge.createArtifact("shrink_mushroom");
+                if (bridged != null) loot.set(i, bridged);
+            } else if (name.contains("回见！")) {
+                ItemStack bridged = PubbLootBridge.createArtifact("got_to_go");
+                if (bridged != null) loot.set(i, bridged);
+            }
+        }
+    }
+
+    private void bindPdc(ItemStack item, ItemMeta meta, String kind, String sub) {
+        meta.getPersistentDataContainer().set(itemKindKey, PersistentDataType.STRING, kind);
+        meta.getPersistentDataContainer().set(itemSubtypeKey, PersistentDataType.STRING, sub);
+        item.setItemMeta(meta);
+    }
+
+    private static String plainName(ItemMeta meta) {
+        Component c = meta.hasDisplayName() ? meta.displayName() : (meta.hasItemName() ? meta.itemName() : null);
+        return c == null ? "" : PlainTextComponentSerializer.plainText().serialize(c);
+    }
+
+    private static boolean hasLoreText(ItemMeta meta, String needle) {
+        if (!meta.hasLore() || meta.lore() == null) return false;
+        for (Component line : meta.lore()) {
+            if (PlainTextComponentSerializer.plainText().serialize(line).contains(needle)) return true;
+        }
+        return false;
     }
 
     @EventHandler(ignoreCancelled = true)

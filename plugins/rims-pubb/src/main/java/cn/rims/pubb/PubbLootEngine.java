@@ -9,6 +9,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.Chunk;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.World;
@@ -23,12 +24,14 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.PotionMeta;
+import org.bukkit.loot.LootTable;
 import org.bukkit.loot.Lootable;
 import org.bukkit.potion.PotionType;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.ThreadLocalRandom;
 
 /**
@@ -179,7 +182,7 @@ public final class PubbLootEngine {
     }
 
     /**
-     * 扫描 240×240 地形模板内预埋的空箱子/木桶/潜影盒（Chunk -9..8），使用 Paper 非快照 TileEntity 直接填充 PUBB 战利品。
+     * 扫描 240×240 地形模板内预埋的空箱子/木桶/潜影盒（Chunk -9..8），挂载原版 1:1 战利品表（零开局卡顿、打开时延迟生成）。
      */
     public int fillEmbeddedContainers(World world, int tier1Cutoff, int tier2Cutoff) {
         ThreadLocalRandom rng = ThreadLocalRandom.current();
@@ -187,7 +190,6 @@ public final class PubbLootEngine {
         for (int cx = -9; cx <= 8; cx++) {
             for (int cz = -9; cz <= 8; cz++) {
                 Chunk chunk = world.getChunkAt(cx, cz);
-                // 必须传 false（禁用快照），否则写入快照 Inventory 不会真正落盘到世界里的箱子！
                 for (BlockState state : chunk.getTileEntities(false)) {
                     if (!(state instanceof Chest) && !(state instanceof Barrel) && !(state instanceof ShulkerBox)) {
                         continue;
@@ -195,22 +197,32 @@ public final class PubbLootEngine {
                     if (placedBoxes.contains(state.getLocation())) {
                         continue;
                     }
-                    if (state instanceof Lootable lootable && lootable.getLootTable() != null) {
-                        lootable.setLootTable(null);
-                    }
                     if (!(state instanceof Container container)) {
                         continue;
                     }
                     Inventory inv = container.getInventory();
                     if (!inv.isEmpty()) continue;
+
                     int roll = rng.nextInt(100);
                     Tier tier = roll < tier1Cutoff ? Tier.RARE : (roll < tier2Cutoff ? Tier.EPIC : Tier.LEGENDARY);
-                    fillLoot(inv, tier);
+                    LootTable nativeTable = resolveNativeTable(tier);
+                    if (nativeTable != null && state instanceof Lootable lootable) {
+                        lootable.setLootTable(nativeTable);
+                    } else {
+                        if (state instanceof Lootable lootable && lootable.getLootTable() != null) {
+                            lootable.setLootTable(null);
+                        }
+                        fillLoot(inv, tier);
+                    }
                     filled++;
                 }
             }
         }
         return filled;
+    }
+
+    private static LootTable resolveNativeTable(Tier tier) {
+        return Bukkit.getLootTable(new NamespacedKey("pubb", "draw/" + tier.name().toLowerCase(Locale.ROOT)));
     }
 
     /**
@@ -241,10 +253,16 @@ public final class PubbLootEngine {
         if (block.getState() instanceof ShulkerBox box) {
             TextColor tc = TextColor.fromHexString(tier.hex);
             box.customName(Component.text(tier.label, tc != null ? tc : tier.color, TextDecoration.BOLD));
-            // 必须先 update 提交自定义名称，再向实时 BlockState 写入战利品，否则快照会覆写为空
-            box.update(true, false);
-            if (block.getState() instanceof ShulkerBox liveBox) {
-                fillLoot(liveBox.getInventory(), tier);
+            LootTable nativeTable = resolveNativeTable(tier);
+            if (nativeTable != null) {
+                // 原生 1:1 战利品表延迟生成（打开/破坏瞬间由 Paper 实时按 503 份原版 JSON 生成）
+                box.setLootTable(nativeTable);
+                box.update(true, false);
+            } else {
+                box.update(true, false);
+                if (block.getState() instanceof ShulkerBox liveBox) {
+                    fillLoot(liveBox.getInventory(), tier);
+                }
             }
             placedBoxes.add(block.getLocation());
             return true;

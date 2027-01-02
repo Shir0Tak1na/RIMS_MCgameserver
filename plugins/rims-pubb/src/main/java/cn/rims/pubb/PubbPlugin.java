@@ -16,6 +16,11 @@ import org.bukkit.inventory.ShapedRecipe;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
 
+import java.io.File;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
+
 public final class PubbPlugin extends JavaPlugin {
     private PubbItemSystem itemSystem;
     private PubbGame game;
@@ -24,6 +29,7 @@ public final class PubbPlugin extends JavaPlugin {
     @Override
     public void onEnable() {
         saveDefaultConfig();
+        installNativeLootDatapack();
         RimsCorePlugin core = RimsCorePlugin.get();
         this.itemSystem = new PubbItemSystem(this);
         this.game = new PubbGame(this, core, itemSystem);
@@ -154,6 +160,37 @@ public final class PubbPlugin extends JavaPlugin {
         });
 
         getLogger().info("RIMSPubb v" + getPluginMeta().getVersion() + " enabled (31 terrain modules + custom zone engine + tactic recipes).");
+    }
+
+    /**
+     * 将内置的 503 份原版纯 JSON 战利品表（零 mcfunction、零 tick 开销）自动释放到主世界 datapacks 目录，
+     * 供 Paper 原生 LootTable 懒加载引擎 1:1 直接调用。
+     */
+    private void installNativeLootDatapack() {
+        if (Bukkit.getWorlds().isEmpty()) return;
+        File datapacksDir = new File(Bukkit.getWorlds().getFirst().getWorldFolder(), "datapacks");
+        File target = new File(datapacksDir, "rims_pubb_loot.zip");
+        try (InputStream in = getResource("datapacks/rims_pubb_loot.zip")) {
+            if (in == null) {
+                getLogger().warning("未在 jar 内找到 datapacks/rims_pubb_loot.zip，将回退到 Java 战利品引擎。");
+                return;
+            }
+            byte[] bytes = in.readAllBytes();
+            boolean needWrite = !target.exists() || target.length() != bytes.length;
+            if (needWrite) {
+                datapacksDir.mkdirs();
+                Files.write(target.toPath(), bytes);
+                getLogger().info("已释放原版 1:1 PUBB 战利品数据包至: " + target.getAbsolutePath());
+            }
+            if (Bukkit.getLootTable(new NamespacedKey("pubb", "draw/rare")) == null) {
+                getLogger().info("检测到原版 pubb:draw/* 战利品表尚未载入，正在触发 Bukkit.reloadData() 加载...");
+                Bukkit.reloadData();
+            }
+            boolean loaded = Bukkit.getLootTable(new NamespacedKey("pubb", "draw/rare")) != null;
+            getLogger().info("PUBB 原生 1:1 战利品表引擎状态: " + (loaded ? "已就绪 (pubb:draw/*)" : "未就绪，回退 Java 引擎"));
+        } catch (Throwable t) {
+            getLogger().warning("释放原版 PUBB 战利品数据包失败: " + t.getMessage());
+        }
     }
 
     private void registerTacticRecipes() {

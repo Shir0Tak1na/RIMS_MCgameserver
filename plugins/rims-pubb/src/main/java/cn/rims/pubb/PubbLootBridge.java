@@ -48,6 +48,13 @@ final class PubbLootBridge {
         return rolled != null ? rolled : l.rollPool("artifacts");
     }
 
+    /** 按 ID 创建 RIMSLoot 特色物品（供原生战利品表桥接调用）。 */
+    static ItemStack createArtifact(String id) {
+        RimsLootPlugin l = loot();
+        if (l == null) return null;
+        return l.createItem(id);
+    }
+
     /** 抽取 1 件 LEGACY 锭刀。 */
     static ItemStack rollLegacyIngotSword() {
         RimsLootPlugin l = loot();
