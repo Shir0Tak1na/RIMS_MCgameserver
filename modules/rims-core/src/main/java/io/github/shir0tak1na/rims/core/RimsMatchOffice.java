@@ -280,6 +280,118 @@ final class RimsMatchOffice {
         return true;
     }
 
+    /** Ticks a decided round stays in {@link MatchState#SETTLE} before settling, the legacy 200t. */
+    static final int SETTLE_DISPLAY_TICKS = 200;
+
+    /**
+     * Admit a new round: {@link MatchState#IDLE} to {@link MatchState#CLEARING}, the legacy
+     * {@code plan/admit}.
+     *
+     * <p>The legacy order is admit → build → airdrop; this method is the first step and keeps the
+     * roster (sign-ups survive the admission). {@link #start()} remains the shortcut that jumps
+     * straight to {@link MatchState#AIRDROP} for a run that needs no map build.</p>
+     *
+     * @return empty when admitted, otherwise the reason it was rejected
+     */
+    Optional<String> admit() {
+        MatchState current = flow.state();
+        if (current != MatchState.IDLE) {
+            return Optional.of("当前 state=" + RimsFlowFormat.stateLabel(current) + "，只有 IDLE 可以受理新对局");
+        }
+        flow.setState(MatchState.CLEARING);
+        lastOutcome = null;
+        lastEliminatedId = null;
+        return Optional.empty();
+    }
+
+    /**
+     * Start building the map: {@link MatchState#CLEARING} to {@link MatchState#BUILDING}.
+     *
+     * @return empty when the build phase started, otherwise the reason it was rejected
+     */
+    Optional<String> beginBuild() {
+        MatchState current = flow.state();
+        if (current != MatchState.CLEARING) {
+            return Optional.of("当前 state=" + RimsFlowFormat.stateLabel(current) + "，只有 CLEARING 可以进入建图");
+        }
+        flow.setState(MatchState.BUILDING);
+        return Optional.empty();
+    }
+
+    /**
+     * The map is ready: {@link MatchState#BUILDING} to {@link MatchState#AIRDROP}, the legacy
+     * {@code game/lobby_go}.
+     *
+     * @return empty when the round moved to the airdrop, otherwise the reason it was rejected
+     */
+    Optional<String> lobbyGo() {
+        MatchState current = flow.state();
+        if (current != MatchState.BUILDING) {
+            return Optional.of("当前 state=" + RimsFlowFormat.stateLabel(current) + "，只有 BUILDING 可以进入空投");
+        }
+        flow.setState(MatchState.AIRDROP);
+        return Optional.empty();
+    }
+
+    /**
+     * Drop a round that never got past its preparation: {@link MatchState#CLEARING} or
+     * {@link MatchState#BUILDING} back to {@link MatchState#IDLE}.
+     *
+     * <p>Used when the map build fails or the operator cancels it. The roster is kept so the
+     * participants can sign up again; the next admission clears nothing they own.</p>
+     *
+     * @param reason why the round was dropped, for the log line
+     * @return {@code true} when a preparation phase was dropped
+     */
+    boolean abort(String reason) {
+        MatchState current = flow.state();
+        if (current != MatchState.CLEARING && current != MatchState.BUILDING) {
+            return false;
+        }
+        flow.setState(MatchState.IDLE);
+        lastOutcome = null;
+        lastEliminatedId = null;
+        return true;
+    }
+
+    /**
+     * Registers a player who joined the arena mid-round, the legacy {@code game/join_match}.
+     *
+     * <p>Only a live round (4..7) admits: a lobby or a decided round has nothing to join. A player
+     * who is already a participant - including an eliminated one, who stays in the roster - is
+     * refused, which is what keeps an eliminated spectator from re-entering as a survivor.</p>
+     *
+     * @param id participant id
+     * @return {@code true} when the player became a participant of the running round
+     * @throws IllegalArgumentException when {@code id} is blank
+     */
+    boolean admitMidRound(String id) {
+        MatchState current = flow.state();
+        if (current.code() < MatchState.RUNNING.code() || current == MatchState.SETTLE) {
+            return false;
+        }
+        if (roster.isParticipant(id)) {
+            return false;
+        }
+        return roster.join(id);
+    }
+
+    /**
+     * Closes a decided round once its display window is over: {@link MatchState#SETTLE} back to
+     * {@link MatchState#IDLE}, the legacy {@code game/settle} 200 ticks after {@code win}/{@code draw}.
+     *
+     * @return {@code true} on the tick the round was closed
+     */
+    boolean settleIfDue() {
+        if (flow.state() != MatchState.SETTLE || flow.timer() < SETTLE_DISPLAY_TICKS) {
+            return false;
+        }
+        roster.clear();
+        lastEliminatedId = null;
+        flow.setState(MatchState.IDLE);
+        return true;
+    }
+
     /**
      * Starts a new round: {@link MatchState#IDLE} to {@link MatchState#AIRDROP}.
      *
@@ -345,6 +457,12 @@ final class RimsMatchOffice {
      * @return {@code true} exactly on the tick the round was decided
      */
     boolean tick() {
+        // A decided round keeps its SETTLE banner for 200 ticks (legacy schedule settle 200t), then
+        // drops the roster. Checking before the one-shot guard matters: lastOutcome stays non-null
+        // through the window, so the guard would otherwise return early forever.
+        if (settleIfDue()) {
+            return false;
+        }
         if (lastOutcome != null) {
             return false;
         }

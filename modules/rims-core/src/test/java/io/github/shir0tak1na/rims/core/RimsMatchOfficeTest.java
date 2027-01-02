@@ -452,6 +452,111 @@ class RimsMatchOfficeTest {
         assertThrows(IllegalArgumentException.class, () -> view.isAlive(" "));
     }
 
+    /** The D4 order: admit -> build -> airdrop, each step only from its own predecessor. */
+    @Test
+    void theLegacyPreparationOrderIsFollowed() {
+        MatchFlow flow = new MatchFlow();
+        RimsMatchOffice office = new RimsMatchOffice(flow);
+
+        assertEquals(Optional.empty(), office.admit());
+        assertEquals(MatchState.CLEARING, flow.state());
+        assertEquals(Optional.empty(), office.beginBuild());
+        assertEquals(MatchState.BUILDING, flow.state());
+        assertEquals(Optional.empty(), office.lobbyGo());
+        assertEquals(MatchState.AIRDROP, flow.state());
+
+        // Each step is refused outside its own predecessor.
+        assertEquals(MatchState.AIRDROP, flow.state());
+        assertTrue(office.admit().isPresent());
+        assertTrue(office.beginBuild().isPresent());
+        assertTrue(office.lobbyGo().isPresent());
+        assertEquals(MatchState.AIRDROP, flow.state());
+    }
+
+    /** A round cannot enter RUNNING while the map is still being built. */
+    @Test
+    void theRoundCannotRunWhileTheMapIsBuilding() {
+        MatchFlow flow = new MatchFlow();
+        RimsMatchOffice office = new RimsMatchOffice(flow);
+        office.admit();
+        office.beginBuild();
+
+        assertTrue(office.beginRunning().isPresent());
+        assertEquals(MatchState.BUILDING, flow.state());
+
+        office.lobbyGo();
+        assertEquals(Optional.empty(), office.beginRunning());
+        assertEquals(MatchState.RUNNING, flow.state());
+    }
+
+    /** A failed or cancelled build drops the preparation instead of leaving the round stuck. */
+    @Test
+    void abortOnlyLeavesAPreparationPhase() {
+        MatchFlow flow = new MatchFlow();
+        RimsMatchOffice office = new RimsMatchOffice(flow);
+        office.admit();
+        office.beginBuild();
+
+        assertTrue(office.abort("build failed"));
+        assertEquals(MatchState.IDLE, flow.state());
+
+        assertFalse(office.abort("nothing to abort"));
+        office.beginRunning();
+        assertFalse(office.abort("running"));
+        assertEquals(MatchState.RUNNING, flow.state());
+    }
+
+    /** SETTLE keeps its display window for 200 ticks, then the roster is dropped (legacy settle 200t). */
+    @Test
+    void theSettleWindowClosesTheDecidedRound() {
+        MatchFlow flow = new MatchFlow();
+        RimsMatchOffice office = new RimsMatchOffice(flow);
+        office.join("alice");
+        office.join("bob");
+        office.beginRunning();
+        office.eliminate("bob");
+        assertTrue(office.tick());
+        assertEquals(MatchState.SETTLE, flow.state());
+        assertEquals(2, office.roster().matchPlayers(), "SETTLE keeps the roster for the display");
+
+        // The window is exactly the legacy 200 ticks: the round is still settled before it and back
+        // at IDLE right after, with the roster dropped.
+        int ticks = 0;
+        while (flow.state() == MatchState.SETTLE && ticks < 500) {
+            flow.tick();
+            office.tick();
+            ticks++;
+        }
+        assertEquals(MatchState.IDLE, flow.state());
+        assertTrue(ticks >= RimsMatchOffice.SETTLE_DISPLAY_TICKS,
+                "the display window closed after " + ticks + " ticks");
+        assertTrue(ticks <= RimsMatchOffice.SETTLE_DISPLAY_TICKS + 1,
+                "the display window closed after " + ticks + " ticks");
+        assertEquals(0, office.roster().matchPlayers());
+        assertFalse(office.tick(), "a closed round decides nothing");
+    }
+
+    /** The legacy game/join_match rule: only a live round and only a newcomer. */
+    @Test
+    void aLatecomerOnlyJoinsALiveRoundOnce() {
+        MatchFlow flow = new MatchFlow();
+        RimsMatchOffice office = new RimsMatchOffice(flow);
+        office.join("alice");
+        office.beginRunning();
+
+        assertTrue(office.admitMidRound("carol"));
+        assertTrue(office.roster().isParticipant("carol"));
+        assertFalse(office.admitMidRound("carol"), "a participant cannot be added twice");
+        assertFalse(office.admitMidRound("alice"), "an existing participant is refused");
+        assertEquals(2, office.roster().matchPlayers());
+
+        office.stop();
+        assertEquals(0, office.roster().matchPlayers(), "stop clears the roster");
+        office.admit();
+        assertFalse(office.admitMidRound("dave"), "a lobby round has nothing to join");
+        assertEquals(0, office.roster().matchPlayers());
+    }
+
     @Test
     void aVictoryAlwaysNamesItsWinner() {
         assertThrows(IllegalArgumentException.class,

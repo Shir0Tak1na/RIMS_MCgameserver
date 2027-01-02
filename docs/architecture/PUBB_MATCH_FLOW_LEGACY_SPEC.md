@@ -90,3 +90,33 @@
 3. `settle` 之后回到哪个位置（`lobby/tp` 的目标坐标 `-361 92 -307` 是硬编码世界坐标）。
 4. killfeed 与 `trace` 的数据来源（64 个 killfeed 函数 + 54 个 advancement）。
 5. `plan/*` 计划管理器（`rims:plan/open|release|enter|ready`）的完整语义——D4 只能接它的一小部分。
+## 7. D4-b 已实现（2027-01-02）
+
+| 迁移 | 实现 |
+|---|---|
+| `IDLE → CLEARING` | `RimsMatchOffice.admit()`（旧版 `plan/admit`） |
+| `CLEARING → BUILDING` | `RimsMatchOffice.beginBuild()`（旧版 `plan/build`） |
+| `BUILDING → AIRDROP` | `RimsMatchOffice.lobbyGo()`（旧版 `game/lobby_go`），由 tick 钩子在**建图完成**时调用 |
+| 建图失败/取消 | `RimsMatchOffice.abort(reason)` → `IDLE`，避免卡在 `BUILDING` |
+| `SETTLE` 展示期 | `RimsMatchOffice.settleIfDue()`：`SETTLE` 满 **200 tick** 后清名单回 `IDLE`（旧版 `schedule settle 200t`） |
+| 中途补登记 | `RimsMatchOffice.admitMidRound(id)`：仅 4..7 状态、非名单成员；`RimsCore` 每 tick 扫 `rims:arena` 内非旁观/非创造的玩家（旧版 `game/join_match`） |
+
+`/pubbgame start` 现在是 `admit → beginBuild → 启动建图` 三步合一：`IDLE(0) → BUILDING(2)` 并回报 seed；
+`go` 仍是 `AIRDROP → RUNNING`（readiness 门禁不变）；`mapcancel` 取消建图并把回合退回 `IDLE`。
+
+### 7.1 实机（2027-01-02，26.4.1，jar `29606302…`）
+
+```
+[RIMS] 对局准备：IDLE(0) -> BUILDING(2)
+[RIMS] 建图开始：seed=664800（清空 225 柱 → 25 格放置 → 挖空，按 tick 推进）
+[RIMS] map build finished: seed=664800 phase=DONE tick=541 clear=225/225 placed=25/25 retried=0 failed=0
+[RIMS] map build done: the round moves to AIRDROP
+状态：state=AIRDROP(3)
+pubbgame go（0 名参赛者）→ 开局就绪检查未通过：none（按设计拒绝）
+pubbgame mapcancel → 建图取消：BUILDING(2) -> IDLE(0)
+```
+
+### 7.2 尚未实现（属 D6）
+
+`AIRDROP → RUNNING` 的**空投收尾**（`drop/end`：清鞘翅掉落、清 `saturation`、`zone/phase_pre`）、
+`FINAL`/`DEATHMATCH`、状态驱动毒圈，都还需要 `drop/*` 与 `zone/*` 的规则（见 §6 NEEDS SPEC）。

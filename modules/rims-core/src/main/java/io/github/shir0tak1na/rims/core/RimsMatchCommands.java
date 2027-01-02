@@ -93,7 +93,7 @@ final class RimsMatchCommands {
                         .then(literal("mapstatus")
                                 .executes(context -> mapStatus(context.getSource())))
                         .then(literal("mapcancel")
-                                .executes(context -> mapCancel(context.getSource())))));
+                                .executes(context -> mapCancel(host, context.getSource())))));
     }
 
     private static int join(RimsTickHost host, CommandSourceStack source) {
@@ -188,16 +188,32 @@ final class RimsMatchCommands {
         if (!requireGamemaster(source, "start")) {
             return 0;
         }
-        RimsMatchOffice office = host.matchOffice();
-        MatchState before = office.flow().state();
-        Optional<String> rejected = office.start();
+        RimsMatchOffice matchOffice = host.matchOffice();
+        MatchState before = matchOffice.flow().state();
+        // Legacy order: admit (CLEARING) -> build the map (BUILDING) -> airdrop (AIRDROP). The build
+        // runs on the tick budget; this command only starts it and returns.
+        Optional<String> rejected = matchOffice.admit();
         if (rejected.isPresent()) {
             source.sendFailure(RimsFeedback.failure(RimsMatchFormat.startRejected(rejected.get())));
             return 0;
         }
-        MatchState after = office.flow().state();
+        Optional<String> buildRejected = matchOffice.beginBuild();
+        if (buildRejected.isPresent()) {
+            matchOffice.abort("beginBuild rejected");
+            source.sendFailure(RimsFeedback.failure(RimsMatchFormat.startRejected(buildRejected.get())));
+            return 0;
+        }
+        long seed = System.nanoTime() % 1_000_000L;
+        if (RimsMapBuildHost.start(source.getServer(), seed).isEmpty()) {
+            // No arena: drop the preparation so the round does not sit in BUILDING forever.
+            matchOffice.abort("arena missing");
+            source.sendFailure(RimsFeedback.failure(RimsMatchFormat.mapArenaMissing()));
+            return 0;
+        }
+        MatchState after = matchOffice.flow().state();
         source.sendSuccess(() -> RimsFeedback.success(
-                RimsMatchFormat.transitioned("对局开始", before, after)), true);
+                RimsMatchFormat.transitioned("对局准备", before, after)), true);
+        source.sendSuccess(() -> RimsFeedback.detail(RimsMatchFormat.mapStarted(seed)), false);
         return 1;
     }
 
@@ -407,11 +423,17 @@ final class RimsMatchCommands {
     }
 
     /** {@code /pubbgame mapcancel}: drops the current build without waiting for it to fail. */
-    private static int mapCancel(CommandSourceStack source) {
+    private static int mapCancel(RimsTickHost host, CommandSourceStack source) {
         if (!requireGamemaster(source, "mapcancel")) {
             return 0;
         }
         boolean cancelled = RimsMapBuildHost.cancel();
+        // A cancelled build must not leave the round stuck in BUILDING.
+        if (host.matchOffice().abort("map build cancelled")) {
+            source.sendSuccess(() -> RimsFeedback.detail(
+                    RimsMatchFormat.transitioned("建图取消", MatchState.BUILDING, host.matchOffice().flow().state())),
+                    false);
+        }
         source.sendSuccess(() -> RimsFeedback.detail(RimsMatchFormat.mapCancelled(cancelled)), false);
         return cancelled ? 1 : 0;
     }

@@ -10,11 +10,14 @@ import io.github.shir0tak1na.rims.api.item.RimsItemIdentification;
 import io.github.shir0tak1na.rims.games.pubb.items.PubbInterferenceRules;
 import io.github.shir0tak1na.rims.games.pubb.items.PubbInterferenceRules.Tool;
 import io.github.shir0tak1na.rims.games.pubb.runtime.PubbInterferenceAdapter;
+import io.github.shir0tak1na.rims.games.pubb.map.PubbMapBuild;
 import io.github.shir0tak1na.rims.games.pubb.runtime.PubbRuntime;
 import io.github.shir0tak1na.rims.data.item.AuthoringProblem;
 import io.github.shir0tak1na.rims.data.loot.LootPackLoader;
 import io.github.shir0tak1na.rims.services.item.RimsItemService;
 import io.github.shir0tak1na.rims.services.loot.LootCatalogHost;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import java.util.ArrayList;
@@ -122,6 +125,7 @@ public final class RimsCore implements ModInitializer {
             }
             // One tick of the D3 map build, when one is running. The host logs completion itself.
             RimsMapBuildHost.tick(server);
+            advanceRoundLifecycle(server, tickHost);
         });
         // D-03: a participant who leaves the server during a live round is eliminated. The round must
         // not keep counting somebody who is not there, or the win rule waits for a player who will
@@ -233,6 +237,67 @@ public final class RimsCore implements ModInitializer {
      * @param tickHost the tick host that owns the round flow and the roster
      * @param player the participant that just respawned or reconnected
      */
+    /**
+     * One tick of the round lifecycle that needs the world: the build-to-airdrop handover and the
+     * legacy {@code game/join_match} re-registration.
+     *
+     * <p>{@link MatchState#BUILDING} waits for the D3 build: a finished build moves the round to
+     * {@link MatchState#AIRDROP} (legacy {@code game/lobby_go}), a failed one drops it back to
+     * {@link MatchState#IDLE} instead of leaving the round stuck. While a round is being fought, a
+     * player who is already inside {@code rims:arena} in survival or adventure and is not on the
+     * roster is registered as a participant, so they can die and count towards the survivors.</p>
+     *
+     * @param server the running server
+     * @param tickHost the tick host that owns the round
+     */
+    private static void advanceRoundLifecycle(MinecraftServer server, RimsTickHost tickHost) {
+        RimsMatchOffice office = tickHost.matchOffice();
+        MatchState state = office.flow().state();
+        if (state == MatchState.BUILDING) {
+            Optional<PubbMapBuild> build = RimsMapBuildHost.current();
+            if (build.isEmpty()) {
+                return;
+            }
+            if (build.get().done()) {
+                office.lobbyGo().ifPresent(reason ->
+                        LOGGER.warn("[RIMS] airdrop rejected after the build: {}", reason));
+                RimsMapBuildHost.cancel();
+                LOGGER.info("[RIMS] map build done: the round moves to AIRDROP");
+            } else if (build.get().failed()) {
+                office.abort("map build failed");
+                RimsMapBuildHost.cancel();
+                LOGGER.warn("[RIMS] map build failed: the round is back at IDLE");
+            }
+            return;
+        }
+        if (state == MatchState.RUNNING || state == MatchState.FINAL || state == MatchState.DEATHMATCH) {
+            admitArenaLatecomers(server, office);
+        }
+    }
+
+    /**
+     * Registers the players of a running round who are inside the arena but not on the roster.
+     *
+     * <p>Spectators and creative players stay out on purpose: they are the audience the legacy
+     * excluded with its survival/adventure filters, and counting them would break the survivor
+     * count and the victory rule.</p>
+     */
+    private static void admitArenaLatecomers(MinecraftServer server, RimsMatchOffice office) {
+        Optional<ServerLevel> arena = RimsArenaService.arena(server);
+        if (arena.isEmpty()) {
+            return;
+        }
+        for (ServerPlayer player : arena.get().players()) {
+            if (player.isSpectator() || player.isCreative()) {
+                continue;
+            }
+            String id = RimsParticipantIds.of(player);
+            if (office.admitMidRound(id)) {
+                LOGGER.info("[RIMS] mid-round registration: {}", id);
+            }
+        }
+    }
+
     private static void retryPendingRestore(RimsTickHost tickHost, ServerPlayer player) {
         if (player == null) {
             return;
