@@ -2,6 +2,7 @@ package cn.rims.core.dim;
 
 import cn.rims.core.RimsCorePlugin;
 import org.bukkit.Bukkit;
+import org.bukkit.GameRules;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
@@ -77,9 +78,29 @@ public final class DimensionManager {
 
         if (world != null) {
             world.setAutoSave(false);
+            boolean firstAttach = !managedArenas.containsKey(worldName);
             managedArenas.put(worldName, type);
+            applyArenaDefaults(world, firstAttach);
         }
         return world;
+    }
+
+    /**
+     * 统一锁定所有 RIMS 场地世界默认规则：禁自然刷怪、锁定正午白天与晴天。
+     * （SWON 灾害如酸雨/雷暴/尸潮等会在灾害触发期间按需临时修改天气或时间）
+     */
+    private void applyArenaDefaults(World world, boolean syncMultiverse) {
+        world.setGameRule(GameRules.SPAWN_MOBS, false);
+        world.setGameRule(GameRules.ADVANCE_TIME, false);
+        world.setGameRule(GameRules.ADVANCE_WEATHER, false);
+        world.setTime(6000L);
+        world.setStorm(false);
+        world.setThundering(false);
+        if (syncMultiverse) {
+            String name = world.getName();
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "mv entity-spawn-config modify " + name + " monster set spawn false");
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "mv modify " + name + " set allow-weather false");
+        }
     }
 
     public void forgetArenaWorld(String worldName) {
