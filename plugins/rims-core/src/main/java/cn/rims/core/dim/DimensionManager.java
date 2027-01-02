@@ -99,6 +99,7 @@ public final class DimensionManager {
         if (syncMultiverse) {
             String name = world.getName();
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "mv entity-spawn-config modify " + name + " monster set spawn false");
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "mv entity-spawn-config modify " + name + " animal set spawn false");
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "mv modify " + name + " set allow-weather false");
         }
     }

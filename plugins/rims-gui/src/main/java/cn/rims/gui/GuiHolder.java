@@ -7,6 +7,8 @@ public final class GuiHolder implements InventoryHolder {
     public enum ViewType {
         DASHBOARD,
         GAME_MENU,
+        LAYOUT_SELECT,
+        LAYOUT_EDITOR,
         CONFIG_EDITOR,
         GAME_ACTIONS,
         LIST_EDITOR,

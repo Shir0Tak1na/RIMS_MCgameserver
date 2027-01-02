@@ -23,6 +23,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
@@ -57,6 +58,7 @@ public final class RimsGuiManager implements Listener {
     private record PluginCard(String pluginName, String displayName, Material icon, GameId gameId, int slot) {}
     private record ActionButton(int slot, Material icon, String title, NamedTextColor color, String command, String desc) {}
     private record KitTarget(int slot, String label, String configPath, Material icon) {}
+    private record LayoutSlotItem(String itemKey, int defaultSlot, Material icon, String label, int amount) {}
 
     private enum ChatEditMode {
         SCALAR,
@@ -215,12 +217,141 @@ public final class RimsGuiManager implements Listener {
         putGameMenuBtn(inv, 15, Material.STICK, "击退小游戏 (FBO)", NamedTextColor.YELLOW, GameId.FBO, "fbo", "击退棒与弓箭高空擂台混战");
         putGameMenuBtn(inv, 16, Material.GOLDEN_APPLE, "天坑 (The Pit)", NamedTextColor.GREEN, null, "pit", "随时直入 · 升级 / 商店 / 转生");
 
+        inv.setItem(8, makeItem(Material.ANVIL, "编辑默认 Kit 物品栏顺序", NamedTextColor.AQUA, List.of(
+            Component.text("自定义 Duel 各模式与 FBO 的个人快捷栏排布", NamedTextColor.GRAY),
+            Component.text("所有玩家均可自由拖拽排序并永久保存", NamedTextColor.GRAY),
+            Component.empty(),
+            Component.text("▸ 点击打开个人布局编辑器", NamedTextColor.GREEN)
+        )));
+
         inv.setItem(22, makeItem(Material.BARRIER, "退出当前报名 / 关闭", NamedTextColor.RED, List.of(
             Component.text("▸ 左键：退出当前候场报名", NamedTextColor.YELLOW),
             Component.text("▸ 右键：关闭菜单", NamedTextColor.GRAY)
         )));
 
         player.openInventory(inv);
+    }
+
+    // ==================== 0.5 个人 Kit 物品栏顺序编辑器（面向所有玩家） ====================
+
+    public void openLayoutSelect(Player player) {
+        GuiHolder holder = new GuiHolder(GuiHolder.ViewType.LAYOUT_SELECT, null, 0);
+        Inventory inv = Bukkit.createInventory(holder, 27, Component.text("选择要编辑的 Kit 物品栏顺序", NamedTextColor.DARK_AQUA, TextDecoration.BOLD));
+        holder.bind(inv);
+
+        for (int i = 0; i < 27; i++) inv.setItem(i, fillerGlass());
+
+        putLayoutSelectBtn(inv, 10, Material.IRON_SWORD, "Duel: Classic 布局", NamedTextColor.WHITE, "duel_classic", "铁剑 / 铁斧 / 牛排");
+        putLayoutSelectBtn(inv, 11, Material.DIAMOND_SWORD, "Duel: BuildUHC 布局", NamedTextColor.AQUA, "duel_builduhc", "钻剑 / 弓 / 镐 / 圆石 / 水岩浆 / 金苹果 / 箭");
+        putLayoutSelectBtn(inv, 12, Material.BOW, "Duel: Archer 布局", NamedTextColor.GOLD, "duel_archer", "无限弓 / 牛排 / 箭");
+        putLayoutSelectBtn(inv, 13, Material.CROSSBOW, "Duel: Crossbow 诸葛连弩布局", NamedTextColor.LIGHT_PURPLE, "duel_crossbow", "诸葛连弩 / 石剑 / 石镐 / 金苹果 / 珍珠 / 筑墙砖 / 箭");
+        putLayoutSelectBtn(inv, 15, Material.STICK, "FBO 击退小游戏布局", NamedTextColor.YELLOW, "fbo", "击退棒 / 冲击弓 / 剪刀 / 羊毛");
+
+        inv.setItem(22, makeItem(Material.ARROW, "返回游戏菜单", NamedTextColor.AQUA, List.of()));
+        player.openInventory(inv);
+    }
+
+    private void putLayoutSelectBtn(Inventory inv, int slot, Material icon, String title, NamedTextColor color, String layoutKey, String desc) {
+        ItemStack item = makeItem(icon, title, color, List.of(
+            Component.text("包含物品：" + desc, NamedTextColor.GRAY),
+            Component.empty(),
+            Component.text("▸ 点击拖拽编辑 1~9 号快捷栏顺序", NamedTextColor.GREEN)
+        ));
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            meta.getPersistentDataContainer().set(configPathKey, PersistentDataType.STRING, layoutKey);
+            item.setItemMeta(meta);
+        }
+        inv.setItem(slot, item);
+    }
+
+    public void openLayoutEditor(Player player, String layoutKey) {
+        List<LayoutSlotItem> defs = layoutItemsFor(layoutKey);
+        if (defs.isEmpty()) {
+            openLayoutSelect(player);
+            return;
+        }
+        GuiHolder holder = new GuiHolder(GuiHolder.ViewType.LAYOUT_EDITOR, null, layoutKey, 0);
+        Inventory inv = Bukkit.createInventory(holder, 18, Component.text(
+            "拖拽排序 (1~9 号栏) · " + layoutKey, NamedTextColor.DARK_GREEN, TextDecoration.BOLD
+        ));
+        holder.bind(inv);
+
+        // 下排 9~17 为锁定工具栏
+        for (int s = 9; s < 18; s++) inv.setItem(s, fillerGlass());
+
+        // 上排 0~8 对应玩家 1~9 号快捷栏，按当前已保存顺序摆入预览物品
+        for (LayoutSlotItem def : defs) {
+            int slot = Math.clamp(core.layouts().slotOf(player.getUniqueId(), layoutKey, def.itemKey(), def.defaultSlot()), 0, 8);
+            while (inv.getItem(slot) != null) {
+                slot = (slot + 1) % 9;
+            }
+            ItemStack preview = new ItemStack(def.icon(), def.amount());
+            ItemMeta meta = preview.getItemMeta();
+            if (meta != null) {
+                meta.displayName(Component.text(def.label(), NamedTextColor.AQUA, TextDecoration.BOLD).decoration(TextDecoration.ITALIC, false));
+                meta.lore(List.of(
+                    Component.text("直接在上排 1~9 格自由拖拽调整顺序", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false),
+                    Component.text("调整完请点击下方「保存布局」", NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false)
+                ));
+                meta.getPersistentDataContainer().set(configPathKey, PersistentDataType.STRING, def.itemKey());
+                preview.setItemMeta(meta);
+            }
+            inv.setItem(slot, preview);
+        }
+
+        inv.setItem(11, makeItem(Material.EMERALD, "保存当前布局", NamedTextColor.GREEN, List.of(
+            Component.text("将上排 1~9 格顺序保存为你的个人专属布局", NamedTextColor.GRAY)
+        )));
+        inv.setItem(13, makeItem(Material.BARRIER, "恢复默认顺序", NamedTextColor.RED, List.of(
+            Component.text("重置该模式为系统默认快捷栏顺序", NamedTextColor.GRAY)
+        )));
+        inv.setItem(15, makeItem(Material.ARROW, "返回布局选择", NamedTextColor.AQUA, List.of()));
+
+        player.openInventory(inv);
+    }
+
+    private static List<LayoutSlotItem> layoutItemsFor(String layoutKey) {
+        return switch (layoutKey) {
+            case "duel_classic" -> List.of(
+                new LayoutSlotItem("sword", 0, Material.IRON_SWORD, "铁剑", 1),
+                new LayoutSlotItem("axe", 1, Material.IRON_AXE, "铁斧", 1),
+                new LayoutSlotItem("steak", 2, Material.COOKED_BEEF, "牛排 ×16", 16)
+            );
+            case "duel_builduhc" -> List.of(
+                new LayoutSlotItem("sword", 0, Material.DIAMOND_SWORD, "钻石剑", 1),
+                new LayoutSlotItem("bow", 1, Material.BOW, "弓", 1),
+                new LayoutSlotItem("pickaxe", 2, Material.DIAMOND_PICKAXE, "钻石镐", 1),
+                new LayoutSlotItem("blocks", 3, Material.COBBLESTONE, "圆石 ×64", 64),
+                new LayoutSlotItem("water", 4, Material.WATER_BUCKET, "水桶", 1),
+                new LayoutSlotItem("lava", 5, Material.LAVA_BUCKET, "岩浆桶", 1),
+                new LayoutSlotItem("gapple", 6, Material.GOLDEN_APPLE, "金苹果 ×6", 6),
+                new LayoutSlotItem("arrows", 7, Material.ARROW, "箭 ×32", 32)
+            );
+            case "duel_archer" -> List.of(
+                new LayoutSlotItem("bow", 0, Material.BOW, "力量无限弓", 1),
+                new LayoutSlotItem("steak", 1, Material.COOKED_BEEF, "牛排 ×16", 16),
+                new LayoutSlotItem("arrows", 8, Material.ARROW, "箭 ×1", 1)
+            );
+            case "duel_crossbow" -> List.of(
+                new LayoutSlotItem("crossbow", 0, Material.CROSSBOW, "诸葛连弩 (32发)", 1),
+                new LayoutSlotItem("sword", 1, Material.STONE_SWORD, "锋利石剑", 1),
+                new LayoutSlotItem("pickaxe", 2, Material.STONE_PICKAXE, "效率 V 石镐", 1),
+                new LayoutSlotItem("gapple", 3, Material.GOLDEN_APPLE, "金苹果 ×3", 3),
+                new LayoutSlotItem("pearl", 4, Material.ENDER_PEARL, "末影珍珠 ×3", 3),
+                new LayoutSlotItem("wall_brick", 5, Material.NETHER_BRICK, "筑墙砖 ×5", 5),
+                new LayoutSlotItem("arrow1", 6, Material.ARROW, "普通箭 #1 (×64)", 64),
+                new LayoutSlotItem("arrow2", 7, Material.ARROW, "普通箭 #2 (×64)", 64),
+                new LayoutSlotItem("arrow3", 8, Material.ARROW, "普通箭 #3 (×64)", 64)
+            );
+            case "fbo" -> List.of(
+                new LayoutSlotItem("stick", 0, Material.STICK, "击退棒", 1),
+                new LayoutSlotItem("bow", 1, Material.BOW, "冲击弓", 1),
+                new LayoutSlotItem("shears", 2, Material.SHEARS, "效率剪刀", 1),
+                new LayoutSlotItem("wool", 3, Material.WHITE_WOOL, "白色羊毛 ×64", 64)
+            );
+            default -> List.of();
+        };
     }
 
     private void putGameMenuBtn(Inventory inv, int slot, Material icon, String title, NamedTextColor color, GameId gameId, String actionTag, String desc) {
@@ -642,10 +773,42 @@ public final class RimsGuiManager implements Listener {
     // ==================== 事件分发 ====================
 
     @EventHandler
+    public void onInventoryDrag(InventoryDragEvent event) {
+        if (!(event.getView().getTopInventory().getHolder() instanceof GuiHolder holder)) return;
+        if (holder.viewType() != GuiHolder.ViewType.LAYOUT_EDITOR) {
+            event.setCancelled(true);
+            return;
+        }
+        // 布局编辑器仅允许在上排 0..8 拖拽
+        for (int rawSlot : event.getRawSlots()) {
+            if (rawSlot < 0 || rawSlot >= 9) {
+                event.setCancelled(true);
+                return;
+            }
+        }
+    }
+
+    @EventHandler
     public void onInventoryClick(InventoryClickEvent event) {
         if (!(event.getWhoClicked() instanceof Player player)) return;
         Inventory top = event.getView().getTopInventory();
         if (!(top.getHolder() instanceof GuiHolder holder)) return;
+
+        // 布局编辑器允许在上排 0..8 自由左键拖拽排序（严禁 Shift 转移或跨到玩家背包）
+        if (holder.viewType() == GuiHolder.ViewType.LAYOUT_EDITOR) {
+            int rawSlot = event.getRawSlot();
+            if (rawSlot >= 0 && rawSlot < 9) {
+                if (event.isShiftClick() || event.getClick() == ClickType.NUMBER_KEY || event.getClick() == ClickType.SWAP_OFFHAND
+                    || event.getClick() == ClickType.DROP || event.getClick() == ClickType.CONTROL_DROP) {
+                    event.setCancelled(true);
+                }
+                return;
+            }
+            event.setCancelled(true);
+            if (event.getClickedInventory() != top) return;
+            handleLayoutEditorToolbar(player, holder, top, rawSlot);
+            return;
+        }
 
         event.setCancelled(true);
         if (event.getClickedInventory() != top) return;
@@ -661,6 +824,7 @@ public final class RimsGuiManager implements Listener {
         switch (holder.viewType()) {
             case DASHBOARD -> handleDashboardClick(player, slot, click);
             case GAME_MENU -> handleGameMenuClick(player, slot, clicked, click);
+            case LAYOUT_SELECT -> handleLayoutSelectClick(player, slot, clicked);
             case CONFIG_EDITOR -> handleConfigClick(player, holder, slot, clicked, click);
             case GAME_ACTIONS -> handleActionsClick(player, holder, slot, clicked);
             case LIST_EDITOR -> handleListClick(player, holder, slot, clicked, click);
@@ -670,7 +834,50 @@ public final class RimsGuiManager implements Listener {
         }
     }
 
+    private void handleLayoutSelectClick(Player player, int slot, ItemStack clicked) {
+        if (slot == 22) {
+            openGameMenu(player);
+            return;
+        }
+        if (!clicked.hasItemMeta()) return;
+        String layoutKey = clicked.getItemMeta().getPersistentDataContainer().get(configPathKey, PersistentDataType.STRING);
+        if (layoutKey != null) {
+            openLayoutEditor(player, layoutKey);
+        }
+    }
+
+    private void handleLayoutEditorToolbar(Player player, GuiHolder holder, Inventory top, int slot) {
+        String layoutKey = holder.extraPath();
+        if (layoutKey == null) return;
+        player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.6f, 1.2f);
+        if (slot == 11) {
+            Map<String, Integer> map = new java.util.HashMap<>();
+            for (int i = 0; i < 9; i++) {
+                ItemStack st = top.getItem(i);
+                if (st != null && st.hasItemMeta()) {
+                    String k = st.getItemMeta().getPersistentDataContainer().get(configPathKey, PersistentDataType.STRING);
+                    if (k != null) {
+                        map.put(k, i);
+                    }
+                }
+            }
+            core.layouts().setLayout(player.getUniqueId(), layoutKey, map);
+            player.sendMessage(Component.text("[RIMS] 已保存你的个人布局：" + layoutKey + "（下次开局自动生效）！", NamedTextColor.GREEN));
+            openLayoutSelect(player);
+        } else if (slot == 13) {
+            core.layouts().resetLayout(player.getUniqueId(), layoutKey);
+            player.sendMessage(Component.text("[RIMS] 已将 " + layoutKey + " 恢复为默认快捷栏顺序。", NamedTextColor.YELLOW));
+            openLayoutEditor(player, layoutKey);
+        } else if (slot == 15) {
+            openLayoutSelect(player);
+        }
+    }
+
     private void handleGameMenuClick(Player player, int slot, ItemStack clicked, ClickType click) {
+        if (slot == 8) {
+            openLayoutSelect(player);
+            return;
+        }
         if (slot == 22) {
             player.closeInventory();
             if (!click.isRightClick()) {
@@ -1355,8 +1562,8 @@ public final class RimsGuiManager implements Listener {
             case "plan.default-lobby-seconds" -> "默认报名倒计时时长（秒）";
 
             // 通用玩法项
-            case "lobby-time-seconds" -> "开局前报名大厅倒计时时长（秒）";
-            case "signup-time-seconds" -> "1v1 单挑报名倒计时时长（秒）";
+            case "lobby-time-seconds" -> "本玩法报名倒计时（秒；0 = 跟随 RIMSCore 默认值）";
+            case "signup-time-seconds" -> "1v1 单挑报名倒计时（秒；0 = 跟随 RIMSCore 默认值）";
             case "min-players" -> "本玩法最少开局人数";
             case "max-players" -> "本玩法单局人数上限";
             case "void-y" -> "掉落判负 / 判死的虚空 Y 高度";
@@ -1614,8 +1821,9 @@ public final class RimsGuiManager implements Listener {
         List<String> keys = new ArrayList<>();
         for (String key : cfg.getKeys(true)) {
             if (cfg.isConfigurationSection(key)) continue;
-            // 过滤掉由专用子面板管理的底层序列化字段
+            // 过滤掉由专用子面板管理的底层序列化字段与重复的 kit 开关
             if ("RIMSSwon".equals(pluginName) && key.startsWith("disasters.")) continue;
+            if (key.equals("kit.enabled") || key.endsWith(".kit.enabled") || key.startsWith("lobby-kit.")) continue;
             if (key.endsWith(".contents") || key.endsWith(".armor") || key.endsWith(".offhand")) continue;
             keys.add(key);
         }

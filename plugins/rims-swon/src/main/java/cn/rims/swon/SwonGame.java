@@ -120,7 +120,7 @@ public final class SwonGame implements RimsGame, Listener {
     }
 
     public boolean startLobby() {
-        int ticks = Math.max(1, plugin.getConfig().getInt("lobby-time-seconds", 60)) * 20;
+        int ticks = core.plan().resolveLobbySeconds(plugin.getConfig().getInt("lobby-time-seconds", 0)) * 20;
         return core.plan().open(PlanRequest.signup(GameId.SWON, true, ticks, 0));
     }
 

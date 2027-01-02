@@ -1,5 +1,6 @@
 # R.I.M.S. 1v1 Duel Configuration
-signup-time-seconds: 60
+# 0 = 跟随 RIMSCore 默认报名倒计时 (plan.default-lobby-seconds)
+signup-time-seconds: 0
 freeze-countdown-seconds: 3
 match-timeout-seconds: 600
 heal-on-kill: true

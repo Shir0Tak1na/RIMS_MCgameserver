@@ -118,7 +118,7 @@ public final class ColorPartyGame implements RimsGame, Listener {
      * 正常开启报名（mode1, parallel=0：先建棋盘，就绪后开始 60 秒倒计时）。
      */
     public boolean startSignup() {
-        int ticks = Math.max(1, plugin.getConfig().getInt("lobby-time-seconds", 60)) * 20;
+        int ticks = core.plan().resolveLobbySeconds(plugin.getConfig().getInt("lobby-time-seconds", 0)) * 20;
         this.testMode = false;
         return core.plan().open(PlanRequest.signup(GameId.COLORPARTY, false, ticks, 400));
     }

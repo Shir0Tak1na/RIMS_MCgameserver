@@ -120,7 +120,7 @@ public final class DuelGame implements RimsGame, Listener {
             return false;
         }
         this.pendingMode = selectedMode;
-        int ticks = Math.max(1, plugin.getConfig().getInt("signup-time-seconds", 60)) * 20;
+        int ticks = core.plan().resolveLobbySeconds(plugin.getConfig().getInt("signup-time-seconds", 0)) * 20;
         return core.plan().open(PlanRequest.signup(GameId.DUEL, true, ticks, 0));
     }
 
@@ -454,7 +454,9 @@ public final class DuelGame implements RimsGame, Listener {
                     new ItemStack(Material.IRON_BOOTS), new ItemStack(Material.IRON_LEGGINGS),
                     new ItemStack(Material.IRON_CHESTPLATE), new ItemStack(Material.IRON_HELMET)
                 });
-                p.getInventory().addItem(new ItemStack(Material.IRON_SWORD), new ItemStack(Material.IRON_AXE), new ItemStack(Material.COOKED_BEEF, 16));
+                core.layouts().placeItem(p, "duel_classic", "sword", 0, new ItemStack(Material.IRON_SWORD));
+                core.layouts().placeItem(p, "duel_classic", "axe", 1, new ItemStack(Material.IRON_AXE));
+                core.layouts().placeItem(p, "duel_classic", "steak", 2, new ItemStack(Material.COOKED_BEEF, 16));
                 p.getInventory().setItemInOffHand(new ItemStack(Material.SHIELD));
             }
             case SUMO -> {
@@ -465,12 +467,14 @@ public final class DuelGame implements RimsGame, Listener {
                     new ItemStack(Material.DIAMOND_BOOTS), new ItemStack(Material.DIAMOND_LEGGINGS),
                     new ItemStack(Material.DIAMOND_CHESTPLATE), new ItemStack(Material.DIAMOND_HELMET)
                 });
-                p.getInventory().addItem(
-                    new ItemStack(Material.DIAMOND_SWORD), new ItemStack(Material.BOW),
-                    new ItemStack(Material.DIAMOND_PICKAXE), new ItemStack(Material.COBBLESTONE, 64),
-                    new ItemStack(Material.WATER_BUCKET), new ItemStack(Material.LAVA_BUCKET),
-                    new ItemStack(Material.GOLDEN_APPLE, 6), new ItemStack(Material.ARROW, 32)
-                );
+                core.layouts().placeItem(p, "duel_builduhc", "sword", 0, new ItemStack(Material.DIAMOND_SWORD));
+                core.layouts().placeItem(p, "duel_builduhc", "bow", 1, new ItemStack(Material.BOW));
+                core.layouts().placeItem(p, "duel_builduhc", "pickaxe", 2, new ItemStack(Material.DIAMOND_PICKAXE));
+                core.layouts().placeItem(p, "duel_builduhc", "blocks", 3, new ItemStack(Material.COBBLESTONE, 64));
+                core.layouts().placeItem(p, "duel_builduhc", "water", 4, new ItemStack(Material.WATER_BUCKET));
+                core.layouts().placeItem(p, "duel_builduhc", "lava", 5, new ItemStack(Material.LAVA_BUCKET));
+                core.layouts().placeItem(p, "duel_builduhc", "gapple", 6, new ItemStack(Material.GOLDEN_APPLE, 6));
+                core.layouts().placeItem(p, "duel_builduhc", "arrows", 7, new ItemStack(Material.ARROW, 32));
             }
             case ARCHER -> {
                 p.getInventory().setArmorContents(new ItemStack[]{
@@ -485,7 +489,9 @@ public final class DuelGame implements RimsGame, Listener {
                     bm.setUnbreakable(true);
                     bow.setItemMeta(bm);
                 }
-                p.getInventory().addItem(bow, new ItemStack(Material.COOKED_BEEF, 16), new ItemStack(Material.ARROW, 1));
+                core.layouts().placeItem(p, "duel_archer", "bow", 0, bow);
+                core.layouts().placeItem(p, "duel_archer", "steak", 1, new ItemStack(Material.COOKED_BEEF, 16));
+                core.layouts().placeItem(p, "duel_archer", "arrows", 8, new ItemStack(Material.ARROW, 1));
             }
             case CROSSBOW -> {
                 Color color = isRed ? Color.fromRGB(0xB02E26) : Color.fromRGB(0x3C44AA);
@@ -494,7 +500,6 @@ public final class DuelGame implements RimsGame, Listener {
                 p.getInventory().setLeggings(dyed(Material.LEATHER_LEGGINGS, color));
                 p.getInventory().setBoots(dyed(Material.LEATHER_BOOTS, color));
 
-                // 优先从 RIMSLoot 获取原版诸葛连弩与筑墙砖，未安装时退化为快速装填连弩与砖块
                 ItemStack xbow = DuelLootBridge.createArtifact("repeater_crossbow");
                 if (xbow == null) {
                     xbow = new ItemStack(Material.CROSSBOW);
@@ -525,15 +530,15 @@ public final class DuelGame implements RimsGame, Listener {
                 } else {
                     wallBrick = new ItemStack(Material.BRICKS, 64);
                 }
-                p.getInventory().addItem(
-                    xbow, sword, pick,
-                    new ItemStack(Material.GOLDEN_APPLE, 3),
-                    new ItemStack(Material.ENDER_PEARL, 3),
-                    wallBrick,
-                    new ItemStack(Material.ARROW, 64),
-                    new ItemStack(Material.ARROW, 64),
-                    new ItemStack(Material.ARROW, 64)
-                );
+                core.layouts().placeItem(p, "duel_crossbow", "crossbow", 0, xbow);
+                core.layouts().placeItem(p, "duel_crossbow", "sword", 1, sword);
+                core.layouts().placeItem(p, "duel_crossbow", "pickaxe", 2, pick);
+                core.layouts().placeItem(p, "duel_crossbow", "gapple", 3, new ItemStack(Material.GOLDEN_APPLE, 3));
+                core.layouts().placeItem(p, "duel_crossbow", "pearl", 4, new ItemStack(Material.ENDER_PEARL, 3));
+                core.layouts().placeItem(p, "duel_crossbow", "wall_brick", 5, wallBrick);
+                core.layouts().placeItem(p, "duel_crossbow", "arrow1", 6, new ItemStack(Material.ARROW, 64));
+                core.layouts().placeItem(p, "duel_crossbow", "arrow2", 7, new ItemStack(Material.ARROW, 64));
+                core.layouts().placeItem(p, "duel_crossbow", "arrow3", 8, new ItemStack(Material.ARROW, 64));
             }
         }
     }

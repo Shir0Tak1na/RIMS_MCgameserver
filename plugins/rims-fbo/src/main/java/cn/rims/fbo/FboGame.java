@@ -136,7 +136,7 @@ public final class FboGame implements RimsGame, Listener {
     public boolean startSignup(Mode mode) {
         this.pendingMode = mode;
         this.pendingDebugMode = false;
-        int ticks = Math.max(1, plugin.getConfig().getInt("lobby-time-seconds", 60)) * 20;
+        int ticks = core.plan().resolveLobbySeconds(plugin.getConfig().getInt("lobby-time-seconds", 0)) * 20;
         return core.plan().open(PlanRequest.signup(GameId.FBO, true, ticks, 0));
     }
 
@@ -493,16 +493,16 @@ public final class FboGame implements RimsGame, Listener {
         }
         if (woolCount < 64) {
             player.getInventory().remove(Material.WHITE_WOOL);
-            player.getInventory().addItem(taggedItem(Material.WHITE_WOOL, 64, "wool", Map.of(), false));
+            core.layouts().placeItem(player, "fbo", "wool", 3, taggedItem(Material.WHITE_WOOL, 64, "wool", Map.of(), false));
         }
         if (!hasKitItem(player, "stick")) {
-            player.getInventory().addItem(taggedItem(Material.STICK, 1, "stick", Map.of(Enchantment.KNOCKBACK, 1), false));
+            core.layouts().placeItem(player, "fbo", "stick", 0, taggedItem(Material.STICK, 1, "stick", Map.of(Enchantment.KNOCKBACK, 1), false));
         }
         if (!hasKitItem(player, "bow")) {
-            player.getInventory().addItem(taggedItem(Material.BOW, 1, "bow", Map.of(Enchantment.PUNCH, 2), true));
+            core.layouts().placeItem(player, "fbo", "bow", 1, taggedItem(Material.BOW, 1, "bow", Map.of(Enchantment.PUNCH, 2), true));
         }
         if (!hasKitItem(player, "shears")) {
-            player.getInventory().addItem(taggedItem(Material.SHEARS, 1, "shears", Map.of(Enchantment.EFFICIENCY, 5), true));
+            core.layouts().placeItem(player, "fbo", "shears", 2, taggedItem(Material.SHEARS, 1, "shears", Map.of(Enchantment.EFFICIENCY, 5), true));
         }
     }
 

@@ -8,6 +8,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.event.entity.CreatureSpawnEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.FoodLevelChangeEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
@@ -58,6 +59,26 @@ public final class LobbyProtectionListener implements Listener {
     public void onDamage(EntityDamageEvent event) {
         if (!(event.getEntity() instanceof Player p) || !inLobby(p)) return;
         if (core.getConfig().getBoolean("lobby.protect.prevent-damage", true)) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onNaturalCreatureSpawn(CreatureSpawnEvent event) {
+        String worldName = event.getLocation().getWorld().getName();
+        String lobbyWorld = core.getConfig().getString("lobby.world", "lobby");
+        boolean managed = worldName.equals(lobbyWorld)
+            || core.dimensions().managedArenas().containsKey(worldName)
+            || worldName.endsWith("_arena");
+        if (!managed) return;
+
+        // 仅允许插件/命令/刷怪蛋显式生成（如 SWON 尸潮），屏蔽一切自然刷怪、区块生成小动物、巡逻队、幻翼与流浪商人
+        CreatureSpawnEvent.SpawnReason reason = event.getSpawnReason();
+        if (reason != CreatureSpawnEvent.SpawnReason.CUSTOM
+            && reason != CreatureSpawnEvent.SpawnReason.COMMAND
+            && reason != CreatureSpawnEvent.SpawnReason.SPAWNER_EGG
+            && reason != CreatureSpawnEvent.SpawnReason.DISPENSE_EGG
+            && reason != CreatureSpawnEvent.SpawnReason.SHOULDER_ENTITY) {
             event.setCancelled(true);
         }
     }

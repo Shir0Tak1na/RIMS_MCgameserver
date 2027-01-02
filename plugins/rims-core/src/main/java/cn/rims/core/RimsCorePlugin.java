@@ -1,6 +1,7 @@
 package cn.rims.core;
 
 import cn.rims.core.command.RimsCommands;
+import cn.rims.core.config.PlayerLayoutService;
 import cn.rims.core.config.ReloadRegistry;
 import cn.rims.core.dim.DimensionManager;
 import cn.rims.core.game.GameRegistry;
@@ -48,6 +49,7 @@ public final class RimsCorePlugin extends JavaPlugin implements Listener {
     private PlayerCleanupService cleanupService;
     private ReloadRegistry reloadRegistry;
     private PlaceholderRegistry placeholderRegistry;
+    private PlayerLayoutService layoutService;
     private BukkitTask planTickTask;
 
     public static RimsCorePlugin get() {
@@ -75,6 +77,7 @@ public final class RimsCorePlugin extends JavaPlugin implements Listener {
         this.cleanupService = new PlayerCleanupService(this);
         this.reloadRegistry = new ReloadRegistry();
         this.placeholderRegistry = new PlaceholderRegistry();
+        this.layoutService = new PlayerLayoutService(this);
 
         registerBuiltInPlaceholders();
         reloadRegistry.register("RIMSCore", this::reloadConfig);
@@ -186,4 +189,5 @@ public final class RimsCorePlugin extends JavaPlugin implements Listener {
     public PlayerCleanupService cleanup() { return cleanupService; }
     public ReloadRegistry reloads() { return reloadRegistry; }
     public PlaceholderRegistry placeholders() { return placeholderRegistry; }
+    public PlayerLayoutService layouts() { return layoutService; }
 }

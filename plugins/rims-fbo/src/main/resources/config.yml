@@ -1,5 +1,6 @@
 # R.I.M.S. Force Back Others Configuration
-lobby-time-seconds: 60
+# 0 = 跟随 RIMSCore 默认报名倒计时 (plan.default-lobby-seconds)
+lobby-time-seconds: 0
 min-players: 2
 max-players: 8
 to-top-duration-seconds: 180

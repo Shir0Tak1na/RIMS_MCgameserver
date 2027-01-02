@@ -140,7 +140,7 @@ public final class PubbGame implements RimsGame, Listener {
     public PubbItemSystem items() { return itemSystem; }
 
     public boolean startSignup() {
-        int ticks = Math.max(1, plugin.getConfig().getInt("lobby-time-seconds", 60)) * 20;
+        int ticks = core.plan().resolveLobbySeconds(plugin.getConfig().getInt("lobby-time-seconds", 0)) * 20;
         return core.plan().open(PlanRequest.signup(GameId.PUBB, true, ticks, 400));
     }
 

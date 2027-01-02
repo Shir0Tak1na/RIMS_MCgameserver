@@ -35,6 +35,17 @@ public final class PlanManager {
         this.prepareTimeoutTicks = Math.max(20, core.getConfig().getInt("plan.prepare-timeout-ticks", 2400));
     }
 
+    public int defaultLobbySeconds() {
+        return Math.max(1, core.getConfig().getInt("plan.default-lobby-seconds", 60));
+    }
+
+    /**
+     * 若玩法自身配置 <= 0，则自动跟随 RIMSCore 的 plan.default-lobby-seconds。
+     */
+    public int resolveLobbySeconds(int overrideSeconds) {
+        return overrideSeconds > 0 ? overrideSeconds : defaultLobbySeconds();
+    }
+
     public Optional<PlanContext> current() {
         return activePlans.values().stream().findFirst();
     }
