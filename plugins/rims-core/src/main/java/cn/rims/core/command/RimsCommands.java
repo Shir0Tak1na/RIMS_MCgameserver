@@ -21,6 +21,19 @@ import java.util.List;
 public final class RimsCommands {
     private RimsCommands() {}
 
+    public static LiteralCommandNode<CommandSourceStack> buildLobbyShortcut(RimsCorePlugin core, String alias) {
+        return Commands.literal(alias)
+            .executes(ctx -> {
+                if (ctx.getSource().getSender() instanceof Player player) {
+                    core.signup().leave(player);
+                    core.cleanup().returnToLobbyOrDefer(player.getUniqueId(), true);
+                    player.sendMessage(Component.text("[RIMS] 已返回大厅。", NamedTextColor.GREEN));
+                }
+                return Command.SINGLE_SUCCESS;
+            })
+            .build();
+    }
+
     public static LiteralCommandNode<CommandSourceStack> build(RimsCorePlugin core) {
         return Commands.literal("rims")
             .then(Commands.literal("signup")

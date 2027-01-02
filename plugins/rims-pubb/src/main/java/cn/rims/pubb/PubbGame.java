@@ -10,14 +10,17 @@ import cn.rims.core.plan.PlanRequest;
 import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.format.TextDecoration;
+import net.kyori.adventure.title.Title;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.GameRules;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
-import org.bukkit.WorldBorder;
+import org.bukkit.block.Block;
+import org.bukkit.block.Chest;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.TNTPrimed;
@@ -26,17 +29,23 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
+import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.inventory.meta.Damageable;
 import org.bukkit.inventory.meta.FireworkMeta;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
+import java.time.Duration;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
@@ -86,6 +95,8 @@ public final class PubbGame implements RimsGame, Listener {
     private final Set<UUID> participants = new HashSet<>();
     private final Set<UUID> alivePlayers = new HashSet<>();
     private final Set<UUID> fallImmune = new HashSet<>();
+    private final Map<UUID, Location> deathLocations = new HashMap<>();
+    private final List<Location> corpseBoxes = new ArrayList<>();
     private BossBar zoneBar;
 
     public PubbGame(PubbPlugin plugin, RimsCorePlugin core, PubbItemSystem itemSystem) {
@@ -228,6 +239,8 @@ public final class PubbGame implements RimsGame, Listener {
         participants.clear();
         alivePlayers.clear();
         fallImmune.clear();
+        deathLocations.clear();
+        clearCorpseBoxes();
         this.soloMode = players.size() == 1;
         this.dropElapsedTicks = 0;
         this.finalWaiting = false;
@@ -273,6 +286,7 @@ public final class PubbGame implements RimsGame, Listener {
         hideZoneBar();
         itemSystem.clearAllTraps();
         lootEngine.clearPlacedBoxes();
+        clearCorpseBoxes();
         zoneEngine.reset();
 
         World world = Bukkit.getWorld(PubbMapGenerator.WORLD_NAME);
@@ -288,6 +302,7 @@ public final class PubbGame implements RimsGame, Listener {
         participants.clear();
         alivePlayers.clear();
         fallImmune.clear();
+        deathLocations.clear();
         core.dimensions().evacuateWorld(PubbMapGenerator.WORLD_NAME);
         core.music().stopAll();
 
@@ -454,11 +469,89 @@ public final class PubbGame implements RimsGame, Listener {
         if (state.code < State.AIRDROP.code || state == State.SETTLING) return;
         Player victim = event.getPlayer();
         if (!alivePlayers.remove(victim.getUniqueId())) return;
-        victim.setGameMode(GameMode.SPECTATOR);
+
+        Location deathLoc = victim.getLocation().clone();
+        // 原版尸体箱（data/pubb/function/death/box）：落地处放置 27 格尸体箱，溢出背包后 14 格掉在箱子上方
+        spawnCorpseBox(victim, deathLoc, event);
+
+        // 若掉入虚空，将旁观复活点拉回安全区上空，避免在虚空里反复坠落；否则原地变旁观
+        Location spectateLoc = deathLoc.getY() < -40.0
+            ? new Location(arenaWorld(), zoneEngine.curCenterX(), 45.0, zoneEngine.curCenterZ(), deathLoc.getYaw(), 45.0f)
+            : deathLoc;
+        deathLocations.put(victim.getUniqueId(), spectateLoc);
+
         Bukkit.broadcast(Component.text(
             "[PUBB] " + victim.getName() + " 被淘汰！当前剩余 " + alivePlayers.size() + " 人。",
             NamedTextColor.RED
         ));
+    }
+
+    private void spawnCorpseBox(Player victim, Location deathLoc, PlayerDeathEvent event) {
+        World w = deathLoc.getWorld();
+        if (w == null || !w.getName().equals(PubbMapGenerator.WORLD_NAME) || deathLoc.getBlockY() < -50) {
+            return;
+        }
+        Block block = deathLoc.getBlock();
+        if (block.getType() == Material.BEDROCK || block.getType() == Material.BARRIER) {
+            return;
+        }
+        PlayerInventory inv = victim.getInventory();
+        ItemStack[] ordered = new ItemStack[41];
+        ordered[0] = inv.getHelmet();
+        ordered[1] = inv.getChestplate();
+        ordered[2] = inv.getLeggings();
+        ordered[3] = inv.getBoots();
+        ordered[4] = inv.getItemInOffHand();
+        for (int i = 0; i < 9; i++) ordered[5 + i] = inv.getItem(i);
+        for (int i = 9; i < 36; i++) ordered[5 + i] = inv.getItem(i);
+
+        boolean hasAny = false;
+        for (ItemStack s : ordered) {
+            if (s != null && !s.getType().isAir()) {
+                hasAny = true;
+                break;
+            }
+        }
+        if (!hasAny) return;
+
+        block.setType(Material.CHEST, false);
+        if (block.getState() instanceof Chest chest) {
+            chest.customName(Component.text("尸体箱 · " + victim.getName(), TextColor.color(0xFF6B6B), TextDecoration.BOLD));
+            // 先 update 提交自定义名称，再向实时 BlockState 写入物品（避免快照覆盖）
+            chest.update(true, false);
+            if (block.getState() instanceof Chest liveChest) {
+                Inventory boxInv = liveChest.getBlockInventory();
+                for (int i = 0; i < 27; i++) {
+                    ItemStack s = ordered[i];
+                    if (s != null && !s.getType().isAir()) {
+                        boxInv.setItem(i, s.clone());
+                    }
+                }
+            }
+            Location dropLoc = block.getLocation().add(0.5, 1.0, 0.5);
+            for (int i = 27; i < ordered.length; i++) {
+                ItemStack s = ordered[i];
+                if (s != null && !s.getType().isAir()) {
+                    w.dropItemNaturally(dropLoc, s.clone());
+                }
+            }
+            corpseBoxes.add(block.getLocation());
+            event.getDrops().clear();
+            inv.clear();
+        }
+    }
+
+    private void clearCorpseBoxes() {
+        for (Location loc : corpseBoxes) {
+            Block b = loc.getBlock();
+            if (b.getType() == Material.CHEST) {
+                if (b.getState() instanceof Chest chest) {
+                    chest.getBlockInventory().clear();
+                }
+                b.setType(Material.AIR, false);
+            }
+        }
+        corpseBoxes.clear();
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
@@ -476,19 +569,43 @@ public final class PubbGame implements RimsGame, Listener {
         if (participants.contains(id)) {
             alivePlayers.remove(id);
             fallImmune.remove(id);
+            deathLocations.remove(id);
             core.cleanup().markPendingReset(id);
         }
     }
 
     @EventHandler
+    public void onChangedWorld(PlayerChangedWorldEvent event) {
+        Player p = event.getPlayer();
+        UUID id = p.getUniqueId();
+        if (!participants.contains(id)) return;
+        if (!p.getWorld().getName().equals(PubbMapGenerator.WORLD_NAME)) {
+            participants.remove(id);
+            alivePlayers.remove(id);
+            fallImmune.remove(id);
+            deathLocations.remove(id);
+            if (zoneBar != null) p.hideBossBar(zoneBar);
+            PubbTraceBridge.disablePlayer(id);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST)
     public void onRespawn(PlayerRespawnEvent event) {
         Player p = event.getPlayer();
-        if (!isInCombatPhase() || !participants.contains(p.getUniqueId())) return;
-        World world = arenaWorld();
-        event.setRespawnLocation(new Location(world, zoneCenterX, 45.0, zoneCenterZ));
+        if (!isRunning() || !participants.contains(p.getUniqueId())) return;
+        Location target = deathLocations.getOrDefault(
+            p.getUniqueId(),
+            new Location(arenaWorld(), zoneEngine.curCenterX(), 45.0, zoneEngine.curCenterZ())
+        );
+        event.setRespawnLocation(target);
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
-            if (p.isOnline() && isRunning() && !alivePlayers.contains(p.getUniqueId())) {
+            if (p.isOnline() && isRunning() && participants.contains(p.getUniqueId()) && !alivePlayers.contains(p.getUniqueId())) {
                 p.setGameMode(GameMode.SPECTATOR);
+                p.showTitle(Title.title(
+                    Component.text("ELIMINATED", NamedTextColor.RED, TextDecoration.BOLD),
+                    Component.text("已切换旁观，等待本局结算（输入 /lobby 或 /hub 可提前返回）", NamedTextColor.GRAY),
+                    Title.Times.times(Duration.ofMillis(200), Duration.ofSeconds(3), Duration.ofMillis(500))
+                ));
             }
         }, 1L);
     }

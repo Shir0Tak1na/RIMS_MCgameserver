@@ -82,9 +82,11 @@ public final class RimsCorePlugin extends JavaPlugin implements Listener {
         registerBuiltInPlaceholders();
         reloadRegistry.register("RIMSCore", this::reloadConfig);
 
-        getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event ->
-            event.registrar().register(RimsCommands.build(this), "R.I.M.S. Core commands")
-        );
+        getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
+            event.registrar().register(RimsCommands.build(this), "R.I.M.S. Core commands");
+            event.registrar().register(RimsCommands.buildLobbyShortcut(this, "lobby"), "Return to R.I.M.S. lobby");
+            event.registrar().register(RimsCommands.buildLobbyShortcut(this, "hub"), "Return to R.I.M.S. lobby");
+        });
 
         Bukkit.getPluginManager().registerEvents(this, this);
         Bukkit.getPluginManager().registerEvents(new LobbyProtectionListener(this), this);

@@ -11,6 +11,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.RecipeChoice;
 import org.bukkit.inventory.ShapedRecipe;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
@@ -147,8 +148,19 @@ public final class PubbPlugin extends JavaPlugin {
             new String[]{"IGI", "CTC", "IGI"}, 'I', Material.IRON_INGOT, 'G', Material.GUNPOWDER, 'C', Material.COPPER_INGOT, 'T', Material.TNT);
         registerRecipe("recipe_cluster", itemSystem.createRocket(PubbItemSystem.RocketType.CLUSTER),
             new String[]{"GTG", "TCT", "GTG"}, 'G', Material.GUNPOWDER, 'T', Material.TNT, 'C', Material.CROSSBOW);
+        RecipeChoice.MaterialChoice coals = new RecipeChoice.MaterialChoice(Material.COAL, Material.CHARCOAL);
+        RecipeChoice.MaterialChoice pickaxes = new RecipeChoice.MaterialChoice(
+            Material.WOODEN_PICKAXE, Material.STONE_PICKAXE, Material.IRON_PICKAXE,
+            Material.GOLDEN_PICKAXE, Material.DIAMOND_PICKAXE, Material.NETHERITE_PICKAXE
+        );
         registerRecipe("recipe_trap_mine", itemSystem.createTrap(PubbItemSystem.TrapType.MINE),
-            new String[]{" G ", "GTG", " I "}, 'G', Material.GUNPOWDER, 'T', Material.TNT, 'I', Material.IRON_INGOT);
+            new String[]{"DED", "BAB", "CCC"}, 'A', Material.REDSTONE_BLOCK, 'B', Material.QUARTZ, 'C', Material.TNT, 'D', coals, 'E', Material.GUNPOWDER);
+        registerRecipe("recipe_trap_pitfall", itemSystem.createTrap(PubbItemSystem.TrapType.PITFALL),
+            new String[]{"DED", "BAB", "CCC"}, 'A', Material.REDSTONE_BLOCK, 'B', Material.QUARTZ, 'C', Material.FLINT, 'D', Material.REDSTONE_TORCH, 'E', pickaxes);
+        registerRecipe("recipe_trap_dread", itemSystem.createTrap(PubbItemSystem.TrapType.DREAD),
+            new String[]{"DED", "BAB", "CCC"}, 'A', Material.REDSTONE_BLOCK, 'B', Material.QUARTZ, 'C', Material.SLIME_BALL, 'D', Material.REDSTONE_TORCH, 'E', coals);
+        registerRecipe("recipe_trap_reveal", itemSystem.createTrap(PubbItemSystem.TrapType.REVEAL),
+            new String[]{"DDD", "BAB", "CCC"}, 'A', Material.REDSTONE_BLOCK, 'B', Material.REDSTONE_TORCH, 'C', Material.STRING, 'D', Material.QUARTZ);
         registerRecipe("recipe_tracker", itemSystem.createTracker(),
             new String[]{" R ", "RCR", " R "}, 'R', Material.REDSTONE, 'C', Material.COMPASS);
     }
@@ -159,7 +171,13 @@ public final class PubbPlugin extends JavaPlugin {
         ShapedRecipe recipe = new ShapedRecipe(key, result);
         recipe.shape(shape);
         for (int i = 0; i < ingredients.length; i += 2) {
-            recipe.setIngredient((Character) ingredients[i], (Material) ingredients[i + 1]);
+            char c = (Character) ingredients[i];
+            Object val = ingredients[i + 1];
+            if (val instanceof RecipeChoice choice) {
+                recipe.setIngredient(c, choice);
+            } else {
+                recipe.setIngredient(c, (Material) val);
+            }
         }
         Bukkit.addRecipe(recipe);
     }

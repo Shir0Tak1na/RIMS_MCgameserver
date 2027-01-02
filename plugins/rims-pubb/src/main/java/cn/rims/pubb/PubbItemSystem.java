@@ -1,22 +1,30 @@
 package cn.rims.pubb;
 
+import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Bukkit;
+import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.World;
+import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
+import org.bukkit.block.data.type.PointedDripstone;
+import org.bukkit.entity.EnderCrystal;
 import org.bukkit.entity.Fireball;
+import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
-import org.bukkit.entity.Snowball;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.ProjectileHitEvent;
+import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.bukkit.inventory.ItemStack;
@@ -28,9 +36,11 @@ import org.bukkit.util.Vector;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.EnumSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
@@ -41,7 +51,7 @@ import java.util.function.Predicate;
  * PUBB 扩展物品与异色食物系统：
  * - 63 种异色食物（21 种基础食物 × 迅食 / 丰食 / 奇食）
  * - 7 种火箭筒（铁拳 / 火焰 / 冰霜 / 引力 / 震荡 / 烟雾 / 集束）
- * - 4 种投掷式陷阱（地雷 / 冰冻 / 毒雾 / 弹射）
+ * - 4 种原版掉落布置式陷阱（地雷 / 陷坑 / 迟滞陷阱 / 显形陷阱）
  * - 6 种背包干扰工具（麒麟弓 / 侵蚀 / 整理大师 / 腐化 / EMT / 锁链）
  * - 追踪罗盘（指向最近存活敌人）
  */
@@ -79,17 +89,55 @@ public final class PubbItemSystem implements Listener {
     }
 
     public enum TrapType {
-        MINE("高爆地雷", NamedTextColor.RED),
-        FREEZE("冰冻陷阱", NamedTextColor.AQUA),
-        POISON("毒雾陷阱", NamedTextColor.DARK_GREEN),
-        LAUNCH("弹射陷阱", NamedTextColor.YELLOW);
+        MINE(
+            "地雷 | Mine", Material.RED_DYE, TextColor.color(0xFF5555), BossBar.Color.RED, 2.0, false,
+            "地雷。", "Mine.",
+            "其他非旁观玩家进入 2 格内时触发一次末影水晶爆炸。",
+            "When another non-spectator player comes within 2 blocks, triggers a single End Crystal explosion."
+        ),
+        PITFALL(
+            "陷坑 | Pitfall", Material.GREEN_DYE, TextColor.color(0x55FF55), BossBar.Color.GREEN, 3.0, false,
+            "陷坑。", "Pitfall.",
+            "其他非旁观玩家进入 3 格内时触发：以设置方块为顶层，将 7×6×7 区域清为空气，并在底部空气格铺设朝上的尖头滴水石锥。",
+            "When another non-spectator player comes within 3 blocks, clears a 7×6×7 area with the placed block at its top and fills the bottom air layer with upward-pointing dripstone tips."
+        ),
+        DREAD(
+            "迟滞陷阱 | Dread Mine", Material.BLACK_DYE, TextColor.color(0x777777), BossBar.Color.WHITE, 3.0, false,
+            "迟滞陷阱。", "Dread Mine.",
+            "其他非旁观玩家进入 3 格内时触发，使触发者获得 42 秒的黑暗、失明、挖掘疲劳与反胃。",
+            "When another non-spectator player comes within 3 blocks, inflicts 42 seconds of Darkness, Blindness, Mining Fatigue and Nausea."
+        ),
+        REVEAL(
+            "显形陷阱 | Reveal Mine", Material.WHITE_DYE, TextColor.color(0xFFFFFF), BossBar.Color.WHITE, 14.0, true,
+            "显形陷阱。", "Reveal Mine.",
+            "仅有隐身效果的玩家进入 14 格内才会触发；触发者获得 40 秒发光与缓慢 I。",
+            "Only players with the Invisibility effect can trigger it within 14 blocks; the triggering player receives 40 seconds of Glowing and Slowness I."
+        );
 
         public final String label;
-        public final NamedTextColor color;
+        public final Material material;
+        public final TextColor color;
+        public final BossBar.Color barColor;
+        public final double radius;
+        public final boolean requireInvisible;
+        public final String descZh;
+        public final String descEn;
+        public final String effectZh;
+        public final String effectEn;
 
-        TrapType(String label, NamedTextColor color) {
+        TrapType(String label, Material material, TextColor color, BossBar.Color barColor,
+                 double radius, boolean requireInvisible,
+                 String descZh, String descEn, String effectZh, String effectEn) {
             this.label = label;
+            this.material = material;
             this.color = color;
+            this.barColor = barColor;
+            this.radius = radius;
+            this.requireInvisible = requireInvisible;
+            this.descZh = descZh;
+            this.descEn = descEn;
+            this.effectZh = effectZh;
+            this.effectEn = effectEn;
         }
     }
 
@@ -120,13 +168,48 @@ public final class PubbItemSystem implements Listener {
         Material.MUTTON, Material.RABBIT, Material.COD, Material.SALMON
     );
 
-    private record DeployedTrap(Location loc, UUID owner, TrapType type, long armedAtMillis) {}
+    /** 与原数据包 data/pubb/tags/block/trap_pit_protected.json 严格一致的陷坑保护方块表。 */
+    private static final Set<Material> PITFALL_PROTECTED = EnumSet.of(
+        Material.BEDROCK, Material.BARRIER, Material.LIGHT,
+        Material.COMMAND_BLOCK, Material.CHAIN_COMMAND_BLOCK, Material.REPEATING_COMMAND_BLOCK,
+        Material.JIGSAW, Material.STRUCTURE_BLOCK, Material.STRUCTURE_VOID,
+        Material.END_PORTAL, Material.END_PORTAL_FRAME, Material.END_GATEWAY,
+        Material.CHEST, Material.ENDER_CHEST, Material.TRAPPED_CHEST, Material.BARREL,
+        Material.FURNACE, Material.BLAST_FURNACE, Material.SMOKER,
+        Material.HOPPER, Material.DISPENSER, Material.DROPPER, Material.BREWING_STAND,
+        Material.SPAWNER, Material.TRIAL_SPAWNER, Material.VAULT,
+        Material.REINFORCED_DEEPSLATE, Material.BEACON, Material.LODESTONE,
+        Material.RESPAWN_ANCHOR, Material.DECORATED_POT, Material.LECTERN,
+        Material.SHULKER_BOX, Material.WHITE_SHULKER_BOX, Material.ORANGE_SHULKER_BOX,
+        Material.MAGENTA_SHULKER_BOX, Material.LIGHT_BLUE_SHULKER_BOX, Material.YELLOW_SHULKER_BOX,
+        Material.LIME_SHULKER_BOX, Material.PINK_SHULKER_BOX, Material.GRAY_SHULKER_BOX,
+        Material.LIGHT_GRAY_SHULKER_BOX, Material.CYAN_SHULKER_BOX, Material.PURPLE_SHULKER_BOX,
+        Material.BLUE_SHULKER_BOX, Material.BROWN_SHULKER_BOX, Material.GREEN_SHULKER_BOX,
+        Material.RED_SHULKER_BOX, Material.BLACK_SHULKER_BOX
+    );
+
+    private record PendingTrapDrop(Item entity, UUID owner, TrapType type) {}
+
+    private static final class DeployedTrap {
+        final Location loc;
+        final UUID owner;
+        final TrapType type;
+        final BossBar bossBar;
+        int ageTicks = 0;
+
+        DeployedTrap(Location loc, UUID owner, TrapType type, BossBar bossBar) {
+            this.loc = loc;
+            this.owner = owner;
+            this.type = type;
+            this.bossBar = bossBar;
+        }
+    }
 
     private final PubbPlugin plugin;
     private final NamespacedKey itemKindKey;
     private final NamespacedKey itemSubtypeKey;
     private final List<DeployedTrap> traps = new ArrayList<>();
-    private final Map<UUID, TrapType> flyingTrapBalls = new ConcurrentHashMap<>();
+    private final Map<UUID, PendingTrapDrop> pendingTrapDrops = new ConcurrentHashMap<>();
     private final Map<UUID, RocketType> flyingRockets = new ConcurrentHashMap<>();
     private Predicate<Player> activeParticipantGuard = p -> false;
     private BooleanSupplier matchActiveGuard = () -> false;
@@ -150,8 +233,19 @@ public final class PubbItemSystem implements Listener {
     }
 
     public void clearAllTraps() {
+        for (DeployedTrap trap : traps) {
+            Player owner = Bukkit.getPlayer(trap.owner);
+            if (owner != null) {
+                owner.hideBossBar(trap.bossBar);
+            }
+        }
         traps.clear();
-        flyingTrapBalls.clear();
+        for (PendingTrapDrop drop : pendingTrapDrops.values()) {
+            if (drop.entity().isValid()) {
+                drop.entity().remove();
+            }
+        }
+        pendingTrapDrops.clear();
         flyingRockets.clear();
     }
 
@@ -181,11 +275,27 @@ public final class PubbItemSystem implements Listener {
     }
 
     public ItemStack createTrap(TrapType type) {
-        ItemStack stack = new ItemStack(Material.SNOWBALL, 1);
+        ItemStack stack = new ItemStack(type.material, 1);
         ItemMeta meta = stack.getItemMeta();
         if (meta != null) {
-            meta.displayName(Component.text(type.label, type.color, TextDecoration.BOLD));
-            meta.lore(List.of(Component.text("投掷部署陷阱，敌人踩中触发", NamedTextColor.GRAY)));
+            meta.displayName(Component.text(type.label, type.color, TextDecoration.BOLD).decoration(TextDecoration.ITALIC, false));
+            meta.setMaxStackSize(1);
+            meta.setEnchantmentGlintOverride(true);
+            List<Component> lore = new ArrayList<>();
+            lore.add(Component.text(type.descZh, type.color).decoration(TextDecoration.ITALIC, false));
+            lore.add(Component.text(type.descEn, type.color, TextDecoration.BOLD).decoration(TextDecoration.ITALIC, false));
+            lore.add(Component.text("作为掉落物落地后自动布置，1 秒后进入待触发状态。", type.color).decoration(TextDecoration.ITALIC, false));
+            lore.add(Component.text("Deploys automatically after landing as a dropped item and arms after 1 second.", type.color, TextDecoration.BOLD).decoration(TextDecoration.ITALIC, false));
+            lore.add(Component.text(type.effectZh, type.color).decoration(TextDecoration.ITALIC, false));
+            lore.add(Component.text(type.effectEn, type.color, TextDecoration.BOLD).decoration(TextDecoration.ITALIC, false));
+            if (type == TrapType.PITFALL) {
+                lore.add(Component.text("部分受保护的容器与功能方块不会被清除；触发后陷阱消失。", type.color).decoration(TextDecoration.ITALIC, false));
+                lore.add(Component.text("Some protected containers and functional blocks are not cleared; the trap is consumed on triggering.", type.color, TextDecoration.BOLD).decoration(TextDecoration.ITALIC, false));
+            }
+            lore.add(Component.text("设置者不会触发。", type.color).decoration(TextDecoration.ITALIC, false));
+            lore.add(Component.text("The placer cannot trigger it.", type.color, TextDecoration.BOLD).decoration(TextDecoration.ITALIC, false));
+            lore.add(Component.text("Tactic | 战术物品", TextColor.color(0xFFD166)).decoration(TextDecoration.ITALIC, false));
+            meta.lore(lore);
             meta.getPersistentDataContainer().set(itemKindKey, PersistentDataType.STRING, "trap");
             meta.getPersistentDataContainer().set(itemSubtypeKey, PersistentDataType.STRING, type.name());
             stack.setItemMeta(meta);
@@ -232,20 +342,69 @@ public final class PubbItemSystem implements Listener {
     }
 
     public void tick(List<Player> alivePlayers) {
-        // 1. 陷阱触发检测
-        long now = System.currentTimeMillis();
+        // 1. 检测丢出后落地的陷阱掉落物（原版 scan_item 逻辑：OnGround=1b 时布置为隐形标记并移除掉落物）
+        Iterator<Map.Entry<UUID, PendingTrapDrop>> dropIt = pendingTrapDrops.entrySet().iterator();
+        while (dropIt.hasNext()) {
+            PendingTrapDrop drop = dropIt.next().getValue();
+            Item entity = drop.entity();
+            if (!entity.isValid() || entity.isDead()) {
+                dropIt.remove();
+                continue;
+            }
+            if (!entity.isOnGround()) continue;
+
+            Location deployLoc = entity.getLocation().clone();
+            entity.remove();
+            dropIt.remove();
+
+            BossBar bar = BossBar.bossBar(
+                Component.text(drop.type().label, drop.type().color, TextDecoration.BOLD),
+                0.0f,
+                drop.type().barColor,
+                BossBar.Overlay.PROGRESS
+            );
+            Player owner = Bukkit.getPlayer(drop.owner());
+            if (owner != null) {
+                owner.showBossBar(bar);
+                owner.playSound(deployLoc, Sound.BLOCK_STONE_PRESSURE_PLATE_CLICK_ON, 0.8f, 1.2f);
+            }
+            traps.add(new DeployedTrap(deployLoc, drop.owner(), drop.type(), bar));
+        }
+
+        // 2. 陷阱武装（20 tick = 1 秒）与触发检测（隐蔽，不冒烟暴露位置）
         Iterator<DeployedTrap> it = traps.iterator();
         while (it.hasNext()) {
             DeployedTrap trap = it.next();
-            if (now < trap.armedAtMillis()) continue;
-            trap.loc().getWorld().spawnParticle(Particle.SMOKE, trap.loc().clone().add(0, 0.2, 0), 1, 0.1, 0.1, 0.1, 0.0);
+            trap.ageTicks++;
+            if (trap.ageTicks < 20) {
+                trap.bossBar.progress(Math.min(1.0f, trap.ageTicks / 20.0f));
+                continue;
+            }
+            if (trap.ageTicks == 20) {
+                trap.bossBar.progress(1.0f);
+            }
+
+            double radiusSq = trap.type.radius * trap.type.radius;
+            Player nearest = null;
+            double bestDistSq = Double.MAX_VALUE;
             for (Player p : alivePlayers) {
-                if (p.getUniqueId().equals(trap.owner())) continue;
-                if (p.getWorld().equals(trap.loc().getWorld()) && p.getLocation().distanceSquared(trap.loc()) <= 3.2) {
-                    triggerTrap(trap, p);
-                    it.remove();
-                    break;
+                if (p.getGameMode() == GameMode.SPECTATOR) continue;
+                if (p.getUniqueId().equals(trap.owner)) continue;
+                if (!p.getWorld().equals(trap.loc.getWorld())) continue;
+                if (trap.type.requireInvisible && !p.hasPotionEffect(PotionEffectType.INVISIBILITY)) continue;
+                double d2 = p.getLocation().distanceSquared(trap.loc);
+                if (d2 <= radiusSq && d2 < bestDistSq) {
+                    bestDistSq = d2;
+                    nearest = p;
                 }
+            }
+            if (nearest != null) {
+                triggerTrap(trap, nearest);
+                Player owner = Bukkit.getPlayer(trap.owner);
+                if (owner != null) {
+                    owner.hideBossBar(trap.bossBar);
+                }
+                it.remove();
             }
         }
 
@@ -306,6 +465,27 @@ public final class PubbItemSystem implements Listener {
         }
     }
 
+    @EventHandler(ignoreCancelled = true)
+    public void onDropItem(PlayerDropItemEvent event) {
+        Player p = event.getPlayer();
+        if (!isAllowedPlayer(p)) return;
+        ItemStack stack = event.getItemDrop().getItemStack();
+        if (!stack.hasItemMeta()) return;
+        String kind = stack.getItemMeta().getPersistentDataContainer().get(itemKindKey, PersistentDataType.STRING);
+        if (!"trap".equals(kind)) return;
+        String sub = stack.getItemMeta().getPersistentDataContainer().get(itemSubtypeKey, PersistentDataType.STRING);
+        if (sub == null) return;
+        TrapType type;
+        try {
+            type = TrapType.valueOf(sub);
+        } catch (IllegalArgumentException ex) {
+            return;
+        }
+        Item dropped = event.getItemDrop();
+        dropped.setPickupDelay(20);
+        pendingTrapDrops.put(dropped.getUniqueId(), new PendingTrapDrop(dropped, p.getUniqueId(), type));
+    }
+
     @EventHandler
     public void onInteract(PlayerInteractEvent event) {
         if (!event.getAction().isRightClick()) return;
@@ -325,13 +505,6 @@ public final class PubbItemSystem implements Listener {
             fb.setYield(0.0f);
             flyingRockets.put(fb.getUniqueId(), type);
             p.playSound(p.getLocation(), Sound.ENTITY_FIREWORK_ROCKET_LAUNCH, 1.0f, 1.0f);
-            item.setAmount(item.getAmount() - 1);
-        } else if ("trap".equals(kind)) {
-            event.setCancelled(true);
-            TrapType type;
-            try { type = TrapType.valueOf(sub); } catch (IllegalArgumentException ex) { return; }
-            Snowball sb = p.launchProjectile(Snowball.class);
-            flyingTrapBalls.put(sb.getUniqueId(), type);
             item.setAmount(item.getAmount() - 1);
         }
     }
@@ -390,13 +563,6 @@ public final class PubbItemSystem implements Listener {
             }
             return;
         }
-
-        TrapType tType = flyingTrapBalls.remove(id);
-        if (tType != null && event.getEntity().getShooter() instanceof Player owner && isAllowedPlayer(owner)) {
-            Location deploy = event.getEntity().getLocation();
-            traps.add(new DeployedTrap(deploy, owner.getUniqueId(), tType, System.currentTimeMillis() + 1500L));
-            owner.sendMessage(Component.text("[PUBB] 已部署 " + tType.label + "（1.5 秒后激活）。", tType.color));
-        }
     }
 
     @EventHandler(ignoreCancelled = true)
@@ -418,16 +584,64 @@ public final class PubbItemSystem implements Listener {
     }
 
     private void triggerTrap(DeployedTrap trap, Player victim) {
-        World w = trap.loc().getWorld();
-        victim.sendMessage(Component.text("[陷阱] 你触发了 " + trap.type().label + "！", trap.type().color, TextDecoration.BOLD));
-        switch (trap.type()) {
-            case MINE -> w.createExplosion(trap.loc(), 3.0f, false, false);
-            case FREEZE -> {
-                victim.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 120, 4));
-                victim.setFreezeTicks(140);
+        World w = trap.loc.getWorld();
+        victim.sendMessage(Component.text("[陷阱] 你触发了 " + trap.type.label + "！", trap.type.color, TextDecoration.BOLD));
+        Player owner = Bukkit.getPlayer(trap.owner);
+        if (owner != null) {
+            owner.sendMessage(Component.text("[陷阱] 你的 " + trap.type.label + " 已被 " + victim.getName() + " 触发！", trap.type.color));
+        }
+        switch (trap.type) {
+            case MINE -> {
+                EnderCrystal crystal = w.spawn(trap.loc, EnderCrystal.class, c -> c.setShowingBottom(false));
+                crystal.remove();
+                // 原版末影水晶爆炸威力为 6.0F（破坏方块、不引燃），归因给布置者以便 RIMSTrace 计入击杀
+                if (owner != null) {
+                    w.createExplosion(owner, trap.loc, 6.0f, false, true);
+                } else {
+                    w.createExplosion(trap.loc, 6.0f, false, true);
+                }
             }
-            case POISON -> victim.addPotionEffect(new PotionEffect(PotionEffectType.POISON, 140, 1));
-            case LAUNCH -> victim.setVelocity(new Vector(0, 1.8, 0));
+            case PITFALL -> {
+                int bx = trap.loc.getBlockX();
+                int by = trap.loc.getBlockY();
+                int bz = trap.loc.getBlockZ();
+                for (int dy = -5; dy <= 0; dy++) {
+                    for (int dx = -3; dx <= 3; dx++) {
+                        for (int dz = -3; dz <= 3; dz++) {
+                            Block b = w.getBlockAt(bx + dx, by + dy, bz + dz);
+                            if (!PITFALL_PROTECTED.contains(b.getType())) {
+                                b.setType(Material.AIR, false);
+                            }
+                        }
+                    }
+                }
+                PointedDripstone tip = (PointedDripstone) Material.POINTED_DRIPSTONE.createBlockData();
+                tip.setVerticalDirection(BlockFace.UP);
+                tip.setThickness(PointedDripstone.Thickness.TIP);
+                for (int dx = -3; dx <= 3; dx++) {
+                    for (int dz = -3; dz <= 3; dz++) {
+                        Block bottom = w.getBlockAt(bx + dx, by - 5, bz + dz);
+                        if (bottom.getType().isAir()) {
+                            bottom.setBlockData(tip, false);
+                        }
+                    }
+                }
+                w.playSound(trap.loc, Sound.BLOCK_STONE_BREAK, 1.4f, 0.7f);
+            }
+            case DREAD -> {
+                int ticks = 42 * 20;
+                victim.addPotionEffect(new PotionEffect(PotionEffectType.DARKNESS, ticks, 0, false, false));
+                victim.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, ticks, 0, false, false));
+                victim.addPotionEffect(new PotionEffect(PotionEffectType.MINING_FATIGUE, ticks, 0, false, false));
+                victim.addPotionEffect(new PotionEffect(PotionEffectType.NAUSEA, ticks, 0, false, false));
+                w.playSound(trap.loc, Sound.ENTITY_WARDEN_SONIC_CHARGE, 0.9f, 0.8f);
+            }
+            case REVEAL -> {
+                int ticks = 40 * 20;
+                victim.addPotionEffect(new PotionEffect(PotionEffectType.GLOWING, ticks, 0, false, false));
+                victim.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, ticks, 0, false, false));
+                w.playSound(trap.loc, Sound.BLOCK_BEACON_ACTIVATE, 1.0f, 1.5f);
+            }
         }
     }
 
