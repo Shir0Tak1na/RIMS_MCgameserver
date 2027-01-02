@@ -301,7 +301,7 @@ public final class PubbGame implements RimsGame, Listener {
 
         List<Player> alive = onlineAlive();
         if (state != State.SETTLING && alive.isEmpty()) {
-            Bukkit.broadcast(Component.text("[PUBB] 房间内已无玩家，自动结束本局。", NamedTextColor.YELLOW));
+            enterSettling(null);
             stopGame(true);
             return;
         }

@@ -18,6 +18,7 @@ public final class PlanContext {
     private boolean rejected = false;
     private boolean abortSilent = false;
     private int phaseAgeTicks = 0;
+    private boolean everHadSignup = false;
 
     public PlanContext(PlanRequest request) {
         this.gameId = request.gameId();
@@ -126,5 +127,13 @@ public final class PlanContext {
 
     public void incrementPhaseAge() {
         this.phaseAgeTicks++;
+    }
+
+    public boolean everHadSignup() {
+        return everHadSignup;
+    }
+
+    public void markHadSignup() {
+        this.everHadSignup = true;
     }
 }

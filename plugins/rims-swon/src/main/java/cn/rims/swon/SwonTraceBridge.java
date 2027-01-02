@@ -29,6 +29,11 @@ final class SwonTraceBridge {
         Impl.disablePlayer(id);
     }
 
+    static void broadcastLeaderboard() {
+        if (!isAvailable()) return;
+        Impl.broadcastLeaderboard();
+    }
+
     private static final class Impl {
         static void beginSession() {
             RimsTracePlugin tp = RimsTracePlugin.get();
@@ -46,6 +51,11 @@ final class SwonTraceBridge {
         static void disablePlayer(UUID id) {
             RimsTracePlugin tp = RimsTracePlugin.get();
             if (tp != null) tp.trace().disablePlayer(id);
+        }
+
+        static void broadcastLeaderboard() {
+            RimsTracePlugin tp = RimsTracePlugin.get();
+            if (tp != null) tp.trace().broadcastLeaderboard();
         }
     }
 }

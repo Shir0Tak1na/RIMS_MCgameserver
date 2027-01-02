@@ -64,15 +64,15 @@ public final class DuelArena {
             case BASIC_ARENA -> buildBasicArena(world);
             case OCTAGON_SUMO -> buildOctagonSumo(world);
             case CAKE -> {
-                if (!structures.place(owner, "structures/cake.nbt", new Location(world, -16, BASE_Y, -16))) {
+                if (!structures.place(owner, "structures/cake.nbt", new Location(world, -24, 60, -24))) {
                     buildOctagonSumo(world);
                 }
             }
             case RIVER1 -> {
-                boolean ok = structures.place(owner, "structures/river1_nw.nbt", new Location(world, -32, BASE_Y, -32))
-                    && structures.place(owner, "structures/river1_ne.nbt", new Location(world, 0, BASE_Y, -32))
-                    && structures.place(owner, "structures/river1_sw.nbt", new Location(world, -32, BASE_Y, 0))
-                    && structures.place(owner, "structures/river1_se.nbt", new Location(world, 0, BASE_Y, 0));
+                boolean ok = structures.place(owner, "structures/river1_nw.nbt", new Location(world, -48, 60, -48))
+                    && structures.place(owner, "structures/river1_ne.nbt", new Location(world, 0, 60, -48))
+                    && structures.place(owner, "structures/river1_sw.nbt", new Location(world, -48, 60, 0))
+                    && structures.place(owner, "structures/river1_se.nbt", new Location(world, 0, 60, 0));
                 if (!ok) {
                     buildBasicArena(world);
                 }
@@ -81,9 +81,9 @@ public final class DuelArena {
     }
 
     public void clear(World world) {
-        for (int x = -36; x <= 36; x++) {
-            for (int z = -36; z <= 36; z++) {
-                for (int y = BASE_Y - 2; y <= BASE_Y + 36; y++) {
+        for (int x = -48; x <= 48; x++) {
+            for (int z = -48; z <= 48; z++) {
+                for (int y = 58; y <= 96; y++) {
                     var b = world.getBlockAt(x, y, z);
                     if (b.getType() != Material.AIR) {
                         b.setType(Material.AIR, false);
@@ -126,16 +126,31 @@ public final class DuelArena {
     }
 
     public Location spawnA(World world, boolean sumo) {
-        double dist = sumo ? 5.5 : 16.5;
-        return new Location(world, 0.5, BASE_Y + 1.2, -dist, 0.0f, 0.0f);
+        return switch (currentMap) {
+            case RIVER1 -> new Location(world, -36.5, 66.0, -37.5, -45.0f, 0.0f);
+            case CAKE -> new Location(world, -6.5, 70.0, -0.5, -90.0f, 0.0f);
+            default -> {
+                double dist = sumo ? 5.5 : 16.5;
+                yield new Location(world, 0.5, BASE_Y + 1.2, -dist, 0.0f, 0.0f);
+            }
+        };
     }
 
     public Location spawnB(World world, boolean sumo) {
-        double dist = sumo ? 5.5 : 16.5;
-        return new Location(world, 0.5, BASE_Y + 1.2, dist, 180.0f, 0.0f);
+        return switch (currentMap) {
+            case RIVER1 -> new Location(world, 36.5, 66.0, 37.5, 135.0f, 0.0f);
+            case CAKE -> new Location(world, 6.5, 70.0, 0.5, 90.0f, 0.0f);
+            default -> {
+                double dist = sumo ? 5.5 : 16.5;
+                yield new Location(world, 0.5, BASE_Y + 1.2, dist, 180.0f, 0.0f);
+            }
+        };
     }
 
     public Location spectatorSpawn(World world) {
+        if (currentMap == MapId.RIVER1) {
+            return new Location(world, 0.5, 85.0, 0.5, 0.0f, 90.0f);
+        }
         return new Location(world, 0.5, BASE_Y + 14.0, 0.5, 0.0f, 60.0f);
     }
 }

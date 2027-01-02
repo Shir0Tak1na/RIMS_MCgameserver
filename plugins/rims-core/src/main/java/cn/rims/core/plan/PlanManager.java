@@ -178,6 +178,14 @@ public final class PlanManager {
                 ctx.decrementRemainingTicks();
                 if (ctx.isSignupMode()) {
                     core.signup().pruneIneligible(gameId);
+                    int pendingNow = core.signup().countOnlinePending(gameId);
+                    if (pendingNow > 0) {
+                        ctx.markHadSignup();
+                    } else if (ctx.everHadSignup()) {
+                        broadcastWarn(gameId.displayName() + " 候场房间已无报名玩家，自动取消本次开场。");
+                        finishCancel(ctx, game, "无人报名自动取消", true);
+                        return;
+                    }
                     core.signup().announceTick(ctx);
                 }
                 game.onPlanCountdownTick(ctx);

@@ -254,7 +254,11 @@ public final class SwonGame implements RimsGame, Listener {
         World world = arenaWorld();
         List<Player> alive = onlineAlive();
         if (alive.isEmpty()) {
-            Bukkit.broadcast(Component.text("[天弃之子] 房间内已无玩家，自动结束本局。", NamedTextColor.YELLOW));
+            Bukkit.broadcast(Component.text(
+                "[天弃之子] 房间内已无玩家，本局结算（最终阶段 " + stage + "）并自动结束。",
+                NamedTextColor.YELLOW
+            ));
+            SwonTraceBridge.broadcastLeaderboard();
             stopGame(true);
             return;
         }
